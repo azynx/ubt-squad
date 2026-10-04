@@ -1,0 +1,6 @@
+{
+  "name": "ҰБТ SQUAD",
+  "description": "ҰБТ-ға бірге дайындалатын достардың жеке оқу штабы: сұрақтар, турнирлер, қателер банкі және командалық прогресс",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

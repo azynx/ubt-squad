@@ -1,0 +1,386 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isFounderAdmin() {
+      return isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com';
+    }
+
+    function isGroupMember(groupId) {
+      return isSignedIn() && groupId != null && (
+        exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid)) ||
+        get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid
+      );
+    }
+
+    function isReservedUsername(uname) {
+      return uname in ['admin', 'administrator', 'ubtsquad', 'ubt_squad', 'official', 'support', 'system', 'founder', 'squad', 'squad_admin', 'official_squad', 'dalelkhan', 'ubt', 'ali'];
+    }
+
+    // User profile documents
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isOwner(userId);
+      // Non-admins cannot self-assign verification status or alter verified flags
+      allow update: if isFounderAdmin() || (
+        isOwner(userId) &&
+        (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['isVerified', 'verificationType', 'verifiedAt', 'verifiedBy']) ||
+         (resource.data.get('isVerified', false) == request.resource.data.get('isVerified', false) &&
+          resource.data.get('verificationType', '') == request.resource.data.get('verificationType', '')))
+      );
+      allow delete: if isOwner(userId) || isFounderAdmin();
+
+      // User mistakes subcollection
+      match /mistakes/{mistakeId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // User daily missions subcollection
+      match /dailyMissions/{missionId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Ali Course progress subcollection
+      match /ali_course/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Alinur DJT Course progress subcollection
+      match /djt_course/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Ali Course mistakes bank subcollection
+      match /ali_mistakes/{mistakeId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Unique username reservations
+    match /usernames/{username} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() && (
+        isFounderAdmin() ||
+        (request.resource.data.userId == request.auth.uid && !isReservedUsername(username))
+      );
+      allow delete: if isSignedIn() && (
+        resource.data.userId == request.auth.uid || isFounderAdmin()
+      );
+    }
+
+    // Daily missions collection for Telegram bot and global app missions
+    match /dailyMissions/{missionId} {
+      allow read, write: if true;
+    }
+
+    // Telegram Bot User index & state
+    match /telegramUsers/{telegramId} {
+      allow read, write: if true;
+    }
+
+    // Telegram Group Scores & Leaderboards
+    match /telegramGroupScores/{scoreId} {
+      allow read, write: if true;
+    }
+
+    // Telegram Quiz Poll State (mapping pollId to question state)
+    match /telegramQuizState/{stateId} {
+      allow read, write: if true;
+    }
+
+    // Groups
+    match /groups/{groupId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.ownerId == request.auth.uid;
+      allow update: if isSignedIn();
+      allow delete: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+
+      // Group members subcollection
+      match /members/{memberId} {
+        allow read: if isSignedIn();
+        allow create, update: if isSignedIn() && (request.auth.uid == memberId || get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid);
+        allow delete: if isSignedIn() && (request.auth.uid == memberId || get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid);
+      }
+
+      // Group chat messages subcollection
+      match /messages/{messageId} {
+        allow read: if isSignedIn();
+        allow create: if isSignedIn() && request.resource.data.senderId == request.auth.uid;
+        allow update: if isSignedIn() && resource.data.senderId == request.auth.uid;
+        allow delete: if isSignedIn() && (resource.data.senderId == request.auth.uid || get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid);
+      }
+
+      // Study Rooms subcollection
+      match /studyRooms/{roomId} {
+        allow read, write: if isSignedIn();
+        match /{allSub=**} {
+          allow read, write: if isSignedIn();
+        }
+      }
+
+      // Friend questions subcollection
+      match /friendQuestions/{questionId} {
+        allow read: if isSignedIn();
+        allow create: if isSignedIn() && request.resource.data.senderId == request.auth.uid;
+        allow update: if isSignedIn();
+        allow delete: if isSignedIn() && (resource.data.senderId == request.auth.uid || get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid);
+      }
+
+      // Squad missions subcollection
+      match /squadMissions/{missionId} {
+        allow read: if isSignedIn();
+        allow create, update: if isSignedIn();
+        allow delete: if isSignedIn() && get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid;
+      }
+    }
+
+    // Questions bank
+    match /questions/{questionId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.createdBy == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+    }
+
+    // Study Materials
+    match /materials/{materialId} {
+      allow read: if isSignedIn() && (
+        resource.data.visibility == 'group' ||
+        resource.data.createdBy == request.auth.uid
+      );
+      allow create: if isSignedIn() && request.resource.data.createdBy == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+    }
+
+    // Feynman Sessions
+    match /feynmanSessions/{sessionId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Global Study Rooms (by short code or roomId) with signaling and chat
+    match /studyRooms/{roomId} {
+      allow read, write: if isSignedIn();
+      match /{allSub=**} {
+        allow read, write: if isSignedIn();
+      }
+    }
+
+    // Study Sessions (Pomodoro)
+    match /studySessions/{sessionId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Ali Course Access Control (Admin-managed)
+    match /ali_course_access/{accessId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com';
+    }
+
+    // Alinur DJT Course Access Control (Admin-managed)
+    match /alinur_djt_access/{accessId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com';
+    }
+
+    // Video Lessons (Admin strictly managed: only dalelhanali517@gmail.com can add/edit/delete)
+    match /videoLessons/{videoId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com';
+    }
+
+    // Video Progress tracking per user
+    match /videoProgress/{progressId} {
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || request.auth.token.email == 'dalelhanali517@gmail.com');
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Mock UNT: Exam Blueprints (Admin managed, public read)
+    match /examBlueprints/{blueprintId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com';
+    }
+
+    // Canonical Question Bank
+    match /questionBank/{questionId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && (
+        request.auth.token.email == 'dalelhanali517@gmail.com' ||
+        request.resource.data.authorId == request.auth.uid ||
+        request.resource.data.createdBy == request.auth.uid
+      );
+      allow update: if isSignedIn() && (
+        request.auth.token.email == 'dalelhanali517@gmail.com' ||
+        resource.data.authorId == request.auth.uid ||
+        resource.data.createdBy == request.auth.uid
+      );
+      allow delete: if isSignedIn() && (
+        request.auth.token.email == 'dalelhanali517@gmail.com' ||
+        resource.data.authorId == request.auth.uid ||
+        resource.data.createdBy == request.auth.uid
+      );
+    }
+
+    // Mock UNT: Source Materials (Admin managed)
+    match /sourceMaterials/{materialId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com';
+    }
+
+    // Mock UNT: Exam Variants (Admin assembled or generated)
+    match /examVariants/{variantId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn();
+    }
+
+    // Mock UNT: Student Exam Attempts
+    match /examAttempts/{attemptId} {
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || request.auth.token.email == 'dalelhanali517@gmail.com');
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && (resource.data.userId == request.auth.uid || request.auth.token.email == 'dalelhanali517@gmail.com');
+      allow delete: if isSignedIn() && (resource.data.userId == request.auth.uid || request.auth.token.email == 'dalelhanali517@gmail.com');
+    }
+
+    // ==========================================
+    // SQUAD FLOW COLLECTIONS
+    // ==========================================
+
+    // Flow Posts
+    match /flowPosts/{postId} {
+      allow read: if isSignedIn() && (
+        resource.data.visibility == 'public' ||
+        resource.data.authorId == request.auth.uid ||
+        isFounderAdmin() ||
+        (resource.data.visibility == 'squad' && resource.data.squadId != null && isGroupMember(resource.data.squadId))
+      );
+      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
+      allow update: if isSignedIn();
+      allow delete: if isSignedIn() && (
+        resource.data.authorId == request.auth.uid ||
+        isFounderAdmin()
+      );
+    }
+
+    // Flow User Responses
+    match /flowResponses/{responseId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isSignedIn() && (
+        resource.data.userId == request.auth.uid ||
+        request.auth.token.email == 'dalelhanali517@gmail.com'
+      );
+    }
+
+    // Flow Comments
+    match /flowComments/{commentId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
+      allow update: if isSignedIn();
+      allow delete: if isSignedIn() && (
+        resource.data.authorId == request.auth.uid ||
+        request.auth.token.email == 'dalelhanali517@gmail.com'
+      );
+    }
+
+    // Flow Saved Posts
+    match /flowSaved/{savedId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Flow Reports (Moderation)
+    match /flowReports/{reportId} {
+      allow read: if isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com';
+      allow create: if isSignedIn() && request.resource.data.reportedByUserId == request.auth.uid;
+      allow update, delete: if isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com';
+    }
+
+    // Flow Question Aggregate Stats
+    match /flowQuestionStats/{postId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn();
+    }
+
+    // Flow Follows
+    match /flowFollows/{followId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() && request.resource.data.followerId == request.auth.uid;
+      allow delete: if isSignedIn() && (resource.data.followerId == request.auth.uid || isFounderAdmin());
+    }
+
+    // Flow Direct Challenges
+    match /flowChallenges/{challengeId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.fromUserId == request.auth.uid;
+      allow update, delete: if isSignedIn() && (resource.data.fromUserId == request.auth.uid || resource.data.toUserId == request.auth.uid);
+    }
+
+    // Flow Music Tracks (Administrator catalog)
+    match /flowMusicTracks/{trackId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com';
+    }
+
+    // Flow User Topic Stats (Personalized Learning Profile)
+    match /flowUserTopicStats/{statId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    // Flow User Preferences (Hidden creators, Less preferred topics)
+    match /flowUserPreferences/{userId} {
+      allow read, write: if isSignedIn() && userId == request.auth.uid;
+    }
+
+    // Learning Events (Append-only private educational interaction evidence)
+    match /learningEvents/{eventId} {
+      allow read: if isSignedIn() && (
+        resource.data.userId == request.auth.uid ||
+        isFounderAdmin()
+      );
+      allow create: if isSignedIn() && (
+        request.resource.data.userId == request.auth.uid ||
+        isFounderAdmin()
+      );
+      // Historical immutability: Learning events cannot be altered by students
+      allow update: if false;
+      allow delete: if isFounderAdmin();
+    }
+
+    // SQUAD STORY Progress (Private per-user story learning progress)
+    match /storyProgress/{progressId} {
+      allow read: if isSignedIn() && (
+        resource.data.userId == request.auth.uid ||
+        isFounderAdmin()
+      );
+      allow create, update: if isSignedIn() && (
+        request.resource.data.userId == request.auth.uid ||
+        isFounderAdmin()
+      );
+      allow delete: if isFounderAdmin();
+    }
+  }
+}

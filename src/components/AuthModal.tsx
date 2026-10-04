@@ -1,0 +1,383 @@
+import React, { useState } from 'react';
+import {
+  Lock,
+  ArrowRight,
+  Mail,
+  User,
+  KeyRound,
+  AlertCircle,
+  CheckCircle2,
+  Sparkles,
+  ShieldCheck,
+  RefreshCw
+} from 'lucide-react';
+import { useApp } from '../context/AppContext';
+
+export const AuthModal: React.FC = () => {
+  const {
+    currentGroup,
+    loginWithEmail,
+    registerWithEmail,
+    loginWithGoogle,
+    resetPassword,
+    isAuthenticated
+  } = useApp();
+
+  const [mode, setMode] = useState<'login' | 'register' | 'forgot'>('login');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [displayName, setDisplayName] = useState('');
+  const [selectedAvatar, setSelectedAvatar] = useState('🐺');
+  const [inviteCode, setInviteCode] = useState(currentGroup?.inviteCode || 'KOKTUMA-26');
+  const [invitedFromCode, setInvitedFromCode] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
+
+  const avatars = ['🐺', '🦅', '🦁', '🐆', '🐎', '⚡', '🚀', '🎯', '👑', '🎓'];
+
+  React.useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const urlParams = new URLSearchParams(window.location.search);
+      const codeParam = urlParams.get('join') || urlParams.get('code') || localStorage.getItem('ubt_pending_invite_code');
+      if (codeParam) {
+        const clean = codeParam.trim().toUpperCase();
+        setInviteCode(clean);
+        setInvitedFromCode(clean);
+        setMode('register');
+        localStorage.setItem('ubt_pending_invite_code', clean);
+      }
+    }
+  }, []);
+
+  if (isAuthenticated) {
+    return null;
+  }
+
+  const handleAuthSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage('');
+    setSuccessMessage('');
+    setLoading(true);
+
+    try {
+      if (mode === 'login') {
+        if (!email.trim() || !password.trim()) {
+          throw new Error('Email мен құпиясөзді толық енгізіңіз');
+        }
+        await loginWithEmail(email, password);
+      } else if (mode === 'register') {
+        if (!displayName.trim()) {
+          throw new Error('Есіміңізді жазыңыз');
+        }
+        if (!email.trim() || !password.trim()) {
+          throw new Error('Email мен құпиясөзді толық енгізіңіз');
+        }
+        if (password.length < 6) {
+          throw new Error('Құпиясөз кемінде 6 таңбадан тұруы керек');
+        }
+        await registerWithEmail(email, password, displayName, selectedAvatar, inviteCode.trim());
+      } else if (mode === 'forgot') {
+        if (!email.trim()) {
+          throw new Error('Email поштаңызды жазыңыз');
+        }
+        await resetPassword(email);
+        setSuccessMessage('Құпиясөзді қалпына келтіру сілтемесі email-ге жіберілді!');
+      }
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (msg.includes('user-not-found') || msg.includes('wrong-password') || msg.includes('invalid-credential')) {
+        setErrorMessage('Email немесе құпиясөз қате. Қайта тексеріп көріңіз.');
+      } else if (msg.includes('email-already-in-use')) {
+        setErrorMessage('Бұл email бұрыннан тіркелген. Кіру бөлімін пайдаланыңыз.');
+      } else if (msg.includes('weak-password')) {
+        setErrorMessage('Құпиясөз тым қарапайым (кем дегенде 6 таңба қажет).');
+      } else if (msg.includes('invalid-email')) {
+        setErrorMessage('Email форматы қате.');
+      } else {
+        setErrorMessage(msg);
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    setErrorMessage('');
+    setLoading(true);
+    try {
+      await loginWithGoogle();
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      setErrorMessage(msg.includes('popup-closed-by-user') ? 'Кіру терезесі жабылды' : msg);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+      <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden my-8 animate-in zoom-in-95 duration-200">
+        {/* Glow accent */}
+        <div className="absolute -top-24 -left-24 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="text-center space-y-2 relative">
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center font-black text-slate-950 text-2xl mx-auto shadow-xl shadow-amber-500/25">
+            Ұ
+          </div>
+          <h2 className="text-2xl font-black text-white tracking-tight">ҰБТ SQUAD</h2>
+          <p className="text-xs text-slate-400 max-w-xs mx-auto">
+            Достардың жеке ҰБТ дайындық штабы. Әр оқушының өз қауіпсіз аккаунты мен прогресі сақталады.
+          </p>
+
+          {invitedFromCode && (
+            <div className="mt-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold flex items-center justify-center gap-2">
+              <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
+              <span>Досыңыз сізді «{invitedFromCode}» сквадына шақырды! Тіркеліп, бірге оқуды бастаңыз.</span>
+            </div>
+          )}
+        </div>
+
+        {/* Mode Selector */}
+        <div className="grid grid-cols-2 gap-1 p-1 bg-slate-800 rounded-2xl">
+          <button
+            type="button"
+            onClick={() => {
+              setMode('login');
+              setErrorMessage('');
+              setSuccessMessage('');
+            }}
+            className={`py-2 text-xs font-bold rounded-xl transition-all ${
+              mode === 'login' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            Кіру
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setMode('register');
+              setErrorMessage('');
+              setSuccessMessage('');
+            }}
+            className={`py-2 text-xs font-bold rounded-xl transition-all ${
+              mode === 'register' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            Тіркелу
+          </button>
+        </div>
+
+        {/* Error / Success alert */}
+        {errorMessage && (
+          <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl flex items-start gap-2.5 text-xs text-rose-400">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+            <span>{errorMessage}</span>
+          </div>
+        )}
+        {successMessage && (
+          <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl flex items-start gap-2.5 text-xs text-emerald-400">
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+            <span>{successMessage}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleAuthSubmit} className="space-y-4">
+          {mode === 'register' && (
+            <>
+              <div>
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  Сіздің есіміңіз (Лақап атыңыз)
+                </label>
+                <div className="relative">
+                  <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    required
+                    value={displayName}
+                    onChange={(e) => setDisplayName(e.target.value)}
+                    placeholder="Мысалы: Батырхан, Айсұлу"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  Аватар таңдаңыз
+                </label>
+                <div className="grid grid-cols-5 gap-2 p-2 bg-slate-800/50 rounded-xl border border-slate-700/60">
+                  {avatars.map((av) => (
+                    <button
+                      key={av}
+                      type="button"
+                      onClick={() => setSelectedAvatar(av)}
+                      className={`text-xl p-2 rounded-lg transition-transform hover:scale-110 flex items-center justify-center ${
+                        selectedAvatar === av ? 'bg-amber-500/20 border-2 border-amber-500' : 'bg-slate-800/80'
+                      }`}
+                    >
+                      {av}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  Сквад шақыру коды (Қосылу үшін)
+                </label>
+                <div className="relative">
+                  <KeyRound className="w-4 h-4 text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={inviteCode}
+                    onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
+                    placeholder="KOKTUMA-26"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 font-mono text-xs font-bold text-amber-400 uppercase placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
+                  />
+                </div>
+                <p className="text-[11px] text-slate-500 mt-1">
+                  Достарыңыздың тобына автоматты қосыласыз (мысалы: {currentGroup?.inviteCode || 'KOKTUMA-26'})
+                </p>
+              </div>
+            </>
+          )}
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-300 mb-1">
+              Email пошта
+            </label>
+            <div className="relative">
+              <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="ubt-squad@example.kz"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
+              />
+            </div>
+          </div>
+
+          {mode !== 'forgot' && (
+            <div>
+              <div className="flex items-center justify-between mb-1">
+                <label className="text-xs font-semibold text-slate-300">
+                  Құпиясөз
+                </label>
+                {mode === 'login' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('forgot');
+                      setErrorMessage('');
+                    }}
+                    className="text-[11px] text-amber-400 hover:underline"
+                  >
+                    Құпиясөзді ұмыттыңыз ба?
+                  </button>
+                )}
+              </div>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
+                />
+              </div>
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20 active:scale-95 disabled:opacity-50"
+          >
+            {loading ? (
+              <>
+                <RefreshCw className="w-4 h-4 animate-spin" />
+                Жүктелуде...
+              </>
+            ) : mode === 'login' ? (
+              <>
+                Штабқа кіру <ArrowRight className="w-4 h-4" />
+              </>
+            ) : mode === 'register' ? (
+              <>
+                Аккаунт ашу және қосылу <Sparkles className="w-4 h-4" />
+              </>
+            ) : (
+              <>Сілтеме жіберу</>
+            )}
+          </button>
+        </form>
+
+        {mode !== 'forgot' && (
+          <div className="space-y-3 pt-2">
+            <div className="relative flex items-center justify-center">
+              <div className="border-t border-slate-800 w-full" />
+              <span className="bg-slate-900 px-3 text-[11px] text-slate-500 shrink-0">
+                немесе
+              </span>
+            </div>
+
+            {/* Google Sign In */}
+            <button
+              type="button"
+              disabled={loading}
+              onClick={handleGoogleSignIn}
+              className="w-full py-2.5 bg-slate-800 hover:bg-slate-750 border border-slate-700 hover:border-slate-600 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-3 transition-colors active:scale-95 disabled:opacity-50"
+            >
+              <svg className="w-4 h-4" viewBox="0 0 24 24">
+                <path
+                  fill="#EA4335"
+                  d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.9C6.2 7.1 8.9 5 12 5z"
+                />
+                <path
+                  fill="#4285F4"
+                  d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.9z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M5.3 14.7c-.2-.7-.4-1.5-.4-2.4s.2-1.7.4-2.4L1.6 7.1C.6 9.1 0 10.5 0 12s.6 2.9 1.6 4.9l3.7-2.2z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5L1.6 16.2C3.5 20.1 7.4 23 12 23z"
+                />
+              </svg>
+              Google арқылы кіру
+            </button>
+          </div>
+        )}
+
+        {mode === 'forgot' && (
+          <div className="text-center pt-2">
+            <button
+              type="button"
+              onClick={() => {
+                setMode('login');
+                setErrorMessage('');
+                setSuccessMessage('');
+              }}
+              className="text-xs text-slate-400 hover:text-white"
+            >
+              ← Кіру бөліміне қайту
+            </button>
+          </div>
+        )}
+
+        <div className="p-3 bg-slate-950/60 rounded-xl border border-slate-800/80 flex items-center gap-2.5 text-[11px] text-slate-400">
+          <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+          <span>Firebase Authentication арқылы әрбір оқушының мәліметтері шифрланып, қауіпсіз сақталады.</span>
+        </div>
+      </div>
+    </div>
+  );
+};

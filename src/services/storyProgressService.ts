@@ -1,0 +1,256 @@
+import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { db, auth } from '../lib/firebase';
+import { UserStoryProgress, ChapterStatus } from '../types/story';
+import { recordQuestionAttempt } from './learningEventService';
+
+const DEFAULT_COURSE_ID = 'physics_project_zero';
+const DEFAULT_SEASON_ID = 'season_01_mechanics';
+
+function getLocalProgressKey(userId: string, courseId: string) {
+  return `squad_story_progress_${userId}_${courseId}`;
+}
+
+/**
+ * Creates default progress starting at Prologue
+ */
+export function createDefaultStoryProgress(userId: string, courseId = DEFAULT_COURSE_ID): UserStoryProgress {
+  const now = new Date().toISOString();
+  return {
+    userId,
+    courseId,
+    seasonId: DEFAULT_SEASON_ID,
+    currentChapterId: 'ch_00_prologue',
+    completedChapterIds: [],
+    chapterStates: {
+      ch_00_prologue: {
+        status: 'available',
+        lastSceneId: 'sc_00_1'
+      },
+      ch_01_motion: {
+        status: 'locked'
+      },
+      ch_02_velocity: {
+        status: 'locked'
+      },
+      ch_03_acceleration: {
+        status: 'locked'
+      },
+      ch_04_newton: {
+        status: 'locked'
+      },
+      ch_05_forces: {
+        status: 'locked'
+      },
+      ch_06_energy: {
+        status: 'locked'
+      },
+      ch_07_momentum: {
+        status: 'locked'
+      },
+      ch_08_ghost_trial: {
+        status: 'locked'
+      },
+      ch_09_final_boss: {
+        status: 'locked'
+      }
+    },
+    totalXpEarned: 0,
+    startedAt: now,
+    lastPlayedAt: now,
+    soundEnabled: true
+  };
+}
+
+/**
+ * Loads real user story progress from Firestore (with localStorage fallback cache)
+ */
+export async function loadStoryProgress(courseId = DEFAULT_COURSE_ID): Promise<UserStoryProgress> {
+  const currentUid = auth.currentUser?.uid || 'guest_user';
+  const progressDocId = `${currentUid}_${courseId}`;
+
+  // 1. Check local cache first for instant rendering
+  let cached: UserStoryProgress | null = null;
+  try {
+    const raw = localStorage.getItem(getLocalProgressKey(currentUid, courseId));
+    if (raw) {
+      cached = JSON.parse(raw);
+    }
+  } catch {}
+
+  // If not logged in, return local cache or default
+  if (!auth.currentUser) {
+    return cached || createDefaultStoryProgress(currentUid, courseId);
+  }
+
+  // 2. Fetch from Firestore
+  try {
+    const docRef = doc(db, 'storyProgress', progressDocId);
+    const snap = await getDoc(docRef);
+
+    if (snap.exists()) {
+      const remoteData = snap.data() as UserStoryProgress;
+      // Update local cache
+      try {
+        localStorage.setItem(getLocalProgressKey(currentUid, courseId), JSON.stringify(remoteData));
+      } catch {}
+      return remoteData;
+    } else {
+      // First time player: Initialize in Firestore
+      const initial = cached || createDefaultStoryProgress(currentUid, courseId);
+      await setDoc(docRef, initial, { merge: true });
+      try {
+        localStorage.setItem(getLocalProgressKey(currentUid, courseId), JSON.stringify(initial));
+      } catch {}
+      return initial;
+    }
+  } catch (err) {
+    console.warn('[StoryProgressService] Firestore read fallback to local cache:', err);
+    return cached || createDefaultStoryProgress(currentUid, courseId);
+  }
+}
+
+/**
+ * Saves scene progress (last scene reached inside a chapter)
+ */
+export async function saveSceneProgress(
+  courseId: string,
+  chapterId: string,
+  sceneId: string
+): Promise<void> {
+  const currentUid = auth.currentUser?.uid || 'guest_user';
+  const progressDocId = `${currentUid}_${courseId}`;
+
+  try {
+    const progress = await loadStoryProgress(courseId);
+    const currentChapterState = progress.chapterStates[chapterId] || { status: 'in_progress' };
+
+    const updatedProgress: UserStoryProgress = {
+      ...progress,
+      currentChapterId: chapterId,
+      lastPlayedAt: new Date().toISOString(),
+      chapterStates: {
+        ...progress.chapterStates,
+        [chapterId]: {
+          ...currentChapterState,
+          status: currentChapterState.status === 'completed' ? 'completed' : 'in_progress',
+          lastSceneId: sceneId
+        }
+      }
+    };
+
+    // Update local cache
+    try {
+      localStorage.setItem(getLocalProgressKey(currentUid, courseId), JSON.stringify(updatedProgress));
+    } catch {}
+
+    // Update Firestore if user is authenticated
+    if (auth.currentUser) {
+      const docRef = doc(db, 'storyProgress', progressDocId);
+      await setDoc(docRef, updatedProgress, { merge: true });
+    }
+  } catch (err) {
+    console.warn('[StoryProgressService] Save scene progress error:', err);
+  }
+}
+
+/**
+ * Marks a chapter as completed and unlocks the next chapter
+ */
+export async function completeChapter(params: {
+  courseId: string;
+  seasonId: string;
+  chapterId: string;
+  nextChapterId?: string;
+  score?: number;
+  xpEarned?: number;
+}): Promise<UserStoryProgress> {
+  const { courseId, chapterId, nextChapterId, score = 100, xpEarned = 50 } = params;
+  const currentUid = auth.currentUser?.uid || 'guest_user';
+  const progressDocId = `${currentUid}_${courseId}`;
+
+  const progress = await loadStoryProgress(courseId);
+  const now = new Date().toISOString();
+
+  const completedSet = new Set(progress.completedChapterIds);
+  completedSet.add(chapterId);
+
+  const updatedChapterStates = { ...progress.chapterStates };
+
+  // 1. Mark current chapter as completed
+  updatedChapterStates[chapterId] = {
+    ...updatedChapterStates[chapterId],
+    status: 'completed',
+    score,
+    completedAt: now
+  };
+
+  // 2. Unlock next chapter if provided
+  if (nextChapterId) {
+    const nextCurrent = updatedChapterStates[nextChapterId];
+    if (!nextCurrent || nextCurrent.status === 'locked') {
+      updatedChapterStates[nextChapterId] = {
+        status: 'available',
+        lastSceneId: undefined
+      };
+    }
+  }
+
+  const updatedProgress: UserStoryProgress = {
+    ...progress,
+    currentChapterId: nextChapterId || chapterId,
+    completedChapterIds: Array.from(completedSet),
+    chapterStates: updatedChapterStates,
+    totalXpEarned: (progress.totalXpEarned || 0) + xpEarned,
+    lastPlayedAt: now
+  };
+
+  // Save to localStorage
+  try {
+    localStorage.setItem(getLocalProgressKey(currentUid, courseId), JSON.stringify(updatedProgress));
+  } catch {}
+
+  // Save to Firestore
+  if (auth.currentUser) {
+    try {
+      const docRef = doc(db, 'storyProgress', progressDocId);
+      await setDoc(docRef, updatedProgress, { merge: true });
+    } catch (err) {
+      console.warn('[StoryProgressService] Firestore completeChapter error:', err);
+    }
+  }
+
+  return updatedProgress;
+}
+
+/**
+ * Records a physics interaction into both story progress and canonical LearningEvent system
+ */
+export async function recordStoryQuestionAttempt(params: {
+  chapterId: string;
+  questionId: string;
+  topicId: string;
+  selectedOptionId: string;
+  correctOptionId: string;
+  isCorrect: boolean;
+  responseTimeMs?: number;
+}): Promise<void> {
+  // Dispatches to unified LearningEvent Engine
+  recordQuestionAttempt({
+    questionId: `story_${params.chapterId}_${params.questionId}`,
+    subjectId: 'physics',
+    topicId: params.topicId,
+    source: 'course',
+    correct: params.isCorrect,
+    selectedAnswer: params.selectedOptionId,
+    correctAnswer: params.correctOptionId,
+    responseTimeMs: params.responseTimeMs,
+    metadata: {
+      courseId: DEFAULT_COURSE_ID,
+      seasonId: DEFAULT_SEASON_ID,
+      chapterId: params.chapterId,
+      storyMode: true
+    }
+  }).catch((e) => {
+    console.debug('[StoryProgressService] Learning event note:', e);
+  });
+}

@@ -1,0 +1,692 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated student user profile and stats",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "username": { "type": "string", "maxLength": 30 },
+        "avatar": { "type": "string", "maxLength": 500000 },
+        "bio": { "type": "string", "maxLength": 500 },
+        "selectedSubjects": { "type": "array" },
+        "isVerified": { "type": "boolean" },
+        "verificationType": { "type": "string", "enum": ["founder", "official", "admin", "creator"] },
+        "verifiedAt": { "type": "string" },
+        "verifiedBy": { "type": "string", "maxLength": 128 },
+        "creatorReputation": { "type": "number" },
+        "xp": { "type": "number" },
+        "weeklyXp": { "type": "number" },
+        "streak": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "questionsToday": { "type": "number" },
+        "studyMinutes": { "type": "number" },
+        "currentGroupId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["online", "studying", "resting", "offline"] },
+        "statusText": { "type": "string", "maxLength": 100 },
+        "strongestSubject": { "type": "string", "maxLength": 100 },
+        "weakestSubject": { "type": "string", "maxLength": 100 },
+        "bestCombo": { "type": "number" },
+        "bossesDefeated": { "type": "number" },
+        "totalFlowAnswers": { "type": "number" },
+        "totalFlowCorrect": { "type": "number" },
+        "lastSeen": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid", "displayName", "avatar", "xp"]
+    },
+    "Group": {
+      "title": "Group",
+      "description": "Private study squad for a friend circle",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 100 },
+        "inviteCode": { "type": "string", "maxLength": 50 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "ownerName": { "type": "string", "maxLength": 100 },
+        "daysUntilUbt": { "type": "number" },
+        "targetXp": { "type": "number" },
+        "currentXp": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "inviteCode", "ownerId"]
+    },
+    "GroupMember": {
+      "title": "GroupMember",
+      "description": "Membership mapping of user in a private squad",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "groupId": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "avatar": { "type": "string", "maxLength": 20 },
+        "role": { "type": "string", "enum": ["owner", "admin", "member"] },
+        "xp": { "type": "number" },
+        "weeklyXp": { "type": "number" },
+        "streak": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "questionsToday": { "type": "number" },
+        "studyMinutes": { "type": "number" },
+        "status": { "type": "string", "enum": ["online", "studying", "resting", "offline"] },
+        "statusText": { "type": "string", "maxLength": 100 },
+        "lastSeen": { "type": "string" },
+        "joinedAt": { "type": "string" }
+      },
+      "required": ["userId", "groupId", "displayName", "avatar", "role"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time chat message in squad room",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "groupId": { "type": "string", "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 100 },
+        "senderAvatar": { "type": "string", "maxLength": 20 },
+        "text": { "type": "string", "maxLength": 2000 },
+        "replyToId": { "type": "string", "maxLength": 128 },
+        "replyToText": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "groupId", "senderId", "senderName", "text"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Question in ҰБТ bank",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "subjectId": { "type": "string", "enum": ["history", "math"] },
+        "topic": { "type": "string", "maxLength": 150 },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard", "boss"] },
+        "question": { "type": "string", "maxLength": 2000 },
+        "diagram": { "type": "string", "maxLength": 2000 },
+        "options": { "type": "string" },
+        "correctAnswerId": { "type": "string", "maxLength": 10 },
+        "explanation": { "type": "string", "maxLength": 2500 },
+        "xpReward": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "creatorName": { "type": "string", "maxLength": 100 },
+        "groupId": { "type": "string", "maxLength": 128 },
+        "isPublicToGroup": { "type": "boolean" },
+        "materialId": { "type": "string", "maxLength": 128 },
+        "sourceMaterialId": { "type": "string", "maxLength": 128 },
+        "sourceFileName": { "type": "string", "maxLength": 200 },
+        "sourceTopic": { "type": "string", "maxLength": 150 },
+        "needsReview": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "subjectId", "topic", "question", "correctAnswerId", "explanation"]
+    },
+    "Material": {
+      "title": "Material",
+      "description": "Uploaded or created study note or summary",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "subjectId": { "type": "string", "enum": ["history", "math"] },
+        "topic": { "type": "string", "maxLength": 150 },
+        "content": { "type": "string", "maxLength": 50000 },
+        "sourceFileName": { "type": "string", "maxLength": 200 },
+        "sourceFileType": { "type": "string", "maxLength": 50 },
+        "chunksCount": { "type": "number" },
+        "studyPackage": { "type": "object" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "creatorName": { "type": "string", "maxLength": 100 },
+        "groupId": { "type": "string", "maxLength": 128 },
+        "visibility": { "type": "string", "enum": ["private", "group"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "subjectId", "topic", "content", "createdBy"]
+    },
+    "Mistake": {
+      "title": "Mistake",
+      "description": "User error tracking record for spaced repetition",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "questionId": { "type": "string", "maxLength": 128 },
+        "subjectId": { "type": "string", "enum": ["history", "math"] },
+        "topic": { "type": "string", "maxLength": 150 },
+        "questionText": { "type": "string", "maxLength": 2000 },
+        "userAnswerId": { "type": "string", "maxLength": 10 },
+        "correctAnswerId": { "type": "string", "maxLength": 10 },
+        "explanation": { "type": "string", "maxLength": 2500 },
+        "mistakeCount": { "type": "number" },
+        "resolved": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "lastAttemptAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "questionId", "subjectId", "topic"]
+    },
+    "FeynmanSession": {
+      "title": "FeynmanSession",
+      "description": "User explanation exercise session",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 100 },
+        "groupId": { "type": "string", "maxLength": 128 },
+        "topic": { "type": "string", "maxLength": 150 },
+        "materialId": { "type": "string", "maxLength": 128 },
+        "mode": { "type": "string", "enum": ["text", "voice"] },
+        "userExplanation": { "type": "string", "maxLength": 10000 },
+        "strengths": { "type": "string", "maxLength": 2000 },
+        "missingConcepts": { "type": "string", "maxLength": 2000 },
+        "reviewAdvice": { "type": "string", "maxLength": 2000 },
+        "score": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "topic", "userExplanation"]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Logged focused study time",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "groupId": { "type": "string", "maxLength": 128 },
+        "durationMinutes": { "type": "number" },
+        "mode": { "type": "string", "maxLength": 50 },
+        "xpEarned": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "durationMinutes"]
+    },
+    "DailyMission": {
+      "title": "DailyMission",
+      "description": "User daily study goals",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 20 },
+        "historyCompleted": { "type": "number" },
+        "historyTarget": { "type": "number" },
+        "mathCompleted": { "type": "number" },
+        "mathTarget": { "type": "number" },
+        "studyMinutesCompleted": { "type": "number" },
+        "studyMinutesTarget": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "rewardClaimed": { "type": "boolean" }
+      },
+      "required": ["id", "userId", "date"]
+    },
+    "StudyRoom": {
+      "title": "StudyRoom",
+      "description": "Collaborative study room for squad with video/audio abstraction, shared questions, and timer",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "groupId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 100 },
+        "subjectId": { "type": "string", "maxLength": 50 },
+        "topic": { "type": "string", "maxLength": 150 },
+        "hostId": { "type": "string", "maxLength": 128 },
+        "hostName": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["waiting", "active", "ended"] },
+        "activeMode": { "type": "string", "maxLength": 50 },
+        "activeQuestionId": { "type": "string", "maxLength": 128 },
+        "activeQuestion": { "type": "object" },
+        "sessionStartTime": { "type": "string" },
+        "sessionDurationMinutes": { "type": "number" },
+        "isSessionRunning": { "type": "boolean" },
+        "participants": { "type": "object" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "groupId", "name", "hostId"]
+    },
+    "FriendQuestion": {
+      "title": "FriendQuestion",
+      "description": "Question sent to a specific friend or the squad",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "groupId": { "type": "string", "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 100 },
+        "senderAvatar": { "type": "string", "maxLength": 20 },
+        "targetUserId": { "type": "string", "maxLength": 128 },
+        "targetUserName": { "type": "string", "maxLength": 100 },
+        "questionText": { "type": "string", "maxLength": 2000 },
+        "subjectId": { "type": "string", "maxLength": 50 },
+        "topic": { "type": "string", "maxLength": 150 },
+        "sourceMaterialId": { "type": "string", "maxLength": 128 },
+        "answerText": { "type": "string", "maxLength": 3000 },
+        "answeredAt": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "answered", "reviewed"] },
+        "senderReaction": { "type": "string", "enum": ["correct", "partial", "wrong"] },
+        "aiFeedback": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "groupId", "senderId", "senderName", "questionText"]
+    },
+    "SquadMission": {
+      "title": "SquadMission",
+      "description": "Collaborative group-wide daily mission with member contributions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "groupId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 500 },
+        "targetCount": { "type": "number" },
+        "currentCount": { "type": "number" },
+        "rewardXp": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "contributors": { "type": "object" },
+        "date": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "groupId", "title", "targetCount"]
+    },
+    "VideoLesson": {
+      "title": "VideoLesson",
+      "description": "YouTube educational video attached to a course topic",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "youtubeUrl": { "type": "string", "maxLength": 500 },
+        "youtubeVideoId": { "type": "string", "maxLength": 50 },
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "thumbnailUrl": { "type": "string", "maxLength": 500 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "topicId": { "type": "string", "maxLength": 128 },
+        "topicTitle": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 100 },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "published": { "type": "boolean" }
+      },
+      "required": ["id", "youtubeUrl", "youtubeVideoId", "courseId", "topicId"]
+    },
+    "VideoProgress": {
+      "title": "VideoProgress",
+      "description": "User progress and completion tracking for video lessons",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "videoId": { "type": "string", "maxLength": 128 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "topicId": { "type": "string", "maxLength": 128 },
+        "startedAt": { "type": "string" },
+        "completedAt": { "type": "string" },
+        "completed": { "type": "boolean" }
+      },
+      "required": ["userId", "videoId", "courseId", "topicId", "completed"]
+    },
+    "FlowPost": {
+      "title": "FlowPost",
+      "description": "Squad Flow educational question post",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "authorAvatar": { "type": "string", "maxLength": 20 },
+        "type": { "type": "string", "enum": ["test", "problem", "true_false", "find_mistake", "ask", "question", "fact"] },
+        "subjectId": { "type": "string", "maxLength": 50 },
+        "subjectName": { "type": "string", "maxLength": 100 },
+        "topicId": { "type": "string", "maxLength": 100 },
+        "topicName": { "type": "string", "maxLength": 100 },
+        "questionText": { "type": "string", "maxLength": 2000 },
+        "options": { "type": "array" },
+        "correctAnswer": { "type": "string" },
+        "explanation": { "type": "string", "maxLength": 3000 },
+        "problemSolution": { "type": "string", "maxLength": 3000 },
+        "musicTrackId": { "type": "string", "maxLength": 128 },
+        "acceptedAnswerCommentId": { "type": "string", "maxLength": 128 },
+        "tags": { "type": "array" },
+        "visibility": { "type": "string", "enum": ["public", "squad", "private"] },
+        "squadId": { "type": "string", "maxLength": 128 },
+        "squadName": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "published", "pending", "hidden", "deleted"] },
+        "sourceType": { "type": "string", "enum": ["user_post", "question_bank"] },
+        "sourceQuestionId": { "type": "string", "maxLength": 128 },
+        "answerCount": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "optionCounts": { "type": "object" },
+        "likeCount": { "type": "number" },
+        "hardCount": { "type": "number" },
+        "saveCount": { "type": "number" },
+        "commentCount": { "type": "number" },
+        "reportCount": { "type": "number" }
+      },
+      "required": ["id", "authorId", "type", "questionText", "visibility"]
+    },
+    "FlowResponse": {
+      "title": "FlowResponse",
+      "description": "User answer response to a Flow question",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "postId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 100 },
+        "selectedAnswer": { "type": "string", "enum": ["A", "B", "C", "D"] },
+        "isCorrect": { "type": "boolean" },
+        "answeredAt": { "type": "string" },
+        "responseTimeMs": { "type": "number" }
+      },
+      "required": ["id", "postId", "userId", "selectedAnswer", "isCorrect"]
+    },
+    "FlowComment": {
+      "title": "FlowComment",
+      "description": "Comment and student explanation on Flow question",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "postId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "authorAvatar": { "type": "string", "maxLength": 20 },
+        "text": { "type": "string", "maxLength": 2000 },
+        "usefulCount": { "type": "number" },
+        "usefulUserIds": { "type": "array" },
+        "isAcceptedBestAnswer": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "deleted"] }
+      },
+      "required": ["id", "postId", "authorId", "text"]
+    },
+    "FlowMusicTrack": {
+      "title": "FlowMusicTrack",
+      "description": "Administrator-controlled audio track in SQUAD Sounds catalog",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 100 },
+        "artistLabel": { "type": "string", "maxLength": 100 },
+        "audioUrl": { "type": "string", "maxLength": 500 },
+        "duration": { "type": "number" },
+        "category": { "type": "string", "enum": ["Focus", "Lo-fi", "Dark Study", "Piano", "Cyber", "Calm", "No Music"] },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["id", "title", "artistLabel", "category", "isActive"]
+    },
+    "FlowSaved": {
+      "title": "FlowSaved",
+      "description": "User saved Flow post mapping",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "postId": { "type": "string", "maxLength": 128 },
+        "savedAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "postId"]
+    },
+    "FlowReport": {
+      "title": "FlowReport",
+      "description": "Content moderation report for Flow posts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "postId": { "type": "string", "maxLength": 128 },
+        "postQuestionSnippet": { "type": "string", "maxLength": 300 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "reportedByUserId": { "type": "string", "maxLength": 128 },
+        "reportedByUserName": { "type": "string", "maxLength": 100 },
+        "reason": { "type": "string", "enum": ["Қате ақпарат", "Спам", "Орынсыз контент", "Басқа"] },
+        "description": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "resolved", "dismissed"] }
+      },
+      "required": ["id", "postId", "reportedByUserId", "reason"]
+    },
+    "FlowQuestionStats": {
+      "title": "FlowQuestionStats",
+      "description": "Aggregated real performance stats for Flow questions",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "maxLength": 128 },
+        "answerCount": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "optionCounts": { "type": "object" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["postId", "answerCount", "correctCount"]
+    },
+    "FlowFollow": {
+      "title": "FlowFollow",
+      "description": "Follow relationship between student and creator",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "followerId": { "type": "string", "maxLength": 128 },
+        "followingId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "followerId", "followingId"]
+    },
+    "FlowChallenge": {
+      "title": "FlowChallenge",
+      "description": "Flow question challenge sent to friend",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "postId": { "type": "string", "maxLength": 128 },
+        "fromUserId": { "type": "string", "maxLength": 128 },
+        "fromUserName": { "type": "string", "maxLength": 100 },
+        "toUserId": { "type": "string", "maxLength": 128 },
+        "toUserName": { "type": "string", "maxLength": 100 },
+        "message": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "solved", "dismissed"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "postId", "fromUserId", "toUserId"]
+    },
+    "FlowUserTopicStats": {
+      "title": "FlowUserTopicStats",
+      "description": "Student learning statistics per topic for personalized recommendation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "subjectId": { "type": "string", "maxLength": 50 },
+        "topicId": { "type": "string", "maxLength": 100 },
+        "topicName": { "type": "string", "maxLength": 100 },
+        "attempts": { "type": "number" },
+        "correct": { "type": "number" },
+        "wrong": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "averageResponseTimeMs": { "type": "number" },
+        "lastSeenAt": { "type": "string" },
+        "lastAnsweredAt": { "type": "string" },
+        "savedCount": { "type": "number" },
+        "usefulCount": { "type": "number" },
+        "recentCorrect": { "type": "number" },
+        "recentWrong": { "type": "number" }
+      },
+      "required": ["id", "userId", "subjectId", "topicId", "attempts", "correct", "wrong"]
+    },
+    "FlowUserPreferences": {
+      "title": "FlowUserPreferences",
+      "description": "Student feed preferences, hidden creators and less preferred topics",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "hiddenAuthorIds": { "type": "array" },
+        "lessPreferredTopics": { "type": "array" },
+        "seenPostIds": { "type": "array" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId"]
+    },
+    "Username": {
+      "title": "Username",
+      "description": "Unique username registry reservation mapping",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "maxLength": 30 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["username", "userId"]
+    },
+    "LearningEvent": {
+      "title": "LearningEvent",
+      "description": "Standardized canonical learning event representing an individual learning interaction",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "questionId": { "type": "string", "maxLength": 128 },
+        "subjectId": { "type": "string", "maxLength": 50 },
+        "sectionId": { "type": "string", "maxLength": 50 },
+        "topicId": { "type": "string", "maxLength": 100 },
+        "skillIds": { "type": "array" },
+        "eventType": { "type": "string", "enum": ["question_answer", "explanation", "recall", "peer_teaching", "mistake_review"] },
+        "source": { "type": "string", "enum": ["quiz", "history", "math_literacy", "course", "mock_unt", "flow", "mistake_bank", "battle", "challenge", "feynman"] },
+        "correct": { "type": "boolean" },
+        "selectedAnswer": { "type": "string", "maxLength": 50 },
+        "correctAnswer": { "type": "string", "maxLength": 50 },
+        "responseTimeMs": { "type": "number" },
+        "hintUsed": { "type": "boolean" },
+        "attemptNumber": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "metadata": { "type": "object" }
+      },
+      "required": ["id", "userId", "subjectId", "eventType", "source"]
+    }
+  },
+  "firestore": {
+    "/learningEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/LearningEvent" },
+      "description": "Append-only individual learning history events for students"
+    },
+    "/usernames/{username}": {
+      "schema": { "$ref": "#/entities/Username" },
+      "description": "Unique username registry mapping for student profiles"
+    },
+    "/flowUserTopicStats/{statId}": {
+      "schema": { "$ref": "#/entities/FlowUserTopicStats" },
+      "description": "Student topic-level performance data for learning profile"
+    },
+    "/flowUserPreferences/{userId}": {
+      "schema": { "$ref": "#/entities/FlowUserPreferences" },
+      "description": "Student personalized negative signals and hidden creators"
+    },
+    "/flowMusicTracks/{trackId}": {
+      "schema": { "$ref": "#/entities/FlowMusicTrack" },
+      "description": "Administrator-controlled audio tracks catalog for SQUAD Sounds"
+    },
+    "/flowFollows/{followId}": {
+      "schema": { "$ref": "#/entities/FlowFollow" },
+      "description": "User follow relationships in SQUAD Flow"
+    },
+    "/flowChallenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/FlowChallenge" },
+      "description": "Question challenge invitations sent to friends"
+    },
+    "/flowQuestionStats/{postId}": {
+      "schema": { "$ref": "#/entities/FlowQuestionStats" },
+      "description": "Aggregated real response statistics for questions in Flow"
+    },
+    "/flowPosts/{postId}": {
+      "schema": { "$ref": "#/entities/FlowPost" },
+      "description": "Squad Flow educational questions feed"
+    },
+    "/flowResponses/{responseId}": {
+      "schema": { "$ref": "#/entities/FlowResponse" },
+      "description": "Student responses to Flow questions"
+    },
+    "/flowComments/{commentId}": {
+      "schema": { "$ref": "#/entities/FlowComment" },
+      "description": "Comments and explanations on Flow posts"
+    },
+    "/flowSaved/{savedId}": {
+      "schema": { "$ref": "#/entities/FlowSaved" },
+      "description": "Bookmarked Flow posts by user"
+    },
+    "/flowReports/{reportId}": {
+      "schema": { "$ref": "#/entities/FlowReport" },
+      "description": "Moderation reports for Flow posts"
+    },
+    "/videoLessons/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoLesson" },
+      "description": "Collection of educational YouTube video lessons mapped to course topics"
+    },
+    "/videoProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/VideoProgress" },
+      "description": "Tracking user progress and completions for video lessons"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profile and cumulative statistics"
+    },
+    "/groups/{groupId}": {
+      "schema": { "$ref": "#/entities/Group" },
+      "description": "Private study group document"
+    },
+    "/groups/{groupId}/studyRooms/{roomId}": {
+      "schema": { "$ref": "#/entities/StudyRoom" },
+      "description": "Study room for group members"
+    },
+    "/groups/{groupId}/friendQuestions/{questionId}": {
+      "schema": { "$ref": "#/entities/FriendQuestion" },
+      "description": "Direct question exchange between friends"
+    },
+    "/groups/{groupId}/squadMissions/{missionId}": {
+      "schema": { "$ref": "#/entities/SquadMission" },
+      "description": "Collaborative squad daily mission"
+    },
+    "/groups/{groupId}/members/{userId}": {
+      "schema": { "$ref": "#/entities/GroupMember" },
+      "description": "Group member profile with presence and stats"
+    },
+    "/groups/{groupId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Group chat message"
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Legacy question bank collection (read-compatible)"
+    },
+    "/questionBank/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Canonical unified question bank collection"
+    },
+    "/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/Material" },
+      "description": "Study summaries and reference notes"
+    },
+    "/users/{userId}/mistakes/{mistakeId}": {
+      "schema": { "$ref": "#/entities/Mistake" },
+      "description": "User specific mistake log"
+    },
+    "/feynmanSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/FeynmanSession" },
+      "description": "Feynman explanation analysis sessions"
+    },
+    "/studySessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySession" },
+      "description": "Recorded pomodoro study session log"
+    },
+    "/users/{userId}/dailyMissions/{missionId}": {
+      "schema": { "$ref": "#/entities/DailyMission" },
+      "description": "Daily goals tracking per user"
+    },
+    "/storyProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/UserStoryProgress" },
+      "description": "Private per-user story learning progress tracking current chapter, completed nodes and checkpoint states"
+    }
+  }
+}

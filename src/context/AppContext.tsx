@@ -1,0 +1,1374 @@
+import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
+import confetti from 'canvas-confetti';
+import {
+  User as FirebaseUser,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  sendPasswordResetEmail
+} from 'firebase/auth';
+import {
+  doc,
+  getDoc,
+  setDoc,
+  updateDoc,
+  collection,
+  onSnapshot,
+  query,
+  where,
+  getDocs,
+  deleteDoc,
+  increment
+} from 'firebase/firestore';
+
+import { auth, db, googleProvider, handleFirestoreError, OperationType } from '../lib/firebase';
+import {
+  Question,
+  SquadGroup,
+  SquadMember,
+  Achievement,
+  DailyMission,
+  ChatMessage,
+  FriendChallenge,
+  MistakeRecord,
+  StudySessionLog,
+  FriendStatus,
+  Material,
+  FeynmanSession
+} from '../types';
+import { historyQuestions } from '../data/historyQuestions';
+import { mathQuestions } from '../data/mathQuestions';
+import { initialAchievements } from '../data/initialState';
+import { initialMaterials } from '../data/initialMaterials';
+import {
+  getAllQuestionsAsQuizFormat,
+  saveCanonicalQuestion,
+  deleteCanonicalQuestion
+} from '../services/questionRepository';
+import { normalizeLegacyQuestion } from '../types/canonicalQuestion';
+import { recordQuestionAttempt, recordMistakeReview } from '../services/learningEventService';
+import { LearningEventSource } from '../types/learningEvent';
+
+interface XpNotification {
+  id: string;
+  amount: number;
+  message: string;
+}
+
+interface AppContextType {
+  // Auth state
+  firebaseUser: FirebaseUser | null;
+  authLoading: boolean;
+  currentUser: SquadMember;
+  isAuthenticated: boolean;
+
+  // Group state
+  currentGroup: SquadGroup;
+  group: SquadGroup; // alias for compatibility
+  myGroups: SquadGroup[];
+  friends: SquadMember[]; // members in current group excluding me
+  allMembers: SquadMember[]; // all members in current group
+
+  // Data collections
+  questions: Question[];
+  materials: Material[];
+  mistakes: MistakeRecord[];
+  achievements: Achievement[];
+  dailyMission: DailyMission;
+  chatMessages: ChatMessage[];
+  challenges: FriendChallenge[];
+  studyLogs: StudySessionLog[];
+  feynmanSessions: FeynmanSession[];
+
+  // Navigation & UI state
+  activeTab: string;
+  setActiveTab: (tab: string) => void;
+  selectedSubject: 'history' | 'math' | null;
+  setSelectedSubject: (sub: 'history' | 'math' | null) => void;
+  xpNotifications: XpNotification[];
+
+  // Auth & Profile Actions
+  loginWithEmail: (email: string, pass: string) => Promise<void>;
+  registerWithEmail: (email: string, pass: string, name: string, avatar: string, inviteCode?: string) => Promise<void>;
+  loginWithGoogle: () => Promise<void>;
+  resetPassword: (email: string) => Promise<void>;
+  logout: () => Promise<void>;
+  updateMyProfile: (data: Partial<SquadMember>) => Promise<void>;
+  updateMyStatus: (status: FriendStatus, statusText?: string) => Promise<void>;
+
+  // Group Actions
+  createGroup: (name: string, inviteCode?: string, daysUntilUbt?: number) => Promise<string>;
+  joinGroupByCode: (inviteCode: string) => Promise<boolean>;
+  leaveCurrentGroup: () => Promise<void>;
+  updateGroupSettings: (settingsOrName: { name?: string; daysUntilUbt?: number; inviteCode?: string } | string, daysUntilUbt?: number) => Promise<void>;
+  regenerateInviteCode: () => Promise<string>;
+
+  // Learning Actions
+  answerQuestion: (
+    questionId: string,
+    optionId: string,
+    timeSpentSeconds: number,
+    currentQuestionObj?: Question,
+    sourceOverride?: LearningEventSource
+  ) => { isCorrect: boolean; xpGained: number; explanation: string };
+  addQuestion: (question: Omit<Question, 'id' | 'comments'>) => Promise<void>;
+  deleteQuestion: (questionId: string) => Promise<void>;
+  addQuestionComment: (questionId: string, text: string) => Promise<void>;
+  resolveMistake: (mistakeId: string) => Promise<void>;
+  deleteMistake: (mistakeId: string) => Promise<void>;
+
+  // Material Actions
+  addMaterial: (material: Omit<Material, 'id' | 'createdAt' | 'createdBy' | 'creatorName'>) => Promise<void>;
+  deleteMaterial: (materialId: string) => Promise<void>;
+
+  // Feynman & Study Actions
+  saveFeynmanSession: (session: Omit<FeynmanSession, 'id' | 'createdAt' | 'userId' | 'userName'>) => Promise<void>;
+  logStudySession: (durationMinutes: number, mode: '25/5' | '50/10' | 'custom') => Promise<void>;
+  recordStudySession: (durationMinutes: number) => Promise<void>;
+
+  // Social & Chat Actions
+  sendChatMessage: (text: string, replyToId?: string, replyToText?: string) => Promise<void>;
+  deleteChatMessage: (messageId: string) => Promise<void>;
+  sendQuestionToFriend: (questionId: string, toFriendId: string, note: string) => Promise<void>;
+  resolveChallenge: (challengeId: string) => Promise<void>;
+
+  // Rewards & Celebration
+  triggerCelebration: () => void;
+  addXpNotification: (amount: number, message: string) => void;
+  completeDailyMission: () => Promise<void>;
+}
+
+const AppContext = createContext<AppContextType | undefined>(undefined);
+
+const DEFAULT_GROUP: SquadGroup = {
+  id: 'group-koktuma',
+  name: 'ҰБТ SQUAD — Көктұма',
+  subtitle: 'Бірге дайындал. Бірге өс. Бірге ҰБТ-дан өт.',
+  inviteCode: 'KOKTUMA-26',
+  ownerId: 'system',
+  daysUntilUbt: 120,
+  targetXp: 100000,
+  currentXp: 42350,
+  createdAt: '2026-09-01'
+};
+
+const DEFAULT_USER: SquadMember = {
+  id: 'guest',
+  name: 'Студент',
+  avatar: '🐺',
+  status: 'online',
+  statusText: 'ҰБТ-ға дайындалып жатырмын',
+  xp: 0,
+  weeklyXp: 0,
+  streak: 1,
+  questionsToday: 0,
+  targetToday: 30,
+  totalQuestions: 0,
+  correctQuestions: 0,
+  accuracy: 0,
+  studyMinutes: 0,
+  strongestSubject: 'Қазақстан тарихы',
+  weakestSubject: 'Математикалық сауаттылық',
+  isCurrentUser: true,
+  role: 'member'
+};
+
+const DEFAULT_MISSION: DailyMission = {
+  id: 'mission-today',
+  date: new Date().toISOString().split('T')[0],
+  title: 'Бүгінгі ҰБТ мақсаты',
+  historyTarget: 20,
+  historyCompleted: 0,
+  mathTarget: 15,
+  mathCompleted: 0,
+  studyMinutesTarget: 30,
+  studyMinutesCompleted: 0,
+  rewardXp: 300,
+  completed: false
+};
+
+export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+  const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+
+  // User and Group state
+  const [currentUser, setCurrentUser] = useState<SquadMember>(DEFAULT_USER);
+  const [currentGroup, setCurrentGroup] = useState<SquadGroup>(DEFAULT_GROUP);
+  const [myGroups, setMyGroups] = useState<SquadGroup[]>([DEFAULT_GROUP]);
+  const [allMembers, setAllMembers] = useState<SquadMember[]>([]);
+
+  // Core Data
+  const [questions, setQuestions] = useState<Question[]>([...historyQuestions, ...mathQuestions]);
+  const [materials, setMaterials] = useState<Material[]>(initialMaterials);
+  const [mistakes, setMistakes] = useState<MistakeRecord[]>([]);
+  const [achievements, setAchievements] = useState<Achievement[]>(initialAchievements);
+  const [dailyMission, setDailyMission] = useState<DailyMission>(DEFAULT_MISSION);
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
+  const [challenges, setChallenges] = useState<FriendChallenge[]>([]);
+  const [studyLogs, setStudyLogs] = useState<StudySessionLog[]>([]);
+  const [feynmanSessions, setFeynmanSessions] = useState<FeynmanSession[]>([]);
+
+  // Navigation & UI
+  const [activeTab, setActiveTab] = useState<string>('dashboard');
+  const [selectedSubject, setSelectedSubject] = useState<'history' | 'math' | null>(null);
+  const [xpNotifications, setXpNotifications] = useState<XpNotification[]>([]);
+
+  const addXpNotification = useCallback((amount: number, message: string) => {
+    const id = Date.now().toString() + Math.random();
+    setXpNotifications((prev) => [...prev, { id, amount, message }]);
+    setTimeout(() => {
+      setXpNotifications((prev) => prev.filter((n) => n.id !== id));
+    }, 3500);
+  }, []);
+
+  const triggerCelebration = useCallback(() => {
+    try {
+      confetti({
+        particleCount: 75,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    } catch (e) {
+      console.log('Confetti effect skipped', e);
+    }
+  }, []);
+
+  // 1. Firebase Auth listener & initial profile
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      setFirebaseUser(user);
+      if (user) {
+        try {
+          const userDocRef = doc(db, 'users', user.uid);
+          const userDocSnap = await getDoc(userDocRef);
+
+          let userProfile: SquadMember;
+
+          if (userDocSnap.exists()) {
+            const data = userDocSnap.data();
+            const isFounder = user.email === 'dalelhanali517@gmail.com' || user.uid === 'founder_ali' || (data.isVerified && data.verificationType === 'founder');
+
+            userProfile = {
+              id: user.uid,
+              name: data.displayName || data.name || user.displayName || 'Сквад мүшесі',
+              avatar: data.avatar || '🐺',
+              email: user.email || '',
+              username: data.username || (isFounder ? 'ali' : (data.displayName || user.displayName || 'user').toLowerCase().replace(/[^a-z0-9_]/g, '')),
+              bio: data.bio || data.statusText || (isFounder ? 'ҰБТ SQUAD негізін қалаушы 👑' : 'ҰБТ-ға бірге дайындалайық ⚡'),
+              selectedSubjects: data.selectedSubjects || ['Математикалық сауаттылық', 'Қазақстан тарихы'],
+              isVerified: isFounder ? true : (data.isVerified || false),
+              verificationType: isFounder ? 'founder' : (data.verificationType || undefined),
+              verifiedAt: isFounder ? (data.verifiedAt || '2026-01-01T00:00:00Z') : data.verifiedAt,
+              verifiedBy: isFounder ? 'System' : data.verifiedBy,
+              creatorReputation: data.creatorReputation || 0,
+              status: 'online',
+              statusText: data.statusText || 'Оқуға дайын',
+              xp: data.xp || 0,
+              weeklyXp: data.weeklyXp || 0,
+              streak: data.streak || 1,
+              questionsToday: data.questionsToday || 0,
+              targetToday: data.targetToday || 30,
+              totalQuestions: data.totalQuestions || 0,
+              correctQuestions: data.correctQuestions || 0,
+              accuracy: data.accuracy || 0,
+              studyMinutes: data.studyMinutes || 0,
+              strongestSubject: data.strongestSubject || 'Қазақстан тарихы',
+              weakestSubject: data.weakestSubject || 'Математикалық сауаттылық',
+              isCurrentUser: true,
+              role: data.role || (isFounder ? 'owner' : 'member'),
+              isAdmin: isFounder || data.isAdmin || false
+            };
+            setCurrentUser(userProfile);
+
+            // Ensure founder verification is stored in DB for founder account
+            if (isFounder && (!data.isVerified || data.verificationType !== 'founder' || !data.username)) {
+              await updateDoc(userDocRef, {
+                isVerified: true,
+                verificationType: 'founder',
+                username: data.username || 'ali',
+                verifiedAt: data.verifiedAt || new Date().toISOString(),
+                verifiedBy: 'System'
+              }).catch(() => {});
+            }
+
+            // Update presence to online
+            await updateDoc(userDocRef, {
+              status: 'online',
+              lastSeen: new Date().toISOString()
+            }).catch(() => {});
+
+            // Check if user has a stored currentGroupId in Firestore
+            if (data.currentGroupId) {
+              const grpDoc = await getDoc(doc(db, 'groups', data.currentGroupId)).catch(() => null);
+              if (grpDoc && grpDoc.exists()) {
+                const grpData = { id: grpDoc.id, ...(grpDoc.data() as Omit<SquadGroup, 'id'>) };
+                setCurrentGroup(grpData);
+                localStorage.setItem('ubt_current_group_id', grpData.id);
+              }
+            }
+          } else {
+            // Create user profile doc
+            userProfile = {
+              id: user.uid,
+              name: user.displayName || user.email?.split('@')[0] || 'Сквад мүшесі',
+              avatar: '🐺',
+              email: user.email || '',
+              status: 'online',
+              statusText: 'Жаңа сквад мүшесі',
+              xp: 150,
+              weeklyXp: 150,
+              streak: 1,
+              questionsToday: 0,
+              targetToday: 30,
+              totalQuestions: 0,
+              correctQuestions: 0,
+              accuracy: 0,
+              studyMinutes: 0,
+              strongestSubject: 'Қазақстан тарихы',
+              weakestSubject: 'Математикалық сауаттылық',
+              isCurrentUser: true,
+              role: 'member'
+            };
+            await setDoc(userDocRef, {
+              ...userProfile,
+              createdAt: new Date().toISOString()
+            });
+            setCurrentUser(userProfile);
+          }
+
+          // Check for pending invite code in URL or localStorage
+          const urlParams = new URLSearchParams(window.location.search);
+          const urlCode = urlParams.get('join') || urlParams.get('code');
+          const pendingCode = urlCode || localStorage.getItem('ubt_pending_invite_code');
+
+          if (pendingCode) {
+            const cleanCode = pendingCode.trim().toUpperCase();
+            localStorage.removeItem('ubt_pending_invite_code');
+            if (urlCode) {
+              window.history.replaceState({}, document.title, window.location.pathname);
+            }
+            setTimeout(() => {
+              joinGroupByCode(cleanCode);
+            }, 300);
+          } else if (!userDocSnap.data()?.currentGroupId) {
+            // Check localStorage for saved current group
+            const savedGroupId = localStorage.getItem('ubt_current_group_id');
+            if (savedGroupId && savedGroupId !== DEFAULT_GROUP.id) {
+              const grpDoc = await getDoc(doc(db, 'groups', savedGroupId)).catch(() => null);
+              if (grpDoc && grpDoc.exists()) {
+                const grpData = { id: grpDoc.id, ...(grpDoc.data() as Omit<SquadGroup, 'id'>) };
+                setCurrentGroup(grpData);
+              }
+            }
+          }
+
+          // Fetch all groups user owns to populate myGroups
+          try {
+            const ownerQuery = query(collection(db, 'groups'), where('ownerId', '==', user.uid));
+            const ownerDocs = await getDocs(ownerQuery);
+            const userGroups: SquadGroup[] = [];
+            ownerDocs.forEach((d) => {
+              userGroups.push({ id: d.id, ...(d.data() as Omit<SquadGroup, 'id'>) });
+            });
+            if (userGroups.length > 0) {
+              setMyGroups((prev) => {
+                const combined = [...userGroups];
+                prev.forEach((p) => {
+                  if (!combined.some((c) => c.id === p.id)) combined.push(p);
+                });
+                return combined;
+              });
+            }
+          } catch (e) {}
+
+        } catch (err) {
+          console.error('Error fetching user profile:', err);
+        }
+      } else {
+        try {
+          localStorage.removeItem('ubt_telegram_user');
+        } catch {}
+        setCurrentUser(DEFAULT_USER);
+      }
+      setAuthLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  // Real-time listener for currentGroup document changes (XP, name, target, etc.)
+  useEffect(() => {
+    if (!currentGroup?.id) return;
+
+    const unsubscribe = onSnapshot(
+      doc(db, 'groups', currentGroup.id),
+      (docSnap) => {
+        if (docSnap.exists()) {
+          const groupData = { id: docSnap.id, ...(docSnap.data() as Omit<SquadGroup, 'id'>) };
+          setCurrentGroup(groupData);
+        }
+      },
+      (error) => {
+        console.warn('Group listener note:', error.message);
+      }
+    );
+
+    return () => unsubscribe();
+  }, [currentGroup?.id]);
+
+  // 2. Presence heartbeat & clean up
+  useEffect(() => {
+    if (!firebaseUser) return;
+
+    const interval = setInterval(async () => {
+      const nowIso = new Date().toISOString();
+      try {
+        await updateDoc(doc(db, 'users', firebaseUser.uid), {
+          lastSeen: nowIso,
+          status: 'online'
+        });
+        if (currentGroup?.id) {
+          await updateDoc(doc(db, 'groups', currentGroup.id, 'members', firebaseUser.uid), {
+            lastSeen: nowIso,
+            status: 'online'
+          }).catch(() => {});
+        }
+      } catch (err) {
+        // silent heartbeat fail
+      }
+    }, 25000);
+
+    const handleBeforeUnload = () => {
+      try {
+        updateDoc(doc(db, 'users', firebaseUser.uid), {
+          status: 'offline',
+          lastSeen: new Date().toISOString()
+        });
+        if (currentGroup?.id) {
+          updateDoc(doc(db, 'groups', currentGroup.id, 'members', firebaseUser.uid), {
+            status: 'offline',
+            lastSeen: new Date().toISOString()
+          });
+        }
+      } catch (e) {}
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    };
+  }, [firebaseUser, currentGroup?.id]);
+
+  // 3. Real-time Group Members & Accurate Real Presence
+  useEffect(() => {
+    if (!currentGroup?.id) return;
+
+    const membersRef = collection(db, 'groups', currentGroup.id, 'members');
+    const unsubscribe = onSnapshot(
+      membersRef,
+      (snapshot) => {
+        if (!snapshot.empty) {
+          const membersList: SquadMember[] = [];
+          snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            const lastSeenMs = data.lastSeen ? new Date(data.lastSeen).getTime() : 0;
+            const isRecentlyActive = docSnap.id === firebaseUser?.uid || (Date.now() - lastSeenMs < 3 * 60 * 1000);
+            const liveStatus: FriendStatus = (data.status === 'offline' || !isRecentlyActive) ? 'offline' : (data.status as FriendStatus || 'online');
+
+            membersList.push({
+              id: docSnap.id,
+              name: data.displayName || data.name || 'Студент',
+              avatar: data.avatar || '🐺',
+              status: liveStatus,
+              statusText: data.statusText || '',
+              xp: data.xp || 0,
+              weeklyXp: data.weeklyXp || 0,
+              streak: data.streak || 1,
+              questionsToday: data.questionsToday || 0,
+              targetToday: data.targetToday || 30,
+              totalQuestions: data.totalQuestions || 0,
+              correctQuestions: data.correctQuestions || 0,
+              accuracy: data.accuracy || 0,
+              studyMinutes: data.studyMinutes || 0,
+              strongestSubject: data.strongestSubject || 'Қазақстан тарихы',
+              weakestSubject: data.weakestSubject || 'Математикалық сауаттылық',
+              role: data.role || 'member',
+              lastSeen: data.lastSeen
+            });
+          });
+          setAllMembers(membersList);
+        } else {
+          // If no members in subcollection yet, use current user
+          setAllMembers(firebaseUser ? [currentUser] : []);
+        }
+      },
+      (error) => {
+        console.warn('Group members listener note:', error.message);
+      }
+    );
+
+    return () => unsubscribe();
+  }, [currentGroup?.id, firebaseUser?.uid]);
+
+  // 4. Real-time Chat Messages Listener
+  useEffect(() => {
+    if (!currentGroup?.id) return;
+
+    const messagesRef = collection(db, 'groups', currentGroup.id, 'messages');
+    const unsubscribe = onSnapshot(
+      messagesRef,
+      (snapshot) => {
+        const msgs: ChatMessage[] = [];
+        snapshot.forEach((docSnap) => {
+          const d = docSnap.data();
+          msgs.push({
+            id: docSnap.id,
+            groupId: currentGroup.id,
+            senderId: d.senderId,
+            senderName: d.senderName,
+            senderAvatar: d.senderAvatar,
+            text: d.text,
+            timestamp: d.timestamp || 'Жаңа ғана',
+            replyToId: d.replyToId,
+            replyToText: d.replyToText
+          });
+        });
+        // Sort chronologically
+        msgs.sort((a, b) => a.timestamp.localeCompare(b.timestamp));
+        setChatMessages(msgs);
+      },
+      (error) => {
+        console.warn('Chat listener note:', error.message);
+      }
+    );
+
+    return () => unsubscribe();
+  }, [currentGroup?.id]);
+
+  // 5. Unified Questions loader via questionRepository (deduplicated canonical + legacy)
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadUnified() {
+      try {
+        const unifiedQuizQuestions = await getAllQuestionsAsQuizFormat();
+        if (isMounted && unifiedQuizQuestions.length > 0) {
+          setQuestions(unifiedQuizQuestions);
+        }
+      } catch (err) {
+        console.warn('Unified questions load note:', err);
+      }
+    }
+
+    loadUnified();
+
+    // Listen to changes in legacy collection for real-time legacy sync
+    const questionsRef = collection(db, 'questions');
+    const unsubscribe = onSnapshot(
+      questionsRef,
+      () => {
+        loadUnified();
+      },
+      (error) => {
+        console.warn('Questions listener note:', error.message);
+      }
+    );
+
+    return () => {
+      isMounted = false;
+      unsubscribe();
+    };
+  }, [firebaseUser]);
+
+  // 6. User Mistakes listener
+  useEffect(() => {
+    if (!firebaseUser) {
+      setMistakes([]);
+      return;
+    }
+
+    const mistakesRef = collection(db, 'users', firebaseUser.uid, 'mistakes');
+    const unsubscribe = onSnapshot(
+      mistakesRef,
+      (snapshot) => {
+        const list: MistakeRecord[] = [];
+        snapshot.forEach((docSnap) => {
+          list.push({
+            id: docSnap.id,
+            ...(docSnap.data() as Omit<MistakeRecord, 'id'>)
+          });
+        });
+        setMistakes(list);
+      },
+      (error) => {
+        console.warn('Mistakes listener note:', error.message);
+      }
+    );
+
+    return () => unsubscribe();
+  }, [firebaseUser]);
+
+  // 7. Materials listener
+  useEffect(() => {
+    const materialsRef = collection(db, 'materials');
+    const unsubscribe = onSnapshot(
+      materialsRef,
+      (snapshot) => {
+        if (!snapshot.empty) {
+          const list: Material[] = [];
+          snapshot.forEach((docSnap) => {
+            list.push({
+              id: docSnap.id,
+              ...(docSnap.data() as Omit<Material, 'id'>)
+            });
+          });
+          setMaterials(list);
+        } else {
+          setMaterials(initialMaterials);
+        }
+      },
+      (error) => {
+        console.warn('Materials listener note:', error.message);
+      }
+    );
+
+    return () => unsubscribe();
+  }, []);
+
+  // 8. Feynman Sessions listener
+  useEffect(() => {
+    if (!firebaseUser) {
+      setFeynmanSessions([]);
+      return;
+    }
+
+    const q = query(collection(db, 'feynmanSessions'), where('userId', '==', firebaseUser.uid));
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        const list: FeynmanSession[] = [];
+        snapshot.forEach((docSnap) => {
+          list.push({
+            id: docSnap.id,
+            ...(docSnap.data() as Omit<FeynmanSession, 'id'>)
+          });
+        });
+        setFeynmanSessions(list);
+      },
+      (error) => {
+        console.warn('Feynman sessions listener note:', error.message);
+      }
+    );
+
+    return () => unsubscribe();
+  }, [firebaseUser]);
+
+  // Auth Functions
+  const loginWithEmail = async (email: string, pass: string) => {
+    await signInWithEmailAndPassword(auth, email.trim(), pass);
+    addXpNotification(20, 'Штабқа қош келдіңіз! 🔥');
+  };
+
+  const registerWithEmail = async (
+    email: string,
+    pass: string,
+    name: string,
+    avatar: string,
+    inviteCode?: string
+  ) => {
+    const cred = await createUserWithEmailAndPassword(auth, email.trim(), pass);
+    const uid = cred.user.uid;
+
+    const newProfile: SquadMember = {
+      id: uid,
+      name: name.trim() || 'Сквад мүшесі',
+      avatar: avatar || '🐺',
+      email: email.trim(),
+      status: 'online',
+      statusText: 'ҰБТ-ға дайындыққа кірісті',
+      xp: 200,
+      weeklyXp: 200,
+      streak: 1,
+      questionsToday: 0,
+      targetToday: 30,
+      totalQuestions: 0,
+      correctQuestions: 0,
+      accuracy: 0,
+      studyMinutes: 0,
+      strongestSubject: 'Қазақстан тарихы',
+      weakestSubject: 'Математикалық сауаттылық',
+      isCurrentUser: true,
+      role: 'member'
+    };
+
+    await setDoc(doc(db, 'users', uid), {
+      ...newProfile,
+      createdAt: new Date().toISOString()
+    });
+
+    setCurrentUser(newProfile);
+
+    // If invite code provided, join that group
+    if (inviteCode) {
+      await joinGroupByCode(inviteCode);
+    } else {
+      // Add to default squad
+      await setDoc(doc(db, 'groups', currentGroup.id, 'members', uid), {
+        ...newProfile,
+        joinedAt: new Date().toISOString()
+      });
+    }
+
+    addXpNotification(200, 'Тіркелу құтты болсын! +200 XP сыйлық!');
+    triggerCelebration();
+  };
+
+  const loginWithGoogle = async () => {
+    const cred = await signInWithPopup(auth, googleProvider);
+    const user = cred.user;
+    const userDoc = await getDoc(doc(db, 'users', user.uid));
+    if (!userDoc.exists()) {
+      const newProfile: SquadMember = {
+        id: user.uid,
+        name: user.displayName || 'Сквад мүшесі',
+        avatar: '⚡',
+        email: user.email || '',
+        status: 'online',
+        statusText: 'ҰБТ-ға дайындыққа кірісті',
+        xp: 200,
+        weeklyXp: 200,
+        streak: 1,
+        questionsToday: 0,
+        targetToday: 30,
+        totalQuestions: 0,
+        correctQuestions: 0,
+        accuracy: 0,
+        studyMinutes: 0,
+        strongestSubject: 'Қазақстан тарихы',
+        weakestSubject: 'Математикалық сауаттылық',
+        isCurrentUser: true,
+        role: 'member'
+      };
+      await setDoc(doc(db, 'users', user.uid), {
+        ...newProfile,
+        createdAt: new Date().toISOString()
+      });
+      setCurrentUser(newProfile);
+    }
+    addXpNotification(50, 'Google арқылы сәтті кірдіңіз!');
+  };
+
+  const resetPassword = async (email: string) => {
+    await sendPasswordResetEmail(auth, email.trim());
+  };
+
+  const logout = async () => {
+    try {
+      localStorage.removeItem('ubt_telegram_user');
+    } catch {}
+    if (firebaseUser) {
+      try {
+        await updateDoc(doc(db, 'users', firebaseUser.uid), {
+          status: 'offline',
+          lastSeen: new Date().toISOString()
+        });
+      } catch (e) {}
+    }
+    await signOut(auth);
+    setCurrentUser(DEFAULT_USER);
+  };
+
+  const updateMyProfile = async (data: Partial<SquadMember>) => {
+    if (!firebaseUser) return;
+    try {
+      await updateDoc(doc(db, 'users', firebaseUser.uid), data);
+      setCurrentUser((prev) => ({ ...prev, ...data }));
+      // Also update in current group members
+      if (currentGroup?.id) {
+        await setDoc(doc(db, 'groups', currentGroup.id, 'members', firebaseUser.uid), data, { merge: true });
+      }
+      addXpNotification(10, 'Профиль жаңартылды!');
+    } catch (err) {
+      handleFirestoreError(err, OperationType.UPDATE, `users/${firebaseUser.uid}`);
+    }
+  };
+
+  const updateMyStatus = async (status: FriendStatus, statusText?: string) => {
+    if (!firebaseUser) return;
+    const updates: Partial<SquadMember> = {
+      status,
+      statusText: statusText || (status === 'online' ? 'Онлайн' : status === 'studying' ? 'Оқып жатыр' : status === 'resting' ? 'Демалып жатыр' : 'Offline')
+    };
+    setCurrentUser((prev) => ({ ...prev, ...updates }));
+    try {
+      await updateDoc(doc(db, 'users', firebaseUser.uid), updates);
+      if (currentGroup?.id) {
+        await updateDoc(doc(db, 'groups', currentGroup.id, 'members', firebaseUser.uid), updates).catch(() => {});
+      }
+    } catch (e) {}
+  };
+
+  // Group Management
+  const createGroup = async (name: string, inviteCode?: string, daysUntilUbt: number = 120): Promise<string> => {
+    if (!firebaseUser) throw new Error('Алдымен жүйеге кіріңіз');
+
+    const groupId = `group-${Date.now()}`;
+    const code = inviteCode ? inviteCode.trim().toUpperCase() : `SQUAD-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    const newGroup: SquadGroup = {
+      id: groupId,
+      name: name.trim(),
+      subtitle: 'Біздің жеке оқу ортамыз',
+      inviteCode: code,
+      ownerId: firebaseUser.uid,
+      ownerName: currentUser.name,
+      daysUntilUbt,
+      targetXp: 100000,
+      currentXp: currentUser.xp,
+      createdAt: new Date().toISOString()
+    };
+
+    try {
+      await setDoc(doc(db, 'groups', groupId), newGroup);
+
+      // Add creator as owner member
+      await setDoc(doc(db, 'groups', groupId, 'members', firebaseUser.uid), {
+        ...currentUser,
+        role: 'owner',
+        joinedAt: new Date().toISOString()
+      });
+
+      setCurrentGroup(newGroup);
+      localStorage.setItem('ubt_current_group_id', groupId);
+      await updateDoc(doc(db, 'users', firebaseUser.uid), { currentGroupId: groupId }).catch(() => {});
+      setMyGroups((prev) => [newGroup, ...prev.filter((g) => g.id !== groupId)]);
+      addXpNotification(100, `«${newGroup.name}» сквады құрылды! Код: ${code}`);
+      triggerCelebration();
+      return code;
+    } catch (err) {
+      handleFirestoreError(err, OperationType.CREATE, `groups/${groupId}`);
+    }
+  };
+
+  const joinGroupByCode = async (inviteCode: string): Promise<boolean> => {
+    if (!firebaseUser) return false;
+    const cleanCode = inviteCode.trim().toUpperCase();
+
+    try {
+      const q = query(collection(db, 'groups'), where('inviteCode', '==', cleanCode));
+      const snapshot = await getDocs(q);
+
+      if (snapshot.empty) {
+        // Check default group
+        if (cleanCode === DEFAULT_GROUP.inviteCode) {
+          setCurrentGroup(DEFAULT_GROUP);
+          await setDoc(doc(db, 'groups', DEFAULT_GROUP.id, 'members', firebaseUser.uid), {
+            ...currentUser,
+            role: 'member',
+            joinedAt: new Date().toISOString()
+          }, { merge: true });
+          addXpNotification(50, `«${DEFAULT_GROUP.name}» сквадына қосылдыңыз!`);
+          return true;
+        }
+        return false;
+      }
+
+      const groupDoc = snapshot.docs[0];
+      const joinedGroup = groupDoc.data() as SquadGroup;
+
+      // Add user to group members subcollection
+      await setDoc(doc(db, 'groups', joinedGroup.id, 'members', firebaseUser.uid), {
+        ...currentUser,
+        role: 'member',
+        joinedAt: new Date().toISOString()
+      });
+
+      setCurrentGroup(joinedGroup);
+      localStorage.setItem('ubt_current_group_id', joinedGroup.id);
+      await updateDoc(doc(db, 'users', firebaseUser.uid), { currentGroupId: joinedGroup.id }).catch(() => {});
+      setMyGroups((prev) => [joinedGroup, ...prev.filter((g) => g.id !== joinedGroup.id)]);
+      addXpNotification(50, `«${joinedGroup.name}» сквадына сәтті қосылдыңыз!`);
+      triggerCelebration();
+      return true;
+    } catch (err) {
+      console.error('Error joining group:', err);
+      return false;
+    }
+  };
+
+  const leaveCurrentGroup = async () => {
+    if (!firebaseUser || !currentGroup?.id) return;
+    try {
+      await deleteDoc(doc(db, 'groups', currentGroup.id, 'members', firebaseUser.uid));
+      setCurrentGroup(DEFAULT_GROUP);
+      addXpNotification(0, 'Топтан шықтыңыз');
+    } catch (e) {}
+  };
+
+  const updateGroupSettings = async (
+    settingsOrName: { name?: string; daysUntilUbt?: number; inviteCode?: string } | string,
+    daysUntilUbt?: number
+  ) => {
+    if (!currentGroup?.id) return;
+    const updates: Partial<SquadGroup> =
+      typeof settingsOrName === 'string'
+        ? { name: settingsOrName, daysUntilUbt: daysUntilUbt ?? currentGroup.daysUntilUbt }
+        : settingsOrName;
+
+    try {
+      await updateDoc(doc(db, 'groups', currentGroup.id), updates);
+      setCurrentGroup((prev) => ({ ...prev, ...updates }));
+      addXpNotification(20, 'Сквад баптаулары сақталды!');
+    } catch (err) {
+      handleFirestoreError(err, OperationType.UPDATE, `groups/${currentGroup.id}`);
+    }
+  };
+
+  const regenerateInviteCode = async (): Promise<string> => {
+    const randomWord = ['SQUAD', 'ALASH', 'BARYS', 'TULPAR', 'ORDA', 'KOKTUMA'][Math.floor(Math.random() * 6)];
+    const newCode = `${randomWord}-${Math.floor(1000 + Math.random() * 9000)}`;
+    await updateGroupSettings({ inviteCode: newCode });
+    return newCode;
+  };
+
+  // 9. Answer Question & XP System
+  const answerQuestion = (
+    questionId: string,
+    optionId: string,
+    timeSpentSeconds: number,
+    currentQuestionObj?: Question,
+    sourceOverride?: LearningEventSource
+  ) => {
+    const q = questions.find((item) => item.id === questionId) || currentQuestionObj;
+    if (!q) return { isCorrect: false, xpGained: 0, explanation: '' };
+
+    const isCorrect = q.correctAnswerId === optionId;
+    const xpGained = isCorrect ? q.xpReward || 20 : 5;
+
+    // Record standardized LearningEvent (Requirements 1, 4, 5, 6, 7)
+    const effectiveSubject = q.subjectId || 'general';
+    const effectiveSource: LearningEventSource = sourceOverride || (
+      effectiveSubject === 'history' ? 'history' :
+      effectiveSubject === 'math' || effectiveSubject === 'math_literacy' ? 'math_literacy' :
+      'quiz'
+    );
+
+    recordQuestionAttempt({
+      questionId: q.id,
+      subjectId: effectiveSubject,
+      topicId: q.topic,
+      difficulty: q.difficulty,
+      source: effectiveSource,
+      correct: isCorrect,
+      selectedAnswer: optionId,
+      correctAnswer: q.correctAnswerId,
+      responseTimeMs: timeSpentSeconds ? timeSpentSeconds * 1000 : undefined
+    }).catch((err) => {
+      console.debug('[LearningEventEngine] Answer event note:', err);
+    });
+
+    // Update local and database user stats
+    const newXp = currentUser.xp + xpGained;
+    const newWeeklyXp = currentUser.weeklyXp + xpGained;
+    const newQuestionsToday = currentUser.questionsToday + 1;
+    const newTotal = currentUser.totalQuestions + 1;
+    const newCorrect = currentUser.correctQuestions + (isCorrect ? 1 : 0);
+    const newAccuracy = Math.round((newCorrect / newTotal) * 100);
+
+    const userUpdates: Partial<SquadMember> = {
+      xp: newXp,
+      weeklyXp: newWeeklyXp,
+      questionsToday: newQuestionsToday,
+      totalQuestions: newTotal,
+      correctQuestions: newCorrect,
+      accuracy: newAccuracy
+    };
+
+    setCurrentUser((prev) => ({ ...prev, ...userUpdates }));
+
+    if (firebaseUser) {
+      updateDoc(doc(db, 'users', firebaseUser.uid), userUpdates).catch(() => {});
+      if (currentGroup?.id) {
+        setDoc(doc(db, 'groups', currentGroup.id, 'members', firebaseUser.uid), userUpdates, { merge: true }).catch(() => {});
+      }
+
+      // Handle mistake tracking
+      const mistakeDocRef = doc(db, 'users', firebaseUser.uid, 'mistakes', questionId);
+      if (!isCorrect) {
+        const mistakeData: MistakeRecord = {
+          id: questionId,
+          userId: firebaseUser.uid,
+          questionId,
+          subjectId: q.subjectId,
+          topic: q.topic,
+          questionText: q.question,
+          userAnswerId: optionId,
+          correctAnswerId: q.correctAnswerId,
+          explanation: q.explanation,
+          timestamp: new Date().toISOString(),
+          resolved: false,
+          mistakeCount: 1
+        };
+        setDoc(mistakeDocRef, mistakeData, { merge: true }).catch(() => {});
+      } else {
+        // If solved a mistake, mark resolved
+        updateDoc(mistakeDocRef, { resolved: true }).catch(() => {});
+      }
+    }
+
+    if (isCorrect) {
+      addXpNotification(xpGained, `Дұрыс жауап! +${xpGained} XP 🎯`);
+    } else {
+      addXpNotification(5, `Қате, бірақ талпыныс үшін +5 XP! Қателер банкіне қосылды 📕`);
+    }
+
+    return {
+      isCorrect,
+      xpGained,
+      explanation: q.explanation
+    };
+  };
+
+  const addQuestion = async (newQ: Omit<Question, 'id' | 'comments'>) => {
+    const qId = `qb-${Date.now()}`;
+    const fullQ: Question = {
+      ...newQ,
+      id: qId,
+      createdBy: firebaseUser?.uid || currentUser.id,
+      creatorName: currentUser.name,
+      createdAt: new Date().toISOString(),
+      comments: []
+    };
+
+    try {
+      // 1. Normalize and write ONLY to canonical questionBank collection (Requirement 10)
+      const canonical = normalizeLegacyQuestion(fullQ);
+      await saveCanonicalQuestion({
+        ...canonical,
+        authorId: firebaseUser?.uid || currentUser.id,
+        creatorName: currentUser.name
+      });
+
+      setQuestions((prev) => [fullQ, ...prev]);
+      addXpNotification(30, 'Жаңа сұрақ канондық қорға қосылды! +30 XP 🌟');
+      triggerCelebration();
+    } catch (err) {
+      console.error('Error adding question to canonical bank:', err);
+    }
+  };
+
+  const deleteQuestion = async (questionId: string) => {
+    try {
+      await deleteCanonicalQuestion(questionId);
+      setQuestions((prev) => prev.filter((q) => q.id !== questionId));
+      addXpNotification(0, 'Сұрақ өшірілді');
+    } catch (err) {
+      console.error('Error deleting question:', err);
+    }
+  };
+
+  const addQuestionComment = async (questionId: string, text: string) => {
+    const q = questions.find((item) => item.id === questionId);
+    if (!q) return;
+
+    const newComment = {
+      id: Date.now().toString(),
+      authorName: currentUser.name,
+      authorAvatar: currentUser.avatar,
+      text: text.trim(),
+      timestamp: 'Жаңа ғана'
+    };
+
+    const updatedComments = [...(q.comments || []), newComment];
+    setQuestions((prev) =>
+      prev.map((item) => (item.id === questionId ? { ...item, comments: updatedComments } : item))
+    );
+
+    try {
+      await updateDoc(doc(db, 'questions', questionId), {
+        comments: updatedComments
+      });
+      addXpNotification(10, 'Пікіріңіз қосылды! +10 XP');
+    } catch (e) {}
+  };
+
+  const resolveMistake = async (mistakeId: string) => {
+    if (!firebaseUser) return;
+    try {
+      const targetMistake = mistakes.find((m) => m.id === mistakeId);
+      if (targetMistake) {
+        recordMistakeReview({
+          questionId: targetMistake.questionId,
+          subjectId: targetMistake.subjectId || 'general',
+          topicId: targetMistake.topic,
+          correct: true
+        }).catch((err) => {
+          console.debug('[LearningEventEngine] Mistake review note:', err);
+        });
+      }
+
+      await updateDoc(doc(db, 'users', firebaseUser.uid, 'mistakes', mistakeId), {
+        resolved: true
+      });
+      setMistakes((prev) => prev.map((m) => (m.id === mistakeId ? { ...m, resolved: true } : m)));
+      addXpNotification(25, 'Қате сәтті түзетілді! +25 XP 🧠');
+      triggerCelebration();
+    } catch (e) {}
+  };
+
+  const deleteMistake = async (mistakeId: string) => {
+    if (!firebaseUser) return;
+    try {
+      await deleteDoc(doc(db, 'users', firebaseUser.uid, 'mistakes', mistakeId));
+      setMistakes((prev) => prev.filter((m) => m.id !== mistakeId));
+    } catch (e) {}
+  };
+
+  // Material Actions
+  const addMaterial = async (mat: Omit<Material, 'id' | 'createdAt' | 'createdBy' | 'creatorName'>) => {
+    const matId = `mat-${Date.now()}`;
+    const newMat: Material = {
+      ...mat,
+      id: matId,
+      createdBy: firebaseUser?.uid || 'user',
+      creatorName: currentUser.name,
+      groupId: currentGroup?.id,
+      createdAt: new Date().toISOString()
+    };
+
+    try {
+      await setDoc(doc(db, 'materials', matId), newMat);
+      setMaterials((prev) => [newMat, ...prev]);
+      addXpNotification(50, 'Жаңа оқу материалы сәтті жүктелді! +50 XP 📚');
+      triggerCelebration();
+    } catch (err) {
+      handleFirestoreError(err, OperationType.CREATE, `materials/${matId}`);
+    }
+  };
+
+  const deleteMaterial = async (materialId: string) => {
+    try {
+      await deleteDoc(doc(db, 'materials', materialId));
+      setMaterials((prev) => prev.filter((m) => m.id !== materialId));
+      addXpNotification(0, 'Материал өшірілді');
+    } catch (e) {}
+  };
+
+  // Feynman Actions
+  const saveFeynmanSession = async (sessionData: Omit<FeynmanSession, 'id' | 'createdAt' | 'userId' | 'userName'>) => {
+    const sessId = `feynman-${Date.now()}`;
+    const newSession: FeynmanSession = {
+      ...sessionData,
+      id: sessId,
+      userId: firebaseUser?.uid || 'anonymous',
+      userName: currentUser.name,
+      groupId: currentGroup?.id,
+      createdAt: new Date().toISOString()
+    };
+
+    try {
+      await setDoc(doc(db, 'feynmanSessions', sessId), newSession);
+      setFeynmanSessions((prev) => [newSession, ...prev]);
+      const xpReward = 35;
+      const updatedXp = currentUser.xp + xpReward;
+      setCurrentUser((prev) => ({ ...prev, xp: updatedXp }));
+      if (firebaseUser) {
+        updateDoc(doc(db, 'users', firebaseUser.uid), { xp: updatedXp }).catch(() => {});
+      }
+      addXpNotification(xpReward, 'Фейнман әдісімен талдау сақталды! +35 XP 🧠');
+      triggerCelebration();
+    } catch (err) {
+      handleFirestoreError(err, OperationType.CREATE, `feynmanSessions/${sessId}`);
+    }
+  };
+
+  // Study Session Actions (Pomodoro)
+  const logStudySession = async (durationMinutes: number, mode: '25/5' | '50/10' | 'custom') => {
+    const sessId = `study-${Date.now()}`;
+    const xpReward = durationMinutes >= 25 ? 50 : 20;
+
+    const log: StudySessionLog = {
+      id: sessId,
+      memberId: firebaseUser?.uid || currentUser.id,
+      durationMinutes,
+      mode,
+      timestamp: new Date().toISOString(),
+      xpEarned: xpReward
+    };
+
+    setStudyLogs((prev) => [log, ...prev]);
+
+    const newTotalMinutes = (currentUser.studyMinutes || 0) + durationMinutes;
+    const newXp = currentUser.xp + xpReward;
+    setCurrentUser((prev) => ({ ...prev, studyMinutes: newTotalMinutes, xp: newXp }));
+
+    if (firebaseUser) {
+      try {
+        await setDoc(doc(db, 'studySessions', sessId), {
+          ...log,
+          userId: firebaseUser.uid,
+          groupId: currentGroup?.id,
+          createdAt: new Date().toISOString()
+        });
+        await updateDoc(doc(db, 'users', firebaseUser.uid), {
+          studyMinutes: newTotalMinutes,
+          xp: newXp
+        });
+      } catch (e) {}
+    }
+
+    addXpNotification(xpReward, `Оқу сессиясы аяқталды (${durationMinutes} мин)! +${xpReward} XP ⏱️`);
+    triggerCelebration();
+  };
+
+  const recordStudySession = async (durationMinutes: number) => {
+    await logStudySession(durationMinutes, 'custom');
+  };
+
+  // Chat Actions
+  const sendChatMessage = async (text: string, replyToId?: string, replyToText?: string) => {
+    if (!currentGroup?.id) return;
+    const msgId = `msg-${Date.now()}`;
+    const newMsg: ChatMessage = {
+      id: msgId,
+      groupId: currentGroup.id,
+      senderId: firebaseUser?.uid || currentUser.id,
+      senderName: currentUser.name,
+      senderAvatar: currentUser.avatar,
+      text: text.trim(),
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      replyToId,
+      replyToText
+    };
+
+    try {
+      await setDoc(doc(db, 'groups', currentGroup.id, 'messages', msgId), newMsg);
+    } catch (err) {
+      handleFirestoreError(err, OperationType.CREATE, `groups/${currentGroup.id}/messages/${msgId}`);
+    }
+  };
+
+  const deleteChatMessage = async (messageId: string) => {
+    if (!currentGroup?.id) return;
+    try {
+      await deleteDoc(doc(db, 'groups', currentGroup.id, 'messages', messageId));
+    } catch (err) {
+      handleFirestoreError(err, OperationType.DELETE, `groups/${currentGroup.id}/messages/${messageId}`);
+    }
+  };
+
+  const sendQuestionToFriend = async (questionId: string, toFriendId: string, note: string) => {
+    const newChallenge: FriendChallenge = {
+      id: `ch-${Date.now()}`,
+      fromMemberId: firebaseUser?.uid || currentUser.id,
+      fromMemberName: currentUser.name,
+      fromMemberAvatar: currentUser.avatar,
+      toMemberId: toFriendId,
+      questionId,
+      note: note.trim() || 'Мына сұрақты шешіп көрші!',
+      status: 'pending'
+    };
+    setChallenges((prev) => [newChallenge, ...prev]);
+    addXpNotification(15, 'Досыңызға тапсырма жіберілді! +15 XP 🚀');
+  };
+
+  const resolveChallenge = async (challengeId: string) => {
+    setChallenges((prev) =>
+      prev.map((c) => (c.id === challengeId ? { ...c, status: 'solved', solvedAt: 'Жаңа ғана' } : c))
+    );
+    addXpNotification(30, 'Досыңыздың сынағы орындалды! +30 XP 🎯');
+    triggerCelebration();
+  };
+
+  const completeDailyMission = async () => {
+    setDailyMission((prev) => ({ ...prev, completed: true }));
+    addXpNotification(300, 'Күнделікті миссия толық аяқталды! +300 XP 🏆');
+    triggerCelebration();
+
+    if (firebaseUser) {
+      try {
+        const userRef = doc(db, 'users', firebaseUser.uid);
+        await updateDoc(userRef, {
+          xp: increment(300),
+          weeklyXp: increment(300)
+        });
+      } catch (err) {
+        console.error('Error updating mission XP in Firestore', err);
+      }
+    }
+  };
+
+  // Friends are all group members except the current user
+  const friends = allMembers.filter((m) => m.id !== (firebaseUser?.uid || currentUser.id));
+
+  return (
+    <AppContext.Provider
+      value={{
+        firebaseUser,
+        authLoading,
+        currentUser,
+        isAuthenticated: !!firebaseUser,
+        currentGroup,
+        group: currentGroup,
+        myGroups,
+        friends,
+        allMembers,
+        questions,
+        materials,
+        mistakes,
+        achievements,
+        dailyMission,
+        chatMessages,
+        challenges,
+        studyLogs,
+        feynmanSessions,
+        activeTab,
+        setActiveTab,
+        selectedSubject,
+        setSelectedSubject,
+        xpNotifications,
+        loginWithEmail,
+        registerWithEmail,
+        loginWithGoogle,
+        resetPassword,
+        logout,
+        updateMyProfile,
+        updateMyStatus,
+        createGroup,
+        joinGroupByCode,
+        leaveCurrentGroup,
+        updateGroupSettings,
+        regenerateInviteCode,
+        answerQuestion,
+        addQuestion,
+        deleteQuestion,
+        addQuestionComment,
+        resolveMistake,
+        deleteMistake,
+        addMaterial,
+        deleteMaterial,
+        saveFeynmanSession,
+        logStudySession,
+        recordStudySession,
+        sendChatMessage,
+        deleteChatMessage,
+        sendQuestionToFriend,
+        resolveChallenge,
+        triggerCelebration,
+        addXpNotification,
+        completeDailyMission
+      }}
+    >
+      {children}
+    </AppContext.Provider>
+  );
+};
+
+export const useApp = (): AppContextType => {
+  const context = useContext(AppContext);
+  if (!context) throw new Error('useApp must be used within an AppProvider');
+  return context;
+};
