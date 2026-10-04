@@ -9,13 +9,22 @@ import {
   limit as firestoreLimit,
   serverTimestamp
 } from 'firebase/firestore';
-import { db, auth } from '../lib/firebase';
+import { db, auth, isFirestoreQuotaExceeded, isQuotaExceededError, setFirestoreQuotaExceeded } from '../lib/firebase';
 import {
   LearningEvent,
   LearningEventSource,
   LearningEventType
 } from '../types/learningEvent';
 import { getQuestionById } from './questionRepository';
+
+function saveOfflineEvent(payload: Record<string, any>) {
+  try {
+    const raw = localStorage.getItem('squad_offline_learning_events') || '[]';
+    const list = JSON.parse(raw);
+    list.push({ ...payload, createdAt: new Date().toISOString() });
+    localStorage.setItem('squad_offline_learning_events', JSON.stringify(list.slice(-100)));
+  } catch {}
+}
 
 // In-flight deduplication cache to prevent duplicate events from rapid double-clicks or React re-renders
 const recentEventsSignatures = new Set<string>();
@@ -93,12 +102,23 @@ export async function recordLearningEvent(
 
   const cleanPayload = sanitizeEventPayload(payload);
 
+  if (isFirestoreQuotaExceeded()) {
+    saveOfflineEvent(cleanPayload);
+    return eventId;
+  }
+
   try {
     const eventRef = doc(db, 'learningEvents', eventId);
     await setDoc(eventRef, cleanPayload);
     return eventId;
   } catch (err: any) {
+    if (isQuotaExceededError(err)) {
+      setFirestoreQuotaExceeded(true);
+      saveOfflineEvent(cleanPayload);
+      return eventId;
+    }
     console.warn('[LearningEventEngine] Error writing learningEvent:', err);
+    saveOfflineEvent(cleanPayload);
     return null;
   }
 }

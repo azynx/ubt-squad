@@ -47,7 +47,7 @@ import {
   limit
 } from 'firebase/firestore';
 import confetti from 'canvas-confetti';
-import { db } from '../../lib/firebase';
+import { db, isFirestoreQuotaExceeded, isQuotaExceededError, setFirestoreQuotaExceeded } from '../../lib/firebase';
 import { useApp } from '../../context/AppContext';
 import { StudyRoom, StudyRoomMessage, StudySessionSummary } from '../../types';
 import { WebRTCCallSession, RemoteParticipantStream } from '../../utils/webrtcSignaling';
@@ -255,21 +255,27 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
 
     joinPresence();
 
-    // Heartbeat every 10 seconds
+    // Heartbeat throttled to 90 seconds and guarded by quota state
     const heartbeatTimer = setInterval(() => {
+      if (isFirestoreQuotaExceeded()) return;
       updateDoc(doc(db, 'studyRooms', roomId), {
         [`presence.${currentUser.id}.lastSeen`]: new Date().toISOString(),
         [`presence.${currentUser.id}.isOnline`]: true
-      }).catch(() => {});
-    }, 10000);
+      }).catch((e) => {
+        if (isQuotaExceededError(e)) setFirestoreQuotaExceeded(true);
+      });
+    }, 90000);
 
     // Disconnect cleanup on tab close / reload
     const handleBeforeUnload = () => {
+      if (isFirestoreQuotaExceeded()) return;
       // Mark user as offline
       updateDoc(doc(db, 'studyRooms', roomId), {
         [`presence.${currentUser.id}.isOnline`]: false,
         [`presence.${currentUser.id}.lastSeen`]: new Date().toISOString()
-      }).catch(() => {});
+      }).catch((e) => {
+        if (isQuotaExceededError(e)) setFirestoreQuotaExceeded(true);
+      });
     };
 
     window.addEventListener('beforeunload', handleBeforeUnload);
@@ -280,10 +286,14 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
       window.removeEventListener('beforeunload', handleBeforeUnload);
       window.removeEventListener('pagehide', handleBeforeUnload);
       // Mark offline on unmount
-      updateDoc(doc(db, 'studyRooms', roomId), {
-        [`presence.${currentUser.id}.isOnline`]: false,
-        [`presence.${currentUser.id}.lastSeen`]: new Date().toISOString()
-      }).catch(() => {});
+      if (!isFirestoreQuotaExceeded()) {
+        updateDoc(doc(db, 'studyRooms', roomId), {
+          [`presence.${currentUser.id}.isOnline`]: false,
+          [`presence.${currentUser.id}.lastSeen`]: new Date().toISOString()
+        }).catch((e) => {
+          if (isQuotaExceededError(e)) setFirestoreQuotaExceeded(true);
+        });
+      }
     };
   }, [roomId, currentUser.id, isCreator]);
 

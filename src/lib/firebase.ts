@@ -53,11 +53,55 @@ export function handleFirestoreError(
 }
 
 // Connection check
+let quotaExceededState = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('squad_firestore_quota_exceeded') === 'true' : false;
+const quotaListeners = new Set<(isExceeded: boolean) => void>();
+
+export function isQuotaExceededError(error: unknown): boolean {
+  if (!error) return false;
+  const str = error instanceof Error ? error.message : String(error);
+  const code = (error as any)?.code;
+  return (
+    code === 'resource-exhausted' ||
+    str.includes('resource-exhausted') ||
+    str.includes('Quota limit exceeded') ||
+    str.includes('Quota exceeded') ||
+    str.includes('Free daily write units') ||
+    str.includes('Free daily read units')
+  );
+}
+
+export function isFirestoreQuotaExceeded(): boolean {
+  return quotaExceededState;
+}
+
+export function setFirestoreQuotaExceeded(exceeded = true) {
+  if (quotaExceededState !== exceeded) {
+    quotaExceededState = exceeded;
+    try {
+      if (typeof sessionStorage !== 'undefined') {
+        if (exceeded) sessionStorage.setItem('squad_firestore_quota_exceeded', 'true');
+        else sessionStorage.removeItem('squad_firestore_quota_exceeded');
+      }
+    } catch {}
+    quotaListeners.forEach((fn) => {
+      try { fn(exceeded); } catch {}
+    });
+  }
+}
+
+export function onFirestoreQuotaChange(fn: (isExceeded: boolean) => void): () => void {
+  quotaListeners.add(fn);
+  return () => { quotaListeners.delete(fn); };
+}
+
 export async function testConnection() {
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
   } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
+    if (isQuotaExceededError(error)) {
+      setFirestoreQuotaExceeded(true);
+      console.warn('Firebase connection: Firestore quota limit reached for free tier.');
+    } else if (error instanceof Error && error.message.includes('the client is offline')) {
       console.warn('Firebase connection: client appears offline.');
     }
   }

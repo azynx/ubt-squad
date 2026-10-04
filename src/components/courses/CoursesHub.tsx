@@ -31,14 +31,18 @@ export const CoursesHub: React.FC = () => {
   useEffect(() => {
     let isMounted = true;
     Promise.all([
-      checkAliCourseAccess(currentUser),
-      checkDjtCourseAccess(currentUser),
-      loadStoryProgress('physics_project_zero')
+      checkAliCourseAccess(currentUser).catch(() => ({ hasAccess: false })),
+      checkDjtCourseAccess(currentUser).catch(() => ({ hasAccess: false })),
+      loadStoryProgress('physics_project_zero').catch(() => null)
     ]).then(([aliRes, djtRes, storyRes]) => {
       if (isMounted) {
-        setHasAliAccess(aliRes.hasAccess);
-        setHasDjtAccess(djtRes.hasAccess);
+        setHasAliAccess(aliRes?.hasAccess || false);
+        setHasDjtAccess(djtRes?.hasAccess || false);
         setStoryProgress(storyRes);
+        setLoadingAccess(false);
+      }
+    }).catch(() => {
+      if (isMounted) {
         setLoadingAccess(false);
       }
     });

@@ -1,6 +1,6 @@
 import { apiFetch } from '../lib/apiFetch';
 import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
-import { db, auth } from '../lib/firebase';
+import { db, auth, isFirestoreQuotaExceeded, isQuotaExceededError, setFirestoreQuotaExceeded } from '../lib/firebase';
 import { UserStoryProgress, ChapterStatus } from '../types/story';
 import { recordQuestionAttempt } from './learningEventService';
 import { removeUndefined } from '../utils/firestorePayload';
@@ -106,9 +106,9 @@ export async function loadStoryProgress(courseId = DEFAULT_COURSE_ID): Promise<U
     }
   } catch {}
 
-  // If not logged in, return local cache or default
-  if (!auth.currentUser) {
-    return cached || createDefaultStoryProgress(currentUid, courseId);
+  // If not logged in or quota exceeded, return local cache or default
+  if (!auth.currentUser || isFirestoreQuotaExceeded()) {
+    return overlayBookmarks(cached || createDefaultStoryProgress(currentUid, courseId));
   }
 
   // 2. Fetch from Firestore
@@ -128,15 +128,24 @@ export async function loadStoryProgress(courseId = DEFAULT_COURSE_ID): Promise<U
     } else {
       // First time player: Initialize in Firestore
       const initial = createDefaultStoryProgress(currentUid, courseId);
-      await setDoc(docRef, initial, { merge: true });
+      try {
+        await setDoc(docRef, initial, { merge: true });
+      } catch (writeErr) {
+        if (isQuotaExceededError(writeErr)) {
+          setFirestoreQuotaExceeded(true);
+        }
+      }
       try {
         localStorage.setItem(getLocalProgressKey(currentUid, courseId), JSON.stringify(initial));
       } catch {}
       return overlayBookmarks(initial);
     }
   } catch (err) {
-    console.warn('[StoryProgressService] Firestore read failed:', err);
-    throw err; // Authenticated unlocks must come from Firestore, not cached completion flags.
+    if (isQuotaExceededError(err)) {
+      setFirestoreQuotaExceeded(true);
+    }
+    console.warn('[StoryProgressService] Firestore read failed, falling back to local progress:', err);
+    return overlayBookmarks(cached || createDefaultStoryProgress(currentUid, courseId));
   }
 }
 
@@ -182,14 +191,21 @@ export async function saveSceneProgress(
       localStorage.setItem(getLocalProgressKey(currentUid, courseId), JSON.stringify(updatedProgress));
     } catch {}
 
-    // Update Firestore if user is authenticated
-    if (auth.currentUser) {
+    // Update Firestore if user is authenticated and quota not exceeded
+    if (auth.currentUser && !isFirestoreQuotaExceeded()) {
       if (auth.currentUser.uid !== currentUid) throw new Error('Story account changed');
-      const docRef = doc(db, 'storyProgress', `${currentUid}_${courseId}`);
-      const fields: Record<string, unknown> = { currentChapterId: chapterId, lastPlayedAt: updatedProgress.lastPlayedAt, [`chapterStates.${chapterId}.lastSceneId`]: sceneId };
-      for (const key of ['sceneStates', 'choiceMemory', 'lastCheckpointId'] as const) if (patch[key] !== undefined) fields[`chapterStates.${chapterId}.${key}`] = patch[key];
-      // Update only bookmarks: never overwrite backend completion/status/XP in a racing save.
-      await updateDoc(docRef, removeUndefined(fields));
+      try {
+        const docRef = doc(db, 'storyProgress', `${currentUid}_${courseId}`);
+        const fields: Record<string, unknown> = { currentChapterId: chapterId, lastPlayedAt: updatedProgress.lastPlayedAt, [`chapterStates.${chapterId}.lastSceneId`]: sceneId };
+        for (const key of ['sceneStates', 'choiceMemory', 'lastCheckpointId'] as const) if (patch[key] !== undefined) fields[`chapterStates.${chapterId}.${key}`] = patch[key];
+        // Update only bookmarks: never overwrite backend completion/status/XP in a racing save.
+        await updateDoc(docRef, removeUndefined(fields));
+      } catch (err) {
+        if (isQuotaExceededError(err)) {
+          setFirestoreQuotaExceeded(true);
+        }
+        console.warn('[StoryProgressService] Scene bookmark update failed, saved locally:', err);
+      }
     }
     const remaining = readOutbox(currentUid, courseId);
     if (JSON.stringify(remaining.bookmarks[chapterId]) === JSON.stringify(bookmark)) delete remaining.bookmarks[chapterId];

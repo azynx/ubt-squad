@@ -26,7 +26,16 @@ import {
   increment
 } from 'firebase/firestore';
 
-import { auth, db, googleProvider, handleFirestoreError, OperationType } from '../lib/firebase';
+import {
+  auth,
+  db,
+  googleProvider,
+  handleFirestoreError,
+  OperationType,
+  isQuotaExceededError,
+  isFirestoreQuotaExceeded,
+  setFirestoreQuotaExceeded
+} from '../lib/firebase';
 import {
   Question,
   SquadGroup,
@@ -424,11 +433,14 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     return () => unsubscribe();
   }, [currentGroup?.id]);
 
-  // 2. Presence heartbeat & clean up
+  // 2. Presence heartbeat & clean up (throttled & quota-safe)
   useEffect(() => {
     if (!firebaseUser) return;
+    if (isFirestoreQuotaExceeded()) return;
 
+    // Throttle heartbeat to once every 5 minutes to conserve Firestore free quota limits
     const interval = setInterval(async () => {
+      if (isFirestoreQuotaExceeded()) return;
       const nowIso = new Date().toISOString();
       try {
         await updateDoc(doc(db, 'users', firebaseUser.uid), {
@@ -439,23 +451,32 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
           await updateDoc(doc(db, 'groups', currentGroup.id, 'members', firebaseUser.uid), {
             lastSeen: nowIso,
             status: 'online'
-          }).catch(() => {});
+          }).catch((e) => {
+            if (isQuotaExceededError(e)) setFirestoreQuotaExceeded(true);
+          });
         }
       } catch (err) {
-        // silent heartbeat fail
+        if (isQuotaExceededError(err)) {
+          setFirestoreQuotaExceeded(true);
+        }
       }
-    }, 25000);
+    }, 5 * 60 * 1000);
 
     const handleBeforeUnload = () => {
+      if (isFirestoreQuotaExceeded()) return;
       try {
         updateDoc(doc(db, 'users', firebaseUser.uid), {
           status: 'offline',
           lastSeen: new Date().toISOString()
+        }).catch((e) => {
+          if (isQuotaExceededError(e)) setFirestoreQuotaExceeded(true);
         });
         if (currentGroup?.id) {
           updateDoc(doc(db, 'groups', currentGroup.id, 'members', firebaseUser.uid), {
             status: 'offline',
             lastSeen: new Date().toISOString()
+          }).catch((e) => {
+            if (isQuotaExceededError(e)) setFirestoreQuotaExceeded(true);
           });
         }
       } catch (e) {}

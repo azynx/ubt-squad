@@ -28,6 +28,7 @@ import { AdminQuestionManager } from './components/questionBank/AdminQuestionMan
 import { SquadFlowMain } from './components/flow/SquadFlowMain';
 import { CreatorProfileModal } from './components/flow/CreatorProfileModal';
 import { CoursesHub } from './components/courses/CoursesHub';
+import { FirestoreQuotaBanner } from './components/common/FirestoreQuotaBanner';
 const SquadStoryMain = React.lazy(() => import('./components/story/SquadStoryMain').then(module => ({ default: module.SquadStoryMain })));
 
 const AppContent: React.FC = () => {
@@ -189,6 +190,9 @@ const AppContent: React.FC = () => {
 
       {/* Private Group Authentication / Onboarding */}
       {!isAuthenticated && <AuthModal />}
+
+      {/* Top Quota Notification Banner if limit exceeded */}
+      <FirestoreQuotaBanner />
 
       {/* Top Navbar */}
       <Navbar />
