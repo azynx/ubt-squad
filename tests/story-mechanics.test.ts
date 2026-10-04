@@ -10,6 +10,9 @@ test('Golden is confined to 2.1; telemetry is constant-speed motion and gate tim
   const golden = SEASON_1_MECHANICS.chapters.flatMap(ch => ch.scenes).filter(scene => scene.goldenTrain);
   assert.equal(golden.length, 3);
   assert.ok(golden.every(scene => scene.missionId === '2.1'));
+  const ch02 = SEASON_1_MECHANICS.chapters.find(ch => ch.id === 'ch_02_velocity')!;
+  assert.equal(ch02.scenes[0].id, 'm_2.1_observe');
+  assert.equal(ch02.scenes[0].goldenTrain, 'intro', 'fresh entry/replay must select Golden, not the generic stage');
   for (const t of [0, 1, 2, 3, 6, 8, 9]) {
     const telemetry = trainTelemetry(t);
     assert.equal(telemetry.position, 20 * t);
