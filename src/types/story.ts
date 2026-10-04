@@ -8,7 +8,53 @@ export type SceneType =
   | 'decision'
   | 'visual_explanation'
   | 'checkpoint'
-  | 'teaser';
+  | 'teaser'
+  | 'cinematic' | 'choice' | 'observation' | 'interactive_simulation'
+  | 'calculation' | 'drag_interaction' | 'timeline' | 'evidence'
+  | 'character_error' | 'chapter_result' | 'boss_phase';
+
+export type StoryWorld = 'academy' | 'drone' | 'train' | 'pursuit' | 'tower' | 'bridge' | 'core' | 'collision' | 'ghost';
+export type StoryMetric = 'relativeSpeed' | 'path' | 'displacement' | 'speed' | 'arrival'
+  | 'averageSpeed' | 'closingSpeed' | 'acceleration' | 'finalSpeed' | 'acceleratedPath'
+  | 'fallTime' | 'projectileRange' | 'netForce' | 'forceAcceleration' | 'centripetal'
+  | 'gravityRatio' | 'weight' | 'support' | 'tension' | 'elastic' | 'friction'
+  | 'torque' | 'centerMass' | 'pressure' | 'buoyancy' | 'hydraulicForce' | 'work' | 'power'
+  | 'potential' | 'kinetic' | 'energy' | 'efficiency' | 'flowSpeed' | 'pressureDrop'
+  | 'momentum' | 'impulseForce' | 'collisionSpeed' | 'recoilSpeed';
+export interface StoryControl {
+  key: string; label: string; unit: string; min: number; max: number; step: number;
+}
+export interface StorySimulation {
+  world: StoryWorld;
+  model: 'frame' | 'path' | 'motion' | 'pursuit' | 'fall' | 'force' | 'circular' | 'gravity'
+    | 'bridge' | 'spring' | 'lever' | 'fluid' | 'energy' | 'flow' | 'collision';
+  values: Record<string, number>;
+  controls: StoryControl[];
+  metric: StoryMetric;
+  metricLabel: string;
+  unit: string;
+  formula: string;
+  note: string;
+}
+export type StoryProof =
+  | { kind: 'numeric'; prompt: string; metric: StoryMetric; unit: string; tolerance?: number }
+  | { kind: 'calibrate'; prompt: string; metric: StoryMetric; target: number; tolerance: number }
+  | { kind: 'select'; prompt: string; options: { id: string; text: string }[]; answer: string }
+  | { kind: 'order'; prompt: string; items: { id: string; text: string }[]; answer: string[] };
+export interface StoryMission {
+  id: string; title: string; skillIds: string[]; estimatedMinutes: number;
+  sceneIds: string[]; checkpoint: boolean;
+}
+export interface StorySceneState {
+  values?: Record<string, number>;
+  answer?: string;
+  order?: string[];
+  explored?: boolean;
+  resolved?: boolean;
+  attempts?: number;
+  mistakes?: number;
+}
+export type StoryChoiceMemory = Partial<Record<'trustedKai' | 'riskPreference' | 'savedDrone' | 'bridgeApproach' | 'energyStrategy', string>>;
 
 export interface StoryCharacter {
   id: string;
@@ -26,6 +72,7 @@ export interface StoryChoice {
   consequenceText?: string;
   isCorrectBranch?: boolean;
   nextSceneId?: string;
+  memory?: StoryChoiceMemory;
 }
 
 export interface MicroLessonCard {
@@ -68,6 +115,14 @@ export interface StoryScene {
   question?: StoryQuestion;
   nextSceneId?: string;
   isCheckpoint?: boolean;
+  missionId?: string;
+  world?: StoryWorld;
+  simulation?: StorySimulation;
+  proof?: StoryProof;
+  successText?: string;
+  failureText?: string;
+  explanation?: string;
+  callback?: { key: keyof StoryChoiceMemory; equals: string; text: string };
 }
 
 export interface StoryChapter {
@@ -86,6 +141,7 @@ export interface StoryChapter {
   isBoss?: boolean;
   bossName?: string;
   scenes: StoryScene[];
+  missions?: StoryMission[];
 }
 
 export interface StorySeason {
@@ -120,6 +176,9 @@ export interface UserStoryProgress {
     score?: number;
     completedAt?: string;
     lastSceneId?: string;
+    choiceMemory?: StoryChoiceMemory;
+    sceneStates?: Record<string, StorySceneState>;
+    lastCheckpointId?: string;
   }>;
   totalXpEarned: number;
   startedAt: string;

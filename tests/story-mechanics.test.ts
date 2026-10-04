@@ -1,0 +1,91 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { build } from 'esbuild';
+import { createContext, runInContext } from 'node:vm';
+import { SEASON_1_MECHANICS } from '../src/data/story/physicsProjectZero/season1Mechanics';
+import { evaluateStoryProof, storyMetric } from '../src/utils/storyPhysics';
+
+test('40 missions cover school mechanics; all chapter transitions resolve, only CH00–07 are playable', () => {
+  const chapters = SEASON_1_MECHANICS.chapters;
+  assert.equal(chapters.length, 10);
+  assert.equal(chapters.filter(ch => ch.isPlayable).length, 8);
+  assert.equal(chapters.reduce((sum, ch) => sum + (ch.missions?.length || 0), 0), 40);
+  const skills = new Set(chapters.flatMap(ch => ch.missions?.flatMap(m => m.skillIds) || []));
+  for (const skill of ['material_point', 'reference_frame', 'trajectory', 'path', 'displacement', 'scalar_vector', 'average_speed', 'relative_speed', 'position_graph', 'graph_area', 'acceleration_calculation', 'accelerated_displacement', 'free_fall', 'horizontal_projectile', 'newton_first', 'newton_second', 'newton_third', 'centripetal_force', 'gravitation', 'normal', 'weightlessness', 'tension', 'hooke', 'static_friction', 'torque', 'center_of_mass', 'pascal', 'archimedes', 'mechanical_work', 'power', 'potential_energy', 'kinetic_energy', 'energy_conservation', 'efficiency', 'flow_continuity', 'bernoulli', 'momentum_conservation', 'force_impulse', 'elastic_collision', 'recoil']) assert.ok(skills.has(skill), skill);
+  for (const chapter of chapters.filter(ch => ch.isPlayable)) {
+    const ids = chapter.scenes.map(s => s.id);
+    assert.equal(new Set(ids).size, ids.length);
+    if (chapter.chapterNumber > 0) assert.equal(chapter.missions?.filter(m => m.checkpoint).length, 3);
+    assert.equal(chapter.scenes.at(-1)?.type, 'chapter_result');
+    for (const scene of chapter.scenes) {
+      if (scene.nextSceneId) assert.ok(ids.includes(scene.nextSceneId), scene.id);
+      for (const choice of scene.choices || []) if (choice.nextSceneId) assert.ok(ids.includes(choice.nextSceneId));
+      if (scene.proof) {
+        assert.ok(scene.explanation && scene.failureText && scene.successText, scene.id);
+        if (scene.proof.kind === 'calibrate') {
+          const sim = scene.simulation!;
+          const reachable = sim.controls.some(c => {
+            for (let n = c.min; n <= c.max + c.step / 2; n += c.step) if (evaluateStoryProof(scene.proof!, { ...sim.values, [c.key]: n }, '', [])) return true;
+            return false;
+          });
+          assert.ok(reachable, scene.id + ' target must be reachable');
+        }
+        if (scene.proof.kind === 'numeric') assert.ok(Number.isFinite(storyMetric(scene.proof.metric, scene.simulation!.values)), scene.id);
+      }
+    }
+  }
+  assert.equal(chapters[8].scenes.length, 0); assert.equal(chapters[9].scenes.length, 0);
+  assert.ok(chapters[7].scenes.some(s => s.id === 'ch_08_teaser'));
+});
+
+test('physical models distinguish path/vector, weighted average, forces, energy, momentum and collision', () => {
+  assert.equal(storyMetric('path', { s: 80, s2: -30 }), 110);
+  assert.equal(storyMetric('displacement', { s: 80, s2: -30 }), 50);
+  assert.equal(storyMetric('relativeSpeed', { v: 8, v2: 3, frame: 2 }), 5);
+  assert.equal(storyMetric('averageSpeed', { s: 120, s2: 60, t: 6, t2: 3 }), 20);
+  assert.equal(storyMetric('acceleratedPath', { v0: 10, a: 2, t: 5 }), 75);
+  assert.equal(storyMetric('projectileRange', { h: 20, v: 10 }), 20);
+  assert.equal(storyMetric('forceAcceleration', { f: 20, opposing: 5, m: 5 }), 3);
+  assert.equal(storyMetric('support', { m: 5, a: -10 }), 0);
+  assert.equal(storyMetric('torque', { f: 40, length: 1.5, opposing: 20, length2: 3 }), 0);
+  assert.equal(storyMetric('buoyancy', { rho: 1000, volume: .01 }), 100);
+  assert.equal(storyMetric('energy', { m: 5, h: 6, v: Math.sqrt(80) }), 500);
+  assert.equal(storyMetric('collisionSpeed', { m: 2, m2: 4, v: 6, v2: 0 }), 2);
+  assert.equal(storyMetric('impulseForce', { m: 5, v: 0, v0: 6, t: 3 }), -10);
+  assert.equal(storyMetric('flowSpeed', { area: .04, area2: .02, v: 2 }), 4);
+  assert.equal(storyMetric('pressureDrop', { area: .04, area2: .02, v: 2, rho: 1000 }), 6000);
+  const proof = { kind: 'numeric', prompt: '', unit: '', metric: 'forceAcceleration' } as const;
+  assert.equal(evaluateStoryProof(proof, { m: 2, f: 5 }, '2,5', []), true);
+  for (const bad of ['', 'NaN', 'Infinity', 'abc', '3']) assert.equal(evaluateStoryProof(proof, { m: 2, f: 5 }, bad, []), false);
+});
+
+test('actual progress service saves bookmarks without touching completion/XP; rejects writes and isolates accounts', async () => {
+  const result = await build({ entryPoints: ['src/services/storyProgressService.ts'], bundle: true, write: false, format: 'cjs', platform: 'node', plugins: [{ name: 'story-test-transport', setup(builder) {
+    builder.onResolve({ filter: /^firebase\/firestore$/ }, () => ({ path: 'sdk', namespace: 'story-test' }));
+    builder.onResolve({ filter: /^\.\.\/lib\/firebase$/ }, () => ({ path: 'firebase', namespace: 'story-test' }));
+    builder.onResolve({ filter: /learningEventService$/ }, () => ({ path: 'events', namespace: 'story-test' }));
+    builder.onResolve({ filter: /apiFetch$/ }, () => ({ path: 'api', namespace: 'story-test' }));
+    builder.onLoad({ filter: /.*/, namespace: 'story-test' }, args => ({ contents: args.path === 'firebase' ? 'export const db={}; export const auth=globalThis.auth;' : args.path === 'events' ? 'export const recordQuestionAttempt=async data=>{globalThis.event=data;};' : args.path === 'api' ? 'export const apiFetch=async()=>{globalThis.auth.currentUser={uid:"other"};return {ok:true,json:async()=>({progress:{userId:"first"},xpAwarded:30})};};' : `
+      export const doc=(_db,c,id)=>c+'/'+id;
+      export const getDoc=async key=>({exists:()=>!!globalThis.records[key],data:()=>globalThis.records[key]});
+      export const setDoc=async(key,value)=>{globalThis.records[key]=JSON.parse(JSON.stringify(value));};
+      export const updateDoc=async(key,fields)=>{if(globalThis.failWrite)throw Error('permission-denied'); globalThis.fields=fields; for(const [path,value] of Object.entries(fields)){const keys=path.split('.');let record=globalThis.records[key];for(const part of keys.slice(0,-1))record=record[part]??=( {} );record[keys.at(-1)]=value;}};
+    ` }));
+  } }] });
+  const storage = new Map<string, string>();
+  const sandbox: any = createContext({ module: { exports: {} }, console, Date, records: {}, auth: { currentUser: { uid: 'first' }, authStateReady: async () => {} }, localStorage: { getItem: (key: string) => storage.get(key) || null, setItem: (key: string, value: string) => storage.set(key, value) } });
+  runInContext(result.outputFiles[0].text, sandbox);
+  const service = sandbox.module.exports;
+  await service.loadStoryProgress();
+  await service.saveSceneProgress('physics_project_zero', 'ch_00_prologue', 'sc_00_3', { choiceMemory: { trustedKai: 'check' }, sceneStates: { sc_00_1: { resolved: true, attempts: 2, mistakes: 1 } } });
+  assert.equal(Object.keys(sandbox.fields).some(key => /totalXpEarned|completedChapterIds|status|score/.test(key)), false);
+  assert.equal(sandbox.records['storyProgress/first_physics_project_zero'].chapterStates.ch_00_prologue.sceneStates.sc_00_1.mistakes, 1);
+  sandbox.failWrite = true;
+  await assert.rejects(service.saveSceneProgress('physics_project_zero', 'ch_00_prologue', 'sc_00_4'), /permission-denied/);
+  sandbox.failWrite = false;
+  await assert.rejects(service.completeChapter({ courseId: 'physics_project_zero', chapterId: 'ch_00_prologue' }), /account changed/);
+  assert.equal(storage.has('squad_story_progress_other_physics_project_zero'), false);
+  const other = await service.loadStoryProgress();
+  assert.equal(other.totalXpEarned, 0);
+  assert.equal(other.chapterStates.ch_00_prologue.choiceMemory, undefined);
+});

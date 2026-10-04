@@ -40,16 +40,15 @@ export const StorySeasonMap: React.FC<StorySeasonMapProps> = ({
 
   // Helper to determine status for a chapter
   const getChapterStatus = (chapter: StoryChapter): ChapterStatus => {
-    const saved = progress.chapterStates[chapter.id]?.status;
-    if (saved) return saved;
+    if (progress.completedChapterIds.includes(chapter.id)) return 'completed';
 
     // Prologue is available by default
-    if (chapter.chapterNumber === 0) return 'available';
+    if (chapter.chapterNumber === 0) return progress.chapterStates[chapter.id]?.lastSceneId ? 'in_progress' : 'available';
 
     // If previous chapter is in completedChapterIds, unlock this chapter
     const prevChapter = season.chapters.find((c) => c.chapterNumber === chapter.chapterNumber - 1);
     if (prevChapter && progress.completedChapterIds.includes(prevChapter.id)) {
-      return 'available';
+      return progress.chapterStates[chapter.id]?.sceneStates ? 'in_progress' : 'available';
     }
 
     return 'locked';

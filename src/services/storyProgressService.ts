@@ -1,8 +1,9 @@
 import { apiFetch } from '../lib/apiFetch';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 import { db, auth } from '../lib/firebase';
 import { UserStoryProgress, ChapterStatus } from '../types/story';
 import { recordQuestionAttempt } from './learningEventService';
+import { removeUndefined } from '../utils/firestorePayload';
 
 const DEFAULT_COURSE_ID = 'physics_project_zero';
 const DEFAULT_SEASON_ID = 'season_01_mechanics';
@@ -58,7 +59,7 @@ export function createDefaultStoryProgress(userId: string, courseId = DEFAULT_CO
     totalXpEarned: 0,
     startedAt: now,
     lastPlayedAt: now,
-    soundEnabled: true
+    soundEnabled: false
   };
 }
 
@@ -66,6 +67,7 @@ export function createDefaultStoryProgress(userId: string, courseId = DEFAULT_CO
  * Loads real user story progress from Firestore (with localStorage fallback cache)
  */
 export async function loadStoryProgress(courseId = DEFAULT_COURSE_ID): Promise<UserStoryProgress> {
+  await auth.authStateReady();
   const currentUid = auth.currentUser?.uid || 'guest_user';
   const progressDocId = `${currentUid}_${courseId}`;
 
@@ -89,7 +91,9 @@ export async function loadStoryProgress(courseId = DEFAULT_COURSE_ID): Promise<U
     const snap = await getDoc(docRef);
 
     if (snap.exists()) {
-      const remoteData = snap.data() as UserStoryProgress;
+      const raw = snap.data() as UserStoryProgress;
+      const defaults = createDefaultStoryProgress(currentUid, courseId);
+      const remoteData = { ...defaults, ...raw, chapterStates: { ...defaults.chapterStates, ...raw.chapterStates } };
       // Update local cache
       try {
         localStorage.setItem(getLocalProgressKey(currentUid, courseId), JSON.stringify(remoteData));
@@ -113,17 +117,21 @@ export async function loadStoryProgress(courseId = DEFAULT_COURSE_ID): Promise<U
 /**
  * Saves scene progress (last scene reached inside a chapter)
  */
+let bookmarkQueue: Promise<void> = Promise.resolve();
 export async function saveSceneProgress(
   courseId: string,
   chapterId: string,
-  sceneId: string
+  sceneId: string,
+  patch: Pick<UserStoryProgress['chapterStates'][string], 'sceneStates' | 'choiceMemory' | 'lastCheckpointId'> = {}
 ): Promise<void> {
+  await auth.authStateReady();
   const currentUid = auth.currentUser?.uid || 'guest_user';
-  const progressDocId = `${currentUid}_${courseId}`;
-
-  try {
+  if (courseId !== DEFAULT_COURSE_ID || !/^ch_0[0-9]_[a-z_]+$/.test(chapterId)) throw new Error('Invalid Story bookmark');
+  const operation = async () => {
+    if ((auth.currentUser?.uid || 'guest_user') !== currentUid) throw new Error('Story account changed');
     const progress = await loadStoryProgress(courseId);
-    const currentChapterState = progress.chapterStates[chapterId] || { status: 'in_progress' };
+    const currentChapterState = progress.chapterStates[chapterId];
+    if (!currentChapterState) throw new Error('Unknown Story chapter');
 
     const updatedProgress: UserStoryProgress = {
       ...progress,
@@ -133,8 +141,8 @@ export async function saveSceneProgress(
         ...progress.chapterStates,
         [chapterId]: {
           ...currentChapterState,
-          status: currentChapterState.status === 'completed' ? 'completed' : 'in_progress',
-          lastSceneId: sceneId
+          lastSceneId: sceneId,
+          ...patch
         }
       }
     };
@@ -146,12 +154,17 @@ export async function saveSceneProgress(
 
     // Update Firestore if user is authenticated
     if (auth.currentUser) {
-      const docRef = doc(db, 'storyProgress', progressDocId);
-      await setDoc(docRef, { currentChapterId: updatedProgress.currentChapterId, lastPlayedAt: updatedProgress.lastPlayedAt, chapterStates: updatedProgress.chapterStates }, { merge: true });
+      if (auth.currentUser.uid !== currentUid) throw new Error('Story account changed');
+      const docRef = doc(db, 'storyProgress', `${currentUid}_${courseId}`);
+      const fields: Record<string, unknown> = { currentChapterId: chapterId, lastPlayedAt: updatedProgress.lastPlayedAt, [`chapterStates.${chapterId}.lastSceneId`]: sceneId };
+      for (const key of ['sceneStates', 'choiceMemory', 'lastCheckpointId'] as const) if (patch[key] !== undefined) fields[`chapterStates.${chapterId}.${key}`] = patch[key];
+      // Update only bookmarks: never overwrite backend completion/status/XP in a racing save.
+      await updateDoc(docRef, removeUndefined(fields));
     }
-  } catch (err) {
-    console.warn('[StoryProgressService] Save scene progress error:', err);
-  }
+  };
+  const write = bookmarkQueue.catch(() => {}).then(operation);
+  bookmarkQueue = write;
+  return write;
 }
 
 /**
@@ -165,11 +178,16 @@ export async function completeChapter(params: {
   score?: number;
   xpEarned?: number;
 }): Promise<UserStoryProgress & { xpAwarded: number }> {
+  await auth.authStateReady();
+  const completingUid = auth.currentUser?.uid;
+  await bookmarkQueue.catch(() => {});
+  if (auth.currentUser?.uid !== completingUid) throw new Error('Story account changed');
   if (auth.currentUser) {
     const response = await apiFetch('/api/story/complete-chapter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(params) });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || 'Story completion failed');
-    try { localStorage.setItem(getLocalProgressKey(auth.currentUser.uid, params.courseId), JSON.stringify(result.progress)); } catch {}
+    if (auth.currentUser?.uid !== completingUid) throw new Error('Story account changed during completion');
+    try { localStorage.setItem(getLocalProgressKey(completingUid!, params.courseId), JSON.stringify(result.progress)); } catch {}
     return { ...result.progress, xpAwarded: result.xpAwarded };
   }
   const { courseId, chapterId, nextChapterId, score = 100, xpEarned = 50 } = params;
@@ -230,12 +248,20 @@ export async function recordStoryQuestionAttempt(params: {
   correctOptionId: string;
   isCorrect: boolean;
   responseTimeMs?: number;
+  skillIds?: string[];
+  attemptNumber?: number;
+  hintUsed?: boolean;
 }): Promise<void> {
   // Dispatches to unified LearningEvent Engine
   recordQuestionAttempt({
     questionId: `story_${params.chapterId}_${params.questionId}`,
     subjectId: 'physics',
     topicId: params.topicId,
+    sectionId: 'mechanics',
+    difficulty: 'story',
+    skillIds: params.skillIds,
+    attemptNumber: params.attemptNumber,
+    hintUsed: params.hintUsed,
     source: 'course',
     correct: params.isCorrect,
     selectedAnswer: params.selectedOptionId,
