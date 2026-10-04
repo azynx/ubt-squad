@@ -123,7 +123,7 @@ export const StoryChapterPlayer: React.FC<StoryChapterPlayerProps> = ({
     setIsFinishing(true);
 
     try {
-      await completeChapter({
+      const completion = await completeChapter({
         courseId,
         seasonId,
         chapterId: chapter.id,
@@ -132,7 +132,7 @@ export const StoryChapterPlayer: React.FC<StoryChapterPlayerProps> = ({
         xpEarned: chapter.xpReward
       });
 
-      addXpNotification(chapter.xpReward, `${chapter.code}: ${chapter.title} аяқталды! +${chapter.xpReward} XP ⚡`);
+      if (completion.xpAwarded > 0) addXpNotification(completion.xpAwarded, `${chapter.code}: ${chapter.title} аяқталды! +${chapter.xpReward} XP ⚡`);
       triggerCelebration();
       setShowCheckpointModal(true);
     } catch (err) {

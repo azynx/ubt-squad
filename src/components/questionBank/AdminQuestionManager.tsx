@@ -162,12 +162,12 @@ export const AdminQuestionManager: React.FC<AdminQuestionManagerProps> = ({
 
   const handleDelete = async (id: string) => {
     if (!window.confirm('Бұл сұрақты қордан жоюға сенімдісіз бе?')) return;
-    await deleteQuestionFromBank(id);
+    if (!(await deleteQuestionFromBank(id))) { alert('Сұрақ өшірілмеді'); return; }
     loadData();
   };
 
   const handleApprove = async (id: string) => {
-    await approveQuestionInBank(id, currentUser?.email);
+    if (!(await approveQuestionInBank(id, currentUser?.email))) { alert('Сұрақ жарияланбады'); return; }
     loadData();
   };
 
@@ -682,7 +682,8 @@ export const AdminQuestionManager: React.FC<AdminQuestionManagerProps> = ({
                       alert('Сұрақ мәтінін жазыңыз.');
                       return;
                     }
-                    await saveQuestionToBank(editingQuestion, currentUser?.email);
+                    const saved = await saveQuestionToBank(editingQuestion, currentUser?.email);
+                    if (!saved.success) { alert(saved.error || 'Сақтау қатесі'); return; }
                     setIsEditModalOpen(false);
                     loadData();
                   }}

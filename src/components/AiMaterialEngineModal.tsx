@@ -1,3 +1,4 @@
+import { apiFetch } from '../lib/apiFetch';
 import React, { useState, useRef, useEffect } from 'react';
 import {
   Sparkles,
@@ -106,7 +107,7 @@ export const AiMaterialEngineModal: React.FC<AiMaterialEngineModalProps> = ({
   // Check AI API status on mount
   useEffect(() => {
     if (isOpen) {
-      fetch('/api/ai/status')
+      apiFetch('/api/ai/status')
         .then((res) => res.json())
         .then((data) => {
           setHasApiKey(data.hasKey);
@@ -180,7 +181,7 @@ export const AiMaterialEngineModal: React.FC<AiMaterialEngineModalProps> = ({
       // Step 1: Text extraction
       if (inputTab === 'file' && selectedFile) {
         setProcessingMessage(`«${selectedFile.name}» файлынан мәтінді оқу жүруде...`);
-        const extractRes = await fetch('/api/ai/extract-text', {
+        const extractRes = await apiFetch('/api/ai/extract-text', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -206,7 +207,7 @@ export const AiMaterialEngineModal: React.FC<AiMaterialEngineModalProps> = ({
         setProcessingStage(2);
         setProcessingMessage('Мәтіндегі дайын сұрақтар мен жауап нұсқалары танылуда...');
 
-        const detectRes = await fetch('/api/ai/detect-questions', {
+        const detectRes = await apiFetch('/api/ai/detect-questions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -239,7 +240,7 @@ export const AiMaterialEngineModal: React.FC<AiMaterialEngineModalProps> = ({
         setProcessingStage(4);
         setProcessingMessage(`${questionCount} сұрақ пен флеш-карталарды құрастыру...`);
 
-        const processRes = await fetch('/api/ai/process-material', {
+        const processRes = await apiFetch('/api/ai/process-material', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -278,7 +279,7 @@ export const AiMaterialEngineModal: React.FC<AiMaterialEngineModalProps> = ({
 
     try {
       addXpNotification(0, 'Сұрақ қайта жасалуда...');
-      const res = await fetch('/api/ai/regenerate-question', {
+      const res = await apiFetch('/api/ai/regenerate-question', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -472,7 +473,7 @@ export const AiMaterialEngineModal: React.FC<AiMaterialEngineModalProps> = ({
     setFeynmanResult(null);
 
     try {
-      const res = await fetch('/api/ai/evaluate-feynman', {
+      const res = await apiFetch('/api/ai/evaluate-feynman', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

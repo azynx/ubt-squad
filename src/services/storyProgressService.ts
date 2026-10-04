@@ -1,3 +1,4 @@
+import { apiFetch } from '../lib/apiFetch';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { db, auth } from '../lib/firebase';
 import { UserStoryProgress, ChapterStatus } from '../types/story';
@@ -96,7 +97,7 @@ export async function loadStoryProgress(courseId = DEFAULT_COURSE_ID): Promise<U
       return remoteData;
     } else {
       // First time player: Initialize in Firestore
-      const initial = cached || createDefaultStoryProgress(currentUid, courseId);
+      const initial = createDefaultStoryProgress(currentUid, courseId);
       await setDoc(docRef, initial, { merge: true });
       try {
         localStorage.setItem(getLocalProgressKey(currentUid, courseId), JSON.stringify(initial));
@@ -146,7 +147,7 @@ export async function saveSceneProgress(
     // Update Firestore if user is authenticated
     if (auth.currentUser) {
       const docRef = doc(db, 'storyProgress', progressDocId);
-      await setDoc(docRef, updatedProgress, { merge: true });
+      await setDoc(docRef, { currentChapterId: updatedProgress.currentChapterId, lastPlayedAt: updatedProgress.lastPlayedAt, chapterStates: updatedProgress.chapterStates }, { merge: true });
     }
   } catch (err) {
     console.warn('[StoryProgressService] Save scene progress error:', err);
@@ -163,14 +164,21 @@ export async function completeChapter(params: {
   nextChapterId?: string;
   score?: number;
   xpEarned?: number;
-}): Promise<UserStoryProgress> {
+}): Promise<UserStoryProgress & { xpAwarded: number }> {
+  if (auth.currentUser) {
+    const response = await apiFetch('/api/story/complete-chapter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(params) });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Story completion failed');
+    try { localStorage.setItem(getLocalProgressKey(auth.currentUser.uid, params.courseId), JSON.stringify(result.progress)); } catch {}
+    return { ...result.progress, xpAwarded: result.xpAwarded };
+  }
   const { courseId, chapterId, nextChapterId, score = 100, xpEarned = 50 } = params;
-  const currentUid = auth.currentUser?.uid || 'guest_user';
-  const progressDocId = `${currentUid}_${courseId}`;
+  const currentUid = 'guest_user';
 
   const progress = await loadStoryProgress(courseId);
   const now = new Date().toISOString();
 
+  if (progress.completedChapterIds.includes(chapterId)) return { ...progress, xpAwarded: 0 };
   const completedSet = new Set(progress.completedChapterIds);
   completedSet.add(chapterId);
 
@@ -189,8 +197,7 @@ export async function completeChapter(params: {
     const nextCurrent = updatedChapterStates[nextChapterId];
     if (!nextCurrent || nextCurrent.status === 'locked') {
       updatedChapterStates[nextChapterId] = {
-        status: 'available',
-        lastSceneId: undefined
+        status: 'available'
       };
     }
   }
@@ -209,17 +216,7 @@ export async function completeChapter(params: {
     localStorage.setItem(getLocalProgressKey(currentUid, courseId), JSON.stringify(updatedProgress));
   } catch {}
 
-  // Save to Firestore
-  if (auth.currentUser) {
-    try {
-      const docRef = doc(db, 'storyProgress', progressDocId);
-      await setDoc(docRef, updatedProgress, { merge: true });
-    } catch (err) {
-      console.warn('[StoryProgressService] Firestore completeChapter error:', err);
-    }
-  }
-
-  return updatedProgress;
+  return { ...updatedProgress, xpAwarded: xpEarned };
 }
 
 /**

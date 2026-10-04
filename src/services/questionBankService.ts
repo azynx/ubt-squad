@@ -1,3 +1,4 @@
+import { removeUndefined } from '../utils/firestorePayload';
 import {
   collection,
   doc,
@@ -48,8 +49,8 @@ let isLoadedFromFirestore = false;
  * Loads published questions from Firestore via unified questionRepository
  * Merges and deduplicates legacy questions and canonical questionBank
  */
-export async function loadQuestionBank(forceReload = false): Promise<QuestionBankItem[]> {
-  const unified = await loadUnifiedQuestionBank(forceReload);
+export async function loadQuestionBank(forceReload = false, requireAuthoritativePublication = false): Promise<QuestionBankItem[]> {
+  const unified = await loadUnifiedQuestionBank(forceReload, requireAuthoritativePublication);
   memoryQuestionBank = unified as QuestionBankItem[];
   isLoadedFromFirestore = true;
   return memoryQuestionBank;
@@ -280,6 +281,7 @@ export async function saveQuestionToBank(
     difficulty: item.difficulty || 'medium',
     sourceType: item.sourceType || 'manual',
     status: item.status || 'published',
+    ...(item.visibility ? { visibility: item.visibility } : !item.id ? { visibility: 'public' as const } : {}),
     createdAt: item.createdAt || new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     usageCount: item.usageCount || 0,
@@ -288,9 +290,13 @@ export async function saveQuestionToBank(
   };
 
   try {
-    await setDoc(doc(db, 'questionBank', id), fullItem, { merge: true });
+    if (!item.visibility) {
+      const existing = await getDoc(doc(db, 'questionBank', id));
+      if (!existing.exists()) fullItem.visibility = 'public';
+    }
+    await setDoc(doc(db, 'questionBank', id), removeUndefined(fullItem), { merge: true });
   } catch (err) {
-    console.warn('Firestore saveQuestionToBank note:', err);
+    return { success: false, error: err instanceof Error ? err.message : String(err) };
   }
 
   // Update in-memory cache
@@ -311,7 +317,8 @@ export async function deleteQuestionFromBank(id: string): Promise<boolean> {
   try {
     await deleteDoc(doc(db, 'questionBank', id));
   } catch (err) {
-    console.warn('Firestore deleteQuestionFromBank note:', err);
+    console.error('Firestore deleteQuestionFromBank failed:', err);
+    return false;
   }
 
   memoryQuestionBank = memoryQuestionBank.filter((q) => q.id !== id);
@@ -323,13 +330,14 @@ export async function deleteQuestionFromBank(id: string): Promise<boolean> {
  */
 export async function approveQuestionInBank(id: string, userEmail?: string): Promise<boolean> {
   try {
-    await updateDoc(doc(db, 'questionBank', id), {
+    await updateDoc(doc(db, 'questionBank', id), removeUndefined({
       status: 'published',
       verifiedBy: userEmail || 'admin',
       updatedAt: new Date().toISOString()
-    });
+    }));
   } catch (err) {
-    console.warn('Firestore approveQuestionInBank note:', err);
+    console.error('Firestore approveQuestionInBank failed:', err);
+    return false;
   }
 
   const item = memoryQuestionBank.find((q) => q.id === id);
@@ -438,7 +446,7 @@ export async function syncStarterQuestionsToFirestore(
 
     chunk.forEach((item) => {
       const ref = doc(db, 'questionBank', item.id);
-      batch.set(ref, item, { merge: true });
+      batch.set(ref, removeUndefined(item), { merge: true });
     });
 
     try {
@@ -446,7 +454,7 @@ export async function syncStarterQuestionsToFirestore(
       synced += chunk.length;
       if (onProgress) onProgress(synced, total);
     } catch (e) {
-      console.warn('Batch commit note:', e);
+      throw e;
     }
   }
 

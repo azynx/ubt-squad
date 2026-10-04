@@ -12,6 +12,7 @@ export interface QuestionBankItem {
   explanation: string;
   difficulty: 'easy' | 'medium' | 'hard';
   sourceType: 'manual' | 'ai_generated' | 'official_sample' | 'uploaded_material';
+  visibility?: 'public' | 'group' | 'private';
   status: 'draft' | 'needs_review' | 'published' | 'archived';
   createdAt: string;
   updatedAt?: string;

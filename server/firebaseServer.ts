@@ -1,7 +1,10 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
+import { getApps, initializeApp } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
+import { getFirestore } from 'firebase-admin/firestore';
 import firebaseConfig from '../firebase-applet-config.json';
 
-// Initialize Firebase App singleton for server-side operations
-const serverApp = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
-export const serverDb = getFirestore(serverApp, firebaseConfig.firestoreDatabaseId);
+// Credentials come from the deployment service identity / ADC, never the browser.
+const serverApp = getApps().find((app) => app.name === 'ubt-server') ||
+  initializeApp({ projectId: process.env.FIREBASE_PROJECT_ID || firebaseConfig.projectId }, 'ubt-server');
+export const serverDb = getFirestore(serverApp, process.env.FIRESTORE_DATABASE_ID || firebaseConfig.firestoreDatabaseId);
+export const serverAuth = getAuth(serverApp);

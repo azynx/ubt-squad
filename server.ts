@@ -1,4 +1,6 @@
 import express from 'express';
+import { requireFirebaseAuth, requireFounder, requireTelegramWebhookSecret, createUserRateLimit } from './server/apiAuth';
+import { registerTrustedMutations } from './server/trustedMutations';
 import path from 'path';
 import dotenv from 'dotenv';
 import { createServer as createViteServer } from 'vite';
@@ -32,9 +34,21 @@ dotenv.config();
 const app = express();
 const PORT = 3000;
 
+// Authenticate before parsing large uploads or invoking resource-consuming handlers.
+app.use('/api', (req, res, next) => {
+  if (req.method === 'GET' && req.path === '/health') return next();
+  if (req.method === 'POST' && req.path === '/telegram-webhook') return requireTelegramWebhookSecret(req, res, next);
+  return requireFirebaseAuth(req, res, next);
+});
+app.use(['/api/send-daily-missions', '/api/telegram-notify-purchase', '/api/question-bank', '/api/mock-unt'], requireFounder);
+app.use(['/api/ai', '/api/question-bank', '/api/mock-unt'], createUserRateLimit(20));
+app.use('/api/groups/join', createUserRateLimit(10));
+
 // High payload limits for PDF / images base64 uploads
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
+
+registerTrustedMutations(app);
 
 // 1. Health check
 app.get('/api/health', (req, res) => {

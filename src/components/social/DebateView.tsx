@@ -1,3 +1,4 @@
+import { apiFetch } from '../../lib/apiFetch';
 import React, { useState } from 'react';
 import {
   Scale,
@@ -104,7 +105,7 @@ export const DebateView: React.FC = () => {
       .join('\n\n');
 
     try {
-      const response = await fetch('/api/ai/analyze-debate', {
+      const response = await apiFetch('/api/ai/analyze-debate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

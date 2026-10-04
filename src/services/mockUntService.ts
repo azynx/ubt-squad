@@ -1,3 +1,4 @@
+import { removeUndefined } from '../utils/firestorePayload';
 import {
   collection,
   doc,
@@ -130,9 +131,9 @@ export async function saveQuestionToBank(item: Partial<QuestionBankItem>): Promi
   };
 
   try {
-    await setDoc(doc(db, 'questionBank', id), cleanItem, { merge: true });
+    await setDoc(doc(db, 'questionBank', id), removeUndefined(cleanItem), { merge: true });
   } catch (err) {
-    console.warn('Firestore question save error:', err);
+    throw err;
   }
 
   return id;
@@ -142,7 +143,7 @@ export async function deleteQuestionFromBank(id: string): Promise<void> {
   try {
     await deleteDoc(doc(db, 'questionBank', id));
   } catch (err) {
-    console.warn('Firestore question delete error:', err);
+    throw err;
   }
 }
 

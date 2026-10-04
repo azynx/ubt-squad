@@ -1,3 +1,4 @@
+import { apiFetch } from '../../lib/apiFetch';
 import React, { useState, useEffect } from 'react';
 import {
   ShieldCheck,
@@ -115,7 +116,7 @@ export const MockAdminDashboard: React.FC = () => {
     setIsGenerating(true);
     try {
       const subjectName = ALL_EXAM_SUBJECTS[genSubject]?.name || genSubject;
-      const res = await fetch('/api/mock-unt/generate-questions', {
+      const res = await apiFetch('/api/mock-unt/generate-questions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -160,10 +161,10 @@ export const MockAdminDashboard: React.FC = () => {
 
   // 2. Approve Draft Questions
   const handleApproveQuestion = async (q: QuestionBankItem) => {
-    await saveQuestionToBank({
+    try { await saveQuestionToBank({
       ...q,
       status: 'published'
-    });
+    }); } catch (err) { alert(String(err)); return; }
     setQuestions((prev) => [
       q,
       ...prev.filter((item) => item.id !== q.id)
@@ -173,10 +174,7 @@ export const MockAdminDashboard: React.FC = () => {
 
   const handleApproveAllDrafts = async () => {
     for (const q of generatedDrafts) {
-      await saveQuestionToBank({
-        ...q,
-        status: 'published'
-      });
+      try { await saveQuestionToBank({ ...q, status: 'published' }); } catch (err) { alert(String(err)); return; }
     }
     setQuestions((prev) => [...generatedDrafts.map((d) => ({ ...d, status: 'published' as const })), ...prev]);
     setGeneratedDrafts([]);
@@ -202,7 +200,7 @@ export const MockAdminDashboard: React.FC = () => {
 
       const subjectName = ALL_EXAM_SUBJECTS[uploadSubject]?.name || uploadSubject;
 
-      const res = await fetch('/api/mock-unt/parse-source', {
+      const res = await apiFetch('/api/mock-unt/parse-source', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -270,7 +268,7 @@ export const MockAdminDashboard: React.FC = () => {
       usageCount: 0
     };
 
-    await saveQuestionToBank(item);
+    try { await saveQuestionToBank(item); } catch (err) { alert(String(err)); return; }
     setQuestions((prev) => [item as QuestionBankItem, ...prev]);
     setParsedSourceQuestions((prev) => prev.filter((p) => p.questionText !== rawQ.questionText));
   };
@@ -308,7 +306,7 @@ export const MockAdminDashboard: React.FC = () => {
   // 6. Delete Question
   const handleDeleteQuestion = async (id: string) => {
     if (confirm('Сұрақты өшіруді растайсыз ба?')) {
-      await deleteQuestionFromBank(id);
+      try { await deleteQuestionFromBank(id); } catch (err) { alert(String(err)); return; }
       setQuestions((prev) => prev.filter((q) => q.id !== id));
     }
   };
@@ -316,7 +314,7 @@ export const MockAdminDashboard: React.FC = () => {
   // 7. Save Edited Question
   const handleSaveEdit = async () => {
     if (!editingQuestion) return;
-    await saveQuestionToBank(editingQuestion);
+    try { await saveQuestionToBank(editingQuestion); } catch (err) { alert(String(err)); return; }
     setQuestions((prev) => prev.map((q) => (q.id === editingQuestion.id ? editingQuestion : q)));
     setEditingQuestion(null);
   };

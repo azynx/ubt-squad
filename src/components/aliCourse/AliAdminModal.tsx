@@ -1,3 +1,4 @@
+import { apiFetch } from '../../lib/apiFetch';
 import React, { useState, useEffect } from 'react';
 import { ShieldCheck, UserCheck, UserX, Search, Sparkles, Check, AlertCircle, RefreshCw, Video, Plus } from 'lucide-react';
 import { collection, getDocs, getDoc, doc, setDoc, updateDoc, query, where } from 'firebase/firestore';
@@ -43,7 +44,8 @@ export const AliAdminModal: React.FC = () => {
     setLoading(true);
     setMessage(null);
 
-    const cleanInput = emailOrUid.trim().toLowerCase();
+    const rawInput = emailOrUid.trim();
+    const cleanInput = rawInput.includes('@') || /^tg_/i.test(rawInput) ? rawInput.toLowerCase() : rawInput;
 
     try {
       // 1. Record in ali_course_access collection
@@ -64,12 +66,12 @@ export const AliAdminModal: React.FC = () => {
       let targetUserName = '';
 
       if (!querySnap.empty) {
-        querySnap.forEach(async (uDoc) => {
+        await Promise.all(querySnap.docs.map(async (uDoc) => {
           const uData = uDoc.data();
           if (uData.telegram_id) foundTelegramId = String(uData.telegram_id);
           if (uData.name) targetUserName = uData.name;
           await updateDoc(doc(db, 'users', uDoc.id), { ali_access: true });
-        });
+        }));
       } else {
         // Try direct UID update
         try {
@@ -94,7 +96,7 @@ export const AliAdminModal: React.FC = () => {
 
       // Trigger Telegram bot congratulatory message if user is on Telegram
       if (foundTelegramId) {
-        fetch('/api/telegram-notify-purchase', {
+        apiFetch('/api/telegram-notify-purchase', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ telegramId: foundTelegramId, userName: targetUserName })
@@ -124,9 +126,9 @@ export const AliAdminModal: React.FC = () => {
       const usersRef = collection(db, 'users');
       const emailQuery = query(usersRef, where('email', '==', email.toLowerCase()));
       const querySnap = await getDocs(emailQuery);
-      querySnap.forEach(async (uDoc) => {
+      await Promise.all(querySnap.docs.map(async (uDoc) => {
         await updateDoc(doc(db, 'users', uDoc.id), { ali_access: false });
-      });
+      }));
 
       setMessage({
         type: 'success',

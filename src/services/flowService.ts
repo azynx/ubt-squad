@@ -1,3 +1,5 @@
+import { apiFetch } from '../lib/apiFetch';
+import { isPublicPublishedQuestion } from '../utils/questionPublication';
 import {
   collection,
   doc,
@@ -58,7 +60,8 @@ export function getPostScoreBreakdown(postId: string): FlowCandidateScoreBreakdo
 }
 
 // Convert a QuestionBankItem into a FlowPost representation (using zero default stats for real data integrity)
-export function questionBankItemToFlowPost(q: QuestionBankItem): FlowPost {
+export function questionBankItemToFlowPost(q: QuestionBankItem): FlowPost | null {
+  if (!isPublicPublishedQuestion(q)) return null;
   return {
     id: `qb_flow_${q.id}`,
     authorId: 'system_curator',
@@ -244,8 +247,8 @@ export async function fetchFlowPosts(params: {
         return { posts: [], hasMore: false };
       }
 
-      const qbItems = await loadQuestionBank();
-      const allQbFlowPosts = qbItems.map(questionBankItemToFlowPost);
+      const qbItems = await loadQuestionBank(true, true);
+      const allQbFlowPosts = qbItems.map(questionBankItemToFlowPost).filter((p): p is FlowPost => p !== null);
       const savedList: FlowPost[] = [];
 
       allQbFlowPosts.forEach((p) => {
@@ -326,8 +329,8 @@ export async function fetchFlowPosts(params: {
   }
 
   // Question bank posts
-  const qbItems = await loadQuestionBank();
-  let qbFlowPosts = qbItems.map(questionBankItemToFlowPost);
+  const qbItems = await loadQuestionBank(true, true);
+  let qbFlowPosts = qbItems.map(questionBankItemToFlowPost).filter((p): p is FlowPost => p !== null);
   qbFlowPosts = qbFlowPosts.map((p) => applyStatsToPost(p, statsMap));
 
   let allAvailable = [...firestorePosts, ...qbFlowPosts];
@@ -532,115 +535,16 @@ export async function submitFlowAnswer(params: {
   topicName?: string;
   isQuestionBank?: boolean;
 }): Promise<{ isFirstAnswer: boolean; response: FlowResponse }> {
-  const { postId, selectedAnswer, isCorrect, userId, userName, responseTimeMs, subjectId, topicId, topicName, isQuestionBank } = params;
-
-  const respId = `resp_${postId}_${userId}`;
-  const response: FlowResponse = {
-    id: respId,
-    postId,
-    userId,
-    userName,
-    selectedAnswer,
-    isCorrect,
-    answeredAt: new Date().toISOString(),
-    responseTimeMs
-  };
-
-  const localKey = `${postId}_${userId}`;
-  let isFirstAnswer = !localUserResponses.has(localKey);
-
-  // If not found in local cache, verify if response doc already existed in Firestore
-  if (isFirstAnswer && userId) {
-    try {
-      const existingSnap = await getDoc(doc(db, 'flowResponses', respId));
-      if (existingSnap.exists()) {
-        isFirstAnswer = false;
-      }
-    } catch (e) {}
+  const response = await apiFetch('/api/flow/answer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ postId: params.postId, selectedAnswer: params.selectedAnswer }) });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || 'Answer could not be saved');
+  localUserResponses.set(`${params.postId}_${params.userId}`, result.response);
+  if (result.isFirstAnswer) {
+    recordFlowAnswerSignal({ userId: params.userId, subjectId: params.subjectId || 'general', topicId: params.topicId || 'general', topicName: params.topicName || 'Жалпы тақырып', isCorrect: result.response.isCorrect, responseTimeMs: params.responseTimeMs }).catch(console.warn);
+    recordQuestionAttempt({ questionId: params.postId, subjectId: params.subjectId || 'general', topicId: params.topicId, source: 'flow', correct: result.response.isCorrect, selectedAnswer: params.selectedAnswer, responseTimeMs: params.responseTimeMs }).catch(console.warn);
+    localQuestionStatsCache.clear();
   }
-
-  // Cache locally
-  localUserResponses.set(localKey, response);
-
-  // Write response doc
-  try {
-    await setDoc(doc(db, 'flowResponses', respId), removeUndefined(response), { merge: true });
-
-    // ONLY increment global question statistics and user topic profile if this is the user's first answer
-    if (isFirstAnswer) {
-      // Deterministically record learning signal for V4 Personalized "Саған" ranking
-      if (userId) {
-        recordFlowAnswerSignal({
-          userId,
-          subjectId: subjectId || 'general',
-          topicId: topicId || 'general',
-          topicName: topicName || 'Жалпы тақырып',
-          isCorrect,
-          responseTimeMs
-        }).catch((err) => console.warn('Record answer signal note:', err));
-
-        // Record standardized LearningEvent for Proof Engine
-        recordQuestionAttempt({
-          questionId: postId,
-          subjectId: subjectId || 'general',
-          topicId: topicId,
-          source: 'flow',
-          correct: isCorrect,
-          selectedAnswer,
-          responseTimeMs,
-          metadata: {
-            isQuestionBank: !!isQuestionBank,
-            topicName: topicName || undefined
-          }
-        }).catch((err) => {
-          console.debug('[LearningEventEngine] Flow answer event note:', err);
-        });
-      }
-
-      // 1. Update dedicated flowQuestionStats collection (works for both user posts & question bank posts)
-      const qStatsRef = doc(db, 'flowQuestionStats', postId);
-      const qStatsPayload: any = {
-        postId,
-        answerCount: increment(1),
-        [`optionCounts.${selectedAnswer}`]: increment(1),
-        updatedAt: new Date().toISOString()
-      };
-      if (isCorrect) {
-        qStatsPayload.correctCount = increment(1);
-      }
-      await setDoc(qStatsRef, qStatsPayload, { merge: true }).catch(() => {});
-
-      // Update local question stats cache
-      const cached = localQuestionStatsCache.get(postId) || {
-        postId,
-        answerCount: 0,
-        correctCount: 0,
-        optionCounts: { A: 0, B: 0, C: 0, D: 0 }
-      };
-      cached.answerCount += 1;
-      if (isCorrect) cached.correctCount += 1;
-      if (!cached.optionCounts) cached.optionCounts = { A: 0, B: 0, C: 0, D: 0 };
-      cached.optionCounts[selectedAnswer] = (cached.optionCounts[selectedAnswer] || 0) + 1;
-      localQuestionStatsCache.set(postId, cached);
-
-      // 2. If it's a user post stored in Firestore, also increment flowPosts doc
-      if (!isQuestionBank && !postId.startsWith('qb_flow_')) {
-        const postRef = doc(db, 'flowPosts', postId);
-        const updatePayload: any = {
-          answerCount: increment(1),
-          [`optionCounts.${selectedAnswer}`]: increment(1)
-        };
-        if (isCorrect) {
-          updatePayload.correctCount = increment(1);
-        }
-        await updateDoc(postRef, updatePayload).catch(() => {});
-      }
-    }
-  } catch (err) {
-    console.warn('Flow answer submission note:', err);
-  }
-
-  return { isFirstAnswer, response };
+  return result;
 }
 
 /**
@@ -688,45 +592,8 @@ export async function persistUserFlowAnswer(params: {
   currentCombo: number;
   isBoss?: boolean;
 }): Promise<{ bestCombo: number; bossesDefeated: number }> {
-  const { userId, isFirstAnswer, isCorrect, currentCombo, isBoss } = params;
-  if (!userId || !isFirstAnswer) {
-    return { bestCombo: 0, bossesDefeated: 0 };
-  }
-
-  try {
-    const userRef = doc(db, 'users', userId);
-    const userSnap = await getDoc(userRef);
-    const existingData = userSnap.exists() ? userSnap.data() : {};
-    const existingBest = Number(existingData.bestCombo) || 0;
-    const existingBosses = Number(existingData.bossesDefeated) || 0;
-
-    const newBestCombo = Math.max(existingBest, currentCombo);
-    const newBossesDefeated = isBoss && isCorrect ? existingBosses + 1 : existingBosses;
-
-    const updates: any = {
-      totalFlowAnswers: increment(1),
-      updatedAt: new Date().toISOString()
-    };
-    if (isCorrect) {
-      updates.totalFlowCorrect = increment(1);
-    }
-    if (newBestCombo > existingBest) {
-      updates.bestCombo = newBestCombo;
-    }
-    if (isBoss && isCorrect) {
-      updates.bossesDefeated = increment(1);
-    }
-
-    await updateDoc(userRef, updates).catch(() => {});
-
-    return {
-      bestCombo: newBestCombo,
-      bossesDefeated: newBossesDefeated
-    };
-  } catch (err) {
-    console.warn('Persist user flow answer note:', err);
-    return { bestCombo: currentCombo, bossesDefeated: 0 };
-  }
+  const stats = await getUserFlowStats(params.userId);
+  return { bestCombo: stats.bestCombo, bossesDefeated: stats.bossesDefeated };
 }
 
 /**
@@ -782,107 +649,37 @@ export async function checkPostSaved(postId: string, userId?: string): Promise<b
 /**
  * Toggle Save / Bookmark
  */
-export async function toggleSaveFlowPost(
-  postId: string,
-  userId: string
-): Promise<{ saved: boolean }> {
-  const saveId = `save_${postId}_${userId}`;
-  const isCurrentlySaved = localUserSavedPostIds.has(postId);
-
-  if (isCurrentlySaved) {
-    localUserSavedPostIds.delete(postId);
-    try {
-      await deleteDoc(doc(db, 'flowSaved', saveId));
-      if (!postId.startsWith('qb_flow_')) {
-        await updateDoc(doc(db, 'flowPosts', postId), {
-          saveCount: increment(-1)
-        }).catch(() => {});
-      }
-    } catch (e) {}
-    return { saved: false };
-  } else {
-    localUserSavedPostIds.add(postId);
-    try {
-      const data: FlowSaved = {
-        id: saveId,
-        userId,
-        postId,
-        savedAt: new Date().toISOString()
-      };
-      await setDoc(doc(db, 'flowSaved', saveId), data);
-      if (!postId.startsWith('qb_flow_')) {
-        await updateDoc(doc(db, 'flowPosts', postId), {
-          saveCount: increment(1)
-        }).catch(() => {});
-      }
-    } catch (e) {}
-    return { saved: true };
-  }
+export async function toggleSaveFlowPost(postId: string, userId: string): Promise<{ saved: boolean }> {
+  const active = !(await checkPostSaved(postId, userId));
+  const result = await mutateFlowEngagement(postId, 'save', active);
+  if (result.active) localUserSavedPostIds.add(postId); else localUserSavedPostIds.delete(postId);
+  return { saved: result.active };
 }
 
 /**
  * Toggle Like / Useful on post
  */
-export async function toggleLikeFlowPost(
-  postId: string,
-  userId: string
-): Promise<{ liked: boolean }> {
-  const isLiked = localUserLikedPostIds.has(postId);
-
-  if (isLiked) {
-    localUserLikedPostIds.delete(postId);
-    if (!postId.startsWith('qb_flow_')) {
-      try {
-        await updateDoc(doc(db, 'flowPosts', postId), {
-          likeCount: increment(-1)
-        }).catch(() => {});
-      } catch (e) {}
-    }
-    return { liked: false };
-  } else {
-    localUserLikedPostIds.add(postId);
-    if (!postId.startsWith('qb_flow_')) {
-      try {
-        await updateDoc(doc(db, 'flowPosts', postId), {
-          likeCount: increment(1)
-        }).catch(() => {});
-      } catch (e) {}
-    }
-    return { liked: true };
-  }
+export async function toggleLikeFlowPost(postId: string, userId: string): Promise<{ liked: boolean }> {
+  const result = await mutateFlowEngagement(postId, 'like', !localUserLikedPostIds.has(postId));
+  if (result.active) localUserLikedPostIds.add(postId); else localUserLikedPostIds.delete(postId);
+  return { liked: result.active };
 }
 
 /**
  * Toggle Hard / 😈 Қиын on post
  */
-export async function toggleHardFlowPost(
-  postId: string,
-  userId: string
-): Promise<{ hard: boolean }> {
-  const hardKey = `hard_${postId}`;
-  const isHard = localUserLikedPostIds.has(hardKey);
+export async function toggleHardFlowPost(postId: string, userId: string): Promise<{ hard: boolean }> {
+  const key = 'hard_' + postId;
+  const result = await mutateFlowEngagement(postId, 'hard', !localUserLikedPostIds.has(key));
+  if (result.active) localUserLikedPostIds.add(key); else localUserLikedPostIds.delete(key);
+  return { hard: result.active };
+}
 
-  if (isHard) {
-    localUserLikedPostIds.delete(hardKey);
-    if (!postId.startsWith('qb_flow_')) {
-      try {
-        await updateDoc(doc(db, 'flowPosts', postId), {
-          hardCount: increment(-1)
-        }).catch(() => {});
-      } catch (e) {}
-    }
-    return { hard: false };
-  } else {
-    localUserLikedPostIds.add(hardKey);
-    if (!postId.startsWith('qb_flow_')) {
-      try {
-        await updateDoc(doc(db, 'flowPosts', postId), {
-          hardCount: increment(1)
-        }).catch(() => {});
-      } catch (e) {}
-    }
-    return { hard: true };
-  }
+async function mutateFlowEngagement(postId: string, action: string, active: boolean, documentId?: string): Promise<{ active: boolean }> {
+  const response = await apiFetch('/api/flow/engagement', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ postId, action, active, documentId }) });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || 'Engagement could not be saved');
+  return result;
 }
 
 /**
@@ -1028,7 +825,7 @@ export async function createFlowPost(data: {
     const authorDoc = await getDoc(doc(db, 'users', data.authorId));
     if (authorDoc.exists()) {
       const aData = authorDoc.data();
-      if (aData.email === FOUNDER_EMAIL || data.authorId === 'founder_ali' || (aData.isVerified && aData.verificationType === 'founder')) {
+      if (aData.isVerified && aData.verificationType === 'founder') {
         authorIsVerified = true;
         authorVerificationType = 'founder';
       } else if (aData.isVerified) {
@@ -1204,9 +1001,7 @@ export async function addFlowComment(params: {
   try {
     await setDoc(doc(db, 'flowComments', id), removeUndefined(comment));
     if (!postId.startsWith('qb_flow_')) {
-      await updateDoc(doc(db, 'flowPosts', postId), {
-        commentCount: increment(1)
-      }).catch(() => {});
+      await mutateFlowEngagement(postId, 'comment', true, id);
     }
   } catch (err) {
     console.warn('Add comment note:', err);
@@ -1702,7 +1497,7 @@ export async function fetchCreatorProfile(
       createdAt = uData.createdAt || createdAt;
 
       // Official founder check: authenticated email or explicit founder verification in DB
-      if (uData.email === FOUNDER_EMAIL || targetUid === 'founder_ali' || (uData.isVerified && uData.verificationType === 'founder')) {
+      if (uData.isVerified && uData.verificationType === 'founder') {
         isVerified = true;
         verificationType = 'founder';
         name = uData.displayName || 'Ali Dalelkhan';
@@ -2163,9 +1958,7 @@ export async function deleteFlowComment(commentId: string, postId: string): Prom
       status: 'deleted'
     });
     if (!postId.startsWith('qb_flow_')) {
-      await updateDoc(doc(db, 'flowPosts', postId), {
-        commentCount: increment(-1)
-      }).catch(() => {});
+      await mutateFlowEngagement(postId, 'comment', false, commentId);
     }
     return true;
   } catch (e) {
@@ -2200,7 +1993,7 @@ export async function toggleVoteUsefulComment(
       }
 
       await updateDoc(cRef, {
-        usefulCount: newCount,
+        usefulCount: new Set(newUsers).size,
         usefulUserIds: newUsers
       });
 
@@ -2234,9 +2027,7 @@ export async function reportFlowPost(params: {
   try {
     await setDoc(doc(db, 'flowReports', id), report);
     if (!params.postId.startsWith('qb_flow_')) {
-      await updateDoc(doc(db, 'flowPosts', params.postId), {
-        reportCount: increment(1)
-      }).catch(() => {});
+      await mutateFlowEngagement(params.postId, 'report', true, id);
     }
     return true;
   } catch (err) {

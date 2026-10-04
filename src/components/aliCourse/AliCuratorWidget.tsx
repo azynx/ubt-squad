@@ -1,3 +1,4 @@
+import { apiFetch } from '../../lib/apiFetch';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Sparkles,
@@ -109,7 +110,7 @@ export const AliCuratorWidget: React.FC = () => {
     setIsLoading(true);
 
     try {
-      const response = await fetch('/api/ai/curator-chat', {
+      const response = await apiFetch('/api/ai/curator-chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

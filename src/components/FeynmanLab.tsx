@@ -1,3 +1,4 @@
+import { apiFetch } from '../lib/apiFetch';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Brain,
@@ -251,7 +252,7 @@ export const FeynmanLab: React.FC = () => {
     try {
       const materialSnippet = selectedMat ? selectedMat.content.slice(0, 1500) : '';
 
-      const response = await fetch('/api/ai/evaluate-feynman', {
+      const response = await apiFetch('/api/ai/evaluate-feynman', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
