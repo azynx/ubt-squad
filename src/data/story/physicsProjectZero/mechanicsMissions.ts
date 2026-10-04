@@ -166,6 +166,13 @@ export const MECHANICS_PLAYABLE_CHAPTERS: StoryChapter[] = definitions.map((defi
       ...extraScenes.map(scene => ({ ...scene, isCheckpoint: checkpoint })),
       { id: ids[2], type: 'dialogue', title: m.title, missionId: m.id, world: definition.world, characterId: m.kai ? 'kai' : 'aria', speakerText: m.kai || (index === definition.missions.length - 1 ? definition.ending : 'Шешім қабылданды. Келесі жүйені тексереміз.') }
     );
+    if (m.id === '2.1') {
+      for (const [position, mode] of (['intro', 'learn', 'consequence'] as const).entries()) {
+        const scene = scenes.find(s => s.id === ids[position])!;
+        scene.goldenTrain = mode;
+        if (mode === 'learn') scene.isCheckpoint = true;
+      }
+    }
     return { id: m.id, title: m.title, skillIds: m.skills, estimatedMinutes: extraScenes.length ? 6 : m.proof.kind === 'select' ? 3 : 4, sceneIds: [ids[0], ids[1], ...extraScenes.map(s => s.id), ids[2]], checkpoint };
   });
   if (number === 7) scenes.push({ id: 'ch_07_signal', type: 'cinematic', world: 'ghost', characterId: 'lawBreaker', narration: ['Сен заңдарды қалпына келтіріп жатырмын деп ойлайсың.'] }, { id: 'ch_07_signal_reply', type: 'cinematic', world: 'ghost', characterId: 'lawBreaker', narration: ['Ал егер олар әдейі бұзылған болса ше?'] }, { id: 'ch_08_teaser', type: 'teaser', world: 'ghost', title: 'GHOST TRIAL / ӨТКЕНДЕГІ ӨЗІҢ', narration: ['USER MODEL FOUND', 'PAST ERRORS FOUND'], characterId: 'kai', speakerText: 'Бұл не...?' });

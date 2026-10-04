@@ -2,10 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { StoryChapter, StoryChoiceMemory, StorySceneState, UserStoryProgress } from '../../types/story';
 import { StoryStage } from './StoryStage';
+import { GoldenTrainMission } from './GoldenTrainMission';
 import { StoryDialogueBox } from './StoryDialogueBox';
 import { StoryMicroLessonView } from './StoryMicroLessonView';
 import { StoryQuestionView } from './StoryQuestionView';
-import { completeChapter, recordStoryQuestionAttempt, saveSceneProgress } from '../../services/storyProgressService';
+import { completeChapter, hasPendingStoryCompletion, markStoryCompletionPending, recordStoryQuestionAttempt, saveSceneProgress } from '../../services/storyProgressService';
 import { evaluateStoryProof, formatStoryNumber, storyMetric } from '../../utils/storyPhysics';
 import { getStoryVolumes, isStoryAudioMuted, playChoiceClick, playStoryEvent, setStoryAudioMuted, setStoryVolume, startStoryAmbient, stopStoryAmbient, unlockStoryAudio } from '../../utils/storyAudio';
 import { useApp } from '../../context/AppContext';
@@ -19,8 +20,8 @@ interface Props {
 }
 const names: Record<string, string> = { v: 'v', v0: 'v₀', v2: 'v₂', t: 't', t2: 't₂', s: 's₁', s2: 's₂', a: 'a', m: 'm₁', m2: 'm₂', f: 'F', opposing: 'Fсол', h: 'h', r: 'r', k: 'k', x: 'x', mu: 'μ', length: 'ℓ₁', length2: 'ℓ₂', rho: 'ρ', volume: 'V', area: 'A₁', area2: 'A₂', angle: 'α', input: 'Aтолық', useful: 'Aпайдалы', frame: 'Санақ' };
 export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, initialSceneId, initialState, initialMemory = {}, onExitToMap, onStartNextChapter }: Props) {
-  const { addXpNotification } = useApp();
-  const replay = initialState?.status === 'completed';
+  const { addXpNotification, currentUser } = useApp();
+  const replay = initialState?.status === 'completed' && !hasPendingStoryCompletion(courseId, chapter.id);
   const initialIndex = replay ? 0 : Math.max(0, chapter.scenes.findIndex(s => s.id === initialSceneId));
   const [index, setIndex] = useState(initialIndex);
   const [journal, setJournal] = useState<Record<string, StorySceneState>>(() => replay ? {} : initialState?.sceneStates || {});
@@ -37,6 +38,8 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
   const [saveError, setSaveError] = useState('');
   const [finishing, setFinishing] = useState(false);
   const [completion, setCompletion] = useState<{ xp: number } | null>(null);
+  const [lastEvent, setLastEvent] = useState('none');
+  const [saveStatus, setSaveStatus] = useState('idle');
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const navigationBusy = useRef(false);
   const started = useRef(performance.now());
@@ -59,11 +62,15 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
     if (saveTimer.current) clearTimeout(saveTimer.current);
     const latestCheckpoint = [...chapter.scenes].reverse().find(s => s.isCheckpoint && journalRef.current[s.id]?.resolved)?.id;
     try {
+      setSaveStatus('saving');
       await saveSceneProgress(courseId, chapter.id, sceneId, { sceneStates: journalRef.current, choiceMemory: memoryRef.current, ...(latestCheckpoint ? { lastCheckpointId: latestCheckpoint } : {}) });
+      setSaveStatus('saved');
       setSaveError('');
       return true;
     } catch (error) {
-      setSaveError('Бұл құрылғыда сақталды. Серверге жазу орындалмады; байланыс қалпына келгенде қайта сақта.');
+      setSaveStatus('failed');
+      console.error('[Story bookmark]', chapter.id, sceneId, error);
+      setSaveError('Прогресті сақтау мүмкін болмады.');
       return false;
     }
   };
@@ -112,18 +119,20 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
     const missing = proofScenes.find(s => !journalRef.current[s.id]?.resolved);
     if (missing) { setIndex(chapter.scenes.indexOf(missing)); setSaveError('Алдымен қалған дәлелді тексер. Қате үшін өмір жоғалтпайсың.'); return; }
     setFinishing(true);
+    try { markStoryCompletionPending(courseId, chapter.id); }
+    catch (error) { console.error('[Story recovery storage]', error); setSaveError('Прогресті сақтау мүмкін болмады.'); setFinishing(false); return; }
     if (!await save()) { setFinishing(false); return; }
     try {
       const result = await completeChapter({ courseId, seasonId, chapterId: chapter.id, nextChapterId: nextChapter?.id, score: proofs ? Math.round((proofs - repaired) / proofs * 100) : 0, xpEarned: chapter.xpReward });
       setCompletion({ xp: result.xpAwarded }); playStoryEvent('success');
       if (result.xpAwarded > 0) addXpNotification(result.xpAwarded, chapter.code + ': +' + result.xpAwarded + ' XP');
-    } catch (error) { setSaveError('Тарау серверде аяқталмады. Қайта тексеру үшін «Тарауды сақтау» бас.'); }
+    } catch (error) { console.error('[Story completion]', chapter.id, error); setSaveError('Прогресті сақтау мүмкін болмады.'); }
     finally { setFinishing(false); }
   };
   const exit = async () => { await save(); stopStoryAmbient(); onExitToMap(); };
   const showContinue = !scene.proof && !scene.question && !scene.choices?.length && !isResult;
   const resolved = !!state.resolved;
-  return createPortal(<div className={'story-player ' + (paused ? 'story-paused' : '')} role="dialog" aria-modal="true" aria-label="SQUAD STORY">
+  return createPortal(<div className={'story-player ' + (scene.goldenTrain ? 'story-golden ' : '') + (paused ? 'story-paused' : '')} role="dialog" aria-modal="true" aria-label="SQUAD STORY">
     <div className="story-shell">
       <header className="story-hud">
         <button className="story-button" onClick={() => void exit()}>← Карта</button>
@@ -136,7 +145,13 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
         <button className="story-button" onClick={() => { gesture(); setStoryAudioMuted(!muted); setMuted(!muted); if (muted) { startStoryAmbient(scene.world || 'academy'); playStoryEvent('chapter'); } }}>{muted ? 'Дыбысты қосу' : 'Өшіру'}</button>
         {(['ambient', 'sfx'] as const).map(kind => <label key={kind}>{kind === 'ambient' ? 'Атмосфера' : 'Эффект'}<input aria-label={kind + ' volume'} type="range" min="0" max="1" step=".05" value={volumes[kind]} onChange={e => { gesture(); const value = Number(e.target.value); setStoryVolume(kind, value); setVolumes({ ...volumes, [kind]: value }); }} /></label>)}
       </div>}
-      {saveError && <div className="story-save-error" role="alert">{saveError} <button onClick={() => void save()}>Қайта сақтау</button></div>}
+      {saveError && <div className="story-save-error" role="alert">{saveError} <button disabled={finishing} onClick={() => void (hasPendingStoryCompletion(courseId, chapter.id) ? finish() : save())}>Қайта сақтау</button></div>}
+      {scene.goldenTrain ? <GoldenTrainMission key={scene.id} mode={scene.goldenTrain} state={state} paused={paused} onPatch={update} onGesture={gesture} onContinue={() => void advance()} onAttempt={(step, answer, correct) => {
+        gesture(); playStoryEvent(correct ? 'success' : 'warning');
+        const questionId = step === 8 ? scene.id : scene.id + '_step_' + step;
+        setLastEvent(questionId + ':' + (correct ? 'correct' : 'retry'));
+        void recordStoryQuestionAttempt({ chapterId: chapter.id, questionId, topicId: chapter.topicId, skillIds: mission?.skillIds, selectedOptionId: answer, correctOptionId: step === 0 ? '60' : step === 5 ? '9' : step === 6 ? 'one_second_margin' : '20', isCorrect: correct, attemptNumber: (state.attempts || 0) + 1, responseTimeMs: performance.now() - started.current });
+      }} debug={import.meta.env.DEV && new URLSearchParams(location.search).get('storyDebug') === '1' ? { chapter: chapter.id, scene: scene.id, save: finishing ? 'saving completion' : saveStatus, auth: currentUser ? 'signed-in' : 'guest', audio: muted ? 'off' : 'on', event: lastEvent } : undefined} /> : <>
       <div className="story-location">{chapter.locationName} {mission?.checkpoint ? ' / CHECKPOINT' : ''}</div>
       <StoryStage scene={scene} values={values} memory={memory} running={!paused && !completion} failed={feedback === 'wrong'} onInteract={next => { if (paused || resolved || feedback) return; gesture(); update({ values: next, explored: true }); }} />
       {paused ? <div className="story-dialogue"><h2>Пауза</h2><p>Миссия осы жерден жалғасады.</p><button className="story-button story-button-primary" onClick={() => { gesture(); setPaused(false); }}>Жалғастыру</button></div> :
@@ -172,6 +187,7 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
         {scene.question && <StoryQuestionView key={scene.id} question={scene.question} onAnswerResolved={(answer, correct) => { update({ resolved: correct, answer }); if (correct) void advance(scene.nextSceneId); }} />}
         {showContinue && !['dialogue', 'choice', 'decision', 'micro_lesson'].includes(scene.type) && <div className="story-actions"><button className="story-button story-button-primary" disabled={scene.type === 'observation' && !state.explored} onClick={() => void advance(scene.nextSceneId)}>{scene.type === 'observation' && !state.explored ? 'Алдымен көрініске тиіп, параметрді өзгерт' : 'Жалғастыру →'}</button></div>}
       </section>}
+      </>}
     </div>
   </div>, document.body);
 }

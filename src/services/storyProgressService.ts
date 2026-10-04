@@ -8,6 +8,32 @@ import { removeUndefined } from '../utils/firestorePayload';
 const DEFAULT_COURSE_ID = 'physics_project_zero';
 const DEFAULT_SEASON_ID = 'season_01_mechanics';
 
+type Bookmark = { sceneId: string; patch: Pick<UserStoryProgress['chapterStates'][string], 'sceneStates' | 'choiceMemory' | 'lastCheckpointId'> };
+type Outbox = { bookmarks: Record<string, Bookmark>; completions: string[] };
+const outboxKey = (uid: string, course: string) => `squad_story_outbox_${uid}_${course}`;
+function readOutbox(uid: string, course: string): Outbox {
+  try { return JSON.parse(localStorage.getItem(outboxKey(uid, course)) || 'null') || { bookmarks: {}, completions: [] }; }
+  catch { return { bookmarks: {}, completions: [] }; }
+}
+function writeOutbox(uid: string, course: string, outbox: Outbox) {
+  localStorage.setItem(outboxKey(uid, course), JSON.stringify(removeUndefined(outbox)));
+}
+export function hasPendingStoryCompletion(course: string, chapter: string) {
+  return readOutbox(auth.currentUser?.uid || 'guest_user', course).completions.includes(chapter);
+}
+export function markStoryCompletionPending(course: string, chapter: string) {
+  const uid = auth.currentUser?.uid || 'guest_user', outbox = readOutbox(uid, course);
+  if (!outbox.completions.includes(chapter)) outbox.completions.push(chapter);
+  writeOutbox(uid, course, outbox);
+}
+function overlayBookmarks(progress: UserStoryProgress): UserStoryProgress {
+  const outbox = readOutbox(progress.userId, progress.courseId);
+  for (const [chapter, bookmark] of Object.entries(outbox.bookmarks)) {
+    if (progress.chapterStates[chapter]) progress.chapterStates[chapter] = { ...progress.chapterStates[chapter], ...bookmark.patch, lastSceneId: bookmark.sceneId };
+  }
+  return progress; // Outbox contains only retryable UI answers; never completion, access or XP.
+}
+
 function getLocalProgressKey(userId: string, courseId: string) {
   return `squad_story_progress_${userId}_${courseId}`;
 }
@@ -64,7 +90,7 @@ export function createDefaultStoryProgress(userId: string, courseId = DEFAULT_CO
 }
 
 /**
- * Loads real user story progress from Firestore (with localStorage fallback cache)
+ * Loads authenticated completion/XP from Firestore and overlays only unsent bookmarks.
  */
 export async function loadStoryProgress(courseId = DEFAULT_COURSE_ID): Promise<UserStoryProgress> {
   await auth.authStateReady();
@@ -98,7 +124,7 @@ export async function loadStoryProgress(courseId = DEFAULT_COURSE_ID): Promise<U
       try {
         localStorage.setItem(getLocalProgressKey(currentUid, courseId), JSON.stringify(remoteData));
       } catch {}
-      return remoteData;
+      return overlayBookmarks(remoteData);
     } else {
       // First time player: Initialize in Firestore
       const initial = createDefaultStoryProgress(currentUid, courseId);
@@ -106,11 +132,11 @@ export async function loadStoryProgress(courseId = DEFAULT_COURSE_ID): Promise<U
       try {
         localStorage.setItem(getLocalProgressKey(currentUid, courseId), JSON.stringify(initial));
       } catch {}
-      return initial;
+      return overlayBookmarks(initial);
     }
   } catch (err) {
-    console.warn('[StoryProgressService] Firestore read fallback to local cache:', err);
-    return cached || createDefaultStoryProgress(currentUid, courseId);
+    console.warn('[StoryProgressService] Firestore read failed:', err);
+    throw err; // Authenticated unlocks must come from Firestore, not cached completion flags.
   }
 }
 
@@ -127,6 +153,10 @@ export async function saveSceneProgress(
   await auth.authStateReady();
   const currentUid = auth.currentUser?.uid || 'guest_user';
   if (courseId !== DEFAULT_COURSE_ID || !/^ch_0[0-9]_[a-z_]+$/.test(chapterId)) throw new Error('Invalid Story bookmark');
+  const pending = readOutbox(currentUid, courseId);
+  const bookmark: Bookmark = { sceneId, patch: removeUndefined(patch) };
+  pending.bookmarks[chapterId] = bookmark;
+  writeOutbox(currentUid, courseId, pending); // Persist BEFORE a read/write can fail.
   const operation = async () => {
     if ((auth.currentUser?.uid || 'guest_user') !== currentUid) throw new Error('Story account changed');
     const progress = await loadStoryProgress(courseId);
@@ -161,6 +191,9 @@ export async function saveSceneProgress(
       // Update only bookmarks: never overwrite backend completion/status/XP in a racing save.
       await updateDoc(docRef, removeUndefined(fields));
     }
+    const remaining = readOutbox(currentUid, courseId);
+    if (JSON.stringify(remaining.bookmarks[chapterId]) === JSON.stringify(bookmark)) delete remaining.bookmarks[chapterId];
+    writeOutbox(currentUid, courseId, remaining);
   };
   const write = bookmarkQueue.catch(() => {}).then(operation);
   bookmarkQueue = write;
@@ -183,10 +216,14 @@ export async function completeChapter(params: {
   await bookmarkQueue.catch(() => {});
   if (auth.currentUser?.uid !== completingUid) throw new Error('Story account changed');
   if (auth.currentUser) {
+    markStoryCompletionPending(params.courseId, params.chapterId);
     const response = await apiFetch('/api/story/complete-chapter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(params) });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || 'Story completion failed');
     if (auth.currentUser?.uid !== completingUid) throw new Error('Story account changed during completion');
+    const outbox = readOutbox(completingUid!, params.courseId);
+    outbox.completions = outbox.completions.filter(id => id !== params.chapterId);
+    writeOutbox(completingUid!, params.courseId, outbox);
     try { localStorage.setItem(getLocalProgressKey(completingUid!, params.courseId), JSON.stringify(result.progress)); } catch {}
     return { ...result.progress, xpAwarded: result.xpAwarded };
   }
@@ -196,7 +233,12 @@ export async function completeChapter(params: {
   const progress = await loadStoryProgress(courseId);
   const now = new Date().toISOString();
 
-  if (progress.completedChapterIds.includes(chapterId)) return { ...progress, xpAwarded: 0 };
+  const clearGuestIntent = () => {
+    const outbox = readOutbox(currentUid, courseId);
+    outbox.completions = outbox.completions.filter(id => id !== chapterId);
+    writeOutbox(currentUid, courseId, outbox);
+  };
+  if (progress.completedChapterIds.includes(chapterId)) { clearGuestIntent(); return { ...progress, xpAwarded: 0 }; }
   const completedSet = new Set(progress.completedChapterIds);
   completedSet.add(chapterId);
 
@@ -234,6 +276,7 @@ export async function completeChapter(params: {
     localStorage.setItem(getLocalProgressKey(currentUid, courseId), JSON.stringify(updatedProgress));
   } catch {}
 
+  clearGuestIntent();
   return { ...updatedProgress, xpAwarded: xpEarned };
 }
 
