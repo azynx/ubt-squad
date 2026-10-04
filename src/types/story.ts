@@ -102,6 +102,7 @@ export interface StoryQuestion {
 }
 
 export interface StoryScene {
+  goldenTrain?: 'intro' | 'learn' | 'consequence';
   id: string;
   type: SceneType;
   title?: string;

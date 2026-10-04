@@ -24,11 +24,14 @@ export const SquadStoryMain: React.FC<SquadStoryMainProps> = ({
   );
   const [loading, setLoading] = useState(true);
   const [activeChapter, setActiveChapter] = useState<StoryChapter | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   // Load real Firestore progress on mount
   useEffect(() => {
     let isMounted = true;
     setLoading(true);
+    setLoadError(false);
     setActiveChapter(null);
     loadStoryProgress(course.id).then((saved) => {
       if (isMounted) {
@@ -44,12 +47,12 @@ export const SquadStoryMain: React.FC<SquadStoryMainProps> = ({
           }
         }
       }
-    });
+    }).catch(error => { console.error('[Story load]', error); if (isMounted) { setLoadError(true); setLoading(false); } });
 
     return () => {
       isMounted = false;
     };
-  }, [currentUser?.id, course.id, initialChapterId]);
+  }, [currentUser?.id, course.id, initialChapterId, loadAttempt]);
 
   const handleSelectChapter = (chapter: StoryChapter) => {
     const previous = currentSeason.chapters.find(ch => ch.chapterNumber === chapter.chapterNumber - 1);
@@ -60,16 +63,20 @@ export const SquadStoryMain: React.FC<SquadStoryMainProps> = ({
   const handleExitToMap = async () => {
     setActiveChapter(null);
     // Refresh progress
-    const updated = await loadStoryProgress(course.id);
-    setProgress(updated);
+    try { setProgress(await loadStoryProgress(course.id)); }
+    catch (error) { console.error('[Story map refresh]', error); setLoadError(true); }
   };
 
   const handleStartNextChapter = async (nextCh: StoryChapter) => {
-    const updated = await loadStoryProgress(course.id);
-    setProgress(updated);
-    setActiveChapter(nextCh);
+    try {
+      const updated = await loadStoryProgress(course.id);
+      const previous = currentSeason.chapters.find(ch => ch.chapterNumber === nextCh.chapterNumber - 1);
+      if (previous && !updated.completedChapterIds.includes(previous.id)) throw new Error('Story completion is not confirmed');
+      setProgress(updated); setActiveChapter(nextCh);
+    } catch (error) { console.error('[Story next chapter]', error); setActiveChapter(null); setLoadError(true); }
   };
 
+  if (loadError) return <div role="alert" className="p-8 text-slate-300">Прогресті сақтау мүмкін болмады. <button onClick={() => setLoadAttempt(n => n + 1)}>Қайта сақтау</button></div>;
   if (loading) {
     return (
       <div className="min-h-[50vh] flex items-center justify-center p-8">

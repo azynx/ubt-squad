@@ -4,6 +4,21 @@ import { build } from 'esbuild';
 import { createContext, runInContext } from 'node:vm';
 import { SEASON_1_MECHANICS } from '../src/data/story/physicsProjectZero/season1Mechanics';
 import { evaluateStoryProof, storyMetric } from '../src/utils/storyPhysics';
+import { isTrainPredictionCorrect, trainTelemetry } from '../src/utils/goldenTrainPhysics';
+
+test('Golden is confined to 2.1; telemetry is constant-speed motion and gate timing is physically correct', () => {
+  const golden = SEASON_1_MECHANICS.chapters.flatMap(ch => ch.scenes).filter(scene => scene.goldenTrain);
+  assert.equal(golden.length, 3);
+  assert.ok(golden.every(scene => scene.missionId === '2.1'));
+  for (const t of [0, 1, 2, 3, 6, 8, 9]) {
+    const telemetry = trainTelemetry(t);
+    assert.equal(telemetry.position, 20 * t);
+    assert.equal(telemetry.remaining, 180 - 20 * t);
+    assert.equal(telemetry.speed, 20); assert.equal(telemetry.arrival, 9);
+  }
+  assert.equal(isTrainPredictionCorrect(60), true); assert.equal(isTrainPredictionCorrect(100), false);
+  assert.equal(trainTelemetry(8).remaining, 20);
+});
 
 test('40 missions cover school mechanics; all chapter transitions resolve, only CH00–07 are playable', () => {
   const chapters = SEASON_1_MECHANICS.chapters;
@@ -67,7 +82,7 @@ test('actual progress service saves bookmarks without touching completion/XP; re
     builder.onResolve({ filter: /apiFetch$/ }, () => ({ path: 'api', namespace: 'story-test' }));
     builder.onLoad({ filter: /.*/, namespace: 'story-test' }, args => ({ contents: args.path === 'firebase' ? 'export const db={}; export const auth=globalThis.auth;' : args.path === 'events' ? 'export const recordQuestionAttempt=async data=>{globalThis.event=data;};' : args.path === 'api' ? 'export const apiFetch=async()=>{globalThis.auth.currentUser={uid:"other"};return {ok:true,json:async()=>({progress:{userId:"first"},xpAwarded:30})};};' : `
       export const doc=(_db,c,id)=>c+'/'+id;
-      export const getDoc=async key=>({exists:()=>!!globalThis.records[key],data:()=>globalThis.records[key]});
+      export const getDoc=async key=>{if(globalThis.failRead)throw Error('unavailable');return {exists:()=>!!globalThis.records[key],data:()=>JSON.parse(JSON.stringify(globalThis.records[key]))};};
       export const setDoc=async(key,value)=>{globalThis.records[key]=JSON.parse(JSON.stringify(value));};
       export const updateDoc=async(key,fields)=>{if(globalThis.failWrite)throw Error('permission-denied'); globalThis.fields=fields; for(const [path,value] of Object.entries(fields)){const keys=path.split('.');let record=globalThis.records[key];for(const part of keys.slice(0,-1))record=record[part]??=( {} );record[keys.at(-1)]=value;}};
     ` }));
@@ -82,7 +97,16 @@ test('actual progress service saves bookmarks without touching completion/XP; re
   assert.equal(sandbox.records['storyProgress/first_physics_project_zero'].chapterStates.ch_00_prologue.sceneStates.sc_00_1.mistakes, 1);
   sandbox.failWrite = true;
   await assert.rejects(service.saveSceneProgress('physics_project_zero', 'ch_00_prologue', 'sc_00_4'), /permission-denied/);
+  const pending = await service.loadStoryProgress();
+  assert.equal(pending.chapterStates.ch_00_prologue.lastSceneId, 'sc_00_4', 'pending bookmark survives remote reload');
+  assert.equal(pending.totalXpEarned, 0);
+  sandbox.failRead = true;
+  await assert.rejects(service.loadStoryProgress(), /unavailable/, 'read failures cannot unlock from cache');
+  sandbox.failRead = false;
   sandbox.failWrite = false;
+  await service.saveSceneProgress('physics_project_zero', 'ch_00_prologue', 'sc_00_4');
+  service.markStoryCompletionPending('physics_project_zero', 'ch_00_prologue');
+  assert.equal(service.hasPendingStoryCompletion('physics_project_zero', 'ch_00_prologue'), true);
   await assert.rejects(service.completeChapter({ courseId: 'physics_project_zero', chapterId: 'ch_00_prologue' }), /account changed/);
   assert.equal(storage.has('squad_story_progress_other_physics_project_zero'), false);
   const other = await service.loadStoryProgress();
