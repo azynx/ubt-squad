@@ -6,7 +6,7 @@
 
 let audioCtx: AudioContext | null = null;
 let unlocked = false;
-let ambient: OscillatorNode | null = null;
+let ambient: OscillatorNode | AudioBufferSourceNode | null = null;
 let ambientGain: GainNode | null = null;
 let ambientWorld = '';
 let sfxGain: GainNode | null = null;
@@ -28,8 +28,23 @@ export function startStoryAmbient(world: string) {
   const ctx = getAudioContext(); if (!ctx) return;
   stopStoryAmbient();
   ambientWorld = world;
-  ambient = ctx.createOscillator(); ambientGain = ctx.createGain();
-  ambient.type = 'sine'; ambient.frequency.value = world === 'core' ? 82.4 : world === 'train' ? 55 : world === 'ghost' ? 46.2 : 65.4;
+  ambientGain = ctx.createGain();
+  if (world === 'steppe') {
+    // Soft, locally synthesized wind; no external or copyrighted recordings.
+    const wind = ctx.createBufferSource();
+    const buffer = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
+    const samples = buffer.getChannelData(0);
+    let previous = 0;
+    for (let i = 0; i < samples.length; i++) {
+      previous = (previous + Math.random() * .04 - .02) / 1.02;
+      samples[i] = previous * 3;
+    }
+    wind.buffer = buffer; wind.loop = true; ambient = wind;
+  } else {
+    const tone = ctx.createOscillator();
+    tone.type = 'sine'; tone.frequency.value = world === 'core' ? 82.4 : world === 'train' ? 55 : world === 'ghost' ? 46.2 : 65.4;
+    ambient = tone;
+  }
   ambientGain.gain.setValueAtTime(0, ctx.currentTime);
   ambientGain.gain.linearRampToValueAtTime(getStoryVolumes().ambient * .018, ctx.currentTime + .5);
   ambient.connect(ambientGain); ambientGain.connect(ctx.destination); ambient.start();

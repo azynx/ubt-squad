@@ -26,6 +26,7 @@ export const CoursesHub: React.FC = () => {
   const [hasAliAccess, setHasAliAccess] = useState(false);
   const [hasDjtAccess, setHasDjtAccess] = useState(false);
   const [storyProgress, setStoryProgress] = useState<UserStoryProgress | null>(null);
+  const [chronicleProgress, setChronicleProgress] = useState<UserStoryProgress | null>(null);
   const [loadingAccess, setLoadingAccess] = useState(true);
 
   useEffect(() => {
@@ -33,12 +34,14 @@ export const CoursesHub: React.FC = () => {
     Promise.all([
       checkAliCourseAccess(currentUser).catch(() => ({ hasAccess: false })),
       checkDjtCourseAccess(currentUser).catch(() => ({ hasAccess: false })),
-      loadStoryProgress('physics_project_zero').catch(() => null)
-    ]).then(([aliRes, djtRes, storyRes]) => {
+      loadStoryProgress('physics_project_zero').catch(() => null),
+      loadStoryProgress('history_chronicle').catch(() => null)
+    ]).then(([aliRes, djtRes, storyRes, chronicleRes]) => {
       if (isMounted) {
         setHasAliAccess(aliRes?.hasAccess || false);
         setHasDjtAccess(djtRes?.hasAccess || false);
         setStoryProgress(storyRes);
+        setChronicleProgress(chronicleRes);
         setLoadingAccess(false);
       }
     }).catch(() => {
@@ -138,6 +141,13 @@ export const CoursesHub: React.FC = () => {
           </div>
         </div>
 
+        <article className="rounded-3xl border border-amber-300/30 bg-gradient-to-br from-stone-800 to-emerald-950 p-6 sm:p-8 text-stone-100">
+          <div className="flex flex-wrap gap-3 text-xs font-bold text-amber-200"><span>SQUAD STORY</span><span>ТЕГІН</span><span>ҚАЗАҚСТАН ТАРИХЫ</span></div>
+          <h2 className="text-2xl sm:text-3xl font-black mt-4">ҰЛЫ ДАЛА ХРОНИКАСЫ</h2>
+          <p className="mt-2 text-stone-300">Тарихты өзгертпе. Байланысын қалпына келтір.</p>
+          <p className="my-4 text-sm text-stone-300">Түркі әлемі · 6 миссия · Дәлелдер, карта және хронология</p>
+          <button className="min-h-12 rounded-xl bg-amber-200 text-stone-950 px-6 py-3 font-bold" onClick={() => setActiveTab('history_chronicle')}>{chronicleProgress && (chronicleProgress.completedChapterIds.length > 0 || Object.values(chronicleProgress.chapterStates).some(state => !!state.sceneStates)) ? 'Жалғастыру' : 'Хрониканы бастау'}</button>
+        </article>
         {/* Existing Courses Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
         {/* Course 1: ⭐ Әлидің авторлық курсы */}

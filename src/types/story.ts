@@ -1,3 +1,4 @@
+import type { ChronicleInteraction } from './chronicle';
 export type ChapterStatus = 'locked' | 'available' | 'in_progress' | 'completed' | 'proven' | 'mastered';
 
 export type SceneType =
@@ -46,6 +47,8 @@ export interface StoryMission {
   sceneIds: string[]; checkpoint: boolean;
 }
 export interface StorySceneState {
+  inspected?: string[];
+  hintLevel?: number;
   values?: Record<string, number>;
   answer?: string;
   order?: string[];
@@ -102,6 +105,7 @@ export interface StoryQuestion {
 }
 
 export interface StoryScene {
+  chronicle?: ChronicleInteraction;
   goldenTrain?: 'intro' | 'learn' | 'consequence';
   id: string;
   type: SceneType;
