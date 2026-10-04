@@ -1,3 +1,4 @@
+import { apiFetch } from '../../lib/apiFetch';
 import React, { useState, useEffect } from 'react';
 import {
   Flame,
@@ -146,7 +147,7 @@ export const StudyRoomActivities: React.FC<StudyRoomActivitiesProps> = ({
     if (!feynmanExplanation.trim()) return;
     setIsEvaluating(true);
     try {
-      const res = await fetch('/api/ai/evaluate-feynman', {
+      const res = await apiFetch('/api/ai/evaluate-feynman', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

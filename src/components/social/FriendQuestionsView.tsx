@@ -1,3 +1,4 @@
+import { apiFetch } from '../../lib/apiFetch';
 import React, { useState } from 'react';
 import {
   HelpCircle,
@@ -103,7 +104,7 @@ export const FriendQuestionsView: React.FC = () => {
     setAiAnswer(null);
 
     try {
-      const response = await fetch('/api/ai/ask-material', {
+      const response = await apiFetch('/api/ai/ask-material', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -130,7 +131,7 @@ export const FriendQuestionsView: React.FC = () => {
 
     setIsGeneratingSmartQ(true);
     try {
-      const response = await fetch('/api/ai/generate-smart-question', {
+      const response = await apiFetch('/api/ai/generate-smart-question', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -186,7 +187,7 @@ export const FriendQuestionsView: React.FC = () => {
 
     setIsEvaluatingAnswer(true);
     try {
-      const response = await fetch('/api/ai/evaluate-friend-answer', {
+      const response = await apiFetch('/api/ai/evaluate-friend-answer', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

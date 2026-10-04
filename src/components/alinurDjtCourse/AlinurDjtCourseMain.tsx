@@ -1,3 +1,4 @@
+import { checkDjtCourseAccess } from '../../utils/courseAccess';
 import React, { useState, useEffect } from 'react';
 import {
   Sparkles,
@@ -51,53 +52,13 @@ export const AlinurDjtCourseMain: React.FC = () => {
   >({});
   const [lockedNotice, setLockedNotice] = useState<string | null>(null);
 
-  const isAdmin = currentUser?.email === 'dalelhanali517@gmail.com';
+  const [isAdmin, setIsAdmin] = useState(false);
 
   // 1. Check user access for "Алинұр ДЖТ курсы"
   const checkUserAccess = async () => {
     setIsCheckingAccess(true);
-
-    // Admin always has immediate full access
-    if (currentUser?.email === 'dalelhanali517@gmail.com') {
-      setHasAccess(true);
-      setIsCheckingAccess(false);
-      return;
-    }
-
-    // Check user Firestore document
-    if (currentUser?.id) {
-      try {
-        const userDoc = await getDoc(doc(db, 'users', currentUser.id));
-        if (userDoc.exists() && userDoc.data()?.alinur_djt_access === true) {
-          setHasAccess(true);
-          setIsCheckingAccess(false);
-          return;
-        }
-
-        // Check alinur_djt_access collection
-        if (currentUser?.email) {
-          const cleanEmail = currentUser.email.toLowerCase().replace(/[^a-zA-Z0-9_-]/g, '_');
-          const accessDoc = await getDoc(doc(db, 'alinur_djt_access', cleanEmail));
-          if (accessDoc.exists() && accessDoc.data()?.active !== false) {
-            setHasAccess(true);
-            setIsCheckingAccess(false);
-            return;
-          }
-        }
-      } catch (err) {
-        console.warn('DJT Access check error:', err);
-      }
-    }
-
-    // Local storage check fallback
-    const localAccess = localStorage.getItem(`alinur_djt_access_${currentUser?.id || 'guest'}`);
-    if (localAccess === 'granted') {
-      setHasAccess(true);
-    } else {
-      setHasAccess(false);
-    }
-
-    setIsCheckingAccess(false);
+    try { const access = await checkDjtCourseAccess(currentUser); setHasAccess(access.hasAccess); setIsAdmin(access.isAdmin); }
+    finally { setIsCheckingAccess(false); }
   };
 
   // 2. Load user progress from Firestore / localStorage

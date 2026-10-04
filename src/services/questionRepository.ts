@@ -1,7 +1,9 @@
+import { removeUndefined } from '../utils/firestorePayload';
 import {
   collection,
   doc,
   getDocs,
+  getDocsFromServer,
   getDoc,
   setDoc,
   deleteDoc,
@@ -76,7 +78,7 @@ export function normalizeSubjectId(
  * If an equivalent question exists in both systems (by exact ID or normalized text),
  * the canonical `questionBank` version takes precedence!
  */
-export async function loadUnifiedQuestionBank(forceReload = false): Promise<CanonicalQuestion[]> {
+export async function loadUnifiedQuestionBank(forceReload = false, requireAuthoritativePublication = false): Promise<CanonicalQuestion[]> {
   if (memoryLoaded && !forceReload && inMemoryCanonicalBank.length > 0) {
     return inMemoryCanonicalBank;
   }
@@ -94,6 +96,7 @@ export async function loadUnifiedQuestionBank(forceReload = false): Promise<Cano
       ...item,
       usageCount: item.usageCount || 1,
       status: item.status || 'published',
+      visibility: item.visibility || 'public',
       normalizedQuestionText: item.normalizedQuestionText || normalizeQuestionText(item.questionText)
     };
     canonicalMap.set(canonical.id, canonical);
@@ -105,7 +108,7 @@ export async function loadUnifiedQuestionBank(forceReload = false): Promise<Cano
   // 2. Fetch from canonical `questionBank` collection in Firestore
   try {
     const qbRef = collection(db, 'questionBank');
-    const qbSnap = await getDocs(qbRef);
+    const qbSnap = requireAuthoritativePublication ? await getDocsFromServer(qbRef) : await getDocs(qbRef);
 
     qbSnap.forEach((docSnap) => {
       const data = docSnap.data() as any;
@@ -125,8 +128,8 @@ export async function loadUnifiedQuestionBank(forceReload = false): Promise<Cano
         explanation: data.explanation || 'Түсіндірме берілген.',
         difficulty: data.difficulty || 'medium',
         sourceType: data.sourceType || 'manual',
-        status: data.status || 'published',
-        visibility: data.visibility || 'public',
+        status: data.status || 'draft',
+        visibility: data.visibility || 'private',
         tags: data.tags || [],
         createdAt: data.createdAt || new Date().toISOString(),
         updatedAt: data.updatedAt,
@@ -139,6 +142,9 @@ export async function loadUnifiedQuestionBank(forceReload = false): Promise<Cano
         normalizedQuestionText: data.normalizedQuestionText || normalizeQuestionText(data.questionText || data.question || '')
       };
 
+      // Publication state from Firestore also overrides a duplicate starter by text.
+      const duplicateStarterId = textToCanonicalKey.get(canonical.normalizedQuestionText || '');
+      if (duplicateStarterId && duplicateStarterId !== canonical.id) canonicalMap.delete(duplicateStarterId);
       // Canonical database record overrides starter
       canonicalMap.set(canonical.id, canonical);
       if (canonical.normalizedQuestionText && canonical.normalizedQuestionText.length > 10) {
@@ -147,7 +153,8 @@ export async function loadUnifiedQuestionBank(forceReload = false): Promise<Cano
       canonicalFromDbCount++;
     });
   } catch (err) {
-    console.warn('[QuestionRepository] Canonical questionBank fetch note:', err);
+    console.warn('[QuestionRepository] Canonical questionBank fetch failed:', err);
+    if (requireAuthoritativePublication) throw err;
   }
 
   // 3. Fetch from legacy `questions` collection in Firestore & starter legacy files
@@ -155,13 +162,15 @@ export async function loadUnifiedQuestionBank(forceReload = false): Promise<Cano
 
   try {
     const legacyRef = collection(db, 'questions');
-    const legacySnap = await getDocs(legacyRef);
+    const legacySnap = requireAuthoritativePublication ? await getDocsFromServer(legacyRef) : await getDocs(legacyRef);
 
     if (!legacySnap.empty) {
       legacySnap.forEach((docSnap) => {
         legacyItemsToProcess.push({
           ...(docSnap.data() as Question),
-          id: docSnap.id
+          id: docSnap.id,
+          // No implicit public publication for persisted legacy records.
+          ...({ status: docSnap.data().status || 'draft', visibility: docSnap.data().visibility || 'private' } as any)
         });
         legacyFromDbCount++;
       });
@@ -173,6 +182,7 @@ export async function loadUnifiedQuestionBank(forceReload = false): Promise<Cano
     }
   } catch (err) {
     console.warn('[QuestionRepository] Legacy questions fetch note:', err);
+    if (requireAuthoritativePublication) throw err;
     [...historyQuestions, ...mathQuestions].forEach((q) => {
       legacyItemsToProcess.push(q);
     });
@@ -181,6 +191,10 @@ export async function loadUnifiedQuestionBank(forceReload = false): Promise<Cano
   // 4. Normalize legacy items & deduplicate
   legacyItemsToProcess.forEach((legacyQ) => {
     const norm = normalizeLegacyQuestion(legacyQ);
+    if ('status' in legacyQ || 'visibility' in legacyQ) {
+      norm.status = (legacyQ as any).status || 'draft';
+      norm.visibility = (legacyQ as any).visibility || 'private';
+    }
     const normText = norm.normalizedQuestionText;
 
     // Check if this question is already present in canonical map:
@@ -435,7 +449,7 @@ export async function saveCanonicalQuestion(
   };
 
   // 1. Write exclusively to canonical `questionBank` collection in Firestore
-  await setDoc(doc(db, 'questionBank', id), fullQuestion, { merge: true });
+  await setDoc(doc(db, 'questionBank', id), removeUndefined(fullQuestion), { merge: true });
 
   // 2. Update local in-memory store
   const existingIdx = inMemoryCanonicalBank.findIndex((q) => q.id === id);

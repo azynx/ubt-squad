@@ -1,8 +1,17 @@
 import crypto from 'crypto';
-import { doc, getDoc, setDoc, updateDoc, collection, getDocs, query, where } from 'firebase/firestore';
+import type { DocumentReference } from 'firebase-admin/firestore';
+import { removeUndefined } from '../src/utils/firestorePayload';
 import { serverDb } from './firebaseServer';
 import { INITIAL_QUESTION_BANK } from '../src/data/mockUnt/initialQuestionBank';
 import { generateContentSafe, hasApiKey } from './aiService';
+
+// Preserve existing bot operations while using the authenticated server SDK.
+const doc = (_db: unknown, ...segments: string[]) => serverDb.doc(segments.join('/'));
+const collection = (_db: unknown, name: string) => serverDb.collection(name);
+const getDoc = (ref: DocumentReference) => ref.get();
+const getDocs = (ref: FirebaseFirestore.Query) => ref.get();
+const setDoc = (ref: DocumentReference, data: any, options?: FirebaseFirestore.SetOptions) => options ? ref.set(removeUndefined(data), options) : ref.set(removeUndefined(data));
+const updateDoc = (ref: DocumentReference, data: any) => ref.update(removeUndefined(data));
 
 // Fallback public app URL if APP_URL is not set
 const DEFAULT_APP_URL = 'https://ais-pre-7m64d637vuvc53wzx36ldh-443436881249.asia-southeast1.run.app';
@@ -167,8 +176,8 @@ export async function getOrCreateDailyMission(dateStr = getAstanaDateString()): 
   try {
     const docRef = doc(serverDb, 'dailyMissions', dateStr);
     const snap = await getDoc(docRef);
-    if (snap.exists()) {
-      const data = snap.data();
+    if (snap.exists) {
+      const data = snap.data()!;
       if (Array.isArray(data.questions) && data.questions.length >= 5) {
         return data.questions;
       }
@@ -486,7 +495,7 @@ async function handleTopCommand(chatId: number | string, groupTitle: string): Pr
   let scoresList: Array<{ userName: string; score: number; date: string }> = [];
 
   try {
-    const qRef = query(collection(serverDb, 'telegramGroupScores'), where('groupId', '==', groupIdStr));
+    const qRef = serverDb.collection('telegramGroupScores').where('groupId', '==', groupIdStr);
     const snap = await getDocs(qRef);
     snap.forEach((docSnap) => {
       const d = docSnap.data();
@@ -564,7 +573,7 @@ async function handlePollAnswer(answer: any): Promise<void> {
     // Try to load from Firestore
     try {
       const snap = await getDoc(doc(serverDb, 'telegramQuizState', pollId));
-      if (snap.exists()) {
+      if (snap.exists) {
         state = snap.data() as QuizPollState;
       }
     } catch (e) {}
@@ -633,8 +642,8 @@ async function handlePollAnswer(answer: any): Promise<void> {
     try {
       const userRef = doc(serverDb, 'telegramUsers', userIdStr);
       const userSnap = await getDoc(userRef);
-      if (userSnap.exists()) {
-        const uData = userSnap.data();
+      if (userSnap.exists) {
+        const uData = userSnap.data()!;
         const prevStreak = Number(uData.streak) || 0;
         const lastDate = uData.lastActivityDate;
 
@@ -812,7 +821,7 @@ export async function syncTelegramUserDoc(fromUser: any, chatId?: number | strin
     const userRef = doc(serverDb, 'telegramUsers', userIdStr);
     const userSnap = await getDoc(userRef);
 
-    if (userSnap.exists()) {
+    if (userSnap.exists) {
       await updateDoc(userRef, {
         firstName: fromUser.first_name || '',
         username: fromUser.username || '',

@@ -20,7 +20,7 @@ service cloud.firestore {
     }
 
     function isFounderAdmin() {
-      return isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com';
+      return isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com' && request.auth.token.email_verified == true;
     }
 
     function isGroupMember(groupId) {
@@ -30,22 +30,136 @@ service cloud.firestore {
       );
     }
 
+    function accessRecordMatches(d) {
+      let identity = d.get('email', '').lower();
+      return d.get('userId', request.auth.uid) == request.auth.uid &&
+        (identity == '' || identity == request.auth.uid.lower() ||
+          (request.auth.token.get('email_verified', false) && identity == request.auth.token.get('email', '').lower()) ||
+          (request.auth.token.get('telegram_id', null) != null &&
+            identity in [string(request.auth.token.telegram_id), 'tg_' + string(request.auth.token.telegram_id)]));
+    }
+
+    function accessActive(collectionName, key) {
+      return exists(/databases/$(database)/documents/$(collectionName)/$(key)) &&
+        get(/databases/$(database)/documents/$(collectionName)/$(key)).data.get('active', false) == true &&
+        accessRecordMatches(get(/databases/$(database)/documents/$(collectionName)/$(key)).data);
+    }
+
+    function accessRevoked(collectionName, key) {
+      return exists(/databases/$(database)/documents/$(collectionName)/$(key)) &&
+        get(/databases/$(database)/documents/$(collectionName)/$(key)).data.get('active', true) == false &&
+        accessRecordMatches(get(/databases/$(database)/documents/$(collectionName)/$(key)).data);
+    }
+
+    function mayReadCourseEntitlement(accessId, course) {
+      return isFounderAdmin() || (isSignedIn() && (
+        accessId == request.auth.uid ||
+        (request.auth.token.get('email_verified', false) &&
+          accessId == request.auth.token.get('email', '').lower().replace('[^a-zA-Z0-9_-]', '_')) ||
+        (course == 'ali' && request.auth.token.get('telegram_id', null) != null &&
+          accessId == 'tg_' + string(request.auth.token.telegram_id))
+      ));
+    }
+
+    function hasCourseAccess(course) {
+      let collectionName = course == 'ali' ? 'ali_course_access' : 'alinur_djt_access';
+      let emailKey = request.auth.token.get('email_verified', false) ?
+        request.auth.token.get('email', '').lower().replace('[^a-zA-Z0-9_-]', '_') : '__unverified__';
+      let telegramKey = 'tg_' + string(request.auth.token.get('telegram_id', '__none__'));
+      return !accessRevoked(collectionName, request.auth.uid) && !accessRevoked(collectionName, emailKey) &&
+        (course != 'ali' || !accessRevoked(collectionName, telegramKey)) &&
+        (accessActive(collectionName, request.auth.uid) || accessActive(collectionName, emailKey) ||
+          (course == 'ali' && request.auth.token.get('telegram_id', null) != null && accessActive(collectionName, telegramKey)));
+    }
+
     function isReservedUsername(uname) {
       return uname in ['admin', 'administrator', 'ubtsquad', 'ubt_squad', 'official', 'support', 'system', 'founder', 'squad', 'squad_admin', 'official_squad', 'dalelkhan', 'ubt', 'ali'];
+    }
+
+
+    // Only presentation/profile fields may be edited by a student.
+    // Entitlements, roles, verification, XP and aggregate counters are server/admin-owned.
+    function profileFields() {
+      return ['name', 'displayName', 'avatar', 'username', 'bio', 'selectedSubjects',
+              'status', 'statusText', 'lastSeen', 'targetToday', 'strongestSubject',
+              'weakestSubject', 'currentGroupId', 'updatedAt'];
+    }
+
+    function initialProfileIsSafe(userId) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(profileFields().concat([
+        'id', 'email', 'isCurrentUser', 'role', 'createdAt',
+        'xp', 'weeklyXp', 'streak', 'questionsToday', 'totalQuestions',
+        'correctQuestions', 'accuracy', 'studyMinutes'
+      ])) &&
+        d.get('id', userId) == userId &&
+        d.get('email', '') == request.auth.token.get('email', '') &&
+        d.get('role', 'member') == 'member' &&
+        d.get('xp', 0) in [0, 150, 200] &&
+        d.get('weeklyXp', 0) == d.get('xp', 0) &&
+        d.get('streak', 1) == 1 &&
+        d.get('questionsToday', 0) == 0 &&
+        d.get('totalQuestions', 0) == 0 &&
+        d.get('correctQuestions', 0) == 0 &&
+        d.get('accuracy', 0) == 0 &&
+        d.get('studyMinutes', 0) == 0;
+    }
+
+    function isGroupOwner(groupId) {
+      return isSignedIn() && exists(/databases/$(database)/documents/groups/$(groupId)) &&
+        get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid;
+    }
+
+    function memberRole(groupId) {
+      return isGroupOwner(groupId) ? 'owner' : 'member';
+    }
+
+    function safeMemberCreate(groupId, memberId) {
+      let d = request.resource.data;
+      let u = get(/databases/$(database)/documents/users/$(memberId)).data;
+      return isOwner(memberId) && (groupId == 'group-koktuma' || isGroupOwner(groupId) ||
+        d.get('inviteCode', '') == get(/databases/$(database)/documents/groups/$(groupId)).data.inviteCode) &&
+        d.keys().hasOnly(profileFields().concat([
+          'id', 'email', 'isCurrentUser', 'role', 'joinedAt', 'inviteCode',
+          'xp', 'weeklyXp', 'streak', 'questionsToday', 'totalQuestions',
+          'correctQuestions', 'accuracy', 'studyMinutes'
+        ])) &&
+        d.get('id', memberId) == memberId && d.role == memberRole(groupId) &&
+        d.get('xp', 0) == u.get('xp', 0) &&
+        d.get('weeklyXp', 0) == u.get('weeklyXp', 0) &&
+        d.get('totalQuestions', 0) == u.get('totalQuestions', 0) &&
+        d.get('correctQuestions', 0) == u.get('correctQuestions', 0) &&
+        d.get('questionsToday', 0) == u.get('questionsToday', 0) &&
+        d.get('studyMinutes', 0) == u.get('studyMinutes', 0) &&
+        d.get('accuracy', 0) == u.get('accuracy', 0) &&
+        d.get('streak', 1) == u.get('streak', 1);
+    }
+
+    function flowPostIsReadable(postId) {
+      let p = get(/databases/$(database)/documents/flowPosts/$(postId)).data;
+      return isFounderAdmin() || p.authorId == request.auth.uid ||
+        (p.visibility == 'public' && p.status in ['published', 'active']) ||
+        (p.visibility == 'squad' && isGroupMember(p.squadId));
+    }
+
+    function validCommentVote() {
+      let before = resource.data.get('usefulUserIds', []).toSet();
+      let after = request.resource.data.get('usefulUserIds', []).toSet();
+      return request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['usefulUserIds', 'usefulCount']) &&
+        after.difference(before).hasOnly([request.auth.uid]) &&
+        before.difference(after).hasOnly([request.auth.uid]) &&
+        request.resource.data.usefulCount == after.size();
     }
 
     // User profile documents
     match /users/{userId} {
       allow read: if isSignedIn();
-      allow create: if isOwner(userId);
-      // Non-admins cannot self-assign verification status or alter verified flags
-      allow update: if isFounderAdmin() || (
-        isOwner(userId) &&
-        (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['isVerified', 'verificationType', 'verifiedAt', 'verifiedBy']) ||
-         (resource.data.get('isVerified', false) == request.resource.data.get('isVerified', false) &&
-          resource.data.get('verificationType', '') == request.resource.data.get('verificationType', '')))
-      );
-      allow delete: if isOwner(userId) || isFounderAdmin();
+      allow create: if isFounderAdmin() || (isOwner(userId) && initialProfileIsSafe(userId));
+      allow update: if isFounderAdmin() || (isOwner(userId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(profileFields()));
+      // Recreating a profile must not reset trusted reward/entitlement state.
+      allow delete: if isFounderAdmin();
 
       // User mistakes subcollection
       match /mistakes/{mistakeId} {
@@ -76,10 +190,11 @@ service cloud.firestore {
     // Unique username reservations
     match /usernames/{username} {
       allow read: if isSignedIn();
-      allow create, update: if isSignedIn() && (
-        isFounderAdmin() ||
-        (request.resource.data.userId == request.auth.uid && !isReservedUsername(username))
-      );
+      allow create: if isSignedIn() && (isFounderAdmin() ||
+        (request.resource.data.userId == request.auth.uid && !isReservedUsername(username)));
+      allow update: if isFounderAdmin() || (isSignedIn() &&
+        resource.data.userId == request.auth.uid &&
+        request.resource.data.userId == resource.data.userId && !isReservedUsername(username));
       allow delete: if isSignedIn() && (
         resource.data.userId == request.auth.uid || isFounderAdmin()
       );
@@ -87,67 +202,78 @@ service cloud.firestore {
 
     // Daily missions collection for Telegram bot and global app missions
     match /dailyMissions/{missionId} {
-      allow read, write: if true;
+      allow read, write: if isFounderAdmin(); // Bot uses Admin SDK.
     }
 
     // Telegram Bot User index & state
     match /telegramUsers/{telegramId} {
-      allow read, write: if true;
+      allow read, write: if isFounderAdmin(); // Bot uses Admin SDK.
     }
 
     // Telegram Group Scores & Leaderboards
     match /telegramGroupScores/{scoreId} {
-      allow read, write: if true;
+      allow read, write: if isFounderAdmin(); // Bot uses Admin SDK.
     }
 
     // Telegram Quiz Poll State (mapping pollId to question state)
     match /telegramQuizState/{stateId} {
-      allow read, write: if true;
+      allow read, write: if isFounderAdmin(); // Bot uses Admin SDK.
     }
 
     // Groups
     match /groups/{groupId} {
-      allow read: if isSignedIn();
-      allow create: if isSignedIn() && request.resource.data.ownerId == request.auth.uid;
-      allow update: if isSignedIn();
+      allow read: if isFounderAdmin() || (isSignedIn() &&
+        (resource.data.ownerId == request.auth.uid || isGroupMember(groupId)));
+      allow create: if isSignedIn() && request.resource.data.ownerId == request.auth.uid &&
+        request.resource.data.keys().hasOnly(['id', 'name', 'subtitle', 'inviteCode', 'ownerId',
+          'ownerName', 'daysUntilUbt', 'targetXp', 'currentXp', 'createdAt']) &&
+        request.resource.data.get('id', groupId) == groupId &&
+        request.resource.data.currentXp == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.xp;
+      allow update: if isFounderAdmin() || (isGroupOwner(groupId) &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['name', 'subtitle', 'inviteCode', 'daysUntilUbt', 'targetXp']));
       allow delete: if isSignedIn() && resource.data.ownerId == request.auth.uid;
 
       // Group members subcollection
       match /members/{memberId} {
-        allow read: if isSignedIn();
-        allow create, update: if isSignedIn() && (request.auth.uid == memberId || get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid);
+        allow read: if isFounderAdmin() || isOwner(memberId) || isGroupMember(groupId);
+        allow create: if isFounderAdmin() || safeMemberCreate(groupId, memberId);
+        allow update: if isFounderAdmin() || (isOwner(memberId) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(profileFields()));
         allow delete: if isSignedIn() && (request.auth.uid == memberId || get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid);
       }
 
       // Group chat messages subcollection
       match /messages/{messageId} {
-        allow read: if isSignedIn();
-        allow create: if isSignedIn() && request.resource.data.senderId == request.auth.uid;
-        allow update: if isSignedIn() && resource.data.senderId == request.auth.uid;
+        allow read: if isGroupMember(groupId);
+        allow create: if isGroupMember(groupId) && request.resource.data.senderId == request.auth.uid;
+        allow update: if isGroupMember(groupId) && resource.data.senderId == request.auth.uid &&
+          request.resource.data.senderId == resource.data.senderId &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'editedAt']);
         allow delete: if isSignedIn() && (resource.data.senderId == request.auth.uid || get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid);
       }
 
       // Study Rooms subcollection
       match /studyRooms/{roomId} {
-        allow read, write: if isSignedIn();
+        allow read, write: if isGroupMember(groupId);
         match /{allSub=**} {
-          allow read, write: if isSignedIn();
+          allow read, write: if isGroupMember(groupId);
         }
       }
 
       // Friend questions subcollection
       match /friendQuestions/{questionId} {
-        allow read: if isSignedIn();
-        allow create: if isSignedIn() && request.resource.data.senderId == request.auth.uid;
-        allow update: if isSignedIn();
-        allow delete: if isSignedIn() && (resource.data.senderId == request.auth.uid || get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid);
+        allow read: if isGroupMember(groupId);
+        allow create: if isGroupMember(groupId) && request.resource.data.senderId == request.auth.uid;
+        allow update: if isGroupMember(groupId) && request.resource.data.senderId == resource.data.senderId;
+        allow delete: if isGroupMember(groupId) && (resource.data.senderId == request.auth.uid || get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid);
       }
 
       // Squad missions subcollection
       match /squadMissions/{missionId} {
-        allow read: if isSignedIn();
-        allow create, update: if isSignedIn();
-        allow delete: if isSignedIn() && get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid;
+        allow read: if isGroupMember(groupId);
+        allow create, update: if isGroupMember(groupId);
+        allow delete: if isGroupMember(groupId) && get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid;
       }
     }
 
@@ -194,25 +320,27 @@ service cloud.firestore {
 
     // Ali Course Access Control (Admin-managed)
     match /ali_course_access/{accessId} {
-      allow read: if isSignedIn();
-      allow write: if isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com';
+      allow read: if mayReadCourseEntitlement(accessId, 'ali');
+      allow write: if isFounderAdmin();
     }
 
     // Alinur DJT Course Access Control (Admin-managed)
     match /alinur_djt_access/{accessId} {
-      allow read: if isSignedIn();
-      allow write: if isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com';
+      allow read: if mayReadCourseEntitlement(accessId, 'djt');
+      allow write: if isFounderAdmin();
     }
 
     // Video Lessons (Admin strictly managed: only dalelhanali517@gmail.com can add/edit/delete)
     match /videoLessons/{videoId} {
-      allow read: if isSignedIn();
-      allow write: if isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com';
+      allow read: if isFounderAdmin() || (isSignedIn() &&
+        (resource.data.courseId == 'ali_course' ? hasCourseAccess('ali') :
+          resource.data.courseId == 'alinur_djt_course' ? hasCourseAccess('djt') : true));
+      allow write: if isFounderAdmin();
     }
 
     // Video Progress tracking per user
     match /videoProgress/{progressId} {
-      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || request.auth.token.email == 'dalelhanali517@gmail.com');
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isFounderAdmin());
       allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
       allow update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
     }
@@ -220,24 +348,24 @@ service cloud.firestore {
     // Mock UNT: Exam Blueprints (Admin managed, public read)
     match /examBlueprints/{blueprintId} {
       allow read: if isSignedIn();
-      allow write: if isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com';
+      allow write: if isFounderAdmin();
     }
 
     // Canonical Question Bank
     match /questionBank/{questionId} {
       allow read: if isSignedIn();
       allow create: if isSignedIn() && (
-        request.auth.token.email == 'dalelhanali517@gmail.com' ||
+        isFounderAdmin() ||
         request.resource.data.authorId == request.auth.uid ||
         request.resource.data.createdBy == request.auth.uid
       );
       allow update: if isSignedIn() && (
-        request.auth.token.email == 'dalelhanali517@gmail.com' ||
+        isFounderAdmin() ||
         resource.data.authorId == request.auth.uid ||
         resource.data.createdBy == request.auth.uid
       );
       allow delete: if isSignedIn() && (
-        request.auth.token.email == 'dalelhanali517@gmail.com' ||
+        isFounderAdmin() ||
         resource.data.authorId == request.auth.uid ||
         resource.data.createdBy == request.auth.uid
       );
@@ -246,7 +374,7 @@ service cloud.firestore {
     // Mock UNT: Source Materials (Admin managed)
     match /sourceMaterials/{materialId} {
       allow read: if isSignedIn();
-      allow write: if isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com';
+      allow write: if isFounderAdmin();
     }
 
     // Mock UNT: Exam Variants (Admin assembled or generated)
@@ -257,10 +385,10 @@ service cloud.firestore {
 
     // Mock UNT: Student Exam Attempts
     match /examAttempts/{attemptId} {
-      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || request.auth.token.email == 'dalelhanali517@gmail.com');
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isFounderAdmin());
       allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
-      allow update: if isSignedIn() && (resource.data.userId == request.auth.uid || request.auth.token.email == 'dalelhanali517@gmail.com');
-      allow delete: if isSignedIn() && (resource.data.userId == request.auth.uid || request.auth.token.email == 'dalelhanali517@gmail.com');
+      allow update: if isSignedIn() && (resource.data.userId == request.auth.uid || isFounderAdmin());
+      allow delete: if isSignedIn() && (resource.data.userId == request.auth.uid || isFounderAdmin());
     }
 
     // ==========================================
@@ -271,63 +399,84 @@ service cloud.firestore {
     match /flowPosts/{postId} {
       allow read: if isSignedIn() && (
         resource.data.visibility == 'public' ||
-        resource.data.authorId == request.auth.uid ||
-        isFounderAdmin() ||
-        (resource.data.visibility == 'squad' && resource.data.squadId != null && isGroupMember(resource.data.squadId))
+        resource.data.authorId == request.auth.uid || isFounderAdmin() ||
+        (resource.data.visibility == 'squad' && isGroupMember(resource.data.squadId))
       );
-      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
-      allow update: if isSignedIn();
-      allow delete: if isSignedIn() && (
-        resource.data.authorId == request.auth.uid ||
-        isFounderAdmin()
-      );
+      allow create: if isSignedIn() &&
+        request.resource.data.authorId == request.auth.uid &&
+        request.resource.data.sourceType == 'user_post' &&
+        request.resource.data.visibility in ['public', 'private', 'squad'] &&
+        (request.resource.data.visibility != 'squad' || isGroupMember(request.resource.data.squadId)) &&
+        request.resource.data.status in ['published', 'active', 'pending'] &&
+        request.resource.data.get('authorIsVerified', false) ==
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('isVerified', false) &&
+        request.resource.data.get('authorVerificationType', null) ==
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('verificationType', null) &&
+        request.resource.data.answerCount == 0 && request.resource.data.correctCount == 0 &&
+        request.resource.data.optionCounts == {'A': 0, 'B': 0, 'C': 0, 'D': 0} &&
+        request.resource.data.likeCount == 0 && request.resource.data.saveCount == 0 &&
+        request.resource.data.commentCount == 0 && request.resource.data.get('hardCount', 0) == 0 &&
+        request.resource.data.get('reportCount', 0) == 0;
+      allow update: if isFounderAdmin() || (isSignedIn() &&
+        resource.data.authorId == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'questionText', 'options', 'correctAnswer', 'explanation', 'problemSolution',
+          'imageUrl', 'caption', 'tags', 'musicTrackId', 'updatedAt', 'acceptedAnswerCommentId'
+        ]));
+      allow delete: if isSignedIn() && (resource.data.authorId == request.auth.uid || isFounderAdmin());
     }
 
     // Flow User Responses
     match /flowResponses/{responseId} {
       allow read: if isSignedIn();
-      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
-      allow update, delete: if isSignedIn() && (
-        resource.data.userId == request.auth.uid ||
-        request.auth.token.email == 'dalelhanali517@gmail.com'
-      );
+      allow write: if isFounderAdmin(); // Correctness and first-answer counters are server-owned.
     }
 
     // Flow Comments
     match /flowComments/{commentId} {
       allow read: if isSignedIn();
-      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
-      allow update: if isSignedIn();
-      allow delete: if isSignedIn() && (
-        resource.data.authorId == request.auth.uid ||
-        request.auth.token.email == 'dalelhanali517@gmail.com'
-      );
+      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid &&
+        request.resource.data.get('usefulCount', 0) == 0 &&
+        request.resource.data.get('usefulUserIds', []) == [] &&
+        request.resource.data.get('isAcceptedBestAnswer', false) == false;
+      allow update: if isFounderAdmin() || (isSignedIn() && (
+        (resource.data.authorId == request.auth.uid &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['text', 'status', 'updatedAt'])) ||
+        validCommentVote() ||
+        (get(/databases/$(database)/documents/flowPosts/$(resource.data.postId)).data.authorId == request.auth.uid &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isAcceptedBestAnswer', 'updatedAt']) &&
+          get(/databases/$(database)/documents/flowPosts/$(resource.data.postId)).data.acceptedAnswerCommentId == commentId)
+      ));
+      allow delete: if isSignedIn() && (resource.data.authorId == request.auth.uid || isFounderAdmin());
     }
 
     // Flow Saved Posts
     match /flowSaved/{savedId} {
       allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
-      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
-      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow write: if isFounderAdmin(); // Saved state and counts are changed together by the backend.
     }
 
     // Flow Reports (Moderation)
     match /flowReports/{reportId} {
-      allow read: if isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com';
+      allow read: if isFounderAdmin();
       allow create: if isSignedIn() && request.resource.data.reportedByUserId == request.auth.uid;
-      allow update, delete: if isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com';
+      allow update, delete: if isFounderAdmin();
     }
 
     // Flow Question Aggregate Stats
     match /flowQuestionStats/{postId} {
       allow read: if isSignedIn();
-      allow write: if isSignedIn();
+      allow write: if isFounderAdmin();
     }
 
     // Flow Follows
     match /flowFollows/{followId} {
       allow read: if isSignedIn();
-      allow create, update: if isSignedIn() && request.resource.data.followerId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.followerId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.followerId == request.auth.uid &&
+        request.resource.data.followerId == resource.data.followerId &&
+        request.resource.data.followingId == resource.data.followingId;
       allow delete: if isSignedIn() && (resource.data.followerId == request.auth.uid || isFounderAdmin());
     }
 
@@ -341,7 +490,7 @@ service cloud.firestore {
     // Flow Music Tracks (Administrator catalog)
     match /flowMusicTracks/{trackId} {
       allow read: if isSignedIn();
-      allow write: if isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com';
+      allow write: if isFounderAdmin();
     }
 
     // Flow User Topic Stats (Personalized Learning Profile)
@@ -372,15 +521,23 @@ service cloud.firestore {
 
     // SQUAD STORY Progress (Private per-user story learning progress)
     match /storyProgress/{progressId} {
-      allow read: if isSignedIn() && (
-        resource.data.userId == request.auth.uid ||
-        isFounderAdmin()
-      );
-      allow create, update: if isSignedIn() && (
-        request.resource.data.userId == request.auth.uid ||
-        isFounderAdmin()
-      );
+      allow read: if isFounderAdmin() || (isSignedIn() &&
+        progressId == request.auth.uid + '_physics_project_zero');
+      allow create: if isOwner(request.resource.data.userId) &&
+        progressId == request.auth.uid + '_physics_project_zero' &&
+        request.resource.data.totalXpEarned == 0 && request.resource.data.completedChapterIds == [];
+      // Completion/XP is transactional on the backend; scene bookmarks remain client writable.
+      allow update: if isFounderAdmin() || (isSignedIn() &&
+        resource.data.userId == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'currentChapterId', 'lastPlayedAt', 'chapterStates', 'soundEnabled'
+        ]) &&
+        request.resource.data.chapterStates.keys() == resource.data.chapterStates.keys());
       allow delete: if isFounderAdmin();
     }
+
+    // Idempotency records used by trusted reward and FLOW mutations.
+    match /learningRewards/{rewardId} { allow read, write: if false; }
+    match /flowEngagements/{engagementId} { allow read, write: if false; }
   }
 }

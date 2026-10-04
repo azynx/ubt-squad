@@ -1,3 +1,6 @@
+import { apiFetch } from '../lib/apiFetch';
+import { removeUndefined } from '../utils/firestorePayload';
+const memberProfile = (user: SquadMember) => Object.fromEntries(Object.entries(user).filter(([key]) => ['id', 'email', 'name', 'displayName', 'avatar', 'username', 'bio', 'selectedSubjects', 'status', 'statusText', 'lastSeen', 'targetToday', 'strongestSubject', 'weakestSubject', 'isCurrentUser', 'xp', 'weeklyXp', 'streak', 'questionsToday', 'totalQuestions', 'correctQuestions', 'accuracy', 'studyMinutes'].includes(key)));
 import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
 import confetti from 'canvas-confetti';
 import {
@@ -248,7 +251,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
           if (userDocSnap.exists()) {
             const data = userDocSnap.data();
-            const isFounder = user.email === 'dalelhanali517@gmail.com' || user.uid === 'founder_ali' || (data.isVerified && data.verificationType === 'founder');
+            const isFounder = user.email === 'dalelhanali517@gmail.com' && user.emailVerified;
 
             userProfile = {
               id: user.uid,
@@ -337,6 +340,9 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
             });
             setCurrentUser(userProfile);
           }
+
+          // Ensure the public default-squad membership for signed-in users.
+          await writeMembership(DEFAULT_GROUP.id, user.uid, 'member', DEFAULT_GROUP.inviteCode);
 
           // Check for pending invite code in URL or localStorage
           const urlParams = new URLSearchParams(window.location.search);
@@ -704,10 +710,9 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       role: 'member'
     };
 
-    await setDoc(doc(db, 'users', uid), {
-      ...newProfile,
-      createdAt: new Date().toISOString()
-    });
+    const registered = await getDoc(doc(db, 'users', uid));
+    if (registered.exists()) await updateDoc(doc(db, 'users', uid), { name: newProfile.name, avatar: newProfile.avatar });
+    else await setDoc(doc(db, 'users', uid), { ...newProfile, createdAt: new Date().toISOString() });
 
     setCurrentUser(newProfile);
 
@@ -716,10 +721,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       await joinGroupByCode(inviteCode);
     } else {
       // Add to default squad
-      await setDoc(doc(db, 'groups', currentGroup.id, 'members', uid), {
-        ...newProfile,
-        joinedAt: new Date().toISOString()
-      });
+      await writeMembership(DEFAULT_GROUP.id, uid, 'member', DEFAULT_GROUP.inviteCode);
     }
 
     addXpNotification(200, 'Тіркелу құтты болсын! +200 XP сыйлық!');
@@ -812,6 +814,15 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   };
 
   // Group Management
+  const writeMembership = async (groupId: string, uid: string, role: 'owner' | 'member', inviteCode?: string) => {
+    const profile = await getDoc(doc(db, 'users', uid));
+    if (!profile.exists()) throw new Error('User profile not found');
+    const ref = doc(db, 'groups', groupId, 'members', uid);
+    const existing = await getDoc(ref);
+    if (existing.exists()) return;
+    await setDoc(ref, removeUndefined({ ...memberProfile({ ...profile.data(), id: uid } as SquadMember), role, joinedAt: new Date().toISOString(), inviteCode }));
+  };
+
   const createGroup = async (name: string, inviteCode?: string, daysUntilUbt: number = 120): Promise<string> => {
     if (!firebaseUser) throw new Error('Алдымен жүйеге кіріңіз');
 
@@ -827,7 +838,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       ownerName: currentUser.name,
       daysUntilUbt,
       targetXp: 100000,
-      currentXp: currentUser.xp,
+      currentXp: (await getDoc(doc(db, 'users', firebaseUser.uid))).data()?.xp || 0,
       createdAt: new Date().toISOString()
     };
 
@@ -835,11 +846,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       await setDoc(doc(db, 'groups', groupId), newGroup);
 
       // Add creator as owner member
-      await setDoc(doc(db, 'groups', groupId, 'members', firebaseUser.uid), {
-        ...currentUser,
-        role: 'owner',
-        joinedAt: new Date().toISOString()
-      });
+      await writeMembership(groupId, firebaseUser.uid, 'owner');
 
       setCurrentGroup(newGroup);
       localStorage.setItem('ubt_current_group_id', groupId);
@@ -858,33 +865,22 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     const cleanCode = inviteCode.trim().toUpperCase();
 
     try {
-      const q = query(collection(db, 'groups'), where('inviteCode', '==', cleanCode));
-      const snapshot = await getDocs(q);
+      const response = await apiFetch('/api/groups/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ inviteCode: cleanCode }) });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Group join failed');
 
-      if (snapshot.empty) {
+      if (!result.group) {
         // Check default group
         if (cleanCode === DEFAULT_GROUP.inviteCode) {
           setCurrentGroup(DEFAULT_GROUP);
-          await setDoc(doc(db, 'groups', DEFAULT_GROUP.id, 'members', firebaseUser.uid), {
-            ...currentUser,
-            role: 'member',
-            joinedAt: new Date().toISOString()
-          }, { merge: true });
+          await writeMembership(DEFAULT_GROUP.id, firebaseUser.uid, 'member', cleanCode);
           addXpNotification(50, `«${DEFAULT_GROUP.name}» сквадына қосылдыңыз!`);
           return true;
         }
         return false;
       }
 
-      const groupDoc = snapshot.docs[0];
-      const joinedGroup = groupDoc.data() as SquadGroup;
-
-      // Add user to group members subcollection
-      await setDoc(doc(db, 'groups', joinedGroup.id, 'members', firebaseUser.uid), {
-        ...currentUser,
-        role: 'member',
-        joinedAt: new Date().toISOString()
-      });
+      const joinedGroup = result.group as SquadGroup;
 
       setCurrentGroup(joinedGroup);
       localStorage.setItem('ubt_current_group_id', joinedGroup.id);
@@ -932,6 +928,14 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     const newCode = `${randomWord}-${Math.floor(1000 + Math.random() * 9000)}`;
     await updateGroupSettings({ inviteCode: newCode });
     return newCode;
+  };
+
+  const requestReward = async (params: Record<string, unknown>) => {
+    const response = await apiFetch('/api/learning/reward', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...params, groupId: currentGroup?.id }) });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'XP could not be saved');
+    setCurrentUser(prev => ({ ...prev, ...result.stats }));
+    return result.xpAwarded as number;
   };
 
   // 9. Answer Question & XP System
@@ -987,13 +991,10 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       accuracy: newAccuracy
     };
 
-    setCurrentUser((prev) => ({ ...prev, ...userUpdates }));
+    if (!firebaseUser) setCurrentUser((prev) => ({ ...prev, ...userUpdates }));
 
     if (firebaseUser) {
-      updateDoc(doc(db, 'users', firebaseUser.uid), userUpdates).catch(() => {});
-      if (currentGroup?.id) {
-        setDoc(doc(db, 'groups', currentGroup.id, 'members', firebaseUser.uid), userUpdates, { merge: true }).catch(() => {});
-      }
+      requestReward({ kind: 'question', questionId, optionId }).then(awarded => { if (awarded > 0) addXpNotification(awarded, `Жауап сақталды! +${awarded} XP`); }).catch(err => addXpNotification(0, `XP сақталмады: ${err.message}`));
 
       // Handle mistake tracking
       const mistakeDocRef = doc(db, 'users', firebaseUser.uid, 'mistakes', questionId);
@@ -1019,9 +1020,9 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       }
     }
 
-    if (isCorrect) {
+    if (!firebaseUser && isCorrect) {
       addXpNotification(xpGained, `Дұрыс жауап! +${xpGained} XP 🎯`);
-    } else {
+    } else if (!firebaseUser) {
       addXpNotification(5, `Қате, бірақ талпыныс үшін +5 XP! Қателер банкіне қосылды 📕`);
     }
 
@@ -1170,15 +1171,11 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     };
 
     try {
-      await setDoc(doc(db, 'feynmanSessions', sessId), newSession);
+      await setDoc(doc(db, 'feynmanSessions', sessId), removeUndefined(newSession));
       setFeynmanSessions((prev) => [newSession, ...prev]);
       const xpReward = 35;
-      const updatedXp = currentUser.xp + xpReward;
-      setCurrentUser((prev) => ({ ...prev, xp: updatedXp }));
-      if (firebaseUser) {
-        updateDoc(doc(db, 'users', firebaseUser.uid), { xp: updatedXp }).catch(() => {});
-      }
-      addXpNotification(xpReward, 'Фейнман әдісімен талдау сақталды! +35 XP 🧠');
+      const awarded = await requestReward({ kind: 'feynman', sessionId: sessId });
+      addXpNotification(awarded, `Фейнман әдісімен талдау сақталды! +${awarded} XP 🧠`);
       triggerCelebration();
     } catch (err) {
       handleFirestoreError(err, OperationType.CREATE, `feynmanSessions/${sessId}`);
@@ -1188,7 +1185,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   // Study Session Actions (Pomodoro)
   const logStudySession = async (durationMinutes: number, mode: '25/5' | '50/10' | 'custom') => {
     const sessId = `study-${Date.now()}`;
-    const xpReward = durationMinutes >= 25 ? 50 : 20;
+    let xpReward = durationMinutes >= 25 ? 50 : 20;
 
     const log: StudySessionLog = {
       id: sessId,
@@ -1203,21 +1200,18 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
     const newTotalMinutes = (currentUser.studyMinutes || 0) + durationMinutes;
     const newXp = currentUser.xp + xpReward;
-    setCurrentUser((prev) => ({ ...prev, studyMinutes: newTotalMinutes, xp: newXp }));
+    if (!firebaseUser) setCurrentUser((prev) => ({ ...prev, studyMinutes: newTotalMinutes, xp: newXp }));
 
     if (firebaseUser) {
       try {
-        await setDoc(doc(db, 'studySessions', sessId), {
+        await setDoc(doc(db, 'studySessions', sessId), removeUndefined({
           ...log,
           userId: firebaseUser.uid,
           groupId: currentGroup?.id,
           createdAt: new Date().toISOString()
-        });
-        await updateDoc(doc(db, 'users', firebaseUser.uid), {
-          studyMinutes: newTotalMinutes,
-          xp: newXp
-        });
-      } catch (e) {}
+        }));
+        xpReward = await requestReward({ kind: 'study', sessionId: sessId });
+      } catch (e) { addXpNotification(0, `XP сақталмады: ${String(e)}`); return; }
     }
 
     addXpNotification(xpReward, `Оқу сессиясы аяқталды (${durationMinutes} мин)! +${xpReward} XP ⏱️`);
@@ -1284,21 +1278,15 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   };
 
   const completeDailyMission = async () => {
+    let awarded = 300;
+    if (firebaseUser) {
+      try { awarded = await requestReward({ kind: 'daily' }); }
+      catch (err) { addXpNotification(0, err instanceof Error ? err.message : 'XP сақталмады'); return; }
+    }
     setDailyMission((prev) => ({ ...prev, completed: true }));
-    addXpNotification(300, 'Күнделікті миссия толық аяқталды! +300 XP 🏆');
+    if (awarded > 0) addXpNotification(awarded, `Күнделікті миссия толық аяқталды! +${awarded} XP 🏆`);
     triggerCelebration();
 
-    if (firebaseUser) {
-      try {
-        const userRef = doc(db, 'users', firebaseUser.uid);
-        await updateDoc(userRef, {
-          xp: increment(300),
-          weeklyXp: increment(300)
-        });
-      } catch (err) {
-        console.error('Error updating mission XP in Firestore', err);
-      }
-    }
   };
 
   // Friends are all group members except the current user

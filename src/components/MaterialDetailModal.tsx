@@ -1,3 +1,4 @@
+import { apiFetch } from '../lib/apiFetch';
 import React, { useState } from 'react';
 import {
   X,
@@ -80,7 +81,7 @@ export const MaterialDetailModal: React.FC<MaterialDetailModalProps> = ({
     setIsChatLoading(true);
 
     try {
-      const res = await fetch('/api/ai/chat-material', {
+      const res = await apiFetch('/api/ai/chat-material', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -160,7 +161,7 @@ export const MaterialDetailModal: React.FC<MaterialDetailModalProps> = ({
     setFeynmanFeedback(null);
 
     try {
-      const res = await fetch('/api/ai/evaluate-feynman', {
+      const res = await apiFetch('/api/ai/evaluate-feynman', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

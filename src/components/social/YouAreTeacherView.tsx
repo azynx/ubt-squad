@@ -1,3 +1,4 @@
+import { apiFetch } from '../../lib/apiFetch';
 import React, { useState } from 'react';
 import {
   GraduationCap,
@@ -83,7 +84,7 @@ export const YouAreTeacherView: React.FC = () => {
     setEvaluationResult(null);
 
     try {
-      const response = await fetch('/api/ai/evaluate-teacher-question', {
+      const response = await apiFetch('/api/ai/evaluate-teacher-question', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -1,3 +1,4 @@
+import { checkAliCourseAccess } from '../../utils/courseAccess';
 import React, { useState, useEffect } from 'react';
 import {
   Sparkles,
@@ -48,53 +49,13 @@ export const AliCourseMain: React.FC = () => {
   // Completed lessons map: lessonId -> stars/score
   const [completedLessons, setCompletedLessons] = useState<Record<string, { completed: boolean; score: number }>>({});
 
-  const isAdmin = currentUser?.email === 'dalelhanali517@gmail.com';
+  const [isAdmin, setIsAdmin] = useState(false);
 
   // Check access
   const checkUserAccess = async () => {
     setIsCheckingAccess(true);
-
-    // 1. Admin always has full free access
-    if (currentUser?.email === 'dalelhanali517@gmail.com') {
-      setHasAccess(true);
-      setIsCheckingAccess(false);
-      return;
-    }
-
-    // 2. Check user's Firestore document
-    if (currentUser?.id) {
-      try {
-        const userDoc = await getDoc(doc(db, 'users', currentUser.id));
-        if (userDoc.exists() && userDoc.data()?.ali_access === true) {
-          setHasAccess(true);
-          setIsCheckingAccess(false);
-          return;
-        }
-
-        // 3. Check ali_course_access collection by email or clean ID
-        if (currentUser?.email) {
-          const cleanEmail = currentUser.email.toLowerCase().replace(/[^a-zA-Z0-9_-]/g, '_');
-          const accessDoc = await getDoc(doc(db, 'ali_course_access', cleanEmail));
-          if (accessDoc.exists() && accessDoc.data()?.active !== false) {
-            setHasAccess(true);
-            setIsCheckingAccess(false);
-            return;
-          }
-        }
-      } catch (e) {
-        console.warn('Access check error:', e);
-      }
-    }
-
-    // Fallback local storage check for testing
-    const localAccess = localStorage.getItem(`ali_access_${currentUser?.id || 'guest'}`);
-    if (localAccess === 'granted') {
-      setHasAccess(true);
-    } else {
-      setHasAccess(false);
-    }
-
-    setIsCheckingAccess(false);
+    try { const access = await checkAliCourseAccess(currentUser); setHasAccess(access.hasAccess); setIsAdmin(access.isAdmin); }
+    finally { setIsCheckingAccess(false); }
   };
 
   // Load progress

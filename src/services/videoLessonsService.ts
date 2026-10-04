@@ -1,3 +1,4 @@
+import { apiFetch } from '../lib/apiFetch';
 import {
   collection,
   doc,
@@ -129,7 +130,7 @@ export async function fetchYouTubeMetadata(
   const fallbackThumbnail = getYouTubeThumbnailUrl(videoId);
 
   try {
-    const res = await fetch(`/api/youtube-metadata?url=${encodeURIComponent(url)}`);
+    const res = await apiFetch(`/api/youtube-metadata?url=${encodeURIComponent(url)}`);
     if (res.ok) {
       const data = await res.json();
       if (data.title || data.thumbnailUrl) {

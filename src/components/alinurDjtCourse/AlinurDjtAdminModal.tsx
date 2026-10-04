@@ -41,7 +41,8 @@ export const AlinurDjtAdminModal: React.FC = () => {
     setLoading(true);
     setMessage(null);
 
-    const cleanInput = emailOrUid.trim().toLowerCase();
+    const rawInput = emailOrUid.trim();
+    const cleanInput = rawInput.includes('@') ? rawInput.toLowerCase() : rawInput;
 
     try {
       // 1. Record in alinur_djt_access collection
@@ -60,9 +61,9 @@ export const AlinurDjtAdminModal: React.FC = () => {
       const querySnap = await getDocs(emailQuery);
 
       if (!querySnap.empty) {
-        querySnap.forEach(async (uDoc) => {
+        await Promise.all(querySnap.docs.map(async (uDoc) => {
           await updateDoc(doc(db, 'users', uDoc.id), { alinur_djt_access: true });
-        });
+        }));
       } else {
         // Direct UID update attempt
         try {
@@ -73,8 +74,6 @@ export const AlinurDjtAdminModal: React.FC = () => {
         } catch (_) {}
       }
 
-      // Also set local storage fallback for immediate session
-      localStorage.setItem(`alinur_djt_access_${cleanInput}`, 'granted');
 
       setMessage({ type: 'success', text: `«${cleanInput}» қолданушысына «Алинұр ДЖТ курсына» рұқсат сәтті ашылды!` });
       setTargetInput('');

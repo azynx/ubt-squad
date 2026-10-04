@@ -1,3 +1,4 @@
+import { apiFetch } from '../../lib/apiFetch';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Brain,
@@ -108,7 +109,7 @@ export const SixtySecondFeynmanView: React.FC = () => {
 
     setIsEvaluating(true);
     try {
-      const response = await fetch('/api/ai/feynman-evaluate', {
+      const response = await apiFetch('/api/ai/feynman-evaluate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

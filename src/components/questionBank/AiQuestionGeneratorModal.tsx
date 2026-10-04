@@ -1,3 +1,4 @@
+import { apiFetch } from '../../lib/apiFetch';
 import React, { useState } from 'react';
 import {
   X,
@@ -79,7 +80,7 @@ export const AiQuestionGeneratorModal: React.FC<AiQuestionGeneratorModalProps> =
     const chosenTopic = allTopics.find((t) => t.id === selectedTopicId) || allTopics[0];
 
     try {
-      const res = await fetch('/api/question-bank/generate-ai', {
+      const res = await apiFetch('/api/question-bank/generate-ai', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -111,7 +112,8 @@ export const AiQuestionGeneratorModal: React.FC<AiQuestionGeneratorModalProps> =
     const q = generatedQuestions[index];
     if (!q) return;
 
-    await saveQuestionToBank({ ...q, status: 'published' });
+    const saved = await saveQuestionToBank({ ...q, status: 'published', visibility: 'public' });
+    if (!saved.success) { setErrorMsg(saved.error || 'Сақтау қатесі'); return; }
     setGeneratedQuestions((prev) => prev.filter((_, idx) => idx !== index));
 
     if (generatedQuestions.length <= 1) {
@@ -123,7 +125,8 @@ export const AiQuestionGeneratorModal: React.FC<AiQuestionGeneratorModalProps> =
   // Approve all reviewed questions
   const handleApproveAll = async () => {
     for (const q of generatedQuestions) {
-      await saveQuestionToBank({ ...q, status: 'published' });
+      const saved = await saveQuestionToBank({ ...q, status: 'published', visibility: 'public' });
+      if (!saved.success) { setErrorMsg(saved.error || 'Сақтау қатесі'); return; }
     }
     onSaved();
     onClose();

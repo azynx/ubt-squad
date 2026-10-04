@@ -1,3 +1,4 @@
+import { apiFetch } from '../lib/apiFetch';
 import React, { useState } from 'react';
 import {
   FileText,
@@ -196,7 +197,7 @@ export const ContentCenter: React.FC = () => {
 
     try {
       // Call live backend AI
-      const res = await fetch('/api/ai/process-material', {
+      const res = await apiFetch('/api/ai/process-material', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

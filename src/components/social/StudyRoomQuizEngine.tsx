@@ -1,3 +1,4 @@
+import { apiFetch } from '../../lib/apiFetch';
 import React, { useState, useEffect } from 'react';
 import {
   Sparkles,
@@ -78,7 +79,7 @@ export const StudyRoomQuizEngine: React.FC<StudyRoomQuizEngineProps> = ({
 
     try {
       const selectedMat = materials.find((m) => m.id === selectedMaterialId);
-      const res = await fetch('/api/ai/process-material', {
+      const res = await apiFetch('/api/ai/process-material', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
