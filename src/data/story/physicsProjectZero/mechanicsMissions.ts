@@ -155,7 +155,8 @@ function choicesForChapter(number: number): StoryScene[] {
 
 export const MECHANICS_PLAYABLE_CHAPTERS: StoryChapter[] = definitions.map((definition, i) => {
   const number = i + 1;
-  const scenes: StoryScene[] = [{ id: `sc_0${number}_1`, type: 'cinematic', world: definition.world, title: definition.title, narration: [definition.missions[0].context], backgroundMood: number === 5 ? 'crisis' : 'transit' }, ...choicesForChapter(number)];
+  // CH02 enters its Golden intro directly; legacy sc_02_1 bookmarks fall back to index 0.
+  const scenes: StoryScene[] = number === 2 ? [] : [{ id: `sc_0${number}_1`, type: 'cinematic', world: definition.world, title: definition.title, narration: [definition.missions[0].context], backgroundMood: number === 5 ? 'crisis' : 'transit' }, ...choicesForChapter(number)];
   const missions = definition.missions.map((m, index) => {
     const checkpoint = index >= definition.missions.length - 3;
     const ids = [`m_${m.id}_observe`, `m_${m.id}_proof`, `m_${m.id}_consequence`];

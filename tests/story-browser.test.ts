@@ -255,7 +255,7 @@ try {
     await assetPage.goto('http://127.0.0.1:4178/?user=story_first');
     await assetPage.getByText('Бақылаудан шыққан пойыз', { exact: true }).first().click();
     await assetPage.getByRole('button', { name: 'Қайта ойнау', exact: true }).click();
-    await assetPage.getByRole('button', { name: 'Жалғастыру →', exact: true }).click();
+    await assetPage.locator('.golden-mission[data-golden-step="intro"]').waitFor();
     if (failAll) await assetPage.locator('.golden-asset-error').waitFor();
     else {
       await assetPage.waitForFunction(() => { const img = document.querySelector('.golden-environment img') as HTMLImageElement; return img?.complete && img.naturalWidth > 0 && img.currentSrc.endsWith('.jpg'); });
