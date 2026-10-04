@@ -1,3 +1,4 @@
+import { CHRONICLE_COURSE, CHRONICLE_ID } from '../data/story/chronicle/courseDefinition';
 import { apiFetch } from '../lib/apiFetch';
 import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 import { db, auth, isFirestoreQuotaExceeded, isQuotaExceededError, setFirestoreQuotaExceeded } from '../lib/firebase';
@@ -43,6 +44,10 @@ function getLocalProgressKey(userId: string, courseId: string) {
  */
 export function createDefaultStoryProgress(userId: string, courseId = DEFAULT_COURSE_ID): UserStoryProgress {
   const now = new Date().toISOString();
+  if (courseId === CHRONICLE_ID) {
+    const season = CHRONICLE_COURSE.seasons[0];
+    return { userId, courseId, seasonId: season.id, currentChapterId: season.chapters[0].id, completedChapterIds: [], chapterStates: Object.fromEntries(season.chapters.map((ch, i) => [ch.id, { status: i ? 'locked' : 'available' }])), totalXpEarned: 0, startedAt: now, lastPlayedAt: now, soundEnabled: false };
+  }
   return {
     userId,
     courseId,
@@ -106,6 +111,8 @@ export async function loadStoryProgress(courseId = DEFAULT_COURSE_ID): Promise<U
     }
   } catch {}
 
+  // History unlocks must come from the backend; local data is only a bookmark cache.
+  if (courseId === CHRONICLE_ID && auth.currentUser && isFirestoreQuotaExceeded()) throw new Error('Story progress unavailable');
   // If not logged in or quota exceeded, return local cache or default
   if (!auth.currentUser || isFirestoreQuotaExceeded()) {
     return overlayBookmarks(cached || createDefaultStoryProgress(currentUid, courseId));
@@ -131,6 +138,7 @@ export async function loadStoryProgress(courseId = DEFAULT_COURSE_ID): Promise<U
       try {
         await setDoc(docRef, initial, { merge: true });
       } catch (writeErr) {
+        if (courseId === CHRONICLE_ID) throw writeErr;
         if (isQuotaExceededError(writeErr)) {
           setFirestoreQuotaExceeded(true);
         }
@@ -141,6 +149,7 @@ export async function loadStoryProgress(courseId = DEFAULT_COURSE_ID): Promise<U
       return overlayBookmarks(initial);
     }
   } catch (err) {
+    if (courseId === CHRONICLE_ID) throw err;
     if (isQuotaExceededError(err)) {
       setFirestoreQuotaExceeded(true);
     }
@@ -161,7 +170,7 @@ export async function saveSceneProgress(
 ): Promise<void> {
   await auth.authStateReady();
   const currentUid = auth.currentUser?.uid || 'guest_user';
-  if (courseId !== DEFAULT_COURSE_ID || !/^ch_0[0-9]_[a-z_]+$/.test(chapterId)) throw new Error('Invalid Story bookmark');
+  if (!(courseId === DEFAULT_COURSE_ID && /^ch_0[0-9]_[a-z_]+$/.test(chapterId)) && !(courseId === CHRONICLE_ID && CHRONICLE_COURSE.seasons[0].chapters.some(ch => ch.id === chapterId && ch.scenes.some(scene => scene.id === sceneId)))) throw new Error('Invalid Story bookmark');
   const pending = readOutbox(currentUid, courseId);
   const bookmark: Bookmark = { sceneId, patch: removeUndefined(patch) };
   pending.bookmarks[chapterId] = bookmark;
@@ -201,6 +210,7 @@ export async function saveSceneProgress(
         // Update only bookmarks: never overwrite backend completion/status/XP in a racing save.
         await updateDoc(docRef, removeUndefined(fields));
       } catch (err) {
+        if (courseId === CHRONICLE_ID) throw err;
         if (isQuotaExceededError(err)) {
           setFirestoreQuotaExceeded(true);
         }
@@ -300,6 +310,7 @@ export async function completeChapter(params: {
  * Records a physics interaction into both story progress and canonical LearningEvent system
  */
 export async function recordStoryQuestionAttempt(params: {
+  courseId?: string; seasonId?: string; subjectId?: string; sectionId?: string;
   chapterId: string;
   questionId: string;
   topicId: string;
@@ -314,9 +325,9 @@ export async function recordStoryQuestionAttempt(params: {
   // Dispatches to unified LearningEvent Engine
   recordQuestionAttempt({
     questionId: `story_${params.chapterId}_${params.questionId}`,
-    subjectId: 'physics',
+    subjectId: params.subjectId || 'physics',
     topicId: params.topicId,
-    sectionId: 'mechanics',
+    sectionId: params.sectionId || 'mechanics',
     difficulty: 'story',
     skillIds: params.skillIds,
     attemptNumber: params.attemptNumber,
@@ -327,8 +338,8 @@ export async function recordStoryQuestionAttempt(params: {
     correctAnswer: params.correctOptionId,
     responseTimeMs: params.responseTimeMs,
     metadata: {
-      courseId: DEFAULT_COURSE_ID,
-      seasonId: DEFAULT_SEASON_ID,
+      courseId: params.courseId || DEFAULT_COURSE_ID,
+      seasonId: params.seasonId || DEFAULT_SEASON_ID,
       chapterId: params.chapterId,
       storyMode: true
     }

@@ -1,3 +1,5 @@
+import { CHRONICLE_COURSE, CHRONICLE_ID } from '../src/data/story/chronicle/courseDefinition';
+import { evaluateChronicle } from '../src/utils/chronicle';
 import type { Express, RequestHandler } from 'express';
 import { createHash } from 'node:crypto';
 import { FieldValue } from 'firebase-admin/firestore';
@@ -188,12 +190,12 @@ async function flowEngagement(uid: string, body: any): Promise<any> {
 }
 
 export async function completeStoryChapter(uid: string, body: any): Promise<any> {
-  if (body.courseId !== 'physics_project_zero') throw new Error('Unknown story course');
-  const chapters = SEASON_1_MECHANICS.chapters;
+  if (!['physics_project_zero', CHRONICLE_ID].includes(body.courseId)) throw new Error('Unknown story course');
+  const chapters = body.courseId === CHRONICLE_ID ? CHRONICLE_COURSE.seasons[0].chapters : SEASON_1_MECHANICS.chapters;
   const index = chapters.findIndex(ch => ch.id === body.chapterId && ch.isPlayable);
   if (index < 0) throw new Error('Chapter is not playable');
   const chapter = chapters[index], next = chapters[index + 1];
-  const ref = serverDb.doc(`storyProgress/${uid}_physics_project_zero`);
+  const ref = serverDb.doc(`storyProgress/${uid}_${body.courseId}`);
   // Immutable server marker also prevents replay if a client edits scene bookmarks.
   const marker = serverDb.doc(`learningRewards/${hash(`${uid}:story:${chapter.id}`)}`);
   return serverDb.runTransaction(async tx => {
@@ -203,6 +205,7 @@ export async function completeStoryChapter(uid: string, body: any): Promise<any>
     const progress = snap.data()!;
     if (awarded.exists || progress.completedChapterIds?.includes(chapter.id)) return { progress, xpAwarded: 0 };
     if (index > 0 && !progress.completedChapterIds?.includes(chapters[index - 1].id)) throw new Error('Previous chapter is incomplete');
+    if (body.courseId === CHRONICLE_ID && chapter.scenes.some(scene => scene.chronicle && !evaluateChronicle(scene.chronicle, progress.chapterStates?.[chapter.id]?.sceneStates?.[scene.id] || {}))) throw new Error('Chronicle evidence is incomplete');
     const now = new Date().toISOString();
     const states = { ...progress.chapterStates, [chapter.id]: { ...progress.chapterStates?.[chapter.id], status: 'completed', score: Math.max(0, Math.min(100, number(body.score))), completedAt: now } };
     if (next && (!states[next.id] || states[next.id].status === 'locked')) states[next.id] = { status: 'available' };

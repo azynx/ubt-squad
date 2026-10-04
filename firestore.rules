@@ -522,9 +522,9 @@ service cloud.firestore {
     // SQUAD STORY Progress (Private per-user story learning progress)
     match /storyProgress/{progressId} {
       allow read: if isFounderAdmin() || (isSignedIn() &&
-        progressId == request.auth.uid + '_physics_project_zero');
+        (progressId == request.auth.uid + '_physics_project_zero' || progressId == request.auth.uid + '_history_chronicle'));
       allow create: if isOwner(request.resource.data.userId) &&
-        progressId == request.auth.uid + '_physics_project_zero' &&
+        (progressId == request.auth.uid + '_physics_project_zero' || progressId == request.auth.uid + '_history_chronicle') &&
         request.resource.data.totalXpEarned == 0 && request.resource.data.completedChapterIds == [];
       // Completion/XP is transactional on the backend; scene bookmarks remain client writable.
       allow update: if isFounderAdmin() || (isSignedIn() &&

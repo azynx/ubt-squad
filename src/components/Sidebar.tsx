@@ -108,7 +108,7 @@ export const Sidebar: React.FC = () => {
   };
 
   const isCoursesActive =
-    activeTab === 'courses' || activeTab === 'ali_course' || activeTab === 'djt_course' || activeTab === 'squad_story';
+    activeTab === 'courses' || activeTab === 'ali_course' || activeTab === 'djt_course' || activeTab === 'squad_story' || activeTab === 'history_chronicle';
 
   return (
     <>

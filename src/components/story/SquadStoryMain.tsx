@@ -1,3 +1,5 @@
+import { CHRONICLE_COURSE } from '../../data/story/chronicle/courseDefinition';
+import { ChronicleSeasonMap } from './chronicle/ChronicleSeasonMap';
 import React, { useState, useEffect } from 'react';
 import { StoryCourse, StoryChapter, UserStoryProgress } from '../../types/story';
 import { PHYSICS_PROJECT_ZERO_COURSE } from '../../data/story/physicsProjectZero/courseDefinition';
@@ -8,15 +10,17 @@ import { useApp } from '../../context/AppContext';
 
 interface SquadStoryMainProps {
   initialChapterId?: string;
+  courseId?: string;
   onBackToCourses?: () => void;
 }
 
 export const SquadStoryMain: React.FC<SquadStoryMainProps> = ({
   initialChapterId,
+  courseId,
   onBackToCourses
 }) => {
   const { currentUser, setActiveTab } = useApp();
-  const course: StoryCourse = PHYSICS_PROJECT_ZERO_COURSE;
+  const course: StoryCourse = courseId === CHRONICLE_COURSE.id ? CHRONICLE_COURSE : PHYSICS_PROJECT_ZERO_COURSE;
   const currentSeason = course.seasons[0];
 
   const [progress, setProgress] = useState<UserStoryProgress>(() =>
@@ -85,7 +89,7 @@ export const SquadStoryMain: React.FC<SquadStoryMainProps> = ({
             ⚡
           </div>
           <p className="text-sm font-bold text-slate-300">
-            NEXUS деректер базасы жүктелуде...
+            {course.subjectId === 'history' ? 'Мұрағат жүктелуде…' : 'NEXUS деректер базасы жүктелуде...'}
           </p>
         </div>
       </div>
@@ -100,7 +104,7 @@ export const SquadStoryMain: React.FC<SquadStoryMainProps> = ({
     const lastSceneId = progress.chapterStates[activeChapter.id]?.lastSceneId;
 
     return (
-      <React.Suspense fallback={<div className="p-8 text-slate-300">NEXUS көрінісі жүктелуде…</div>}><StoryChapterPlayer
+      <React.Suspense fallback={<div className="p-8 text-slate-300">{course.subjectId === 'history' ? 'Көрініс жүктелуде…' : 'NEXUS көрінісі жүктелуде…'}</div>}><StoryChapterPlayer
         key={`${currentUser?.id || 'guest'}_${activeChapter.id}`}
         courseId={course.id}
         seasonId={currentSeason.id}
@@ -115,6 +119,7 @@ export const SquadStoryMain: React.FC<SquadStoryMainProps> = ({
     );
   }
 
+  if (course.subjectId === 'history') return <ChronicleSeasonMap season={currentSeason} progress={progress} onSelectChapter={handleSelectChapter} onBackToCourses={onBackToCourses || (() => setActiveTab('courses'))}/>;
   // Main Season Circuit Map View
   return (
     <StorySeasonMap
