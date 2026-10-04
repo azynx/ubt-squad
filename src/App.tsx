@@ -28,7 +28,7 @@ import { AdminQuestionManager } from './components/questionBank/AdminQuestionMan
 import { SquadFlowMain } from './components/flow/SquadFlowMain';
 import { CreatorProfileModal } from './components/flow/CreatorProfileModal';
 import { CoursesHub } from './components/courses/CoursesHub';
-import { SquadStoryMain } from './components/story/SquadStoryMain';
+const SquadStoryMain = React.lazy(() => import('./components/story/SquadStoryMain').then(module => ({ default: module.SquadStoryMain })));
 
 const AppContent: React.FC = () => {
   const { activeTab, setActiveTab, isAuthenticated } = useApp();
@@ -116,7 +116,7 @@ const AppContent: React.FC = () => {
         return <AlinurDjtCourseMain />;
       case 'squad_story':
       case 'story':
-        return <SquadStoryMain />;
+        return <React.Suspense fallback={<div className="p-8 text-slate-300">SQUAD STORY жүктелуде…</div>}><SquadStoryMain /></React.Suspense>;
       case 'history':
         return <HistorySection />;
       case 'math':

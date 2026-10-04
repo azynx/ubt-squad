@@ -5,13 +5,55 @@
  */
 
 let audioCtx: AudioContext | null = null;
+let unlocked = false;
+let ambient: OscillatorNode | null = null;
+let ambientGain: GainNode | null = null;
+let ambientWorld = '';
+let sfxGain: GainNode | null = null;
+const readVolume = (key: string, fallback: number) => {
+  try { const raw = localStorage.getItem(`squad_story_${key}_volume`); const value = raw === null ? fallback : Number(raw); return Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : fallback; } catch { return fallback; }
+};
+export function getStoryVolumes() { return { ambient: readVolume('ambient', .25), sfx: readVolume('sfx', .5) }; }
+export function setStoryVolume(kind: 'ambient' | 'sfx', value: number) {
+  const volume = Math.max(0, Math.min(1, value));
+  try { localStorage.setItem(`squad_story_${kind}_volume`, String(volume)); } catch {}
+  if (kind === 'ambient' && ambientGain && audioCtx) ambientGain.gain.setTargetAtTime(isStoryAudioMuted() ? 0 : volume * .018, audioCtx.currentTime, .1);
+  if (kind === 'sfx' && sfxGain && audioCtx) sfxGain.gain.setTargetAtTime(volume, audioCtx.currentTime, .05);
+}
+// Only call inside a user gesture. Mount/typewriter effects cannot unlock audio.
+export function unlockStoryAudio() { unlocked = true; getAudioContext(); }
+export function startStoryAmbient(world: string) {
+  if (isStoryAudioMuted() || !unlocked) return;
+  if (ambient && ambientWorld === world) return;
+  const ctx = getAudioContext(); if (!ctx) return;
+  stopStoryAmbient();
+  ambientWorld = world;
+  ambient = ctx.createOscillator(); ambientGain = ctx.createGain();
+  ambient.type = 'sine'; ambient.frequency.value = world === 'core' ? 82.4 : world === 'train' ? 55 : world === 'ghost' ? 46.2 : 65.4;
+  ambientGain.gain.setValueAtTime(0, ctx.currentTime);
+  ambientGain.gain.linearRampToValueAtTime(getStoryVolumes().ambient * .018, ctx.currentTime + .5);
+  ambient.connect(ambientGain); ambientGain.connect(ctx.destination); ambient.start();
+}
+export function stopStoryAmbient() {
+  try { ambient?.stop(); ambient?.disconnect(); ambientGain?.disconnect(); } catch {}
+  ambient = null; ambientGain = null;
+  ambientWorld = '';
+}
+export function playStoryEvent(event: 'chapter' | 'train' | 'pulse' | 'collision' | 'warning' | 'success') {
+  if (event === 'warning' || event === 'collision') playAlertWarning();
+  else if (event === 'success') playSuccessChime();
+  else playDialogueBlip(event === 'train' ? 100 : event === 'pulse' ? 164 : 330);
+}
 
 function getAudioContext(): AudioContext | null {
-  if (typeof window === 'undefined') return null;
+  if (typeof window === 'undefined' || !unlocked) return null;
   if (!audioCtx) {
     const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
     if (AudioContextClass) {
       audioCtx = new AudioContextClass();
+      sfxGain = audioCtx.createGain();
+      sfxGain.gain.value = getStoryVolumes().sfx;
+      sfxGain.connect(audioCtx.destination);
     }
   }
   if (audioCtx && audioCtx.state === 'suspended') {
@@ -22,12 +64,13 @@ function getAudioContext(): AudioContext | null {
 
 export function isStoryAudioMuted(): boolean {
   if (typeof window === 'undefined') return true;
-  return localStorage.getItem('squad_story_audio_muted') === 'true';
+  try { return localStorage.getItem('squad_story_audio_muted') !== 'false'; } catch { return true; }
 }
 
 export function setStoryAudioMuted(muted: boolean): void {
   if (typeof window === 'undefined') return;
-  localStorage.setItem('squad_story_audio_muted', muted ? 'true' : 'false');
+  try { localStorage.setItem('squad_story_audio_muted', muted ? 'true' : 'false'); } catch {}
+  if (muted) stopStoryAmbient();
 }
 
 /**
@@ -49,7 +92,7 @@ export function playDialogueBlip(pitch = 440) {
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
 
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(sfxGain || ctx.destination);
 
     osc.start();
     osc.stop(ctx.currentTime + 0.06);
@@ -75,7 +118,7 @@ export function playChoiceClick() {
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
 
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(sfxGain || ctx.destination);
 
     osc.start();
     osc.stop(ctx.currentTime + 0.08);
@@ -102,7 +145,7 @@ export function playSuccessChime() {
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.08 + 0.45);
 
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(sfxGain || ctx.destination);
 
       osc.start(ctx.currentTime + idx * 0.08);
       osc.stop(ctx.currentTime + idx * 0.08 + 0.5);
@@ -129,7 +172,7 @@ export function playAlertWarning() {
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
 
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(sfxGain || ctx.destination);
 
     osc.start();
     osc.stop(ctx.currentTime + 0.3);

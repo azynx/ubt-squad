@@ -209,9 +209,10 @@ export const StoryQuestionView: React.FC<StoryQuestionViewProps> = ({
 
             <button
               onClick={handleProceed}
+              disabled={!isCorrect}
               className="ml-auto px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all cursor-pointer active:scale-95 touch-manipulation"
             >
-              <span>{isCorrect ? 'Оқиғаны жалғастыру' : 'Түсіндім, алға'}</span>
+              <span>{isCorrect ? 'Оқиғаны жалғастыру' : 'Алдымен қайта тексер'}</span>
               <ArrowRight className="w-4 h-4 stroke-[3]" />
             </button>
           </div>

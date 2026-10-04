@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { StoryCourse, StoryChapter, UserStoryProgress } from '../../types/story';
 import { PHYSICS_PROJECT_ZERO_COURSE } from '../../data/story/physicsProjectZero/courseDefinition';
 import { StorySeasonMap } from './StorySeasonMap';
-import { StoryChapterPlayer } from './StoryChapterPlayer';
+const StoryChapterPlayer = React.lazy(() => import('./StoryChapterPlayer').then(module => ({ default: module.StoryChapterPlayer })));
 import { loadStoryProgress, createDefaultStoryProgress } from '../../services/storyProgressService';
 import { useApp } from '../../context/AppContext';
 
@@ -28,6 +28,8 @@ export const SquadStoryMain: React.FC<SquadStoryMainProps> = ({
   // Load real Firestore progress on mount
   useEffect(() => {
     let isMounted = true;
+    setLoading(true);
+    setActiveChapter(null);
     loadStoryProgress(course.id).then((saved) => {
       if (isMounted) {
         setProgress(saved);
@@ -36,7 +38,8 @@ export const SquadStoryMain: React.FC<SquadStoryMainProps> = ({
         // If deep-linked to a specific chapter
         if (initialChapterId) {
           const target = currentSeason.chapters.find((c) => c.id === initialChapterId);
-          if (target && target.isPlayable) {
+          const previous = currentSeason.chapters.find(ch => ch.chapterNumber === (target?.chapterNumber || 0) - 1);
+          if (target && target.isPlayable && (!previous || saved.completedChapterIds.includes(previous.id))) {
             setActiveChapter(target);
           }
         }
@@ -49,6 +52,8 @@ export const SquadStoryMain: React.FC<SquadStoryMainProps> = ({
   }, [currentUser?.id, course.id, initialChapterId]);
 
   const handleSelectChapter = (chapter: StoryChapter) => {
+    const previous = currentSeason.chapters.find(ch => ch.chapterNumber === chapter.chapterNumber - 1);
+    if (!chapter.isPlayable || (previous && !progress.completedChapterIds.includes(previous.id))) return;
     setActiveChapter(chapter);
   };
 
@@ -59,7 +64,9 @@ export const SquadStoryMain: React.FC<SquadStoryMainProps> = ({
     setProgress(updated);
   };
 
-  const handleStartNextChapter = (nextCh: StoryChapter) => {
+  const handleStartNextChapter = async (nextCh: StoryChapter) => {
+    const updated = await loadStoryProgress(course.id);
+    setProgress(updated);
     setActiveChapter(nextCh);
   };
 
@@ -86,15 +93,18 @@ export const SquadStoryMain: React.FC<SquadStoryMainProps> = ({
     const lastSceneId = progress.chapterStates[activeChapter.id]?.lastSceneId;
 
     return (
-      <StoryChapterPlayer
+      <React.Suspense fallback={<div className="p-8 text-slate-300">NEXUS көрінісі жүктелуде…</div>}><StoryChapterPlayer
+        key={`${currentUser?.id || 'guest'}_${activeChapter.id}`}
         courseId={course.id}
         seasonId={currentSeason.id}
         chapter={activeChapter}
         nextChapter={nextChapter}
         initialSceneId={lastSceneId}
+        initialState={progress.chapterStates[activeChapter.id]}
+        initialMemory={Object.values(progress.chapterStates).reduce((memory, state) => ({ ...memory, ...state.choiceMemory }), {})}
         onExitToMap={handleExitToMap}
         onStartNextChapter={handleStartNextChapter}
-      />
+      /></React.Suspense>
     );
   }
 
