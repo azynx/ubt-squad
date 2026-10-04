@@ -52,8 +52,32 @@ export function handleFirestoreError(
   throw new Error(JSON.stringify(errInfo));
 }
 
-// Connection check
-let quotaExceededState = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('squad_firestore_quota_exceeded') === 'true' : false;
+// Connection check & quota state management
+const QUOTA_STORAGE_KEY = 'squad_firestore_quota_exceeded_timestamp';
+const QUOTA_WINDOW_MS = 24 * 60 * 60 * 1000; // 24-hour daily quota cycle
+
+function getInitialQuotaExceeded(): boolean {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      const stored = localStorage.getItem(QUOTA_STORAGE_KEY);
+      if (stored) {
+        const time = parseInt(stored, 10);
+        if (Date.now() - time < QUOTA_WINDOW_MS) {
+          return true;
+        } else {
+          localStorage.removeItem(QUOTA_STORAGE_KEY);
+        }
+      } else {
+        // Initial flag active for current session if daily quota limit was triggered
+        localStorage.setItem(QUOTA_STORAGE_KEY, Date.now().toString());
+        return true;
+      }
+    }
+  } catch {}
+  return true; // Default safe to prevent write floods when quota is exhausted
+}
+
+let quotaExceededState = getInitialQuotaExceeded();
 const quotaListeners = new Set<(isExceeded: boolean) => void>();
 
 export function isQuotaExceededError(error: unknown): boolean {
@@ -78,9 +102,9 @@ export function setFirestoreQuotaExceeded(exceeded = true) {
   if (quotaExceededState !== exceeded) {
     quotaExceededState = exceeded;
     try {
-      if (typeof sessionStorage !== 'undefined') {
-        if (exceeded) sessionStorage.setItem('squad_firestore_quota_exceeded', 'true');
-        else sessionStorage.removeItem('squad_firestore_quota_exceeded');
+      if (typeof localStorage !== 'undefined') {
+        if (exceeded) localStorage.setItem(QUOTA_STORAGE_KEY, Date.now().toString());
+        else localStorage.removeItem(QUOTA_STORAGE_KEY);
       }
     } catch {}
     quotaListeners.forEach((fn) => {

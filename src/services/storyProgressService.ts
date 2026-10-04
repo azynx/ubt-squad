@@ -138,10 +138,10 @@ export async function loadStoryProgress(courseId = DEFAULT_COURSE_ID): Promise<U
       try {
         await setDoc(docRef, initial, { merge: true });
       } catch (writeErr) {
-        if (courseId === CHRONICLE_ID) throw writeErr;
         if (isQuotaExceededError(writeErr)) {
           setFirestoreQuotaExceeded(true);
         }
+        if (courseId === CHRONICLE_ID) throw writeErr;
       }
       try {
         localStorage.setItem(getLocalProgressKey(currentUid, courseId), JSON.stringify(initial));
@@ -149,10 +149,10 @@ export async function loadStoryProgress(courseId = DEFAULT_COURSE_ID): Promise<U
       return overlayBookmarks(initial);
     }
   } catch (err) {
-    if (courseId === CHRONICLE_ID) throw err;
     if (isQuotaExceededError(err)) {
       setFirestoreQuotaExceeded(true);
     }
+    if (courseId === CHRONICLE_ID) throw err;
     console.warn('[StoryProgressService] Firestore read failed, falling back to local progress:', err);
     return overlayBookmarks(cached || createDefaultStoryProgress(currentUid, courseId));
   }
@@ -210,10 +210,10 @@ export async function saveSceneProgress(
         // Update only bookmarks: never overwrite backend completion/status/XP in a racing save.
         await updateDoc(docRef, removeUndefined(fields));
       } catch (err) {
-        if (courseId === CHRONICLE_ID) throw err;
         if (isQuotaExceededError(err)) {
           setFirestoreQuotaExceeded(true);
         }
+        if (courseId === CHRONICLE_ID) throw err;
         console.warn('[StoryProgressService] Scene bookmark update failed, saved locally:', err);
       }
     }
