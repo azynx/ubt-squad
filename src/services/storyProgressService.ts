@@ -166,7 +166,8 @@ export async function saveSceneProgress(
   courseId: string,
   chapterId: string,
   sceneId: string,
-  patch: Pick<UserStoryProgress['chapterStates'][string], 'sceneStates' | 'choiceMemory' | 'lastCheckpointId'> = {}
+  patch: Pick<UserStoryProgress['chapterStates'][string], 'sceneStates' | 'choiceMemory' | 'lastCheckpointId'> = {},
+  requireRemote = false
 ): Promise<void> {
   await auth.authStateReady();
   const currentUid = auth.currentUser?.uid || 'guest_user';
@@ -177,7 +178,9 @@ export async function saveSceneProgress(
   writeOutbox(currentUid, courseId, pending); // Persist BEFORE a read/write can fail.
   const operation = async () => {
     if ((auth.currentUser?.uid || 'guest_user') !== currentUid) throw new Error('Story account changed');
+    if (requireRemote && auth.currentUser && isFirestoreQuotaExceeded()) throw new Error('Story bookmark pending quota recovery');
     const progress = await loadStoryProgress(courseId);
+    if (requireRemote && auth.currentUser && isFirestoreQuotaExceeded()) throw new Error('Story bookmark pending quota recovery');
     const currentChapterState = progress.chapterStates[chapterId];
     if (!currentChapterState) throw new Error('Unknown Story chapter');
 
@@ -213,7 +216,7 @@ export async function saveSceneProgress(
         if (isQuotaExceededError(err)) {
           setFirestoreQuotaExceeded(true);
         }
-        if (courseId === CHRONICLE_ID) throw err;
+        if (courseId === CHRONICLE_ID || requireRemote) throw err;
         console.warn('[StoryProgressService] Scene bookmark update failed, saved locally:', err);
       }
     }

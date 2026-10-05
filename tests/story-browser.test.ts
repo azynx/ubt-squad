@@ -1,3 +1,4 @@
+import { playEpisodeBeat } from './episode-browser-helpers';
 // Local-only integration harness. Never uses the app's production Firebase configuration.
 // FIRESTORE_EMULATOR_HOST=127.0.0.1:8085 FIREBASE_PROJECT_ID=demo-ubt-p0
 // FIRESTORE_DATABASE_ID=(default) PLAYWRIGHT_MODULE=<absolute path to playwright/index.mjs>
@@ -41,14 +42,14 @@ const browserBuild = await build({ stdin: { contents: `
     export const db=getFirestore(app);connectFirestoreEmulator(db,'127.0.0.1',8085,{mockUserToken:{sub:uid,user_id:uid}});
     const token=btoa(JSON.stringify({alg:'none',typ:'JWT'}))+'.'+btoa(JSON.stringify({sub:uid,aud:'demo-ubt-p0'}))+'.';
     export const auth={currentUser:{uid,getIdToken:async()=>token},authStateReady:async()=>{}};
-    export const handleFirestoreError=(err)=>{throw err;};export const OperationType={};
+    export const isFirestoreQuotaExceeded=()=>false;export const isQuotaExceededError=()=>false;export const setFirestoreQuotaExceeded=()=>{};export const handleFirestoreError=(err)=>{throw err;};export const OperationType={};
   ` }));
 } }] });
 const app = express(); app.use(express.json());
 assert.equal(browserBuild.outputFiles.find(f => f.path.endsWith('.js'))!.text.includes('grand-runway'), false, 'production Firebase must not be bundled in the test harness');
 app.get('/', (_req, res) => res.type('html').send('<!doctype html><html lang="kk"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><body style="margin:0;background:#050d18;color:white"><div id="root"></div><script src="/story-harness.js"></script></body></html>'));
 app.get('/story-harness.js', (_req, res) => res.type('js').send(browserBuild.outputFiles.find(f => f.path.endsWith('.js'))!.text));
-app.get('/style.css', (_req, res) => res.type('css').send(readFileSync('dist/assets/' + readdirSync('dist/assets').find(file => /^index-.*\.css$/.test(file)), 'utf8') + readFileSync('src/components/story/story.css', 'utf8') + readFileSync('src/components/story/goldenTrain.css', 'utf8')));
+app.get('/style.css', (_req, res) => res.type('css').send(readFileSync('dist/assets/' + readdirSync('dist/assets').find(file => /^index-.*\.css$/.test(file)), 'utf8') + readFileSync('src/components/story/story.css', 'utf8') + readFileSync('src/components/story/goldenTrain.css', 'utf8') + readFileSync('src/components/story/episodeZero.css', 'utf8')));
 app.use('/story', express.static('public/story'));
 let failCompletion = false;
 let loseCompletionResponse = false;
@@ -100,6 +101,15 @@ try {
   let triedWrong = false, refreshed = false, failedServer = false;
   for (const chapter of SEASON_1_MECHANICS.chapters.filter(ch => ch.isPlayable)) {
     for (const scene of chapter.scenes) {
+      if (scene.episodeZero) {
+        await playEpisodeBeat(page, scene.episodeZero, true);
+        if (scene.episodeZero === 'zero') {
+          failCompletion = true; await click('Эпизодты аяқтау'); await page.locator('.ep-save-error').waitFor();
+          failCompletion = false; failedServer = true; await click('Қайта сақтау');
+          await click('Келесі миссия: Lost Drone →');
+        }
+        continue;
+      }
       await page.getByRole('heading', { name: chapter.code + ' · ' + chapter.title, exact: true }).waitFor();
       // HUD includes the exact current scene ordinal; wait for the preceding asynchronous save.
       await page.waitForFunction((expected: string) => document.querySelector('.story-hud small')?.textContent?.includes(expected), (chapter.scenes.indexOf(scene) + 1) + '/' + chapter.scenes.length);
@@ -225,12 +235,12 @@ try {
   assert.equal(await page.evaluate(() => localStorage.getItem('squad_story_sfx_volume')), '0.2');
   const first = (await serverDb.doc('storyProgress/story_first_physics_project_zero').get()).data()!;
   assert.equal(first.completedChapterIds.length, 8); assert.equal(first.totalXpEarned, 550);
-  assert.equal(first.chapterStates.ch_00_prologue.sceneStates.sc_00_1.mistakes, 1);
+  assert.equal(first.chapterStates.ch_00_prologue.sceneStates.ep00_observe.mistakes, 1);
   assert.equal(first.chapterStates.ch_05_forces.choiceMemory.bridgeApproach, 'support');
   const learningEvents = await serverDb.collection('learningEvents').where('userId', '==', 'story_first').get();
   const expectedProofs = SEASON_1_MECHANICS.chapters.flatMap(ch => ch.scenes.filter(scene => scene.proof)).length;
-  assert.equal(learningEvents.size, expectedProofs + 9, 'all correct/wrong attempts including Golden prediction, ratio, gate and KAI reach LearningEvents');
-  assert.equal(learningEvents.docs.filter(event => event.data().correct === false).length, 5);
+  assert.equal(learningEvents.size, expectedProofs + 13, 'all correct/wrong attempts including Golden prediction, ratio, gate and KAI reach LearningEvents');
+  assert.equal(learningEvents.docs.filter(event => event.data().correct === false).length, 6);
   const replay = await completeStoryChapter('story_first', { courseId: 'physics_project_zero', chapterId: 'ch_07_momentum', xpEarned: 999999 });
   assert.equal(replay.xpAwarded, 0); assert.equal(replay.progress.totalXpEarned, 550);
   await context.close(); // Keep one renderer at a time on the 6 GB test host.
@@ -246,7 +256,7 @@ try {
   const reducedPage = await reduced.newPage(); await reducedPage.goto('http://127.0.0.1:4178/?user=story_reduced');
   await reducedPage.getByText('Ояну', { exact: true }).click(); await reducedPage.getByRole('button', { name: 'Оқиғаны бастау', exact: true }).click();
   assert.equal(await reducedPage.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), true);
-  assert.equal(await reducedPage.locator('.story-stage').evaluate((el: HTMLElement) => getComputedStyle(el).animationName), 'none');
+  assert.equal(await reducedPage.locator('.ep-environment').evaluate((el: HTMLElement) => getComputedStyle(el).animationName), 'none');
   await reduced.close();
   for (const failAll of [false, true]) {
     const assetsContext = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
