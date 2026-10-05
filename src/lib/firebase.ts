@@ -61,56 +61,66 @@ function getInitialQuotaExceeded(): boolean {
     if (typeof localStorage !== 'undefined') {
       const stored = localStorage.getItem(QUOTA_STORAGE_KEY);
       if (stored) {
-        const time = parseInt(stored, 10);
-        if (Date.now() - time < QUOTA_WINDOW_MS) {
+        const time = Number(stored);
+        const age = Date.now() - time;
+        if (Number.isFinite(time) && time > 0 && age >= 0 && age < QUOTA_WINDOW_MS) {
           return true;
         } else {
           localStorage.removeItem(QUOTA_STORAGE_KEY);
         }
-      } else {
-        // Initial flag active for current session if daily quota limit was triggered
-        localStorage.setItem(QUOTA_STORAGE_KEY, Date.now().toString());
-        return true;
       }
     }
   } catch {}
-  return true; // Default safe to prevent write floods when quota is exhausted
+  return false;
 }
 
 let quotaExceededState = getInitialQuotaExceeded();
 const quotaListeners = new Set<(isExceeded: boolean) => void>();
+const RECOVERY_INTERVAL_MS = 60_000;
+let recoveryTimer: ReturnType<typeof setTimeout> | undefined;
+let connectionCheckInFlight = false;
+
+function scheduleQuotaRecovery() {
+  if (!quotaExceededState || recoveryTimer !== undefined || typeof window === 'undefined') return;
+  recoveryTimer = setTimeout(() => {
+    recoveryTimer = undefined;
+    if (document.visibilityState === 'hidden' || navigator.onLine === false) {
+      scheduleQuotaRecovery();
+      return;
+    }
+    void testConnection();
+  }, RECOVERY_INTERVAL_MS);
+}
 
 export function isQuotaExceededError(error: unknown): boolean {
   if (!error) return false;
-  const str = error instanceof Error ? error.message : String(error);
   const code = (error as any)?.code;
-  return (
-    code === 'resource-exhausted' ||
-    str.includes('resource-exhausted') ||
-    str.includes('Quota limit exceeded') ||
-    str.includes('Quota exceeded') ||
-    str.includes('Free daily write units') ||
-    str.includes('Free daily read units')
-  );
+  return code === 'resource-exhausted' || code === 'firestore/resource-exhausted';
 }
 
 export function isFirestoreQuotaExceeded(): boolean {
   return quotaExceededState;
 }
 
-export function setFirestoreQuotaExceeded(exceeded = true) {
+export function setFirestoreQuotaExceeded(exceeded = false) {
+  // Only quota metadata is touched; Story progress and outbox remain intact.
+  try {
+    if (typeof localStorage !== 'undefined') {
+      if (exceeded) localStorage.setItem(QUOTA_STORAGE_KEY, Date.now().toString());
+      else localStorage.removeItem(QUOTA_STORAGE_KEY);
+    }
+  } catch {}
+  if (!exceeded && recoveryTimer !== undefined) {
+    clearTimeout(recoveryTimer);
+    recoveryTimer = undefined;
+  }
   if (quotaExceededState !== exceeded) {
     quotaExceededState = exceeded;
-    try {
-      if (typeof localStorage !== 'undefined') {
-        if (exceeded) localStorage.setItem(QUOTA_STORAGE_KEY, Date.now().toString());
-        else localStorage.removeItem(QUOTA_STORAGE_KEY);
-      }
-    } catch {}
     quotaListeners.forEach((fn) => {
       try { fn(exceeded); } catch {}
     });
   }
+  if (exceeded) scheduleQuotaRecovery();
 }
 
 export function onFirestoreQuotaChange(fn: (isExceeded: boolean) => void): () => void {
@@ -119,8 +129,16 @@ export function onFirestoreQuotaChange(fn: (isExceeded: boolean) => void): () =>
 }
 
 export async function testConnection() {
+  if (connectionCheckInFlight) return;
+  connectionCheckInFlight = true;
   try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
+    await auth.authStateReady();
+    // The signed-in user's own profile is readable under the existing rules.
+    // A cached snapshot is not evidence of recovery, so use a server-only read.
+    const uid = auth.currentUser?.uid;
+    if (!uid) return;
+    await getDocFromServer(doc(db, 'users', uid));
+    setFirestoreQuotaExceeded(false);
   } catch (error) {
     if (isQuotaExceededError(error)) {
       setFirestoreQuotaExceeded(true);
@@ -128,6 +146,9 @@ export async function testConnection() {
     } else if (error instanceof Error && error.message.includes('the client is offline')) {
       console.warn('Firebase connection: client appears offline.');
     }
+  } finally {
+    connectionCheckInFlight = false;
+    scheduleQuotaRecovery();
   }
 }
 
