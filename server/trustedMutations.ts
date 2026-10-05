@@ -217,12 +217,13 @@ export async function completeStoryChapter(uid: string, body: any): Promise<any>
     const now = new Date().toISOString();
     const raw = snap.data();
     if (raw?.userId && raw.userId !== uid) throw Object.assign(new Error('Story progress owner mismatch'), { code: 'permission-denied' });
-    const progress: UserStoryProgress = {
+    // First-time progress remains supported; derive defaults from the server catalog.
+    const defaultProgress: UserStoryProgress = {
       userId: uid, courseId: body.courseId, seasonId: history ? CHRONICLE_COURSE.seasons[0].id : SEASON_1_MECHANICS.id,
       currentChapterId: chapters[0].id, completedChapterIds: [], totalXpEarned: 0, startedAt: now, lastPlayedAt: now, soundEnabled: false,
-      ...raw,
-      chapterStates: { ...Object.fromEntries(chapters.map((ch, i) => [ch.id, { status: i ? 'locked' : 'available' }])), ...raw?.chapterStates },
+      chapterStates: Object.fromEntries(chapters.map((ch, i) => [ch.id, { status: i ? 'locked' : 'available' }])),
     };
+    const progress: UserStoryProgress = { ...defaultProgress, ...raw, chapterStates: { ...defaultProgress.chapterStates, ...raw?.chapterStates } };
     progress.chapterStates[chapter.id] = { ...progress.chapterStates[chapter.id], ...bookmark, ...(bookmark.sceneStates ? { sceneStates: { ...progress.chapterStates[chapter.id]?.sceneStates, ...bookmark.sceneStates } } : {}) };
     if (awarded.exists || progress.completedChapterIds.includes(chapter.id)) {
       // Also acknowledge the submitted bookmark on retries after a lost response.

@@ -14,7 +14,7 @@ export async function apiFetch(input: string, init: RequestInit = {}): Promise<R
     const headers = new Headers(init.headers);
     try {
       const token = await user!.getIdToken(refresh);
-      if (story && auth.currentUser?.uid !== user!.uid) throw new Error('Story account changed');
+      if (auth.currentUser?.uid !== user!.uid) throw new Error('Story account changed');
       headers.set('Authorization', `Bearer ${token}`);
     } catch (error) { if (story) console.error('[story:auth]', error); throw error; }
     if (!story) return fetch(input, { ...init, headers });
@@ -27,11 +27,15 @@ export async function apiFetch(input: string, init: RequestInit = {}): Promise<R
     finally { clearTimeout(timer); init.signal?.removeEventListener('abort', abort); }
   };
   let response = await request();
-  // Only replay a rejected Story auth request, once. Chapter completion itself
-  // remains idempotent on the server, including a lost response after commit.
-  if (story && response.status === 401) {
-    console.error('[story:auth]', { status: response.status, error: await response.clone().text() });
-    response = await request(true);
+  // Refresh a rejected token once for every API, retaining main's fallback.
+  // Never replay under a different account; Story completion is idempotent.
+  if (response.status === 401 && auth.currentUser?.uid === user!.uid) {
+    if (story) console.error('[story:auth]', { status: response.status, error: await response.clone().text() });
+    try { response = await request(true); }
+    catch (error) {
+      if (story) throw error;
+      // Preserve the original response when a non-Story refresh/retry fails.
+    }
   }
   if (story && !response.ok) console.error('[story:completion-api]', { status: response.status, error: await response.clone().text() });
   return response;

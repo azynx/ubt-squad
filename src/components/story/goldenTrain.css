@@ -41,3 +41,10 @@
 @media(prefers-reduced-motion:reduce){.golden-mission *{animation:none!important;transition:none!important}}
 @media(max-width:600px){.golden-track text{font-size:20px}.golden-track-panel{padding-bottom:10px}}
 @media(max-height:700px) and (max-width:600px){.golden-environment{min-height:245px}.golden-dialogue{padding-top:12px;padding-bottom:12px}.golden-dialogue p{font-size:13px}.golden-portrait{width:32px;height:44px}.golden-actions{margin-top:10px}.golden-cinematic-caption strong{font-size:18px}.golden-cinematic-caption{top:12px}.golden-gate-status{top:72px}}
+.golden-result-stage{flex:1;min-height:calc(100dvh - 58px);display:flex;flex-direction:column;border-radius:0;border:none;aspect-ratio:auto}
+.golden-result-overlay{position:relative;z-index:2;flex:1;display:flex;align-items:center;justify-content:center;padding:32px 20px;animation:golden-enter .35s ease-out}
+.story-result-golden{background:rgba(8,16,25,0.88);border:1px solid rgba(245,158,11,0.3);border-radius:12px;padding:24px 28px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,0.65);max-width:650px;width:100%}
+.story-result-golden h2{color:#fbbf24;font-size:24px}
+.story-result-golden .story-summary{margin:16px 0;padding-left:20px}
+.story-result-golden .story-actions{margin-top:20px}
+@media(max-width:600px){.golden-result-stage{min-height:calc(100dvh - 54px)}.golden-result-overlay{padding:16px 12px}.story-result-golden{padding:18px 16px}.story-result-golden h2{font-size:19px}}
