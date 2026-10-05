@@ -1,3 +1,4 @@
+import type { EpisodeZeroBeat } from '../utils/episodeZero';
 import type { ChronicleInteraction } from './chronicle';
 export type ChapterStatus = 'locked' | 'available' | 'in_progress' | 'completed' | 'proven' | 'mastered';
 
@@ -105,6 +106,7 @@ export interface StoryQuestion {
 }
 
 export interface StoryScene {
+  episodeZero?: EpisodeZeroBeat;
   chronicle?: ChronicleInteraction;
   goldenTrain?: 'intro' | 'learn' | 'consequence';
   id: string;

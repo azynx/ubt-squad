@@ -1,3 +1,4 @@
+import { EpisodeZero } from './EpisodeZero';
 import { ChronicleInteractionView, ChronicleLandscape } from './chronicle/ChroniclePrimitives';
 import { evaluateChronicle } from '../../utils/chronicle';
 import './chronicle/chronicle.css';
@@ -24,6 +25,7 @@ interface Props {
 const names: Record<string, string> = { v: 'v', v0: 'v₀', v2: 'v₂', t: 't', t2: 't₂', s: 's₁', s2: 's₂', a: 'a', m: 'm₁', m2: 'm₂', f: 'F', opposing: 'Fсол', h: 'h', r: 'r', k: 'k', x: 'x', mu: 'μ', length: 'ℓ₁', length2: 'ℓ₂', rho: 'ρ', volume: 'V', area: 'A₁', area2: 'A₂', angle: 'α', input: 'Aтолық', useful: 'Aпайдалы', frame: 'Санақ' };
 export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, initialSceneId, initialState, initialMemory = {}, onExitToMap, onStartNextChapter }: Props) {
   const { addXpNotification, currentUser } = useApp();
+  const isEpisodeZero = courseId === 'physics_project_zero' && chapter.id === 'ch_00_prologue' && !!chapter.scenes[0]?.episodeZero;
   const isChronicle = courseId === 'history_chronicle';
   const playerRef = useRef<HTMLDivElement>(null);
   const replay = initialState?.status === 'completed' && !hasPendingStoryCompletion(courseId, chapter.id);
@@ -53,7 +55,7 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
   const values = { ...scene.simulation?.values, ...state.values };
   // An energy transfer slider changes both forms together in the ideal closed model.
   if (values.conserve) values.v = Math.sqrt(Math.max(0, 20 * ((values.initialHeight || 10) - (values.h || 0))));
-  const proofScenes = chapter.scenes.filter(s => s.proof || s.question || s.chronicle);
+  const proofScenes = chapter.scenes.filter(s => s.proof || s.question || s.chronicle || (s.episodeZero && s.episodeZero !== 'zero'));
   const proofs = proofScenes.length;
   const solved = proofScenes.filter(s => journal[s.id]?.resolved).length;
   const mistakes = proofScenes.reduce((sum, s) => sum + (journal[s.id]?.mistakes || 0), 0);
@@ -68,7 +70,7 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
     const latestCheckpoint = [...chapter.scenes].reverse().find(s => s.isCheckpoint && journalRef.current[s.id]?.resolved)?.id;
     try {
       setSaveStatus('saving');
-      await saveSceneProgress(courseId, chapter.id, sceneId, { sceneStates: journalRef.current, choiceMemory: memoryRef.current, ...(latestCheckpoint ? { lastCheckpointId: latestCheckpoint } : {}) });
+      await saveSceneProgress(courseId, chapter.id, sceneId, { sceneStates: journalRef.current, choiceMemory: memoryRef.current, ...(latestCheckpoint ? { lastCheckpointId: latestCheckpoint } : {}) }, isEpisodeZero);
       setSaveStatus('saved');
       setSaveError('');
       return true;
@@ -106,7 +108,7 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
     navigationBusy.current = true;
     gesture(); playChoiceClick();
     const next = target ? chapter.scenes.findIndex(s => s.id === target) : index + 1;
-    if (next >= 0 && next < chapter.scenes.length) { await save(chapter.scenes[next].id); setIndex(next); }
+    if (next >= 0 && next < chapter.scenes.length) { const saved = await save(chapter.scenes[next].id); if (saved || !isEpisodeZero) setIndex(next); }
     navigationBusy.current = false;
   };
   const submitChronicle = () => {
@@ -147,6 +149,14 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
   const exit = async () => { await save(); stopStoryAmbient(); onExitToMap(); };
   const showContinue = !scene.proof && !scene.question && !scene.choices?.length && !isResult;
   const resolved = !!state.resolved;
+  if (isEpisodeZero && scene.episodeZero) return createPortal(<div className="story-player story-episode-zero" role="dialog" aria-modal="true" aria-label="PROJECT ZERO · EPISODE 00">
+    <EpisodeZero key={scene.id} scene={scene} state={state} index={index} paused={paused} muted={muted} finishing={finishing} completion={completion} saveError={saveError}
+      onPatch={update} onGesture={gesture} onContinue={() => void advance(scene.nextSceneId)} onFinish={() => void finish()} onRetrySave={() => void (hasPendingStoryCompletion(courseId, chapter.id) ? finish() : save())}
+      onPause={() => setPaused(value => !value)} onAudio={() => { gesture(); setStoryAudioMuted(!muted); setMuted(!muted); }}
+      onExit={() => { if (completion) onExitToMap(); else void exit(); }}
+      onNext={completion && nextChapter?.isPlayable && onStartNextChapter ? () => { stopStoryAmbient(); onStartNextChapter(nextChapter); } : undefined}
+      onAttempt={(answer, correct, expected) => { playStoryEvent(correct ? 'success' : 'warning'); void recordStoryQuestionAttempt({ chapterId: chapter.id, questionId: scene.id, topicId: chapter.topicId, skillIds: mission?.skillIds, selectedOptionId: answer, correctOptionId: expected, isCorrect: correct, attemptNumber: (state.attempts || 0) + 1, responseTimeMs: performance.now() - started.current }); }}/>
+  </div>, document.body);
   return createPortal(<div ref={playerRef} className={'story-player ' + (isChronicle ? 'chronicle ' : '') + (scene.goldenTrain ? 'story-golden ' : '') + (paused ? 'story-paused' : '')} role="dialog" aria-modal="true" aria-label="SQUAD STORY">
     <div className="story-shell">
       <header className="story-hud">

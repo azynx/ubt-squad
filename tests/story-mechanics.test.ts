@@ -83,7 +83,7 @@ test('actual progress service saves bookmarks without touching completion/XP; re
     builder.onResolve({ filter: /^\.\.\/lib\/firebase$/ }, () => ({ path: 'firebase', namespace: 'story-test' }));
     builder.onResolve({ filter: /learningEventService$/ }, () => ({ path: 'events', namespace: 'story-test' }));
     builder.onResolve({ filter: /apiFetch$/ }, () => ({ path: 'api', namespace: 'story-test' }));
-    builder.onLoad({ filter: /.*/, namespace: 'story-test' }, args => ({ contents: args.path === 'firebase' ? 'export const db={}; export const auth=globalThis.auth;' : args.path === 'events' ? 'export const recordQuestionAttempt=async data=>{globalThis.event=data;};' : args.path === 'api' ? 'export const apiFetch=async()=>{globalThis.auth.currentUser={uid:"other"};return {ok:true,json:async()=>({progress:{userId:"first"},xpAwarded:30})};};' : `
+    builder.onLoad({ filter: /.*/, namespace: 'story-test' }, args => ({ contents: args.path === 'firebase' ? 'export const db={}; export const auth=globalThis.auth; export const isFirestoreQuotaExceeded=()=>!!globalThis.quota; export const isQuotaExceededError=e=>e.code==="resource-exhausted"; export const setFirestoreQuotaExceeded=v=>{globalThis.quota=v;};' : args.path === 'events' ? 'export const recordQuestionAttempt=async data=>{globalThis.event=data;};' : args.path === 'api' ? 'export const apiFetch=async()=>{globalThis.auth.currentUser={uid:"other"};return {ok:true,json:async()=>({progress:{userId:"first"},xpAwarded:30})};};' : `
       export const doc=(_db,c,id)=>c+'/'+id;
       export const getDoc=async key=>{if(globalThis.failRead)throw Error('unavailable');return {exists:()=>!!globalThis.records[key],data:()=>JSON.parse(JSON.stringify(globalThis.records[key]))};};
       export const setDoc=async(key,value)=>{globalThis.records[key]=JSON.parse(JSON.stringify(value));};
@@ -99,14 +99,20 @@ test('actual progress service saves bookmarks without touching completion/XP; re
   assert.equal(Object.keys(sandbox.fields).some(key => /totalXpEarned|completedChapterIds|status|score/.test(key)), false);
   assert.equal(sandbox.records['storyProgress/first_physics_project_zero'].chapterStates.ch_00_prologue.sceneStates.sc_00_1.mistakes, 1);
   sandbox.failWrite = true;
-  await assert.rejects(service.saveSceneProgress('physics_project_zero', 'ch_00_prologue', 'sc_00_4'), /permission-denied/);
+  await assert.rejects(service.saveSceneProgress('physics_project_zero', 'ch_00_prologue', 'sc_00_4', {}, true), /permission-denied/);
   const pending = await service.loadStoryProgress();
   assert.equal(pending.chapterStates.ch_00_prologue.lastSceneId, 'sc_00_4', 'pending bookmark survives remote reload');
   assert.equal(pending.totalXpEarned, 0);
   sandbox.failRead = true;
-  await assert.rejects(service.loadStoryProgress(), /unavailable/, 'read failures cannot unlock from cache');
+  const offline = await service.loadStoryProgress();
+  assert.equal(offline.totalXpEarned, 0, 'existing Physics offline fallback preserves XP');
+  assert.equal(offline.chapterStates.ch_01_motion.status, 'locked');
   sandbox.failRead = false;
   sandbox.failWrite = false;
+  sandbox.quota = true;
+  await assert.rejects(service.saveSceneProgress('physics_project_zero', 'ch_00_prologue', 'ep00_drag', { sceneStates: { ep00_drag: { values: { x: 45, y: 29 } } } }, true), /quota recovery/);
+  assert.equal(JSON.parse(storage.get('squad_story_outbox_first_physics_project_zero')!).bookmarks.ch_00_prologue.sceneId, 'ep00_drag');
+  sandbox.quota = false;
   await service.saveSceneProgress('physics_project_zero', 'ch_00_prologue', 'sc_00_4');
   service.markStoryCompletionPending('physics_project_zero', 'ch_00_prologue');
   assert.equal(service.hasPendingStoryCompletion('physics_project_zero', 'ch_00_prologue'), true);
