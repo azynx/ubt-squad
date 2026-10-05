@@ -2,7 +2,7 @@ import { CHRONICLE_COURSE, CHRONICLE_ID } from '../data/story/chronicle/courseDe
 import { apiFetch } from '../lib/apiFetch';
 import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 import { db, auth, isFirestoreQuotaExceeded, isQuotaExceededError, setFirestoreQuotaExceeded } from '../lib/firebase';
-import { UserStoryProgress, ChapterStatus } from '../types/story';
+import { UserStoryProgress } from '../types/story';
 import { recordQuestionAttempt } from './learningEventService';
 import { removeUndefined } from '../utils/firestorePayload';
 
@@ -94,219 +94,171 @@ export function createDefaultStoryProgress(userId: string, courseId = DEFAULT_CO
   };
 }
 
-/**
- * Loads authenticated completion/XP from Firestore and overlays only unsent bookmarks.
- */
+/** Keep the original error object and stage; never log tokens or answer payloads. */
+function storyError(stage: string, error: unknown, context: Record<string, unknown> = {}) {
+  console.error(`[story:${stage}]`, context, error);
+  const code = String((error as any)?.code || '');
+  if (isQuotaExceededError(error)) { setFirestoreQuotaExceeded(true); console.error('[story:quota]', context, error); }
+  if (code.includes('permission-denied')) console.error('[story:rules]', context, error);
+  if (code.includes('unauthenticated') || code.startsWith('auth/')) console.error('[story:auth]', context, error);
+}
+function localProgress(uid: string, courseId: string): UserStoryProgress {
+  const defaults = createDefaultStoryProgress(uid, courseId);
+  try {
+    const cached = JSON.parse(localStorage.getItem(getLocalProgressKey(uid, courseId)) || 'null');
+    if (cached?.userId === uid && cached.courseId === courseId) return overlayBookmarks({ ...defaults, ...cached, chapterStates: { ...defaults.chapterStates, ...cached.chapterStates } });
+  } catch (error) { storyError('bookmark', error, { operation: 'read-local', courseId }); }
+  return overlayBookmarks(defaults);
+}
+function cacheProgress(progress: UserStoryProgress) {
+  try { localStorage.setItem(getLocalProgressKey(progress.userId, progress.courseId), JSON.stringify(progress)); }
+  catch (error) { storyError('bookmark', error, { operation: 'cache', courseId: progress.courseId }); }
+}
+function sameAccount(uid: string) {
+  if ((auth.currentUser?.uid || 'guest_user') !== uid) {
+    const error = new Error('Story account changed'); storyError('auth', error); throw error;
+  }
+}
+
+/** Read server-owned completion/XP; offline recovery overlays only local bookmarks. */
 export async function loadStoryProgress(courseId = DEFAULT_COURSE_ID): Promise<UserStoryProgress> {
-  await auth.authStateReady();
-  const currentUid = auth.currentUser?.uid || 'guest_user';
-  const progressDocId = `${currentUid}_${courseId}`;
-
-  // 1. Check local cache first for instant rendering
-  let cached: UserStoryProgress | null = null;
+  try { await auth.authStateReady(); } catch (error) { storyError('auth', error); throw error; }
+  const uid = auth.currentUser?.uid || 'guest_user';
+  const cached = localProgress(uid, courseId);
+  if (auth.currentUser && Object.keys(readOutbox(uid, courseId).bookmarks).length) scheduleBookmarks(uid, courseId);
+  if (!auth.currentUser || isFirestoreQuotaExceeded()) return cached;
   try {
-    const raw = localStorage.getItem(getLocalProgressKey(currentUid, courseId));
-    if (raw) {
-      cached = JSON.parse(raw);
-    }
-  } catch {}
-
-  // History unlocks must come from the backend; local data is only a bookmark cache.
-  if (courseId === CHRONICLE_ID && auth.currentUser && isFirestoreQuotaExceeded()) throw new Error('Story progress unavailable');
-  // If not logged in or quota exceeded, return local cache or default
-  if (!auth.currentUser || isFirestoreQuotaExceeded()) {
-    return overlayBookmarks(cached || createDefaultStoryProgress(currentUid, courseId));
-  }
-
-  // 2. Fetch from Firestore
-  try {
-    const docRef = doc(db, 'storyProgress', progressDocId);
-    const snap = await getDoc(docRef);
-
-    if (snap.exists()) {
-      const raw = snap.data() as UserStoryProgress;
-      const defaults = createDefaultStoryProgress(currentUid, courseId);
-      const remoteData = { ...defaults, ...raw, chapterStates: { ...defaults.chapterStates, ...raw.chapterStates } };
-      // Update local cache
-      try {
-        localStorage.setItem(getLocalProgressKey(currentUid, courseId), JSON.stringify(remoteData));
-      } catch {}
-      return overlayBookmarks(remoteData);
-    } else {
-      // First time player: Initialize in Firestore
-      const initial = createDefaultStoryProgress(currentUid, courseId);
-      try {
-        await setDoc(docRef, initial, { merge: true });
-      } catch (writeErr) {
-        if (isQuotaExceededError(writeErr)) {
-          setFirestoreQuotaExceeded(true);
-        }
-        if (courseId === CHRONICLE_ID) throw writeErr;
-      }
-      try {
-        localStorage.setItem(getLocalProgressKey(currentUid, courseId), JSON.stringify(initial));
-      } catch {}
-      return overlayBookmarks(initial);
-    }
-  } catch (err) {
-    if (isQuotaExceededError(err)) {
-      setFirestoreQuotaExceeded(true);
-    }
-    if (courseId === CHRONICLE_ID) throw err;
-    console.warn('[StoryProgressService] Firestore read failed, falling back to local progress:', err);
-    return overlayBookmarks(cached || createDefaultStoryProgress(currentUid, courseId));
+    const snap = await getDoc(doc(db, 'storyProgress', `${uid}_${courseId}`));
+    sameAccount(uid);
+    // A missing document is normal on first play. The first sync/completion creates it.
+    const defaults = createDefaultStoryProgress(uid, courseId);
+    const raw = snap.exists() ? snap.data() as UserStoryProgress : defaults;
+    const progress = { ...defaults, ...raw, chapterStates: { ...defaults.chapterStates, ...raw.chapterStates } };
+    cacheProgress(progress);
+    return overlayBookmarks(progress);
+  } catch (error) {
+    storyError('firestore', error, { operation: 'read', courseId });
+    sameAccount(uid);
+    return cached;
   }
 }
 
-/**
- * Saves scene progress (last scene reached inside a chapter)
- */
-let bookmarkQueue: Promise<void> = Promise.resolve();
-export async function saveSceneProgress(
-  courseId: string,
-  chapterId: string,
-  sceneId: string,
-  patch: Pick<UserStoryProgress['chapterStates'][string], 'sceneStates' | 'choiceMemory' | 'lastCheckpointId'> = {},
-  requireRemote = false
-): Promise<void> {
-  await auth.authStateReady();
-  const currentUid = auth.currentUser?.uid || 'guest_user';
-  if (!(courseId === DEFAULT_COURSE_ID && /^ch_0[0-9]_[a-z_]+$/.test(chapterId)) && !(courseId === CHRONICLE_ID && CHRONICLE_COURSE.seasons[0].chapters.some(ch => ch.id === chapterId && ch.scenes.some(scene => scene.id === sceneId)))) throw new Error('Invalid Story bookmark');
-  const pending = readOutbox(currentUid, courseId);
-  const bookmark: Bookmark = { sceneId, patch: removeUndefined(patch) };
-  pending.bookmarks[chapterId] = bookmark;
-  writeOutbox(currentUid, courseId, pending); // Persist BEFORE a read/write can fail.
+// Local writes are immediate. Remote writes coalesce after 3s idle, at most every
+// 15s while interacting. A pending SDK write never holds navigation/completion.
+const syncTimers = new Map<string, ReturnType<typeof setTimeout>>();
+const firstDirty = new Map<string, number>();
+const inFlight = new Map<string, Promise<void>>();
+const keyFor = (uid: string, course: string) => `${uid}:${course}`;
+function scheduleBookmarks(uid: string, course: string, retry = false) {
+  const key = keyFor(uid, course);
+  const old = syncTimers.get(key); if (old) clearTimeout(old);
+  if (!firstDirty.has(key)) firstDirty.set(key, Date.now());
+  const delay = retry ? 30_000 : Math.max(0, Math.min(3_000, 15_000 - (Date.now() - firstDirty.get(key)!)));
+  syncTimers.set(key, setTimeout(() => { syncTimers.delete(key); firstDirty.delete(key); void flushStoryBookmarks(course, uid); }, delay));
+}
+export function flushStoryBookmarks(courseId = DEFAULT_COURSE_ID, uid = auth.currentUser?.uid || 'guest_user'): Promise<void> {
+  const key = keyFor(uid, courseId);
+  if (inFlight.has(key)) return inFlight.get(key)!;
   const operation = async () => {
-    if ((auth.currentUser?.uid || 'guest_user') !== currentUid) throw new Error('Story account changed');
-    if (requireRemote && auth.currentUser && isFirestoreQuotaExceeded()) throw new Error('Story bookmark pending quota recovery');
-    const progress = await loadStoryProgress(courseId);
-    if (requireRemote && auth.currentUser && isFirestoreQuotaExceeded()) throw new Error('Story bookmark pending quota recovery');
-    const currentChapterState = progress.chapterStates[chapterId];
-    if (!currentChapterState) throw new Error('Unknown Story chapter');
-
-    const updatedProgress: UserStoryProgress = {
-      ...progress,
-      currentChapterId: chapterId,
-      lastPlayedAt: new Date().toISOString(),
-      chapterStates: {
-        ...progress.chapterStates,
-        [chapterId]: {
-          ...currentChapterState,
-          lastSceneId: sceneId,
-          ...patch
-        }
-      }
-    };
-
-    // Update local cache
-    try {
-      localStorage.setItem(getLocalProgressKey(currentUid, courseId), JSON.stringify(updatedProgress));
-    } catch {}
-
-    // Update Firestore if user is authenticated and quota not exceeded
-    if (auth.currentUser && !isFirestoreQuotaExceeded()) {
-      if (auth.currentUser.uid !== currentUid) throw new Error('Story account changed');
-      try {
-        const docRef = doc(db, 'storyProgress', `${currentUid}_${courseId}`);
-        const fields: Record<string, unknown> = { currentChapterId: chapterId, lastPlayedAt: updatedProgress.lastPlayedAt, [`chapterStates.${chapterId}.lastSceneId`]: sceneId };
-        for (const key of ['sceneStates', 'choiceMemory', 'lastCheckpointId'] as const) if (patch[key] !== undefined) fields[`chapterStates.${chapterId}.${key}`] = patch[key];
-        // Update only bookmarks: never overwrite backend completion/status/XP in a racing save.
-        await updateDoc(docRef, removeUndefined(fields));
-      } catch (err) {
-        if (isQuotaExceededError(err)) {
-          setFirestoreQuotaExceeded(true);
-        }
-        if (courseId === CHRONICLE_ID || requireRemote) throw err;
-        console.warn('[StoryProgressService] Scene bookmark update failed, saved locally:', err);
-      }
+    const timer = syncTimers.get(key); if (timer) clearTimeout(timer);
+    syncTimers.delete(key); firstDirty.delete(key);
+    if (!auth.currentUser || auth.currentUser.uid !== uid) return;
+    const pending = readOutbox(uid, courseId);
+    if (!Object.keys(pending.bookmarks).length) return;
+    if (isFirestoreQuotaExceeded() || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+      if (isFirestoreQuotaExceeded()) console.info('[story:quota]', { courseId, operation: 'bookmark-deferred' });
+      scheduleBookmarks(uid, courseId, true); return;
     }
-    const remaining = readOutbox(currentUid, courseId);
-    if (JSON.stringify(remaining.bookmarks[chapterId]) === JSON.stringify(bookmark)) delete remaining.bookmarks[chapterId];
-    writeOutbox(currentUid, courseId, remaining);
+    try {
+      const ref = doc(db, 'storyProgress', `${uid}_${courseId}`);
+      const fields: Record<string, unknown> = { lastPlayedAt: new Date().toISOString() };
+      for (const [chapterId, bookmark] of Object.entries(pending.bookmarks)) {
+        fields.currentChapterId = chapterId;
+        fields[`chapterStates.${chapterId}.lastSceneId`] = bookmark.sceneId;
+        for (const name of ['sceneStates', 'choiceMemory', 'lastCheckpointId'] as const) if (bookmark.patch[name] !== undefined) fields[`chapterStates.${chapterId}.${name}`] = bookmark.patch[name];
+      }
+      sameAccount(uid);
+      try { await updateDoc(ref, removeUndefined(fields)); }
+      catch (error) {
+        if ((error as any)?.code !== 'not-found') throw error;
+        sameAccount(uid);
+        // Rules allow only zero-XP initial states, so this cannot overwrite a
+        // racing server completion. A denied race keeps the outbox for retry.
+        const initial = createDefaultStoryProgress(uid, courseId);
+        for (const [chapterId, bookmark] of Object.entries(pending.bookmarks)) {
+          initial.chapterStates[chapterId] = { ...initial.chapterStates[chapterId], ...bookmark.patch, lastSceneId: bookmark.sceneId };
+          initial.currentChapterId = chapterId;
+        }
+        await setDoc(ref, removeUndefined(initial));
+      }
+      sameAccount(uid);
+      const remaining = readOutbox(uid, courseId);
+      for (const [chapterId, bookmark] of Object.entries(pending.bookmarks)) {
+        if (JSON.stringify(remaining.bookmarks[chapterId]) === JSON.stringify(bookmark)) delete remaining.bookmarks[chapterId];
+      }
+      writeOutbox(uid, courseId, remaining); // Only after a server-acknowledged write.
+    } catch (error) { storyError('firestore', error, { operation: 'bookmark-sync', courseId }); }
+    if (auth.currentUser?.uid === uid && Object.keys(readOutbox(uid, courseId).bookmarks).length) scheduleBookmarks(uid, courseId, true);
   };
-  const write = bookmarkQueue.catch(() => {}).then(operation);
-  bookmarkQueue = write;
-  return write;
+  const work = operation().finally(() => { inFlight.delete(key); });
+  inFlight.set(key, work); return work;
 }
 
-/**
- * Marks a chapter as completed and unlocks the next chapter
- */
-export async function completeChapter(params: {
-  courseId: string;
-  seasonId: string;
-  chapterId: string;
-  nextChapterId?: string;
-  score?: number;
-  xpEarned?: number;
-}): Promise<UserStoryProgress & { xpAwarded: number }> {
-  await auth.authStateReady();
-  const completingUid = auth.currentUser?.uid;
-  await bookmarkQueue.catch(() => {});
-  if (auth.currentUser?.uid !== completingUid) throw new Error('Story account changed');
-  if (auth.currentUser) {
-    markStoryCompletionPending(params.courseId, params.chapterId);
-    const response = await apiFetch('/api/story/complete-chapter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(params) });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'Story completion failed');
-    if (auth.currentUser?.uid !== completingUid) throw new Error('Story account changed during completion');
-    const outbox = readOutbox(completingUid!, params.courseId);
-    outbox.completions = outbox.completions.filter(id => id !== params.chapterId);
-    writeOutbox(completingUid!, params.courseId, outbox);
-    try { localStorage.setItem(getLocalProgressKey(completingUid!, params.courseId), JSON.stringify(result.progress)); } catch {}
-    return { ...result.progress, xpAwarded: result.xpAwarded };
-  }
-  const { courseId, chapterId, nextChapterId, score = 100, xpEarned = 50 } = params;
-  const currentUid = 'guest_user';
-
-  const progress = await loadStoryProgress(courseId);
-  const now = new Date().toISOString();
-
-  const clearGuestIntent = () => {
-    const outbox = readOutbox(currentUid, courseId);
-    outbox.completions = outbox.completions.filter(id => id !== chapterId);
-    writeOutbox(currentUid, courseId, outbox);
-  };
-  if (progress.completedChapterIds.includes(chapterId)) { clearGuestIntent(); return { ...progress, xpAwarded: 0 }; }
-  const completedSet = new Set(progress.completedChapterIds);
-  completedSet.add(chapterId);
-
-  const updatedChapterStates = { ...progress.chapterStates };
-
-  // 1. Mark current chapter as completed
-  updatedChapterStates[chapterId] = {
-    ...updatedChapterStates[chapterId],
-    status: 'completed',
-    score,
-    completedAt: now
-  };
-
-  // 2. Unlock next chapter if provided
-  if (nextChapterId) {
-    const nextCurrent = updatedChapterStates[nextChapterId];
-    if (!nextCurrent || nextCurrent.status === 'locked') {
-      updatedChapterStates[nextChapterId] = {
-        status: 'available'
-      };
-    }
-  }
-
-  const updatedProgress: UserStoryProgress = {
-    ...progress,
-    currentChapterId: nextChapterId || chapterId,
-    completedChapterIds: Array.from(completedSet),
-    chapterStates: updatedChapterStates,
-    totalXpEarned: (progress.totalXpEarned || 0) + xpEarned,
-    lastPlayedAt: now
-  };
-
-  // Save to localStorage
+/** Durable locally before returning; remote errors never reject a scene transition. */
+export async function saveSceneProgress(
+  courseId: string, chapterId: string, sceneId: string,
+  patch: Pick<UserStoryProgress['chapterStates'][string], 'sceneStates' | 'choiceMemory' | 'lastCheckpointId'> = {},
+  _legacyRequireRemote = false
+): Promise<void> {
+  const uid = auth.currentUser?.uid || 'guest_user';
   try {
-    localStorage.setItem(getLocalProgressKey(currentUid, courseId), JSON.stringify(updatedProgress));
-  } catch {}
+    const defaults = createDefaultStoryProgress(uid, courseId);
+    if (![DEFAULT_COURSE_ID, CHRONICLE_ID].includes(courseId) || !defaults.chapterStates[chapterId] || typeof sceneId !== 'string' || !sceneId) throw new Error('Invalid Story bookmark');
+    // Whitelist UI fields: callers cannot place XP/status/unlock fields in outbox.
+    const cleanPatch = removeUndefined({ sceneStates: patch.sceneStates, choiceMemory: patch.choiceMemory, lastCheckpointId: patch.lastCheckpointId });
+    const pending = readOutbox(uid, courseId);
+    const bookmark: Bookmark = { sceneId, patch: cleanPatch };
+    if (JSON.stringify(pending.bookmarks[chapterId]) === JSON.stringify(bookmark)) {
+      if (!syncTimers.has(keyFor(uid, courseId)) && !inFlight.has(keyFor(uid, courseId))) scheduleBookmarks(uid, courseId);
+      return;
+    }
+    pending.bookmarks[chapterId] = bookmark;
+    writeOutbox(uid, courseId, pending);
+    const progress = localProgress(uid, courseId);
+    progress.currentChapterId = chapterId; progress.lastPlayedAt = new Date().toISOString();
+    cacheProgress(progress);
+    scheduleBookmarks(uid, courseId);
+  } catch (error) { storyError('bookmark', error, { courseId, chapterId, sceneId }); throw error; }
+}
 
-  clearGuestIntent();
-  return { ...updatedProgress, xpAwarded: xpEarned };
+/** Completion and XP always come from the authenticated server transaction. */
+export async function completeChapter(params: {
+  courseId: string; seasonId: string; chapterId: string; nextChapterId?: string; score?: number; xpEarned?: number;
+}): Promise<UserStoryProgress & { xpAwarded: number }> {
+  try { await auth.authStateReady(); } catch (error) { storyError('auth', error); throw error; }
+  const uid = auth.currentUser?.uid;
+  if (!uid) { const error = new Error('Алдымен жүйеге кіріңіз.'); storyError('auth', error); throw error; }
+  markStoryCompletionPending(params.courseId, params.chapterId);
+  const bookmark = readOutbox(uid, params.courseId).bookmarks[params.chapterId];
+  try {
+    // Submit unsynced evidence with the completion request; the server validates
+    // it and persists it atomically with completion. Do not wait for Firestore SDK.
+    const response = await apiFetch('/api/story/complete-chapter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...params, bookmark }) });
+    let result: any;
+    try { result = await response.json(); }
+    catch (cause) { throw Object.assign(new Error(`Story completion returned non-JSON (HTTP ${response.status})`), { cause, status: response.status }); }
+    if (!response.ok) throw Object.assign(new Error(result.error || `Story completion failed (HTTP ${response.status})`), { code: result.code, stage: result.stage, status: response.status });
+    sameAccount(uid);
+    if (result.progress?.userId !== uid || result.progress?.courseId !== params.courseId || !result.progress?.completedChapterIds?.includes(params.chapterId) || !Number.isFinite(result.xpAwarded)) throw new Error('Invalid Story completion response');
+    const outbox = readOutbox(uid, params.courseId);
+    outbox.completions = outbox.completions.filter(id => id !== params.chapterId);
+    // Retain a newer snapshot while an older SDK write is in flight, so its
+    // eventual acknowledgement cannot leave the chapter at an older bookmark.
+    if (!inFlight.has(keyFor(uid, params.courseId)) && bookmark && JSON.stringify(outbox.bookmarks[params.chapterId]) === JSON.stringify(bookmark)) delete outbox.bookmarks[params.chapterId];
+    writeOutbox(uid, params.courseId, outbox);
+    cacheProgress(result.progress);
+    return { ...result.progress, xpAwarded: result.xpAwarded };
+  } catch (error) { storyError('completion-api', error, { courseId: params.courseId, chapterId: params.chapterId }); throw error; }
 }
 
 /**

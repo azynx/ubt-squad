@@ -519,20 +519,57 @@ service cloud.firestore {
       allow delete: if isFounderAdmin();
     }
 
-    // SQUAD STORY Progress (Private per-user story learning progress)
+    // Bookmarks can add a missing legacy chapter, but cannot change server fields.
+    function storyChapterIds(course) {
+      return course == 'physics_project_zero' ? ['ch_00_prologue', 'ch_01_motion', 'ch_02_velocity', 'ch_03_acceleration', 'ch_04_newton', 'ch_05_forces', 'ch_06_energy', 'ch_07_momentum', 'ch_08_ghost_trial', 'ch_09_final_boss'] : ['chr_01_origin', 'chr_02_map'];
+    }
+    function storyBookmarkOnly(key) {
+      let before = resource.data.get('chapterStates', {}).get(key, {});
+      let after = request.resource.data.chapterStates.get(key, {});
+      return after is map && after.diff(before).affectedKeys().hasOnly(['lastSceneId', 'sceneStates', 'choiceMemory', 'lastCheckpointId']);
+    }
+    function initialStoryChapter(key) {
+      let state = request.resource.data.chapterStates.get(key, {});
+      let first = request.resource.data.courseId == 'physics_project_zero' ? 'ch_00_prologue' : 'chr_01_origin';
+      return state is map && state.keys().hasOnly(['status', 'lastSceneId', 'sceneStates', 'choiceMemory', 'lastCheckpointId']) &&
+        state.get('status', key == first ? 'available' : 'locked') == (key == first ? 'available' : 'locked');
+    }
     match /storyProgress/{progressId} {
       allow read: if isFounderAdmin() || (isSignedIn() &&
         (progressId == request.auth.uid + '_physics_project_zero' || progressId == request.auth.uid + '_history_chronicle'));
       allow create: if isOwner(request.resource.data.userId) &&
-        (progressId == request.auth.uid + '_physics_project_zero' || progressId == request.auth.uid + '_history_chronicle') &&
-        request.resource.data.totalXpEarned == 0 && request.resource.data.completedChapterIds == [];
-      // Completion/XP is transactional on the backend; scene bookmarks remain client writable.
-      allow update: if isFounderAdmin() || (isSignedIn() &&
-        resource.data.userId == request.auth.uid &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'currentChapterId', 'lastPlayedAt', 'chapterStates', 'soundEnabled'
-        ]) &&
-        request.resource.data.chapterStates.keys() == resource.data.chapterStates.keys());
+        request.resource.data.courseId in ['physics_project_zero', 'history_chronicle'] &&
+        progressId == request.auth.uid + '_' + request.resource.data.courseId &&
+        request.resource.data.totalXpEarned == 0 && request.resource.data.completedChapterIds == [] &&
+        request.resource.data.chapterStates.keys().hasOnly(storyChapterIds(request.resource.data.courseId)) &&
+        initialStoryChapter('ch_00_prologue') &&
+        initialStoryChapter('ch_01_motion') &&
+        initialStoryChapter('ch_02_velocity') &&
+        initialStoryChapter('ch_03_acceleration') &&
+        initialStoryChapter('ch_04_newton') &&
+        initialStoryChapter('ch_05_forces') &&
+        initialStoryChapter('ch_06_energy') &&
+        initialStoryChapter('ch_07_momentum') &&
+        initialStoryChapter('ch_08_ghost_trial') &&
+        initialStoryChapter('ch_09_final_boss') &&
+        initialStoryChapter('chr_01_origin') &&
+        initialStoryChapter('chr_02_map');
+      allow update: if isFounderAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid &&
+        progressId == request.auth.uid + '_' + resource.data.courseId &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['currentChapterId', 'lastPlayedAt', 'chapterStates', 'soundEnabled']) &&
+        request.resource.data.chapterStates.diff(resource.data.get('chapterStates', {})).affectedKeys().hasOnly(storyChapterIds(resource.data.courseId)) &&
+        storyBookmarkOnly('ch_00_prologue') &&
+        storyBookmarkOnly('ch_01_motion') &&
+        storyBookmarkOnly('ch_02_velocity') &&
+        storyBookmarkOnly('ch_03_acceleration') &&
+        storyBookmarkOnly('ch_04_newton') &&
+        storyBookmarkOnly('ch_05_forces') &&
+        storyBookmarkOnly('ch_06_energy') &&
+        storyBookmarkOnly('ch_07_momentum') &&
+        storyBookmarkOnly('ch_08_ghost_trial') &&
+        storyBookmarkOnly('ch_09_final_boss') &&
+        storyBookmarkOnly('chr_01_origin') &&
+        storyBookmarkOnly('chr_02_map'));
       allow delete: if isFounderAdmin();
     }
 
