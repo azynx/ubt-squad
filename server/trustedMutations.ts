@@ -201,8 +201,19 @@ export async function completeStoryChapter(uid: string, body: any): Promise<any>
   return serverDb.runTransaction(async tx => {
     const snap = await tx.get(ref);
     const awarded = await tx.get(marker);
-    if (!snap.exists) throw new Error('Story progress not found');
-    const progress = snap.data()!;
+    const defaultProgress = {
+      userId: uid,
+      courseId: body.courseId,
+      seasonId: body.seasonId || (body.courseId === CHRONICLE_ID ? 'season_01_kazakh_khanate' : 'season_01_mechanics'),
+      currentChapterId: chapters[0].id,
+      completedChapterIds: [],
+      chapterStates: {},
+      totalXpEarned: 0,
+      startedAt: new Date().toISOString(),
+      lastPlayedAt: new Date().toISOString(),
+      soundEnabled: false
+    };
+    const progress = snap.exists ? snap.data()! : defaultProgress;
     if (awarded.exists || progress.completedChapterIds?.includes(chapter.id)) return { progress, xpAwarded: 0 };
     if (index > 0 && !progress.completedChapterIds?.includes(chapters[index - 1].id)) throw new Error('Previous chapter is incomplete');
     if (body.courseId === CHRONICLE_ID && chapter.scenes.some(scene => scene.chronicle && !evaluateChronicle(scene.chronicle, progress.chapterStates?.[chapter.id]?.sceneStates?.[scene.id] || {}))) throw new Error('Chronicle evidence is incomplete');

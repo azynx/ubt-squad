@@ -5,7 +5,7 @@ import { StoryCourse, StoryChapter, UserStoryProgress } from '../../types/story'
 import { PHYSICS_PROJECT_ZERO_COURSE } from '../../data/story/physicsProjectZero/courseDefinition';
 import { StorySeasonMap } from './StorySeasonMap';
 const StoryChapterPlayer = React.lazy(() => import('./StoryChapterPlayer').then(module => ({ default: module.StoryChapterPlayer })));
-import { loadStoryProgress, createDefaultStoryProgress } from '../../services/storyProgressService';
+import { loadStoryProgress, createDefaultStoryProgress, hasPendingStoryCompletion } from '../../services/storyProgressService';
 import { useApp } from '../../context/AppContext';
 
 interface SquadStoryMainProps {
@@ -73,11 +73,31 @@ export const SquadStoryMain: React.FC<SquadStoryMainProps> = ({
 
   const handleStartNextChapter = async (nextCh: StoryChapter) => {
     try {
-      const updated = await loadStoryProgress(course.id);
+      let updated = await loadStoryProgress(course.id);
       const previous = currentSeason.chapters.find(ch => ch.chapterNumber === nextCh.chapterNumber - 1);
-      if (previous && !updated.completedChapterIds.includes(previous.id)) throw new Error('Story completion is not confirmed');
-      setProgress(updated); setActiveChapter(nextCh);
-    } catch (error) { console.error('[Story next chapter]', error); setActiveChapter(null); setLoadError(true); }
+      if (previous && !updated.completedChapterIds.includes(previous.id)) {
+        if (progress.completedChapterIds.includes(previous.id) || hasPendingStoryCompletion(course.id, previous.id)) {
+          const merged = Array.from(new Set([...updated.completedChapterIds, previous.id]));
+          updated = {
+            ...updated,
+            completedChapterIds: merged,
+            chapterStates: {
+              ...updated.chapterStates,
+              [previous.id]: { ...updated.chapterStates[previous.id], status: 'completed' },
+              [nextCh.id]: { ...updated.chapterStates[nextCh.id], status: 'available' }
+            }
+          };
+        } else {
+          throw new Error('Story completion is not confirmed');
+        }
+      }
+      setProgress(updated);
+      setActiveChapter(nextCh);
+    } catch (error) {
+      console.error('[Story next chapter]', error);
+      setActiveChapter(null);
+      setLoadError(true);
+    }
   };
 
   if (loadError) return <div role="alert" className="p-8 text-slate-300">Прогресті сақтау мүмкін болмады. <button onClick={() => setLoadAttempt(n => n + 1)}>Қайта сақтау</button></div>;

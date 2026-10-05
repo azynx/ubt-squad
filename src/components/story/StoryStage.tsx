@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { StoryScene, StoryChoiceMemory } from '../../types/story';
 import { formatStoryNumber, storyMetric } from '../../utils/storyPhysics';
+import { TRAIN_ENVIRONMENT } from '../../data/story/trainEnvironment';
 
 interface Props {
   scene: StoryScene; values: Record<string, number>; memory: StoryChoiceMemory;
@@ -92,11 +93,12 @@ export function StoryStage({ scene, values: p, memory, running, failed, onIntera
       </defs>
       <rect width="640" height="360" fill={`url(#${uid}-sky)`} />
       <rect width="640" height="360" fill={`url(#${uid}-grid)`} />
+      {world === 'train' && <image href={TRAIN_ENVIRONMENT.fallback} width="640" height="360" preserveAspectRatio="xMidYMid slice" opacity=".88" />}
       <circle cx="500" cy="95" r="130" fill={`url(#${uid}-glow)`} />
-      {Array.from({ length: 13 }, (_, i) => <g key={i} opacity=".45"><rect x={i * 53 - 10} y={140 - (i % 4) * 23} width="38" height={160 + (i % 4) * 23} fill="#0b1728" stroke="#2a4961" /><path d={`M${i * 53 + 3} 160v80`} stroke="#38bdf8" strokeDasharray="3 13" /></g>)}
-      <path d="M0 300H640M0 320H640" stroke="#3f6078" /><text x="22" y="29" fill="#fbbf24" fontSize="13" letterSpacing="3">NEXUS / {world.toUpperCase()}</text>
+      {world !== 'train' && Array.from({ length: 13 }, (_, i) => <g key={i} opacity=".45"><rect x={i * 53 - 10} y={140 - (i % 4) * 23} width="38" height={160 + (i % 4) * 23} fill="#0b1728" stroke="#2a4961" /><path d={`M${i * 53 + 3} 160v80`} stroke="#38bdf8" strokeDasharray="3 13" /></g>)}
+      <path d="M0 300H640M0 320H640" stroke="#3f6078" /><text x="22" y="29" fill="#fbbf24" fontSize="13" letterSpacing="3">{world === 'train' ? 'NEXUS / TRANSIT 02' : 'NEXUS / ' + world.toUpperCase()}</text>
       <circle cx="606" cy="24" r="5" fill={failed ? '#ef4444' : '#38bdf8'} className={failed ? 'story-warning-light' : ''} />
-      {(!model && world !== 'ghost') && <><Vehicle cx={drift} cy={world === 'academy' ? 268 : 195} label={world === 'academy' ? 'ACADEMY LINK LOST' : 'ZERO SIGNAL'} drone={world === 'drone'} /><path d="M48 295 L120 245 L188 295" fill="#111f31" stroke="#4b6479" /><text x="70" y="344" fill="#829db0" fontSize="11">SQUAD ACADEMY → NEXUS</text></>}
+      {(!model && world !== 'ghost' && world !== 'train') && <><Vehicle cx={drift} cy={world === 'academy' ? 268 : 195} label={world === 'academy' ? 'ACADEMY LINK LOST' : 'ZERO SIGNAL'} drone={world === 'drone'} /><path d="M48 295 L120 245 L188 295" fill="#111f31" stroke="#4b6479" /><text x="70" y="344" fill="#829db0" fontSize="11">SQUAD ACADEMY → NEXUS</text></>}
       {world === 'ghost' && <g textAnchor="middle"><circle cx="320" cy="185" r="83" fill="#050810" stroke="#be123c" strokeDasharray="8 10" /><text x="320" y="160" fill="#38bdf8" fontSize="15">USER MODEL FOUND</text><text x="320" y="194" fill="#fb7185" fontSize="15">PAST ERRORS FOUND</text><text x="320" y="229" fill="#fbbf24" fontSize="13">GHOST TRIAL</text></g>}
       {model === 'frame' && <>
         <g transform={`translate(${p.frame === 1 ? -phase * v * 12 : p.frame === 2 ? -phase * v2 * 12 : 0} 0)`}><rect x="50" y="250" width="520" height="22" fill="#2a4153" /><text x="60" y="288" fill="#94a3b8" fontSize="12">ПЛАТФОРМА x=0</text><Vehicle cx={130 + phase * v * 12} cy={150} label="ДРОН" drone /><Vehicle cx={110 + phase * v2 * 12} cy={232} label="КӨЛІК" color="#38bdf8" /><path d={`M130 150H${130 + phase * v * 12}`} stroke="#fbbf24" strokeDasharray="4 5" /></g>

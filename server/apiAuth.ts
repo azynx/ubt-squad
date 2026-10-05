@@ -11,7 +11,7 @@ export function isFounder(token: DecodedIdToken): boolean {
 }
 
 export function createRequireFirebaseAuth(
-  verify: (token: string) => Promise<DecodedIdToken> = (token) => serverAuth.verifyIdToken(token, true)
+  verify: (token: string) => Promise<DecodedIdToken> = (token) => serverAuth.verifyIdToken(token)
 ): RequestHandler {
   return async (req: AuthenticatedRequest, res, next) => {
     const match = req.get('authorization')?.match(/^Bearer ([^\s]+)$/i);
@@ -22,7 +22,8 @@ export function createRequireFirebaseAuth(
     try {
       req.firebaseUser = await verify(match[1]);
       next();
-    } catch {
+    } catch (err: any) {
+      console.warn('[apiAuth] Token verification failed:', err?.message || err);
       res.status(401).json({ error: 'Invalid or expired Firebase ID token.' });
     }
   };

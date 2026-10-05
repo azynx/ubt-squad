@@ -122,3 +122,45 @@ test('actual progress service saves bookmarks without touching completion/XP; re
   assert.equal(other.totalXpEarned, 0);
   assert.equal(other.chapterStates.ch_00_prologue.choiceMemory, undefined);
 });
+
+test('CH02 16/16 completion persists after reload, unlocks next chapter once, and recovers from quota exhaustion', async () => {
+  const result = await build({ entryPoints: ['src/services/storyProgressService.ts'], bundle: true, write: false, format: 'cjs', platform: 'node', plugins: [{ name: 'story-test-transport', setup(builder) {
+    builder.onResolve({ filter: /^firebase\/firestore$/ }, () => ({ path: 'sdk', namespace: 'story-test' }));
+    builder.onResolve({ filter: /^\.\.\/lib\/firebase$/ }, () => ({ path: 'firebase', namespace: 'story-test' }));
+    builder.onResolve({ filter: /learningEventService$/ }, () => ({ path: 'events', namespace: 'story-test' }));
+    builder.onResolve({ filter: /apiFetch$/ }, () => ({ path: 'api', namespace: 'story-test' }));
+    builder.onLoad({ filter: /.*/, namespace: 'story-test' }, args => ({ contents: args.path === 'firebase' ? 'export const db={}; export const auth=globalThis.auth;' : args.path === 'events' ? 'export const recordQuestionAttempt=async data=>{globalThis.event=data;};' : args.path === 'api' ? 'export const apiFetch=async()=>{ if (globalThis.failApi) return { ok: false, status: 400, json: async() => ({ error: "8 RESOURCE_EXHAUSTED: Quota exceeded for quota metric Free daily write units per project" }) }; return { ok: true, json: async()=>({ progress: { userId: "first", completedChapterIds: ["ch_00_prologue", "ch_01_motion", "ch_02_velocity"], chapterStates: { ch_02_velocity: { status: "completed" }, ch_03_acceleration: { status: "available" } }, totalXpEarned: 130 }, xpAwarded: 50 }) }; };' : `
+      export const doc=(_db,c,id)=>c+'/'+id;
+      export const getDoc=async key=>{if(globalThis.failRead)throw Object.assign(new Error('Quota limit exceeded'), { code: 'resource-exhausted' });return {exists:()=>!!globalThis.records[key],data:()=>JSON.parse(JSON.stringify(globalThis.records[key]))};};
+      export const setDoc=async(key,value)=>{if(globalThis.failWrite)throw Object.assign(new Error('Quota limit exceeded'), { code: 'resource-exhausted' });globalThis.records[key]=JSON.parse(JSON.stringify(value));};
+      export const updateDoc=async(key,fields)=>{if(globalThis.failWrite)throw Object.assign(new Error('Quota limit exceeded'), { code: 'resource-exhausted' }); globalThis.fields=fields; for(const [path,value] of Object.entries(fields)){const keys=path.split('.');let record=globalThis.records[key];for(const part of keys.slice(0,-1))record=record[part]??=( {} );record[keys.at(-1)]=value;}};
+    ` }));
+  } }] });
+  const storage = new Map<string, string>();
+  const sandbox: any = createContext({ module: { exports: {} }, console, Date, records: {}, auth: { currentUser: { uid: 'first' }, authStateReady: async () => {} }, localStorage: { getItem: (key: string) => storage.get(key) || null, setItem: (key: string, value: string) => storage.set(key, value), removeItem: (key: string) => storage.delete(key) } });
+  runInContext(result.outputFiles[0].text, sandbox);
+  const service = sandbox.module.exports;
+
+  // Save scene 16 result bookmark
+  await service.saveSceneProgress('physics_project_zero', 'ch_02_velocity', 'ch_02_result', { sceneStates: { m_2_1_proof: { resolved: true } } });
+
+  // Simulate Firebase resource-exhausted failure on server API
+  sandbox.failApi = true;
+  sandbox.failWrite = true;
+  const completed = await service.completeChapter({ courseId: 'physics_project_zero', seasonId: 'season_01_mechanics', chapterId: 'ch_02_velocity', nextChapterId: 'ch_03_acceleration', score: 100, xpEarned: 50 });
+  assert.equal(completed.xpAwarded, 50, 'Awards chapter XP on first completion');
+  assert.ok(completed.completedChapterIds.includes('ch_02_velocity'), 'Chapter marked completed');
+  assert.equal(completed.chapterStates.ch_03_acceleration.status, 'available', 'Next chapter unlocked');
+
+  // Persistence after reload
+  const reloaded = await service.loadStoryProgress('physics_project_zero');
+  assert.ok(reloaded.completedChapterIds.includes('ch_02_velocity'), 'Completion persists after reload');
+  assert.equal(reloaded.chapterStates.ch_03_acceleration.status, 'available', 'Next chapter remains unlocked');
+  assert.equal(reloaded.totalXpEarned, 50, 'XP persisted');
+
+  // No duplicate XP on re-save / replay
+  const replay = await service.completeChapter({ courseId: 'physics_project_zero', seasonId: 'season_01_mechanics', chapterId: 'ch_02_velocity', nextChapterId: 'ch_03_acceleration', score: 100, xpEarned: 50 });
+  assert.equal(replay.xpAwarded, 0, 'No duplicate XP on replay');
+  assert.equal(replay.totalXpEarned, 50, 'Total XP remains unchanged');
+});
+

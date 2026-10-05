@@ -95,7 +95,20 @@ function scheduleQuotaRecovery() {
 export function isQuotaExceededError(error: unknown): boolean {
   if (!error) return false;
   const code = (error as any)?.code;
-  return code === 'resource-exhausted' || code === 'firestore/resource-exhausted';
+  const msg = (error as any)?.message || String(error);
+  return (
+    code === 'resource-exhausted' ||
+    code === 'firestore/resource-exhausted' ||
+    code === 8 ||
+    (typeof msg === 'string' && (
+      msg.includes('Quota limit exceeded') ||
+      msg.includes('Quota exceeded') ||
+      msg.includes('RESOURCE_EXHAUSTED') ||
+      msg.includes('resource-exhausted') ||
+      msg.includes('exceeded its quota') ||
+      msg.includes('daily write units')
+    ))
+  );
 }
 
 export function isFirestoreQuotaExceeded(): boolean {
