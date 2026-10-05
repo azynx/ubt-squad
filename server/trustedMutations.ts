@@ -1,3 +1,4 @@
+import type { UserStoryProgress } from '../src/types/story';
 import { CHRONICLE_COURSE, CHRONICLE_ID } from '../src/data/story/chronicle/courseDefinition';
 import { evaluateChronicle } from '../src/utils/chronicle';
 import type { Express, RequestHandler } from 'express';
@@ -191,40 +192,53 @@ async function flowEngagement(uid: string, body: any): Promise<any> {
 
 export async function completeStoryChapter(uid: string, body: any): Promise<any> {
   if (!['physics_project_zero', CHRONICLE_ID].includes(body.courseId)) throw new Error('Unknown story course');
-  const chapters = body.courseId === CHRONICLE_ID ? CHRONICLE_COURSE.seasons[0].chapters : SEASON_1_MECHANICS.chapters;
+  const history = body.courseId === CHRONICLE_ID;
+  const chapters = history ? CHRONICLE_COURSE.seasons[0].chapters : SEASON_1_MECHANICS.chapters;
   const index = chapters.findIndex(ch => ch.id === body.chapterId && ch.isPlayable);
   if (index < 0) throw new Error('Chapter is not playable');
   const chapter = chapters[index], next = chapters[index + 1];
+  // Accept only client-writable bookmark fields, never client completion/unlocks/XP.
+  const bookmark: Record<string, any> = {};
+  if (body.bookmark) {
+    const incoming = body.bookmark, patch = incoming.patch || {};
+    if (JSON.stringify(incoming).length > 400_000 || !chapter.scenes.some(s => s.id === incoming.sceneId)) throw new Error('Invalid Story completion bookmark');
+    bookmark.lastSceneId = incoming.sceneId;
+    if (patch.lastCheckpointId && chapter.scenes.some(s => s.id === patch.lastCheckpointId && s.isCheckpoint)) bookmark.lastCheckpointId = patch.lastCheckpointId;
+    if (patch.choiceMemory && typeof patch.choiceMemory === 'object') bookmark.choiceMemory = Object.fromEntries(Object.entries(patch.choiceMemory).filter(([key, value]) => ['trustedKai', 'riskPreference', 'savedDrone', 'bridgeApproach', 'energyStrategy'].includes(key) && typeof value === 'string'));
+    if (patch.sceneStates && typeof patch.sceneStates === 'object') {
+      bookmark.sceneStates = Object.fromEntries(chapter.scenes.filter(s => patch.sceneStates[s.id] && typeof patch.sceneStates[s.id] === 'object').map(s => [s.id, Object.fromEntries(Object.entries(patch.sceneStates[s.id]).filter(([key]) => ['inspected', 'hintLevel', 'values', 'answer', 'order', 'explored', 'resolved', 'attempts', 'mistakes'].includes(key)))]));
+    }
+  }
   const ref = serverDb.doc(`storyProgress/${uid}_${body.courseId}`);
-  // Immutable server marker also prevents replay if a client edits scene bookmarks.
   const marker = serverDb.doc(`learningRewards/${hash(`${uid}:story:${chapter.id}`)}`);
   return serverDb.runTransaction(async tx => {
     const snap = await tx.get(ref);
     const awarded = await tx.get(marker);
-    const defaultProgress = {
-      userId: uid,
-      courseId: body.courseId,
-      seasonId: body.seasonId || (body.courseId === CHRONICLE_ID ? 'season_01_kazakh_khanate' : 'season_01_mechanics'),
-      currentChapterId: chapters[0].id,
-      completedChapterIds: [],
-      chapterStates: {},
-      totalXpEarned: 0,
-      startedAt: new Date().toISOString(),
-      lastPlayedAt: new Date().toISOString(),
-      soundEnabled: false
-    };
-    const progress = snap.exists ? snap.data()! : defaultProgress;
-    if (awarded.exists || progress.completedChapterIds?.includes(chapter.id)) return { progress, xpAwarded: 0 };
-    if (index > 0 && !progress.completedChapterIds?.includes(chapters[index - 1].id)) throw new Error('Previous chapter is incomplete');
-    if (body.courseId === CHRONICLE_ID && chapter.scenes.some(scene => scene.chronicle && !evaluateChronicle(scene.chronicle, progress.chapterStates?.[chapter.id]?.sceneStates?.[scene.id] || {}))) throw new Error('Chronicle evidence is incomplete');
     const now = new Date().toISOString();
-    const states = { ...progress.chapterStates, [chapter.id]: { ...progress.chapterStates?.[chapter.id], status: 'completed', score: Math.max(0, Math.min(100, number(body.score))), completedAt: now } };
-    if (next && (!states[next.id] || states[next.id].status === 'locked')) states[next.id] = { status: 'available' };
-    const updated = { ...progress, currentChapterId: next?.id || chapter.id, completedChapterIds: [...(progress.completedChapterIds || []), chapter.id], chapterStates: states, totalXpEarned: number(progress.totalXpEarned) + chapter.xpReward, lastPlayedAt: now };
+    const raw = snap.data();
+    if (raw?.userId && raw.userId !== uid) throw Object.assign(new Error('Story progress owner mismatch'), { code: 'permission-denied' });
+    // First-time progress remains supported; derive defaults from the server catalog.
+    const defaultProgress: UserStoryProgress = {
+      userId: uid, courseId: body.courseId, seasonId: history ? CHRONICLE_COURSE.seasons[0].id : SEASON_1_MECHANICS.id,
+      currentChapterId: chapters[0].id, completedChapterIds: [], totalXpEarned: 0, startedAt: now, lastPlayedAt: now, soundEnabled: false,
+      chapterStates: Object.fromEntries(chapters.map((ch, i) => [ch.id, { status: i ? 'locked' : 'available' }])),
+    };
+    const progress: UserStoryProgress = { ...defaultProgress, ...raw, chapterStates: { ...defaultProgress.chapterStates, ...raw?.chapterStates } };
+    progress.chapterStates[chapter.id] = { ...progress.chapterStates[chapter.id], ...bookmark, ...(bookmark.sceneStates ? { sceneStates: { ...progress.chapterStates[chapter.id]?.sceneStates, ...bookmark.sceneStates } } : {}) };
+    if (awarded.exists || progress.completedChapterIds.includes(chapter.id)) {
+      // Also acknowledge the submitted bookmark on retries after a lost response.
+      tx.set(ref, removeUndefined(progress)); return { progress, xpAwarded: 0 };
+    }
+    if (index > 0 && !progress.completedChapterIds.includes(chapters[index - 1].id)) throw new Error('Previous chapter is incomplete');
+    if (history && chapter.scenes.some(scene => scene.chronicle && !evaluateChronicle(scene.chronicle, progress.chapterStates[chapter.id]?.sceneStates?.[scene.id] || {}))) throw new Error('Chronicle evidence is incomplete');
+    const states: UserStoryProgress['chapterStates'] = { ...progress.chapterStates, [chapter.id]: { ...progress.chapterStates[chapter.id], status: 'completed', score: Math.max(0, Math.min(100, number(body.score))), completedAt: now } };
+    if (next && (!states[next.id] || states[next.id].status === 'locked')) states[next.id] = { ...states[next.id], status: 'available' };
+    const updated = { ...progress, currentChapterId: next?.id || chapter.id, completedChapterIds: [...progress.completedChapterIds, chapter.id], chapterStates: states, totalXpEarned: number(progress.totalXpEarned) + chapter.xpReward, lastPlayedAt: now };
     tx.set(ref, removeUndefined(updated)); tx.create(marker, { uid, kind: 'story', chapterId: chapter.id, xp: chapter.xpReward, awardedAt: now });
     return { progress: updated, xpAwarded: chapter.xpReward };
   });
 }
+
 
 async function joinGroup(uid: string, body: any): Promise<any> {
   const code = typeof body.inviteCode === 'string' ? body.inviteCode.trim().toUpperCase() : '';
@@ -258,6 +272,16 @@ export function registerTrustedMutations(app: Express): void {
   app.post('/api/learning/reward', endpoint(reward));
   app.post('/api/flow/answer', endpoint(flowAnswer));
   app.post('/api/flow/engagement', endpoint(flowEngagement));
-  app.post('/api/story/complete-chapter', endpoint(completeStoryChapter));
+  app.post('/api/story/complete-chapter', async (req: AuthenticatedRequest, res) => {
+    if (!req.firebaseUser?.uid) { console.error('[story:auth]', 'Firebase ID token required.'); res.status(401).json({ error: 'Firebase ID token required.', stage: 'auth' }); return; }
+    try { res.json(await completeStoryChapter(req.firebaseUser.uid, req.body || {})); }
+    catch (error) {
+      const code = String((error as any)?.code || 'story/completion-failed');
+      const stage = ['8', 'resource-exhausted'].includes(code) ? 'quota' : ['7', 'permission-denied'].includes(code) ? 'rules' : 'completion-api';
+      console.error('[story:completion-api]', { courseId: req.body?.courseId, chapterId: req.body?.chapterId }, error);
+      if (stage !== 'completion-api') console.error('[story:' + stage + ']', error);
+      res.status(stage === 'quota' || stage === 'rules' || code === '14' || code === 'unavailable' ? 503 : 400).json({ error: error instanceof Error ? error.message : String(error), code, stage });
+    }
+  });
   app.post('/api/groups/join', endpoint(joinGroup));
 }

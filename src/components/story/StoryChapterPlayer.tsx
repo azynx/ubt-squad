@@ -23,6 +23,9 @@ interface Props {
   onStartNextChapter?: (chapter: StoryChapter) => void;
 }
 const names: Record<string, string> = { v: 'v', v0: 'v₀', v2: 'v₂', t: 't', t2: 't₂', s: 's₁', s2: 's₂', a: 'a', m: 'm₁', m2: 'm₂', f: 'F', opposing: 'Fсол', h: 'h', r: 'r', k: 'k', x: 'x', mu: 'μ', length: 'ℓ₁', length2: 'ℓ₂', rho: 'ρ', volume: 'V', area: 'A₁', area2: 'A₂', angle: 'α', input: 'Aтолық', useful: 'Aпайдалы', frame: 'Санақ' };
+const saveFailureMessage = (stage: string, error: unknown) => import.meta.env.DEV
+  ? '[story:' + ((error as any)?.stage || stage) + '] ' + ((error as any)?.code || '') + ' ' + (error instanceof Error ? error.message : String(error))
+  : 'Прогресті сақтау мүмкін болмады.';
 export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, initialSceneId, initialState, initialMemory = {}, onExitToMap, onStartNextChapter }: Props) {
   const { addXpNotification, currentUser } = useApp();
   const isEpisodeZero = courseId === 'physics_project_zero' && chapter.id === 'ch_00_prologue' && !!chapter.scenes[0]?.episodeZero;
@@ -47,7 +50,7 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
   const [completion, setCompletion] = useState<{ xp: number } | null>(null);
   const [lastEvent, setLastEvent] = useState('none');
   const [saveStatus, setSaveStatus] = useState('idle');
-  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastLocalSave = useRef('');
   const navigationBusy = useRef(false);
   const started = useRef(performance.now());
   const scene = chapter.scenes[index];
@@ -66,18 +69,20 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
   const orderedOptions = [...choiceOptions.slice(choiceOffset), ...choiceOptions.slice(0, choiceOffset)];
   const isResult = ['chapter_result', 'checkpoint'].includes(scene.type);
   const save = async (sceneId = scene.id) => {
-    if (saveTimer.current) clearTimeout(saveTimer.current);
     const latestCheckpoint = [...chapter.scenes].reverse().find(s => s.isCheckpoint && journalRef.current[s.id]?.resolved)?.id;
+    const signature = JSON.stringify([sceneId, journalRef.current, memoryRef.current, latestCheckpoint]);
+    if (lastLocalSave.current === signature) return true;
     try {
       setSaveStatus('saving');
-      await saveSceneProgress(courseId, chapter.id, sceneId, { sceneStates: journalRef.current, choiceMemory: memoryRef.current, ...(latestCheckpoint ? { lastCheckpointId: latestCheckpoint } : {}) }, isEpisodeZero);
+      await saveSceneProgress(courseId, chapter.id, sceneId, { sceneStates: journalRef.current, choiceMemory: memoryRef.current, ...(latestCheckpoint ? { lastCheckpointId: latestCheckpoint } : {}) });
+      lastLocalSave.current = signature;
       setSaveStatus('saved');
       setSaveError('');
       return true;
     } catch (error) {
       setSaveStatus('failed');
-      console.error('[Story bookmark]', chapter.id, sceneId, error);
-      setSaveError('Прогресті сақтау мүмкін болмады.');
+      console.error('[story:bookmark]', chapter.id, sceneId, error);
+      setSaveError(saveFailureMessage('bookmark', error));
       return false;
     }
   };
@@ -88,7 +93,7 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = previousOverflow; stopStoryAmbient(); if (saveTimer.current) clearTimeout(saveTimer.current); };
+    return () => { document.body.style.overflow = previousOverflow; stopStoryAmbient(); };
   }, []);
   useEffect(() => {
     setFeedback(null); setHint(false); setChoiceReaction(null); started.current = performance.now();
@@ -99,8 +104,7 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
   }, [scene.id, muted, paused]);
   useEffect(() => {
     if (completion) return;
-    saveTimer.current = setTimeout(() => { void save(); }, 650);
-    return () => { if (saveTimer.current) clearTimeout(saveTimer.current); };
+    void save();
   }, [scene.id, journal, memory, completion]);
   const gesture = () => { unlockStoryAudio(); if (!muted && !paused) startStoryAmbient(isChronicle ? 'steppe' : scene.world || 'academy'); };
   const advance = async (target?: string) => {
@@ -108,7 +112,7 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
     navigationBusy.current = true;
     gesture(); playChoiceClick();
     const next = target ? chapter.scenes.findIndex(s => s.id === target) : index + 1;
-    if (next >= 0 && next < chapter.scenes.length) { const saved = await save(chapter.scenes[next].id); if (saved || !isEpisodeZero) setIndex(next); }
+    if (next >= 0 && next < chapter.scenes.length) { const saved = await save(chapter.scenes[next].id); if (saved) setIndex(next); }
     navigationBusy.current = false;
   };
   const submitChronicle = () => {
@@ -137,13 +141,13 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
     if (missing) { setIndex(chapter.scenes.indexOf(missing)); setSaveError('Алдымен қалған дәлелді тексер. Қате үшін өмір жоғалтпайсың.'); return; }
     setFinishing(true);
     try { markStoryCompletionPending(courseId, chapter.id); }
-    catch (error) { console.error('[Story recovery storage]', error); setSaveError('Прогресті сақтау мүмкін болмады.'); setFinishing(false); return; }
+    catch (error) { console.error('[story:bookmark]', error); setSaveError(saveFailureMessage('bookmark', error)); setFinishing(false); return; }
     if (!await save()) { setFinishing(false); return; }
     try {
       const result = await completeChapter({ courseId, seasonId, chapterId: chapter.id, nextChapterId: nextChapter?.id, score: proofs ? Math.round((proofs - repaired) / proofs * 100) : 0, xpEarned: chapter.xpReward });
       setCompletion({ xp: result.xpAwarded }); playStoryEvent('success');
       if (result.xpAwarded > 0) addXpNotification(result.xpAwarded, chapter.code + ': +' + result.xpAwarded + ' XP');
-    } catch (error) { console.error('[Story completion]', chapter.id, error); setSaveError('Прогресті сақтау мүмкін болмады.'); }
+    } catch (error) { console.error('[story:completion-api]', chapter.id, error); setSaveError(saveFailureMessage('completion-api', error)); }
     finally { setFinishing(false); }
   };
   const exit = async () => { await save(); stopStoryAmbient(); onExitToMap(); };
