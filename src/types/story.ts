@@ -3,6 +3,7 @@ import type { EpisodeZeroBeat } from '../utils/episodeZero';
 import type { LostDroneBeat } from '../utils/lostDrone';
 import type { RunawayBeat } from '../utils/runawayTrain';
 import type { ChaseBeat } from '../utils/theChase';
+import type { BridgeBeat } from '../utils/fallingBridge';
 import type { ChronicleInteraction } from './chronicle';
 export type ChapterStatus = 'locked' | 'available' | 'in_progress' | 'completed' | 'proven' | 'mastered';
 
@@ -110,6 +111,7 @@ export interface StoryQuestion {
 }
 
 export interface StoryScene {
+  fallingBridge?: BridgeBeat;
   forceCollision?: ForceBeat;
   theChase?: ChaseBeat;
   runawayTrain?: RunawayBeat;

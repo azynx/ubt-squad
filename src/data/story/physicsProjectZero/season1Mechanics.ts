@@ -4,6 +4,7 @@ import { PROLOGUE_CHAPTER } from './chapters/prologue';
 import { LOST_DRONE_CHAPTER } from './chapters/lostDrone';
 import { RUNAWAY_TRAIN_CHAPTER } from './chapters/runawayTrain';
 import { THE_CHASE_CHAPTER } from './chapters/theChase';
+import { FALLING_BRIDGE_CHAPTER } from './chapters/fallingBridge';
 import { MECHANICS_PLAYABLE_CHAPTERS } from './mechanicsMissions';
 
 // Ghost Trial and Final Boss remain reserved map nodes; no playable scenes.
@@ -57,6 +58,7 @@ export const SEASON_1_MECHANICS: StorySeason = {
         case 'ch_02_velocity': return RUNAWAY_TRAIN_CHAPTER;
         case 'ch_03_acceleration': return THE_CHASE_CHAPTER;
         case 'ch_04_newton': return FORCE_COLLISION_CHAPTER;
+        case 'ch_05_forces': return FALLING_BRIDGE_CHAPTER;
         default: return chapter;
       }
     }),

@@ -115,7 +115,7 @@ try {
   await page.getByRole('button',{name:'CH05 · FALLING BRIDGE →',exact:true}).waitFor();
   const saved=await progress(course);assert.ok(saved.completedChapterIds.includes('ch_04_newton'));assert.equal(saved.chapterStates.ch_05_forces.status,'available');assert.equal(saved.totalXpEarned,290);
   const again=await completeStoryChapter(uid,{courseId:course,chapterId:'ch_04_newton'});assert.equal(again.xpAwarded,0);assert.equal(again.progress.totalXpEarned,290);
-  await page.screenshot({path:artifacts+`/complete-${width}.png`,fullPage:true});await click('CH05 · FALLING BRIDGE →');await page.getByRole('dialog',{name:'SQUAD STORY',exact:true}).waitFor();
+  await page.screenshot({path:artifacts+`/complete-${width}.png`,fullPage:true});await click('CH05 · FALLING BRIDGE →');await page.getByRole('dialog',{name:'PROJECT ZERO · CH05 FALLING BRIDGE',exact:true}).waitFor();await page.locator('[data-bridge-beat=tilt]').waitFor();
   await page.evaluate(()=>localStorage.clear());await page.reload();const reloaded=await progress(course);assert.equal(reloaded.chapterStates.ch_04_newton.status,'completed');assert.equal(reloaded.totalXpEarned,290);
   console.log(`PASS CH04 ${width}: twelve scenes, force evidence, retries, inertia, pause/audio, denied bookmark reload, 80 XP once, CH05 entry`);
  }
