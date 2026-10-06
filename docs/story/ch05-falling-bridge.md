@@ -92,30 +92,29 @@ host could not complete reliably: browser crashes and host memory exhaustion
 also occurred outside gameplay. Physical iPhone Safari audio and performance
 remain unverified; this is a review limitation, not a passing Safari result.
 
-## Source snapshot and CH02 scope
+## Source snapshot and integration
 
-Based on GitHub main `5a043de663295a21207aa1a76287c72e08c022d8`.
-The current main uses the legacy Golden Train for CH02. Its active catalog,
-components and assets are unchanged by this CH05 branch. The earlier restoration
-PR #13 was merged externally before this rebase; no restoration commit or CH02
-changes are included here. CH04 PR #12 remains separate and unmerged.
+Updated from GitHub main `622c808` after PR #12 merged. The chapter catalog
+and common player retain CH02 RunawayTrain, CH03 TheChase, CH04 ForceCollision
+and CH05 FallingBridge. All scene types and render branches remain integrated;
+CH01 still uses LostDrone. Completion evidence checks preserve CH03 and CH04
+alongside the new CH05 predicate. Main's shared save service is unchanged.
 
 ## Validation
 
-- `npx tsc --noEmit -p tests/falling-bridge.tsconfig.json` and `npm run build` pass.
-  The scoped config checks application/server code and CH05 tests, excluding
-  the dormant CH02 `RunawayTrain.tsx` and unrelated test roots. Root `npm run lint`
-  still reports ten CH02 diagnostics caused by main removing `StoryScene.runawayTrain`.
-  The same ten diagnostics reproduce on a clean checkout of main `5a043de`.
-  They are left unchanged following the user's explicit CH02 scope restriction.
-- `node --import tsx --test tests/falling-bridge.test.ts tests/the-chase.test.ts tests/episode-zero.test.ts tests/lost-drone.test.ts tests/chronicle.test.ts tests/safari-auth.test.ts` (31 cases).
-- `node --import tsx --test --test-name-pattern="CH02 enters|40 missions|physical models" tests/story-mechanics.test.ts` (3 cases).
-- `node --import tsx --test tests/p0-security.test.ts` (6 cases; run separately
-  from browser suites because it resets emulator data).
-- `node --import tsx tests/falling-bridge-browser.test.ts` with the demo emulator
-  checks desktop 1366px and touch/reduced-motion 390px through all twelve scenes,
-  wrong controls, drag, timeout/retry, pause/hidden, denied-bookmark reload,
-  backend failure, lost completion response, 80 XP once, server reload and CH06.
+- Full `npm run lint` (root TypeScript) and `npm run build` pass. The temporary
+  scoped CH05 TypeScript config is removed; CH02 is included in full checking.
+- `node --import tsx --test --test-concurrency=1 tests/episode-zero.test.ts tests/lost-drone.test.ts tests/runaway-train.test.ts tests/the-chase.test.ts tests/force-collision.test.ts tests/falling-bridge.test.ts tests/story-mechanics.test.ts tests/chronicle.test.ts tests/chronicle-progress.test.ts tests/safari-auth.test.ts` passes all 50 cases.
+- Old VM save harnesses now provide controlled timers, explicitly flush deferred
+  bookmarks, retain denied-write retries, preserve locked states offline, and
+  require server acknowledgement before completion/XP. CH02 retains 60 XP once,
+  reload/unlock and quota-recovery assertions; production save code is unchanged.
+- Browser suites for CH02, CH03, CH04 and CH05 run sequentially against the demo
+  emulator at desktop 1366px and touch/reduced-motion 390px. CH04 entry asserts
+  the actual CH05 FallingBridge dialog and first beat.
+- CH05 checks all twelve scenes, wrong controls, desktop drag, timeout/retry,
+  pause/hidden, denied-bookmark reload, failed/lost backend response, 80 XP once,
+  server reload, CH06 entry, and local audio decode/playback.
 - Set `BRIDGE_WEBKIT=1` to attempt iPhone-profile WebKit gameplay (muted on
   Windows, with a same-origin proxy to the real emulator). This attempted run
   remains unverified due to native browser crashes and insufficient host memory.
@@ -129,5 +128,5 @@ The browser harness never bundles production Firebase configuration.
 
 Known limitations: the existing large-bundle warning remains. The shared save
 service is unchanged; the new browser suite exercises its real transport and
-completion transaction. Full repository TypeScript and physical iPhone Safari
-verification remain incomplete for the reasons recorded above.
+completion transaction. Physical iPhone Safari verification remains incomplete for the reasons
+recorded above.

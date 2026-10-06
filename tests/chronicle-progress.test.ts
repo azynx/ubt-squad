@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { build } from 'esbuild';
 import { createContext, runInContext } from 'node:vm';
-test('Chronicle progress retains denied bookmarks, fails closed on reads, and isolates account changes', async () => {
+import { CHRONICLE_COURSE } from '../src/data/story/chronicle/courseDefinition';
+test('Chronicle progress retains denied bookmarks, preserves locked states during offline reads, and isolates account changes', async () => {
   const result = await build({ entryPoints: ['src/services/storyProgressService.ts'], bundle: true, write: false, format: 'cjs', platform: 'node', plugins: [{ name: 'story-test-transport', setup(builder) {
     builder.onResolve({ filter: /^firebase\/firestore$/ }, () => ({ path: 'sdk', namespace: 'story-test' }));
     builder.onResolve({ filter: /^\.\.\/lib\/firebase$/ }, () => ({ path: 'firebase', namespace: 'story-test' }));
@@ -12,27 +13,35 @@ test('Chronicle progress retains denied bookmarks, fails closed on reads, and is
       export const doc=(_db,c,id)=>c+'/'+id;
       export const getDoc=async key=>{if(globalThis.failRead)throw Error('unavailable');return {exists:()=>!!globalThis.records[key],data:()=>JSON.parse(JSON.stringify(globalThis.records[key]))};};
       export const setDoc=async(key,value)=>{globalThis.records[key]=JSON.parse(JSON.stringify(value));};
-      export const updateDoc=async(key,fields)=>{if(globalThis.failWrite)throw Error('permission-denied'); globalThis.fields=fields; for(const [path,value] of Object.entries(fields)){const keys=path.split('.');let record=globalThis.records[key];for(const part of keys.slice(0,-1))record=record[part]??=( {} );record[keys.at(-1)]=value;}};
+      export const updateDoc=async(key,fields)=>{if(globalThis.failWrite)throw Error('permission-denied'); if(!globalThis.records[key])throw Object.assign(Error('not-found'),{code:'not-found'}); globalThis.fields=fields; for(const [path,value] of Object.entries(fields)){const keys=path.split('.');let record=globalThis.records[key];for(const part of keys.slice(0,-1))record=record[part]??=( {} );record[keys.at(-1)]=value;}};
     ` }));
   } }] });
   const storage = new Map<string, string>();
-  const sandbox: any = createContext({ module: { exports: {} }, console, Date, records: {}, auth: { currentUser: { uid: 'first' }, authStateReady: async () => {} }, localStorage: { getItem: (key: string) => storage.get(key) || null, setItem: (key: string, value: string) => storage.set(key, value) } });
+  // Keep background retries deterministic; sync is exercised via explicit flushes.
+  const sandbox: any = createContext({ module: { exports: {} }, console, Date, setTimeout: () => 1, clearTimeout: () => {}, records: {}, auth: { currentUser: { uid: 'first' }, authStateReady: async () => {} }, localStorage: { getItem: (key: string) => storage.get(key) || null, setItem: (key: string, value: string) => storage.set(key, value) } });
   runInContext(result.outputFiles[0].text, sandbox);
   const service = sandbox.module.exports;
   await service.loadStoryProgress('history_chronicle');
+  sandbox.records['storyProgress/first_history_chronicle'] = service.createDefaultStoryProgress('first', 'history_chronicle');
   await service.saveSceneProgress('history_chronicle', 'chr_01_origin', 'chr_date', { choiceMemory: { trustedKai: 'check' }, sceneStates: { chr_date: { resolved: true, attempts: 2, mistakes: 1 } } });
+  await service.flushStoryBookmarks('history_chronicle');
   assert.equal(Object.keys(sandbox.fields).some(key => /totalXpEarned|completedChapterIds|status|score/.test(key)), false);
   assert.equal(sandbox.records['storyProgress/first_history_chronicle'].chapterStates.chr_01_origin.sceneStates.chr_date.mistakes, 1);
   sandbox.failWrite = true;
-  await assert.rejects(service.saveSceneProgress('history_chronicle', 'chr_01_origin', 'chr_cause'), /permission-denied/);
+  await service.saveSceneProgress('history_chronicle', 'chr_01_origin', 'chr_cause');
+  await service.flushStoryBookmarks('history_chronicle');
+  assert.equal(sandbox.records['storyProgress/first_history_chronicle'].chapterStates.chr_01_origin.lastSceneId, 'chr_date', 'denied sync does not overwrite server bookmark');
   const pending = await service.loadStoryProgress('history_chronicle');
   assert.equal(pending.chapterStates.chr_01_origin.lastSceneId, 'chr_cause', 'pending bookmark survives remote reload');
   assert.equal(pending.totalXpEarned, 0);
   sandbox.failRead = true;
-  await assert.rejects(service.loadStoryProgress('history_chronicle'), /unavailable/, 'read failures cannot unlock from cache');
+  const offline = await service.loadStoryProgress('history_chronicle');
+  assert.equal(offline.totalXpEarned, 0);
+  assert.equal(offline.chapterStates[CHRONICLE_COURSE.seasons[0].chapters[1].id].status, 'locked');
   sandbox.failRead = false;
   sandbox.failWrite = false;
   await service.saveSceneProgress('history_chronicle', 'chr_01_origin', 'chr_cause');
+  await service.flushStoryBookmarks('history_chronicle');
   service.markStoryCompletionPending('history_chronicle', 'chr_01_origin');
   assert.equal(service.hasPendingStoryCompletion('history_chronicle', 'chr_01_origin'), true);
   await assert.rejects(service.completeChapter({ courseId: 'history_chronicle', chapterId: 'chr_01_origin' }), /account changed/);
