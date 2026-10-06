@@ -21,20 +21,25 @@ export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
  * Falls back gracefully: IndexedDB -> localStorage -> inMemory.
  */
 function initResilientAuth() {
-  if (getApps().length > 0) {
-    try {
-      return getAuth(getApp());
-    } catch {
-      // Continue to initializeAuth
-    }
-  }
   try {
     return initializeAuth(app, {
       persistence: [indexedDBLocalPersistence, browserLocalPersistence, inMemoryPersistence]
     });
-  } catch (err) {
+  } catch (err: any) {
+    const code = err?.code;
+    if (code === 'auth/already-initialized' || err?.message?.includes('already-initialized')) {
+      return getAuth(app);
+    }
     console.warn('[auth:persistence] initializeAuth fallback to getAuth:', err);
-    return getAuth(app);
+    try {
+      return getAuth(app);
+    } catch (fallbackErr) {
+      console.error('[auth:persistence] initializeAuth fallback failed:', fallbackErr);
+      throw new AuthStageError('persistence', 'Браузер жадына қосылу мүмкін болмады (persistence error)', {
+        code: (fallbackErr as any)?.code || 'auth/web-storage-unsupported',
+        originalError: fallbackErr
+      });
+    }
   }
 }
 
@@ -65,6 +70,153 @@ export class AuthStageError extends Error {
     this.originalError = options?.originalError;
     this.isAuthAccountCreated = options?.isAuthAccountCreated ?? false;
   }
+}
+
+export interface FriendlyAuthResult {
+  message: string;
+  stage: AuthStage;
+  code: string;
+  isAuthAccountCreated: boolean;
+}
+
+export function getFriendlyAuthErrorMessage(err: unknown): FriendlyAuthResult {
+  let stage: AuthStage = 'firebase';
+  let isAuthAccountCreated = false;
+  let code = '';
+  let rawMsg = '';
+
+  if (err instanceof AuthStageError) {
+    stage = err.stage;
+    isAuthAccountCreated = err.isAuthAccountCreated;
+    code = err.code || '';
+    rawMsg = err.message;
+  } else if (err && typeof err === 'object') {
+    code = (err as any).code || '';
+    rawMsg = (err as any).message || String(err);
+  } else {
+    rawMsg = String(err);
+  }
+
+  const lowerMsg = (rawMsg + ' ' + code).toLowerCase();
+
+  if (
+    code === 'auth/invalid-credential' ||
+    code === 'auth/wrong-password' ||
+    code === 'auth/user-not-found' ||
+    lowerMsg.includes('invalid-credential') ||
+    lowerMsg.includes('wrong-password') ||
+    lowerMsg.includes('user-not-found')
+  ) {
+    return {
+      stage: 'firebase',
+      code: code || 'auth/invalid-credential',
+      isAuthAccountCreated: false,
+      message: 'Email немесе құпиясөз қате. Қайта тексеріп көріңіз.'
+    };
+  }
+
+  if (code === 'auth/email-already-in-use' || lowerMsg.includes('email-already-in-use')) {
+    return {
+      stage: 'firebase',
+      code: 'auth/email-already-in-use',
+      isAuthAccountCreated: false,
+      message: 'Бұл email бұрыннан тіркелген. Кіру бөлімін пайдаланыңыз.'
+    };
+  }
+
+  if (code === 'auth/network-request-failed' || lowerMsg.includes('network-request-failed')) {
+    return {
+      stage: 'firebase',
+      code: 'auth/network-request-failed',
+      isAuthAccountCreated,
+      message: 'Интернет байланысы нашар немесе желі қатесі орын алды ([auth:firebase]). Желіні тексеріп, қайталаңыз.'
+    };
+  }
+
+  if (code === 'auth/too-many-requests' || lowerMsg.includes('too-many-requests')) {
+    return {
+      stage: 'firebase',
+      code: 'auth/too-many-requests',
+      isAuthAccountCreated,
+      message: 'Тым көп сәтсіз әрекет жасалды ([auth:firebase]). Қауіпсіздік үшін уақытша бұғатталды. Біраздан соң қайталаңыз немесе құпиясөзді қалпына келтіріңіз.'
+    };
+  }
+
+  if (code === 'auth/operation-not-allowed' || lowerMsg.includes('operation-not-allowed')) {
+    return {
+      stage: 'firebase',
+      code: 'auth/operation-not-allowed',
+      isAuthAccountCreated,
+      message: 'Email/құпиясөзбен кіру әдісі Firebase жүйесінде қосылмаған ([auth:firebase]).'
+    };
+  }
+
+  if (
+    code === 'auth/web-storage-unsupported' ||
+    lowerMsg.includes('web-storage-unsupported') ||
+    lowerMsg.includes('storage-unsupported')
+  ) {
+    return {
+      stage: 'persistence',
+      code: 'auth/web-storage-unsupported',
+      isAuthAccountCreated,
+      message: 'Safari құпиялылық режимі немесе браузер жады шектеулі ([auth:persistence]). Safari баптауларынан Cookie рұқсат етіңіз.'
+    };
+  }
+
+  if (code === 'auth/weak-password' || lowerMsg.includes('weak-password')) {
+    return {
+      stage: 'firebase',
+      code: 'auth/weak-password',
+      isAuthAccountCreated: false,
+      message: 'Құпиясөз тым қарапайым (кем дегенде 6 таңба қажет).'
+    };
+  }
+
+  if (code === 'auth/invalid-email' || lowerMsg.includes('invalid-email')) {
+    return {
+      stage: 'firebase',
+      code: 'auth/invalid-email',
+      isAuthAccountCreated: false,
+      message: 'Email форматы қате. Мысалы: student@squad.kz'
+    };
+  }
+
+  if (stage === 'profile') {
+    return {
+      stage: 'profile',
+      code: code || 'profile/setup-failed',
+      isAuthAccountCreated: true,
+      message: isAuthAccountCreated
+        ? 'AUTH ACCOUNT CREATED: Аккаунт сәтті жасалды! Бірақ профильді дерекқорға баптау сәтсіз аяқталды [auth:profile]. Төмендегі «Қайта баптау» түймесін басыңыз.'
+        : 'Профиль баптауы сәтсіз аяқталды [auth:profile]. Қайта байқап көріңіз.'
+    };
+  }
+
+  if (stage === 'group') {
+    return {
+      stage: 'group',
+      code: code || 'group/join-failed',
+      isAuthAccountCreated: true,
+      message: 'Сквадқа қосылу кезінде ескерту орын алды [auth:group], бірақ аккаунтыңыз сәтті дайын.'
+    };
+  }
+
+  if (stage === 'persistence') {
+    return {
+      stage: 'persistence',
+      code: code || 'auth/persistence-failed',
+      isAuthAccountCreated,
+      message: 'Браузер жадына сақтау сәтсіз аяқталды [auth:persistence].'
+    };
+  }
+
+  return {
+    stage,
+    code,
+    isAuthAccountCreated,
+    message: rawMsg || 'Белгісіз қате орын алды.'
+  };
 }
 
 export enum OperationType {

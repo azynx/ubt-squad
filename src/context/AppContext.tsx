@@ -36,11 +36,12 @@ import {
   isFirestoreQuotaExceeded,
   setFirestoreQuotaExceeded,
   AuthStage,
-  AuthStageError
+  AuthStageError,
+  getFriendlyAuthErrorMessage
 } from '../lib/firebase';
 
 export function normalizeEmail(email: string): string {
-  return email.trim().toLowerCase();
+  return email ? email.trim().toLowerCase() : '';
 }
 import {
   Question,
@@ -81,6 +82,8 @@ interface AppContextType {
   authLoading: boolean;
   currentUser: SquadMember;
   isAuthenticated: boolean;
+  profileSetupError: string | null;
+  isProfileSetupFailed: boolean;
 
   // Group state
   currentGroup: SquadGroup;
@@ -211,6 +214,8 @@ const DEFAULT_MISSION: DailyMission = {
 export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
+  const [profileSetupError, setProfileSetupError] = useState<string | null>(null);
+  const inFlightProfileSyncRef = React.useRef<Map<string, Promise<SquadMember & { currentGroupId?: string }>>>(new Map());
 
   // User and Group state
   const [currentUser, setCurrentUser] = useState<SquadMember>(DEFAULT_USER);
@@ -255,16 +260,16 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   }, []);
 
   // Idempotent user profile synchronization & restoration
-  const syncUserProfile = async (
+  const executeProfileSync = async (
     user: FirebaseUser,
     initialRegistrationData?: {
       name?: string;
       avatar?: string;
       preferredInviteCode?: string;
     }
-  ): Promise<SquadMember> => {
+  ): Promise<SquadMember & { currentGroupId?: string }> => {
     const userDocRef = doc(db, 'users', user.uid);
-    const userEmail = (user.email || '').toLowerCase().trim();
+    const userEmail = normalizeEmail(user.email || '');
     const isFounder = userEmail === 'dalelhanali517@gmail.com' && !!user.emailVerified;
 
     let userDocSnap = null;
@@ -276,7 +281,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
     if (userDocSnap && userDocSnap.exists()) {
       const data = userDocSnap.data();
-      const userProfile: SquadMember = {
+      const userProfile: SquadMember & { currentGroupId?: string } = {
         id: user.uid,
         name: data.displayName || data.name || user.displayName || 'Сквад мүшесі',
         avatar: data.avatar || '🐺',
@@ -335,6 +340,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         });
       }
 
+      setProfileSetupError(null);
       return userProfile;
     }
 
@@ -377,6 +383,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       const recheck = await getDoc(userDocRef).catch(() => null);
       if (recheck && recheck.exists()) {
         const d = recheck.data();
+        setProfileSetupError(null);
         return {
           ...initialProfile,
           name: d.displayName || d.name || initialProfile.name,
@@ -388,7 +395,27 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       throw setErr;
     }
 
+    setProfileSetupError(null);
     return initialProfile;
+  };
+
+  const syncUserProfile = async (
+    user: FirebaseUser,
+    initialRegistrationData?: {
+      name?: string;
+      avatar?: string;
+      preferredInviteCode?: string;
+    }
+  ): Promise<SquadMember & { currentGroupId?: string }> => {
+    const existingPromise = inFlightProfileSyncRef.current.get(user.uid);
+    if (existingPromise && !initialRegistrationData) {
+      return existingPromise;
+    }
+    const syncPromise = executeProfileSync(user, initialRegistrationData).finally(() => {
+      inFlightProfileSyncRef.current.delete(user.uid);
+    });
+    inFlightProfileSyncRef.current.set(user.uid, syncPromise);
+    return syncPromise;
   };
 
   // 1. Firebase Auth listener & initial profile
@@ -400,6 +427,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
           // [auth:profile] Idempotent profile setup & restoration
           const userProfile = await syncUserProfile(user);
           setCurrentUser(userProfile);
+          setProfileSetupError(null);
 
           // [auth:group] Ensure membership in default squad safely
           try {
@@ -465,14 +493,25 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
             }
           } catch (e) {}
 
-        } catch (err) {
+        } catch (err: any) {
           console.error('[auth:profile] Error fetching/syncing user profile:', err);
+          const friendly = getFriendlyAuthErrorMessage(
+            err instanceof AuthStageError
+              ? err
+              : new AuthStageError('profile', err?.message || 'Profile sync error', {
+                  code: err?.code || 'profile/setup-failed',
+                  originalError: err,
+                  isAuthAccountCreated: true
+                })
+          );
+          setProfileSetupError(friendly.message);
         }
       } else {
         try {
           if (typeof localStorage !== 'undefined') localStorage.removeItem('ubt_telegram_user');
         } catch {}
         setCurrentUser(DEFAULT_USER);
+        setProfileSetupError(null);
       }
       setAuthLoading(false);
     });
@@ -764,6 +803,13 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const loginWithEmail = async (email: string, pass: string) => {
     const cleanEmail = normalizeEmail(email);
     // Never trim or mutate password
+    if (!cleanEmail || !pass) {
+      throw new AuthStageError('firebase', 'Email мен құпиясөзді толық енгізіңіз', {
+        code: 'auth/invalid-credential',
+        isAuthAccountCreated: false
+      });
+    }
+
     try {
       await signInWithEmailAndPassword(auth, cleanEmail, pass);
     } catch (firebaseErr: any) {
@@ -786,6 +832,20 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     inviteCode?: string
   ) => {
     const cleanEmail = normalizeEmail(email);
+    // Never trim or mutate password
+    if (!cleanEmail || !pass) {
+      throw new AuthStageError('firebase', 'Email мен құпиясөзді толық енгізіңіз', {
+        code: 'auth/invalid-credential',
+        isAuthAccountCreated: false
+      });
+    }
+    if (pass.length < 6) {
+      throw new AuthStageError('firebase', 'Құпиясөз кемінде 6 таңбадан тұруы керек', {
+        code: 'auth/weak-password',
+        isAuthAccountCreated: false
+      });
+    }
+
     let cred: any;
 
     // Stage 1: [auth:firebase]
@@ -804,6 +864,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     const user = cred.user;
 
     // Stage 2: [auth:profile]
+    // Registration must distinguish AUTH ACCOUNT CREATED vs PROFILE SETUP FAILED
     let userProfile: SquadMember;
     try {
       userProfile = await syncUserProfile(user, {
@@ -812,11 +873,20 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         preferredInviteCode: inviteCode?.trim()
       });
       setCurrentUser(userProfile);
+      setProfileSetupError(null);
     } catch (profileErr: any) {
       console.error('[auth:profile] Profile setup failed after auth account creation:', profileErr);
+      const friendly = getFriendlyAuthErrorMessage(
+        new AuthStageError('profile', profileErr?.message || 'Profile setup failed', {
+          code: profileErr?.code || 'profile/setup-failed',
+          originalError: profileErr,
+          isAuthAccountCreated: true
+        })
+      );
+      setProfileSetupError(friendly.message);
       throw new AuthStageError(
         'profile',
-        'Аккаунт сәтті жасалды, бірақ профильді баптау сәтсіз аяқталды. Төмендегі түйме арқылы қайта көріңіз.',
+        'AUTH ACCOUNT CREATED: Аккаунт сәтті жасалды! Бірақ профильді дерекқорға баптау сәтсіз аяқталды [auth:profile]. Төмендегі «Қайта баптау» түймесін басыңыз.',
         {
           code: profileErr?.code || 'profile/setup-failed',
           originalError: profileErr,
@@ -853,6 +923,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     try {
       const userProfile = await syncUserProfile(user);
       setCurrentUser(userProfile);
+      setProfileSetupError(null);
       try {
         await writeMembership(DEFAULT_GROUP.id, user.uid, 'member', DEFAULT_GROUP.inviteCode);
       } catch (groupErr) {
@@ -861,9 +932,17 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       addXpNotification(50, 'Профиль сәтті бапталды!');
     } catch (profileErr: any) {
       console.error('[auth:profile] Retry profile setup failed:', profileErr);
+      const friendly = getFriendlyAuthErrorMessage(
+        new AuthStageError('profile', profileErr?.message || 'Retry failed', {
+          code: profileErr?.code || 'profile/setup-failed',
+          originalError: profileErr,
+          isAuthAccountCreated: true
+        })
+      );
+      setProfileSetupError(friendly.message);
       throw new AuthStageError(
         'profile',
-        'Профильді сақтау қайта сәтсіз аяқталды. Байланысты тексеріңіз.',
+        friendly.message,
         {
           code: profileErr?.code || 'profile/setup-failed',
           originalError: profileErr,
@@ -1442,7 +1521,9 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         firebaseUser,
         authLoading,
         currentUser,
-        isAuthenticated: !!firebaseUser,
+        isAuthenticated: !!firebaseUser && !profileSetupError && currentUser.id === firebaseUser.uid && currentUser.id !== 'u1',
+        profileSetupError,
+        isProfileSetupFailed: !!profileSetupError,
         currentGroup,
         group: currentGroup,
         myGroups,

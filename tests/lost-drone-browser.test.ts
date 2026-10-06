@@ -50,7 +50,7 @@ const app = express(); app.use(express.json());
 assert.equal(browserBuild.outputFiles.find(f => f.path.endsWith('.js'))!.text.includes('grand-runway'), false, 'production Firebase must not be bundled in the test harness');
 app.get('/', (_req, res) => res.type('html').send('<!doctype html><html lang="kk"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><body style="margin:0;background:#050d18;color:white"><div id="root"></div><script src="/story-harness.js"></script></body></html>'));
 app.get('/story-harness.js', (_req, res) => res.type('js').send(browserBuild.outputFiles.find(f => f.path.endsWith('.js'))!.text));
-app.get('/style.css', (_req, res) => res.type('css').send(readFileSync('dist/assets/' + readdirSync('dist/assets').find(file => /^index-.*\.css$/.test(file)), 'utf8') + readFileSync('src/components/story/story.css', 'utf8') + readFileSync('src/components/story/goldenTrain.css', 'utf8') + readFileSync('src/components/story/episodeZero.css', 'utf8') + readFileSync('src/components/story/lostDrone.css', 'utf8') + readFileSync('src/components/story/runawayTrain.css', 'utf8')));
+app.get('/style.css', (_req, res) => res.type('css').send(readFileSync('dist/assets/' + readdirSync('dist/assets').find(file => /^index-.*\.css$/.test(file)), 'utf8') + readFileSync('src/components/story/story.css', 'utf8') + readFileSync('src/components/story/goldenTrain.css', 'utf8') + readFileSync('src/components/story/episodeZero.css', 'utf8') + readFileSync('src/components/story/lostDrone.css', 'utf8')));
 app.use('/story', express.static('public/story'));
 let failCompletion = false;
 let loseCompletionResponse = false;
@@ -103,7 +103,7 @@ try {
   await page.screenshot({path:artifacts+`/complete-${width}.png`});
   assert.equal(await page.locator('.ld-environment img').evaluate((im:any)=>im.naturalWidth>0),true);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-  await click('CH02 · RUNAWAY TRAIN →');await page.locator('[data-train-beat=route]').waitFor();await page.evaluate(()=>localStorage.clear());await page.reload();const again=await progress(course);assert.ok(again.completedChapterIds.includes('ch_01_motion'));assert.equal(again.totalXpEarned,80);
+  await click('CH02 · RUNAWAY TRAIN →');await page.locator('.story-golden').waitFor();await page.evaluate(()=>localStorage.clear());await page.reload();const again=await progress(course);assert.ok(again.completedChapterIds.includes('ch_01_motion'));assert.equal(again.totalXpEarned,80);
   console.log(`PASS CH01 ${width}: all 12 scenes, local reload, completion API, server reload, CH02 unlock, image loading`);
  }
  for(const name of ['nexus-city-route','nexus-transit-platform','lost-sector','drone-recovery-closeup'])for(const suffix of ['-768.webp','-1280.webp','-1672.webp','.jpg'])assert.equal((await fetch('http://127.0.0.1:4183/story/project-zero/ch01/'+name+suffix)).status,200);
