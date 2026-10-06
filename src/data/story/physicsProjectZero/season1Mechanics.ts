@@ -2,6 +2,7 @@ import { StorySeason, StoryChapter } from '../../../types/story';
 import { PROLOGUE_CHAPTER } from './chapters/prologue';
 import { LOST_DRONE_CHAPTER } from './chapters/lostDrone';
 import { THE_CHASE_CHAPTER } from './chapters/theChase';
+import { FALLING_BRIDGE_CHAPTER } from './chapters/fallingBridge';
 import { MECHANICS_PLAYABLE_CHAPTERS } from './mechanicsMissions';
 
 // Ghost Trial and Final Boss remain reserved map nodes; no playable scenes.
@@ -49,7 +50,7 @@ export const SEASON_1_MECHANICS: StorySeason = {
   subjectName: 'Физика',
   chapters: [
     PROLOGUE_CHAPTER,
-    ...MECHANICS_PLAYABLE_CHAPTERS.map(chapter => chapter.id === 'ch_01_motion' ? LOST_DRONE_CHAPTER : chapter.id === 'ch_03_acceleration' ? THE_CHASE_CHAPTER : chapter),
+    ...MECHANICS_PLAYABLE_CHAPTERS.map(chapter => chapter.id === 'ch_01_motion' ? LOST_DRONE_CHAPTER : chapter.id === 'ch_03_acceleration' ? THE_CHASE_CHAPTER : chapter.id === 'ch_05_forces' ? FALLING_BRIDGE_CHAPTER : chapter),
     ...UPCOMING_CHAPTERS
   ]
 };
