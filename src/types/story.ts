@@ -1,3 +1,4 @@
+import type { ForceBeat } from '../utils/forceCollision';
 import type { EpisodeZeroBeat } from '../utils/episodeZero';
 import type { LostDroneBeat } from '../utils/lostDrone';
 import type { RunawayBeat } from '../utils/runawayTrain';
@@ -109,6 +110,7 @@ export interface StoryQuestion {
 }
 
 export interface StoryScene {
+  forceCollision?: ForceBeat;
   theChase?: ChaseBeat;
   runawayTrain?: RunawayBeat;
   lostDrone?: LostDroneBeat;

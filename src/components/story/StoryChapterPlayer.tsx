@@ -1,3 +1,5 @@
+import { ForceCollision } from './ForceCollision';
+import { forceSolved } from '../../utils/forceCollision';
 import { EpisodeZero } from './EpisodeZero';
 import { LostDrone } from './LostDrone';
 import { RunawayTrain } from './RunawayTrain';
@@ -62,7 +64,7 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
   const values = { ...scene.simulation?.values, ...state.values };
   // An energy transfer slider changes both forms together in the ideal closed model.
   if (values.conserve) values.v = Math.sqrt(Math.max(0, 20 * ((values.initialHeight || 10) - (values.h || 0))));
-  const proofScenes = chapter.scenes.filter(s => s.proof || s.question || s.chronicle || (s.episodeZero && s.episodeZero !== 'zero') || (s.lostDrone && !['signal', 'recording', 'complete'].includes(s.lostDrone)) || s.runawayTrain || s.theChase);
+  const proofScenes = chapter.scenes.filter(s => s.proof || s.question || s.chronicle || (s.episodeZero && s.episodeZero !== 'zero') || (s.lostDrone && !['signal', 'recording', 'complete'].includes(s.lostDrone)) || s.runawayTrain || s.theChase || s.forceCollision);
   const proofs = proofScenes.length;
   const solved = proofScenes.filter(s => journal[s.id]?.resolved).length;
   const mistakes = proofScenes.reduce((sum, s) => sum + (journal[s.id]?.mistakes || 0), 0);
@@ -102,7 +104,7 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
   useEffect(() => {
     setFeedback(null); setHint(false); setChoiceReaction(null); started.current = performance.now();
     if (isChronicle) playerRef.current?.scrollTo({ top: 0 });
-    if (!scene.theChase && !muted && !paused) startStoryAmbient(isChronicle ? 'steppe' : scene.world || scene.simulation?.world || 'academy');
+    if (!scene.theChase && !scene.forceCollision && !muted && !paused) startStoryAmbient(isChronicle ? 'steppe' : scene.world || scene.simulation?.world || 'academy');
     else stopStoryAmbient();
     return stopStoryAmbient;
   }, [scene.id, muted, paused]);
@@ -110,7 +112,7 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
     if (completion) return;
     void save();
   }, [scene.id, journal, memory, completion]);
-  const gesture = () => { unlockStoryAudio(); if (!scene.theChase && !muted && !paused) startStoryAmbient(isChronicle ? 'steppe' : scene.world || 'academy'); };
+  const gesture = () => { unlockStoryAudio(); if (!scene.theChase && !scene.forceCollision && !muted && !paused) startStoryAmbient(isChronicle ? 'steppe' : scene.world || 'academy'); };
   const advance = async (target?: string) => {
     if (navigationBusy.current) return;
     navigationBusy.current = true;
@@ -141,7 +143,7 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
   };
   const finish = async () => {
     if (finishing || completion) return;
-    const missing = proofScenes.find(s => s.theChase ? !chaseSolved(s.theChase, journalRef.current[s.id] || {}) : !journalRef.current[s.id]?.resolved);
+    const missing = proofScenes.find(s => s.forceCollision ? !forceSolved(s.forceCollision, journalRef.current[s.id] || {}) : s.theChase ? !chaseSolved(s.theChase, journalRef.current[s.id] || {}) : !journalRef.current[s.id]?.resolved);
     if (missing) { setIndex(chapter.scenes.indexOf(missing)); setSaveError('Алдымен қалған дәлелді тексер. Қате үшін өмір жоғалтпайсың.'); return; }
     setFinishing(true);
     try { markStoryCompletionPending(courseId, chapter.id); }
@@ -157,6 +159,15 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
   const exit = async () => { await save(); stopStoryAmbient(); onExitToMap(); };
   const showContinue = !scene.proof && !scene.question && !scene.choices?.length && !isResult;
   const resolved = !!state.resolved;
+  if (scene.forceCollision) return createPortal(<div className="story-player" role="dialog" aria-modal="true" aria-label="PROJECT ZERO · CH04 FORCE COLLISION">
+    <ForceCollision key={scene.id} scene={scene} state={state} index={index} paused={paused} muted={muted} finishing={finishing} completion={completion} saveError={saveError}
+      onPatch={update} onGesture={gesture} onContinue={() => void advance(scene.nextSceneId)} onFinish={() => void finish()}
+      onRetrySave={() => void (hasPendingStoryCompletion(courseId, chapter.id) ? finish() : save())}
+      onPause={() => setPaused(value => !value)} onAudio={() => { gesture(); setStoryAudioMuted(!muted); setMuted(!muted); }}
+      onExit={() => { if (completion) onExitToMap(); else void exit(); }}
+      onNext={completion && nextChapter?.isPlayable && onStartNextChapter ? () => { stopStoryAmbient(); onStartNextChapter(nextChapter); } : undefined}
+      onAttempt={(answer, correct, expected) => { void recordStoryQuestionAttempt({ chapterId: chapter.id, questionId: scene.id, topicId: chapter.topicId, skillIds: mission?.skillIds, selectedOptionId: answer, correctOptionId: expected, isCorrect: correct, attemptNumber: (state.attempts || 0) + 1, responseTimeMs: performance.now() - started.current }); }}/>
+  </div>, document.body);
   if (scene.theChase) return createPortal(<div className="story-player" role="dialog" aria-modal="true" aria-label="PROJECT ZERO · CH03 THE CHASE">
     <TheChase key={scene.id} scene={scene} state={state} index={index} paused={paused} muted={muted} finishing={finishing} completion={completion} saveError={saveError}
       onPatch={update} onGesture={gesture} onContinue={() => void advance(scene.nextSceneId)} onFinish={() => void finish()}

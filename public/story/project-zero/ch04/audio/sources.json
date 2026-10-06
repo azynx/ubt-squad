@@ -1,0 +1,34 @@
+{
+  "assets": [
+    {
+      "file": "metal.mp3",
+      "provider": "Mixkit",
+      "assetId": 2858,
+      "title": "Gear metallic lock sound",
+      "source": "https://mixkit.co/free-sound-effects/metal/",
+      "download": "https://assets.mixkit.co/active_storage/sfx/2858/2858.wav",
+      "license": "Mixkit Sound Effects Free License",
+      "licenseUrl": "https://mixkit.co/license/modal/sfxFree/",
+      "verifiedOn": "2026-10-06",
+      "modifications": "WAV converted to MP3; no other modifications",
+      "sourceSha256": "8255e8de6596d6ca3d243df7c7817c341dc31de8c398a4b2ad04d224c9586246",
+      "sha256": "618a876640a53ae735ba2974ffb92948f1cf558a3a1f65076d73026904ec06a3"
+    },
+    {
+      "file": "structure.mp3",
+      "provider": "Mixkit",
+      "assetId": 2958,
+      "title": "Collapsing structure",
+      "source": "https://mixkit.co/free-sound-effects/metal/",
+      "download": "https://assets.mixkit.co/active_storage/sfx/2958/2958.wav",
+      "license": "Mixkit Sound Effects Free License",
+      "licenseUrl": "https://mixkit.co/license/modal/sfxFree/",
+      "verifiedOn": "2026-10-06",
+      "modifications": "WAV converted to MP3; no other modifications",
+      "sourceSha256": "8166309ca94ddd7dbb1f1df29eb42a424b94915b578c1408566447f9897a372a",
+      "sha256": "3b5bd961f5eb980eeb9327101a863029d6a07e8aa1df6db1261fd21b81914756"
+    }
+  ],
+  "reusedManifest": "../../ch03/audio/sources.json",
+  "restrictions": "Embedded game use only. Do not redistribute standalone stock or source-file packs."
+}

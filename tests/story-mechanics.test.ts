@@ -23,22 +23,24 @@ test('CH02 enters Runaway Train; legacy constant-speed telemetry remains physica
   assert.equal(trainTelemetry(8).remaining, 20);
 });
 
-test('40 missions retain core mechanics and valid transitions; only CH00–07 are playable', () => {
+test('41 missions retain core mechanics and valid transitions; only CH00–07 are playable', () => {
   const chapters = SEASON_1_MECHANICS.chapters;
   assert.equal(chapters.length, 10);
   assert.equal(chapters.filter(ch => ch.isPlayable).length, 8);
-  assert.equal(chapters.reduce((sum, ch) => sum + (ch.missions?.length || 0), 0), 40);
+  assert.equal(chapters.reduce((sum, ch) => sum + (ch.missions?.length || 0), 0), 41);
   const skills = new Set(chapters.flatMap(ch => ch.missions?.flatMap(m => m.skillIds) || []));
   // The new chase concentrates on acceleration. Preserve the earlier free-fall
   // mission in the legacy catalog without claiming it is taught by this sequence.
   const legacyCh03 = MECHANICS_PLAYABLE_CHAPTERS.find(ch => ch.id === 'ch_03_acceleration')!;
   for (const skill of ['free_fall', 'horizontal_projectile']) assert.ok(legacyCh03.missions?.some(m => m.skillIds.includes(skill)));
-  for (const skill of ['material_point', 'reference_frame', 'trajectory', 'path', 'displacement', 'scalar_vector', 'average_speed', 'speed', 'arrival_time', 'motion_prediction', 'acceleration_calculation', 'accelerated_displacement', 'newton_first', 'newton_second', 'newton_third', 'centripetal_force', 'gravitation', 'normal', 'weightlessness', 'tension', 'hooke', 'static_friction', 'torque', 'center_of_mass', 'pascal', 'archimedes', 'mechanical_work', 'power', 'potential_energy', 'kinetic_energy', 'energy_conservation', 'efficiency', 'flow_continuity', 'bernoulli', 'momentum_conservation', 'force_impulse', 'elastic_collision', 'recoil']) assert.ok(skills.has(skill), skill);
+  const legacyCh04 = MECHANICS_PLAYABLE_CHAPTERS.find(ch => ch.id === 'ch_04_newton')!;
+  for (const skill of ['centripetal_force','gravitation']) assert.ok(legacyCh04.missions?.some(m => m.skillIds.includes(skill)));
+  for (const skill of ['material_point', 'reference_frame', 'trajectory', 'path', 'displacement', 'scalar_vector', 'average_speed', 'speed', 'arrival_time', 'motion_prediction', 'acceleration_calculation', 'accelerated_displacement', 'newton_first', 'newton_second', 'newton_third', 'normal', 'weightlessness', 'tension', 'hooke', 'static_friction', 'torque', 'center_of_mass', 'pascal', 'archimedes', 'mechanical_work', 'power', 'potential_energy', 'kinetic_energy', 'energy_conservation', 'efficiency', 'flow_continuity', 'bernoulli', 'momentum_conservation', 'force_impulse', 'elastic_collision', 'recoil']) assert.ok(skills.has(skill), skill);
   for (const chapter of chapters.filter(ch => ch.isPlayable)) {
     const ids = chapter.scenes.map(s => s.id);
     assert.equal(new Set(ids).size, ids.length);
-    if (chapter.chapterNumber > 0 && chapter.id !== 'ch_03_acceleration') assert.equal(chapter.missions?.filter(m => m.checkpoint).length, 3);
-    if (chapter.id === 'ch_03_acceleration') assert.ok((chapter.missions?.filter(m => m.checkpoint).length || 0) >= 3);
+    if (chapter.chapterNumber > 0 && !['ch_03_acceleration','ch_04_newton'].includes(chapter.id)) assert.equal(chapter.missions?.filter(m => m.checkpoint).length, 3);
+    if (['ch_03_acceleration','ch_04_newton'].includes(chapter.id)) assert.ok((chapter.missions?.filter(m => m.checkpoint).length || 0) >= 3);
     assert.equal(chapter.scenes.at(-1)?.type, 'chapter_result');
     for (const scene of chapter.scenes) {
       if (scene.nextSceneId) assert.ok(ids.includes(scene.nextSceneId), scene.id);

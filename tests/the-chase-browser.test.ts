@@ -122,7 +122,7 @@ try {
   await page.getByRole('button',{name:'CH04 · FORCE COLLISION →',exact:true}).waitFor();
   const saved=await progress(course);assert.ok(saved.completedChapterIds.includes('ch_03_acceleration'));assert.equal(saved.chapterStates.ch_04_newton.status,'available');assert.equal(saved.totalXpEarned,210);
   const again=await completeStoryChapter(uid,{courseId:course,chapterId:'ch_03_acceleration'});assert.equal(again.xpAwarded,0);assert.equal(again.progress.totalXpEarned,210);
-  await page.screenshot({path:artifacts+`/complete-${width}.png`,fullPage:true});await click('CH04 · FORCE COLLISION →');await page.getByRole('dialog',{name:'SQUAD STORY',exact:true}).waitFor();
+  await page.screenshot({path:artifacts+`/complete-${width}.png`,fullPage:true});await click('CH04 · FORCE COLLISION →');await page.getByRole('dialog',{name:'PROJECT ZERO · CH04 FORCE COLLISION',exact:true}).waitFor();
   await page.evaluate(()=>localStorage.clear());await page.reload();const reloaded=await progress(course);assert.equal(reloaded.chapterStates.ch_03_acceleration.status,'completed');assert.equal(reloaded.totalXpEarned,210);
   console.log(`PASS CH03 ${width}: 12 scenes, wrong/retry, timed gate, pause/audio, reload, 70 XP once, CH04 entry`);
  }

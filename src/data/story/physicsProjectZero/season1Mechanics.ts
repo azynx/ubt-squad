@@ -1,3 +1,4 @@
+import { FORCE_COLLISION_CHAPTER } from './chapters/forceCollision';
 import { StorySeason, StoryChapter } from '../../../types/story';
 import { PROLOGUE_CHAPTER } from './chapters/prologue';
 import { LOST_DRONE_CHAPTER } from './chapters/lostDrone';
@@ -50,7 +51,7 @@ export const SEASON_1_MECHANICS: StorySeason = {
   subjectName: 'Физика',
   chapters: [
     PROLOGUE_CHAPTER,
-    ...MECHANICS_PLAYABLE_CHAPTERS.map(chapter => chapter.id === 'ch_01_motion' ? LOST_DRONE_CHAPTER : chapter.id === 'ch_02_velocity' ? RUNAWAY_TRAIN_CHAPTER : chapter.id === 'ch_03_acceleration' ? THE_CHASE_CHAPTER : chapter),
+    ...MECHANICS_PLAYABLE_CHAPTERS.map(chapter => chapter.id === 'ch_01_motion' ? LOST_DRONE_CHAPTER : chapter.id === 'ch_02_velocity' ? RUNAWAY_TRAIN_CHAPTER : chapter.id === 'ch_03_acceleration' ? THE_CHASE_CHAPTER : chapter.id === 'ch_04_newton' ? FORCE_COLLISION_CHAPTER : chapter),
     ...UPCOMING_CHAPTERS
   ]
 };
