@@ -1,4 +1,5 @@
 import { CHRONICLE_COURSE, CHRONICLE_ID } from '../data/story/chronicle/courseDefinition';
+import { ENGLISH_COURSE, ENGLISH_ID } from '../data/story/english/courseDefinition';
 import { apiFetch } from '../lib/apiFetch';
 import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 import { db, auth, isFirestoreQuotaExceeded, isQuotaExceededError, setFirestoreQuotaExceeded } from '../lib/firebase';
@@ -44,8 +45,8 @@ function getLocalProgressKey(userId: string, courseId: string) {
  */
 export function createDefaultStoryProgress(userId: string, courseId = DEFAULT_COURSE_ID): UserStoryProgress {
   const now = new Date().toISOString();
-  if (courseId === CHRONICLE_ID) {
-    const season = CHRONICLE_COURSE.seasons[0];
+  if (courseId === CHRONICLE_ID || courseId === ENGLISH_ID) {
+    const season = (courseId === ENGLISH_ID ? ENGLISH_COURSE : CHRONICLE_COURSE).seasons[0];
     return { userId, courseId, seasonId: season.id, currentChapterId: season.chapters[0].id, completedChapterIds: [], chapterStates: Object.fromEntries(season.chapters.map((ch, i) => [ch.id, { status: i ? 'locked' : 'available' }])), totalXpEarned: 0, startedAt: now, lastPlayedAt: now, soundEnabled: false };
   }
   return {
@@ -213,7 +214,7 @@ export async function saveSceneProgress(
   const uid = auth.currentUser?.uid || 'guest_user';
   try {
     const defaults = createDefaultStoryProgress(uid, courseId);
-    if (![DEFAULT_COURSE_ID, CHRONICLE_ID].includes(courseId) || !defaults.chapterStates[chapterId] || typeof sceneId !== 'string' || !sceneId) throw new Error('Invalid Story bookmark');
+    if (![DEFAULT_COURSE_ID, CHRONICLE_ID, ENGLISH_ID].includes(courseId) || !defaults.chapterStates[chapterId] || typeof sceneId !== 'string' || !sceneId) throw new Error('Invalid Story bookmark');
     // Whitelist UI fields: callers cannot place XP/status/unlock fields in outbox.
     const cleanPatch = removeUndefined({ sceneStates: patch.sceneStates, choiceMemory: patch.choiceMemory, lastCheckpointId: patch.lastCheckpointId });
     const pending = readOutbox(uid, courseId);

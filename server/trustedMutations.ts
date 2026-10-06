@@ -1,5 +1,7 @@
 import type { UserStoryProgress } from '../src/types/story';
 import { CHRONICLE_COURSE, CHRONICLE_ID } from '../src/data/story/chronicle/courseDefinition';
+import { ENGLISH_COURSE, ENGLISH_ID } from '../src/data/story/english/courseDefinition';
+import { englishEvidence } from '../src/utils/englishStory';
 import { evaluateChronicle } from '../src/utils/chronicle';
 import { bridgeSolved } from '../src/utils/fallingBridge';
 import type { Express, RequestHandler } from 'express';
@@ -192,9 +194,10 @@ async function flowEngagement(uid: string, body: any): Promise<any> {
 }
 
 export async function completeStoryChapter(uid: string, body: any): Promise<any> {
-  if (!['physics_project_zero', CHRONICLE_ID].includes(body.courseId)) throw new Error('Unknown story course');
+  if (!['physics_project_zero', CHRONICLE_ID, ENGLISH_ID].includes(body.courseId)) throw new Error('Unknown story course');
   const history = body.courseId === CHRONICLE_ID;
-  const chapters = history ? CHRONICLE_COURSE.seasons[0].chapters : SEASON_1_MECHANICS.chapters;
+  const season = body.courseId === ENGLISH_ID ? ENGLISH_COURSE.seasons[0] : history ? CHRONICLE_COURSE.seasons[0] : SEASON_1_MECHANICS;
+  const chapters = season.chapters;
   const index = chapters.findIndex(ch => ch.id === body.chapterId && ch.isPlayable);
   if (index < 0) throw new Error('Chapter is not playable');
   const chapter = chapters[index], next = chapters[index + 1];
@@ -220,7 +223,7 @@ export async function completeStoryChapter(uid: string, body: any): Promise<any>
     if (raw?.userId && raw.userId !== uid) throw Object.assign(new Error('Story progress owner mismatch'), { code: 'permission-denied' });
     // First-time progress remains supported; derive defaults from the server catalog.
     const defaultProgress: UserStoryProgress = {
-      userId: uid, courseId: body.courseId, seasonId: history ? CHRONICLE_COURSE.seasons[0].id : SEASON_1_MECHANICS.id,
+      userId: uid, courseId: body.courseId, seasonId: season.id,
       currentChapterId: chapters[0].id, completedChapterIds: [], totalXpEarned: 0, startedAt: now, lastPlayedAt: now, soundEnabled: false,
       chapterStates: Object.fromEntries(chapters.map((ch, i) => [ch.id, { status: i ? 'locked' : 'available' }])),
     };
@@ -231,6 +234,7 @@ export async function completeStoryChapter(uid: string, body: any): Promise<any>
       tx.set(ref, removeUndefined(progress)); return { progress, xpAwarded: 0 };
     }
     if (index > 0 && !progress.completedChapterIds.includes(chapters[index - 1].id)) throw new Error('Previous chapter is incomplete');
+    if (body.courseId === ENGLISH_ID && !englishEvidence(progress.chapterStates[chapter.id]?.sceneStates || {})) throw new Error('English episode evidence is incomplete');
     if (history && chapter.scenes.some(scene => scene.chronicle && !evaluateChronicle(scene.chronicle, progress.chapterStates[chapter.id]?.sceneStates?.[scene.id] || {}))) throw new Error('Chronicle evidence is incomplete');
     if (chapter.scenes.some(scene => scene.fallingBridge && !bridgeSolved(scene.fallingBridge, progress.chapterStates[chapter.id]?.sceneStates?.[scene.id] || {}))) throw new Error('Bridge evidence is incomplete');
     const states: UserStoryProgress['chapterStates'] = { ...progress.chapterStates, [chapter.id]: { ...progress.chapterStates[chapter.id], status: 'completed', score: Math.max(0, Math.min(100, number(body.score))), completedAt: now } };

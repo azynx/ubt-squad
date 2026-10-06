@@ -76,6 +76,10 @@ export const CoursesHub: React.FC = () => {
 
       {/* 2. Primary Courses Grid */}
       <div className="space-y-6">
+        <div className="rounded-3xl overflow-hidden bg-[#f6eddd] text-[#3f3930] border border-[#cfbea4]">
+          <img src="/story/english/ep00/art/city-day-768.webp" alt="Тёплая иллюстрированная улица SQUAD ENGLISH" className="w-full h-44 sm:h-56 object-cover" loading="lazy"/>
+          <div className="p-6 sm:p-8 space-y-3"><p className="text-xs tracking-widest">SQUAD ENGLISH · БЕСПЛАТНО</p><h2 className="text-3xl sm:text-4xl font-serif">EPISODE 00 — NO WORDS</h2><p className="max-w-xl leading-relaxed">Чужой город. Один ребёнок. Первые слова, которые помогут найти путь домой.</p><button className="min-h-12 rounded-xl px-6 bg-[#49666e] text-[#fff8eb]" onClick={() => setActiveTab('squad_english')}>Открыть историю →</button><p className="text-xs">7–10 минут · интерактивная история · первые 11 слов</p></div>
+        </div>
         {/* NEW FEATURED: ⚡ SQUAD STORY — PHYSICS: PROJECT ZERO */}
         <div className="group relative rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/60 border border-amber-500/40 hover:border-amber-400 p-6 sm:p-7 shadow-2xl transition-all">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
