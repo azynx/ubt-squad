@@ -1,5 +1,12 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider } from 'firebase/auth';
+import {
+  getAuth,
+  initializeAuth,
+  indexedDBLocalPersistence,
+  browserLocalPersistence,
+  inMemoryPersistence,
+  GoogleAuthProvider
+} from 'firebase/auth';
 import { getFirestore, doc, getDocFromServer } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
@@ -8,8 +15,57 @@ const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 
 // CRITICAL: Connect to specific firestoreDatabaseId
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
-export const auth = getAuth(app);
+
+/**
+ * Configure resilient persistence for iPhone Safari / WebKit.
+ * Falls back gracefully: IndexedDB -> localStorage -> inMemory.
+ */
+function initResilientAuth() {
+  if (getApps().length > 0) {
+    try {
+      return getAuth(getApp());
+    } catch {
+      // Continue to initializeAuth
+    }
+  }
+  try {
+    return initializeAuth(app, {
+      persistence: [indexedDBLocalPersistence, browserLocalPersistence, inMemoryPersistence]
+    });
+  } catch (err) {
+    console.warn('[auth:persistence] initializeAuth fallback to getAuth:', err);
+    return getAuth(app);
+  }
+}
+
+export const auth = initResilientAuth();
 export const googleProvider = new GoogleAuthProvider();
+
+export type AuthStage = 'firebase' | 'persistence' | 'profile' | 'group';
+
+export class AuthStageError extends Error {
+  stage: AuthStage;
+  code?: string;
+  originalError: unknown;
+  isAuthAccountCreated: boolean;
+
+  constructor(
+    stage: AuthStage,
+    message: string,
+    options?: {
+      code?: string;
+      originalError?: unknown;
+      isAuthAccountCreated?: boolean;
+    }
+  ) {
+    super(`[auth:${stage}] ${message}`);
+    this.name = 'AuthStageError';
+    this.stage = stage;
+    this.code = options?.code;
+    this.originalError = options?.originalError;
+    this.isAuthAccountCreated = options?.isAuthAccountCreated ?? false;
+  }
+}
 
 export enum OperationType {
   CREATE = 'create',

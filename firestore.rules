@@ -93,7 +93,7 @@ service cloud.firestore {
         'correctQuestions', 'accuracy', 'studyMinutes'
       ])) &&
         d.get('id', userId) == userId &&
-        d.get('email', '') == request.auth.token.get('email', '') &&
+        d.get('email', '').lower() == request.auth.token.get('email', '').lower() &&
         d.get('role', 'member') == 'member' &&
         d.get('xp', 0) in [0, 150, 200] &&
         d.get('weeklyXp', 0) == d.get('xp', 0) &&
