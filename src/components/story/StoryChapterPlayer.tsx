@@ -1,5 +1,6 @@
 import { EpisodeZero } from './EpisodeZero';
 import { LostDrone } from './LostDrone';
+import { RunawayTrain } from './RunawayTrain';
 import { ChronicleInteractionView, ChronicleLandscape } from './chronicle/ChroniclePrimitives';
 import { evaluateChronicle } from '../../utils/chronicle';
 import './chronicle/chronicle.css';
@@ -59,7 +60,7 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
   const values = { ...scene.simulation?.values, ...state.values };
   // An energy transfer slider changes both forms together in the ideal closed model.
   if (values.conserve) values.v = Math.sqrt(Math.max(0, 20 * ((values.initialHeight || 10) - (values.h || 0))));
-  const proofScenes = chapter.scenes.filter(s => s.proof || s.question || s.chronicle || (s.episodeZero && s.episodeZero !== 'zero') || (s.lostDrone && !['signal', 'recording', 'complete'].includes(s.lostDrone)));
+  const proofScenes = chapter.scenes.filter(s => s.proof || s.question || s.chronicle || (s.episodeZero && s.episodeZero !== 'zero') || (s.lostDrone && !['signal', 'recording', 'complete'].includes(s.lostDrone)) || s.runawayTrain);
   const proofs = proofScenes.length;
   const solved = proofScenes.filter(s => journal[s.id]?.resolved).length;
   const mistakes = proofScenes.reduce((sum, s) => sum + (journal[s.id]?.mistakes || 0), 0);
@@ -154,6 +155,16 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
   const exit = async () => { await save(); stopStoryAmbient(); onExitToMap(); };
   const showContinue = !scene.proof && !scene.question && !scene.choices?.length && !isResult;
   const resolved = !!state.resolved;
+  if (scene.runawayTrain) return createPortal(<div className="story-player" role="dialog" aria-modal="true" aria-label="PROJECT ZERO · CH02 RUNAWAY TRAIN">
+    <RunawayTrain key={scene.id} scene={scene} state={state} index={index} paused={paused} muted={muted} finishing={finishing} completion={completion} saveError={saveError}
+      onPatch={patch => {
+        update(patch);
+        if (patch.resolved && !state.resolved) { playStoryEvent('success'); void recordStoryQuestionAttempt({ chapterId: chapter.id, questionId: scene.id, topicId: chapter.topicId, skillIds: mission?.skillIds, selectedOptionId: patch.answer || 'interaction-complete', correctOptionId: patch.answer || 'interaction-complete', isCorrect: true, attemptNumber: patch.attempts || 1, responseTimeMs: performance.now() - started.current }); }
+      }} onGesture={gesture} onContinue={() => void advance(scene.nextSceneId)} onFinish={() => void finish()}
+      onPause={() => setPaused(value => !value)} onAudio={() => { gesture(); setStoryAudioMuted(!muted); setMuted(!muted); }}
+      onExit={() => { if (completion) onExitToMap(); else void exit(); }}
+      onNext={completion && nextChapter?.isPlayable && onStartNextChapter ? () => { stopStoryAmbient(); onStartNextChapter(nextChapter); } : undefined}/>
+  </div>, document.body);
   if (scene.lostDrone) return createPortal(<div className="story-player" role="dialog" aria-modal="true" aria-label="PROJECT ZERO · CH01 LOST DRONE">
     <LostDrone key={scene.id} scene={scene} state={state} index={index} paused={paused} muted={muted} finishing={finishing} completion={completion} saveError={saveError}
       onPatch={patch => {

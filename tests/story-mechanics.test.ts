@@ -6,13 +6,12 @@ import { SEASON_1_MECHANICS } from '../src/data/story/physicsProjectZero/season1
 import { evaluateStoryProof, storyMetric } from '../src/utils/storyPhysics';
 import { isTrainPredictionCorrect, trainTelemetry } from '../src/utils/goldenTrainPhysics';
 
-test('Golden is confined to 2.1; telemetry is constant-speed motion and gate timing is physically correct', () => {
+test('CH02 enters Runaway Train; legacy constant-speed telemetry remains physically correct', () => {
   const golden = SEASON_1_MECHANICS.chapters.flatMap(ch => ch.scenes).filter(scene => scene.goldenTrain);
-  assert.equal(golden.length, 3);
-  assert.ok(golden.every(scene => scene.missionId === '2.1'));
+  assert.equal(golden.length, 0);
   const ch02 = SEASON_1_MECHANICS.chapters.find(ch => ch.id === 'ch_02_velocity')!;
-  assert.equal(ch02.scenes[0].id, 'm_2.1_observe');
-  assert.equal(ch02.scenes[0].goldenTrain, 'intro', 'fresh entry/replay must select Golden, not the generic stage');
+  assert.equal(ch02.scenes[0].id, 'rt_route');
+  assert.equal(ch02.scenes[0].runawayTrain, 'route', 'fresh entry/replay must select the new train chapter');
   for (const t of [0, 1, 2, 3, 6, 8, 9]) {
     const telemetry = trainTelemetry(t);
     assert.equal(telemetry.position, 20 * t);
@@ -29,7 +28,7 @@ test('40 missions cover school mechanics; all chapter transitions resolve, only 
   assert.equal(chapters.filter(ch => ch.isPlayable).length, 8);
   assert.equal(chapters.reduce((sum, ch) => sum + (ch.missions?.length || 0), 0), 40);
   const skills = new Set(chapters.flatMap(ch => ch.missions?.flatMap(m => m.skillIds) || []));
-  for (const skill of ['material_point', 'reference_frame', 'trajectory', 'path', 'displacement', 'scalar_vector', 'average_speed', 'relative_speed', 'position_graph', 'graph_area', 'acceleration_calculation', 'accelerated_displacement', 'free_fall', 'horizontal_projectile', 'newton_first', 'newton_second', 'newton_third', 'centripetal_force', 'gravitation', 'normal', 'weightlessness', 'tension', 'hooke', 'static_friction', 'torque', 'center_of_mass', 'pascal', 'archimedes', 'mechanical_work', 'power', 'potential_energy', 'kinetic_energy', 'energy_conservation', 'efficiency', 'flow_continuity', 'bernoulli', 'momentum_conservation', 'force_impulse', 'elastic_collision', 'recoil']) assert.ok(skills.has(skill), skill);
+  for (const skill of ['material_point', 'reference_frame', 'trajectory', 'path', 'displacement', 'scalar_vector', 'average_speed', 'speed', 'arrival_time', 'motion_prediction', 'acceleration_calculation', 'accelerated_displacement', 'free_fall', 'horizontal_projectile', 'newton_first', 'newton_second', 'newton_third', 'centripetal_force', 'gravitation', 'normal', 'weightlessness', 'tension', 'hooke', 'static_friction', 'torque', 'center_of_mass', 'pascal', 'archimedes', 'mechanical_work', 'power', 'potential_energy', 'kinetic_energy', 'energy_conservation', 'efficiency', 'flow_continuity', 'bernoulli', 'momentum_conservation', 'force_impulse', 'elastic_collision', 'recoil']) assert.ok(skills.has(skill), skill);
   for (const chapter of chapters.filter(ch => ch.isPlayable)) {
     const ids = chapter.scenes.map(s => s.id);
     assert.equal(new Set(ids).size, ids.length);
