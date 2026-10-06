@@ -1,5 +1,28 @@
 # CH04 — FORCE COLLISION / Күштер қақтығысы
 
+## Current main integration (2026-10-06)
+
+PR #13 restored CH02 on main. This branch incorporates current main `5a043de`
+and resolves its subsequent Golden Train substitution in favor of the explicitly
+requested RunawayTrain integration. The player retains RunawayTrain, TheChase and
+ForceCollision imports, evidence counting and render paths; the active catalog
+maps their stable chapter IDs to their dedicated chapters. RunawayTrain's scene
+type and browser regression test are retained. Main's Story harness additions
+(timers and Firebase quota helpers) are preserved, as are all auth changes.
+
+After combining the branches, TypeScript/build and 9 auth tests pass. Story
+content/model/catalog tests pass 31/31. The three older save-harness failures also
+reproduce on a clean detached checkout of current main `5a043de`: Chronicle's VM
+omits timers, the bookmark harness assumes an immediate remote write, and the
+old completion test expects successful XP completion despite a failed backend.
+The shared save/completion service is unchanged. Full harness diagnostics run
+with `node --import tsx --test --test-force-exit` to avoid retry timers retaining
+the Node process after failures.
+After this integration, CH02, CH03 and CH04 browser flows pass at both 1366 px
+and touch/reduced-motion 390 px, including save/reload, single XP awards and
+entry into the next chapter. These reruns used an isolated local demo emulator
+on port 18085 with a 256 MB Java heap; no production Firebase access.
+
 Base: GitHub main `98b3873a83f0a64674d3d14a05224d992f6abd36`, after CH03 PR #11
 was merged. Implementation follows the supplied twelve-scene cargo-sector story.
 Stable identity: `ch_04_newton`, topic `newton_laws`, reward 80 XP, next node
