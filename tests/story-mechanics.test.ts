@@ -7,12 +7,12 @@ import { MECHANICS_PLAYABLE_CHAPTERS } from '../src/data/story/physicsProjectZer
 import { evaluateStoryProof, storyMetric } from '../src/utils/storyPhysics';
 import { isTrainPredictionCorrect, trainTelemetry } from '../src/utils/goldenTrainPhysics';
 
-test('CH02 enters Runaway Train; legacy constant-speed telemetry remains physically correct', () => {
+test('CH02 enters Golden Train; legacy constant-speed telemetry remains physically correct', () => {
   const golden = SEASON_1_MECHANICS.chapters.flatMap(ch => ch.scenes).filter(scene => scene.goldenTrain);
-  assert.equal(golden.length, 0);
+  assert.equal(golden.length, 3);
   const ch02 = SEASON_1_MECHANICS.chapters.find(ch => ch.id === 'ch_02_velocity')!;
-  assert.equal(ch02.scenes[0].id, 'rt_route');
-  assert.equal(ch02.scenes[0].runawayTrain, 'route', 'fresh entry/replay must select the new train chapter');
+  assert.equal(ch02.scenes[0].id, 'm_2.1_observe');
+  assert.equal(ch02.scenes[0].goldenTrain, 'intro', 'fresh entry/replay enters golden train intro');
   for (const t of [0, 1, 2, 3, 6, 8, 9]) {
     const telemetry = trainTelemetry(t);
     assert.equal(telemetry.position, 20 * t);
@@ -96,7 +96,7 @@ test('actual progress service saves bookmarks without touching completion/XP; re
     ` }));
   } }] });
   const storage = new Map<string, string>();
-  const sandbox: any = createContext({ module: { exports: {} }, console, Date, records: {}, auth: { currentUser: { uid: 'first' }, authStateReady: async () => {} }, localStorage: { getItem: (key: string) => storage.get(key) || null, setItem: (key: string, value: string) => storage.set(key, value) } });
+  const sandbox: any = createContext({ module: { exports: {} }, console, Date, setTimeout, clearTimeout, records: {}, auth: { currentUser: { uid: 'first' }, authStateReady: async () => {} }, localStorage: { getItem: (key: string) => storage.get(key) || null, setItem: (key: string, value: string) => storage.set(key, value) } });
   runInContext(result.outputFiles[0].text, sandbox);
   const service = sandbox.module.exports;
   await service.loadStoryProgress();
@@ -134,7 +134,7 @@ test('CH02 16/16 completion persists after reload, unlocks next chapter once, an
     builder.onResolve({ filter: /^\.\.\/lib\/firebase$/ }, () => ({ path: 'firebase', namespace: 'story-test' }));
     builder.onResolve({ filter: /learningEventService$/ }, () => ({ path: 'events', namespace: 'story-test' }));
     builder.onResolve({ filter: /apiFetch$/ }, () => ({ path: 'api', namespace: 'story-test' }));
-    builder.onLoad({ filter: /.*/, namespace: 'story-test' }, args => ({ contents: args.path === 'firebase' ? 'export const db={}; export const auth=globalThis.auth;' : args.path === 'events' ? 'export const recordQuestionAttempt=async data=>{globalThis.event=data;};' : args.path === 'api' ? 'export const apiFetch=async()=>{ if (globalThis.failApi) return { ok: false, status: 400, json: async() => ({ error: "8 RESOURCE_EXHAUSTED: Quota exceeded for quota metric Free daily write units per project" }) }; return { ok: true, json: async()=>({ progress: { userId: "first", completedChapterIds: ["ch_00_prologue", "ch_01_motion", "ch_02_velocity"], chapterStates: { ch_02_velocity: { status: "completed" }, ch_03_acceleration: { status: "available" } }, totalXpEarned: 130 }, xpAwarded: 50 }) }; };' : `
+    builder.onLoad({ filter: /.*/, namespace: 'story-test' }, args => ({ contents: args.path === 'firebase' ? 'export const db={}; export const auth=globalThis.auth; export const isFirestoreQuotaExceeded=()=>!!globalThis.quota; export const isQuotaExceededError=e=>e.code==="resource-exhausted"; export const setFirestoreQuotaExceeded=v=>{globalThis.quota=v;};' : args.path === 'events' ? 'export const recordQuestionAttempt=async data=>{globalThis.event=data;};' : args.path === 'api' ? 'export const apiFetch=async()=>{ if (globalThis.failApi) return { ok: false, status: 400, json: async() => ({ error: "8 RESOURCE_EXHAUSTED: Quota exceeded for quota metric Free daily write units per project" }) }; return { ok: true, json: async()=>({ progress: { userId: "first", completedChapterIds: ["ch_00_prologue", "ch_01_motion", "ch_02_velocity"], chapterStates: { ch_02_velocity: { status: "completed" }, ch_03_acceleration: { status: "available" } }, totalXpEarned: 130 }, xpAwarded: 50 }) }; };' : `
       export const doc=(_db,c,id)=>c+'/'+id;
       export const getDoc=async key=>{if(globalThis.failRead)throw Object.assign(new Error('Quota limit exceeded'), { code: 'resource-exhausted' });return {exists:()=>!!globalThis.records[key],data:()=>JSON.parse(JSON.stringify(globalThis.records[key]))};};
       export const setDoc=async(key,value)=>{if(globalThis.failWrite)throw Object.assign(new Error('Quota limit exceeded'), { code: 'resource-exhausted' });globalThis.records[key]=JSON.parse(JSON.stringify(value));};
@@ -142,7 +142,7 @@ test('CH02 16/16 completion persists after reload, unlocks next chapter once, an
     ` }));
   } }] });
   const storage = new Map<string, string>();
-  const sandbox: any = createContext({ module: { exports: {} }, console, Date, records: {}, auth: { currentUser: { uid: 'first' }, authStateReady: async () => {} }, localStorage: { getItem: (key: string) => storage.get(key) || null, setItem: (key: string, value: string) => storage.set(key, value), removeItem: (key: string) => storage.delete(key) } });
+  const sandbox: any = createContext({ module: { exports: {} }, console, Date, setTimeout, clearTimeout, records: {}, auth: { currentUser: { uid: 'first' }, authStateReady: async () => {} }, localStorage: { getItem: (key: string) => storage.get(key) || null, setItem: (key: string, value: string) => storage.set(key, value), removeItem: (key: string) => storage.delete(key) } });
   runInContext(result.outputFiles[0].text, sandbox);
   const service = sandbox.module.exports;
 
