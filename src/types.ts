@@ -70,6 +70,7 @@ export interface MistakeRecord {
 
 export interface SquadMember {
   id: string;
+  currentGroupId?: string;
   name: string;
   avatar: string;
   email?: string;

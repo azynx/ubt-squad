@@ -119,11 +119,11 @@ try {
   const saved=await progress(course);assert.ok(saved.completedChapterIds.includes('ch_02_velocity'));assert.equal(saved.chapterStates.ch_03_acceleration.status,'available');assert.equal(saved.totalXpEarned,140);
   await page.screenshot({path:artifacts+`/complete-${width}.png`});assert.equal(await page.locator('.rt-art img').evaluate((im:any)=>im.naturalWidth>0),true);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-  await click('CH03 · THE CHASE →');await page.getByRole('dialog',{name:'SQUAD STORY',exact:true}).waitFor();
+  await click('CH03 · THE CHASE →');await page.getByRole('dialog',{name:'PROJECT ZERO · CH03 THE CHASE',exact:true}).waitFor();
   await page.evaluate(()=>localStorage.clear());await page.reload();const reloaded=await progress(course);assert.ok(reloaded.completedChapterIds.includes('ch_02_velocity'));assert.equal(reloaded.totalXpEarned,140);assert.equal(reloaded.chapterStates.ch_03_acceleration.status,'available');
   console.log(`PASS CH02 ${width}: 12 scenes, drag/touch, wrong answers, early/late switch retry, reload, 60 XP once, CH03 unlock/entry`);
  }
- for(const name of ['route-02-cityline','train-control-room','emergency-junction','train-safe-platform'])for(const suffix of ['-768.webp','-1280.webp','-1672.webp','.jpg'])assert.equal((await fetch('http://127.0.0.1:4183/story/project-zero/ch02/'+name+suffix)).status,200);
+ for(const name of ['route-02-cityline','train-control-room','emergency-junction','train-safe-platform'])for(const suffix of ['-768.webp','-1280.webp','-1672.webp','.jpg']){const response=await fetch('http://127.0.0.1:4183/story/project-zero/ch02/'+name+suffix);assert.equal(response.status,200);await response.arrayBuffer();}
  assert.deepEqual(failures,[]);console.log('PASS: all 16 new images HTTP 200 and no browser errors');
 } catch(error) { await page.screenshot({path:artifacts+'/failure.png',fullPage:true});throw error; }
-finally {await browser.close();server.close();await serverDb.terminate();}
+finally {await browser.close();server.closeAllConnections();await new Promise<void>(resolve=>server.close(()=>resolve()));await serverDb.terminate();}
