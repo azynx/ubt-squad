@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "check": "production-shaped empty adapter has no invented tasks or recommendations",
+      "passed": true
+    },
+    {
+      "check": "goal and user blocks persist; 35-minute cap rejects extra work",
+      "passed": true
+    },
+    {
+      "check": "refresh retains goal, tasks, positions and completion",
+      "passed": true
+    },
+    {
+      "check": "drag over school previews conflict and leaves stored plan unchanged",
+      "passed": true
+    },
+    {
+      "check": "keyboard resize also respects the same hard budget",
+      "passed": true
+    },
+    {
+      "check": "valid drop persists only after explicit Apply",
+      "passed": true
+    },
+    {
+      "check": "actual visible timer seconds persist without score evidence",
+      "passed": true
+    },
+    {
+      "check": "second account does not inherit another student’s plan",
+      "passed": true
+    },
+    {
+      "check": "all three views fit 320 / 390 / 768 / 1280 px",
+      "passed": true
+    },
+    {
+      "check": "mobile editor reschedules, deletes and preserves Russian preference",
+      "passed": true
+    },
+    {
+      "check": "reduced-motion preference is respected",
+      "passed": true
+    },
+    {
+      "check": "real touch context edits and persists a block without drag gestures",
+      "passed": true
+    }
+  ],
+  "consoleErrors": [],
+  "date": "2026-10-07",
+  "screenshots": [
+    "desktop-today",
+    "desktop-calendar",
+    "desktop-map",
+    "mobile-today",
+    "mobile-calendar",
+    "mobile-map"
+  ]
+}

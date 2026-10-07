@@ -32,6 +32,7 @@ import { FirestoreQuotaBanner } from './components/common/FirestoreQuotaBanner';
 import { shouldShowPublicLanding } from './components/landing/landingRoute';
 const PublicLanding = React.lazy(() => import('./components/landing/PublicLanding').then(module => ({ default: module.PublicLanding })));
 const SquadStoryMain = React.lazy(() => import('./components/story/SquadStoryMain').then(module => ({ default: module.SquadStoryMain })));
+const SquadPlannerMain = React.lazy(() => import('./features/planner/SquadPlannerMain').then(module => ({default:module.SquadPlannerMain})));
 
 const AppContent: React.FC = () => {
   const { activeTab, setActiveTab, isAuthenticated, profileSetupError } = useApp();
@@ -73,7 +74,9 @@ const AppContent: React.FC = () => {
       const searchParams = new URLSearchParams(window.location.search);
       const tabParam = searchParams.get('tab');
       if (tabParam) {
-        if (tabParam === 'flow' || tabParam === 'squad-flow' || tabParam === 'squad_flow') {
+        if (tabParam === 'squad-planner' || tabParam === 'squad_planner' || tabParam === 'planner') {
+          setActiveTab('squad_planner');
+        } else if (tabParam === 'flow' || tabParam === 'squad-flow' || tabParam === 'squad_flow') {
           setActiveTab('flow');
         } else if (tabParam === 'courses' || tabParam === 'kurs' || tabParam === 'kurslar') {
           setActiveTab('courses');
@@ -107,6 +110,8 @@ const AppContent: React.FC = () => {
 
   const renderActiveTab = () => {
     switch (activeTab) {
+      case 'squad_planner':
+        return <React.Suspense fallback={<div className="p-8 text-stone-200">SQUAD PLANNER…</div>}><SquadPlannerMain/></React.Suspense>;
       case 'dashboard':
         return <Dashboard />;
       case 'courses':

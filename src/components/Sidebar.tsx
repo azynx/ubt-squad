@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   Home,
+  CalendarDays,
   BookOpen,
   Calculator,
   Swords,
@@ -75,6 +76,7 @@ export const Sidebar: React.FC = () => {
   // Desktop navigation items (all 20 modules preserved)
   const navItems = [
     { id: 'dashboard', label: 'Басты бет', icon: Home },
+    { id: 'squad_planner', label: 'SQUAD PLANNER', icon: CalendarDays },
     { id: 'courses', label: '🎓 Барлық курстар', icon: GraduationCap, hot: true, badge: 'КУРСТАР' },
     { id: 'flow', label: '⚡ SQUAD FLOW', icon: Zap, hot: true, badge: 'ЖАҢА' },
     { id: 'mock_unt', label: '📝 Пробный ҰБТ', icon: GraduationCap, hot: true, badge: 'ЖАҢА' },
@@ -535,6 +537,7 @@ export const Sidebar: React.FC = () => {
                 </div>
               </div>
 
+              <button onClick={()=>handleMobileNavClick('squad_planner')} className="w-full flex items-center gap-3 p-3 rounded-xl border border-slate-700 text-sm text-slate-200"><CalendarDays className="w-5 h-5 text-amber-300"/>SQUAD PLANNER</button>
               {/* SECTION: ТЕСТ ЖӘНЕ ДАЙЫНДЫҚ */}
               <div className="space-y-1.5">
                 <div className="flex items-center gap-1.5 px-1 text-[11px] font-black uppercase tracking-wider text-slate-400">
