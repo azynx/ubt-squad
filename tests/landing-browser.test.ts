@@ -136,6 +136,23 @@ if (process.env.LANDING_PREVIEW === "1") {
           await page.locator(".lp-reveal[data-reveal=waiting]").count(),
           0,
         );
+        const showcase = page.locator(".lp-course-showcase");
+        await showcase.locator(".lp-showcase-navigation button").last().click();
+        assert.equal(
+          await showcase.locator(".lp-cover-1").getAttribute("aria-pressed"),
+          "true",
+        );
+        await showcase.locator(".lp-showcase-navigation button").last().click();
+        assert.equal(
+          await showcase.locator(".lp-cover-2").getAttribute("aria-pressed"),
+          "true",
+        );
+        await showcase.locator(".lp-showcase-navigation button").last().click();
+        assert.equal(
+          await showcase.locator(".lp-cover-0").getAttribute("aria-pressed"),
+          "true",
+        );
+        assert.equal(await showcase.locator("[aria-pressed=true]").count(), 1);
         const demo = page.locator(".lp-experience");
         await demo.locator(".lp-demo-tabs button").nth(0).click();
         const percent = demo.locator("input[type=range]");
@@ -236,13 +253,22 @@ if (process.env.LANDING_PREVIEW === "1") {
         "language persists on reload",
       );
       console.log(
-        `PASS landing ${safari ? "WebKit" : "Edge"} ${width}: KAZ/RU, interactive percent/momentum/progress demos, story artwork, no clipping, register CTA, Escape/focus, persistence`,
+        `PASS landing ${safari ? "WebKit" : "Edge"} ${width}: KAZ/RU, course carousel, interactive demos, local artwork, no clipping, register CTA, Escape/focus, persistence`,
       );
     }
     if (!safari) {
       await page.setViewportSize({ width: 1440, height: 1000 });
       await page.emulateMedia({ reducedMotion: "no-preference" });
       await page.goto("http://127.0.0.1:4193");
+      await page
+        .locator(".lp-course-showcase")
+        .hover({ position: { x: 30, y: 50 } });
+      assert.notEqual(
+        await page
+          .locator(".lp-course-showcase")
+          .evaluate((e: HTMLElement) => e.style.getPropertyValue("--tilt-y")),
+        "0deg",
+      );
       const btn = page.locator(".lp-hero-actions .lp-button-primary");
       const before = await btn.boundingBox();
       await btn.hover();

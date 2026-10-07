@@ -27,6 +27,7 @@ import {
 } from "./ProductPreviews";
 import { AuthModal } from "../AuthModal";
 import { ExperiencePreview, StorySpotlight } from "./ExperiencePreview";
+import { CourseShowcase } from "./CourseShowcase";
 import "./landing.css";
 import "./landing-experience.css";
 const LANG_KEY = "ubt_landing_language";
@@ -242,11 +243,7 @@ export function PublicLanding() {
               </p>
             </div>
             <div className="lp-product-scene">
-              <div className="lp-demo-note">
-                <MarkerStroke kind="arrow" color="coral" />
-                {t.experience.freeTry}
-              </div>
-              <ExperiencePreview t={t} />
+              <CourseShowcase t={t} onExplore={() => go("landing-demo")} />
             </div>
           </div>
           <div className="lp-container lp-hero-benefits">
@@ -256,6 +253,20 @@ export function PublicLanding() {
                 {benefit}
               </span>
             ))}
+          </div>
+        </section>
+        <section className="lp-demo-section">
+          <div className="lp-container lp-demo-section-grid">
+            <div className="lp-demo-section-copy">
+              <span className="lp-eyebrow">{t.experience.powerLabel}</span>
+              <h2>{t.experience.powerTitle}</h2>
+              <p>{t.journeySub}</p>
+              <span className="lp-demo-note">
+                <MarkerStroke kind="arrow" color="coral" />
+                {t.experience.freeTry}
+              </span>
+            </div>
+            <ExperiencePreview t={t} />
           </div>
         </section>
         <StorySpotlight t={t} onStart={() => setAuth("login")} />
