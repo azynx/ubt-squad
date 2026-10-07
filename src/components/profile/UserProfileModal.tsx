@@ -1,3 +1,4 @@
+import {SUBJECT_CATALOG} from '../../data/study/subjectCatalog';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   X,
@@ -36,17 +37,7 @@ interface UserProfileModalProps {
 
 const POPULAR_MASCOTS = ['🐺', '🦁', '🦅', '⚡', '👑', '🧠', '🎯', '🚀', '🦉', '🦊', '🔥', '🦾'];
 
-const AVAILABLE_SUBJECTS = [
-  'Математикалық сауаттылық',
-  'Қазақстан тарихы',
-  'Оқу сауаттылығы',
-  'Дүниежүзі тарихы',
-  'Математика',
-  'Физика',
-  'География',
-  'Биология',
-  'Химия'
-];
+const AVAILABLE_SUBJECTS = SUBJECT_CATALOG.map(subject => subject.name.kk);
 
 export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   isOpen,
@@ -54,7 +45,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   onOpenFollowersList,
   isOnboarding = false
 }) => {
-  const { currentUser, updateMyProfile, addXpNotification } = useApp();
+  const { studyProfile, openStudyOnboarding, currentUser, updateMyProfile, addXpNotification } = useApp();
   const isAdmin = currentUser.email === FOUNDER_EMAIL;
 
   const [displayName, setDisplayName] = useState(currentUser.name || '');
@@ -158,6 +149,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
   // Toggle subject selection
   const handleToggleSubject = (subject: string) => {
+    if(studyProfile){openStudyOnboarding();onClose();return;}
     setSelectedSubjects((prev) =>
       prev.includes(subject) ? prev.filter((s) => s !== subject) : [...prev, subject]
     );
@@ -184,7 +176,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
       username: username.trim(),
       avatar: avatar.trim(),
       bio: bio.trim(),
-      selectedSubjects,
+      selectedSubjects: studyProfile ? currentUser.selectedSubjects || selectedSubjects : selectedSubjects,
       isAdmin
     });
 
@@ -201,7 +193,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
       avatar: avatar.trim(),
       bio: bio.trim(),
       statusText: bio.trim() || 'ҰБТ-ға дайындық үстінде',
-      selectedSubjects
+      selectedSubjects: studyProfile ? currentUser.selectedSubjects || selectedSubjects : selectedSubjects
     });
 
     setIsSaving(false);

@@ -1,4 +1,6 @@
 import type { UserStoryProgress } from '../src/types/story';
+import {buildStudyWeek,validateStudyProfile} from '../src/services/studyPlanEngine';
+import {adaptStudyEvidence,isoTimestamp} from '../src/services/studyEvidenceAdapter';
 import { CHRONICLE_COURSE, CHRONICLE_ID } from '../src/data/story/chronicle/courseDefinition';
 import { ENGLISH_COURSE, ENGLISH_ID } from '../src/data/story/english/courseDefinition';
 import { englishEvidence } from '../src/utils/englishStory';
@@ -112,7 +114,32 @@ async function reward(uid: string, body: any): Promise<any> {
     const user = userSnap.data()!;
     if (paid.exists) return { xpAwarded: 0, stats: user };
     const daily = { history: 0, math: 0, questions: 0, minutes: 0, feynman: 0, ...dailySnap.data() };
-    if (kind === 'daily' && (daily.history < 20 || daily.math < 15 || daily.minutes < 30)) throw new Error('Daily mission is not complete');
+    if (kind === 'daily') {
+      const profileSnap = await tx.get(serverDb.doc(`users/${uid}/studyProfiles/current`));
+      if (profileSnap.exists) {
+        const profile = validateStudyProfile(profileSnap.data(), uid);
+        const events = await tx.get(serverDb.collection('learningEvents').where('userId', '==', uid).limit(2000));
+        const exams = await tx.get(serverDb.collection('examAttempts').where('userId', '==', uid).limit(2000));
+        const sessions = await tx.get(serverDb.collection('studySessions').where('userId', '==', uid).limit(2000));
+        const evidence = adaptStudyEvidence(uid,
+          events.docs.map(d => ({ ...d.data(), id: d.id })),
+          exams.docs.map(d => ({ ...d.data(), id: d.id }))
+        );
+        const subjectSessions = sessions.docs.map(d => ({
+          id: d.id, userId: uid, subjectId: d.data().subjectId,
+          durationMinutes: d.data().durationMinutes,
+          timestamp: isoTimestamp(d.data().timestamp || d.data().createdAt)
+        }));
+        const partial = events.size === 2000 || exams.size === 2000 || sessions.size === 2000;
+        const plan = buildStudyWeek(profile, evidence.events, subjectSessions, new Date(), partial)[0];
+        if (!plan.tasks.length || plan.tasks.some(t =>
+          t.questionsCompleted < t.questionTarget || t.studyMinutesCompleted < t.studyMinutesTarget
+        )) throw new Error('Daily mission is not complete');
+      } else if (daily.history < 20 || daily.math < 15 || daily.minutes < 30) {
+        // Compatibility for existing accounts until they opt into personal planning.
+        throw new Error('Daily mission is not complete');
+      }
+    }
     // Bound self-reported practice rewards; no client-controlled numeric grant.
     if ((kind === 'question' && daily.questions >= 100) || (kind === 'study' && daily.minutes + minutes > 240) || (kind === 'feynman' && daily.feynman >= 10)) throw new Error('Daily reward limit reached');
     const stats: any = { xp: number(user.xp) + xp, weeklyXp: number(user.weeklyXp) + xp };

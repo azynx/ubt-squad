@@ -1,3 +1,4 @@
+import {SUBJECT_CATALOG} from '../../data/study/subjectCatalog';
 import React, { useState } from 'react';
 import { Sparkles, Check, AtSign, BookOpen, Camera, CheckCircle2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -15,19 +16,13 @@ interface ProfileOnboardingModalProps {
 }
 
 const ONBOARDING_AVATARS = ['🐺', '⚡', '👑', '🦅', '🦁', '🧠', '🎯', '🚀'];
-const QUICK_SUBJECTS = [
-  'Математикалық сауаттылық',
-  'Қазақстан тарихы',
-  'Дүниежүзі тарихы',
-  'Математика',
-  'Информатика'
-];
+const QUICK_SUBJECTS = SUBJECT_CATALOG.map(subject => subject.name.kk);
 
 export const ProfileOnboardingModal: React.FC<ProfileOnboardingModalProps> = ({
   isOpen,
   onClose
 }) => {
-  const { currentUser, updateMyProfile, addXpNotification, triggerCelebration } = useApp();
+  const { studyProfile, openStudyOnboarding, currentUser, updateMyProfile, addXpNotification, triggerCelebration } = useApp();
 
   const [name, setName] = useState(currentUser.name || '');
   const [username, setUsername] = useState(
@@ -56,6 +51,7 @@ export const ProfileOnboardingModal: React.FC<ProfileOnboardingModalProps> = ({
   };
 
   const handleToggleSubject = (s: string) => {
+    if(studyProfile){openStudyOnboarding();onClose();return;}
     setSelectedSubjects((prev) =>
       prev.includes(s) ? prev.filter((i) => i !== s) : [...prev, s]
     );
@@ -89,7 +85,7 @@ export const ProfileOnboardingModal: React.FC<ProfileOnboardingModalProps> = ({
       username: val.cleanUsername,
       avatar,
       bio: bio.trim(),
-      selectedSubjects
+      selectedSubjects: studyProfile ? currentUser.selectedSubjects || selectedSubjects : selectedSubjects
     });
 
     if (!res.success) {
@@ -103,7 +99,7 @@ export const ProfileOnboardingModal: React.FC<ProfileOnboardingModalProps> = ({
       username: val.cleanUsername,
       avatar,
       bio: bio.trim(),
-      selectedSubjects
+      selectedSubjects: studyProfile ? currentUser.selectedSubjects || selectedSubjects : selectedSubjects
     });
 
     localStorage.setItem(`flow_onboarding_done_${currentUser.id}`, 'true');

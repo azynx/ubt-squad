@@ -1,4 +1,5 @@
 import { ExamSubject, ProfilePairOption, MockSubjectId } from '../../types/mockUnt';
+import {studySubject} from '../study/subjectCatalog';
 
 export const ALL_EXAM_SUBJECTS: Record<MockSubjectId, ExamSubject> = {
   history: {
@@ -145,6 +146,12 @@ export const ALL_EXAM_SUBJECTS: Record<MockSubjectId, ExamSubject> = {
     description: 'Конституция, мемлекет және құқық негіздері, саясаттану (40 сұрақ, 50 балл)'
   }
 };
+
+// Shared identity catalog; mock counts and scoring remain in this existing exam configuration.
+Object.values(ALL_EXAM_SUBJECTS).forEach(subject=>{
+  const catalog=studySubject(subject.id);
+  if(catalog){subject.name=catalog.name.kk;subject.isMandatory=catalog.role==='mandatory';}
+});
 
 export const POPULAR_PROFILE_PAIRS: ProfilePairOption[] = [
   {
