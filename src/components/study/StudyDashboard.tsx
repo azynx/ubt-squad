@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useApp } from "../../context/AppContext";
 import { studySubject } from "../../data/study/subjectCatalog";
-import { relevantMockScores } from "../../services/studyPlanEngine";
+import { buildStudyWeek, relevantMockScores } from "../../services/studyPlanEngine";
+import { DashboardHome } from './DashboardHome';
 import { QuizModal } from "../QuizModal";
 import "./study.css";
 
@@ -37,11 +38,14 @@ export function StudyDashboard({
     ),
   };
   const names = (id: string) => studySubject(id)?.name[language] || id;
-  const latest = relevantMockScores(
+  const evidenceReady = !app.studyLoading && !app.studyError;
+  const latest = evidenceReady ? relevantMockScores(
     app.studySnapshot.mockScores,
     app.studyAnalytics.map((s) => s.subjectId),
-  )[0];
-  const today = app.studyWeek[0];
+  )[0] : undefined;
+  // A verified profile is enough for an initial plan, even if evidence is unavailable.
+  const week = profile ? (evidenceReady ? app.studyWeek : buildStudyWeek(profile, [])) : [];
+  const today = week[0];
   const subjectQuestions = practice
     ? app.questions.filter(
         (q) =>
@@ -59,28 +63,6 @@ export function StudyDashboard({
       )
     : [];
   const questions = topicQuestions.length ? topicQuestions : subjectQuestions;
-  if (app.studyLoading)
-    return (
-      <main className="study-ui study-page" aria-busy="true">
-        {t("Жоспар мен деректер жүктелуде…", "Загружаем план и данные…")}
-      </main>
-    );
-  if (app.studyError)
-    return (
-      <main className="study-ui study-page">
-        <h1>{t("Деректер жүктелмеді", "Данные не загрузились")}</h1>
-        <p role="alert">{app.studyError}</p>
-        <p className="study-muted">
-          {t(
-            "Деректерді тексере алмайынша талдау көрсетілмейді.",
-            "Анализ не показывается, пока данные не удастся проверить.",
-          )}
-        </p>
-        <button onClick={app.reloadStudy}>
-          {t("Қайта көру", "Повторить")}
-        </button>
-      </main>
-    );
   return (
     <main className="study-ui study-page">
       <section className="study-hero">
@@ -111,19 +93,25 @@ export function StudyDashboard({
                 "Небольшой шаг. Реальный результат.",
               )}
         </h1>
+        {!profile && !analyticsOnly && <h2>{t('Жеке жоспарыңды бапта', 'Настрой свой личный план')}</h2>}
         <p>
           {profile
-            ? `${t("Мақсат", "Цель")}: ${profile.targetScore} · ${profile.examDate} · ${profile.availableMinutesPerDay} ${t("мин / күн", "мин / день")}`
+            ? `${t("Мақсат", "Цель")}: ${profile.targetScore} · ${profile.examDate} · ${profile.availableMinutesPerDay} ${t("мин / күн", "мин / день")} · ${profile.studyDaysPerWeek} ${t('күн / апта', 'дней / неделю')}`
             : t(
-                "Өзіңе ыңғайлы оқу уақытын және бейіндік пәндеріңді таңда. Аккаунтың мен бұрынғы оқуың сақталады.",
-                "Выбери удобное время и профильные предметы. Аккаунт и прежние учебные данные сохранятся.",
+                "Пәндеріңді, ҰБТ мақсатыңды және бос уақытыңды таңда.",
+                "Выбери предметы, цель ЕНТ и свободное время.",
               )}
         </p>
         <button className="study-primary" onClick={app.openStudyOnboarding}>
-          {t("Жоспарды баптау", "Настроить план")} →
+          {profile ? t("Жоспарды баптау", "Настроить план") : t('2 минутта баптау', 'Настроить за 2 минуты')} →
         </button>
       </section>
-      {app.studySnapshot.partial && (
+      {app.studyLoading && <p role="status" className="study-muted">{t('Жеке оқу деректері жүктелуде. Оқуды жалғастыра бер.', 'Личные учебные данные загружаются. Продолжай учиться.')}</p>}
+      {app.studyError && <aside className="study-error" aria-label={t('Жеке оқу деректері', 'Личные учебные данные')}>
+        <p role="alert">{t('Жеке оқу деректері уақытша қолжетімсіз.', 'Личные учебные данные временно недоступны.')} {app.studyError}</p>
+        <button onClick={app.reloadStudy}>{t('Қайта көру', 'Повторить')}</button>
+      </aside>}
+      {evidenceReady && app.studySnapshot.partial && (
         <p className="study-error">
           {t(
             "Көрсеткіштер жүктелген жауаптарға ғана негізделген. Толық тарих қолжетімсіз: тренд көрсетілмейді.",
@@ -145,7 +133,7 @@ export function StudyDashboard({
           </div>
           <p className="study-muted">
             {today?.isStudyDay
-              ? t(
+              ? today?.kind === 'adapted' ? t('Жоспар нақты жауаптарың мен қателеріңе негізделген. Оқу уақыты меңгеру деңгейін анықтамайды.', 'План основан на твоих реальных ответах и ошибках. Время занятий не определяет уровень знаний.') : t(
                   "Нақты жауаптар жиналғанша — баптауларыңа негізделген жоспар. Бұл AI диагностика емес.",
                   "До накопления ответов план основан на твоих настройках. Это не AI диагностика.",
                 )
@@ -158,7 +146,7 @@ export function StudyDashboard({
             className="study-week"
             aria-label={t("Апталық жоспар", "Недельный план")}
           >
-            {app.studyWeek.map((d) => (
+            {week.map((d) => (
               <div className="study-day" key={d.date}>
                 <time dateTime={d.date}>
                   {new Date(d.date + "T12:00:00Z").toLocaleDateString(
@@ -181,7 +169,7 @@ export function StudyDashboard({
                   {task.topicName && ` · ${task.topicName}`}
                 </strong>
                 <p className="study-muted">{task.reason[language]}</p>
-                <p>
+                {evidenceReady && <p>
                   {Math.min(
                     task.studyMinutesCompleted,
                     task.studyMinutesTarget,
@@ -189,15 +177,15 @@ export function StudyDashboard({
                   / {task.studyMinutesTarget} {t("мин", "мин")}
                   {task.questionTarget > 0 &&
                     ` · ${task.questionsCompleted} / ${task.questionTarget} ${t("жауап", "ответов")}`}
-                </p>
-                <progress
+                </p>}
+                {evidenceReady && <progress
                   max={task.studyMinutesTarget}
                   value={Math.min(
                     task.studyMinutesCompleted,
                     task.studyMinutesTarget,
                   )}
                   aria-label={names(task.subjectId)}
-                />
+                />}
                 <div className="study-task-actions">
                   {studySubject(task.subjectId)?.questionBank && (
                     <button
@@ -222,7 +210,7 @@ export function StudyDashboard({
               </article>
             ))}
           </div>
-          {app.dailyMission.completed && (
+          {evidenceReady && app.dailyMission.completed && (
             <button onClick={() => void app.completeDailyMission()}>
               {t(
                 "Күнделікті жоспардың сыйлығын алу",
@@ -232,10 +220,11 @@ export function StudyDashboard({
           )}
         </section>
       )}
-      <section>
+      {!analyticsOnly && <DashboardHome key={app.firebaseUser?.uid || 'guest'} language={language}/>}
+      {evidenceReady && (analyticsOnly || (!!profile && app.studyAnalytics.some(s => s.attempts > 0))) && <section>
         <h2>{t("Тек сенің пәндерің", "Только твои предметы")}</h2>
         <div className="study-grid">
-          {app.studyAnalytics.map((s) => (
+          {app.studyAnalytics.filter(s => analyticsOnly || s.attempts > 0).map((s) => (
             <article className="study-card" key={s.subjectId}>
               <h3>{names(s.subjectId)}</h3>
               <p className="study-muted">
@@ -318,8 +307,8 @@ export function StudyDashboard({
             </article>
           ))}
         </div>
-      </section>
-      <section className="study-card">
+      </section>}
+      {evidenceReady && (analyticsOnly || (!!profile && !!latest)) && <section className="study-card">
         <h3>{t("ҰБТ нәтижесі", "Результат ЕНТ")}</h3>
         {latest ? (
           <>
@@ -345,7 +334,7 @@ export function StudyDashboard({
         <button onClick={() => app.setActiveTab("mock_unt")}>
           {t("Mock UNT ашу", "Открыть Mock UNT")}
         </button>
-      </section>
+      </section>}
       {practice && questions.length > 0 && (
         <QuizModal
           questions={questions}

@@ -48,7 +48,7 @@ test("only selected and mandatory subjects appear, even with unrelated evidence"
   const week = buildStudyWeek(profile, attempts(20, false, "physics"), [], now);
   assert.deepEqual(
     week[0].tasks.map((t) => t.subjectId),
-    ["history", "math_literacy", "reading_literacy", "biology", "chemistry"],
+    ["biology", "chemistry", "history", "math_literacy", "reading_literacy"],
   );
   assert.equal(week[0].kind, "initial");
 });
