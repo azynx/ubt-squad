@@ -304,13 +304,19 @@ service cloud.firestore {
     }
 
     // Study Materials
+    function safeMaterialSharing(d) {
+      return d.visibility == 'private' ||
+        (d.visibility == 'group' && d.get('groupId', null) is string && isGroupMember(d.groupId));
+    }
     match /materials/{materialId} {
       allow read: if isSignedIn() && (
-        resource.data.visibility == 'group' ||
-        resource.data.createdBy == request.auth.uid
+        resource.data.createdBy == request.auth.uid ||
+        (resource.data.visibility == 'group' && resource.data.get('groupId', null) is string &&
+          isGroupMember(resource.data.groupId))
       );
-      allow create: if isSignedIn() && request.resource.data.createdBy == request.auth.uid;
-      allow update: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.createdBy == request.auth.uid && safeMaterialSharing(request.resource.data);
+      allow update: if isSignedIn() && resource.data.createdBy == request.auth.uid &&
+        request.resource.data.createdBy == resource.data.createdBy && safeMaterialSharing(request.resource.data);
       allow delete: if isSignedIn() && resource.data.createdBy == request.auth.uid;
     }
 

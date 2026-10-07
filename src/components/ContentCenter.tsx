@@ -32,6 +32,9 @@ import { AdaptiveReviewModal } from './AdaptiveReviewModal';
 export const ContentCenter: React.FC = () => {
   const {
     materials,
+    materialsError,
+    reloadMaterials,
+    currentGroup,
     questions,
     currentUser,
     addQuestion,
@@ -88,8 +91,8 @@ export const ContentCenter: React.FC = () => {
   // Filtered materials (enforcing privacy rules: only creator sees private materials)
   const visibleMaterials = materials.filter((m) => {
     const isOwner = m.createdBy === currentUser.id;
-    const isPublic = m.visibility === 'group' || !m.visibility;
-    return isPublic || isOwner;
+    const isShared = m.visibility === 'group' && m.groupId === currentGroup?.id;
+    return isShared || isOwner;
   });
 
   const filteredMaterials = visibleMaterials.filter((m) => {
@@ -275,6 +278,11 @@ export const ContentCenter: React.FC = () => {
         onClose={() => setSelectedDetailMaterial(null)}
       />
 
+      {materialsError&&<div role="alert" className="rounded-xl border border-amber-500/30 bg-amber-950/20 p-4 text-sm text-amber-100">
+        <p>Кейбір материалдар жүктелмеді / Часть материалов не загрузилась.</p>
+        <p className="mt-2 break-words">{materialsError}</p>
+        <button onClick={reloadMaterials} className="mt-3 rounded-lg border border-amber-500/40 px-3 py-2">Қайта көру / Повторить</button>
+      </div>}
       {/* Main Hero Header */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-950/50 via-slate-900 to-amber-950/40 border border-emerald-500/20 p-6 sm:p-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">

@@ -64,7 +64,7 @@ import {
 import { historyQuestions } from '../data/historyQuestions';
 import { mathQuestions } from '../data/mathQuestions';
 import { initialAchievements } from '../data/initialState';
-import { initialMaterials } from '../data/initialMaterials';
+import { watchAccessibleMaterials } from '../services/materialsService';
 import {
   getAllQuestionsAsQuizFormat,
   saveCanonicalQuestion,
@@ -100,6 +100,8 @@ interface AppContextType extends Omit<ReturnType<typeof usePersonalStudy>, 'dail
   // Data collections
   questions: Question[];
   materials: Material[];
+  materialsError: string | null;
+  reloadMaterials: () => void;
   mistakes: MistakeRecord[];
   achievements: Achievement[];
   dailyMission: DailyMission;
@@ -216,7 +218,10 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   // Core Data
   const [questions, setQuestions] = useState<Question[]>([...historyQuestions, ...mathQuestions]);
-  const [materials, setMaterials] = useState<Material[]>(initialMaterials);
+  const [materials, setMaterials] = useState<Material[]>([]);
+  const [materialsScope,setMaterialsScope]=useState('');
+  const [materialsError,setMaterialsError]=useState<string|null>(null);
+  const [materialsRevision,setMaterialsRevision]=useState(0);
   const [mistakes, setMistakes] = useState<MistakeRecord[]>([]);
   const [achievements, setAchievements] = useState<Achievement[]>(initialAchievements);
   const study = usePersonalStudy(firebaseUser?.uid, currentUser.id === firebaseUser?.uid ? currentUser.selectedSubjects || [] : []);
@@ -738,32 +743,17 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     return () => unsubscribe();
   }, [firebaseUser]);
 
-  // 7. Materials listener
+  // 7. Materials are independent of preparation evidence and Planner.
   useEffect(() => {
-    const materialsRef = collection(db, 'materials');
-    const unsubscribe = onSnapshot(
-      materialsRef,
-      (snapshot) => {
-        if (!snapshot.empty) {
-          const list: Material[] = [];
-          snapshot.forEach((docSnap) => {
-            list.push({
-              id: docSnap.id,
-              ...(docSnap.data() as Omit<Material, 'id'>)
-            });
-          });
-          setMaterials(list);
-        } else {
-          setMaterials(initialMaterials);
-        }
-      },
-      (error) => {
-        console.warn('Materials listener note:', error.message);
-      }
-    );
-
-    return () => unsubscribe();
-  }, []);
+    setMaterials([]);setMaterialsError(null);
+    const uid=firebaseUser?.uid;
+    setMaterialsScope(`${uid || ''}:${currentGroup?.id || ''}`);
+    if(!uid||auth.currentUser?.uid!==uid)return;
+    return watchAccessibleMaterials(uid,currentGroup?.id,feed=>{
+      setMaterials(feed.materials);
+      setMaterialsError(Object.values(feed.errors).join(' / ')||null);
+    });
+  }, [firebaseUser?.uid,currentGroup?.id,materialsRevision]);
 
   // 8. Feynman Sessions listener
   useEffect(() => {
@@ -1347,19 +1337,22 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   // Material Actions
   const addMaterial = async (mat: Omit<Material, 'id' | 'createdAt' | 'createdBy' | 'creatorName'>) => {
+    const uid=auth.currentUser?.uid;
+    if(!uid||uid!==firebaseUser?.uid)throw new Error('Authentication required');
     const matId = `mat-${Date.now()}`;
     const newMat: Material = {
       ...mat,
       id: matId,
-      createdBy: firebaseUser?.uid || 'user',
+      createdBy: uid,
       creatorName: currentUser.name,
       groupId: currentGroup?.id,
       createdAt: new Date().toISOString()
     };
 
     try {
-      await setDoc(doc(db, 'materials', matId), newMat);
-      setMaterials((prev) => [newMat, ...prev]);
+      await setDoc(doc(db, 'materials', matId), removeUndefined(newMat));
+      if(auth.currentUser?.uid!==uid)throw new Error('Materials account changed');
+      setMaterials((prev) => [newMat, ...prev.filter(m=>m.id!==newMat.id)]);
       addXpNotification(50, 'Жаңа оқу материалы сәтті жүктелді! +50 XP 📚');
       triggerCelebration();
     } catch (err) {
@@ -1540,7 +1533,9 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         friends,
         allMembers,
         questions,
-        materials,
+        materials: auth.currentUser?.uid===firebaseUser?.uid&&materialsScope===`${firebaseUser?.uid || ''}:${currentGroup?.id || ''}`?materials:[],
+        materialsError: auth.currentUser?.uid===firebaseUser?.uid&&materialsScope===`${firebaseUser?.uid || ''}:${currentGroup?.id || ''}`?materialsError:null,
+        reloadMaterials: ()=>setMaterialsRevision(n=>n+1),
         mistakes,
         achievements,
         dailyMission,

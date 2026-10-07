@@ -23,6 +23,10 @@ window.studyApp={firebaseUser:{uid},isAuthenticated:!params.has('guest'),authLoa
     {
       name: "isolated-study",
       setup(b) {
+        b.onResolve({ filter: /lib\/firebase$/ }, () => ({
+          path: "auth",
+          namespace: "study-test",
+        }));
         b.onResolve({ filter: /context\/AppContext$/ }, () => ({
           path: "context",
           namespace: "study-test",
@@ -35,6 +39,8 @@ window.studyApp={firebaseUser:{uid},isAuthenticated:!params.has('guest'),authLoa
           contents:
             a.path === "context"
               ? "export const useApp=()=>window.studyApp;"
+              : a.path === "auth"
+                ? "export const auth={get currentUser(){return window.studyApp?.isAuthenticated?window.studyApp.firebaseUser:null;}};"
               : "export const recordSubjectStudySession=async()=>({});",
         }));
       },
