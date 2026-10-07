@@ -35,6 +35,8 @@ export function StudyOnboardingGate() {
   if (!uid || !app.isAuthenticated || app.authLoading) return null;
   if (app.studyOnboardingOpen)
     return <StudyOnboarding key={uid} onDeferred={() => setDismissed(uid)} />;
+  // Home owns its permanent setup card; other screens keep the dismissible invitation.
+  if (app.activeTab === 'dashboard') return null;
   // Only the acknowledged private-document result can establish absence.
   if (
     !app.studyProfileReady ||

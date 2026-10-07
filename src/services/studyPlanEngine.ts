@@ -44,8 +44,8 @@ export function selectedStudySubjects(
   const config = configuration(profile.configurationId, configs);
   return [
     ...new Set([
-      ...(config?.mandatorySubjectIds || []),
       ...profile.profileSubjectIds,
+      ...(config?.mandatorySubjectIds || []),
     ]),
   ].filter((id) => catalog.some((s) => s.id === id));
 }
