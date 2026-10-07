@@ -39,7 +39,9 @@ test('41 missions retain core mechanics and valid transitions; only CH00–07 ar
   // catalog, without claiming spring/friction/fluid lessons in Falling Bridge.
   const legacyCh05 = MECHANICS_PLAYABLE_CHAPTERS.find(ch => ch.id === 'ch_05_forces')!;
   for (const skill of ['weightlessness','hooke','static_friction','pascal','archimedes']) assert.ok(legacyCh05.missions?.some(m => m.skillIds.includes(skill)));
-  for (const skill of ['material_point', 'reference_frame', 'trajectory', 'path', 'displacement', 'scalar_vector', 'average_speed', 'speed', 'arrival_time', 'motion_prediction', 'acceleration_calculation', 'accelerated_displacement', 'newton_first', 'newton_second', 'newton_third', 'normal', 'tension', 'torque', 'center_of_mass', 'mechanical_work', 'power', 'potential_energy', 'kinetic_energy', 'energy_conservation', 'efficiency', 'flow_continuity', 'bernoulli', 'momentum_conservation', 'force_impulse', 'elastic_collision', 'recoil']) assert.ok(skills.has(skill), skill);
+  const legacyCh06 = MECHANICS_PLAYABLE_CHAPTERS.find(ch => ch.id === 'ch_06_energy')!;
+  for (const skill of ['flow_continuity','bernoulli']) assert.ok(legacyCh06.missions?.some(m => m.skillIds.includes(skill)));
+  for (const skill of ['material_point', 'reference_frame', 'trajectory', 'path', 'displacement', 'scalar_vector', 'average_speed', 'speed', 'arrival_time', 'motion_prediction', 'acceleration_calculation', 'accelerated_displacement', 'newton_first', 'newton_second', 'newton_third', 'normal', 'tension', 'torque', 'center_of_mass', 'mechanical_work', 'power', 'potential_energy', 'kinetic_energy', 'energy_conservation', 'efficiency', 'momentum_conservation', 'force_impulse', 'elastic_collision', 'recoil']) assert.ok(skills.has(skill), skill);
   for (const chapter of chapters.filter(ch => ch.isPlayable)) {
     const ids = chapter.scenes.map(s => s.id);
     assert.equal(new Set(ids).size, ids.length);

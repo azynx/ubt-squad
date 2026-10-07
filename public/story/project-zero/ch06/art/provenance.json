@@ -1,0 +1,17 @@
+{
+  "author": "Original UBT SQUAD commissioned AI illustration",
+  "provider": "OpenAI imagegen",
+  "retrievalDate": "2026-10-07",
+  "assets": [
+    {
+      "localFilename": "public/story/project-zero/ch06/art/heart.webp",
+      "generationId": "exec-beec6812-2b2a-476d-b79e-5a5ac81909fa",
+      "direction": "Ancient copper biomechanical heart below collapsed bridge; pearl jade vascular energy conduits, coral heat vents, original cinematic architecture; no characters, text or copyrighted references."
+    },
+    {
+      "localFilename": "public/story/project-zero/ch06/art/shaft.webp",
+      "generationId": "exec-531a69df-dea9-48cd-98ad-9dcacd33740f",
+      "direction": "Gravity reservoir shaft in matching copper biomechanical chamber; clear vertical rail and generator floor for physical overlays; original cinematic environment."
+    }
+  ]
+}
