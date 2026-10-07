@@ -1,0 +1,60 @@
+{
+  "method": "Number-masked token Jaccard overlap >= 0.72; exact normalized text is checked separately.",
+  "limitation": "Heuristic candidates are not a semantic guarantee. Different wording or suffixes can evade this check.",
+  "candidates": [
+    {
+      "left": "qb_math_ne_14",
+      "right": "qb_math_st_04",
+      "kind": "baseline_only",
+      "overlap": 1,
+      "leftQuestion": "Тізбектегі белгісіз санды табыңыз: 2, 6, 12, 20, 30, ?",
+      "rightQuestion": "Тізбектегі белгісіз санды табыңыз: 100, 96, 88, 76, 60, ?",
+      "disposition": "Preserved original. Similarity is a review candidate; sequence rules may differ. Do not silently delete original IDs."
+    },
+    {
+      "left": "qb_math_st_07",
+      "right": "math-22",
+      "kind": "baseline_only",
+      "overlap": 1,
+      "leftQuestion": "Сандық қатардың заңдылығын анықтап, сұрақ белгісінің орнындағы санды табыңыз: 1, 8, 27, 64, ?",
+      "rightQuestion": "Сандық қатардың заңдылығын анықтап, сұрақ белгісінің орнындағы санды табыңыз:\n3, 7, 15, 31, 63, ?",
+      "disposition": "Preserved original. Similarity is a review candidate; sequence rules may differ. Do not silently delete original IDs."
+    },
+    {
+      "left": "qb_math_st_01",
+      "right": "qb_math_st_15",
+      "kind": "baseline_only",
+      "overlap": 0.875,
+      "leftQuestion": "Тізбектегі заңдылықты анықтап, сұрақ белгісінің орнындағы санды табыңыз: 3, 5, 9, 17, 33, ?",
+      "rightQuestion": "Заңдылықты анықтап, сұрақ белгісінің орнындағы санды табыңыз: 1, 2, 6, 24, 120, ?",
+      "disposition": "Preserved original. Similarity is a review candidate; sequence rules may differ. Do not silently delete original IDs."
+    },
+    {
+      "left": "qb_math_wpe_12",
+      "right": "math-8",
+      "kind": "baseline_only",
+      "overlap": 0.813,
+      "leftQuestion": "Автомобиль жолдың бірінші жартысын 60 км/сағ, екінші жартысын 40 км/сағ жылдамдықпен жүріп өтті. Автомобильдің бүкіл жолдағы орташа жылдамдығы қандай?",
+      "rightQuestion": "Автомобиль жолдың бірінші жартысын 60 км/сағ жылдамдықпен, ал екінші жартысын 90 км/сағ жылдамдықпен жүріп өтті. Автомобильдің бүкіл жолдағы орташа жылдамдығын табыңыз:",
+      "disposition": "Preserved original. Similarity is a review candidate; sequence rules may differ. Do not silently delete original IDs."
+    },
+    {
+      "left": "qb_hist_mod_sov_04",
+      "right": "hist-18",
+      "kind": "baseline_only",
+      "overlap": 0.786,
+      "leftQuestion": "1945 жылы 30 сәуірде Берлиндегі Рейхстаг қабырғасына тұңғыш болып Жеңіс туын тіккен қазақ батыры:",
+      "rightQuestion": "1945 жылы 30 сәуірде Берлиндегі Рейхстаг қабырғасына алғашқылардың бірі болып Жеңіс туын тіккен қазақ батыры:",
+      "disposition": "Preserved original. Similarity is a review candidate; sequence rules may differ. Do not silently delete original IDs."
+    },
+    {
+      "left": "qb_expand_math_literacy_perimeter_area_09",
+      "right": "qb_expand_math_literacy_perimeter_area_10",
+      "kind": "involves_expansion",
+      "overlap": 0.75,
+      "leftQuestion": "8 м × 6 м тіктөртбұрыштың бұрышынан 3 м × 2 м бөлік кесілді. Қалған L пішінінің ауданы қанша?",
+      "rightQuestion": "8 м × 6 м тіктөртбұрыштың бұрышынан 3 м × 2 м бөлік кесілді. Қалған L пішінінің периметрі қанша?",
+      "disposition": "Shared L-shaped region; area and perimeter test different quantities and solution methods. Retained after content inspection."
+    }
+  ]
+}

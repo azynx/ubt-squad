@@ -12,15 +12,17 @@ import { SECTION_4_MODERN_QUESTIONS } from './historyQuestions/section4Modern';
 import { historyQuestions } from '../historyQuestions';
 import { mathQuestions } from '../mathQuestions';
 import { normalizeQuestionText } from './types';
+import { EXPANDED_MATH_QUESTIONS, EXPANDED_HISTORY_QUESTIONS } from './expansion';
 
 // =========================================================================
-// 1. ALL MATHEMATICAL LITERACY STARTER QUESTIONS (200 Questions, 10 Topics × 20)
+// 1. ALL MATHEMATICAL LITERACY STARTER QUESTIONS
 // =========================================================================
 export const ALL_STARTER_MATH_QUESTIONS: QuestionBankItem[] = [
   ...SECTION_1_NUMERIC_QUESTIONS,
   ...SECTION_2_UNCERTAINTY_QUESTIONS,
   ...SECTION_3_DEPENDENCIES_QUESTIONS,
-  ...SECTION_4_SPACE_QUESTIONS
+  ...SECTION_4_SPACE_QUESTIONS,
+  ...EXPANDED_MATH_QUESTIONS
 ];
 
 // =========================================================================
@@ -30,7 +32,8 @@ export const ALL_STARTER_HISTORY_QUESTIONS: QuestionBankItem[] = [
   ...SECTION_1_ANCIENT_QUESTIONS,
   ...SECTION_2_MEDIEVAL_QUESTIONS,
   ...SECTION_3_KHANATE_QUESTIONS,
-  ...SECTION_4_MODERN_QUESTIONS
+  ...SECTION_4_MODERN_QUESTIONS,
+  ...EXPANDED_HISTORY_QUESTIONS
 ];
 
 // Helper to migrate an existing frontend Question to QuestionBankItem
