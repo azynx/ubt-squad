@@ -161,6 +161,24 @@ service cloud.firestore {
       // Recreating a profile must not reset trusted reward/entitlement state.
       allow delete: if isFounderAdmin();
 
+      // Private preparation settings; never copied into publicly readable user/group profiles.
+      match /studyProfiles/{profileId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && profileId == 'current' &&
+          request.resource.data.keys().hasOnly(['version','userId','language','configurationId','targetScore','examDate','studyDaysPerWeek','availableMinutesPerDay','profileSubjectIds','selfAssessedLevels','updatedAt']) &&
+          request.resource.data.keys().hasAll(['version','userId','language','configurationId','targetScore','examDate','studyDaysPerWeek','availableMinutesPerDay','profileSubjectIds','selfAssessedLevels','updatedAt']) &&
+          request.resource.data.version == 1 && request.resource.data.userId == userId &&
+          request.resource.data.language in ['kk','ru'] &&
+          request.resource.data.configurationId in ['standard','creative','shortened','shortened_creative'] &&
+          request.resource.data.targetScore is int && request.resource.data.targetScore >= 1 && request.resource.data.targetScore <= 140 &&
+          request.resource.data.examDate is string && request.resource.data.examDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+          request.resource.data.studyDaysPerWeek is int && request.resource.data.studyDaysPerWeek >= 1 && request.resource.data.studyDaysPerWeek <= 7 &&
+          request.resource.data.availableMinutesPerDay is int && request.resource.data.availableMinutesPerDay >= 5 && request.resource.data.availableMinutesPerDay <= 240 &&
+          request.resource.data.profileSubjectIds is list && request.resource.data.profileSubjectIds.size() == 2 &&
+          request.resource.data.selfAssessedLevels is map && request.resource.data.updatedAt is string;
+        allow delete: if isOwner(userId);
+      }
+
       // User mistakes subcollection
       match /mistakes/{mistakeId} {
         allow read, write: if isOwner(userId);

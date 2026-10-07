@@ -1,3 +1,7 @@
+import {selectedStudySubjects} from '../services/studyPlanEngine';
+import {studySubject} from '../data/study/subjectCatalog';
+import { usePersonalStudy } from '../hooks/usePersonalStudy';
+import {recordSubjectStudySession} from '../services/personalStudyService';
 import { apiFetch } from '../lib/apiFetch';
 import { removeUndefined } from '../utils/firestorePayload';
 const memberProfile = (user: SquadMember) => Object.fromEntries(Object.entries(user).filter(([key]) => ['id', 'email', 'name', 'displayName', 'avatar', 'username', 'bio', 'selectedSubjects', 'status', 'statusText', 'lastSeen', 'targetToday', 'strongestSubject', 'weakestSubject', 'isCurrentUser', 'xp', 'weeklyXp', 'streak', 'questionsToday', 'totalQuestions', 'correctQuestions', 'accuracy', 'studyMinutes'].includes(key)));
@@ -76,7 +80,8 @@ interface XpNotification {
   message: string;
 }
 
-interface AppContextType {
+interface AppContextType extends Omit<ReturnType<typeof usePersonalStudy>, 'dailyMission'> {
+  recordPersonalStudySession: (subjectId:string,minutes:number)=>Promise<{rewardError?:string}>;
   // Auth state
   firebaseUser: FirebaseUser | null;
   authLoading: boolean;
@@ -197,20 +202,6 @@ const DEFAULT_USER: SquadMember = {
   role: 'member'
 };
 
-const DEFAULT_MISSION: DailyMission = {
-  id: 'mission-today',
-  date: new Date().toISOString().split('T')[0],
-  title: 'Бүгінгі ҰБТ мақсаты',
-  historyTarget: 20,
-  historyCompleted: 0,
-  mathTarget: 15,
-  mathCompleted: 0,
-  studyMinutesTarget: 30,
-  studyMinutesCompleted: 0,
-  rewardXp: 300,
-  completed: false
-};
-
 export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
@@ -228,7 +219,8 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const [materials, setMaterials] = useState<Material[]>(initialMaterials);
   const [mistakes, setMistakes] = useState<MistakeRecord[]>([]);
   const [achievements, setAchievements] = useState<Achievement[]>(initialAchievements);
-  const [dailyMission, setDailyMission] = useState<DailyMission>(DEFAULT_MISSION);
+  const study = usePersonalStudy(firebaseUser?.uid, currentUser.id === firebaseUser?.uid ? currentUser.selectedSubjects || [] : []);
+  const { dailyMission } = study;
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [challenges, setChallenges] = useState<FriendChallenge[]>([]);
   const [studyLogs, setStudyLogs] = useState<StudySessionLog[]>([]);
@@ -288,6 +280,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         email: userEmail,
         username: data.username || (isFounder ? 'ali' : (data.displayName || user.displayName || 'user').toLowerCase().replace(/[^a-z0-9_]/g, '')),
         bio: data.bio || data.statusText || (isFounder ? 'ҰБТ SQUAD негізін қалаушы 👑' : 'ҰБТ-ға бірге дайындалайық ⚡'),
+        createdAt: data.createdAt,
         selectedSubjects: data.selectedSubjects || ['Математикалық сауаттылық', 'Қазақстан тарихы'],
         isVerified: isFounder ? true : (data.isVerified || false),
         verificationType: isFounder ? 'founder' : (data.verificationType || undefined),
@@ -350,6 +343,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
     const initialProfile: SquadMember = {
       id: user.uid,
+      createdAt: new Date().toISOString(),
       name: preferredName,
       avatar: preferredAvatar,
       email: userEmail,
@@ -1501,12 +1495,12 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   };
 
   const completeDailyMission = async () => {
-    let awarded = 300;
+    if (!firebaseUser || !dailyMission.completed || study.studyError || study.studyLoading) return;
+    let awarded = 0;
     if (firebaseUser) {
       try { awarded = await requestReward({ kind: 'daily' }); }
       catch (err) { addXpNotification(0, err instanceof Error ? err.message : 'XP сақталмады'); return; }
     }
-    setDailyMission((prev) => ({ ...prev, completed: true }));
     if (awarded > 0) addXpNotification(awarded, `Күнделікті миссия толық аяқталды! +${awarded} XP 🏆`);
     triggerCelebration();
 
@@ -1518,6 +1512,22 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   return (
     <AppContext.Provider
       value={{
+        ...study,
+        recordPersonalStudySession: async (subjectId,minutes) => {
+          const uid=auth.currentUser?.uid;
+          if(!uid||uid!==firebaseUser?.uid)throw new Error('Study account changed');
+          const result=await recordSubjectStudySession(subjectId,minutes);
+          if(uid&&auth.currentUser?.uid===uid&&result.stats){
+            setCurrentUser(previous=>previous.id===uid?{...previous,...result.stats}:previous);
+            if(typeof result.xpAwarded === 'number' && result.xpAwarded > 0)addXpNotification(result.xpAwarded,'Оқу уақыты сақталды');
+          }
+          return result;
+        },
+        saveStudyProfile: async profile => {
+          const saved = await study.saveStudyProfile(profile);
+          setCurrentUser(previous => previous.id === saved.userId ? {...previous, selectedSubjects: selectedStudySubjects(saved).map(id => studySubject(id)!.name.kk)} : previous);
+          return saved;
+        },
         firebaseUser,
         authLoading,
         currentUser,

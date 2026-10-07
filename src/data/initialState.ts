@@ -129,17 +129,8 @@ export const initialFriends: SquadMember[] = [
 ];
 
 export const initialDailyMission: DailyMission = {
-  id: 'mission-today',
-  date: new Date().toISOString().split('T')[0],
-  title: 'Бүгінгі трио-мақсат',
-  historyTarget: 15,
-  historyCompleted: 11,
-  mathTarget: 10,
-  mathCompleted: 8,
-  studyMinutesTarget: 30,
-  studyMinutesCompleted: 25,
-  rewardXp: 300,
-  completed: false
+  id: 'mission-today', date: new Date().toISOString().slice(0,10), title: 'Бастапқы жоспар',
+  tasks: [], studyMinutesTarget: 0, studyMinutesCompleted: 0, rewardXp: 300, completed: false
 };
 
 export const initialAchievements: Achievement[] = [

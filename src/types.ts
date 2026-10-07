@@ -127,10 +127,7 @@ export interface DailyMission {
   id: string;
   date: string;
   title: string;
-  historyTarget: number;
-  historyCompleted: number;
-  mathTarget: number;
-  mathCompleted: number;
+  tasks: import("./types/study").StudyTask[];
   studyMinutesTarget: number;
   studyMinutesCompleted: number;
   rewardXp: number;

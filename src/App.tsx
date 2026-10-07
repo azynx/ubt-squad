@@ -1,3 +1,4 @@
+import {StudyOnboardingGate} from './components/study/StudyOnboarding';
 import React from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { Navbar } from './components/Navbar';
@@ -255,6 +256,7 @@ export default function App() {
   return (
     <AppProvider>
       <AppContent />
+      <StudyOnboardingGate />
     </AppProvider>
   );
 }
