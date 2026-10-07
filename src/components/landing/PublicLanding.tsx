@@ -26,7 +26,9 @@ import {
   FlowPreview,
 } from "./ProductPreviews";
 import { AuthModal } from "../AuthModal";
+import { ExperiencePreview, StorySpotlight } from "./ExperiencePreview";
 import "./landing.css";
+import "./landing-experience.css";
 const LANG_KEY = "ubt_landing_language";
 export function LandingAuthDialog({
   mode,
@@ -229,7 +231,7 @@ export function PublicLanding() {
                   {t.start}
                   <ArrowUpRight size={19} />
                 </Button>
-                <Button variant="secondary" onClick={() => go("how-it-works")}>
+                <Button variant="secondary" onClick={() => go("landing-demo")}>
                   {t.view}
                   <ArrowRight size={18} />
                 </Button>
@@ -240,30 +242,23 @@ export function PublicLanding() {
               </p>
             </div>
             <div className="lp-product-scene">
-              <div className="lp-preview-caption">
-                <span>UBT SQUAD</span>
-                <span>
-                  {t.demo}
-                  <span className="lp-cyan-dot" />
-                </span>
+              <div className="lp-demo-note">
+                <MarkerStroke kind="arrow" color="coral" />
+                {t.experience.freeTry}
               </div>
-              <PlanPreview t={t} hero />
-              <div className="lp-preview-footnote">
-                <span className="lp-drawn-arrow">
-                  <MarkerStroke kind="arrow" color="cyan" />
-                </span>
-                {t.workspace}
-              </div>
+              <ExperiencePreview t={t} />
             </div>
           </div>
-          <div className="lp-container lp-hero-bottom">
-            <span>01 / 04</span>
-            <span>{t.journeyEyebrow}</span>
-            <a href="#how-it-works" aria-label={t.view}>
-              ↓
-            </a>
+          <div className="lp-container lp-hero-benefits">
+            {t.experience.benefits.map((benefit, i) => (
+              <span key={benefit}>
+                <span className="lp-benefit-index">0{i + 1}</span>
+                {benefit}
+              </span>
+            ))}
           </div>
         </section>
+        <StorySpotlight t={t} onStart={() => setAuth("login")} />
         <section className="lp-journey" id="how-it-works" tabIndex={-1}>
           <div className="lp-container">
             <Reveal>

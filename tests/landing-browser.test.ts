@@ -64,6 +64,7 @@ app.get("/landing.css", (_, res) =>
     ),
 );
 app.use("/fonts", express.static("public/fonts"));
+app.use("/story", express.static("public/story"));
 const server = app.listen(4193, "127.0.0.1");
 if (process.env.LANDING_PREVIEW === "1") {
   console.log("Landing preview: http://127.0.0.1:4193");
@@ -135,6 +136,38 @@ if (process.env.LANDING_PREVIEW === "1") {
           await page.locator(".lp-reveal[data-reveal=waiting]").count(),
           0,
         );
+        const demo = page.locator(".lp-experience");
+        await demo.locator(".lp-demo-tabs button").nth(0).click();
+        const percent = demo.locator("input[type=range]");
+        await percent.press("Home");
+        for (let i = 0; i < 3; i++) await percent.press("ArrowRight");
+        assert.equal(
+          await demo.locator(".lp-demo-readout strong").last().textContent(),
+          "36",
+        );
+        assert.equal(
+          await demo.locator(".lp-demo-feedback.is-correct").count(),
+          1,
+        );
+        await demo.locator(".lp-demo-tabs button").nth(1).click();
+        const mass = demo.locator("input[type=range]");
+        await mass.press("End");
+        await demo.locator(".lp-demo-launch").click();
+        assert.ok(
+          (await demo.locator("[role=status]").textContent()).includes(
+            "20 kg·m/s",
+          ),
+        );
+        await demo.locator(".lp-demo-tabs button").nth(2).click();
+        assert.equal(await demo.locator(".lp-product-card").count(), 1);
+        await demo.locator(".lp-demo-tabs button").nth(0).click();
+        await page.locator(".lp-story-poster").scrollIntoViewIfNeeded();
+        await page.waitForFunction(() => {
+          const img = document.querySelector(
+            ".lp-story-poster img",
+          ) as HTMLImageElement;
+          return img?.naturalWidth > 0;
+        });
         await page.evaluate(() => {
           (document.activeElement as HTMLElement)?.blur();
           scrollTo(0, 0);
@@ -203,7 +236,7 @@ if (process.env.LANDING_PREVIEW === "1") {
         "language persists on reload",
       );
       console.log(
-        `PASS landing ${safari ? "WebKit" : "Edge"} ${width}: KAZ/RU, no clipping, sections, local fonts, register CTA, Escape/focus, persistence`,
+        `PASS landing ${safari ? "WebKit" : "Edge"} ${width}: KAZ/RU, interactive percent/momentum/progress demos, story artwork, no clipping, register CTA, Escape/focus, persistence`,
       );
     }
     if (!safari) {

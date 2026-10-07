@@ -8,10 +8,10 @@ The signed-out home page now introduces UBT SQUAD before opening the existing au
 - `landingCopy.ts`: one translation object for all landing text. KAZ is the default; the selection persists locally. Authentication retains its existing copy and logic.
 - `LandingPrimitives.tsx`: Button, NavLink, MarkerStroke, SectionHeading and ProductCard, plus restrained reveal/counter components.
 - `ProductPreviews.tsx`: read-only illustrations of topic review, daily missions, Mock UNT history and FLOW. Values are explicitly identified as examples; no student data or projected-score promises.
-- `landing.css`: scoped navy, yellow, coral, cyan and off-white tokens; marker strokes use SVG and transform/opacity transitions. No image assets, background video or continuous floating animation.
+- `landing.css`: scoped navy, yellow, coral, cyan and off-white tokens; marker strokes use SVG and transform/opacity transitions. No background video or continuous floating animation. The Story spotlight reuses the original CH07 transport-ring art; its provenance is documented in `docs/ch07-momentum-last-impact.md`.
 - `landing-fonts.css` and `public/fonts`: self-hosted Manrope and Unbounded with Cyrillic extensions for Kazakh. OFL license files and source/hash metadata are included in `public/fonts/provenance.json`.
 
-The gold tile with the Kazakh Ұ character preserves the existing application mark. Unbounded is limited to the hero accent. The reference informed only the requested cleanliness and small hand-drawn accents; no reference artwork, content or assets were reused.
+The gold tile with the Kazakh Ұ character preserves the existing application mark. Unbounded is limited to the hero accent. References from the education galleries on 99designs and Dribbble informed the product-first direction. No reference artwork, content or assets were reused. The stronger second version uses a paper hero, oversized ink typography, a warm yellow demonstration frame and a cinematic Story spotlight.
 
 ## Integration boundaries
 
@@ -31,3 +31,9 @@ The primary CTA opens registration; login opens the existing login mode. `AuthMo
 The browser harness bundles the actual landing against an isolated authentication adapter. It never creates accounts or contacts Firebase; authentication submission deliberately fails in this visual preview. `LANDING_PREVIEW=1 node --import tsx tests/landing-browser.test.ts` serves it at `http://127.0.0.1:4193`. Playwright can be supplied via `PLAYWRIGHT_MODULE`; `LANDING_WEBKIT=1` selects WebKit. The harness uses the production base stylesheet, so build first.
 
 No merge or deployment is part of this change.
+
+## Interactive preview revision
+
+`ExperiencePreview.tsx` adds three explicit demonstrations before registration: a percentage slider showing 15% of 240 = 36; a momentum experiment with adjustable mass; and clearly labelled sample progress. The simplified momentum animation shows perfectly inelastic coupling: both modules travel together after contact, and displacement scales with their shared speed `4m/(m+3)`. The revealed incoming/total momentum is `4m`. This is an explanatory schematic, not the actual course player. It uses local component state only and awards no XP. Reduced-motion mode shows the final state immediately.
+
+`landing-experience.css` scopes the experience-led presentation. `StorySpotlight` places the real PROJECT ZERO art directly after the hero. KAZ/RU demo instructions and feedback share the translation object. The browser checks exercise both sliders with the keyboard, verify 36 and 20 kg·m/s, switch to sample progress and verify that the local Story image loads in both Edge and WebKit.
