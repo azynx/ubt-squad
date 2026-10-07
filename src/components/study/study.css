@@ -7,6 +7,7 @@
   font: inherit;
 }
 .study-ui {
+  box-sizing: border-box;
   font-family: Manrope, Inter, system-ui, sans-serif;
   color: #f8fafc;
   line-height: 1.55;
@@ -237,6 +238,42 @@
   }
   .study-page {
     padding: 12px 0 40px;
+  }
+}
+.study-invitation {
+  position: fixed;
+  z-index: 45;
+  right: 24px;
+  bottom: 24px;
+  width: min(440px, calc(100vw - 32px));
+  padding: 24px;
+  background: #111827;
+  border: 1px solid #ffd97840;
+  border-radius: 22px;
+  box-shadow: 0 20px 70px #0005;
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+}
+.study-invitation h2 {
+  font-size: 25px;
+  margin: 16px 0 12px;
+}
+.study-invitation .study-language {
+  margin: 0;
+  gap: 4px;
+}
+.study-invitation .study-language button {
+  padding: 5px 8px;
+  font-size: 11px;
+}
+.study-invitation .study-kicker {
+  font-size: 10px;
+}
+@media (max-width: 500px) {
+  .study-invitation {
+    right: 16px;
+    bottom: 16px;
+    padding: 20px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

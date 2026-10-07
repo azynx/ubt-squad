@@ -24,6 +24,10 @@ export function watchPersonalStudy(
   uid: string,
   onChange: (value: StudySnapshot) => void,
   onError: (error: Error) => void,
+  profileObserver?: {
+    onProfile: (profile: StudyProfile | null) => void;
+    onError: () => void;
+  },
 ): () => void {
   const bucket: {
     profile: StudyProfile | null;
@@ -57,7 +61,11 @@ export function watchPersonalStudy(
       doc(db, "users", uid, "studyProfiles", "current"),
       { includeMetadataChanges: true },
       (snap) => {
-        if (auth.currentUser?.uid !== uid || snap.metadata.hasPendingWrites)
+        if (
+          disposed ||
+          auth.currentUser?.uid !== uid ||
+          snap.metadata.hasPendingWrites
+        )
           return;
         // An empty cache does not prove that the server has no profile.
         if (!snap.exists() && snap.metadata.fromCache) return;
@@ -65,15 +73,22 @@ export function watchPersonalStudy(
           bucket.profile = snap.exists()
             ? validateStudyProfile(snap.data(), uid)
             : null;
+          profileObserver?.onProfile(bucket.profile);
           if (snap.metadata.fromCache) partial.add("profile");
           else partial.delete("profile");
           ready.add("profile");
           emit();
         } catch (e) {
+          profileObserver?.onError();
           error(e as Error);
         }
       },
-      error,
+      (err) => {
+        if (!disposed && auth.currentUser?.uid === uid) {
+          profileObserver?.onError();
+          error(err);
+        }
+      },
     ),
   ];
   for (const [key, name] of [

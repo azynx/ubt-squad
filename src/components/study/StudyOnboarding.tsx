@@ -14,44 +14,87 @@ import "./study.css";
 
 export function StudyOnboardingGate() {
   const app = useApp();
-  const prompted = useRef("");
-  useEffect(() => {
-    const uid = app.firebaseUser?.uid;
-    if (
-      !uid ||
-      !app.isAuthenticated ||
-      app.authLoading ||
-      app.studyLoading ||
-      app.studyError ||
-      app.studyProfile ||
-      prompted.current === uid
-    )
-      return;
-    const created = Date.parse(app.currentUser.createdAt || "");
-    if (
-      Number.isFinite(created) &&
-      Date.now() - created >= 0 &&
-      Date.now() - created < 3600000 &&
-      !sessionStorage.getItem("study-dismissed:" + uid)
-    ) {
-      prompted.current = uid;
-      app.openStudyOnboarding();
+  const uid = app.firebaseUser?.uid;
+  const [dismissed, setDismissed] = useState<string | null>(null);
+  const [language, setLanguage] = useState<"kk" | "ru">(() => {
+    try {
+      return localStorage.getItem("ubt_landing_language") === "ru"
+        ? "ru"
+        : "kk";
+    } catch {
+      return "kk";
     }
-  }, [
-    app.firebaseUser?.uid,
-    app.isAuthenticated,
-    app.authLoading,
-    app.studyLoading,
-    app.studyError,
-    app.studyProfile,
-    app.currentUser.createdAt,
-  ]);
-  return app.isAuthenticated && app.studyOnboardingOpen ? (
-    <StudyOnboarding key={app.firebaseUser!.uid} />
-  ) : null;
+  });
+  let deferred = false;
+  try {
+    deferred =
+      !!uid && sessionStorage.getItem("study-dismissed:" + uid) === "1";
+  } catch {
+    /* In-memory dismissal still works when Safari storage is unavailable. */
+  }
+  if (!uid || !app.isAuthenticated || app.authLoading) return null;
+  if (app.studyOnboardingOpen)
+    return <StudyOnboarding key={uid} onDeferred={() => setDismissed(uid)} />;
+  // Only the acknowledged private-document result can establish absence.
+  if (
+    !app.studyProfileReady ||
+    app.studyProfile ||
+    dismissed === uid ||
+    deferred
+  )
+    return null;
+  const t = (kk: string, ru: string) => (language === "ru" ? ru : kk);
+  const later = () => {
+    setDismissed(uid);
+    try {
+      sessionStorage.setItem("study-dismissed:" + uid, "1");
+    } catch {
+      /* No account data is changed. */
+    }
+  };
+  return (
+    <aside
+      className="study-ui study-invitation"
+      aria-labelledby="study-invite-title"
+      lang={language}
+    >
+      <div className="study-row">
+        <span className="study-kicker">SQUAD · PERSONAL PLAN</span>
+        <div className="study-language">
+          <button
+            aria-pressed={language === "kk"}
+            onClick={() => setLanguage("kk")}
+          >
+            KAZ
+          </button>
+          <button
+            aria-pressed={language === "ru"}
+            onClick={() => setLanguage("ru")}
+          >
+            RU
+          </button>
+        </div>
+      </div>
+      <h2 id="study-invite-title">
+        {t("Жеке жоспарыңды баптайық", "Настроим твой личный план")}
+      </h2>
+      <p className="study-muted">
+        {t(
+          "2 минут • кейін өзгертуге болады",
+          "2 минуты • можно изменить позже",
+        )}
+      </p>
+      <div className="study-task-actions">
+        <button className="study-primary" onClick={app.openStudyOnboarding}>
+          {t("Жоспарды баптау", "Настроить план")} →
+        </button>
+        <button onClick={later}>{t("Кейінірек", "Позже")}</button>
+      </div>
+    </aside>
+  );
 }
 
-function StudyOnboarding() {
+function StudyOnboarding({ onDeferred }: { onDeferred: () => void }) {
   const app = useApp(),
     uid = app.firebaseUser!.uid;
   const [draft, setDraft] = useState<StudyProfile>(
@@ -86,7 +129,12 @@ function StudyOnboarding() {
     setDraft((p) => ({ ...p, ...patch }));
   };
   const close = () => {
-    sessionStorage.setItem("study-dismissed:" + uid, "1");
+    onDeferred();
+    try {
+      sessionStorage.setItem("study-dismissed:" + uid, "1");
+    } catch {
+      /* Optional setup never requires persistent browser storage. */
+    }
     app.closeStudyOnboarding();
   };
   useEffect(() => {
