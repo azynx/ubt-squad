@@ -1,0 +1,125 @@
+{
+  "assets": [
+    {
+      "family": "Manrope",
+      "subset": "cyrillic-ext",
+      "sourceUrl": "https://fonts.gstatic.com/s/manrope/v20/xn7gYHE41ni1AdIRggqxSuXd.woff2",
+      "stylesheetUrl": "https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Unbounded:wght@500..700&display=swap",
+      "localFilename": "public/fonts/manrope-cyrillic-ext.woff2",
+      "license": "SIL Open Font License 1.1",
+      "licenseUrl": "https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt",
+      "retrievalDate": "2026-10-07",
+      "sha256": "de37de877dc17e4577341fa68bb5cb526b53d54cb29721e674208546a3c7849d"
+    },
+    {
+      "family": "Manrope",
+      "subset": "cyrillic",
+      "sourceUrl": "https://fonts.gstatic.com/s/manrope/v20/xn7gYHE41ni1AdIRggOxSuXd.woff2",
+      "stylesheetUrl": "https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Unbounded:wght@500..700&display=swap",
+      "localFilename": "public/fonts/manrope-cyrillic.woff2",
+      "license": "SIL Open Font License 1.1",
+      "licenseUrl": "https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt",
+      "retrievalDate": "2026-10-07",
+      "sha256": "c268b459a9329e59fecf39a17618efd44c71735532048d60b12aab76a8c14914"
+    },
+    {
+      "family": "Manrope",
+      "subset": "greek",
+      "sourceUrl": "https://fonts.gstatic.com/s/manrope/v20/xn7gYHE41ni1AdIRggSxSuXd.woff2",
+      "stylesheetUrl": "https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Unbounded:wght@500..700&display=swap",
+      "localFilename": "public/fonts/manrope-greek.woff2",
+      "license": "SIL Open Font License 1.1",
+      "licenseUrl": "https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt",
+      "retrievalDate": "2026-10-07",
+      "sha256": "2fb2e8cbfd52ae46179a8b6024eb162f1f9c6de3d22d6e3a30d8f395de7220be"
+    },
+    {
+      "family": "Manrope",
+      "subset": "vietnamese",
+      "sourceUrl": "https://fonts.gstatic.com/s/manrope/v20/xn7gYHE41ni1AdIRggixSuXd.woff2",
+      "stylesheetUrl": "https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Unbounded:wght@500..700&display=swap",
+      "localFilename": "public/fonts/manrope-vietnamese.woff2",
+      "license": "SIL Open Font License 1.1",
+      "licenseUrl": "https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt",
+      "retrievalDate": "2026-10-07",
+      "sha256": "6bbb044ab420e07edb0a3042d2eb314b85e83a0182e945a15ab3b9092668dfd5"
+    },
+    {
+      "family": "Manrope",
+      "subset": "latin-ext",
+      "sourceUrl": "https://fonts.gstatic.com/s/manrope/v20/xn7gYHE41ni1AdIRggmxSuXd.woff2",
+      "stylesheetUrl": "https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Unbounded:wght@500..700&display=swap",
+      "localFilename": "public/fonts/manrope-latin-ext.woff2",
+      "license": "SIL Open Font License 1.1",
+      "licenseUrl": "https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt",
+      "retrievalDate": "2026-10-07",
+      "sha256": "3911b66d9f2e005a4b989223405d0e5032619c668597ba467cc76a23c8fffcfb"
+    },
+    {
+      "family": "Manrope",
+      "subset": "latin",
+      "sourceUrl": "https://fonts.gstatic.com/s/manrope/v20/xn7gYHE41ni1AdIRggexSg.woff2",
+      "stylesheetUrl": "https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Unbounded:wght@500..700&display=swap",
+      "localFilename": "public/fonts/manrope-latin.woff2",
+      "license": "SIL Open Font License 1.1",
+      "licenseUrl": "https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt",
+      "retrievalDate": "2026-10-07",
+      "sha256": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972"
+    },
+    {
+      "family": "Unbounded",
+      "subset": "cyrillic-ext",
+      "sourceUrl": "https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwtsZfrxE.woff2",
+      "stylesheetUrl": "https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Unbounded:wght@500..700&display=swap",
+      "localFilename": "public/fonts/unbounded-cyrillic-ext.woff2",
+      "license": "SIL Open Font License 1.1",
+      "licenseUrl": "https://github.com/google/fonts/blob/main/ofl/unbounded/OFL.txt",
+      "retrievalDate": "2026-10-07",
+      "sha256": "f25c38d28da3d57b68419590e7165c382e99bab3548baf4a498af93f87d3e518"
+    },
+    {
+      "family": "Unbounded",
+      "subset": "cyrillic",
+      "sourceUrl": "https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwv8ZfrxE.woff2",
+      "stylesheetUrl": "https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Unbounded:wght@500..700&display=swap",
+      "localFilename": "public/fonts/unbounded-cyrillic.woff2",
+      "license": "SIL Open Font License 1.1",
+      "licenseUrl": "https://github.com/google/fonts/blob/main/ofl/unbounded/OFL.txt",
+      "retrievalDate": "2026-10-07",
+      "sha256": "e30bf6a6063b6a47232bbd657e24c7cf4fdaf76fc2c50d92d9ee63e2ad2087cf"
+    },
+    {
+      "family": "Unbounded",
+      "subset": "vietnamese",
+      "sourceUrl": "https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwtMZfrxE.woff2",
+      "stylesheetUrl": "https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Unbounded:wght@500..700&display=swap",
+      "localFilename": "public/fonts/unbounded-vietnamese.woff2",
+      "license": "SIL Open Font License 1.1",
+      "licenseUrl": "https://github.com/google/fonts/blob/main/ofl/unbounded/OFL.txt",
+      "retrievalDate": "2026-10-07",
+      "sha256": "aa6b9cba3768a781df88a462a85ca40c6644662bb7d59ab4375ad1ff64f51251"
+    },
+    {
+      "family": "Unbounded",
+      "subset": "latin-ext",
+      "sourceUrl": "https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwtcZfrxE.woff2",
+      "stylesheetUrl": "https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Unbounded:wght@500..700&display=swap",
+      "localFilename": "public/fonts/unbounded-latin-ext.woff2",
+      "license": "SIL Open Font License 1.1",
+      "licenseUrl": "https://github.com/google/fonts/blob/main/ofl/unbounded/OFL.txt",
+      "retrievalDate": "2026-10-07",
+      "sha256": "845e1c9fe2e9a7bfbedfeb447fbeba4bc1b5ecd6246277910ccdaad35a7a532c"
+    },
+    {
+      "family": "Unbounded",
+      "subset": "latin",
+      "sourceUrl": "https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwu8Zf.woff2",
+      "stylesheetUrl": "https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Unbounded:wght@500..700&display=swap",
+      "localFilename": "public/fonts/unbounded-latin.woff2",
+      "license": "SIL Open Font License 1.1",
+      "licenseUrl": "https://github.com/google/fonts/blob/main/ofl/unbounded/OFL.txt",
+      "retrievalDate": "2026-10-07",
+      "sha256": "22f9b928aa3928a896340422b54d690fbb5875c30eae4c106f029c61f2289fd6"
+    }
+  ]
+}
