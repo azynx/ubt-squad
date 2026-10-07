@@ -32,7 +32,8 @@ export function usePersonalStudy(
     data: StudySnapshot;
     loading: boolean;
     error: string | null;
-  }>({ data: empty, loading: true, error: null });
+    profileReady: boolean;
+  }>({ data: empty, loading: true, error: null, profileReady: false });
   const [open, setOpen] = useState(false),
     [revision, setRevision] = useState(0),
     [date, setDate] = useState(studyDate());
@@ -42,17 +43,42 @@ export function usePersonalStudy(
   }, []);
   useEffect(() => {
     setOpen(false);
-    setState({ uid, data: empty, loading: !!uid, error: null });
+    setState({
+      uid,
+      data: empty,
+      loading: !!uid,
+      error: null,
+      profileReady: false,
+    });
     if (!uid) return;
     return watchPersonalStudy(
       uid,
-      (data) => setState({ uid, data, loading: false, error: null }),
+      (data) =>
+        setState({
+          uid,
+          data,
+          loading: false,
+          error: null,
+          profileReady: true,
+        }),
       (err) =>
         setState((prev) =>
           prev.uid === uid
             ? { ...prev, loading: false, error: err.message }
             : prev,
         ),
+      {
+        onProfile: (profile) =>
+          setState((prev) =>
+            prev.uid === uid
+              ? { ...prev, data: { ...prev.data, profile }, profileReady: true }
+              : prev,
+          ),
+        onError: () =>
+          setState((prev) =>
+            prev.uid === uid ? { ...prev, profileReady: false } : prev,
+          ),
+      },
     );
   }, [uid, revision]);
   const data = state.uid === uid ? state.data : empty,
@@ -121,7 +147,11 @@ export function usePersonalStudy(
       const checked = await savePersonalStudyProfile(profile);
       setState((prev) =>
         prev.uid === uid
-          ? { ...prev, data: { ...prev.data, profile: checked } }
+          ? {
+              ...prev,
+              data: { ...prev.data, profile: checked },
+              profileReady: true,
+            }
           : prev,
       );
       setOpen(false);
@@ -131,6 +161,7 @@ export function usePersonalStudy(
   );
   return {
     studyProfile: data.profile,
+    studyProfileReady: state.uid === uid && state.profileReady,
     studyAnalytics: analytics,
     studyWeek: week,
     studySnapshot: data,

@@ -17,3 +17,5 @@
 @media(prefers-reduced-motion:reduce){.sp-root *,.sp-dialog *{animation:none!important;transition:none!important;scroll-behavior:auto!important}.sp-root button:hover,.sp-dialog button:hover{transform:none!important}}
 .sp-agenda{display:grid;gap:1px;margin-top:20px;border-top:1px solid #deded5}.sp-agenda button{display:flex;align-items:center;gap:12px;min-height:46px;padding:10px 0;background:transparent;border:0;border-bottom:1px solid #deded5;color:#111827;font-size:11px;text-align:left}.sp-agenda span{font-size:10px;color:#747b88}.sp-agenda strong{flex:1;overflow-wrap:anywhere}.sp-agenda small{font-size:10px;white-space:nowrap;color:#747b88}
 .sp-calendar-block.is-compact{padding:0}.sp-calendar-block.is-compact>strong,.sp-calendar-block.is-compact>span,.sp-calendar-block.is-compact>.sp-block-edit{display:none}
+
+.sp-shell{flex-wrap:wrap}.sp-header-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp-study-settings{border:1px solid #ffffff30;border-radius:9px;padding:8px 12px;color:#ffd978;background:#ffffff08;font-size:12px;font-weight:700}

@@ -152,3 +152,49 @@ test("timer evidence is acknowledged once even if reward server fails; failed ev
     /Invalid study session/,
   );
 });
+
+test("private profile presence resolves independently of analytics; cache, failures and account changes remain unknown", async () => {
+  const { sandbox, service } = await transport();
+  const profiles: any[] = [],
+    snapshots: any[] = [],
+    errors: string[] = [];
+  let profileErrors = 0;
+  const stop = service.watchPersonalStudy(
+    "student",
+    (snapshot: any) => snapshots.push(snapshot),
+    (error: Error) => errors.push(error.message),
+    {
+      onProfile: (profile: any) => profiles.push(profile),
+      onError: () => profileErrors++,
+    },
+  );
+  const snapshot = (cache = false, pending = false, value: any = null) => ({
+    exists: () => value !== null,
+    data: () => value,
+    metadata: { fromCache: cache, hasPendingWrites: pending },
+  });
+  const listener = sandbox.listeners["users/student/studyProfiles/current"];
+  listener.callback(snapshot(true));
+  listener.callback(snapshot(false, true));
+  assert.equal(profiles.length, 0);
+  listener.callback(snapshot());
+  assert.equal(profiles.length,1);
+  assert.equal(profiles[0],null);
+  assert.equal(snapshots.length, 0);
+  sandbox.listeners.learningEvents.error(new Error("analytics denied"));
+  assert.equal(profileErrors, 0);
+  assert.deepEqual(errors, ["analytics denied"]);
+  listener.callback(snapshot(false, false, profile));
+  assert.equal(profiles[1].userId, "student");
+  sandbox.testAuth.currentUser = { uid: "other" };
+  listener.callback(snapshot());
+  listener.error(new Error("stale profile error"));
+  assert.equal(profiles.length, 2);
+  assert.equal(profileErrors, 0);
+  sandbox.testAuth.currentUser = { uid: "student" };
+  listener.error(new Error("profile denied"));
+  assert.equal(profileErrors, 1);
+  stop();
+  listener.callback(snapshot());
+  assert.equal(profiles.length, 2);
+});

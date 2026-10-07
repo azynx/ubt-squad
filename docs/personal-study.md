@@ -4,7 +4,9 @@
 
 Authenticated settings live at `users/{uid}/studyProfiles/current` (version 1). Only their owner may read/write them. A Firestore batch writes settings and legacy `users.selectedSubjects` labels together. Private exam date, availability, goal and self-assessment never enter group-member documents. Failed writes do not close onboarding or claim success. Old learning data is not migrated or overwritten.
 
-Newly created accounts receive a dismissible setup dialog. Existing accounts get an optional setup button. Account changes clear hook state and unsubscribe all four evidence listeners. Loading, denied reads, pending writes and empty offline cache are not interpreted as zero mastery. After a read failure the UI requires an explicit retry.
+After authentication/profile restoration, an acknowledged missing `studyProfiles/current` shows a non-blocking KAZ/RU setup invitation for both existing and new accounts. Account creation date never determines eligibility. The same onboarding opens only after the user chooses setup. Deferral is scoped to the authenticated UID and browser-tab session, with an in-memory fallback when storage is unavailable; it does not write account data. A valid private profile suppresses automatic invitations. Dashboard/profile settings and SQUAD Planner provide explicit editing later.
+
+Private profile readiness is tracked independently of analytics: unavailable learning history cannot prevent an invitation when the private document is known to be absent, and does not become fake zero-data analytics. A pending, denied or empty cached profile result cannot establish absence. Account changes clear hook state and unsubscribe all four evidence listeners. After an analytics read failure the statistics UI requires an explicit retry.
 
 The catalog in `src/data/study/subjectCatalog.ts` separates eligible subjects, mandatory subjects per exam configuration and question-bank availability. FLOW/profile pickers use the same names. Existing Mock UNT keeps its scoring/question configuration and consumes catalog identities. This does not claim that Mock UNT supports every newly selectable configuration.
 

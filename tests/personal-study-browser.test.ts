@@ -7,10 +7,10 @@ import { pathToFileURL } from "node:url";
 // Actual UI + actual pure planner, isolated from production Firebase and auth.
 const compiled = await build({
   stdin: {
-    contents: `import React,{useState} from 'react';import {createRoot} from 'react-dom/client';import {StudyDashboard} from './src/components/study/StudyDashboard';import {StudyOnboardingGate} from './src/components/study/StudyOnboarding';import {buildStudyWeek,computeStudyAnalytics,selectedStudySubjects} from './src/services/studyPlanEngine';
+    contents: `import React,{useState} from 'react';import {createRoot} from 'react-dom/client';import {StudyDashboard} from './src/components/study/StudyDashboard';import {StudyOnboardingGate} from './src/components/study/StudyOnboarding';import {SquadPlannerMain} from './src/features/planner/SquadPlannerMain';import {buildStudyWeek,computeStudyAnalytics,selectedStudySubjects} from './src/services/studyPlanEngine';
 const profile={version:1,userId:'student',language:'kk',configurationId:'standard',targetScore:120,examDate:'2027-06-01',studyDaysPerWeek:7,availableMinutesPerDay:60,profileSubjectIds:['biology','chemistry'],selfAssessedLevels:{},updatedAt:''};
-function Preview(){const [p,setP]=useState(new URLSearchParams(location.search).has('configured')?profile:null),[open,setOpen]=useState(false);const ids=p?selectedStudySubjects(p):['history','math_literacy','reading_literacy'];const week=p?buildStudyWeek(p,[]):[];
-window.studyApp={firebaseUser:{uid:'student'},isAuthenticated:true,authLoading:false,currentUser:{id:'student',createdAt:new URLSearchParams(location.search).has('new')?new Date().toISOString():'2020-01-01'},studyProfile:p,studyLoading:false,studyError:null,studySnapshot:{events:[],mockScores:[],sessions:[],partial:false},studyAnalytics:computeStudyAnalytics('student',ids,[]),studyWeek:week,dailyMission:{completed:false},questions:[],studyOnboardingOpen:open,openStudyOnboarding:()=>setOpen(true),closeStudyOnboarding:()=>setOpen(false),saveStudyProfile:async saved=>{if(window.failStudySave)throw Error('permission-denied: test transport');window.savedStudyProfile=saved;setP(saved);setOpen(false);return saved;},setActiveTab:()=>{},reloadStudy:()=>{}};return <><StudyDashboard/><StudyOnboardingGate/></>;}createRoot(document.getElementById('root')).render(<Preview/>);`,
+function Preview(){const params=new URLSearchParams(location.search),uid=params.get('user')||'student';const [p,setP]=useState(params.has('configured')?{...profile,userId:uid}:null),[open,setOpen]=useState(false);const ids=p?selectedStudySubjects(p):['history','math_literacy','reading_literacy'];const week=p?buildStudyWeek(p,[]):[];
+window.studyApp={firebaseUser:{uid},isAuthenticated:!params.has('guest'),authLoading:params.has('authLoading'),currentUser:{id:uid,xp:750,currentGroupId:'original-squad',selectedSubjects:[],createdAt:params.has('undated')?undefined:params.has('new')?new Date().toISOString():'2020-01-01'},studyProfile:p,studyProfileReady:!params.has('pending')&&!params.has('profileError'),studyLoading:params.has('pending')||params.has('evidencePending'),studyError:params.has('profileError')?'permission-denied':null,studySnapshot:{events:[],mockScores:[],sessions:[],partial:false},studyAnalytics:computeStudyAnalytics('student',ids,[]),studyWeek:week,dailyMission:{completed:false},questions:[],studyOnboardingOpen:open,openStudyOnboarding:()=>setOpen(true),closeStudyOnboarding:()=>setOpen(false),saveStudyProfile:async saved=>{if(window.failStudySave)throw Error('permission-denied: test transport');window.savedStudyProfile=saved;setP(saved);setOpen(false);return saved;},setActiveTab:()=>{},reloadStudy:()=>{}};return <>{params.has('planner')?<SquadPlannerMain/>:<StudyDashboard/>}<StudyOnboardingGate/></>;}createRoot(document.getElementById('root')).render(<Preview/>);`,
     loader: "tsx",
     resolveDir: process.cwd(),
   },
@@ -122,7 +122,10 @@ if (process.env.STUDY_PREVIEW === "1") {
     await page.goto("http://127.0.0.1:4194/");
     await page.getByRole("heading", { level: 1 }).waitFor();
     assert.equal(await page.locator("dialog[open]").count(), 0);
-    await page.getByRole("button", { name: "Жоспарды баптау" }).click();
+    await page
+      .locator(".study-invitation")
+      .getByRole("button", { name: "Жоспарды баптау" })
+      .click();
     const dialog = page.locator("dialog[open]");
     await dialog.waitFor();
     await dialog.getByRole("button", { name: "RU", exact: true }).click();
@@ -166,16 +169,91 @@ if (process.env.STUDY_PREVIEW === "1") {
     assert.equal(saved.availableMinutesPerDay, 30);
     assert.deepEqual(saved.profileSubjectIds, ["biology", "chemistry"]);
     assert.deepEqual(saved.selfAssessedLevels, {});
-    await page.goto("http://127.0.0.1:4194/?new=1");
+    assert.equal(await page.locator(".study-invitation").count(), 0);
+    for (const suffix of ["", "?new=1", "?undated=1"]) {
+      await page.evaluate(() => sessionStorage.clear());
+      await page.goto("http://127.0.0.1:4194/" + suffix);
+      const invite = page.locator(".study-invitation");
+      await invite.waitFor();
+      assert.equal(await invite.evaluate((node:HTMLElement)=>{const rect=node.getBoundingClientRect();return rect.left>=0&&rect.right<=innerWidth;}),true);
+      assert.equal(await page.locator("dialog[open]").count(), 0);
+      assert.equal(
+        await invite.getByText("2 минут • кейін өзгертуге болады").count(),
+        1,
+      );
+      assert.equal(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        true,
+      );
+      await page.screenshot({
+        path:
+          outputs +
+          "/migration" +
+          (suffix.includes("new")
+            ? "-new"
+            : suffix.includes("undated")
+              ? "-undated"
+              : "-existing") +
+          (process.env.STUDY_WEBKIT ? "-webkit" : "") +
+          ".png",
+        fullPage: true,
+      });
+      await invite.getByRole("button", { name: "Кейінірек" }).click();
+      assert.equal(await page.locator(".study-invitation").count(), 0);
+      await page.reload();
+      await page.getByRole("heading", { level: 1 }).waitFor();
+      assert.equal(await page.locator(".study-invitation").count(), 0);
+      assert.equal(
+        await page.evaluate(() => (window as any).studyApp.currentUser.xp),
+        750,
+      );
+      assert.equal(
+        await page.evaluate(
+          () => (window as any).studyApp.currentUser.currentGroupId,
+        ),
+        "original-squad",
+      );
+    }
+    await page.goto("http://127.0.0.1:4194/?user=second");
+    await page.locator(".study-invitation").waitFor();
+    for (const suffix of [
+      "?guest=1",
+      "?authLoading=1",
+      "?pending=1",
+      "?profileError=1",
+      "?configured=1",
+      "?configured=1&new=1",
+    ]) {
+      await page.evaluate(() => sessionStorage.clear());
+      await page.goto("http://127.0.0.1:4194/" + suffix);
+      await page.waitForTimeout(100);
+      assert.equal(await page.locator(".study-invitation").count(), 0);
+      assert.equal(await page.locator("dialog[open]").count(), 0);
+    }
+    await page.goto("http://127.0.0.1:4194/?evidencePending=1");
+    await page.locator(".study-invitation").waitFor();
+    await page.goto("http://127.0.0.1:4194/?configured=1&planner=1");
+    await page.locator(".sp-study-settings").waitFor();
+    assert.equal(await page.locator(".study-invitation").count(), 0);
+    assert.equal(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      true,
+    );
+    await page.locator(".sp-study-settings").click();
     await page.locator("dialog[open]").waitFor();
-    await page
-      .locator("dialog[open]")
-      .getByRole("button", { name: "Кейінірек" })
-      .click();
-    assert.equal(await page.locator("dialog[open]").count(), 0);
+    assert.equal(
+      await page
+        .getByRole("heading", { name: "Қай ҰБТ форматына дайындаласың?" })
+        .count(),
+      1,
+    );
     assert.deepEqual(errors, []);
     console.log(
-      "PASS: desktop/mobile KAZ/RU, no fake metrics, optional legacy setup, new-account flow, save failure/retry.",
+      "PASS: desktop/mobile KAZ/RU, no fake metrics, document-driven migration invitation, dismissal, account isolation, planner editing, save failure/retry.",
     );
   } finally {
     await browser.close();
