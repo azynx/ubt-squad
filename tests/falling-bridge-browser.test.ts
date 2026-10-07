@@ -146,7 +146,7 @@ try {
   failCompletion=false;loseCompletionResponse=false;await click('Қайта сақтау');await page.getByRole('button',{name:'CH06 · ENERGY CORE →',exact:true}).waitFor();
   const saved=await progress(course);assert.ok(saved.completedChapterIds.includes('ch_05_forces'));assert.equal(saved.chapterStates.ch_06_energy.status,'available');assert.equal(saved.totalXpEarned,370);
   const again=await completeStoryChapter(uid,{courseId:course,chapterId:'ch_05_forces'});assert.equal(again.xpAwarded,0);
-  await page.screenshot({path:artifacts+`/complete-${safari?'webkit-':''}${width}.png`,fullPage:true});await click('CH06 · ENERGY CORE →');await page.getByRole('dialog',{name:'SQUAD STORY',exact:true}).waitFor();
+  await page.screenshot({path:artifacts+`/complete-${safari?'webkit-':''}${width}.png`,fullPage:true});await click('CH06 · ENERGY CORE →');await page.getByRole('dialog',{name:'PROJECT ZERO · CH06 HEART OF NEXUS',exact:true}).waitFor();
   await page.evaluate(()=>localStorage.clear());await page.reload();const reloaded=await progress(course);assert.equal(reloaded.chapterStates.ch_05_forces.status,'completed');assert.equal(reloaded.totalXpEarned,370);
   console.log(`PASS CH05 ${safari?'WebKit/iPhone':'Edge'} ${width}: 12 scenes, drag, retries, pause/hidden, save reload, 80 XP once, CH06 entry`);
  }
