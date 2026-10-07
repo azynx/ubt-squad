@@ -1,10 +1,12 @@
 import { CHRONICLE_COURSE } from '../../data/story/chronicle/courseDefinition';
 import { ChronicleSeasonMap } from './chronicle/ChronicleSeasonMap';
+import { ENGLISH_COURSE, ENGLISH_ID } from '../../data/story/english/courseDefinition';
 import React, { useState, useEffect } from 'react';
 import { StoryCourse, StoryChapter, UserStoryProgress } from '../../types/story';
 import { PHYSICS_PROJECT_ZERO_COURSE } from '../../data/story/physicsProjectZero/courseDefinition';
 import { StorySeasonMap } from './StorySeasonMap';
 const StoryChapterPlayer = React.lazy(() => import('./StoryChapterPlayer').then(module => ({ default: module.StoryChapterPlayer })));
+const EnglishEpisodePlayer = React.lazy(() => import('./english/EnglishEpisodePlayer').then(module => ({ default: module.EnglishEpisodePlayer })));
 import { loadStoryProgress, createDefaultStoryProgress, hasPendingStoryCompletion } from '../../services/storyProgressService';
 import { useApp } from '../../context/AppContext';
 
@@ -20,7 +22,7 @@ export const SquadStoryMain: React.FC<SquadStoryMainProps> = ({
   onBackToCourses
 }) => {
   const { currentUser, setActiveTab } = useApp();
-  const course: StoryCourse = courseId === CHRONICLE_COURSE.id ? CHRONICLE_COURSE : PHYSICS_PROJECT_ZERO_COURSE;
+  const course: StoryCourse = courseId === ENGLISH_ID ? ENGLISH_COURSE : courseId === CHRONICLE_COURSE.id ? CHRONICLE_COURSE : PHYSICS_PROJECT_ZERO_COURSE;
   const currentSeason = course.seasons[0];
 
   const [progress, setProgress] = useState<UserStoryProgress>(() =>
@@ -109,7 +111,7 @@ export const SquadStoryMain: React.FC<SquadStoryMainProps> = ({
             ⚡
           </div>
           <p className="text-sm font-bold text-slate-300">
-            {course.subjectId === 'history' ? 'Мұрағат жүктелуде…' : 'NEXUS деректер базасы жүктелуде...'}
+            {course.subjectId === 'english' ? 'История загружается…' : course.subjectId === 'history' ? 'Мұрағат жүктелуде…' : 'NEXUS деректер базасы жүктелуде...'}
           </p>
         </div>
       </div>
@@ -118,6 +120,7 @@ export const SquadStoryMain: React.FC<SquadStoryMainProps> = ({
 
   // If inside an active chapter scene runner
   if (activeChapter) {
+    if (course.id === ENGLISH_ID) return <React.Suspense fallback={<div className="p-8 text-stone-200">Открываем историю…</div>}><EnglishEpisodePlayer key={`${currentUser?.id || 'guest'}_${activeChapter.id}`} initialState={progress.chapterStates[activeChapter.id]} onExit={() => void handleExitToMap()}/></React.Suspense>;
     const nextChapter = currentSeason.chapters.find(
       (c) => c.chapterNumber === activeChapter.chapterNumber + 1
     );
@@ -140,6 +143,7 @@ export const SquadStoryMain: React.FC<SquadStoryMainProps> = ({
   }
 
   if (course.subjectId === 'history') return <ChronicleSeasonMap season={currentSeason} progress={progress} onSelectChapter={handleSelectChapter} onBackToCourses={onBackToCourses || (() => setActiveTab('courses'))}/>;
+  if (course.id === ENGLISH_ID) return <section className="rounded-3xl p-7 sm:p-12 bg-[#f6eddd] text-[#3f3930] space-y-5"><button className="min-h-11" onClick={onBackToCourses || (() => setActiveTab('courses'))}>← Курсы</button><p className="text-xs tracking-widest">SQUAD ENGLISH · БЕСПЛАТНО</p><h1 className="text-4xl sm:text-6xl font-serif">NO WORDS</h1><p className="max-w-lg leading-relaxed">Ты просыпаешься на чужой улице. Первые слова станут мостом к миру, который пока тебя не понимает.</p><img className="rounded-2xl w-full max-h-80 object-cover" src="/story/english/ep00/art/city-day-1280.webp" alt="Тёплая рисованная улица незнакомого города"/><p className="text-sm">EPISODE 00 · 7–10 минут · 11 первых слов</p><button className="min-h-12 rounded-xl bg-[#49666e] text-[#fff8eb] px-7" onClick={() => handleSelectChapter(currentSeason.chapters[0])}>{progress.completedChapterIds.length ? 'Пройти снова' : progress.chapterStates[currentSeason.chapters[0].id]?.lastSceneId ? 'Продолжить историю' : 'Начать историю'}</button><p className="text-sm">{progress.completedChapterIds.length ? 'EPISODE 00 завершён. История продолжится.' : 'Достаточно любопытства. Знать английский заранее не нужно.'}</p></section>;
   // Main Season Circuit Map View
   return (
     <StorySeasonMap

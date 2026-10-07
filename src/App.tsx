@@ -83,6 +83,8 @@ const AppContent: React.FC = () => {
           setActiveTab('squad_story');
         } else if (tabParam === 'mock-unt' || tabParam === 'mock_unt') {
           setActiveTab('mock_unt');
+        } else if (tabParam === 'squad_english') {
+          setActiveTab('squad_english');
         } else if (tabParam === 'history_chronicle') {
           setActiveTab('history_chronicle');
         } else if (tabParam === 'history' || tabParam === 'math') {
@@ -119,6 +121,8 @@ const AppContent: React.FC = () => {
         return <AlinurDjtCourseMain />;
       case 'history_chronicle':
         return <React.Suspense fallback={<div className="p-8 text-slate-300">Мұрағат жүктелуде…</div>}><SquadStoryMain key="history_chronicle" courseId="history_chronicle" /></React.Suspense>;
+      case 'squad_english':
+        return <React.Suspense fallback={<div className="p-8 text-stone-200">История загружается…</div>}><SquadStoryMain key="squad_english" courseId="squad_english" /></React.Suspense>;
       case 'squad_story':
       case 'story':
         return <React.Suspense fallback={<div className="p-8 text-slate-300">SQUAD STORY жүктелуде…</div>}><SquadStoryMain /></React.Suspense>;

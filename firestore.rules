@@ -521,7 +521,7 @@ service cloud.firestore {
 
     // Bookmarks can add a missing legacy chapter, but cannot change server fields.
     function storyChapterIds(course) {
-      return course == 'physics_project_zero' ? ['ch_00_prologue', 'ch_01_motion', 'ch_02_velocity', 'ch_03_acceleration', 'ch_04_newton', 'ch_05_forces', 'ch_06_energy', 'ch_07_momentum', 'ch_08_ghost_trial', 'ch_09_final_boss'] : ['chr_01_origin', 'chr_02_map'];
+      return course == 'squad_english' ? ['en_ep00_no_words'] : course == 'physics_project_zero' ? ['ch_00_prologue', 'ch_01_motion', 'ch_02_velocity', 'ch_03_acceleration', 'ch_04_newton', 'ch_05_forces', 'ch_06_energy', 'ch_07_momentum', 'ch_08_ghost_trial', 'ch_09_final_boss'] : ['chr_01_origin', 'chr_02_map'];
     }
     function storyBookmarkOnly(key) {
       let before = resource.data.get('chapterStates', {}).get(key, {});
@@ -530,15 +530,15 @@ service cloud.firestore {
     }
     function initialStoryChapter(key) {
       let state = request.resource.data.chapterStates.get(key, {});
-      let first = request.resource.data.courseId == 'physics_project_zero' ? 'ch_00_prologue' : 'chr_01_origin';
+      let first = request.resource.data.courseId == 'squad_english' ? 'en_ep00_no_words' : request.resource.data.courseId == 'physics_project_zero' ? 'ch_00_prologue' : 'chr_01_origin';
       return state is map && state.keys().hasOnly(['status', 'lastSceneId', 'sceneStates', 'choiceMemory', 'lastCheckpointId']) &&
         state.get('status', key == first ? 'available' : 'locked') == (key == first ? 'available' : 'locked');
     }
     match /storyProgress/{progressId} {
       allow read: if isFounderAdmin() || (isSignedIn() &&
-        (progressId == request.auth.uid + '_physics_project_zero' || progressId == request.auth.uid + '_history_chronicle'));
+        (progressId == request.auth.uid + '_physics_project_zero' || progressId == request.auth.uid + '_history_chronicle' || progressId == request.auth.uid + '_squad_english'));
       allow create: if isOwner(request.resource.data.userId) &&
-        request.resource.data.courseId in ['physics_project_zero', 'history_chronicle'] &&
+        request.resource.data.courseId in ['physics_project_zero', 'history_chronicle', 'squad_english'] &&
         progressId == request.auth.uid + '_' + request.resource.data.courseId &&
         request.resource.data.totalXpEarned == 0 && request.resource.data.completedChapterIds == [] &&
         request.resource.data.chapterStates.keys().hasOnly(storyChapterIds(request.resource.data.courseId)) &&
@@ -553,7 +553,7 @@ service cloud.firestore {
         initialStoryChapter('ch_08_ghost_trial') &&
         initialStoryChapter('ch_09_final_boss') &&
         initialStoryChapter('chr_01_origin') &&
-        initialStoryChapter('chr_02_map');
+        initialStoryChapter('chr_02_map') && initialStoryChapter('en_ep00_no_words');
       allow update: if isFounderAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid &&
         progressId == request.auth.uid + '_' + resource.data.courseId &&
         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['currentChapterId', 'lastPlayedAt', 'chapterStates', 'soundEnabled']) &&
@@ -569,7 +569,7 @@ service cloud.firestore {
         storyBookmarkOnly('ch_08_ghost_trial') &&
         storyBookmarkOnly('ch_09_final_boss') &&
         storyBookmarkOnly('chr_01_origin') &&
-        storyBookmarkOnly('chr_02_map'));
+        storyBookmarkOnly('chr_02_map') && storyBookmarkOnly('en_ep00_no_words'));
       allow delete: if isFounderAdmin();
     }
 
