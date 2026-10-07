@@ -135,6 +135,7 @@ export const SquadStoryMain: React.FC<SquadStoryMainProps> = ({
         nextChapter={nextChapter}
         initialSceneId={lastSceneId}
         initialState={progress.chapterStates[activeChapter.id]}
+        historyStates={progress.chapterStates}
         initialMemory={Object.values(progress.chapterStates).reduce((memory, state) => ({ ...memory, ...state.choiceMemory }), {})}
         onExitToMap={handleExitToMap}
         onStartNextChapter={handleStartNextChapter}

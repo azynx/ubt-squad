@@ -4,6 +4,7 @@ import { ENGLISH_COURSE, ENGLISH_ID } from '../src/data/story/english/courseDefi
 import { englishEvidence } from '../src/utils/englishStory';
 import { evaluateChronicle } from '../src/utils/chronicle';
 import { bridgeSolved } from '../src/utils/fallingBridge';
+import { momentumSolved } from '../src/utils/momentum';
 import { energySolved } from '../src/utils/energyCore';
 import type { Express, RequestHandler } from 'express';
 import { createHash } from 'node:crypto';
@@ -238,6 +239,7 @@ export async function completeStoryChapter(uid: string, body: any): Promise<any>
     if (body.courseId === ENGLISH_ID && !englishEvidence(progress.chapterStates[chapter.id]?.sceneStates || {})) throw new Error('English episode evidence is incomplete');
     if (history && chapter.scenes.some(scene => scene.chronicle && !evaluateChronicle(scene.chronicle, progress.chapterStates[chapter.id]?.sceneStates?.[scene.id] || {}))) throw new Error('Chronicle evidence is incomplete');
     if (chapter.scenes.some(scene => scene.fallingBridge && !bridgeSolved(scene.fallingBridge, progress.chapterStates[chapter.id]?.sceneStates?.[scene.id] || {}))) throw new Error('Bridge evidence is incomplete');
+    if (chapter.scenes.some(scene => scene.momentum && !momentumSolved(scene.momentum, progress.chapterStates[chapter.id]?.sceneStates?.[scene.id] || {}, progress.chapterStates))) throw new Error('Momentum echo evidence is incomplete');
     if (chapter.scenes.some(scene => scene.energyCore && !energySolved(scene.energyCore, progress.chapterStates[chapter.id]?.sceneStates?.[scene.id] || {}))) throw new Error('Energy ecosystem evidence is incomplete');
     const states: UserStoryProgress['chapterStates'] = { ...progress.chapterStates, [chapter.id]: { ...progress.chapterStates[chapter.id], status: 'completed', score: Math.max(0, Math.min(100, number(body.score))), completedAt: now } };
     if (next && (!states[next.id] || states[next.id].status === 'locked')) states[next.id] = { ...states[next.id], status: 'available' };

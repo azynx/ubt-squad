@@ -5,6 +5,7 @@ import { LOST_DRONE_CHAPTER } from './chapters/lostDrone';
 import { RUNAWAY_TRAIN_CHAPTER } from './chapters/runawayTrain';
 import { THE_CHASE_CHAPTER } from './chapters/theChase';
 import { FALLING_BRIDGE_CHAPTER } from './chapters/fallingBridge';
+import { MOMENTUM_LAST_IMPACT_CHAPTER } from './chapters/momentumLastImpact';
 import { HEART_OF_NEXUS_CHAPTER } from './chapters/heartOfNexus';
 import { MECHANICS_PLAYABLE_CHAPTERS } from './mechanicsMissions';
 
@@ -61,6 +62,7 @@ export const SEASON_1_MECHANICS: StorySeason = {
         case 'ch_04_newton': return FORCE_COLLISION_CHAPTER;
         case 'ch_05_forces': return FALLING_BRIDGE_CHAPTER;
         case 'ch_06_energy': return HEART_OF_NEXUS_CHAPTER;
+        case 'ch_07_momentum': return MOMENTUM_LAST_IMPACT_CHAPTER;
         default: return chapter;
       }
     }),

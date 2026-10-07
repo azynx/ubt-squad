@@ -4,6 +4,7 @@ import type { LostDroneBeat } from '../utils/lostDrone';
 import type { RunawayBeat } from '../utils/runawayTrain';
 import type { ChaseBeat } from '../utils/theChase';
 import type { BridgeBeat } from '../utils/fallingBridge';
+import type { MomentumBeat } from '../utils/momentum';
 import type { EnergyBeat } from '../utils/energyCore';
 import type { ChronicleInteraction } from './chronicle';
 import type { EnglishScene } from './englishStory';
@@ -113,6 +114,7 @@ export interface StoryQuestion {
 }
 
 export interface StoryScene {
+  momentum?: MomentumBeat;
   energyCore?: EnergyBeat;
   english?: EnglishScene;
   fallingBridge?: BridgeBeat;
