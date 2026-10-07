@@ -29,10 +29,12 @@ import { SquadFlowMain } from './components/flow/SquadFlowMain';
 import { CreatorProfileModal } from './components/flow/CreatorProfileModal';
 import { CoursesHub } from './components/courses/CoursesHub';
 import { FirestoreQuotaBanner } from './components/common/FirestoreQuotaBanner';
+import { shouldShowPublicLanding } from './components/landing/landingRoute';
+const PublicLanding = React.lazy(() => import('./components/landing/PublicLanding').then(module => ({ default: module.PublicLanding })));
 const SquadStoryMain = React.lazy(() => import('./components/story/SquadStoryMain').then(module => ({ default: module.SquadStoryMain })));
 
 const AppContent: React.FC = () => {
-  const { activeTab, setActiveTab, isAuthenticated } = useApp();
+  const { activeTab, setActiveTab, isAuthenticated, profileSetupError } = useApp();
   const [isQuestionManagerOpen, setIsQuestionManagerOpen] = React.useState(false);
   const [questionManagerSubject, setQuestionManagerSubject] = React.useState<'history' | 'math_literacy'>('math_literacy');
   const [urlCreatorId, setUrlCreatorId] = React.useState<string | null>(null);
@@ -188,6 +190,9 @@ const AppContent: React.FC = () => {
     );
   }
 
+  if (shouldShowPublicLanding({authenticated:isAuthenticated,profileError:profileSetupError,activeTab,pathname:window.location.pathname,search:window.location.search,telegramData:(window as any).Telegram?.WebApp?.initData || ''})) {
+    return <React.Suspense fallback={<div className="min-h-screen bg-[#0B1220]" aria-busy="true"/>}><PublicLanding/></React.Suspense>;
+  }
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950">
       {/* Floating XP Toast Notifications */}

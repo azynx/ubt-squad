@@ -14,7 +14,7 @@ import {
 import { useApp, normalizeEmail } from '../context/AppContext';
 import { getFriendlyAuthErrorMessage, AuthStage, AuthStageError } from '../lib/firebase';
 
-export const AuthModal: React.FC = () => {
+export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialMode='login'}) => {
   const {
     currentGroup,
     loginWithEmail,
@@ -26,7 +26,7 @@ export const AuthModal: React.FC = () => {
     isAuthenticated
   } = useApp();
 
-  const [mode, setMode] = useState<'login' | 'register' | 'forgot'>('login');
+  const [mode, setMode] = useState<'login' | 'register' | 'forgot'>(initialMode);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
