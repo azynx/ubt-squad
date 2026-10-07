@@ -1,0 +1,503 @@
+{
+  "scope": "Topic-level research bibliography, not copied official exam questions or item-level verification certificates.",
+  "curriculum": {
+    "history": "https://testcenter.kz/wp-content/uploads/2025/10/22_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B%D1%81%D1%82%D0%B0%D0%BD-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+    "math": "https://testcenter.kz/wp-content/uploads/2025/10/07_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B.pdf"
+  },
+  "topics": [
+    {
+      "topicId": "coordinate_graph_reasoning",
+      "sourceType": "ai_generated",
+      "sources": [],
+      "note": "Original mathematical contexts and worked models; curriculum reference above."
+    },
+    {
+      "topicId": "dependencies",
+      "sourceType": "ai_generated",
+      "sources": [],
+      "note": "Original mathematical contexts and worked models; curriculum reference above."
+    },
+    {
+      "topicId": "financial_literacy",
+      "sourceType": "ai_generated",
+      "sources": [],
+      "note": "Original mathematical contexts and worked models; curriculum reference above."
+    },
+    {
+      "topicId": "geometry_logic",
+      "sourceType": "ai_generated",
+      "sources": [],
+      "note": "Original mathematical contexts and worked models; curriculum reference above."
+    },
+    {
+      "topicId": "mean_range_median_mode",
+      "sourceType": "ai_generated",
+      "sources": [],
+      "note": "Original mathematical contexts and worked models; curriculum reference above."
+    },
+    {
+      "topicId": "numeric_expressions",
+      "sourceType": "ai_generated",
+      "sources": [],
+      "note": "Original mathematical contexts and worked models; curriculum reference above."
+    },
+    {
+      "topicId": "percentages_diagrams",
+      "sourceType": "ai_generated",
+      "sources": [],
+      "note": "Original mathematical contexts and worked models; curriculum reference above."
+    },
+    {
+      "topicId": "perimeter_area",
+      "sourceType": "ai_generated",
+      "sources": [],
+      "note": "Original mathematical contexts and worked models; curriculum reference above."
+    },
+    {
+      "topicId": "sequences_tables",
+      "sourceType": "ai_generated",
+      "sources": [],
+      "note": "Original mathematical contexts and worked models; curriculum reference above."
+    },
+    {
+      "topicId": "statistics_probability",
+      "sourceType": "ai_generated",
+      "sources": [],
+      "note": "Original mathematical contexts and worked models; curriculum reference above."
+    },
+    {
+      "topicId": "surface_area",
+      "sourceType": "ai_generated",
+      "sources": [],
+      "note": "Original mathematical contexts and worked models; curriculum reference above."
+    },
+    {
+      "topicId": "venn_sets",
+      "sourceType": "ai_generated",
+      "sources": [],
+      "note": "Original mathematical contexts and worked models; curriculum reference above."
+    },
+    {
+      "topicId": "volume_capacity",
+      "sourceType": "ai_generated",
+      "sources": [],
+      "note": "Original mathematical contexts and worked models; curriculum reference above."
+    },
+    {
+      "topicId": "word_problems_equations",
+      "sourceType": "ai_generated",
+      "sources": [],
+      "note": "Original mathematical contexts and worked models; curriculum reference above."
+    },
+    {
+      "topicId": "abylai_kenesary",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/ru/chronology/event/503",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8726",
+        "https://e-history.kz/ru/history-of-kazakhstan/show/9190",
+        "https://otan.history.iie.kz/main/issue/download/33/33"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "ak_orda_mogholstan",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8651",
+        "https://e-history.kz/kz/amp/history-of-kazakhstan/show/8648",
+        "https://ajspiie.com/index.php/history/article/download/828/942/3548",
+        "https://e-history.kz/upload/iblock/505/5058d23dba722e27ee030c5a80cf9a41.pdf"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "alash_movement",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/kz/news/show/32281",
+        "https://e-history.kz/kz/news/show/339340",
+        "https://e-history.kz/kz/prominent-figures/show/12575",
+        "https://e-history.kz/kz/news/show/482",
+        "https://mylibrary.kz/stati/istoriya/programma-partii-alash-1917/",
+        "https://bulletin-philospolit.kaznu.kz/index.php/1-pol/article/download/750/720/"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "bronze_age",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8714",
+        "https://e-history.kz/media/scorm/179/104/text/text.htm",
+        "https://e-history.kz/media/scorm/181/105/text/text.htm",
+        "https://e-history.kz/kz/seo-materials/show/29683",
+        "https://whc.unesco.org/en/list/1145",
+        "https://whc.unesco.org/en/decisions/112"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "culture_education_science",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://www.gov.kz/memleket/entities/mfa-muscat/press/article/details/14424",
+        "https://journals.ayu.edu.kz/index.php/habarshy/issue/download/63/77",
+        "https://www.gov.kz/memleket/entities/mfa-tehran/press/news/details/259417",
+        "https://www.gov.kz/memleket/entities/mam/press/news/details/1200409",
+        "https://e-history.kz/media/scorm/155/30/text/text.htm",
+        "https://bulletin-religious.kaznu.kz/index.php/relig/article/download/580/376/2929",
+        "https://www.gov.kz/memleket/entities/qriim/press/news/details/481637",
+        "https://www.gov.kz/memleket/entities/mfa-paris/press/news/details/1097810?lang=ru",
+        "https://kurmangazy.agartu.cms.kdt.kz/history?lang=kz",
+        "https://www.gov.kz/memleket/entities/mfa-bern/press/news/details/796314",
+        "https://e-history.kz/media/scorm/318/385/text/text.htm",
+        "https://www.kaznpu.kz/docs/docs/Ashimova_Dissertacia.pdf"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "eneolithic_botai",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://www.botaimuseum.kz/istoriya-poseleniya-botaj",
+        "https://www.botaimuseum.kz/o-muzee",
+        "https://www.gov.kz/memleket/entities/sko-madeniet/press/article/details/37708",
+        "https://archaeology.kz/ru/expeditions/611-istoriko-kulturnoe-znachenie-poseleniya-botai",
+        "https://e-history.kz/media/scorm/256/302/text/text.htm",
+        "https://pubmed.ncbi.nlm.nih.gov/29472442/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8018961/"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "esim_zhangir_khan",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/media/scorm/216/156/text/text.htm",
+        "https://do.ektu.kz/protected/textbookservice/elbook/history_kazakhstan_kaz_net/data/Mens/43a.htm",
+        "https://kazneb.kz/FileStore/dataFiles/d2/11/1526987/content/full.pdf?isPortal=true&key=3612207c8056907f6ee185208a8bc708&time=1513268923347",
+        "https://e-history.kz/kz/chronology/event/190"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "famine_repressions_1920s_1930s",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/ru/amp/news/show/4652",
+        "https://ajspiie.com/index.php/history/article/download/239/249/799",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/9008p",
+        "https://e-history.kz/kz/news/show/32734",
+        "https://e-history.kz/kz/amp/history-of-kazakhstan/show/9011",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/9012",
+        "https://e-history.kz/kz/news/show/1454",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/9004",
+        "https://museum-alzhir.kz/ru/istoriya-lagerya",
+        "https://www.gov.kz/memleket/entities/karaganda/press/news/details/148510"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "independent_kazakhstan",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://mirror.akorda.kz/kz/state_symbols/about_state_symbols",
+        "https://www.gov.kz/memleket/entities/adilet-akt/press/news/details/199299",
+        "https://emedia.enu.kz/sites/default/files/cd_chronicle_1992-93kaz_with_links.pdf",
+        "https://www.gov.kz/memleket/entities/maslikhat-ulken-naryn/press/news/details/1029649",
+        "https://mirror.akorda.kz/kz/official_documents/strategies_and_programs",
+        "https://www.gov.kz/memleket/entities/mfa-bern/activities/11998?lang=kk",
+        "https://www.gov.kz/memleket/entities/mfa-wto/press/news/details/1116722",
+        "https://www.gov.kz/memleket/entities/mfa-vienna/activities/25122?lang=kk",
+        "https://www.gov.kz/memleket/entities/mfa/press/article/details/36403?directionId=10610&lang=kk",
+        "https://www.adilet.zan.kz/kaz/docs/U040001277_",
+        "https://mirror.akorda.kz/kz/legal_acts/decrees/kazakstan-respublikasy-syrtky-sayasatynyn-2020-2030-zhyldarga-arnalgan-tuzhyrymdamasy-turaly"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "jungar_wars",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8630",
+        "https://e-history.kz/media/scorm/210/180/text/text.htm",
+        "https://e-history.kz/media/scorm/285/358/text/text.htm",
+        "https://e-history.kz/kz/amp/history-of-kazakhstan/show/8633",
+        "https://e-history.kz/kz/news/show/23905",
+        "https://e-history.kz/kz/news/show/50000577",
+        "https://e-history.kz/kz/amp/news/show/3497",
+        "https://e-history.kz/kz/chronology/event/496"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "kasym_haqnazar_khan",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/kz/prominent-figures/show/12516",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8619",
+        "https://e-history.kz/kz/news/show/23910",
+        "https://e-history.kz/media/scorm/269/316/text/text.htm"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "kazakh_ethnogenesis",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/media/scorm/221/150/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://tou.edu.kz/arm/storage/files/614c01aca3b1f8.51451301.pdf",
+        "https://elibrary.kaznu.kz/wp-content/uploads/2021/06/vestnik-kaznu.-seriya-istoricheskaya_2017-85-2.pdf",
+        "https://e-history.kz/kz/seo-materials/show/29847",
+        "https://e-history.kz/kz/projects/show/23018"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "khanate_foundation",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8625",
+        "https://e-history.kz/kz/chronology/event/485",
+        "https://e-history.kz/kz/chronology/event/116",
+        "https://elibrary.kaznu.kz/wp-content/uploads/2023/12/%E2%84%9623-23-mausym-2015.pdf"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "kipchak_khanate",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/kz/kazakhstanika/show/9812",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8762",
+        "https://e-history.kz/kz/news/show/32941",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/603/603b5920be172a8207de7be07243106b.pdf"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "mongol_golden_horde",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8589",
+        "https://e-history.kz/media/scorm/203/147/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/9bc/9bcca8d1d3b40ffe9250b1f66182e156.pdf"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "naiman_kereit_jalayir",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/kz/amp/history-of-kazakhstan/show/8762",
+        "https://e-history.kz/kz/news/show/1119",
+        "https://e-history.kz/kz/news/show/338970",
+        "https://e-history.kz/kz/amp/news/show/339589",
+        "https://e-history.kz/media/scorm/79/text/text.htm",
+        "https://e-history.kz/media/scorm/195/142/text/text.htm",
+        "https://e-history.kz/upload/iblock/488/488631d83cc2e19661ace1c5a895ad38.pdf"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "oguz_kimak_karakhan",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/media/scorm/77/text/text.htm",
+        "https://e-history.kz/media/scorm/194/140/text/text.htm",
+        "https://e-history.kz/ru/history-of-kazakhstan/show/9130",
+        "https://e-history.kz/kz/news/show/50000255",
+        "https://e-history.kz/kz/news/show/339195",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/4c0/4c05f0ae2faf82a4cd5ea90ba6ddc005.pdf"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "postwar_kazakhstan",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/kz/amp/history-of-kazakhstan/show/8814",
+        "https://e-history.kz/kz/amp/history-of-kazakhstan/show/8825",
+        "https://e-history.kz/kz/news/show/31968",
+        "https://e-history.kz/kz/amp/news/show/428",
+        "https://www.gov.kz/memleket/entities/maidd/press/news/details/1010562",
+        "https://archive.president.kz/upload/iblock/1c7/2009_2.pdf",
+        "https://e-history.kz/media/scorm/288/368/text/text.htm",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8788",
+        "https://e-history.kz/kz/news/show/921",
+        "https://www.gov.kz/memleket/entities/culture-kokshetau/press/news/details/966736"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "regional_uprisings",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8730",
+        "https://e-history.kz/ru/history-of-kazakhstan/show/9191",
+        "https://e-history.kz/media/scorm/227/190/text/text.htm",
+        "https://otan.history.iie.kz/main/article/download/296/248/1932",
+        "https://e-history.kz/media/scorm/238/194/text/text.htm",
+        "https://e-history.kz/media/scorm/381/text/text.htm",
+        "https://e-history.kz/media/scorm/236/191/text/text.htm",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8694",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/655/6556c88e50f9bf08a2e8b3b7914728de.pdf"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "russian_colonial_reforms",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/kz/amp/news/show/339367",
+        "https://e-history.kz/kz/chronology/event/509",
+        "https://e-history.kz/kz/amp/news/show/339203",
+        "https://e-history.kz/media/scorm/235/197/text/text.htm",
+        "https://e-history.kz/kz/news/show/479",
+        "https://e-history.kz/kz/amp/history-of-kazakhstan/show/8694"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "saka_tribes",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8637",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8638",
+        "https://e-history.kz/media/scorm/183/108/text/text.htm",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8636",
+        "https://e-history.kz/kz/seo-materials/show/28822",
+        "https://e-history.kz/en/history-of-kazakhstan/show/9467"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "sarmatians",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/media/scorm/189/115/text/text.htm",
+        "https://e-history.kz/kz/seo-materials/show/30167",
+        "https://admin.bkogov.kz/sites_files/aqjaiyqmura.bkogov.kz/svob/3.pdf",
+        "https://orensteppe.org/content/taksayskaya-princessa-ili-altyn-hanshayym",
+        "https://history-philosophy-vestnik.buketov.edu.kz/apart/srch/2022_history_4_108_2022.pdf"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "soviet_period_ww2",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/kz/news/show/31937",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/af6/af6fe856662d12133f9cb6354153449c.pdf",
+        "https://e-history.kz/ru/news/show/23831",
+        "https://e-history.kz/kz/news/show/1726",
+        "https://www.gov.kz/memleket/entities/mam/press/news/details/989572?lang=kk",
+        "https://e-history.kz/kz/amp/news/show/339162"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "stone_age",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/media/scorm/137/13/text/text.htm",
+        "https://e-history.kz/media/scorm/177/101/text/text.htm",
+        "https://e-history.kz/kz/chronology/event/179",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "tauke_zheti_zhargy",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/media/scorm/283/359/text/text.htm",
+        "https://e-history.kz/kz/news/show/23910",
+        "https://e-history.kz/kz/amp/news/show/2970",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/12f/12f03e6232ee4106fce2604ca7871c2b.pdf",
+        "https://rep.ksu.kz/bitstream/handle/data/3833/Karenov_R_S_44-63.pdf?sequence=4"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "turgesh_karluk",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/kz/amp/history-of-kazakhstan/show/8762",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8767",
+        "https://e-history.kz/ru/amp/history-of-kazakhstan/show/9125",
+        "https://e-history.kz/ru/history-of-kazakhstan/show/9134",
+        "https://e-history.kz/upload/iblock/ad5/ad5a4d0472ebf831029f0a31d092a4b6.pdf"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "turkic_khaganate",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/media/scorm/192/139/text/text.htm",
+        "https://e-history.kz/ru/amp/history-of-kazakhstan/show/9136",
+        "https://e-history.kz/kz/educational-materials/show/12460",
+        "https://e-history.kz/kz/amp/news/show/324",
+        "https://e-history.kz/ru/news/show/4276",
+        "https://bitig.kz/?lang=k&mod=1&oid=24&tid=1"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "uprising_1916",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/kz/amp/history-of-kazakhstan/show/8754",
+        "https://e-history.kz/kz/news/show/50000395",
+        "https://e-history.kz/kz/news/show/31917",
+        "https://e-history.kz/kz/news/show/31921",
+        "https://e-history.kz/kz/amp/history-of-kazakhstan/show/8960",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/89d/89d11a0f0c35c8328690a8a74478dd17.pdf",
+        "https://www.almaty-obl-madeni-mura.kz/eskertkishter/raiymbek-audany/u-sauryqulynyng-eskertkishi"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "wusun_kangly",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/media/scorm/266/308/text/text.htm",
+        "https://e-history.kz/media/scorm/265/309/text/text.htm",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8642",
+        "https://e-history.kz/kz/amp/history-of-kazakhstan/show/33066",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "xiongnu_huns",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/media/scorm/261/310/text/text.htm",
+        "https://e-history.kz/kz/news/show/50000396",
+        "https://e-history.kz/kz/news/show/33472",
+        "https://e-history.kz/kz/seo-materials/show/29265",
+        "https://e-history.kz/kz/amp/news/show/33686",
+        "https://e-history.kz/kz/amp/news/show/959"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    },
+    {
+      "topicId": "zheltoksan_independence",
+      "sourceType": "ai_generated",
+      "sources": [
+        "https://e-history.kz/kz/amp/history-of-kazakhstan/show/8791",
+        "https://e-history.kz/kz/calendar/show/25936",
+        "https://www.gov.kz/memleket/entities/culture-kokshetau/press/news/details/1125430",
+        "https://www.gov.kz/memleket/entities/dkmfk-astana/press/news/details/302740",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/d76/d76b2312b0aab282fbfa1587df30e0e7.pdf"
+      ],
+      "note": "Confirm each fact against the bibliography and approved textbooks during subject review."
+    }
+  ]
+}

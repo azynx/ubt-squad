@@ -9,7 +9,10 @@
     "start": "node dist/server.cjs",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "test:question-bank": "tsx --test tests/question-bank.test.ts",
+    "validate:question-bank": "tsx scripts/validate-question-bank.ts --complete",
+    "report:question-bank": "tsx scripts/report-question-bank.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

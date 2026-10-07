@@ -4,7 +4,7 @@ export interface TopicDefinition {
   sectionId: string;
   sectionName: string;
   subjectId: 'history' | 'math_literacy';
-  targetCount: number; // e.g. 20
+  targetCount: number; // Planned published coverage, including this expansion
   description?: string;
   keywords?: string[];
 }
@@ -31,7 +31,7 @@ export const MATH_LITERACY_SECTIONS: SectionDefinition[] = [
         sectionId: 'numeric_reasoning',
         sectionName: 'Сандық талқылау',
         subjectId: 'math_literacy',
-        targetCount: 20,
+        targetCount: 56,
         description: 'Сандық заңдылықтар, бөлшектер, дәрежелер және логикалық есептеулер'
       },
       {
@@ -40,7 +40,7 @@ export const MATH_LITERACY_SECTIONS: SectionDefinition[] = [
         sectionId: 'numeric_reasoning',
         sectionName: 'Сандық талқылау',
         subjectId: 'math_literacy',
-        targetCount: 20,
+        targetCount: 54,
         description: 'Жұмыс, бірлескен еңбек, қозғалыс, жылдамдық және пропорция есептері'
       },
       {
@@ -49,7 +49,7 @@ export const MATH_LITERACY_SECTIONS: SectionDefinition[] = [
         sectionId: 'numeric_reasoning',
         sectionName: 'Сандық талқылау',
         subjectId: 'math_literacy',
-        targetCount: 20,
+        targetCount: 47,
         description: 'Бағаның өзгеруі, жеңілдіктер, қоспалар мен ерітінділер, дөңгелек және бағанды диаграммалар'
       }
     ]
@@ -65,7 +65,7 @@ export const MATH_LITERACY_SECTIONS: SectionDefinition[] = [
         sectionId: 'uncertainty',
         sectionName: 'Анықсыздық',
         subjectId: 'math_literacy',
-        targetCount: 20,
+        targetCount: 47,
         description: 'Статистикалық сипаттамалар: орта мән, ең үлкен айырма (құлаш), қатардың медианасы мен модасы'
       },
       {
@@ -74,7 +74,7 @@ export const MATH_LITERACY_SECTIONS: SectionDefinition[] = [
         sectionId: 'uncertainty',
         sectionName: 'Анықсыздық',
         subjectId: 'math_literacy',
-        targetCount: 20,
+        targetCount: 50,
         description: 'Ықтималдық теориясы, комбинаторика (теру, орналастыру), Эйлер-Венн дөңгелектері'
       }
     ]
@@ -90,7 +90,7 @@ export const MATH_LITERACY_SECTIONS: SectionDefinition[] = [
         sectionId: 'dependencies_patterns',
         sectionName: 'Өзгерістер мен тәуелділіктер',
         subjectId: 'math_literacy',
-        targetCount: 20,
+        targetCount: 45,
         description: 'Тура және кері пропорционалдық байланыстар, уақыт пен құн тәуелділігі'
       },
       {
@@ -99,7 +99,7 @@ export const MATH_LITERACY_SECTIONS: SectionDefinition[] = [
         sectionId: 'dependencies_patterns',
         sectionName: 'Өзгерістер мен тәуелділіктер',
         subjectId: 'math_literacy',
-        targetCount: 20,
+        targetCount: 45,
         description: 'Сандық тізбектер, сандар реті, кестедегі жасырын белгісізді табу'
       }
     ]
@@ -115,7 +115,7 @@ export const MATH_LITERACY_SECTIONS: SectionDefinition[] = [
         sectionId: 'space_and_shape',
         sectionName: 'Кеңістік пен форма',
         subjectId: 'math_literacy',
-        targetCount: 20,
+        targetCount: 48,
         description: 'Бұрыштар, сызбалар, симметрия, тор көзді парақтағы логика'
       },
       {
@@ -124,7 +124,7 @@ export const MATH_LITERACY_SECTIONS: SectionDefinition[] = [
         sectionId: 'space_and_shape',
         sectionName: 'Кеңістік пен форма',
         subjectId: 'math_literacy',
-        targetCount: 20,
+        targetCount: 45,
         description: 'Үшбұрыш, тіктөртбұрыш, трапеция, дөңгелек ауданы мен периметрі'
       },
       {
@@ -133,7 +133,7 @@ export const MATH_LITERACY_SECTIONS: SectionDefinition[] = [
         sectionId: 'space_and_shape',
         sectionName: 'Кеңістік пен форма',
         subjectId: 'math_literacy',
-        targetCount: 20,
+        targetCount: 45,
         description: 'Куб, параллелепипед, цилиндр, конус және олардың көлемдері мен бет аудандары'
       }
     ]
@@ -155,7 +155,7 @@ export const KAZAKHSTAN_HISTORY_SECTIONS: SectionDefinition[] = [
         sectionId: 'hist_ancient',
         sectionName: 'Ежелгі кезең',
         subjectId: 'history',
-        targetCount: 20,
+        targetCount: 40,
         description: 'Алғашқы адамдар, тұрақтар (Шабақты, Бөріқазған, Қаратау), Ботай энеолит мәдениеті'
       },
       {
@@ -164,7 +164,7 @@ export const KAZAKHSTAN_HISTORY_SECTIONS: SectionDefinition[] = [
         sectionId: 'hist_ancient',
         sectionName: 'Ежелгі кезең',
         subjectId: 'history',
-        targetCount: 20,
+        targetCount: 31,
         description: 'Мыс пен қалайы қорыту, металлургия, петроглифтер (Таңбалы, Тасқора)'
       },
       {
@@ -173,7 +173,7 @@ export const KAZAKHSTAN_HISTORY_SECTIONS: SectionDefinition[] = [
         sectionId: 'hist_ancient',
         sectionName: 'Ежелгі кезең',
         subjectId: 'history',
-        targetCount: 20,
+        targetCount: 35,
         description: 'Тиграхауда, парадарайя, хаомаварга, Томирис, Шырақ, Алтын адам, аң стилі'
       },
       {
@@ -182,7 +182,7 @@ export const KAZAKHSTAN_HISTORY_SECTIONS: SectionDefinition[] = [
         sectionId: 'hist_ancient',
         sectionName: 'Ежелгі кезең',
         subjectId: 'history',
-        targetCount: 20,
+        targetCount: 30,
         description: 'Жетісудағы күнбағылар (гуньмо), Сырдария бойындағы қаңлы мемлекеті, Битянь'
       },
       {
@@ -191,7 +191,7 @@ export const KAZAKHSTAN_HISTORY_SECTIONS: SectionDefinition[] = [
         sectionId: 'hist_ancient',
         sectionName: 'Ежелгі кезең',
         subjectId: 'history',
-        targetCount: 20,
+        targetCount: 32,
         description: 'Мөде шаньюй, Еділ (Аттила), Каталаун шайқасы, полихромдық стиль'
       }
     ]
@@ -207,7 +207,7 @@ export const KAZAKHSTAN_HISTORY_SECTIONS: SectionDefinition[] = [
         sectionId: 'hist_medieval',
         sectionName: 'Орта ғасырлар',
         subjectId: 'history',
-        targetCount: 20,
+        targetCount: 33,
         description: 'Бумын, Мұқан, Іштеми қағандар, «он оқ бұдун» жүйесі, Суяб астанасы'
       },
       {
@@ -216,7 +216,7 @@ export const KAZAKHSTAN_HISTORY_SECTIONS: SectionDefinition[] = [
         sectionId: 'hist_medieval',
         sectionName: 'Орта ғасырлар',
         subjectId: 'history',
-        targetCount: 20,
+        targetCount: 30,
         description: 'Үшлік, Сұлу қаған, 751 жылғы Талас (Атлах) шайқасы және оның әлемдік маңызы'
       },
       {
@@ -225,7 +225,7 @@ export const KAZAKHSTAN_HISTORY_SECTIONS: SectionDefinition[] = [
         sectionId: 'hist_medieval',
         sectionName: 'Орта ғасырлар',
         subjectId: 'history',
-        targetCount: 20,
+        targetCount: 30,
         description: 'Сатұқ Боғра хан, 960 жылы исламды қабылдау, Ябғу билігі, Янгикент'
       },
       {
@@ -234,7 +234,7 @@ export const KAZAKHSTAN_HISTORY_SECTIONS: SectionDefinition[] = [
         sectionId: 'hist_medieval',
         sectionName: 'Орта ғасырлар',
         subjectId: 'history',
-        targetCount: 20,
+        targetCount: 28,
         description: 'XI–XIII ғғ. Дешті Қыпшақ жері, оң және сол қанат, әскери дәстүрлер'
       },
       {
@@ -243,7 +243,7 @@ export const KAZAKHSTAN_HISTORY_SECTIONS: SectionDefinition[] = [
         sectionId: 'hist_medieval',
         sectionName: 'Орта ғасырлар',
         subjectId: 'history',
-        targetCount: 20,
+        targetCount: 30,
         description: '1219 ж. Отырар ойраны, Қайыр хан, Бату хан, Берке, Өзбек хан, Алтын Орданың ыдырауы'
       },
       {
@@ -252,7 +252,7 @@ export const KAZAKHSTAN_HISTORY_SECTIONS: SectionDefinition[] = [
         sectionId: 'hist_medieval',
         sectionName: 'Орта ғасырлар',
         subjectId: 'history',
-        targetCount: 20,
+        targetCount: 30,
         description: 'Орыс хан, Тоқтамыс, Едіге, Тоғылық Темір, «көшпелі өзбектер» мемлекеті'
       }
     ]
@@ -268,7 +268,7 @@ export const KAZAKHSTAN_HISTORY_SECTIONS: SectionDefinition[] = [
         sectionId: 'hist_khanate',
         sectionName: 'Қазақ хандығы',
         subjectId: 'history',
-        targetCount: 20,
+        targetCount: 37,
         description: '1465–1466 жж. Қозыбасы, Жетісуға көшу, қазақ халқы мен мемлекетінің біржола дербестелуі'
       },
       {
@@ -277,7 +277,7 @@ export const KAZAKHSTAN_HISTORY_SECTIONS: SectionDefinition[] = [
         sectionId: 'hist_khanate',
         sectionName: 'Қазақ хандығы',
         subjectId: 'history',
-        targetCount: 20,
+        targetCount: 30,
         description: '«Қасым ханның қасқа жолы», 1 миллион халық, Хақназардың хандықты біріктіруі'
       },
       {
@@ -286,7 +286,7 @@ export const KAZAKHSTAN_HISTORY_SECTIONS: SectionDefinition[] = [
         sectionId: 'hist_khanate',
         sectionName: 'Қазақ хандығы',
         subjectId: 'history',
-        targetCount: 20,
+        targetCount: 30,
         description: '«Есім ханның ескі жолы», Тұрсын хан бүлігі, 600 жауынгермен Орбұлақ жеңісі'
       },
       {
@@ -295,7 +295,7 @@ export const KAZAKHSTAN_HISTORY_SECTIONS: SectionDefinition[] = [
         sectionId: 'hist_khanate',
         sectionName: 'Қазақ хандығы',
         subjectId: 'history',
-        targetCount: 20,
+        targetCount: 30,
         description: '«Қой үстіне бозторғай жұмыртқалаған заман», Төле, Қазыбек, Әйтеке билер кеңесі'
       }
     ]
@@ -311,7 +311,7 @@ export const KAZAKHSTAN_HISTORY_SECTIONS: SectionDefinition[] = [
         sectionId: 'hist_modern',
         sectionName: 'Жаңа және қазіргі заман',
         subjectId: 'history',
-        targetCount: 20,
+        targetCount: 31,
         description: 'Абылайдың дипломатиясы, Ресей мен Цин империясы арасындағы саясат, 1837–1847 жж. азаттық соғысы'
       },
       {
@@ -320,7 +320,7 @@ export const KAZAKHSTAN_HISTORY_SECTIONS: SectionDefinition[] = [
         sectionId: 'hist_modern',
         sectionName: 'Жаңа және қазіргі заман',
         subjectId: 'history',
-        targetCount: 20,
+        targetCount: 33,
         description: 'Әлихан Бөкейханов, Ахмет Байтұрсынұлы, Міржақып Дулатұлы, 1917 жылғы Орынбор съезі'
       },
       {
@@ -329,7 +329,7 @@ export const KAZAKHSTAN_HISTORY_SECTIONS: SectionDefinition[] = [
         sectionId: 'hist_modern',
         sectionName: 'Жаңа және қазіргі заман',
         subjectId: 'history',
-        targetCount: 20,
+        targetCount: 35,
         description: 'Голощекин зобалаңы, Панфиловшылар дивизиясы, Бауыржан Момышұлы, Әлия, Мәншүк, Талғат Бигелдинов'
       },
       {
@@ -338,12 +338,37 @@ export const KAZAKHSTAN_HISTORY_SECTIONS: SectionDefinition[] = [
         sectionId: 'hist_modern',
         sectionName: 'Жаңа және қазіргі заман',
         subjectId: 'history',
-        targetCount: 20,
-        description: '1986 ж. Желтоқсан оқиғасы, 1991 ж. 16 желтоқсан Тәуелсіздік Декларациясы, Ата заң, Теңге'
+        targetCount: 34,
+        description: '1986 ж. Желтоқсан оқиғасы, 1991 ж. 16 желтоқсан мемлекеттік тәуелсіздік туралы Конституциялық заң, Ата заң, Теңге'
       }
     ]
   }
 ];
+
+// Internal curriculum topics retain the four public section IDs. These are bank
+// subdivisions, not additional official exam sections. Existing topic IDs stay stable.
+const INTERNAL_TOPICS: readonly [string, string, string, string][] = [
+  ['numeric_reasoning', 'financial_literacy', 'Қаржылық сауаттылық: бюджет, тариф және жинақ', 'Бюджет, төлем шарттары, қарапайым және күрделі пайыз, қаржылық жоспарлау'],
+  ['uncertainty', 'venn_sets', 'Жиындар және Эйлер–Венн диаграммалары', 'Қиылысу, бірігу, толықтыру, үш жиын және деректердің үйлесімділігі'],
+  ['dependencies_patterns', 'coordinate_graph_reasoning', 'Координаталар және графиктерді түсіндіру', 'Графиктен ақпарат оқу, өзгеріс жылдамдығы, бөліктік тәуелділік және модельдің шектері'],
+  ['space_and_shape', 'volume_capacity', 'Көлем және сыйымдылық', 'Кеңістіктегі көлем, ығыстыру, толтыру, қаптау және өлшем бірліктері'],
+  ['hist_ancient', 'eneolithic_botai', 'Энеолит және Ботай мәдениеті', 'Мыс-тас дәуірі, Ботай қонысы, шаруашылық және археологиялық дәлелдер'],
+  ['hist_ancient', 'sarmatians', 'Сарматтар және батыс өңірдің ерте көшпелілері', 'Савромат-сармат бірлестіктері, қоныстары, қоғамы және ескерткіштері'],
+  ['hist_medieval', 'naiman_kereit_jalayir', 'Наймандар, керейіттер және жалайырлар', 'Тайпалық мемлекеттер, билеушілер, жазу және моңғол жаулап алуы'],
+  ['hist_medieval', 'kazakh_ethnogenesis', 'Қазақ халқының қалыптасуы және этникалық сабақтастық', 'Этногенез, этноним, тілдік және мәдени орта, жүздер'],
+  ['hist_modern', 'jungar_wars', 'Қазақ–жоңғар соғыстары', 'Шапқыншылықтың себептері, құрылтайлар, батырлар және қорғаныс'],
+  ['hist_modern', 'russian_colonial_reforms', 'Ресейдің отарлық саясаты және әкімшілік реформалар', 'XVIII–XIX ғасырлардағы бекіністер, реформалар, қоныстандыру және жер қатынастары'],
+  ['hist_modern', 'regional_uprisings', 'Сырым, Исатай–Махамбет, Жанқожа және Есет қозғалыстары', 'Аймақтық азаттық қозғалыстардың себептері, жетекшілері, барысы және нәтижелері'],
+  ['hist_modern', 'uprising_1916', '1916 жылғы ұлт-азаттық қозғалыс', 'Торғай және Жетісу, жарлық, жетекшілер, босқыншылық және Ақпан революциясы'],
+  ['hist_modern', 'famine_repressions_1920s_1930s', '1920–1930 жылдардағы ашаршылық және қуғын-сүргін', 'Әскери коммунизм, ЖЭС, тәркілеу, ұжымдастыру, аштық және лагерьлер'],
+  ['hist_modern', 'postwar_kazakhstan', 'Соғыстан кейінгі Қазақстан: жылымық және тоқырау', '1946–1985 жылдардағы экономика, тың игеру, ядролық сынақтар, ғарыш және қоғамдық өмір'],
+  ['hist_modern', 'culture_education_science', 'Қазақстанның мәдениеті, білімі және ғылымы', 'Ортағасырлық мұра, ағартушылар, әдебиет, өнер және ғылыми мекемелер'],
+  ['hist_modern', 'independent_kazakhstan', 'Тәуелсіз Қазақстан: институттар, экономика және әлем', '1992 жылдан кейінгі мемлекеттілік, нарыққа көшу және халықаралық қатынастар'],
+];
+for (const [sectionId, id, name, description] of INTERNAL_TOPICS) {
+  const section = [...MATH_LITERACY_SECTIONS, ...KAZAKHSTAN_HISTORY_SECTIONS].find(s => s.id === sectionId)!;
+  section.topics.push({ id, name, description, sectionId, sectionName: section.name.replace(/^\d+\. /, ''), subjectId: section.subjectId, targetCount: 25 });
+}
 
 // Flat lists for lookups
 export const ALL_MATH_TOPICS: TopicDefinition[] = MATH_LITERACY_SECTIONS.flatMap((s) => s.topics);
