@@ -188,11 +188,10 @@ function StudyOnboarding({ onDeferred }: { onDeferred: () => void }) {
           ),
         ),
       });
-    } catch (e) {
+    } catch {
       setError(
-        e instanceof Error
-          ? e.message
-          : t("Сақтау орындалмады", "Не удалось сохранить"),
+        t("Жоспарды сақтау мүмкін болмады. Қайта көріңіз.",
+          "Не удалось сохранить план. Попробуйте ещё раз."),
       );
     } finally {
       setBusy(false);
