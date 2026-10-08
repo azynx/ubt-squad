@@ -129,6 +129,8 @@ if (process.env.STUDY_PREVIEW === "1") {
     for (const suffix of ['', '&pending=1', '&profileError=1', '&evidencePending=1', '&configured=1', '&configured=1&evidencePending=1', '&configured=1&profileError=1', '&configured=1&evidence=1', '&user=second']) {
       await page.goto('http://127.0.0.1:4194/?home=1' + suffix);
       await page.locator('.study-home').waitFor();
+      await page.getByRole('button',{name:'Білім картаң →',exact:true}).click();
+      assert.equal(await page.evaluate(()=>(window as any).lastTab),'knowledge_map');
       assert.equal(await page.locator('.study-invitation').count(), 0);
       assert.equal(await page.locator('dialog[open]').count(), 0);
       for (const label of ['Қазақстан тарихы', 'Математикалық сауаттылық', 'Feynman', 'FLOW', 'Mock UNT', 'BOSS OF THE DAY', 'Қателер', 'Прогресс']) {

@@ -4,6 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "test:knowledge-map": "tsx --test tests/knowledge-map.test.ts",
+    "test:knowledge-map:browser": "tsx tests/knowledge-map-browser.test.ts",
     "test:squad-twin": "tsx --test tests/squad-twin.test.ts",
     "dev": "tsx server.ts",
     "test:planner": "tsx --test tests/planner.test.ts",
