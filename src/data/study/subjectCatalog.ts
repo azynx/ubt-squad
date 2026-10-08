@@ -1,3 +1,4 @@
+import { SUBJECT_REGISTRY, PROFILE_COMBINATIONS, FULL_UNT_MANDATORY_IDS } from '../../curriculum/registry';
 export type StudyLanguage = "kk" | "ru";
 export interface StudySubject {
   id: string;
@@ -16,53 +17,7 @@ const subject = (
 ): StudySubject => ({ id, name: { kk, ru }, role, questionBank, aliases });
 /** Configurable educational catalog. Bank availability is distinct from subject eligibility. */
 export const SUBJECT_CATALOG: StudySubject[] = [
-  subject(
-    "history",
-    "Қазақстан тарихы",
-    "История Казахстана",
-    "mandatory",
-    true,
-  ),
-  subject(
-    "math_literacy",
-    "Математикалық сауаттылық",
-    "Математическая грамотность",
-    "mandatory",
-    true,
-    ["Матсауат"],
-  ),
-  subject(
-    "reading_literacy",
-    "Оқу сауаттылығы",
-    "Грамотность чтения",
-    "mandatory",
-  ),
-  subject("math", "Математика", "Математика"),
-  subject("physics", "Физика", "Физика"),
-  subject("cs", "Информатика", "Информатика", "profile", false, [
-    "informatics",
-  ]),
-  subject("chemistry", "Химия", "Химия"),
-  subject("biology", "Биология", "Биология"),
-  subject("geography", "География", "География"),
-  subject(
-    "world_history",
-    "Дүниежүзі тарихы",
-    "Всемирная история",
-    "profile",
-    false,
-    ["djt"],
-  ),
-  subject("law", "Құқық негіздері", "Основы права", "profile", false, [
-    "Адам. Қоғам. Құқық",
-  ]),
-  subject("english", "Ағылшын тілі", "Английский язык"),
-  subject("kazakh_lang", "Қазақ тілі", "Казахский язык", "profile", false, [
-    "Қазақ тілі мен әдебиеті",
-  ]),
-  subject("kazakh_literature", "Қазақ әдебиеті", "Казахская литература"),
-  subject("russian_lang", "Орыс тілі", "Русский язык"),
-  subject("russian_literature", "Орыс әдебиеті", "Русская литература"),
+  ...SUBJECT_REGISTRY.map(s => ({id:s.id, name:s.name, role:s.type, questionBank:s.questionBankAvailable, aliases:s.aliases})),
   subject("creative_exam_1", "Шығармашылық емтихан 1", "Творческий экзамен 1"),
   subject("creative_exam_2", "Шығармашылық емтихан 2", "Творческий экзамен 2"),
   subject(
@@ -79,29 +34,13 @@ export interface StudyConfiguration {
   profilePairs: string[][];
   maxScore: number;
 }
-const foreignPairs = ["english"].flatMap((id) => [
-  [id, "world_history"],
-  ["geography", id],
-]);
 export const STUDY_CONFIGURATIONS: StudyConfiguration[] = [
   {
     id: "standard",
     name: { kk: "Стандартты ҰБТ", ru: "Стандартное ЕНТ" },
-    mandatorySubjectIds: ["history", "math_literacy", "reading_literacy"],
+    mandatorySubjectIds: [...FULL_UNT_MANDATORY_IDS],
     maxScore: 140,
-    profilePairs: [
-      ["math", "physics"],
-      ["math", "cs"],
-      ["math", "geography"],
-      ["biology", "chemistry"],
-      ["biology", "geography"],
-      ...foreignPairs,
-      ["world_history", "law"],
-      ["world_history", "geography"],
-      ["kazakh_lang", "kazakh_literature"],
-      ["russian_lang", "russian_literature"],
-      ["chemistry", "physics"],
-    ],
+    profilePairs: PROFILE_COMBINATIONS.filter(p=>p.active).map(p=>[...p.subjects]),
   },
   {
     id: "creative",

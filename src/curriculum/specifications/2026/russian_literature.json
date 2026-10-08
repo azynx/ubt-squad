@@ -1,0 +1,651 @@
+{
+  "id": "russian_literature@2026",
+  "subjectId": "russian_literature",
+  "program": "full_unt",
+  "specVersion": "2026",
+  "effectiveFrom": "2026",
+  "effectiveDatePrecision": "year",
+  "status": "active",
+  "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+  "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+  "sourceLanguage": "ru",
+  "variant": "standard",
+  "checkedOn": "2026-10-08",
+  "sections": [
+    {
+      "kind": "official_section",
+      "id": "russian_literature@2026/section/01",
+      "officialCode": "01",
+      "officialName": "Героический эпос Литературная поэтическая сказка Литературная прозаическая сказка Фольклорные элементы в литературных произведениях",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+        "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/01",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/01",
+          "officialCode": "01",
+          "officialName": "Былины. Цикл об Илье Муромце. А.С. Пушкин «Песнь о вещем Олеге». М.Ю.Лермонтов «Бородино» М. Шаханов «Отрарская поэма о побеждённом победителе, или Просчёт Чингисхана»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/02",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/01",
+          "officialCode": "02",
+          "officialName": "В.А. Жуковский «Сказка о царе Берендее». А.С. Пушкин «Сказка о мертвой царевне и семи богатырях». К.Д. Бальмонт «Фейные сказки",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/03",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/01",
+          "officialCode": "03",
+          "officialName": "Г.Х. Андерсен «Снежная королева». О. Уайльд «Соловей и роза». К.Г. Паустовский «Теплый хлеб» Г.В. Черноголовина «Сказка об одном зёрнышке»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/04",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/01",
+          "officialCode": "04",
+          "officialName": "А.С. Пушкин «Руслан и Людмила». М.М. Пришвин «Кладовая солнца»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "russian_literature@2026/section/02",
+      "officialCode": "02",
+      "officialName": "Мифы народов мира Тема Рождества в литературе. Нравственный выбор человека. Сказочные и мифологические элементы в литературных произведениях",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+        "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/05",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/02",
+          "officialCode": "05",
+          "officialName": "Мифы Древней Греции (о Прометее, Геракле, Икаре, Актеоне) Е.В. Курдаков «Псы Актеона». Славянская мифология (миф о Солнце, мифы о представителях низшей мифологии). Тюркская мифология (миф о создании мира). Библейская мифология (о Вавилонской башне, царе Соломоне)",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/06",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/02",
+          "officialCode": "06",
+          "officialName": "Б.Л.Пастернак «Рождественская звезда». Н.В. Гоголь «Ночь перед Рождеством». А. Гофман «Щелкунчик и Мышиный король»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/07",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/02",
+          "officialCode": "07",
+          "officialName": "И.С. Тургенев «Муму». Л.Н. Толстой «Кавказский пленник». В.С. Высоцкий «Песня о друге». В.П. Астафьев «Конь с розовой гривой»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/08",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/02",
+          "officialCode": "08",
+          "officialName": "А.Н. Островский «Снегурочка». И.С. Тургенев «Бежин луг». М.Ю. Лермонтов «Русалка»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "russian_literature@2026/section/03",
+      "officialCode": "03",
+      "officialName": "Притчи и легенды в литературе Человек и природа Сатира и юмор в литературе Мораль, этика, ценности",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+        "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/09",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/03",
+          "officialCode": "09",
+          "officialName": "Притча о блудном сыне, легенда об Арионе. А.С. Пушкин «Арион», «Анчар». А.С. Пушкин «Станционный смотритель». К.Г.Паустовский «Телеграмма»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/10",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/03",
+          "officialCode": "10",
+          "officialName": "Стихотворения А.С. Пушкина, С.А. Есенина, А.А. Фета. У. Блейк «Тигр». О.О. Сулейменов «Волчата». Р. Брэдбери «Зеленое утро» А. Новоселов «Санькин марал»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/11",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/03",
+          "officialCode": "11",
+          "officialName": "И.А. Крылов Басни. Д.И. Фонвизин «Недоросль» М.Е. Салтыков-Щедрин «Сказка о том, как один мужик двух генералов прокормил». М.М. Зощенко Сатирические рассказы.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/12",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/03",
+          "officialCode": "12",
+          "officialName": "В.А. Жуковский Баллады. В. Набоков «Рождество» В. Тендряков «Хлеб для собаки». Д. Толкиен «Хоббит, или Туда и Обратно»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "russian_literature@2026/section/04",
+      "officialCode": "04",
+      "officialName": "Дети и взрослые Любовь и честь Сатира и юмор Мечты и реальность",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+        "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/13",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/04",
+          "officialCode": "13",
+          "officialName": "В. Распутин «Уроки французского». Ч. Айтматов «Первый учитель». «Красное яблоко». С. Жунусов Повесть «Прозрение» («Бабушка, я, знахарь и врач»). А. Астафьев «Фотография, на которой меня нет».",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/14",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/04",
+          "officialCode": "14",
+          "officialName": "У. Шекспир «Ромео и Джульетта». А.С. Пушкин «Капитанская дочка». Лирика поэтов 19 века. О.О. Сулейменов «Последнее слово акына Смета»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/15",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/04",
+          "officialCode": "15",
+          "officialName": "Н.В. Гоголь «Ревизор». А.П. Чехов Рассказы. В.М. Шукшин Рассказы",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/16",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/04",
+          "officialCode": "16",
+          "officialName": "М.Ю. Лермонтов «Мцыри». А. Грин «Алые паруса». А. Ахматова «У самого моря»А. де Сент-Экзюпери. «Маленький принц». М. Цветаева Лирика.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "russian_literature@2026/section/05",
+      "officialCode": "05",
+      "officialName": "Странности любви Тема маленького человека Сатира на общество Тайны человеческой души",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+        "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/17",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/05",
+          "officialCode": "17",
+          "officialName": "У. Шекспир Сонеты. П.Н. Васильев «И имя твоё…» и другие стихотворения. А.С. Пушкин Лирика, «Цыганы». И.С. Тургенев «Ася». А.И. Куприн «Олеся»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/18",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/05",
+          "officialCode": "18",
+          "officialName": "Н.В. Гоголь «Шинель». Ф.М. Достоевский «Бедные люди». Л.Н. Толстой «После бала». А.И. Куприн «Гранатовый браслет»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/19",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/05",
+          "officialCode": "19",
+          "officialName": "А.С. Грибоедов «Горе от ума». Н.В. Гоголь «Мертвые души»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/20",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/05",
+          "officialCode": "20",
+          "officialName": "А.С. Пушкин «Пиковая дама». А.П. Чехов «Ионыч», «Человек в футляре». Н.С. Лесков «Жемчужное ожерелье»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "russian_literature@2026/section/06",
+      "officialCode": "06",
+      "officialName": "Лишние люди Герой нашего времени Человек и право Семейные ценности",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+        "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/21",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/06",
+          "officialCode": "21",
+          "officialName": "А.С. Пушкин «Евгений Онегин». И.А. Гончаров «Обломов» (фрагменты)",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/22",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/06",
+          "officialCode": "22",
+          "officialName": "М.Ю. Лермонтов «Герой нашего времени». Ч.Т. Айтматов «Плаха»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/23",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/06",
+          "officialCode": "23",
+          "officialName": "Ф.М. Достоевский «Преступление и наказание». Н.А. Островский «Бесприданница»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/24",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/06",
+          "officialCode": "24",
+          "officialName": "Л.Н. Толстой «Война и мир». А. В. Вампилов «Старший сын»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "russian_literature@2026/section/07",
+      "officialCode": "07",
+      "officialName": "Человек в эпоху перемен Человек в эпоху тоталитарного режима Война в судьбах людей Тема нравственного выбора",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+        "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/25",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/07",
+          "officialCode": "25",
+          "officialName": "Р. Брэдбери «Улыбка». Б.Л. Пастернак «Доктор Живаго» С.А. Есенин Стихотворения. А.А. Блок Стихи из сборника «Страшный мир», цикл «Стихи о Прекрасной даме», поэмы",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/26",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/07",
+          "officialCode": "26",
+          "officialName": "А. Н. Рыбаков «Дети Арбата». А.А. Ахматова Поэзия. Е.И. Замятин «Мы»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/27",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/07",
+          "officialCode": "27",
+          "officialName": "В.В. Быков «Сотников». Б. Васильев «А зори здесь тихие» В.Л.Кондратьев «Сашка». Э.М.Ремарк «Три товарища». Военная лирика: Д. С. Самойлов, Б. Ш. Окуджава, Н.А. Заболоцкий, А.Т. Твардовский, Е.А. Евтушенко, В.С. Высоцкий",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/28",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/07",
+          "officialCode": "28",
+          "officialName": "А.В. Вампилов «Утиная охота». М. Горький «Старуха Изергиль» Стихотворения современных поэтов на тему нравственного выбора (Р. Рождествен ский, Е. Евтушенко, А.Вознесенский, Л.Мартынов, О. О. Сулейменов, Б. Канапьянов и др.)",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "russian_literature@2026/section/08",
+      "officialCode": "08",
+      "officialName": "Чтение",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+        "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "russian_literature@2026/topic/29",
+          "subjectId": "russian_literature",
+          "specId": "russian_literature@2026",
+          "sectionId": "russian_literature@2026/section/08",
+          "officialCode": "29",
+          "officialName": "Работа с текстом",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+            "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    }
+  ],
+  "questionCount": 40,
+  "questionFormats": [
+    {
+      "format": "single_choice",
+      "count": 25,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+        "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+        "page": 3,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "context_single_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+        "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+        "page": 3,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "matching",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+        "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+        "page": 3,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "multiple_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+        "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+        "page": 3,
+        "checkedOn": "2026-10-08"
+      }
+    }
+  ],
+  "difficultyDistribution": {
+    "easy": 50,
+    "medium": 30,
+    "hard": 20,
+    "unit": "percent",
+    "provenance": {
+      "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+      "sourceSha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+      "page": 2,
+      "checkedOn": "2026-10-08"
+    }
+  },
+  "notes": [
+    "Official wording transcribed from the pinned NTC PDF; whitespace and legacy font glyphs normalized.",
+    "Internal skills, prerequisites and learning estimates are SQUAD pedagogy, not NTC claims."
+  ]
+}
