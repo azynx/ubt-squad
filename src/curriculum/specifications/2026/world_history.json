@@ -1,0 +1,913 @@
+{
+  "id": "world_history@2026",
+  "subjectId": "world_history",
+  "program": "full_unt",
+  "specVersion": "2026",
+  "effectiveFrom": "2026",
+  "effectiveDatePrecision": "year",
+  "status": "active",
+  "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+  "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+  "sourceLanguage": "kk",
+  "variant": "standard",
+  "checkedOn": "2026-10-08",
+  "sections": [
+    {
+      "kind": "official_section",
+      "id": "world_history@2026/section/01",
+      "officialCode": "01",
+      "officialName": "Ежелгі әлем өркениеттері.",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+        "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/01",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/01",
+          "officialCode": "01",
+          "officialName": "Ежелгі Египет. Ежелгі Месопотамия.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/02",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/01",
+          "officialCode": "02",
+          "officialName": "Ежелгі Қытай. Ежелгі Үндістан.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/03",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/01",
+          "officialCode": "03",
+          "officialName": "Ежелгі Греция. Ежелгі Рим. Александр Македонский империясы. Парсы империясы.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "world_history@2026/section/02",
+      "officialCode": "02",
+      "officialName": "Орта ғасырлар кезеңі.",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+        "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/04",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/02",
+          "officialCode": "04",
+          "officialName": "Ғұндардың жаулап алушылық жорықтары. Рим империясының құлауы. Халықтардың ұлы қоныс аударуы және Батыс Рим империясының құлауы.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/05",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/02",
+          "officialCode": "05",
+          "officialName": "Византия империясы. Византия мен Түрік қағанатының дипломатиялық қарым- қатынастары. Киев Русінің құрылуы. Киев Русінде христиандықтың қабылдануы.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/06",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/02",
+          "officialCode": "06",
+          "officialName": "Феодализм. «Феодализм» түсінігі. Феодалдық шаруашылық түрінің ерекшеліктері. Феодалдық қоғамның әлеуметтік құрылымы. «Қара індет». Франция мен Англиядағы шаруалар көтерілісі. Феодалдық соғыстар (Жүз жылдық соғыс, Ал қызыл және Ақ раушандар соғысы) және Еуропадағы бір орталықтанған мемлекеттердің қалыптасуы. Жанна д`Арк.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/07",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/02",
+          "officialCode": "07",
+          "officialName": "610 және 1258 жылдар аралығындағы ислам тарихындағы басты оқиғалар. Араб халифаты. Крест жорықтары. Крест жорықтарының себептері, барысы және салдары (1-4 крест жорықтары). Крест жорықтарынан кейінгі христиандық Еуропа және мұсылман әлемі.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/08",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/02",
+          "officialCode": "08",
+          "officialName": "Моңғолдар. Шыңғыс хан. Моңғол империясының құрылуы. Моңғолдардың әскери өнері. Еуразия этносаяси картасының қалыптасуына моңғол жорықтарының әсері (Моңғол империясы, Алтын Орда, Әмір Темір империясы, Мәскеу мемлекеті, Құбылай мемлекеті, Ильханат).",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/09",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/02",
+          "officialCode": "09",
+          "officialName": "Феодалдық мемлекеттің даму кезеңдері. Батыс мемлекеттеріндегі абсолютизмнің ерекшеліктері. (Франция, Ресей, Англия).",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/10",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/02",
+          "officialCode": "10",
+          "officialName": "Шығыс мемлекеттеріндегі абсолютизмнің ерекшеліктері (Қытай, Жапония, Осман империясы).",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/11",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/02",
+          "officialCode": "11",
+          "officialName": "Реформация. Реформация себептері мен оның Еуропа елдеріндегі таралуы. Мартин Лютер наразылығының тарихи маңызы.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "world_history@2026/section/03",
+      "officialCode": "03",
+      "officialName": "Ұлы географиялық ашылулар және олардың салдары.",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+        "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/12",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/03",
+          "officialCode": "12",
+          "officialName": "XV ғасырдың соңы - XVI ғасырдың басындағы Ұлы географиялық ашулар мен олардың салдары. XV ғасырдағы Америка халықтары. Алғашқы отарлық империялар (Португалия, Испания). Африканың дәстүрлі өркениеттері.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "world_history@2026/section/04",
+      "officialCode": "04",
+      "officialName": "Жаңа заман.",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+        "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/13",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/04",
+          "officialCode": "13",
+          "officialName": "Жаңа заманның басталуы. XVII ғасырдағы ағылшын бұржуазиялық революциясы. Дәстүрлі өркениет дағдарысы және Англияда XVII ғасырда жаңа қоғамның пайда болуы. Мануфактура, фабрикалардың пайда болуы және жалдамалы жұмысшы табының қалыптасуы. Өнеркәсіп төңкерісі: мәні, маңызы және салдары. Феодалдық құрылыстан капиталистік шаруашылыққа өту. Индустриалды қоғамның әлеуметтік-экономикалық және саяси құрылымының ерекшеліктері.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/14",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/04",
+          "officialCode": "14",
+          "officialName": "XVIІI ғасырдағы Үндістан және Ұлыбритания. Ұлы Моғолдар империясының дағдарысы және күйреуі. Еуропалық мемлекеттердің Ост-Үнді компаниясы. Франция мен Ұлыбританияның Үндістанға үстемдік жүргізудегі бәсекелестігі. Британ отарлық империясының құрылуы. ХVIIІ ғасырдағы Үндістанның әлеуметтік-экономикалық жағдайы. XІX ғасырдағы еуропалық отарлық үстемдік. 1857-1859 жылдардағы Үндістандағы ұлт-азаттық көтеріліс (сипайлар көтерілісі). Үндістанды басқарудағы өзгерістер. XІX ғасырдың соңында әлемдік отарлық жүйенің қалыптасуы.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/15",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/04",
+          "officialCode": "15",
+          "officialName": "Солтүстік Америкадағы Британ отарлары. Отар елдердің әлеуметтік- экономикалық дамуы. Тәуелсіздік үшін күрес және Америка Құрама Штаттарының құрылуы. «Тәуелсіздік декларациясы». Америка Құрама Штаттарының күшеюі. «Жапонияны ашу». Трансатлантикалық құл саудасы. 1861-1865 жылдардағы азамат соғысы. Америка Құрама Штаттарындағы құлдықтың жойылуы. Өнеркәсіптің өркендеуі және әлеуметтік-экономикалық даму.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/16",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/04",
+          "officialCode": "16",
+          "officialName": "Француз бұржуазиялық революция. Француз абсолютизмнің дағдарысы. Француз бұржуазиялық революциясының негізгі оқиғалары. Республикалық құрылыстың ерекшеліктері. Наполеон Бонапарттың ішкі және сыртқы саясаты. Антифранцуздық коалициялар. Құрлықтық блокада. Наполеонның Ресейге басып кіруі. Наполеон империясының күйреуі.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/17",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/04",
+          "officialCode": "17",
+          "officialName": "XIX ғасырдағы империялар және олардың бәсекелестігі. Ұлыбритания мен Ресейдің Иранға ықпал ету бәсекелестігі. XIX ғасырдың бірінші жартысындағы халықаралық қатынастар жүйесіндегі Ресей. Қырым соғысының себептері мен салдары.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/18",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/04",
+          "officialCode": "18",
+          "officialName": "Осман империясының саяси және әлеуметтік-экономикалық даму ерекшеліктері. Танзимат реформасы: мақсаттары мен нәтижелері. ХVIII ғасырдың ІІ - жартысындағы Осман империясының әлсіреуі: ішкі және сыртқы саясат.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/19",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/04",
+          "officialCode": "19",
+          "officialName": "XІX ғасырдағы Қытай мен Еуропа елдері. Цин династиясының оқшаулану саясаты мен еуропалықтардың сауда, дипломатиялық миссиялары. Апиын соғыстары: себептері мен салдары. Ихэтуандар көтерілісі. Еуропалық мемлекеттердің Қытайды «ықпал ету аймақтарына» бөлуі. Жартылай отар Қытайдың әлеуметтік-экономикалық жағдайы.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/20",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/04",
+          "officialCode": "20",
+          "officialName": "Революциялық идеялардың XІX ғасырда Еуропаға таралуы. Мемлекеттердің саяси және әлеуметтік-экономикалық жағдайы (Германия, Италия). Либералдық және демократиялық қозғалыс. Марксизмнің қалыптасуы мен таралуы. Еуропадағы 1848 жылғы буржуазиялық революциялар. Франко-Пруссия соғысы және Германияның бірігуі. Италияның бірігуі.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/21",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/04",
+          "officialCode": "21",
+          "officialName": "XІX ғасырдағы Ресейдегі қоғамдық-саяси ойдың дамуы. Әлеуметтік- экономикалық даму. Ресей самодержавиясының ерекшеліктері. Ресейдегі азаттық қозғалыстың үш кезеңі. Декабристер көтерілісі. II Александр императордың реформалары. Халықшылдардың қозғалысы. Ресейдегі марксизмнің таралуы мен В.И. Лениннің революциялық қызметінің басталуы.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "world_history@2026/section/05",
+      "officialCode": "05",
+      "officialName": "ХХ ғасырдың басындағы әлем. Бірінші дүниежүзілік соғыс: себептері мен салдары.",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+        "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/22",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/05",
+          "officialCode": "22",
+          "officialName": "Бірінші дүниежүзілік соғыс: себептері мен салдары. ХХ ғасырдың басындағы жетекші капиталистік мемлекеттер арасындағы қарама-қайшылықтар. Қарама – қайшылықтардың шиеленісуі және екі әскери-саяси блоктардың – Үштік Одақ пен Антантаның құрылуы. Бірінші дүниежүзілік соғыстың себептері. 1914-1918 жылдардағы негізгі соғыс қимылдары. Соғыс жылдарындағы әскери стратегиялардың, ғылым мен техниканың дамуы. Германия мен оның одақтастарының жеңілуі. Компьен бітімі. Соғыстың салдары. Париж бітім конференциясы. Әлемнің саяси картасының өзгеруі. Империялардың күйреуі. Мандаттық жүйе. Ұлттар Лигасының құрылуы және қызметі. Вашингтон конференциясы. Версаль-Вашингтон жүйесінің қарама-қайшылығы мен әлсіздігі.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "world_history@2026/section/06",
+      "officialCode": "06",
+      "officialName": "Екі дүниежүзілік соғыс арасындағы әлем.",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+        "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/23",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/06",
+          "officialCode": "23",
+          "officialName": "1917 жылғы Ресейдегі революциялар. Саяси күштердің күресі: социалистік партиялар (эсерлер, меньшевиктер, большевиктер), либералдар (кадеттер), радикалдар (анархистер). Большевиктердің билік басына келуі. Кеңес өкіметінің алғашқы декреттері. «Еңбекшілер құқығы туралы Декларация». Азамат соғысы және шетелдік әскери интервенция. «Әскери коммунизм» саясатынан «Жаңа экономикалық саясатқа» көшу. Кеңестік Социалистік Республикалар Одағының құрылуы. Әміршіл-әкімшіл жүйенің қалыптаса бастауы. Осман империясының Бірінші дүниежүзілік соғысқа қатысуы. Севр бейбіт келісімі. Бірінші дүниежүзілік соғыстан кейінгі Азия елдері. Осман империясында сұлтан билігінің жойылуы және шетел интервенттеріне қарсы күресі. Мұстафа Кемалдың (Ататүрік) тарихи рөлі. Түркия – зайырлы мемлекет.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/24",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/06",
+          "officialCode": "24",
+          "officialName": "Бірінші дүниежүзілік соғыс қарсаңындағы Қытайдың әлеуметтік-экономикалық және саяси жағдайы. Бірінші дүниежүзілік соғыс жылдарындағы Қытай. Жапонияның Қытайға «21 талабы». Париж және Вашингтон конференцияларындағы «Қытай мәселесі». 1919 жылғы 4 мамыр қозғалысы. Жаңа мәдениет үшін қозғалысы. Гоминьдан және Қытай коммунистік партиясы. 1925-1927 жылдардағы ұлттық революция және біртұтас майдан мәселесі. Чан Кайши және Нанкин өкіметі. Бірінші дүниежүзілік соғыстан кейінгі Қытай. Гоминьдан қызметі. Азамат соғысы. Синьхай революциясы. Сунь Ятсен – Қытайдың уақытша президенті. Чан Кайши үкіметінің саясаты. Біртұтас майдан мәселесі. Синьхай революциясы және Қытай республикасының жариялануы. Сунь Ятсеннің үш принципі және Қытай республикасының тағдыры. М. Гандидің Үндістан тәуелсіздігіне қол жеткізудегі көзқарастары. Бірінші дүниежүзілік соғыстан кейінгі Жапония. «Танака меморандумы» және басқыншылық саясат. «Антикоминтерндік пакт» пен «Үштік пакт». Жапонияның Қытайдағы және Оңтүстік-Шығыс Азия елдеріндегі басқыншылық саясаты. Дағдарыс қарсаңындағы Жапониядағы экономикалық және саяси жағдай. Агрессивтік сыртқы саясат Жапонияны дағдарыстан шығару тәсілі ретінде.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 3,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/25",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/06",
+          "officialCode": "25",
+          "officialName": "Әлемдік экономикалық дағдарыстың себептері мен салдары. Экономикалық және қаржылық реттеудің жаңа түрлерін енгізу. Экономикалық дағдарыс қарсаңындағы АҚШ-тың экономикалық және саяси дамуы. Уолл-Стриттегі қор биржасының күйреуі. «Қара бейсенбі» және экономикалық дағдарыстың басталуы. Банкроттық және жұмыссыздықтың өсуі. 1932 жылғы «Аштық маршы». Ұлы тоқыраудың тарихи салдары. Джон Кейнстің теориясы – демократия жағдайындағы экономиканы мемлекеттік реттеудің, жаңалиберализмнің негізі. Франклин Делано Рузвельттің «Жаңа бағыты». Соғысаралық кезеңдегі Америка Құрама Штаттарының сыртқы саясаты. Бірінші дүниежүзілік соғыстан кейінгі Францияның дамуы.Француз фашизмі. Франциядағы «Халықтық майдан» өкіметі. Леон Блюм өкіметінің шаралары, «дирижизм» саясаты. «Капиталды шетелге жіберу». Әлемдік экономикалық дағдарыс және оның Франциядағы салдары. Францияның әлемдік экономикалық дағдарыстан шығу жолдары. Франциядағы фашизмнің жеңілу себептері. Халықтық майдан үкіметі. Халықтық майданның антифашистік сипаты және оның реформаларының бағдарламасы. 1936 жылғы Матиньон келісімдері. Эдуард Даладье және Халықтық майданның әлеуметтік-экономикалық саясатынан бас тарту. Э. Даладье өкіметінің сыртқы саясаты және Халықтық майданның күйреуі.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 3,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/26",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/06",
+          "officialCode": "26",
+          "officialName": "Еуропа елдеріндегі тоталитарлық режимдер. И.В. Сталин және Кеңестік Социалистік Республикалар Одағындағы тоталитаризм. Индустрияландыру. Ұжымдастыру. Кеңестік қоғамның әлеуметтік құрылымы. 1937-1938 жылдардағы жаппай саяси репрессиялар. ГУЛАГ жүйесі. XX ғасырдың 30-жылының соңындағы Кеңес үкіметінің сыртқы саясаты.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 3,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/27",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/06",
+          "officialCode": "27",
+          "officialName": "Германия. 1918-1919 жылдардағы революциялық үдерістер. Веймар республикасы. Соғыс салдары, экономикалық және саяси дағдарыс. Фашистік партия және тоталитарлық режимнің орнығуы. Ұлтшылдар партиясының әлеуметтік-экономикалық саясаты. Үшінші Рейхтің жүргізген сыртқы басқыншылық саясаты. Юнг жоспары: Германияны экономикалық дағдарыстан шығару. Рейхстагтың Ұлы тоқырау кезеңінде қабылдаған заңдары және олардың экономикалық дағдарыстан шығарудағы ролі. Ұлтшыл–социализмнің (нацизмнің) идеологиясы. Бірінші дүниежүзілік соғыстан кейінгі Италия. Фашистік ұйымның пайда болуы. Фашистердің өкімет басына келуі. Демократиялық күштердің фашизмге қарсы күресі. «Маттеотти дағдарысы». Б. Муссолини өкіметінің ішкі және сыртқы саясаты. Соғысаралық кезеңдегі Испания. Буржуазиялық-демократиялық революция. Халықтық майданның жеңісі. Азамат соғысы және 1936-1939 жылдардағы фашистік интервенция. Фашистік режимге қарсы күресте интернационалдық бригадалардың ролі. Ф. Франко диктатурасының орнауы.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 3,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "world_history@2026/section/07",
+      "officialCode": "07",
+      "officialName": "Екінші дүниежүзілік соғыс: себептері мен салдары.",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+        "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+        "page": 4,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/28",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/07",
+          "officialCode": "28",
+          "officialName": "Екінші дүниежүзілік соғыс: себептері мен салдары. Екінші дүниежүзілік соғыстың себептері. Версаль-Вашингтон жүйесінің дағдарысы. Германия мен Жапонияның Ұлттар Лигасынан шығуы. Ұжымдық қауіпсіздік жүйесін құру идеясы. Италия мен Жапония тарапынан басқыншылық әрекеттер. Германияның реваншистік бағыты. Агрессорды «тыныштандыру» саясаты. Германияның Рейн облысын басып алуы. Австрияны қосып алу (аншлюс). Антикоминтерндік пакт. Мюнхен келісімі, Молотов-Риббентроп пактісі, Антифашистік коалиция, Ленд- лиз заңының қабылдануы, «Үлкен үштік».",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 4,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/29",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/07",
+          "officialCode": "29",
+          "officialName": "Германияның Батыс Еуропа елдерін басып алуы. Балқан түбегі, Солтүстік Африкадағы соғыс қимылдары. Басып алынған аумақтарда орнатылған фашистік «Жаңа тәртіп». Жапонияның Перл-Харборға шабуылы және Америка Құрама Штаттарының соғысқа кірісуі. Соғыс барысындағы түбегейлі бетбұрыс. «Екінші майдан» ашу мәселесі. Фашистік Германияға қарсы кеңес халқының Ұлы Отан соғысы. 1941-1945 жылдардағы Ұлы Отан соғысының барысы. Антигитлерлік коалициядағы одақтастардың жеңісі. Фашистік мемлекеттердің тізе бүгуі және Екінші дүниежүзілік соғыстың аяқталуы. Нюрнбергтегі, Хабаровскдегі және Токиодағы халықаралық әскери трибуналдар.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 4,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "world_history@2026/section/08",
+      "officialCode": "08",
+      "officialName": "ХХ ғасырдың екінші жартысындағы әлем.",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+        "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+        "page": 4,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/30",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/08",
+          "officialCode": "30",
+          "officialName": "Маршалл жоспары. «Қырғи қабақ соғыстың» басталуы. У.Черчилдің Фултондағы сөзі. Трумэн доктринасы. Екі полюсті әлем. Әскери-саяси одақтар НАТО және ВШҰ қарсылығы. Әлемдік «социалистік лагерьдің» қалыптасуы. 1948-1962 жылдардағы «қырғи қабақ соғыстың» негізгі оқиғалары. ГФР мен ГДР құрылуы. Өзара экономикалық көмек Кеңесі. 1950 - 1953 жылдардағы Корея соғысы. 1956 жылғы Венгриядағы оқиғалар. 1958 жылғы Берлин дағдарысы. Берлин қабырғасының қалануы (1961 ж.). КСРО мен АҚШ-тың космостағы бәсекелестігі. 1962 ж. Кариб (Куба) дағдарысы. Вьетнамдағы соғыс. 1968 жылғы Чехословакия. Ядролық клубтың құрылуы. Қарулану жолындағы жарыс. Еуропадағы Қауіпсіздік және ынтымақтастық Кеңесінің (ЕҚЫК) (Хельсинки, 1975 ж.) Қорытынды акті . Ауғанстанға кеңес әскерлерінің кіргізілуі. Биполярлық әлемнен көпполюсті әлемге өту. 1979-1985 жылдардағы «қырғи қабақ соғыстың» түйінді оқиғалары және оның аяқталуы. «Қырғи қабақ соғыстың» салдары: әлем картасындағы өзгерістер, жергілікті әскери шиеленістер. Шығыс Еуропадағы коммунистік режимдердің дағдарысы. «Бархыт революциялары». Ауғанстаннан кеңес әскерлерін шығару.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 4,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/31",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/08",
+          "officialCode": "31",
+          "officialName": "Халықаралық ұйымдардың қалыптасуы. Біріккен Ұлттар Ұйымының құрылуы мен қызметі. Адам құқықтарының жалпыға бірдей декларациясы. XX ғасырдың екінші жартысындағы халықаралық мәселелерді реттеудің жолдары. Еуропалық интеграция (Еуроодақ, Еуропадағы Қауіпсіздік және Ынтымақтастық Ұйымы). Отарсыздану үдерісінің күшеюі. Әлемдік отарлау жүйесінің дағдарысы және күйреуі. Африка жылы. Франциядағы отарлық мәселенің шиеленісуі. Екінші дүниежүзілік соғыстан кейінгі араб мемлекеттерінің негізгі даму тенденциялары. Араб-израиль қайшылығы мен Палестина мәселесі. «Араб көктемі»: әлемдік саясат үшін себептері мен салдары. Қазіргі әлемнің жаһандануы. Халықаралық лаңкестік және экстремизм.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 4,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/32",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/08",
+          "officialCode": "32",
+          "officialName": "Екінші дүниежүзілік соғыстан кейінгі экономиканы қалпына келтіру. Еуропа кеңесі (1949 ж.). «Шуман жоспары» (1950 ж.). Брюссель келісімі (1954 ж.). Еуропалық экономикалық Қауымдастық (1957 ж.). Шарль де Голльдің Бесінші республикасы. Көмір мен болаттың Еуропалық бірлестігі (1952 ж.). 1968 жылғы Франциядағы мамыр дағдарысы. Ұлыбританиядағы Лейбористік өкіметтің «жалпыға бірдей бақуатты мемлекетке» өту бағытындағы шаралары. Г. Макмилланың экономикалық саясаты және Еркін сауданың Еуропалық ассоциациясының (1960 ж.) құрылуы. Г. Вильсонның экономикалық эксперименттері. Э.Хитт өкіметінің экономикалық саясаты. Батыс Еуропа мен АҚШ-тағы Жалпыға бірдей бақытты мемлекет» негіздерінің қалыптасуы. ХХ ғасырдың екінші жартысындағы Еуропа елдерінің әлеуметтік-экономикалық дамуы. Ұлыбританиядағы консерватизмнің жаңа консерватизмге (неоконсерватизм) ауысуы. М. Тэтчер және радикалдық консерватизм. Англия үшінші өнеркәсіптік революция кезеңінде. Швеция үлгісіндегі социал- демократиялық мемлекеттің қалыптасуы. Швед экономикасының аралас моделі. Ұжымдық келісімдер жасақтау жүйесі.Швецияның Социал-демократиялық жұмысшы партиясы мен швед кәсіподақтарының орталық бірлестігінің бірлескен қызметі. Германиядағы «әлеуметтік-нарықтық шаруашылықтың» сипатты белгілері. Германиядағы ХДС пен ХСС партиялары коалициясының экономикалық саясаты. «Аденауэр дәуірі» (1949-1963 жж.). Л. Эдхардттың әлеуметтік - бағдарлық нарықтық экономикасы. В. Брандт өкіметі кезіндегі герман экономикасының өсу деңгейінің төмендеуі. Х. Шмидт өкіметінің дағдарыспен күресі. Әлемдегі жоғары дамыған елдердің әлеуметтік құрылымы мен адамдардың өмір сүру деңгейі.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 4,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/33",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/08",
+          "officialCode": "33",
+          "officialName": "КСРО-дағы соғыстан кейінгі қалпына келу және әкімшіл-әміршіл жүйенің нығаюы. «Хрущев жылымығы». Кеңестік экономиканы реформалаудың сәтсіздікке ұшырау себептері. «Тоқырау» кезеңі (1960 жылдың ІІ жартысы – 1980 жылдың соңы). КСРО-дағы Қайта құру және КСРО- ның ашық сыртқы саясатқа көшуі. КСРО-ның ыдырауы.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 5,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/34",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/08",
+          "officialCode": "34",
+          "officialName": "ХХ ғасырдың екінші жартысындағы Азия елдерінің даму ерешеліктері. Коммунистік Қытай: саяси және әлеуметтік-экономикалық жүйе сипаттамасы. ҚКП Бас бағытын қабылдау (1953-1967 жж.) Мао Цзэдунның «Үлкен секірісі». «Мәдени революция». Дэн Сяопин – қытайлық реформалардың «архитекторы». Қытай социализмі. Қытайлық реформалардың жетістіктері. 1950-1960- жылдардағы жапондық және оңтүстік кореялық «экономикалық ғажайыптың» себептері. АСЕАН (Оңтүстiк-шығыс Азия елдерiнің ассоциациясы) құрылуы (1967). Үндістанның тәуелсіз дамуы: мәселелер және шешу жолдары. Екінші дүниежүзілік соғыс аяқталғаннан кейін ұлт-азаттық күрестің күшеюі. Үнді Ұлттық Конгресінің үнді халқының ұлт-азаттық қозғалысындағы рөлі. Күш көрсетпей бағынбау науқаны. Дж. Неру және оның тәуелсіздік үшін күресінің тәсілдері. М.А. Джинна және тәуелсіздік үшін күрестегі Мұсылман лигасының қызметі. Британдық Үндістанды бөлу және екі мемлекеттің (доминионның) қалыптасуы. Үндістан мен Пәкістанның тәуелсіздіктерін жариялауы. ХХ ғасырдың екінші жартысындағы кемализм эволюциясы. Жаңа және қазіргі заманғы индустриалдық елдердің ортақ белгілері.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 5,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "world_history@2026/section/09",
+      "officialCode": "09",
+      "officialName": "Ежелгі әлем мәдениетінің дамуы.",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+        "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+        "page": 5,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/35",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/09",
+          "officialCode": "35",
+          "officialName": "Алғашқы қауымдық өнердің түсінігі және түрлері. Ежелгі Египет мәдениеті. Ежелгі Қосөзен мәдениеті. Ежелгі Қытай мәдениеті. Ежелгі Үндістан мәдениеті. Ежелгі Греция мәдениеті. Ежелгі Рим мәдениеті. Eжелгі діни нанымдар. Eжелгі философиялық ойлар.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 5,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "world_history@2026/section/10",
+      "officialCode": "10",
+      "officialName": "Ортағасырдағы мәдениеттің дамуы.",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+        "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+        "page": 5,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/36",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/10",
+          "officialCode": "36",
+          "officialName": "Ортағасырлық қалалар мен ортағасырлық өнердің даму ерекшеліктері. Исламның пайда болуы. Мұсылман әлемі мәдениетінің дамуы. Сауда, қолөнер және әлемді игеру. Ұлы Жібек жолы. Халықаралық сауда мен саяхаттар. Қытайдағы Мин әулетіндегі теңіз саяхаттары (Чжен Хе басшылығымен). Қайта өрлеу. Батыс Еуропадағы Ренессанс мәдениеті. Гуманистік идеялар. Шығыстың ортағасырлық мәдениеті. Ғылыми революция. Әлемнің қазіргі ғылыми суретінің негізін салушылар және олардың ізбасарлары.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 5,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "world_history@2026/section/11",
+      "officialCode": "11",
+      "officialName": "Жаңа заманда мәдениеттің дамуы.",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+        "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+        "page": 5,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/37",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/11",
+          "officialCode": "37",
+          "officialName": "Ағартушылық идеяларының таралуы. Ағарту дәуірінің қайраткерлері. «Ағартушылық абсолютизм». Еуропа мен Солтүстік Америкада революциялық процестердің таралуындағы ағартушылық идеяларының рөлі. Ағартушылық идеяларының қоғамдық санаға әсері. Ағарту дәуіріндегі Франция мәдениеті. Өнер және оның XIX ғасырдағы бағыттары. Әдебиет және өнер. Әлеуметтік әділетсіздіктің өнердегі көрінісі. Ғылыми ойдың дамуы. ХІХ ғасырдағы ғылыми жаңалықтар.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 5,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "world_history@2026/section/12",
+      "officialCode": "12",
+      "officialName": "ХХ ғасыр – ХХІ ғасырдың басындағы мәдениет пен ғылым.",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+        "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+        "page": 5,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/38",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/12",
+          "officialCode": "38",
+          "officialName": "Ғылыми-техникалық прогресс. ХХ ғасырдың бірінші жартысындағы мәдениет және ғылым. Мәдениет дамуының ерекшелігі. Қоғамдағы дін рөлінің өзгеруі. ХХ ғасырдың бірінші жартысындағы жаратылыстану, қоғамдық ғылымдар, техника мен өндірістегі маңызды жаңалықтар мен жетістіктер. ХХ ғасырдың екінші жартысындағы - ХХI ғасырдың басындағы ғылым, білім, технология. ХХ ғасырдың екінші жартысы – XXI ғасырдың басындағы жаратылыстану, қоғамдық ғылымдар, техника мен өндірістегі маңызды жаңалықтар мен жетістіктер. Ғылыми-техникалық революция - ғылыми-техникалық прогрестің жаңа кезеңі. АҚШ-тағы ғылыми техникалық революцияның елдердің дамуына әсері. «Байқоңыр» ғарыш айлағы. Бұқаралық мәдениет.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 5,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "world_history@2026/section/13",
+      "officialCode": "13",
+      "officialName": "Контекстік тапсырмалар.",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+        "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+        "page": 5,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/39",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/13",
+          "officialCode": "39",
+          "officialName": "Құжаттағы тарих.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 5,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/40",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/13",
+          "officialCode": "40",
+          "officialName": "Тарихи тұлғалар.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 5,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "world_history@2026/topic/41",
+          "subjectId": "world_history",
+          "specId": "world_history@2026",
+          "sectionId": "world_history@2026/section/13",
+          "officialCode": "41",
+          "officialName": "Тарихи карталар мен схемалар.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+            "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+            "page": 5,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    }
+  ],
+  "questionCount": 40,
+  "questionFormats": [
+    {
+      "format": "single_choice",
+      "count": 25,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+        "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+        "page": 6,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "context_single_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+        "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+        "page": 6,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "matching",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+        "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+        "page": 6,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "multiple_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+        "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+        "page": 6,
+        "checkedOn": "2026-10-08"
+      }
+    }
+  ],
+  "difficultyDistribution": {
+    "easy": 50,
+    "medium": 30,
+    "hard": 20,
+    "unit": "percent",
+    "provenance": {
+      "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+      "sourceSha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+      "page": 6,
+      "checkedOn": "2026-10-08"
+    }
+  },
+  "notes": [
+    "Official wording transcribed from the pinned NTC PDF; whitespace and legacy font glyphs normalized.",
+    "Internal skills, prerequisites and learning estimates are SQUAD pedagogy, not NTC claims."
+  ]
+}

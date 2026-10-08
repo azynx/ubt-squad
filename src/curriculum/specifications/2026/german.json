@@ -1,0 +1,305 @@
+{
+  "id": "german@2026",
+  "subjectId": "german",
+  "program": "full_unt",
+  "specVersion": "2026",
+  "effectiveFrom": "2026",
+  "effectiveDatePrecision": "year",
+  "status": "active",
+  "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+  "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+  "sourceLanguage": "kk",
+  "variant": "standard",
+  "checkedOn": "2026-10-08",
+  "sections": [
+    {
+      "kind": "official_section",
+      "id": "german@2026/section/01",
+      "officialCode": "01",
+      "officialName": "Лексика мен орфография",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "german@2026/topic/01",
+          "subjectId": "german",
+          "specId": "german@2026",
+          "sectionId": "german@2026/section/01",
+          "officialCode": "01",
+          "officialName": "Лексикалық бірліктер, синонимдер, антонимдер, көпмағыналы сөздер",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "german@2026/section/02",
+      "officialCode": "02",
+      "officialName": "Морфология",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "german@2026/topic/02",
+          "subjectId": "german",
+          "specId": "german@2026",
+          "sectionId": "german@2026/section/02",
+          "officialCode": "02",
+          "officialName": "Етістік",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "german@2026/topic/03",
+          "subjectId": "german",
+          "specId": "german@2026",
+          "sectionId": "german@2026/section/02",
+          "officialCode": "03",
+          "officialName": "Қызметтiк сөз таптары",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "german@2026/topic/04",
+          "subjectId": "german",
+          "specId": "german@2026",
+          "sectionId": "german@2026/section/02",
+          "officialCode": "04",
+          "officialName": "Зат есім",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "german@2026/topic/05",
+          "subjectId": "german",
+          "specId": "german@2026",
+          "sectionId": "german@2026/section/02",
+          "officialCode": "05",
+          "officialName": "Сын есім мен үстеу",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "german@2026/topic/06",
+          "subjectId": "german",
+          "specId": "german@2026",
+          "sectionId": "german@2026/section/02",
+          "officialCode": "06",
+          "officialName": "Есімдік",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "german@2026/topic/07",
+          "subjectId": "german",
+          "specId": "german@2026",
+          "sectionId": "german@2026/section/02",
+          "officialCode": "07",
+          "officialName": "Сан есім",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "german@2026/section/03",
+      "officialCode": "03",
+      "officialName": "Синтаксис",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "german@2026/topic/08",
+          "subjectId": "german",
+          "specId": "german@2026",
+          "sectionId": "german@2026/section/03",
+          "officialCode": "08",
+          "officialName": "Сөйлем",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "german@2026/section/04",
+      "officialCode": "04",
+      "officialName": "Синтез және талдау",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "german@2026/topic/09",
+          "subjectId": "german",
+          "specId": "german@2026",
+          "sectionId": "german@2026/section/04",
+          "officialCode": "09",
+          "officialName": "Сөйлеу нормаларымен жұмыс",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "german@2026/section/05",
+      "officialCode": "05",
+      "officialName": "Оқылым",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "german@2026/topic/10",
+          "subjectId": "german",
+          "specId": "german@2026",
+          "sectionId": "german@2026/section/05",
+          "officialCode": "10",
+          "officialName": "Мәтінмен жұмыс үстеу",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    }
+  ],
+  "questionCount": 40,
+  "questionFormats": [
+    {
+      "format": "single_choice",
+      "count": 25,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "context_single_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "matching",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "multiple_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      }
+    }
+  ],
+  "difficultyDistribution": {
+    "easy": 50,
+    "medium": 30,
+    "hard": 20,
+    "unit": "percent",
+    "provenance": {
+      "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+      "sourceSha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+      "page": 1,
+      "checkedOn": "2026-10-08"
+    }
+  },
+  "notes": [
+    "Official wording transcribed from the pinned NTC PDF; whitespace and legacy font glyphs normalized.",
+    "Internal skills, prerequisites and learning estimates are SQUAD pedagogy, not NTC claims."
+  ]
+}

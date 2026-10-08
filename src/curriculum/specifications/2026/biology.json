@@ -1,0 +1,309 @@
+{
+  "id": "biology@2026",
+  "subjectId": "biology",
+  "program": "full_unt",
+  "specVersion": "2026",
+  "effectiveFrom": "2026",
+  "effectiveDatePrecision": "year",
+  "status": "active",
+  "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+  "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+  "sourceLanguage": "kk",
+  "variant": "standard",
+  "checkedOn": "2026-10-08",
+  "sections": [
+    {
+      "kind": "official_section",
+      "id": "biology@2026/section/01",
+      "officialCode": "01",
+      "officialName": "Тірі ағзалардың көптүрлілігі, құрылымы мен қызметтері. Ағза мен қоршаған орта",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "biology@2026/topic/01",
+          "subjectId": "biology",
+          "specId": "biology@2026",
+          "sectionId": "biology@2026/section/01",
+          "officialCode": "01",
+          "officialName": "Тірі ағзалардың көптүрлілігі. Биосфера, экожүйе, популяция. Адам қызметінің қоршаған ортаға әсері",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "biology@2026/topic/02",
+          "subjectId": "biology",
+          "specId": "biology@2026",
+          "sectionId": "biology@2026/section/01",
+          "officialCode": "02",
+          "officialName": "Қоректену",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "biology@2026/topic/03",
+          "subjectId": "biology",
+          "specId": "biology@2026",
+          "sectionId": "biology@2026/section/01",
+          "officialCode": "03",
+          "officialName": "Заттардың тасымалдануы",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "biology@2026/topic/04",
+          "subjectId": "biology",
+          "specId": "biology@2026",
+          "sectionId": "biology@2026/section/01",
+          "officialCode": "04",
+          "officialName": "Тыныс алу",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "biology@2026/topic/05",
+          "subjectId": "biology",
+          "specId": "biology@2026",
+          "sectionId": "biology@2026/section/01",
+          "officialCode": "05",
+          "officialName": "Бөліп шығару",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "biology@2026/topic/06",
+          "subjectId": "biology",
+          "specId": "biology@2026",
+          "sectionId": "biology@2026/section/01",
+          "officialCode": "06",
+          "officialName": "Қозғалыс. Биофизика",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "biology@2026/topic/07",
+          "subjectId": "biology",
+          "specId": "biology@2026",
+          "sectionId": "biology@2026/section/01",
+          "officialCode": "07",
+          "officialName": "Координация және реттелу",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "biology@2026/section/02",
+      "officialCode": "02",
+      "officialName": "Көбею, тұқым қуалаушылық, өзгергіштік. Эволюциялық даму",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "biology@2026/topic/08",
+          "subjectId": "biology",
+          "specId": "biology@2026",
+          "sectionId": "biology@2026/section/02",
+          "officialCode": "08",
+          "officialName": "Көбею. Өсу және даму",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "biology@2026/topic/09",
+          "subjectId": "biology",
+          "specId": "biology@2026",
+          "sectionId": "biology@2026/section/02",
+          "officialCode": "09",
+          "officialName": "Жасушалық айналым. Жасушалық биология",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "biology@2026/topic/10",
+          "subjectId": "biology",
+          "specId": "biology@2026",
+          "sectionId": "biology@2026/section/02",
+          "officialCode": "10",
+          "officialName": "Тұқым қуалаушылық пен өзгергіштік заңдылықтары. Селекция негіздері. Эволюциялық даму",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "biology@2026/section/03",
+      "officialCode": "03",
+      "officialName": "Қолданбалы кіріктірілген ғылымдар",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "biology@2026/topic/11",
+          "subjectId": "biology",
+          "specId": "biology@2026",
+          "sectionId": "biology@2026/section/03",
+          "officialCode": "11",
+          "officialName": "Молекулалық биология мен биохимия",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "biology@2026/topic/12",
+          "subjectId": "biology",
+          "specId": "biology@2026",
+          "sectionId": "biology@2026/section/03",
+          "officialCode": "12",
+          "officialName": "Микробиология және биотехнология. Биомедицина және биоинформатика",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    }
+  ],
+  "questionCount": 40,
+  "questionFormats": [
+    {
+      "format": "single_choice",
+      "count": 25,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "context_single_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "matching",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "multiple_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      }
+    }
+  ],
+  "difficultyDistribution": {
+    "easy": 50,
+    "medium": 30,
+    "hard": 20,
+    "unit": "percent",
+    "provenance": {
+      "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+      "sourceSha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+      "page": 1,
+      "checkedOn": "2026-10-08"
+    }
+  },
+  "notes": [
+    "Official wording transcribed from the pinned NTC PDF; whitespace and legacy font glyphs normalized.",
+    "Internal skills, prerequisites and learning estimates are SQUAD pedagogy, not NTC claims."
+  ]
+}
