@@ -34,6 +34,7 @@ import { shouldShowPublicLanding } from './components/landing/landingRoute';
 const PublicLanding = React.lazy(() => import('./components/landing/PublicLanding').then(module => ({ default: module.PublicLanding })));
 const SquadStoryMain = React.lazy(() => import('./components/story/SquadStoryMain').then(module => ({ default: module.SquadStoryMain })));
 const SquadPlannerMain = React.lazy(() => import('./features/planner/SquadPlannerMain').then(module => ({default:module.SquadPlannerMain})));
+const KnowledgeMapMain = React.lazy(() => import('./features/knowledgeMap/KnowledgeMapMain').then(module => ({default:module.KnowledgeMapMain})));
 
 const AppContent: React.FC = () => {
   const { activeTab, setActiveTab, isAuthenticated, profileSetupError } = useApp();
@@ -111,6 +112,8 @@ const AppContent: React.FC = () => {
 
   const renderActiveTab = () => {
     switch (activeTab) {
+      case 'knowledge_map':
+        return <React.Suspense fallback={<div className="p-8 text-slate-300">SQUAD TWIN…</div>}><KnowledgeMapMain/></React.Suspense>;
       case 'squad_planner':
         return <React.Suspense fallback={<div className="p-8 text-stone-200">SQUAD PLANNER…</div>}><SquadPlannerMain/></React.Suspense>;
       case 'dashboard':

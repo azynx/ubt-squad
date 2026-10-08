@@ -144,6 +144,7 @@ export function StudyDashboard({
           </p>
 
           <div className="study-hero-actions">
+            {!analyticsOnly && <button onClick={()=>app.setActiveTab('knowledge_map')}>{t('Білім картаң →','Твоя карта знаний →')}</button>}
             <button className="study-primary" onClick={app.openStudyOnboarding}>
               {profile ? t("Жоспарды баптау", "Настроить план") : t('2 минутта баптау', 'Настроить за 2 минуты')} →
             </button>
