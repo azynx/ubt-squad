@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 const compiled = await build({
   stdin: {
     contents: `import React,{useState} from 'react';import {createRoot} from 'react-dom/client';import {StudyDashboard} from './src/components/study/StudyDashboard';import {StudyOnboardingGate} from './src/components/study/StudyOnboarding';import {SquadPlannerMain} from './src/features/planner/SquadPlannerMain';import {buildStudyWeek,computeStudyAnalytics,selectedStudySubjects} from './src/services/studyPlanEngine';
-const profile={version:1,userId:'student',language:'kk',configurationId:'standard',targetScore:120,examDate:'2027-06-01',studyDaysPerWeek:7,availableMinutesPerDay:60,profileSubjectIds:['biology','chemistry'],selfAssessedLevels:{},updatedAt:''};
+const profile={version:1,userId:'student',language:'kk',configurationId:'standard',targetScore:120,examDate:'2027-06-01',studyDaysPerWeek:7,availableMinutesPerDay:60,profileSubjectIds:new URLSearchParams(location.search).has('mathCS')?['math','cs']:['biology','chemistry'],selfAssessedLevels:{},updatedAt:''};
 function Preview(){const params=new URLSearchParams(location.search),uid=params.get('user')||'student';const [p,setP]=useState(params.has('configured')?{...profile,userId:uid}:null),[open,setOpen]=useState(false);const ids=p?selectedStudySubjects(p):['history','math_literacy','reading_literacy'];const events=params.has('evidence')?Array.from({length:20},(_,i)=>({id:'e'+i,userId:uid,subjectId:'biology',topicId:'cells',topicName:'Cells',questionId:'q'+(i%4),correct:false,createdAt:'2026-10-07T08:00:00Z'})):[];const week=p?buildStudyWeek(p,events):[];
 window.studyApp={activeTab:params.has('home')?'dashboard':'courses',firebaseUser:{uid},isAuthenticated:!params.has('guest'),authLoading:params.has('authLoading'),currentUser:{id:uid,xp:750,currentGroupId:'original-squad',selectedSubjects:[],createdAt:params.has('undated')?undefined:params.has('new')?new Date().toISOString():'2020-01-01'},studyProfile:p,studyProfileReady:!params.has('pending')&&!params.has('profileError'),studyLoading:params.has('pending')||params.has('evidencePending'),studyError:params.has('profileError')?'permission-denied':null,studySnapshot:{events,mockScores:[],sessions:[],partial:false},studyAnalytics:computeStudyAnalytics(uid,ids,events),studyWeek:week,dailyMission:{completed:false},questions:[{id:'boss',difficulty:'boss',topic:'Boss topic'}],studyOnboardingOpen:open,openStudyOnboarding:()=>setOpen(true),closeStudyOnboarding:()=>setOpen(false),saveStudyProfile:async saved=>{if(window.failStudySave)throw Error('permission-denied: test transport');window.savedStudyProfile=saved;setP(saved);setOpen(false);return saved;},setSelectedSubject:sub=>window.lastSubject=sub,setActiveTab:tab=>window.lastTab=tab,reloadStudy:()=>{window.studyReloaded=true;}};return <>{params.has('planner')?<SquadPlannerMain/>:<StudyDashboard/>}<StudyOnboardingGate/></>;}createRoot(document.getElementById('root')).render(<Preview/>);`,
     loader: "tsx",
@@ -168,13 +168,10 @@ if (process.env.STUDY_PREVIEW === "1") {
       assert.equal(await page.evaluate(() => (window as any).lastTab), 'math');
     }
     await page.evaluate(() => sessionStorage.clear());
-    await page.goto("http://127.0.0.1:4194/");
+    await page.goto("http://127.0.0.1:4194/?home=1");
     await page.getByRole("heading", { level: 1 }).waitFor();
     assert.equal(await page.locator("dialog[open]").count(), 0);
-    await page
-      .locator(".study-invitation")
-      .getByRole("button", { name: "Жоспарды баптау" })
-      .click();
+    await page.getByRole("button", {name:"2 минутта баптау →",exact:true}).click();
     const dialog = page.locator("dialog[open]");
     await dialog.waitFor();
     await dialog.getByRole("button", { name: "RU", exact: true }).click();
@@ -190,7 +187,7 @@ if (process.env.STUDY_PREVIEW === "1") {
     await dialog.locator("input").fill("30");
     await next();
     await dialog
-      .getByRole("button", { name: "Биология + Химия", exact: true })
+      .getByRole("button", { name: "Математика + Информатика", exact: true })
       .click();
     await next();
     for (let i = 0; i < 5; i++) {
@@ -206,7 +203,7 @@ if (process.env.STUDY_PREVIEW === "1") {
     await dialog.getByRole("alert").waitFor();
     assert.match(
       await dialog.getByRole("alert").innerText(),
-      /permission-denied/,
+      /Не удалось сохранить план. Попробуйте ещё раз./,
     );
     await page.evaluate(() => {
       (window as any).failStudySave = false;
@@ -216,9 +213,13 @@ if (process.env.STUDY_PREVIEW === "1") {
     const saved = await page.evaluate(() => (window as any).savedStudyProfile);
     assert.equal(saved.targetScore, 135);
     assert.equal(saved.availableMinutesPerDay, 30);
-    assert.deepEqual(saved.profileSubjectIds, ["biology", "chemistry"]);
+    assert.deepEqual(saved.profileSubjectIds, ["math", "cs"]);
     assert.deepEqual(saved.selfAssessedLevels, {});
     assert.equal(await page.locator(".study-invitation").count(), 0);
+    assert.equal(await page.getByRole('heading',{name:/Бастапқы жоспар|Начальный план/}).count(),1);
+    assert.deepEqual(await page.locator('.study-home-subjects [data-subject]').evaluateAll((nodes: HTMLElement[])=>nodes.slice(0,2).map(n=>n.getAttribute('data-subject'))),['math','cs']);
+    assert.deepEqual(await page.evaluate(()=>(window as any).studyApp.currentUser.selectedSubjects),[]);
+    assert.equal(await page.evaluate(()=>(window as any).studyApp.currentUser.createdAt),'2020-01-01');
     for (const suffix of ["", "?new=1", "?undated=1"]) {
       await page.evaluate(() => sessionStorage.clear());
       await page.goto("http://127.0.0.1:4194/" + suffix);
@@ -283,7 +284,7 @@ if (process.env.STUDY_PREVIEW === "1") {
     }
     await page.goto("http://127.0.0.1:4194/?evidencePending=1");
     await page.locator(".study-invitation").waitFor();
-    await page.goto("http://127.0.0.1:4194/?configured=1&planner=1");
+    await page.goto("http://127.0.0.1:4194/?configured=1&planner=1&mathCS=1");
     await page.locator(".sp-study-settings").waitFor();
     assert.equal(await page.locator(".study-invitation").count(), 0);
     assert.equal(
@@ -292,6 +293,10 @@ if (process.env.STUDY_PREVIEW === "1") {
       ),
       true,
     );
+    await page.locator('.sp-hero-main').getByRole('button',{name:'Оқу блогын қосу',exact:true}).click();
+    await page.locator('#planner-subjects').waitFor({state:'attached'});
+    assert.deepEqual(await page.locator('#planner-subjects option').evaluateAll((nodes: HTMLOptionElement[])=>nodes.slice(0,2).map(n=>n.value)),['Математика','Информатика']);
+    await page.locator('.sp-dialog-head button').click();
     await page.locator(".sp-study-settings").click();
     await page.locator("dialog[open]").waitFor();
     assert.equal(

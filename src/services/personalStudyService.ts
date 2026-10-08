@@ -5,7 +5,7 @@ import {
   query,
   where,
   limit,
-  writeBatch,
+  updateDoc,
   setDoc,
 } from "firebase/firestore";
 import { auth, db } from "../lib/firebase";
@@ -145,17 +145,36 @@ export async function savePersonalStudyProfile(
     { ...profile, updatedAt: new Date().toISOString() },
     uid,
   );
-  const batch = writeBatch(db);
-  batch.set(doc(db, "users", uid, "studyProfiles", "current"), checked);
-  // Keep legacy FLOW/profile subject labels in sync, without copying private settings to group members.
-  batch.update(doc(db, "users", uid), {
-    selectedSubjects: selectedStudySubjects(checked).map(
-      (id) => studySubject(id)!.name.kk,
-    ),
-  });
-  await batch.commit();
+  const profilePath = `users/${uid}/studyProfiles/current`;
+  try {
+    await setDoc(doc(db, profilePath), checked);
+  } catch (error) {
+    console.error(studyWriteDiagnostic("saveStudyProfile", profilePath, error));
+    throw error;
+  }
   if (auth.currentUser?.uid !== uid) throw new Error("Study account changed");
+  // The acknowledged private profile is the source of truth. Legacy sync must
+  // neither delay successful onboarding nor roll back the saved plan.
+  void syncLegacySelectedSubjects(uid, checked);
   return checked;
+}
+
+async function syncLegacySelectedSubjects(uid: string, profile: StudyProfile) {
+  if (auth.currentUser?.uid !== uid) return;
+  try {
+    await updateDoc(doc(db, "users", uid), {
+      selectedSubjects: selectedStudySubjects(profile).map(
+        (id) => studySubject(id)!.name.kk,
+      ),
+    });
+  } catch (error) {
+    console.warn(studyWriteDiagnostic("syncSelectedSubjects", `users/${uid}`, error));
+  }
+}
+
+function studyWriteDiagnostic(operation: string, path: string, error: unknown) {
+  const code = (error as { code?: unknown } | null)?.code;
+  return { operation, path, code: typeof code === "string" ? code : "unknown" };
 }
 export async function recordSubjectStudySession(
   subjectId: string,

@@ -33,21 +33,25 @@ async function transport() {
                 : a.path === "api"
                   ? `export const apiFetch=async()=>{throw Error('offline reward');};`
                   : `
-    export const doc=(_db,...path)=>({path:path.join('/')});export const collection=doc;
+    export const doc=(_db,...path)=>({path:path.length?path.join('/'):_db.path+'/session',id:'session'});export const collection=doc;
     export const where=(...args)=>args,limit=n=>n,query=(ref,...filters)=>({...ref,filters});
     export const onSnapshot=(ref,_opts,callback,error)=>{globalThis.listeners[ref.path]={callback,error};return()=>{globalThis.closed++;};};
-    export const writeBatch=()=>{const writes=[];return{set:(ref,data)=>writes.push({ref,data}),update:(ref,data)=>writes.push({ref,data}),commit:async()=>{if(globalThis.failCommit)throw Error('permission-denied');globalThis.writes=writes;if(globalThis.switchAccount)globalThis.testAuth.currentUser={uid:'other'};}};};
-    export const setDoc=async()=>{globalThis.sessionWrites++;if(globalThis.failCommit)throw Error('permission-denied');};`,
+    const denied=()=>Object.assign(Error('private transport details'),{code:'permission-denied'});
+    export const setDoc=async(ref,data)=>{if(ref.path.startsWith('studySessions')){globalThis.sessionWrites++;if(globalThis.failCommit)throw denied();return;}if(globalThis.failProfile)throw denied();globalThis.writes.push({ref,data});if(globalThis.switchAccount)globalThis.testAuth.currentUser={uid:'other'};};
+    export const updateDoc=async(ref,data)=>{globalThis.legacyAttempts++;if(globalThis.legacyPending)await globalThis.legacyPending;if(globalThis.failLegacy)throw denied();globalThis.writes.push({ref,data});};`,
           }));
         },
       },
     ],
   });
+  const diagnostics: any[] = [];
   const sandbox: any = createContext({
     module: { exports: {} },
-    console,
+    console: {error: (value: any) => diagnostics.push({level: "error", ...value}), warn: (value: any) => diagnostics.push({level: "warn", ...value})},
     listeners: {},
     writes: [],
+    diagnostics,
+    legacyAttempts: 0,
     closed: 0,
     sessionWrites: 0,
   });
@@ -67,33 +71,42 @@ const profile = {
   selfAssessedLevels: {},
   updatedAt: "",
 };
-test("private profile and legacy subject labels commit atomically; permission failure and account change reject", async () => {
-  const { sandbox, service } = await transport();
-  sandbox.failCommit = true;
-  await assert.rejects(
-    service.savePersonalStudyProfile(profile),
-    /permission-denied/,
-  );
-  assert.equal(sandbox.writes.length, 0);
-  sandbox.failCommit = false;
-  const saved = await service.savePersonalStudyProfile(profile);
-  assert.equal(saved.userId, "student");
-  assert.equal(sandbox.writes.length, 2);
-  assert.equal(
-    sandbox.writes[0].ref.path,
-    "users/student/studyProfiles/current",
-  );
-  assert.equal(sandbox.writes[1].ref.path, "users/student");
-  assert.equal("targetScore" in sandbox.writes[1].data, false);
-  await assert.rejects(
-    service.savePersonalStudyProfile({ ...profile, userId: "victim" }),
-    /Invalid study profile/,
-  );
-  sandbox.switchAccount = true;
-  await assert.rejects(
-    service.savePersonalStudyProfile(profile),
-    /account changed/,
-  );
+test("primary denial identifies only operation/path/code and never attempts legacy sync", async () => {
+  const {sandbox,service}=await transport();
+  sandbox.failProfile=true;
+  await assert.rejects(service.savePersonalStudyProfile(profile), (e:any)=>e.code==='permission-denied');
+  assert.equal(sandbox.writes.length,0);
+  assert.equal(sandbox.legacyAttempts,0);
+  assert.deepEqual(JSON.parse(JSON.stringify(sandbox.diagnostics)),[{level:'error',operation:'saveStudyProfile',path:'users/student/studyProfiles/current',code:'permission-denied'}]);
+});
+test("existing user's Math + Informatics profile survives legacy permission failure", async () => {
+  const {sandbox,service}=await transport();
+  sandbox.failLegacy=true;
+  const saved=await service.savePersonalStudyProfile({...profile,profileSubjectIds:['math','cs']});
+  assert.equal(saved.userId,'student');
+  assert.deepEqual(Array.from(saved.profileSubjectIds),['math','cs']);
+  assert.equal(sandbox.writes.length,1);
+  assert.equal(sandbox.writes[0].ref.path,'users/student/studyProfiles/current');
+  assert.deepEqual(JSON.parse(JSON.stringify(sandbox.diagnostics)),[{level:'warn',operation:'syncSelectedSubjects',path:'users/student',code:'permission-denied'}]);
+});
+test("pending legacy sync does not block primary acknowledgement; only labels are copied", async () => {
+  const {sandbox,service}=await transport();
+  let release!:()=>void;
+  sandbox.legacyPending=new Promise<void>(r=>release=r);
+  const saved=await service.savePersonalStudyProfile(profile);
+  assert.equal(saved.userId,'student');
+  assert.equal(sandbox.writes.length,1);
+  release();
+  await new Promise(r=>setImmediate(r));
+  assert.equal(sandbox.writes.length,2);
+  assert.deepEqual(Object.keys(sandbox.writes[1].data),['selectedSubjects']);
+  await assert.rejects(service.savePersonalStudyProfile({...profile,userId:'victim'}),/Invalid study profile/);
+  sandbox.switchAccount=true;
+  const before=sandbox.legacyAttempts;
+  await assert.rejects(service.savePersonalStudyProfile(profile),/account changed/);
+  assert.equal(sandbox.legacyAttempts,before);
+  sandbox.testAuth.currentUser=null;
+  await assert.rejects(service.savePersonalStudyProfile(profile),/Authentication required/);
 });
 test("empty cache/pending writes never prove no data; failed reads and old-account callbacks cannot publish", async () => {
   const { sandbox, service } = await transport();
@@ -145,7 +158,7 @@ test("timer evidence is acknowledged once even if reward server fails; failed ev
   sandbox.failCommit = true;
   await assert.rejects(
     service.recordSubjectStudySession("biology", 2),
-    /permission-denied/,
+    (e: any) => e.code === "permission-denied",
   );
   await assert.rejects(
     service.recordSubjectStudySession("invented", 2),

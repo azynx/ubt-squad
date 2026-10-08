@@ -9,7 +9,7 @@ import {
   doc,
   setDoc,
   getDoc,
-  writeBatch,
+  updateDoc,
   terminate,
 } from "firebase/firestore";
 import { serverDb } from "../server/firebaseServer";
@@ -46,9 +46,10 @@ test(
     assert.equal(rules.status, 200, await rules.text());
     const uid = "study-" + Date.now(),
       owner = initializeApp({ projectId: "demo-ubt-study" }, uid),
-      other = initializeApp({ projectId: "demo-ubt-study" }, uid + "-other");
+      other = initializeApp({ projectId: "demo-ubt-study" }, uid + "-other"),
+      guest = initializeApp({ projectId: "demo-ubt-study" }, uid + "-guest");
     const ownerDb = getFirestore(owner),
-      otherDb = getFirestore(other);
+      otherDb = getFirestore(other), guestDb = getFirestore(guest);
     const [hostname, port] = host.split(":");
     connectFirestoreEmulator(ownerDb, hostname, Number(port), {
       mockUserToken: { sub: uid, email: uid + "@example.com" },
@@ -56,6 +57,7 @@ test(
     connectFirestoreEmulator(otherDb, hostname, Number(port), {
       mockUserToken: { sub: uid + "-other", email: "other@example.com" },
     });
+    connectFirestoreEmulator(guestDb, hostname, Number(port));
     const profile: StudyProfile = {
       version: 1,
       userId: uid,
@@ -65,7 +67,7 @@ test(
       examDate: "2028-06-01",
       studyDaysPerWeek: 7,
       availableMinutesPerDay: 5,
-      profileSubjectIds: ["biology", "chemistry"],
+      profileSubjectIds: ["math", "cs"],
       selfAssessedLevels: {},
       updatedAt: new Date().toISOString(),
     };
@@ -93,7 +95,10 @@ test(
       return { status: res.status, body: await res.json() };
     };
     try {
-      await setDoc(doc(ownerDb, "users", uid), {
+      // Seed an existing legacy account with historical fields, no study profile.
+      await serverDb.doc(`users/${uid}`).set({
+        createdAt: "2020-01-01",
+        legacyField: "old-schema",
         id: uid,
         email: uid + "@example.com",
         name: "Student",
@@ -107,19 +112,18 @@ test(
         accuracy: 0,
         studyMinutes: 0,
       });
-      const batch = writeBatch(ownerDb);
-      batch.set(doc(ownerDb, privatePath), profile);
-      batch.update(doc(ownerDb, "users", uid), {
-        selectedSubjects: selectedStudySubjects(profile).map(
-          (id) => studySubject(id)!.name.kk,
-        ),
+      await setDoc(doc(ownerDb, privatePath), profile);
+      await updateDoc(doc(ownerDb, "users", uid), {
+        selectedSubjects: selectedStudySubjects(profile).map(id=>studySubject(id)!.name.kk),
       });
-      await batch.commit();
+      assert.equal((await getDoc(doc(ownerDb,"users",uid))).data()!.createdAt,"2020-01-01");
       assert.equal(
         (await getDoc(doc(ownerDb, privatePath))).data()!.targetScore,
         120,
       );
       await deny(getDoc(doc(otherDb, privatePath)));
+      await deny(getDoc(doc(guestDb, privatePath)));
+      await deny(setDoc(doc(guestDb, privatePath), profile));
       await deny(setDoc(doc(otherDb, privatePath), profile));
       await deny(
         setDoc(doc(ownerDb, privatePath), {
@@ -167,8 +171,10 @@ test(
       await new Promise<void>((r) => server.close(() => r()));
       await terminate(ownerDb);
       await terminate(otherDb);
+      await terminate(guestDb);
       await deleteApp(owner);
       await deleteApp(other);
+      await deleteApp(guest);
       await serverDb.terminate();
     }
   },
