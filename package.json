@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "test:squad-twin": "tsx --test tests/squad-twin.test.ts",
     "dev": "tsx server.ts",
     "test:planner": "tsx --test tests/planner.test.ts",
     "test:planner:browser": "tsx tests/planner-browser.test.ts",
