@@ -23,7 +23,9 @@
     "test:planner:security": "tsx --test tests/planner-security.test.ts tests/materials-service.test.ts",
     "test:curriculum": "tsx --test tests/curriculum.test.ts",
     "validate:curriculum": "tsx scripts/validate-curriculum.ts",
-    "report:curriculum": "tsx scripts/report-curriculum.ts"
+    "report:curriculum": "tsx scripts/report-curriculum.ts",
+    "test:subject-hub": "tsx --test tests/subject-hub.test.ts tests/subject-hub-service.test.ts",
+    "test:subject-hub:browser": "tsx tests/subject-hub-browser.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

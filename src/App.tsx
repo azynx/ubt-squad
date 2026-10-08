@@ -31,16 +31,19 @@ import { CreatorProfileModal } from './components/flow/CreatorProfileModal';
 import { CoursesHub } from './components/courses/CoursesHub';
 import { FirestoreQuotaBanner } from './components/common/FirestoreQuotaBanner';
 import { shouldShowPublicLanding } from './components/landing/landingRoute';
+import { learnSubjectFromPath, useSubjectHubRouting } from './features/subjectHub/routing';
 const PublicLanding = React.lazy(() => import('./components/landing/PublicLanding').then(module => ({ default: module.PublicLanding })));
 const SquadStoryMain = React.lazy(() => import('./components/story/SquadStoryMain').then(module => ({ default: module.SquadStoryMain })));
 const SquadPlannerMain = React.lazy(() => import('./features/planner/SquadPlannerMain').then(module => ({default:module.SquadPlannerMain})));
 const KnowledgeMapMain = React.lazy(() => import('./features/knowledgeMap/KnowledgeMapMain').then(module => ({default:module.KnowledgeMapMain})));
+const SubjectHubMain = React.lazy(() => import('./features/subjectHub/SubjectHubMain').then(module => ({default:module.SubjectHubMain})));
 
 const AppContent: React.FC = () => {
   const { activeTab, setActiveTab, isAuthenticated, profileSetupError } = useApp();
   const [isQuestionManagerOpen, setIsQuestionManagerOpen] = React.useState(false);
   const [questionManagerSubject, setQuestionManagerSubject] = React.useState<'history' | 'math_literacy'>('math_literacy');
   const [urlCreatorId, setUrlCreatorId] = React.useState<string | null>(null);
+  useSubjectHubRouting(activeTab, setActiveTab);
 
   React.useEffect(() => {
     (window as any).__openAdminQuestionManager = (
@@ -75,7 +78,7 @@ const AppContent: React.FC = () => {
     if (typeof window !== 'undefined') {
       const searchParams = new URLSearchParams(window.location.search);
       const tabParam = searchParams.get('tab');
-      if (tabParam) {
+      if (tabParam && learnSubjectFromPath(window.location.pathname) === null) {
         if (tabParam === 'squad-planner' || tabParam === 'squad_planner' || tabParam === 'planner') {
           setActiveTab('squad_planner');
         } else if (tabParam === 'flow' || tabParam === 'squad-flow' || tabParam === 'squad_flow') {
@@ -111,6 +114,7 @@ const AppContent: React.FC = () => {
   }, [setActiveTab]);
 
   const renderActiveTab = () => {
+    if (activeTab.startsWith('learn:')) return <React.Suspense fallback={<div className="p-8 text-slate-300" role="status">SQUAD LEARNING…</div>}><SubjectHubMain key={activeTab} subjectId={activeTab.slice(6)}/></React.Suspense>;
     switch (activeTab) {
       case 'knowledge_map':
         return <React.Suspense fallback={<div className="p-8 text-slate-300">SQUAD TWIN…</div>}><KnowledgeMapMain/></React.Suspense>;

@@ -22,6 +22,8 @@ import {
   Sparkles
 } from 'lucide-react';
 import { StudyLanguage } from '../../data/study/subjectCatalog';
+import { curriculumSubject } from '../../curriculum/registry';
+import { navigateToSubject } from '../../features/subjectHub/routing';
 
 interface SubjectMeta {
   icon: React.ComponentType<{ className?: string }>;
@@ -259,8 +261,8 @@ export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } 
             theme: 'cyan' as const,
             tagKk: 'Пән',
             tagRu: 'Предмет',
-            readinessKk: 'Жаттығу дайын',
-            readinessRu: 'Практика готова'
+            readinessKk: 'Пән картасы',
+            readinessRu: 'Карта предмета'
           };
           const IconComponent = meta.icon;
           const isSelected = app.studyProfile?.profileSubjectIds.includes(id);
@@ -285,12 +287,7 @@ export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } 
               <div className="study-subject-card-body">
                 <h3>{subjectName}</h3>
                 <p className="study-muted">
-                  {id === 'history' || id === 'math_literacy'
-                    ? t('Тақырыптар мен тест сұрақтары', 'Темы и тестовые вопросы')
-                    : t(
-                        'Қолжетімді курстар мен өз материалыңмен оқы.',
-                        'Доступные курсы и материалы.'
-                      )}
+                  {curriculumSubject(id) ? t('Тақырыпты таңда, дағдыны жаттықтыр.', 'Выбери тему, отработай навык.') : t('Қолжетімді курстар мен материалдар.', 'Доступные курсы и материалы.')}
                 </p>
               </div>
 
@@ -298,21 +295,20 @@ export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } 
                 <div className="study-subject-status">
                   <span className="study-status-dot" />
                   <span className="study-status-text">
-                    {t(meta.readinessKk, meta.readinessRu)}
+                    {curriculumSubject(id) ? t('Тақырыптар мен дағдылар', 'Темы и навыки') : t(meta.readinessKk, meta.readinessRu)}
                   </span>
                 </div>
 
                 <button
                   className="study-subject-cta"
-                  onClick={() => openSubject(id)}
+                  onClick={() => curriculumSubject(id) ? navigateToSubject(id, app.setActiveTab) : openSubject(id)}
                 >
                   <span>
-                    {id === 'history' || id === 'math_literacy'
-                      ? t('Жаттығу →', 'Практика →')
-                      : t('Курстарды көру →', 'Смотреть курсы →')}
+                    {curriculumSubject(id) ? t('Оқуды жалғастыру →', 'Продолжить обучение →') : t('Курстарды көру →', 'Смотреть курсы →')}
                   </span>
                 </button>
               </div>
+              {(id === 'history' || id === 'math_literacy') && <button className="study-subject-cta" style={{alignSelf:'flex-start',marginTop:12,fontSize:12}} onClick={()=>openSubject(id)}>{t('Тест жаттығулары →','Практика тестов →')}</button>}
             </article>
           );
         })}
