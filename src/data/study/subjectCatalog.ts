@@ -57,8 +57,6 @@ export const SUBJECT_CATALOG: StudySubject[] = [
     "Адам. Қоғам. Құқық",
   ]),
   subject("english", "Ағылшын тілі", "Английский язык"),
-  subject("german", "Неміс тілі", "Немецкий язык"),
-  subject("french", "Француз тілі", "Французский язык"),
   subject("kazakh_lang", "Қазақ тілі", "Казахский язык", "profile", false, [
     "Қазақ тілі мен әдебиеті",
   ]),
@@ -81,7 +79,7 @@ export interface StudyConfiguration {
   profilePairs: string[][];
   maxScore: number;
 }
-const foreignPairs = ["english", "german", "french"].flatMap((id) => [
+const foreignPairs = ["english"].flatMap((id) => [
   [id, "world_history"],
   ["geography", id],
 ]);

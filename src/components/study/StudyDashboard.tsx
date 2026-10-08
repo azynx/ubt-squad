@@ -4,6 +4,7 @@ import { studySubject } from "../../data/study/subjectCatalog";
 import { buildStudyWeek, relevantMockScores } from "../../services/studyPlanEngine";
 import { DashboardHome } from './DashboardHome';
 import { QuizModal } from "../QuizModal";
+import { Flame, Zap, Target, Sparkles, Clock, CheckCircle2 } from "lucide-react";
 import "./study.css";
 
 export function StudyDashboard({
@@ -66,10 +67,15 @@ export function StudyDashboard({
   return (
     <main className="study-ui study-page">
       <section className="study-hero">
-        <div className="study-row">
-          <span className="study-kicker">
-            UBT SQUAD · {t("СЕНІҢ БАҒЫТЫҢ", "ТВОЁ НАПРАВЛЕНИЕ")}
-          </span>
+        <div className="study-hero-ambient" aria-hidden="true" />
+        <div className="study-row study-hero-topbar">
+          <div className="study-hero-brand">
+            <span className="study-brand-badge">UBT</span>
+            <span className="study-kicker">
+              UBT SQUAD · {t("СЕНІҢ БАҒЫТЫҢ", "ТВОЁ НАПРАВЛЕНИЕ")}
+            </span>
+          </div>
+
           <div className="study-language">
             <button
               aria-pressed={language === "kk"}
@@ -85,26 +91,64 @@ export function StudyDashboard({
             </button>
           </div>
         </div>
-        <h1>
-          {analyticsOnly
-            ? t("Нақты прогрессің", "Твой реальный прогресс")
-            : t(
-                "Кішкентай қадам. Нақты нәтиже.",
-                "Небольшой шаг. Реальный результат.",
-              )}
-        </h1>
-        {!profile && !analyticsOnly && <h2>{t('Жеке жоспарыңды бапта', 'Настрой свой личный план')}</h2>}
-        <p>
-          {profile
-            ? `${t("Мақсат", "Цель")}: ${profile.targetScore} · ${profile.examDate} · ${profile.availableMinutesPerDay} ${t("мин / күн", "мин / день")} · ${profile.studyDaysPerWeek} ${t('күн / апта', 'дней / неделю')}`
-            : t(
-                "Пәндеріңді, ҰБТ мақсатыңды және бос уақытыңды таңда.",
-                "Выбери предметы, цель ЕНТ и свободное время.",
-              )}
-        </p>
-        <button className="study-primary" onClick={app.openStudyOnboarding}>
-          {profile ? t("Жоспарды баптау", "Настроить план") : t('2 минутта баптау', 'Настроить за 2 минуты')} →
-        </button>
+
+        {/* Motivational HUD Pills */}
+        <div className="study-hero-hud">
+          <div className="study-hud-item">
+            <Flame className="w-4 h-4 text-amber-400 shrink-0" />
+            <span className="study-hud-val">{app.currentUser?.streak || 1}</span>
+            <span className="study-hud-label">{t("күн қатарынан", "дней подряд")}</span>
+          </div>
+
+          <div className="study-hud-item">
+            <Zap className="w-4 h-4 text-amber-300 shrink-0" />
+            <span className="study-hud-val">{app.currentUser?.xp || 750}</span>
+            <span className="study-hud-label">XP</span>
+          </div>
+
+          <div className="study-hud-item">
+            <Target className="w-4 h-4 text-sky-400 shrink-0" />
+            <span className="study-hud-label">
+              {app.dailyMission?.completed
+                ? t("Күн мақсаты орындалды ✓", "Цель дня выполнена ✓")
+                : t("Күн мақсаты: 1 жаттығу", "Цель дня: 1 занятие")}
+            </span>
+          </div>
+        </div>
+
+        <div className="study-hero-main-content">
+          {app.currentUser?.name && (
+            <div className="study-hero-greeting">
+              <span>{t("Сәлем", "Привет")}, {app.currentUser.name} 👋</span>
+            </div>
+          )}
+
+          <h1>
+            {analyticsOnly
+              ? t("Нақты прогрессің", "Твой реальный прогресс")
+              : t(
+                  "Кішкентай қадам. Нақты нәтиже.",
+                  "Небольшой шаг. Реальный результат.",
+                )}
+          </h1>
+
+          {!profile && !analyticsOnly && <h2>{t('Жеке жоспарыңды бапта', 'Настрой свой личный план')}</h2>}
+
+          <p>
+            {profile
+              ? `${t("Мақсат", "Цель")}: ${profile.targetScore} · ${profile.examDate} · ${profile.availableMinutesPerDay} ${t("мин / күн", "мин / день")} · ${profile.studyDaysPerWeek} ${t('күн / апта', 'дней / неделю')}`
+              : t(
+                  "Пәндеріңді, ҰБТ мақсатыңды және бос уақытыңды таңда.",
+                  "Выбери предметы, цель ЕНТ и свободное время.",
+                )}
+          </p>
+
+          <div className="study-hero-actions">
+            <button className="study-primary" onClick={app.openStudyOnboarding}>
+              {profile ? t("Жоспарды баптау", "Настроить план") : t('2 минутта баптау', 'Настроить за 2 минуты')} →
+            </button>
+          </div>
+        </div>
       </section>
       {app.studyLoading && <p role="status" className="study-muted">{t('Жеке оқу деректері жүктелуде. Оқуды жалғастыра бер.', 'Личные учебные данные загружаются. Продолжай учиться.')}</p>}
       {app.studyError && <aside className="study-error" aria-label={t('Жеке оқу деректері', 'Личные учебные данные')}>
