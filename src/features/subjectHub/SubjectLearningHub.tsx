@@ -325,6 +325,7 @@ export function SubjectLearningHub({
   onBack,
   onSave,
   onRetry,
+  contentStatus,
 }: {
   model: SubjectHubModel;
   language: HubLanguage;
@@ -336,6 +337,7 @@ export function SubjectLearningHub({
     units: LearningUnit[],
   ) => Promise<void>;
   onRetry: () => void;
+  contentStatus?: "loading" | "ready" | "error";
 }) {
   const [topicId, setTopicId] = useState<string | null>(null),
     [session, setSession] = useState<LearningUnit[] | null>(null);
@@ -370,6 +372,18 @@ export function SubjectLearningHub({
   };
   return (
     <div className="sh-page">
+      {contentStatus === "error" && (
+        <p className="sh-alert" role="status">
+          {tr(
+            language,
+            "Жарияланған жаңа материалдар жүктелмеді. Қайта көріңіз.",
+            "Новые опубликованные материалы не загрузились. Попробуйте ещё раз.",
+          )}{" "}
+          <button className="sh-text-button" onClick={onRetry}>
+            {tr(language, "Қайта көру", "Повторить")}
+          </button>
+        </p>
+      )}
       <header className="sh-toolbar">
         <button className="sh-text-button" onClick={onBack}>
           <ArrowLeft size={17} />
@@ -442,7 +456,13 @@ export function SubjectLearningHub({
             <span>{tr(language, "ресми тақырып", "официальных тем")}</span>
           </div>
           <div>
-            <strong>{model.bankPending ? "—" : model.topicsWithContent}</strong>
+            <strong>
+              {model.bankPending ||
+              contentStatus === "loading" ||
+              contentStatus === "error"
+                ? "—"
+                : model.topicsWithContent}
+            </strong>
             <span>
               {tr(language, "материалы бар тақырып", "тем с материалом")}
             </span>

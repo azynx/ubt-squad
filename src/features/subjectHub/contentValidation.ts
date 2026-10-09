@@ -45,7 +45,7 @@ export function unitErrors(unit: LearningUnit, asOf: string): string[] {
       unit.action,
     ) ||
     !["draft", "needs_review", "published", "archived"].includes(unit.status) ||
-    !["ai_generated", "canonical_question"].includes(unit.sourceType) ||
+    !["ai_generated", "authored", "canonical_question"].includes(unit.sourceType) ||
     !Number.isFinite(Date.parse(unit.createdAt))
   )
     errors.push("Invalid unit envelope");

@@ -51,15 +51,21 @@ createRoot(document.getElementById('root')).render(<Preview/>);`,
           path: "quiz",
           namespace: "test",
         }));
+        b.onResolve({ filter: /^\.\/reviewedContent$/ }, () => ({
+          path: "reviewed",
+          namespace: "test",
+        }));
         b.onLoad({ filter: /.*/, namespace: "test" }, (a) => ({
           contents:
             a.path === "context"
               ? `export const useApp=()=>window.hubApp;`
               : a.path === "auth"
                 ? `export const auth={get currentUser(){return window.hubApp.isAuthenticated?window.hubApp.firebaseUser:null;}};`
-                : a.path === "quiz"
-                  ? `export const QuizModal=()=>null;`
-                  : `
+                : a.path === "reviewed"
+                  ? "export const loadReviewedContent=async()=>[];"
+                  : a.path === "quiz"
+                    ? `export const QuizModal=()=>null;`
+                    : `
 import {sessionEvidence} from './src/features/subjectHub/sessionEvidence';
 export const watchHubEvidence=(uid,bank,next,fail)=>{window.hubReads=(window.hubReads||0)+1;const listener=()=>{if(window.feedMode==='error')fail(Error('permission-denied'));next({status:window.feedMode==='error'?'error':window.feedMode==='pending'?'loading':'ready',bankStatus:'ready',userId:uid,events:window.feedMode==='ready'?window.savedEvents.filter(e=>e.userId===uid):[],questions:bank?window.bankQuestions:[],partial:false});};window.feedListeners.push(listener);const timer=setTimeout(listener,0);return()=>{clearTimeout(timer);window.feedListeners=window.feedListeners.filter(l=>l!==listener);};};
 export const saveHubSession=async(uid,result,units)=>{window.hubWrites=(window.hubWrites||0)+1;if(window.failHubSave)throw Error('permission-denied');if(window.hubApp.firebaseUser.uid!==uid)throw Error('account changed');const events=sessionEvidence(uid,result,units,new Date().toISOString());window.savedEvents.push(...events);window.lastSession=result;window.feedListeners.forEach(f=>f());return events.map(e=>e.id);};`,
@@ -322,19 +328,32 @@ else {
     await page.goto("http://127.0.0.1:4202/learn/math?feed=pending");
     await page.locator("h1").waitFor();
     assert.equal(await page.locator("[data-topic]").count(), 18);
-    await page.goto('http://127.0.0.1:4202/learn/math_literacy?proven=1');
+    await page.goto("http://127.0.0.1:4202/learn/math_literacy?proven=1");
     await page.locator('[data-skill-state="proven"]').waitFor();
     await page.locator('[data-topic="math_literacy@2026/topic/01"]').click();
     await page.locator('[data-state="proven"]').waitFor();
-    assert.equal(await page.getByText('Proof 4/4',{exact:true}).count(),1);
-    assert.equal(await page.locator('[data-proof="apply"]').getAttribute('data-proof-state'),'unsupported');
-    assert.equal(await page.locator('[data-proof="recall"]').getAttribute('data-proof-state'),'supported');
-    await page.screenshot({path:output+'/legacy-real-proof-mobile.png',fullPage:true});
-    await page.goto('http://127.0.0.1:4202/learn/math_literacy?feed=error');
-    await page.getByRole('alert').waitFor();
+    assert.equal(await page.getByText("Proof 4/4", { exact: true }).count(), 1);
+    assert.equal(
+      await page
+        .locator('[data-proof="apply"]')
+        .getAttribute("data-proof-state"),
+      "unsupported",
+    );
+    assert.equal(
+      await page
+        .locator('[data-proof="recall"]')
+        .getAttribute("data-proof-state"),
+      "supported",
+    );
+    await page.screenshot({
+      path: output + "/legacy-real-proof-mobile.png",
+      fullPage: true,
+    });
+    await page.goto("http://127.0.0.1:4202/learn/math_literacy?feed=error");
+    await page.getByRole("alert").waitFor();
     await page.locator('[data-topic="math_literacy@2026/topic/01"]').click();
-    assert.ok(await page.locator('[data-action]:enabled').count()>0);
-    assert.equal(await page.locator('[data-state="proven"]').count(),0);
+    assert.ok((await page.locator("[data-action]:enabled").count()) > 0);
+    assert.equal(await page.locator('[data-state="proven"]').count(), 0);
     await page.goto("http://127.0.0.1:4202/learn/math?guest=1");
     await page.locator('[data-topic="math@2026/topic/01"]').click();
     assert.equal(await page.locator("[data-action]:enabled").count(), 0);

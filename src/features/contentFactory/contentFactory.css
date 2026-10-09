@@ -1,0 +1,144 @@
+.cf-admin {
+  color: #e2e8f0;
+  padding: 24px;
+  max-width: 1440px;
+  margin: auto;
+}
+.cf-admin header {
+  margin-bottom: 24px;
+}
+.cf-admin h1 {
+  font-size: 32px;
+  color: #eed194;
+}
+.cf-admin h2 {
+  font-size: 21px;
+  margin-bottom: 14px;
+}
+.cf-admin h3 {
+  margin-top: 22px;
+}
+.cf-admin p {
+  color: #a8b7cc;
+  line-height: 1.6;
+}
+.cf-panel {
+  padding: 22px;
+  margin: 20px 0;
+  background: #101e31;
+  border: 1px solid #304258;
+  border-radius: 20px;
+  min-width: 0;
+}
+.cf-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 22px;
+}
+.cf-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.cf-admin label {
+  display: block;
+  margin: 12px 0;
+}
+.cf-admin select,
+.cf-admin textarea {
+  display: block;
+  background: #0b1525;
+  color: #edf2f7;
+  border: 1px solid #40516a;
+  border-radius: 10px;
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+}
+.cf-admin button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #5c6d82;
+  border-radius: 10px;
+  background: #23364c;
+  color: #f1d398;
+  margin: 6px 6px 6px 0;
+  text-align: left;
+}
+.cf-admin button:disabled {
+  opacity: 0.45;
+}
+.cf-admin small {
+  display: block;
+  color: #99aec6;
+}
+.cf-admin .cf-selected {
+  border-color: #eed194;
+}
+.cf-admin aside button {
+  width: 100%;
+}
+.cf-admin pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 14px;
+  background: #091321;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  max-height: 560px;
+  overflow: auto;
+}
+.cf-admin dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+.cf-admin dt {
+  font-size: 12px;
+  color: #80a0bf;
+}
+.cf-admin dd {
+  overflow-wrap: anywhere;
+}
+.cf-admin .cf-error {
+  color: #f6a89b;
+}
+.cf-admin .cf-check {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.cf-json {
+  min-height: 360px;
+  font-family: monospace;
+}
+.cf-table {
+  overflow: auto;
+}
+.cf-admin table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+.cf-admin th,
+.cf-admin td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #304258;
+  white-space: nowrap;
+}
+@media (max-width: 850px) {
+  .cf-layout {
+    grid-template-columns: 1fr;
+  }
+  .cf-admin {
+    padding: 12px;
+  }
+  .cf-panel {
+    padding: 16px;
+  }
+  .cf-fields {
+    grid-template-columns: 1fr;
+  }
+}

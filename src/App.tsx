@@ -37,6 +37,7 @@ const SquadStoryMain = React.lazy(() => import('./components/story/SquadStoryMai
 const SquadPlannerMain = React.lazy(() => import('./features/planner/SquadPlannerMain').then(module => ({default:module.SquadPlannerMain})));
 const KnowledgeMapMain = React.lazy(() => import('./features/knowledgeMap/KnowledgeMapMain').then(module => ({default:module.KnowledgeMapMain})));
 const SubjectHubMain = React.lazy(() => import('./features/subjectHub/SubjectHubMain').then(module => ({default:module.SubjectHubMain})));
+const ContentFactoryAdmin = React.lazy(() => import('./features/contentFactory/ContentFactoryAdmin').then(module => ({default:module.ContentFactoryAdmin})));
 
 const AppContent: React.FC = () => {
   const { activeTab, setActiveTab, isAuthenticated, profileSetupError } = useApp();
@@ -169,6 +170,8 @@ const AppContent: React.FC = () => {
         return <SquadChat />;
       case 'admin':
         return <AdminPanel />;
+      case 'content_factory':
+        return <React.Suspense fallback={<p>Editorial workspace…</p>}><ContentFactoryAdmin/></React.Suspense>;
       default:
         return <Dashboard />;
     }
