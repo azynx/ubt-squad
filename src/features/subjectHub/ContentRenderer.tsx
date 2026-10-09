@@ -2,12 +2,13 @@ import { useState } from "react";
 import type { HubLanguage, LearningUnit, UnitContent } from "./types";
 import { tr } from "./copy";
 import { isAssessment } from "./contentValidation";
+import { GeometryVisual } from "./geometry/GeometryVisual";
 
 function TeachingVisual({
   visual,
   language,
 }: {
-  visual: NonNullable<UnitContent["visual"]>;
+  visual: Exclude<NonNullable<UnitContent["visual"]>, { kind: "geometry" }>;
   language: HubLanguage;
 }) {
   const [side, setSide] = useState(
@@ -171,7 +172,9 @@ function Prose({
           </code>
         </pre>
       )}
-      {unit.content.visual && (
+      {unit.content.visual?.kind === "geometry" ? (
+        <GeometryVisual key={unit.id} diagram={unit.content.visual.diagram} language={language} allowExplore={unit.action === "learn"} />
+      ) : unit.content.visual && (
         <TeachingVisual
           key={unit.id}
           visual={unit.content.visual}

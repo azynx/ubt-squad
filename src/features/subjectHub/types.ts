@@ -1,4 +1,5 @@
 import type { Difficulty, ProofType } from "../../curriculum/types";
+import type { GeometryDiagram } from "./geometry/model";
 
 export type HubLanguage = "kk" | "ru";
 export type LearningAction =
@@ -35,6 +36,7 @@ export interface UnitContent {
   /** Reference is the actual text/code/worked model, not an invented diagnosis. */
   evidenceReference?: string;
   visual?:
+    | { kind: "geometry"; diagram: GeometryDiagram }
     | { kind: "root_tiles"; area: number }
     | { kind: "loop_trace"; values: number[] }
     | { kind: "text_evidence"; sentences: string[] };

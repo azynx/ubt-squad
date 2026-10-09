@@ -3,6 +3,7 @@ import { officialTopics } from './catalog';
 import { curriculumSubject } from './registry';
 import { learningRecipe } from './recipes';
 import type { InternalSkill } from './types';
+import { MATH_COURSE_SKILLS } from './mathCourse';
 
 /** Explicit editorial crosswalk. Multiple candidates never become question-level mappings. */
 export const LEGACY_TOPIC_CROSSWALK: Record<string, string[]> = {
@@ -56,6 +57,7 @@ const cs = (id: string, kk: string, ru: string, code: string, prereqs: string[])
   learningRecipeId: 'informatics', supportedProofTypes: proofs('informatics'), estimatedLearningMinutes: null, mappingReview: 'reviewed',
 });
 export const INTERNAL_SKILLS: readonly InternalSkill[] = [...foundationSkills, ...legacySkills,
+  ...MATH_COURSE_SKILLS,
   cs('variables','Айнымалылар','Переменные','06',[]),
   cs('conditions','Шарттар','Условия','06',['variables']),
   cs('loops','Циклдер','Циклы','06',['variables','conditions']),

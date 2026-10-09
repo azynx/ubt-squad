@@ -1,4 +1,5 @@
 @import "../../components/landing/landing-fonts.css";
+@import "./geometry/geometry.css";
 
 /* Constellation Studio: isolated presentation tokens. */
 .sh-page {
