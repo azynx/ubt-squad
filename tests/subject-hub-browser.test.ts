@@ -179,7 +179,7 @@ else {
         await page.locator(".sh-hero-meta").evaluate((el: Element) => {
           const luminances = [
             getComputedStyle(el).color,
-            getComputedStyle(el.closest(".sh-page")!).backgroundColor,
+            getComputedStyle(el.closest(".sh-hero")!).backgroundColor,
           ]
             .map((color) =>
               color
@@ -191,7 +191,7 @@ else {
                 ),
             )
             .map((c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]);
-          return (luminances[1] + 0.05) / (luminances[0] + 0.05) >= 4.5;
+          return (Math.max(...luminances) + 0.05) / (Math.min(...luminances) + 0.05) >= 4.5;
         }),
         "small muted text must retain readable contrast",
       );

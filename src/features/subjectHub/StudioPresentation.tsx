@@ -1,51 +1,62 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { ArrowRight, Check, Minus } from "lucide-react";
 import type { HubTopic } from "./model";
 import type { HubLanguage } from "./types";
 import { availabilityLabels, knowledgeLabels, tr } from "./copy";
 
+/** Original decorative subject scenes; geometry conveys no student evidence. */
 export function SubjectMotif({ subjectId }: { subjectId: string }) {
-  const reading =
-    subjectId === "reading_literacy" || subjectId.includes("language");
+  const id = useId();
+  const reading = subjectId === "reading_literacy" || subjectId.includes("language");
   const history = subjectId.includes("history");
   return (
-    <svg
-      className="sh-motif"
-      viewBox="0 0 420 240"
-      fill="none"
-      aria-hidden="true"
-    >
+    <svg className="sh-motif" viewBox="0 0 420 300" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id={id} x1="80" y1="30" x2="320" y2="280" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#c3b2ff"/><stop offset="1" stopColor="#6a47db"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="218" cy="262" rx="140" ry="15" fill="#090e28" opacity=".3"/>
+      <circle cx="214" cy="145" r="118" stroke="#b5a8ee" strokeOpacity=".28"/>
+      <ellipse cx="214" cy="145" rx="178" ry="66" transform="rotate(-25 214 145)" stroke="#b5a8ee" strokeOpacity=".4"/>
+      <circle cx="354" cy="64" r="12" fill="#ffcf58"/>
+      <path d="m54 170 7-16 7 16 16 7-16 7-7 16-7-16-16-7Z" fill="#9ee6c5"/>
+      <path d="m310 220 5-11 5 11 11 5-11 5-5 11-5-11-11-5Z" fill="#ffcf58"/>
       {subjectId === "cs" ? (
-        <g>
-          <path d="M40 60h100v65h85v60h130M140 60v-30h160v95h55" />
-          <path d="m55 160-18 18 18 18m50-36 18 18-18 18m-32 28 15-56" />
-          <rect x="215" y="110" width="100" height="45" />
+        <g transform="rotate(-8 220 150)">
+          <rect x="103" y="68" width="239" height="172" rx="18" fill="#393577"/>
+          <rect x="91" y="52" width="239" height="172" rx="18" fill={`url(#${id})`} stroke="#d4c8ff"/>
+          <path d="M91 88h239" stroke="#d4c8ff"/><circle cx="110" cy="71" r="4" fill="#ffcf58"/><circle cx="124" cy="71" r="4" fill="#9ee6c5"/>
+          <path d="m159 120-25 27 25 27m102-54 25 27-25 27" stroke="#fff" strokeWidth="9" strokeLinecap="round"/>
+          <path d="m220 115-20 65" stroke="#ffcf58" strokeWidth="9" strokeLinecap="round"/>
+          <path d="M134 197h47m17 0h65" stroke="#9ee6c5" strokeWidth="6" strokeLinecap="round"/>
         </g>
       ) : reading ? (
-        <g>
-          <path d="M80 35h125m-125 25h110m-110 25h125m-125 25h80m45-75h125m-125 25h110m-110 25h125m-125 25h90M80 165h235" />
-          <path
-            className="sh-motif-accent"
-            d="M75 86q60-7 128 0M230 85v32h102"
-          />
+        <g transform="rotate(-10 220 155)">
+          <path d="M82 97q66-29 131 4 65-33 131-4v150q-65-24-131 1-65-25-131-1Z" fill="#7052c6"/>
+          <path d="M82 77q66-29 131 4 65-33 131-4v150q-65-24-131 1-65-25-131-1Z" fill="#f2eaff" stroke="#d2bfff" strokeWidth="3"/>
+          <path d="M213 81v147" stroke="#baa7da" strokeWidth="3"/>
+          <path d="M108 112h70m-70 20h70m-70 20h54m83-40h70m-70 20h70m-70 20h54" stroke="#817397" strokeWidth="5" strokeLinecap="round"/>
+          <path d="M235 170h70" stroke="#ffcf58" strokeWidth="12"/><path d="M158 69v69l14-9 14 9V69" fill="#a99bea"/>
         </g>
       ) : history ? (
         <g>
-          <path d="M45 125h320M85 105v40m80-65v100m80-40v40m80-85v60" />
-          <circle cx="165" cy="125" r="12" />
-          <path className="sh-motif-accent" d="M165 125h80" />
+          <path d="m96 239 25-13h197l26 13v17H96Z" fill="#9273dc"/>
+          <path d="M124 226V121l29-23 29 23v105m54 0V121l29-23 29 23v105" fill={`url(#${id})`} stroke="#cfc0ff" strokeWidth="3"/>
+          <path d="M176 226v-88h65v88" fill="#cab6ff"/><path d="m161 138 48-47 48 47" fill="#9ee6c5"/>
+          <path d="M196 226v-41q13-24 26 0v41" fill="#393577"/>
+          <circle cx="209" cy="65" r="15" fill="#ffcf58"/><path d="M139 143h26m86 0h26" stroke="#ffcf58" strokeWidth="7"/>
         </g>
       ) : (
         <g>
-          <path d="M45 195H380M80 220V25M80 60h290m-290 45h290m-290 45h290M145 25v190m65-190v190m65-190v190m65-190v190" />
-          <path
-            className="sh-motif-accent"
-            d={
-              subjectId === "physics"
-                ? "M80 195Q160 0 335 80m-18-7 18 7-12 14"
-                : "M80 195C150 193 157 50 225 48S285 165 370 35"
-            }
-          />
+          <path d="m102 177 70-117 69 117Z" fill={`url(#${id})`} stroke="#cfbdff" strokeWidth="3"/>
+          <path d="m172 60 0 117h69" stroke="#7756c6" strokeWidth="3"/>
+          <path d="m182 192 54-31 53 31v61l-53 30-54-30Z" fill="#8ad9bb"/>
+          <path d="m182 192 54 31 53-31m-53 31v60" stroke="#397f72" strokeWidth="3"/>
+          <circle cx="286" cy="117" r="41" fill="#ffcf58"/>
+          <path d="M257 117h58m-29-29v58" stroke="#c08a31" strokeWidth="3"/>
+          <rect x="59" y="200" width="72" height="54" rx="12" transform="rotate(-13 59 200)" fill="#edd8fc"/>
+          <path d="m77 225 10 9 15-28h16" stroke="#7954be" strokeWidth="4" strokeLinecap="round"/>
         </g>
       )}
     </svg>

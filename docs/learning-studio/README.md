@@ -1,23 +1,50 @@
-# SQUAD Learning Studio — Warm Precision
+# SQUAD Learning Studio — Constellation
 
 Presentation-only redesign from current GitHub main `137965d` (PR #31 merged).
 Branch: `codex/squad-learning-studio`. No merge or deployment.
 
 ## Visual system
 
-Warm paper study surface on deep navy, Manrope body typography and restrained
-Unbounded section numbers. Shared local CSS tokens define the requested palette,
-spacing, radii and 180/240 ms motion. A darker muted ink variant keeps small text
-above 4.5:1 contrast on paper. Gold marker underlines, cyan concept brackets,
-coral misconception strokes, dividers and whitespace replace nested cards.
+Deep navy subject hero on a lavender studio surface, mint proof/context zones,
+peach chapter headers and gold action buttons. Subject home uses a bold Unbounded
+heading; task text remains Manrope for readability. Local fonts are retained.
+No external font requests are introduced.
 
-Subject-specific SVG motifs use coordinate curves, logical/code connectors,
-timeline geometry, physics trajectories or editorial text marks. They are
-decorative geometry, never generated prerequisites or stock illustrations.
+Original SVG scenes give subjects a distinct identity: geometric solids for math,
+a code window for informatics, an open book for reading/languages and architectural
+geometry for history. Geometry is decorative, never generated prerequisites,
+student evidence or stock illustration. Each SVG gradient uses React useId to
+avoid collisions. Desktop art sits beside the title; mobile art moves above it.
+
+Curriculum chapters retain their editorial topic rows, grouped by tinted chapter
+headers. Rounded interactive surfaces, restrained orbit lines and shallow gold
+button shadows follow the supplied references. Focus mode uses a quiet lavender
+reading surface, selected answers use violet, and real feedback uses mint/coral.
+The original accessible sizes, reduced-motion handling and error semantics remain.
+Small hero metadata is contrast-tested against the actual dark hero background.
+
+### Pangram Pangram type shortlist
+
+- [PP Neue Montreal / Neue Montreal Text](https://pangrampangram.com/products/neue-montreal):
+  recommended UI/body family; the foundry documents Cyrillic support and a Text
+  variant designed for smaller sizes and long reading.
+- [PP Right Grotesk Wide](https://pangrampangram.com/products/right-grotesk):
+  recommended expressive heading candidate; the foundry documents Cyrillic cuts.
+
+These are recommendations, **not installed fonts**. The public specimen text does
+not individually confirm every Kazakh glyph (Ә Ғ Қ Ң Ө Ұ Ү Һ І); inspect the exact
+licensed font files before switching. Cyrillic support alone is not sufficient.
+The current local Manrope/Unbounded combination stays usable in KK/RU.
+
+[Foundry licensing FAQ](https://pangrampangram.com/pages/faq): trial fonts are for
+personal/noncommercial use. The foundry categorizes WebApps under App License,
+with coverage based on active users. No trial or paid font files were downloaded,
+no purchase was made and no unlicensed fonts were bundled. Font replacement can
+follow once the project's appropriate license and Kazakh glyph coverage are known.
 
 ## Redesigned surfaces
 
-- Subject home: open hero, curriculum counts, resume context and subject motif.
+- Subject home: dark illustrated hero, real curriculum counts and resume context.
 - Map: desktop section rail, vertical editorial chapters/topic rows and a context
   rail. Counts and skill states retain their original scopes; a compatible skill
   is never promoted into mastery of an entire official topic.
@@ -40,7 +67,7 @@ decorative geometry, never generated prerequisites or stock illustrations.
   student explanations. No generated explanation, answer key or content rewrite.
 - Challenge: distinct action/difficulty/proof labels. Recorded evidence is stated
   only after successful session acknowledgement; mastery remains Twin's decision.
-- Empty/error states: small inline notices, neutral line geometry and original retry
+- Empty/error states: small inline notices, neutral geometry and original retry
   behavior. Unavailable materials never replace the curriculum.
 
 ## Mobile behavior
