@@ -160,10 +160,15 @@ if (process.env.STUDY_PREVIEW === "1") {
         await page.locator('[data-home-tab="' + tab + '"]').click();
         assert.equal(await page.evaluate(() => (window as any).lastTab), tab);
       }
-      await page.locator('[data-subject="history"] button').click();
+      await page.locator('[data-subject="history"]').getByRole('button',{name:'Оқуды жалғастыру →',exact:true}).click();
+      assert.equal(await page.evaluate(() => (window as any).lastTab), 'learn:history');
+      assert.equal(new URL(page.url()).pathname, '/learn/history');
+      await page.locator('[data-subject="history"]').getByRole('button',{name:'Тест жаттығулары →',exact:true}).click();
       assert.equal(await page.evaluate(() => (window as any).lastSubject), 'history');
       assert.equal(await page.evaluate(() => (window as any).lastTab), 'history');
-      await page.locator('[data-subject="math_literacy"] button').click();
+      await page.locator('[data-subject="math_literacy"]').getByRole('button',{name:'Оқуды жалғастыру →',exact:true}).click();
+      assert.equal(await page.evaluate(() => (window as any).lastTab), 'learn:math_literacy');
+      await page.locator('[data-subject="math_literacy"]').getByRole('button',{name:'Тест жаттығулары →',exact:true}).click();
       assert.equal(await page.evaluate(() => (window as any).lastSubject), 'math');
       assert.equal(await page.evaluate(() => (window as any).lastTab), 'math');
     }

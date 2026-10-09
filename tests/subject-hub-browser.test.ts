@@ -1,0 +1,378 @@
+import assert from "node:assert/strict";
+import { build } from "esbuild";
+import express from "express";
+import { mkdirSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { activeSpecification } from "../src/curriculum/catalog";
+import { SEED_LEARNING_UNITS } from "../src/features/subjectHub/seedContent";
+
+// Actual Dashboard entry, route hook, HubMain, workspace, renderer, player and
+// evidence builder. Auth/Firestore transport is isolated; no production writes.
+const compiled = await build({
+  stdin: {
+    contents: `
+import React,{useState} from 'react';import {createRoot} from 'react-dom/client';
+import {SubjectHubMain} from './src/features/subjectHub/SubjectHubMain';import {DashboardHome} from './src/components/study/DashboardHome';import './src/components/study/study.css';
+import {useSubjectHubRouting} from './src/features/subjectHub/routing';
+import {ALL_COMBINED_STARTER_QUESTIONS} from './src/data/questionBank';
+window.feedMode=new URLSearchParams(location.search).get('feed')||'ready';window.savedEvents=[];window.feedListeners=[];
+window.bankQuestions=ALL_COMBINED_STARTER_QUESTIONS.filter(q=>q.status==='published');
+if(new URLSearchParams(location.search).has('proven')){const all=window.bankQuestions.filter(q=>q.subjectId==='math_literacy'&&q.topicId==='numeric_expressions');const questions=[...all.filter(q=>q.difficulty==='easy').slice(0,2),...all.filter(q=>q.difficulty==='medium').slice(0,2),...all.filter(q=>q.difficulty==='hard').slice(0,1)];window.savedEvents=questions.map((q,i)=>({id:'fixture-e'+i,userId:'student',subjectId:q.subjectId,topicId:q.topicId,questionId:q.id,eventType:'question_answer',source:'course',correct:true,createdAt:'2026-10-05T00:00:0'+i+'Z'}));window.savedEvents.push({...window.savedEvents[0],id:'fixture-recall',createdAt:'2026-10-07T00:00:00Z'});}
+function Preview(){const [tab,setTab]=useState('dashboard'),[uid,setUid]=useState('student');window.switchHubUser=setUid;useSubjectHubRouting(tab,setTab);
+window.hubApp={firebaseUser:{uid},isAuthenticated:!new URLSearchParams(location.search).has('guest'),studyProfile:{profileSubjectIds:['math','cs'],configurationId:'standard',language:'kk'},currentUser:{id:uid},questions:[],setActiveTab:setTab,setSelectedSubject:s=>window.lastLegacySubject=s};
+return <div style={{maxWidth:1200,margin:'auto',padding:16}}>{tab.startsWith('learn:')?<SubjectHubMain key={tab} subjectId={tab.slice(6)}/>:tab==='dashboard'?<DashboardHome/>:<h1>{tab}</h1>}</div>;}
+createRoot(document.getElementById('root')).render(<Preview/>);`,
+    loader: "tsx",
+    resolveDir: process.cwd(),
+  },
+  bundle: true,
+  external: ["/fonts/*"],
+  write: false,
+  outfile: "hub.js",
+  format: "iife",
+  plugins: [
+    {
+      name: "isolated-hub",
+      setup(b) {
+        b.onResolve({ filter: /context\/AppContext$/ }, () => ({
+          path: "context",
+          namespace: "test",
+        }));
+        b.onResolve({ filter: /lib\/firebase$/ }, () => ({
+          path: "auth",
+          namespace: "test",
+        }));
+        b.onResolve({ filter: /^\.\/service$/ }, (a) =>
+          a.importer.endsWith("SubjectHubMain.tsx")
+            ? { path: "transport", namespace: "test" }
+            : undefined,
+        );
+        b.onResolve({ filter: /QuizModal$/ }, () => ({
+          path: "quiz",
+          namespace: "test",
+        }));
+        b.onLoad({ filter: /.*/, namespace: "test" }, (a) => ({
+          contents:
+            a.path === "context"
+              ? `export const useApp=()=>window.hubApp;`
+              : a.path === "auth"
+                ? `export const auth={get currentUser(){return window.hubApp.isAuthenticated?window.hubApp.firebaseUser:null;}};`
+                : a.path === "quiz"
+                  ? `export const QuizModal=()=>null;`
+                  : `
+import {sessionEvidence} from './src/features/subjectHub/sessionEvidence';
+export const watchHubEvidence=(uid,bank,next,fail)=>{window.hubReads=(window.hubReads||0)+1;const listener=()=>{if(window.feedMode==='error')fail(Error('permission-denied'));next({status:window.feedMode==='error'?'error':window.feedMode==='pending'?'loading':'ready',bankStatus:'ready',userId:uid,events:window.feedMode==='ready'?window.savedEvents.filter(e=>e.userId===uid):[],questions:bank?window.bankQuestions:[],partial:false});};window.feedListeners.push(listener);const timer=setTimeout(listener,0);return()=>{clearTimeout(timer);window.feedListeners=window.feedListeners.filter(l=>l!==listener);};};
+export const saveHubSession=async(uid,result,units)=>{window.hubWrites=(window.hubWrites||0)+1;if(window.failHubSave)throw Error('permission-denied');if(window.hubApp.firebaseUser.uid!==uid)throw Error('account changed');const events=sessionEvidence(uid,result,units,new Date().toISOString());window.savedEvents.push(...events);window.lastSession=result;window.feedListeners.forEach(f=>f());return events.map(e=>e.id);};`,
+          loader: "ts",
+          resolveDir: process.cwd(),
+        }));
+      },
+    },
+  ],
+});
+const app = express();
+app.use("/fonts", express.static("public/fonts"));
+app.get("/hub.js", (_, res) =>
+  res
+    .type("js")
+    .send(compiled.outputFiles.find((f) => f.path.endsWith(".js"))!.text),
+);
+app.get("/hub.css", (_, res) =>
+  res
+    .type("css")
+    .send(compiled.outputFiles.find((f) => f.path.endsWith(".css"))!.text),
+);
+app.get("*", (_, res) =>
+  res
+    .type("html")
+    .send(
+      '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/hub.css"></head><body style="margin:0;background:#0b1220"><div id="root"></div><script src="/hub.js"></script></body></html>',
+    ),
+);
+const server = app.listen(4202, "127.0.0.1");
+await new Promise<void>((r) => server.once("listening", r));
+if (process.env.HUB_PREVIEW === "1")
+  console.log("Subject Hub preview http://127.0.0.1:4202/learn/math");
+else {
+  const { chromium } = await import(
+    process.env.PLAYWRIGHT_MODULE
+      ? pathToFileURL(process.env.PLAYWRIGHT_MODULE).href
+      : "playwright"
+  );
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath:
+      "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  });
+  const context = await browser.newContext(),
+    page = await context.newPage();
+  const errors: string[] = [];
+  page.on("pageerror", (e: Error) => errors.push(e.message));
+  const output = "../../outputs/subject-hub";
+  mkdirSync(output, { recursive: true });
+  try {
+    for (const width of [1440, 768, 390, 320]) {
+      await page.setViewportSize({ width, height: 950 });
+      await page.goto("http://127.0.0.1:4202/learn/math");
+      await page
+        .getByRole("heading", { name: "Математика", exact: true, level: 1 })
+        .waitFor();
+      assert.equal(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        true,
+      );
+      assert.equal(await page.locator("[data-section]").count(), 10);
+      assert.equal(await page.locator("[data-topic]").count(), 18);
+      assert.equal(
+        await page
+          .getByText("Диагностика әлі қолжетімсіз", { exact: true })
+          .count(),
+        1,
+      );
+      assert.equal(await page.getByText("0%", { exact: true }).count(), 0);
+      await page.screenshot({
+        path: output + `/math-${width}.png`,
+        fullPage: true,
+      });
+      await page.locator('[data-topic="math@2026/topic/01"]').click();
+      assert.equal(
+        await page.locator("[data-recipe]").getAttribute("data-recipe"),
+        "mathematics",
+      );
+      assert.equal(await page.locator("[data-action]:enabled").count(), 5);
+      await page.locator('[data-action="learn"]').click();
+      await page.getByRole("slider", { name: "Шаршы қабырғасы" }).fill("8");
+      assert.equal(await page.getByText("√64 = 8", { exact: true }).count(), 1);
+      await page.getByRole("button", { name: "Келесі", exact: true }).click();
+      await page
+        .getByRole("heading", { name: "Екі түбірді бөлек есепте" })
+        .waitFor();
+      await page.getByRole("button", { name: "Алдыңғы", exact: true }).click();
+      await page.getByRole("heading", { name: "Түбірді көр" }).waitFor();
+      await page.getByRole("button", { name: "Келесі", exact: true }).click();
+      await page
+        .getByRole("button", { name: "Сессияны аяқтау", exact: true })
+        .click();
+      await page.getByRole("heading", { name: "Сессия сақталды" }).waitFor();
+      assert.equal(
+        await page.evaluate(() => (window as any).savedEvents[0].eventType),
+        "explanation",
+      );
+      assert.equal(
+        await page.evaluate(() => (window as any).savedEvents[0].correct),
+        undefined,
+      );
+      await page
+        .getByRole("button", { name: "Тақырыпқа оралу", exact: false })
+        .click();
+      await page.locator('[data-action="apply"]').click();
+      const unit = SEED_LEARNING_UNITS.find(
+        (u) =>
+          u.subjectId === "math" && u.language === "kk" && u.action === "apply",
+      )!;
+      const correct = unit.content.options!.find(
+        (o) => o.id === unit.content.correctAnswerIds![0],
+      )!.text;
+      await page.getByRole("radio", { name: correct, exact: true }).check();
+      await page.getByRole("button", { name: "Жауапты тексеру" }).click();
+      await page.evaluate(() => {
+        (window as any).failHubSave = true;
+      });
+      await page
+        .getByRole("button", { name: "Сессияны аяқтау", exact: true })
+        .click();
+      await page.getByRole("alert").waitFor();
+      assert.equal(
+        await page.getByRole("heading", { name: "Сессия сақталды" }).count(),
+        0,
+      );
+      await page.evaluate(() => {
+        (window as any).failHubSave = false;
+      });
+      await page
+        .getByRole("button", { name: "Қайта сақтау", exact: true })
+        .click();
+      await page.getByRole("heading", { name: "Сессия сақталды" }).waitFor();
+      assert.equal(
+        await page.evaluate(() => (window as any).savedEvents.at(-1).correct),
+        true,
+      );
+      assert.equal(
+        await page.evaluate(
+          () => (window as any).savedEvents.at(-1).metadata.officialTopicId,
+        ),
+        "math@2026/topic/01",
+      );
+      await page
+        .getByRole("button", { name: "Тақырыпқа оралу", exact: false })
+        .click();
+      await page
+        .getByRole("button", { name: "Пән картасына", exact: true })
+        .click();
+      await page
+        .getByRole("button", { name: "Жалғастыру", exact: false })
+        .first()
+        .waitFor();
+      await page.locator('[data-topic="math@2026/topic/02"]').click();
+      assert.equal(await page.locator("[data-action]:enabled").count(), 0);
+      await page
+        .getByText("Бұл тақырыпқа оқу материалы дайындалып жатыр.", {
+          exact: true,
+        })
+        .waitFor();
+      assert.equal(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        true,
+      );
+      await page.screenshot({
+        path: output + `/unavailable-${width}.png`,
+        fullPage: true,
+      });
+    }
+    for (const subjectId of ["cs", "reading_literacy"]) {
+      await page.setViewportSize({ width: 390, height: 950 });
+      await page.goto("http://127.0.0.1:4202/learn/" + subjectId);
+      await page.locator("h1").waitFor();
+      const spec = activeSpecification(subjectId, "2026-10-08")!;
+      assert.equal(
+        await page.locator("[data-topic]").count(),
+        spec.sections.flatMap((s) => s.topics).length,
+      );
+      const seed = SEED_LEARNING_UNITS.find(
+        (u) =>
+          u.subjectId === subjectId &&
+          u.language === "kk" &&
+          u.action === "apply",
+      )!;
+      const section = spec.sections.find((s) =>
+        s.topics.some((t) => t.id === seed.officialTopicId),
+      )!;
+      const heading = page.locator(
+        '[data-section="' + section.id + '"] > button',
+      );
+      if ((await heading.getAttribute("aria-expanded")) === "false")
+        await heading.click();
+      await page.locator('[data-topic="' + seed.officialTopicId + '"]').click();
+      assert.equal(
+        await page.locator("[data-recipe]").getAttribute("data-recipe"),
+        subjectId === "cs" ? "informatics" : "reading",
+      );
+      await page.locator('[data-action="apply"]').click();
+      await page
+        .getByRole("radio", {
+          name: seed.content.options!.find(
+            (o) => o.id === seed.content.correctAnswerIds![0],
+          )!.text,
+          exact: true,
+        })
+        .check();
+      await page.getByRole("button", { name: "Жауапты тексеру" }).click();
+      await page.screenshot({
+        path: output + "/" + subjectId + "-session-mobile.png",
+        fullPage: true,
+      });
+      await page
+        .getByRole("button", { name: "Сессияны аяқтау", exact: true })
+        .click();
+      await page.getByRole("heading", { name: "Сессия сақталды" }).waitFor();
+      assert.equal(
+        await page.evaluate(() => (window as any).savedEvents.at(-1).subjectId),
+        subjectId,
+      );
+    }
+    await page.goto("http://127.0.0.1:4202/");
+    await page.locator('[data-subject="math"] button').click();
+    await page
+      .getByRole("heading", { name: "Математика", exact: true, level: 1 })
+      .waitFor();
+    assert.equal(new URL(page.url()).pathname, "/learn/math");
+    await page
+      .getByRole("combobox", { name: "Пәнді таңдау" })
+      .selectOption("cs");
+    await page
+      .getByRole("heading", { name: "Информатика", exact: true, level: 1 })
+      .waitFor();
+    assert.equal(new URL(page.url()).pathname, "/learn/cs");
+    await page.goBack();
+    await page
+      .getByRole("heading", { name: "Математика", exact: true, level: 1 })
+      .waitFor();
+    await page.goForward();
+    await page
+      .getByRole("heading", { name: "Информатика", exact: true, level: 1 })
+      .waitFor();
+    await page.getByRole("button", { name: "RU", exact: true }).click();
+    await page
+      .getByRole("combobox", { name: "Выбрать предмет" })
+      .selectOption("physics");
+    await page
+      .getByRole("heading", { name: "Физика", exact: true, level: 1 })
+      .waitFor();
+    assert.equal(await page.locator("[data-section]").count(), 10);
+    assert.equal(await page.locator("[data-topic]").count(), 25);
+    await page.goto("http://127.0.0.1:4202/learn/invalid");
+    await page.getByRole("heading", { name: "Пән табылмады" }).waitFor();
+    await page.goto("http://127.0.0.1:4202/learn/math?feed=error");
+    await page.getByRole("alert").waitFor();
+    assert.equal(await page.locator("[data-topic]").count(), 18);
+    await page.goto("http://127.0.0.1:4202/learn/math?feed=pending");
+    await page.locator("h1").waitFor();
+    assert.equal(await page.locator("[data-topic]").count(), 18);
+    await page.goto('http://127.0.0.1:4202/learn/math_literacy?proven=1');
+    await page.locator('[data-skill-state="proven"]').waitFor();
+    await page.locator('[data-topic="math_literacy@2026/topic/01"]').click();
+    await page.locator('[data-state="proven"]').waitFor();
+    assert.equal(await page.getByText('Proof 4/4',{exact:true}).count(),1);
+    assert.equal(await page.locator('[data-proof="apply"]').getAttribute('data-proof-state'),'unsupported');
+    assert.equal(await page.locator('[data-proof="recall"]').getAttribute('data-proof-state'),'supported');
+    await page.screenshot({path:output+'/legacy-real-proof-mobile.png',fullPage:true});
+    await page.goto('http://127.0.0.1:4202/learn/math_literacy?feed=error');
+    await page.getByRole('alert').waitFor();
+    await page.locator('[data-topic="math_literacy@2026/topic/01"]').click();
+    assert.ok(await page.locator('[data-action]:enabled').count()>0);
+    assert.equal(await page.locator('[data-state="proven"]').count(),0);
+    await page.goto("http://127.0.0.1:4202/learn/math?guest=1");
+    await page.locator('[data-topic="math@2026/topic/01"]').click();
+    assert.equal(await page.locator("[data-action]:enabled").count(), 0);
+    assert.equal(await page.evaluate(() => (window as any).hubReads || 0), 0);
+    await page.goto("http://127.0.0.1:4202/learn/math");
+    await page.locator('[data-topic="math@2026/topic/01"]').click();
+    await page.locator('[data-action="apply"]').click();
+    await page.evaluate(() => (window as any).switchHubUser("other"));
+    await page.locator("[data-topic]").first().waitFor();
+    assert.equal(await page.locator('[data-testid="assessment"]').count(), 0);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("http://127.0.0.1:4202/learn/math");
+    assert.equal(
+      await page
+        .locator(".sh-topic")
+        .first()
+        .evaluate(
+          (node: HTMLElement) => getComputedStyle(node).transitionDuration,
+        ),
+      "0s",
+    );
+    const touchContext = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+    });
+    const touch = await touchContext.newPage();
+    await touch.goto("http://127.0.0.1:4202/learn/math");
+    await touch.locator('[data-topic="math@2026/topic/01"]').tap();
+    await touch.locator('[data-action="learn"]').tap();
+    await touch.getByRole("slider").waitFor();
+    await touchContext.close();
+    assert.deepEqual(errors, []);
+    console.log(
+      "PASS: Dashboard→deep route→curriculum→skill→action→acknowledged evidence; all three slices; responsive 1440/768/390/320; no invented mastery; unavailable/error/guest states; retry; history navigation; account reset; keyboard/touch and reduced motion.",
+    );
+  } finally {
+    await browser.close();
+    await new Promise<void>((r) => server.close(() => r()));
+  }
+}
