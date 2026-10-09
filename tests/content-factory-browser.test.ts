@@ -43,11 +43,10 @@ const compiled = await build({
           path: "auth",
           namespace: "fixture",
         }));
-        b.onResolve({ filter: /^\.\/service$/ }, (a) =>
-          a.importer.endsWith("SubjectHubMain.tsx")
-            ? { path: "evidence", namespace: "fixture" }
-            : undefined,
-        );
+        b.onResolve({ filter: /^firebase\/firestore$/ }, () => ({
+          path: "sdk",
+          namespace: "fixture",
+        }));
         b.onLoad({ filter: /.*/, namespace: "fixture" }, (a) => ({
           loader: "ts",
           resolveDir: process.cwd(),
@@ -55,8 +54,14 @@ const compiled = await build({
             a.path === "context"
               ? "export const useApp=()=>window.fixtureApp;"
               : a.path === "auth"
-                ? "export const auth={authStateReady:async()=>{},get currentUser(){return {...window.fixtureApp.firebaseUser,getIdToken:async()=>window.fixtureRole};}};"
-                : "export const watchHubEvidence=(uid,bank,next)=>{const t=setTimeout(()=>next({status:'ready',bankStatus:'ready',userId:uid,events:[],questions:[],partial:false}),0);return()=>clearTimeout(t);};export const saveHubSession=async()=>{window.fixtureSaved=true;return[];};",
+                ? "export const db={};export const auth={authStateReady:async()=>{},get currentUser(){return {...window.fixtureApp.firebaseUser,getIdToken:async()=>window.fixtureRole};}};"
+                : `
+export const doc=(_db,...path)=>({path:path.join('/')}),collection=doc;
+export const where=(...args)=>args,limit=n=>['limit',n],query=(ref,...filters)=>({...ref,filters});
+export const serverTimestamp=()=>new Date().toISOString();
+export const onSnapshot=(ref,opts,next,fail)=>{const timer=setTimeout(()=>next({metadata:{fromCache:false,hasPendingWrites:false},empty:true,size:0,docs:[]}),0);return()=>clearTimeout(timer);};
+export const writeBatch=()=>{const records=[];return{set:(ref,data)=>records.push({path:ref.path,data}),commit:async()=>{const r=await fetch('/api/fixture/evidence',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+window.fixtureRole},body:JSON.stringify(records)});if(!r.ok)throw Object.assign(Error('fixture persistence failed'),{code:'unavailable'});}};};
+export const getDocFromServer=async ref=>{const r=await fetch('/api/fixture/evidence?path='+encodeURIComponent(ref.path),{headers:{Authorization:'Bearer '+window.fixtureRole}});const value=(await r.json()).value;return{exists:()=>!!value,data:()=>value};};`,
         }));
       },
     },
@@ -89,6 +94,31 @@ app.use("/api/content-factory", (_req, _res, next) => {
   next();
 });
 app.use(express.json());
+// Durable only within this local test process. Real session service awaits the HTTP
+// acknowledgement; this is not production Firestore verification or pilot publication.
+const fixtureEvents = new Map<string, any>();
+let failFixtureCommit = true;
+app.post("/api/fixture/evidence", (req: any, res) => {
+  if (failFixtureCommit)
+    return res.status(503).json({ error: "fixture unavailable" });
+  const records = req.body;
+  if (
+    !Array.isArray(records) ||
+    records.some(
+      (r) =>
+        !/^learningEvents\/[\w-]+$/.test(r.path) ||
+        r.data.userId !== req.firebaseUser.uid ||
+        fixtureEvents.has(r.path),
+    )
+  )
+    return res.status(403).json({ error: "fixture denied" });
+  for (const record of records) fixtureEvents.set(record.path, record.data);
+  res.json({ acknowledged: records.map((r) => r.path) });
+});
+app.get("/api/fixture/evidence", (req: any, res) => {
+  const value = fixtureEvents.get(String(req.query.path));
+  res.json({ value: value?.userId === req.firebaseUser.uid ? value : null });
+});
 registerContentFactory(app, {
   store,
   now: () => new Date().toISOString(),
@@ -211,6 +241,52 @@ try {
     path: output + "/student-published-390.png",
     fullPage: true,
   });
+  await page.getByRole("radio", { name: "32", exact: true }).check();
+  await page
+    .getByRole("button", { name: "Жауапты тексеру", exact: true })
+    .click();
+  assert.match(
+    await page.locator(".sh-feedback").innerText(),
+    /2⁵ = 2 · 2 · 2 · 2 · 2 = 32/,
+  );
+  await page
+    .getByRole("button", { name: "Сессияны аяқтау", exact: true })
+    .click();
+  await page
+    .getByRole("alert")
+    .filter({ hasText: "Сессияны сақтау мүмкін болмады" })
+    .waitFor();
+  assert.equal(fixtureEvents.size, 0);
+  assert.equal(
+    await page.getByRole("heading", { name: "Сессия сақталды" }).count(),
+    0,
+  );
+  failFixtureCommit = false;
+  await page.getByRole("button", { name: "Қайта сақтау", exact: true }).click();
+  await page
+    .getByRole("heading", { name: "Сессия сақталды", exact: true })
+    .waitFor();
+  assert.equal(fixtureEvents.size, 1);
+  const event = [...fixtureEvents.values()][0];
+  assert.equal(event.userId, "student-uid");
+  assert.equal(event.questionId, "cf_pilot_2_3_v1");
+  assert.equal(event.metadata.unitVersion, 1);
+  assert.equal(event.metadata.logicalUnitId, "cf_pilot_2_3");
+  assert.equal(event.metadata.hubSessionFinished, true);
+  assert.equal(event.correct, true);
+  assert.ok(!("mastery" in event) && !("xp" in event));
+  await page.screenshot({
+    path: output + "/student-event-acknowledged-390.png",
+    fullPage: true,
+  });
+  const visible = await page.request.get(
+    "http://127.0.0.1:4203/api/learning-content?subjectId=math&language=kk",
+    { headers: { Authorization: "Bearer student" } },
+  );
+  assert.deepEqual(
+    (await visible.json()).units.map((u: any) => u.id),
+    ["cf_pilot_2_3_v1"],
+  );
   // Direct isolated lesson fixture; no real publication or user evidence write.
   await page.goto("http://127.0.0.1:4203/?view=code&role=student");
   await page
