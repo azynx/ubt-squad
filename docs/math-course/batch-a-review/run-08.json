@@ -1,0 +1,135 @@
+{
+  "run": 8,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/radians_unit_circle",
+      "name": "Радиан және бірлік шеңбер"
+    },
+    {
+      "skillId": "math@2026/skill/unit_circle_values",
+      "name": "Бірлік шеңбердегі мәндер мен таңбалар"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_a_radians_unit_circle_01_v1",
+      "type": "unit_circle"
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_02_v1",
+      "type": "angle"
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_03_v1",
+      "type": "angle"
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_05_v1",
+      "type": "angle"
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_01_v1",
+      "type": "unit_circle"
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_02_v1",
+      "type": "unit_circle"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_a_radians_unit_circle_01_v1",
+      "contentDigest": "ef9d525dd97c01b85ab135d8ed4365f397c56f9aa75c056292681040b9c3babe"
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_02_v1",
+      "contentDigest": "dfe4973e056662a683a54fd9cd4698c5682a3514eae09af586e40bb6fca970c3"
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_03_v1",
+      "contentDigest": "385cebebdecae1d4822f15f614e44e7b9d785ba863372feb0632fda229b3ec3e"
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_04_v1",
+      "contentDigest": "56c3897fbccc03e5e89b1999f5ce0c8dfde215b976525912c74fd19c06ce1968"
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_05_v1",
+      "contentDigest": "ffb31dce4adc49887ce6e9dc257f16ee8d9411645fc721351c57ad80ef27b27c"
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_06_v1",
+      "contentDigest": "07dbd2099519f8187ee30d6714812dc2e7b87a9f738e0f7fea046da8d737dcc0"
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_07_v1",
+      "contentDigest": "f60983a7a492e1af3b345b2f104994c3e80e118282e639f437c5715651957f50"
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_08_v1",
+      "contentDigest": "99626cf3b7bcc4452973c31ab8834798a16fc24340837d2c95fc7ca6d69d3058"
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_09_v1",
+      "contentDigest": "61d82f49871efdc0c02bb51bdf3a22972592258a6348ce43a37c67027b9eb085"
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_10_v1",
+      "contentDigest": "ee54efab11686f2fc4c2d671a6d36b63f87cdfdf4f709b8feb409b8e92c3098f"
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_01_v1",
+      "contentDigest": "c514dbaa8c96aaaba3384f4b6b087eebf347d38caabd85e87662698fa758a785"
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_02_v1",
+      "contentDigest": "f285a4ff4bba71c5a01f9a156749b989531939fe88ec91beeb4c48ba02ccf7bd"
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_03_v1",
+      "contentDigest": "0dcba56283d26f562dd69cf4be33326598c73441d5431eefa9501dc369296733"
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_04_v1",
+      "contentDigest": "e450cba2a2de0e499614b2b72c76d059f1660375a57a1c46fde2e2827e9058b7"
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_05_v1",
+      "contentDigest": "a895a53c2a235134756a339541b7feb13c1c6126c1c36b7f648e1eb5079a9c8a"
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_06_v1",
+      "contentDigest": "82aa561f26d91bec99856af8090c955fd8cfc7008b308827a15a39e0d8a7ef36"
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_07_v1",
+      "contentDigest": "47039643407b9cf0cd58fc53a3cd8f454b69254223c963e6b91ae2f7431fca21"
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_08_v1",
+      "contentDigest": "b7318d32255d1b9f535eefe826b1935e4d4cdeb2e433b230b8f4f8641db3dd71"
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_09_v1",
+      "contentDigest": "2d1a2442f714e932a7b8242ea4124a8fd44f979c0d1a20020513bf370ccc4639"
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_10_v1",
+      "contentDigest": "25bbf1f785d783fa4a4f3e3e9da0f427804bf6e26e658c7acad625375e4122c6"
+    }
+  ]
+}

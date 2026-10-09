@@ -3,6 +3,7 @@ import { ArrowRight, Check, Minus } from "lucide-react";
 import type { HubTopic } from "./model";
 import type { HubLanguage } from "./types";
 import { availabilityLabels, knowledgeLabels, tr } from "./copy";
+import { MathDisplay } from "../mathVisuals/MathDisplay";
 
 /** Original decorative subject scenes; geometry conveys no student evidence. */
 export function SubjectMotif({ subjectId }: { subjectId: string }) {
@@ -282,10 +283,12 @@ export function FeedbackPanel({
   correct,
   feedback,
   language,
+  mathReference,
 }: {
   correct: boolean;
   feedback?: string;
   language: HubLanguage;
+  mathReference?: string;
 }) {
   return (
     <div
@@ -302,7 +305,26 @@ export function FeedbackPanel({
         )}
       </strong>
       <span className="sh-kicker">{tr(language, "ТАЛДАУ", "РАЗБОР")}</span>
-      <p>{feedback}</p>
+      {mathReference && feedback?.includes(mathReference) ? (
+        <>
+          <p>{feedback.slice(0, feedback.indexOf(mathReference))}</p>
+          <MathDisplay
+            expression={mathReference}
+            label={tr(
+              language,
+              "Шешімді тексеру өрнегі",
+              "Выражение для проверки решения",
+            )}
+          />
+          <p>
+            {feedback.slice(
+              feedback.indexOf(mathReference) + mathReference.length,
+            )}
+          </p>
+        </>
+      ) : (
+        <p>{feedback}</p>
+      )}
     </div>
   );
 }

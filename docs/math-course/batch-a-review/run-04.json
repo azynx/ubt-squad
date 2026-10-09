@@ -1,0 +1,110 @@
+{
+  "run": 4,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/variable_expressions",
+      "name": "Әріпті өрнектер және мәнін табу"
+    },
+    {
+      "skillId": "math@2026/skill/fraction_expressions",
+      "name": "Бүтін және бөлшек өрнектердің мәні"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_a_variable_expressions_01_v1",
+      "contentDigest": "74c930b30c1da723f3180619883e492723fd4b77ccd7a47ee9ff9870079b4113"
+    },
+    {
+      "id": "cf_math_a_variable_expressions_02_v1",
+      "contentDigest": "e908b06d7212ef2de2c7996369405efbc580d8d8796283ae58c8a1bb5fc0ce3e"
+    },
+    {
+      "id": "cf_math_a_variable_expressions_03_v1",
+      "contentDigest": "8945a497587942b0803eb32c7ade3b141c904ad0477d1759f8a5d576bcba51d8"
+    },
+    {
+      "id": "cf_math_a_variable_expressions_04_v1",
+      "contentDigest": "2e3c433d5bcd4e16698a284401490e0eac358c704bb6190fd912084950244862"
+    },
+    {
+      "id": "cf_math_a_variable_expressions_05_v1",
+      "contentDigest": "fa08b009ce9e3ebdcccc587158ff2ab5a4c25638200b507cfbe29099375f340d"
+    },
+    {
+      "id": "cf_math_a_variable_expressions_06_v1",
+      "contentDigest": "a96753a77d2c43eef7c2cfbda20bc44d90e322a9d1de81658969d817054f6f20"
+    },
+    {
+      "id": "cf_math_a_variable_expressions_07_v1",
+      "contentDigest": "2f16d7ea498080e982d091f7ae9e4139c014e8b08c159f5d3d462ed1888909ce"
+    },
+    {
+      "id": "cf_math_a_variable_expressions_08_v1",
+      "contentDigest": "bcbc4b0621281a9f02e6ce477224d10aa9e70b93784c5aa16d70922df8d72912"
+    },
+    {
+      "id": "cf_math_a_variable_expressions_09_v1",
+      "contentDigest": "10c7b0341f70dd2a320e761455497f0f830eeaf5d9923a16674086135910c23c"
+    },
+    {
+      "id": "cf_math_a_variable_expressions_10_v1",
+      "contentDigest": "b45fb95958f28a97d095fbf2b0b4a29486495da857e323436785e0c69c3c670c"
+    },
+    {
+      "id": "cf_math_a_fraction_expressions_01_v1",
+      "contentDigest": "f38d0479100b51b0f21e3f2ac4c392f60004ba05a755360b5e849aee7b442f58"
+    },
+    {
+      "id": "cf_math_a_fraction_expressions_02_v1",
+      "contentDigest": "7cc734cc2601285024091ef0db5e029488f7de8058d9c2e3ca153e4e04a255b4"
+    },
+    {
+      "id": "cf_math_a_fraction_expressions_03_v1",
+      "contentDigest": "0ecc4d42ab60742896589a074006654ef88ac18aa6d0fed77df081cde82ad1a5"
+    },
+    {
+      "id": "cf_math_a_fraction_expressions_04_v1",
+      "contentDigest": "e40ee0be82010e72af0426908de5786c54f206ff74add97772298784d4e4e332"
+    },
+    {
+      "id": "cf_math_a_fraction_expressions_05_v1",
+      "contentDigest": "d39b4edd435f772946dfc21ed421835a3599bafd03e8c955aba50ff60d1a5449"
+    },
+    {
+      "id": "cf_math_a_fraction_expressions_06_v1",
+      "contentDigest": "f3eae6838a91ae8cdf6172df6595a1781e6c068fc45724c06ec1b7874ce9e097"
+    },
+    {
+      "id": "cf_math_a_fraction_expressions_07_v1",
+      "contentDigest": "3ca186e7f6fe366d96bd1219cefe8718a43d3d9dd9df8e13c193e1c7a5a7a674"
+    },
+    {
+      "id": "cf_math_a_fraction_expressions_08_v1",
+      "contentDigest": "8a0ec90fc73dd92b67c940a0df4d3add6c43c0bdb3237c71a96e8ef3cd98aa45"
+    },
+    {
+      "id": "cf_math_a_fraction_expressions_09_v1",
+      "contentDigest": "a4135cc652bfb7143f8005614681517eda6478e1efdf4aad443f91e5bad44e35"
+    },
+    {
+      "id": "cf_math_a_fraction_expressions_10_v1",
+      "contentDigest": "ee752ed172b9c072b761c8225a2567e98ff2166257a65b3da86e90925000cf76"
+    }
+  ]
+}

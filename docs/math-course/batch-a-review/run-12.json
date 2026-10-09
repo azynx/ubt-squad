@@ -1,0 +1,110 @@
+{
+  "run": 12,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/common_factor",
+      "name": "Ортақ көбейткішті шығару"
+    },
+    {
+      "skillId": "math@2026/skill/factorization_grouping",
+      "name": "Топтау арқылы жіктеу"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_a_common_factor_01_v1",
+      "contentDigest": "5cabb1ecd96176438793b612bf51ea676f2fcd375d123f4d90f00d0468159ce9"
+    },
+    {
+      "id": "cf_math_a_common_factor_02_v1",
+      "contentDigest": "b2286db7380ab5e67274d509d4487b1462a5cf5f3554dee75a5e8a386093a676"
+    },
+    {
+      "id": "cf_math_a_common_factor_03_v1",
+      "contentDigest": "b394c7092f20ca4556e383acfc5ffb04c2ac9e44ae4be5ff4d96bf2b17b656b7"
+    },
+    {
+      "id": "cf_math_a_common_factor_04_v1",
+      "contentDigest": "ff0d19e9679bd6d284e1f21589bf9cb96c4a5e1ab68e0b1699ae0e5a853746a4"
+    },
+    {
+      "id": "cf_math_a_common_factor_05_v1",
+      "contentDigest": "a58d47e57f0832a4d09d58a0ee58a3bac14497576c5efa3d97e2751f2a5fc31f"
+    },
+    {
+      "id": "cf_math_a_common_factor_06_v1",
+      "contentDigest": "d73fc5f18a880c46246c2ea0530982e6c29461126eafca6233e58948e9127c1e"
+    },
+    {
+      "id": "cf_math_a_common_factor_07_v1",
+      "contentDigest": "110ea7c64137996cc715d1481ebbf8d36a9ccdbc2135dee39c1b9a9aaec359f3"
+    },
+    {
+      "id": "cf_math_a_common_factor_08_v1",
+      "contentDigest": "c76d6d8e56aa406f95b4fe83ae33c1efd2d7874afaa5ac74a6f9c51de41053da"
+    },
+    {
+      "id": "cf_math_a_common_factor_09_v1",
+      "contentDigest": "edeb4800fc314e96a94bbe810535889f4ed71ae8e3582deffa9b03459c0fba0e"
+    },
+    {
+      "id": "cf_math_a_common_factor_10_v1",
+      "contentDigest": "ca181e06817323f28803a91370298d46fe8a140cd7a7963595c38fe1c4e5aba2"
+    },
+    {
+      "id": "cf_math_a_factorization_grouping_01_v1",
+      "contentDigest": "b0b661029177b7e836f435bcbe17182bfc76557d59f9f41a48be6670c0032c5a"
+    },
+    {
+      "id": "cf_math_a_factorization_grouping_02_v1",
+      "contentDigest": "e6204855bc882a3a142efe20f53fa8c86408a516078cef053bebbf15329ee342"
+    },
+    {
+      "id": "cf_math_a_factorization_grouping_03_v1",
+      "contentDigest": "3b0587eadb68113f00fba0b6373c6a6c2cd15393f6670de2c6c75b4c8603f036"
+    },
+    {
+      "id": "cf_math_a_factorization_grouping_04_v1",
+      "contentDigest": "5a3ce75d1f3a590b09d8dc2b12e1411b1fe4bdc027c7b05852e644e5d53dfd27"
+    },
+    {
+      "id": "cf_math_a_factorization_grouping_05_v1",
+      "contentDigest": "29f889b8e4e08acc576447bbb29eb56459180025f7173d2773e360d118b9790a"
+    },
+    {
+      "id": "cf_math_a_factorization_grouping_06_v1",
+      "contentDigest": "0ae68896bf36c5798a0ff5e924b78fd3ed667c96742fc4b4fd6f5d07735490ac"
+    },
+    {
+      "id": "cf_math_a_factorization_grouping_07_v1",
+      "contentDigest": "ea2aa51726f73427f091536c602fdccc840fc055ec5a6e4ab523da3cb1bdf0e4"
+    },
+    {
+      "id": "cf_math_a_factorization_grouping_08_v1",
+      "contentDigest": "1b6e9a7adb71da6007c36c4c105952c271aec6354021c5d8190b18b3e38b36d3"
+    },
+    {
+      "id": "cf_math_a_factorization_grouping_09_v1",
+      "contentDigest": "cac83387af9f8da6d6e45787b7414e1e0a2652b245157d031e6185f4e4d203cf"
+    },
+    {
+      "id": "cf_math_a_factorization_grouping_10_v1",
+      "contentDigest": "79afc4397accfedea66e374bafe8469f22a2ea933af665c43f3e194064669381"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "run": 10,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/trig_sum_double_angle",
+      "name": "Қосу және қос бұрыш формулалары"
+    },
+    {
+      "skillId": "math@2026/skill/trig_expression_transform",
+      "name": "Тригонометриялық өрнектерді түрлендіру"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_a_trig_sum_double_angle_01_v1",
+      "contentDigest": "16f4a5c6630f4812da5f3fb46ee4298250ae3ce8a9653ca5f26b90406fe67810"
+    },
+    {
+      "id": "cf_math_a_trig_sum_double_angle_02_v1",
+      "contentDigest": "7b2dc4c292db74686a793d751480ed08ba6b494f57c79411e4155400945ade3b"
+    },
+    {
+      "id": "cf_math_a_trig_sum_double_angle_03_v1",
+      "contentDigest": "070ce5d7390072dcd85a19de79d99dc3b2592d57595fbe9762f562b54e0d3239"
+    },
+    {
+      "id": "cf_math_a_trig_sum_double_angle_04_v1",
+      "contentDigest": "91d4dea4a3010fc3e87bdba2a4a98903b5536bed5079326b3caa5dafb3e422b6"
+    },
+    {
+      "id": "cf_math_a_trig_sum_double_angle_05_v1",
+      "contentDigest": "37b54e175ed53dceb17f8d9a79c78b0f1be28f12a9cd5e6ce41633ddcf67b7df"
+    },
+    {
+      "id": "cf_math_a_trig_sum_double_angle_06_v1",
+      "contentDigest": "fee507d0d8631b4eb8ef662d4b161ec68ac2df03e5cb558de44091a580d9cab2"
+    },
+    {
+      "id": "cf_math_a_trig_sum_double_angle_07_v1",
+      "contentDigest": "02a01dfb69255c7953af08656d4a7d446ddb555b411678b593153ccdc942c374"
+    },
+    {
+      "id": "cf_math_a_trig_sum_double_angle_08_v1",
+      "contentDigest": "eaed2b9f8e4f998b864c555c1d2115a8479380e239181ae7f78d43416838e897"
+    },
+    {
+      "id": "cf_math_a_trig_sum_double_angle_09_v1",
+      "contentDigest": "7ba7f54cfd1507cd8bebd3fbd57d25f7de6118977628718f864af04f76eeca4c"
+    },
+    {
+      "id": "cf_math_a_trig_sum_double_angle_10_v1",
+      "contentDigest": "e4520febc3279031587e9de90afd36275171cd7cccc11438cd60dd8312943614"
+    },
+    {
+      "id": "cf_math_a_trig_expression_transform_01_v1",
+      "contentDigest": "ae9e699255eb9b8c0205468776db4e0deafb712cc23b7ff564c86b20a42c930c"
+    },
+    {
+      "id": "cf_math_a_trig_expression_transform_02_v1",
+      "contentDigest": "12763469d69d761dc32e31063eca32e9a7bb59199c05278411a7295f4f8e2102"
+    },
+    {
+      "id": "cf_math_a_trig_expression_transform_03_v1",
+      "contentDigest": "aeb8abccbb6bf50a8e42614d9fef50a008f9148450324719ba613981e0df65dc"
+    },
+    {
+      "id": "cf_math_a_trig_expression_transform_04_v1",
+      "contentDigest": "0e4f3f1acef7a284f8215f387d597ac3a343555ade7c5288a25a8bf7c65737dd"
+    },
+    {
+      "id": "cf_math_a_trig_expression_transform_05_v1",
+      "contentDigest": "10884255136068ecb45e9838361da0c4e4506098c2886bb49c67c64252f055b0"
+    },
+    {
+      "id": "cf_math_a_trig_expression_transform_06_v1",
+      "contentDigest": "0c9578142eb79a7123577b2c80ddf6bdde8bc9c604af60c45f742632c5456e04"
+    },
+    {
+      "id": "cf_math_a_trig_expression_transform_07_v1",
+      "contentDigest": "876a7f6d6787307b56efd61be8b1dce6d02b144e2acea51b41d2c5c9de1300e7"
+    },
+    {
+      "id": "cf_math_a_trig_expression_transform_08_v1",
+      "contentDigest": "0fc8871c888dd7896916dac11305aeacca6b293c777e32c70352b4f7f0a840a9"
+    },
+    {
+      "id": "cf_math_a_trig_expression_transform_09_v1",
+      "contentDigest": "e067b9c92ff291a99d0b41d53f80851e02648ae213fda16b42bfd0a4b60a60c9"
+    },
+    {
+      "id": "cf_math_a_trig_expression_transform_10_v1",
+      "contentDigest": "8dc36e7d1dcf6ec9f6b9a10e1586b1bc736154e1bdf678cdd9d2e1ae49969653"
+    }
+  ]
+}

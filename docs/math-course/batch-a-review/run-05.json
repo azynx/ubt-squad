@@ -1,0 +1,110 @@
+{
+  "run": 5,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/integer_powers",
+      "name": "Бүтін көрсеткішті дәреже"
+    },
+    {
+      "skillId": "math@2026/skill/zero_exponent",
+      "name": "Нөлдік көрсеткіш"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_a_integer_powers_01_v1",
+      "contentDigest": "623a84552f76f32878df3af38780578d4d47016f6e1f7f9a69a7bbd82f0a74db"
+    },
+    {
+      "id": "cf_math_a_integer_powers_02_v1",
+      "contentDigest": "f3164a30ed5284d4cdeb5e32be52891f1a015ff8687f95c9580f49116d0a89b2"
+    },
+    {
+      "id": "cf_math_a_integer_powers_03_v1",
+      "contentDigest": "95328b7404202009645d4e6a88c13e67ab45e95709f01190ea8f4d9023fed58a"
+    },
+    {
+      "id": "cf_math_a_integer_powers_04_v1",
+      "contentDigest": "8d38dc971895f893d5ffaf12bd1d5d4f95aa358fab4f3b58ecef9bfee5035344"
+    },
+    {
+      "id": "cf_math_a_integer_powers_05_v1",
+      "contentDigest": "08ab2471bdc2380de81f9663ffb8c3dce18d27bd9c130210cb09e217ebd1bdd4"
+    },
+    {
+      "id": "cf_math_a_integer_powers_06_v1",
+      "contentDigest": "f25f2d1535f8ee133023436a6f705d4dc6d222e4da1b7aa70c753af5ed0ba7c3"
+    },
+    {
+      "id": "cf_math_a_integer_powers_07_v1",
+      "contentDigest": "2fc16323b795609c31bc6747154835da84ca5a1202005317307e02a22a0b0167"
+    },
+    {
+      "id": "cf_math_a_integer_powers_08_v1",
+      "contentDigest": "eb2b94db31854f372f4b6a0e962152f3620c404e21df3bb7b17b16c4b08951dc"
+    },
+    {
+      "id": "cf_math_a_integer_powers_09_v1",
+      "contentDigest": "80f95ccc898aa6923513c7ac181eb0b464179b0ab557e2aeb29eeb07ba70b4c3"
+    },
+    {
+      "id": "cf_math_a_integer_powers_10_v1",
+      "contentDigest": "69770e7d6d21de5e99a4a987ab8f6963c4d1b98205e8577b568fa5b157d55eb0"
+    },
+    {
+      "id": "cf_math_a_zero_exponent_01_v1",
+      "contentDigest": "506a1c61baa3aa7399986d6faff6bf3d17cc529fc250bb941b514158fa70fcc0"
+    },
+    {
+      "id": "cf_math_a_zero_exponent_02_v1",
+      "contentDigest": "9da59820d7a6fdfaf412a1c6ddc8f0c5b7da5f990a10823dbdebf89d9c93405b"
+    },
+    {
+      "id": "cf_math_a_zero_exponent_03_v1",
+      "contentDigest": "e973ecb4cf1f220923810b8f980fdd488836f8063f808f087b323d46f1b3e028"
+    },
+    {
+      "id": "cf_math_a_zero_exponent_04_v1",
+      "contentDigest": "e4cf1846d94444461c0d328f7463b9d2cf9ad065123dff7e9788795278c72634"
+    },
+    {
+      "id": "cf_math_a_zero_exponent_05_v1",
+      "contentDigest": "b3004cc830cd36823990be3c5d0bd670a6ed4720f62e66b94156f094c2cbcd6e"
+    },
+    {
+      "id": "cf_math_a_zero_exponent_06_v1",
+      "contentDigest": "b57d98bfeb6dcd1c75771be6f59928b63ffb3ec472066b76a049391136d52737"
+    },
+    {
+      "id": "cf_math_a_zero_exponent_07_v1",
+      "contentDigest": "44a67c534901a77c1efbd40821a0bc57ffec912c9a52465a8a075a4f44a855ac"
+    },
+    {
+      "id": "cf_math_a_zero_exponent_08_v1",
+      "contentDigest": "8f6562cb460db66832001b9a14fcdb694ddd9ef96e081dffb4f485a06baa2262"
+    },
+    {
+      "id": "cf_math_a_zero_exponent_09_v1",
+      "contentDigest": "30c1274448ff58ae8f7c407827a7bea47eafa881bbe088e057c98380f579f620"
+    },
+    {
+      "id": "cf_math_a_zero_exponent_10_v1",
+      "contentDigest": "6b10498099a0116eb694673005ea6a754efd8d4cb2a1f812ef2e959981e89bee"
+    }
+  ]
+}

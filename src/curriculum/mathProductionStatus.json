@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "batch": "A",
+  "asOf": "2026-10-09T15:00:00.000Z",
+  "generated": 270,
+  "validated": 270,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "skills": 27,
+  "remainingSkills": 118,
+  "planned": 1450,
+  "publicationState": "needs_review",
+  "independentArithmeticAudit": "passed; 216 assessments"
+}
