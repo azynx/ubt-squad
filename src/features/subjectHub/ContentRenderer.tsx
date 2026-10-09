@@ -1,3 +1,4 @@
+import { HistoryLearningBlock } from "../historySources/HistoryTopicVisualIntro";
 import { useState } from "react";
 import type { HubLanguage, LearningUnit, UnitContent } from "./types";
 import { tr } from "./copy";
@@ -207,7 +208,16 @@ export function ContentRenderer(props: {
 }) {
   const Renderer = CONTENT_RENDERERS[props.unit.contentType];
   return Renderer ? (
-    <Renderer {...props} />
+    <>
+      <Renderer {...props} />
+      {props.unit.subjectId === "history" &&
+        props.unit.content.historyVisual && (
+          <HistoryLearningBlock
+            config={props.unit.content.historyVisual}
+            language={props.language}
+          />
+        )}
+    </>
   ) : (
     <p role="status">
       {tr(

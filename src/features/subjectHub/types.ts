@@ -3,16 +3,9 @@ import type { GeometryDiagram } from "./geometry/model";
 
 export type HubLanguage = "kk" | "ru";
 export type LearningAction =
-  | "learn"
-  | "apply"
-  | "transfer"
-  | "recall"
-  | "challenge";
+  "learn" | "apply" | "transfer" | "recall" | "challenge";
 export type ContentAvailability =
-  | "available"
-  | "partial"
-  | "needs_review"
-  | "unavailable";
+  "available" | "partial" | "needs_review" | "unavailable";
 export type UnitStatus = "draft" | "needs_review" | "published" | "archived";
 export type ContentType =
   | "explanation"
@@ -35,6 +28,7 @@ export interface UnitContent {
   feedback?: string;
   /** Reference is the actual text/code/worked model, not an invented diagnosis. */
   evidenceReference?: string;
+  historyVisual?: import("../historySources/types").HistoryVisualConfig;
   visual?:
     | { kind: "geometry"; diagram: GeometryDiagram }
     | { kind: "root_tiles"; area: number }

@@ -1,3 +1,7 @@
+import {
+  HistorySubjectVisual,
+  HistoryTopicVisualIntro,
+} from "../historySources/HistoryTopicVisualIntro";
 import { useEffect, useState } from "react";
 import {
   ArrowLeft,
@@ -77,7 +81,16 @@ function TopicWorkspace({
           WORK MODE / {topic.topic.officialCode}
         </span>
         <h2>
-          <span className="sh-marker">{topic.topic.officialName}</span>
+          <span className="sh-marker">
+            {model.subject.id === "history" &&
+            topic.topic.id === "history@2026/topic/11"
+              ? tr(
+                  language,
+                  "Қазақ хандығының құрылуы",
+                  "Образование Казахского ханства",
+                )
+              : topic.topic.officialName}
+          </span>
         </h2>
         <p>
           {tr(
@@ -98,6 +111,9 @@ function TopicWorkspace({
             "Эту строку официального источника нужно уточнить. Учебные действия пока закрыты.",
           )}
         </p>
+      )}
+      {model.subject.id === "history" && (
+        <HistoryTopicVisualIntro topicId={topic.topic.id} language={language} />
       )}
       <div className="sh-workspace-grid">
         <aside className="sh-skill-list">
@@ -347,8 +363,14 @@ export function SubjectLearningHub({
         </div>
       </header>
       {!topic && (
-        <section className="sh-hero">
-          <SubjectMotif subjectId={model.subject.id} />
+        <section
+          className={`sh-hero ${model.subject.id === "history" ? "hv-subject-hero" : ""}`}
+        >
+          {model.subject.id === "history" ? (
+            <HistorySubjectVisual language={language} />
+          ) : (
+            <SubjectMotif subjectId={model.subject.id} />
+          )}
           <span className="sh-kicker">
             UBT SQUAD / {model.subject.name[language]}
           </span>
