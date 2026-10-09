@@ -1,4 +1,3 @@
-import { HistoricalVisual } from '../../features/historySources/HistorySources';
 import React, { useState } from 'react';
 import { Sparkles, BookOpen, Clock, BarChart3, ImageOff } from 'lucide-react';
 import { FreeCourse } from './types';
@@ -41,7 +40,7 @@ export const FreeCourseFeatured: React.FC<FreeCourseFeaturedProps> = ({ course }
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         {/* Cover Preview (5 cols on large desktop) */}
         <div className="lg:col-span-5 relative rounded-2xl overflow-hidden aspect-[16/9] bg-slate-950 border border-slate-800/80 shadow-lg">
-          {course.historyAssetId ? <HistoricalVisual assetId={course.historyAssetId} className="hs-course-cover"/> : !imageError ? (
+          {!imageError ? (
             <img
               src={course.coverImage}
               alt={course.coverAlt}

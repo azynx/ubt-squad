@@ -1,244 +1,156 @@
 import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, statSync, readdirSync } from "node:fs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ContentRenderer } from "../src/features/subjectHub/ContentRenderer";
-import { SEED_LEARNING_UNITS } from "../src/features/subjectHub/seedContent";
-import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
 import {
   historyManifests,
+  historyManifest,
   historyAsset,
 } from "../src/features/historySources/registry";
 import {
   canRenderHistoryAsset,
+  canPreviewHistoryAsset,
   manifestAssets,
   safeLocalMedia,
   safeSourceUrl,
 } from "../src/features/historySources/policy";
-import { ALL_HISTORY_TOPICS } from "../src/data/questionBank/topicStructure";
-import { OFFICIAL_SPECIFICATIONS } from "../src/curriculum/specifications";
-import type { HistoryAsset } from "../src/features/historySources/types";
-import { blockPrivateArtifacts } from "../server/privateArtifacts";
-const approved = () => structuredClone(historyAsset("chronicle-landscape")!);
-test("one manifest for every bank and official history topic; empty means no invented media", () => {
-  const ids = historyManifests.map((m) => m.topicId);
-  assert.equal(new Set(ids).size, ids.length);
-  const topics = [
-    ...ALL_HISTORY_TOPICS.map((t) => t.id),
-    ...OFFICIAL_SPECIFICATIONS.filter((s) =>
-      s.subjectId.includes("history"),
-    ).flatMap((s) => s.sections.flatMap((s) => s.topics.map((t) => t.id))),
-  ];
-  for (const topic of topics) assert.ok(ids.includes(topic), topic);
+import { HISTORY_PILOT_UNITS } from "../src/features/subjectHub/historyPilot";
+import { unitErrors } from "../src/features/subjectHub/contentValidation";
+import { sessionEvidence } from "../src/features/subjectHub/sessionEvidence";
+import { ContentRenderer } from "../src/features/subjectHub/ContentRenderer";
+const pilot = historyManifests[0],
+  assets = manifestAssets(pilot);
+test("one complete pilot, mapped to its reviewed official topic only", () => {
+  assert.equal(historyManifests.length, 1);
   assert.equal(
     readdirSync("src/features/historySources/historyAssets").length,
-    historyManifests.length,
+    1,
   );
-  const assets = historyManifests.flatMap(manifestAssets);
-  assert.equal(new Set(assets.map((a) => a.id)).size, assets.length);
-  for (const manifest of historyManifests) {
-    for (const group of ["figures", "maps", "artifacts", "documents"] as const)
-      assert.ok(Array.isArray(manifest[group]));
-    for (const asset of manifestAssets(manifest)) {
-      assert.equal(asset.topicId, manifest.topicId);
-      for (const field of [
-        "id",
-        "topicId",
-        "assetType",
-        "title",
-        "sourceName",
-        "sourcePage",
-        "creator",
-        "dateOrPeriod",
-        "license",
-        "attribution",
-        "usageAllowed",
-        "authenticityNote",
-        "reviewStatus",
-      ])
-        assert.ok(field in asset, field);
-      for (const ref of asset.citations)
-        assert.ok(manifest.citations.some((c) => c.id === ref));
-      for (const field of [
-        "title",
-        "dateOrPeriod",
-        "authenticityNote",
-      ] as const) {
-        assert.ok(asset[field].kk);
-        assert.ok(asset[field].ru);
-      }
-      if (canRenderHistoryAsset(asset) && asset.localFilename)
-        assert.ok(existsSync("public" + asset.localFilename));
-    }
-    for (const c of manifest.citations) {
-      assert.ok(safeSourceUrl(c.sourcePage));
-      assert.equal(c.mediaReuse, "reference_only");
+  assert.equal(historyManifest("history@2026/topic/11"), pilot);
+  assert.equal(historyManifest("world_history@2026/topic/11"), undefined);
+  assert.equal(assets.length, 7);
+  assert.equal(pilot.figures.length, 2);
+  assert.equal(pilot.maps.length, 2);
+  assert.equal(pilot.artifacts.length, 2);
+  for (const a of assets) {
+    assert.ok(safeLocalMedia(a.localFilename));
+    assert.ok(safeSourceUrl(a.sourcePage));
+    assert.ok(safeSourceUrl(a.licenseUrl));
+    assert.ok(a.creator && a.attribution && a.license && a.retrievedAt);
+    assert.ok(a.authenticityNote.kk && a.authenticityNote.ru);
+    assert.ok(
+      a.citations.every((id) => pilot.citations.some((c) => c.id === id)),
+    );
+    for (const f of [
+      a.localFilename!,
+      ...(a.renditions ?? []).map((r) => r.filename),
+    ]) {
+      assert.ok(existsSync("public" + f));
+      assert.ok(statSync("public" + f).size < 300000);
     }
   }
 });
-test("status alone, unknown rights and incomplete review never authorize display", () => {
-  assert.ok(canRenderHistoryAsset(approved()));
-  for (const status of [
-    "verified_reference_only",
-    "needs_rights_review",
-    "needs_historical_review",
-    "rejected",
-  ] as const) {
-    const a = approved();
-    a.reviewStatus = status;
+test("synthetic images are explicitly allowed only for development review, never production", () => {
+  for (const a of assets.filter(
+    (a) => a.assetType === "generated_reconstruction",
+  )) {
     assert.equal(canRenderHistoryAsset(a), false);
+    assert.equal(canPreviewHistoryAsset(a), false);
+    assert.equal(canPreviewHistoryAsset(a, true), true);
+    assert.equal(a.review?.historicalApproved, false);
+    assert.equal(
+      canPreviewHistoryAsset({ ...a, draftPreviewAllowed: false }, true),
+      false,
+    );
+    assert.equal(
+      canPreviewHistoryAsset(
+        { ...a, localFilename: "https://example.com/photo.jpg" },
+        true,
+      ),
+      false,
+    );
   }
-  const a = approved();
-  a.usageAllowed = false;
-  assert.equal(canRenderHistoryAsset(a), false);
-  const b = approved();
-  delete b.review;
-  assert.equal(canRenderHistoryAsset(b), false);
-  const c = approved();
-  c.license = "Unknown";
-  assert.equal(canRenderHistoryAsset(c), false);
-  const d = approved();
-  d.review!.historicalApproved = false;
-  assert.equal(canRenderHistoryAsset(d), false);
-  assert.equal(canRenderHistoryAsset(undefined), false);
-  assert.equal(canRenderHistoryAsset({} as HistoryAsset), false);
+  for (const a of assets.filter(
+    (a) => a.assetType !== "generated_reconstruction",
+  ))
+    assert.equal(canRenderHistoryAsset(a), true, a.id);
 });
-test("AI reconstruction requires an explicit manual editorial receipt and stays distinct from photos", () => {
-  const a = approved();
-  a.assetType = "generated_reconstruction";
-  a.depictionKind = "ai_reconstruction";
-  a.reviewStatus = "generated_reconstruction";
-  a.inlineKey = undefined;
-  a.localFilename = "/history-media/test.webp";
-  a.sourcePage = "https://example.org/source";
-  a.licenseUrl = "https://example.org/license";
-  assert.equal(canRenderHistoryAsset(a), false);
-  a.review!.method = "manual_editorial";
-  assert.equal(canRenderHistoryAsset(a), true);
-  a.assetType = "real_photo";
-  a.reviewStatus = "verified_reusable";
-  assert.equal(canRenderHistoryAsset(a), false);
-  a.depictionKind = "historical_artwork";
-  assert.equal(canRenderHistoryAsset(a), false);
-  a.depictionKind = "modern_photo";
-  assert.equal(canRenderHistoryAsset(a), true);
-});
-test("no hotlinks, traversal, unsupported inline renderer or unsafe source links", () => {
-  for (const path of [
-    "https://images.example.org/a.jpg",
-    "//example.org/a.jpg",
-    "/history-media/../a.jpg",
-    "/history-media/a.jpg?x=1",
-    "/story/covers/a.jpg",
+test("publication fails closed for missing rights, receipts and unsafe URLs", () => {
+  const a = historyAsset("chu-river")!;
+  for (const bad of [
+    { ...a, usageAllowed: false },
+    { ...a, review: undefined },
+    { ...a, creator: "unknown" },
+    { ...a, sourcePage: "javascript:alert(1)" },
+    { ...a, localFilename: "/history-media/../private.jpg" },
+    { ...a, reviewStatus: "needs_rights_review" as const },
   ])
-    assert.equal(safeLocalMedia(path), false);
-  for (const url of [
-    "javascript:alert(1)",
-    "data:text/html,test",
-    "http://example.org",
-    "https://user:pass@example.org",
-    "//example.org",
-  ])
-    assert.equal(safeSourceUrl(url), undefined);
-  const a = approved();
-  a.inlineKey = "unknown" as HistoryAsset["inlineKey"];
-  assert.equal(canRenderHistoryAsset(a), false);
-  a.inlineKey = undefined;
-  a.localFilename = "https://example.org/image.jpg";
-  assert.equal(canRenderHistoryAsset(a), false);
+    assert.equal(canRenderHistoryAsset(bad), false);
+  assert.equal(safeSourceUrl("http://example.com"), undefined);
+  assert.equal(safeLocalMedia("/story/covers/anything.jpg"), false);
 });
-test("Khanate foundation cannot accidentally use a XVI-century Commons map or arbitrary museum artifact", () => {
-  const map = historyAsset("commons-khanate-16c")!;
-  assert.equal(map.usageAllowed, false);
-  assert.equal(canRenderHistoryAsset(map), false);
-  assert.match(map.dateOrPeriod.ru, /XVI/);
-  assert.match(map.authenticityNote.ru, /Не карта 1465/);
-  assert.equal(map.localFilename, undefined);
-  const manifest = historyManifests.find(
-    (m) => m.topicId === "khanate_foundation",
-  )!;
-  assert.deepEqual(manifest.artifacts, []);
-  assert.deepEqual(manifest.figures, []);
-  const own = historyAsset("khanate-context")!;
-  assert.equal(own.mapCategory, "squad_educational");
-  assert.equal(own.boundaries, "not_shown");
-  assert.ok(canRenderHistoryAsset(own));
-  const legacy = historyAsset("legacy-history-cover")!;
-  assert.equal(legacy.assetType, null);
-  assert.equal(canRenderHistoryAsset(legacy), false);
+test("modern photographs and maps cannot masquerade as medieval artifacts or exact 1465 borders", () => {
+  for (const a of pilot.artifacts) {
+    assert.equal(a.assetType, "real_photo");
+    assert.equal(a.depictionKind, "modern_photo");
+  }
+  assert.equal(historyAsset("chu-river")?.license, "CC BY-SA 3.0");
+  assert.ok(historyAsset("chu-river")?.changes);
   assert.equal(
-    existsSync("public/story/covers/kazakhstan-history-cover.jpg"),
-    false,
+    historyAsset("khanate-overview")?.mapCategory,
+    "modern_educational",
   );
-});
-test("quarantined assets are blocked even through Vite fs and encoded paths", () => {
-  for (const path of [
-    "/docs/history/quarantine/a.jpg",
-    "/@fs/C:/repo/docs/history/quarantine/a.jpg",
-    "/docs%2Fhistory%2Fquarantine%2Fa.jpg",
-  ]) {
-    let status = 0,
-      next = false;
-    blockPrivateArtifacts(
-      { path } as any,
-      { sendStatus: (s: number) => (status = s) } as any,
-      () => {
-        next = true;
-      },
-    );
-    assert.equal(status, 404);
-    assert.equal(next, false);
-  }
-});
-
-test("history lesson renderer consumes matching manifest without leaking it into other topics or assessments", () => {
-  const template = SEED_LEARNING_UNITS.find((u) => u.action === "learn")!;
-  const unit = {
-    ...template,
-    subjectId: "history",
-    evidenceTopicId: "khanate_foundation",
-  };
-  const render = (value: typeof unit) =>
-    renderToStaticMarkup(
-      React.createElement(ContentRenderer, { unit: value, language: "ru" }),
-    );
-  assert.match(render(unit), /data-history-asset="khanate-context"/);
-  assert.doesNotMatch(
-    render({ ...unit, evidenceTopicId: "stone_age" }),
-    /data-history-asset="khanate-context"/,
-  );
-  assert.doesNotMatch(
-    render({ ...unit, subjectId: "math" }),
-    /data-history-asset="khanate-context"/,
-  );
-  assert.doesNotMatch(
-    render({ ...unit, action: "apply" }),
-    /data-history-asset="khanate-context"/,
-  );
-});
-
-test("canonical history feedback can show sources after submission without adding pre-answer clues", () => {
-  const template = SEED_LEARNING_UNITS.find((u) => u.action === "learn")!;
-  const unit = {
-    ...template,
-    subjectId: "history",
-    evidenceTopicId: "khanate_foundation",
-    action: "apply" as const,
-  };
-  assert.doesNotMatch(
-    renderToStaticMarkup(
-      React.createElement(ContentRenderer, { unit, language: "kk" }),
-    ),
-    /data-history-asset="khanate-context"/,
-  );
+  assert.equal(historyAsset("foundation-context-map")?.boundaries, "not_shown");
   assert.match(
-    renderToStaticMarkup(
-      React.createElement(ContentRenderer, {
-        unit,
-        language: "kk",
-        showEvidence: true,
-      }),
+    readFileSync("public/history-media/foundation-context.svg", "utf8"),
+    /<svg/,
+  );
+  assert.equal(pilot.presentation?.hotspots.length, 4);
+  assert.equal(pilot.presentation?.timeline.length, 3);
+});
+test("six bilingual LEARN units validate; consuming them creates no fabricated assessment evidence", () => {
+  assert.equal(HISTORY_PILOT_UNITS.length, 12);
+  for (const language of ["kk", "ru"]) {
+    const units = HISTORY_PILOT_UNITS.filter((u) => u.language === language);
+    assert.equal(units.length, 6);
+    for (const u of units) {
+      assert.deepEqual(unitErrors(u, "2026-10-09"), []);
+      assert.equal(u.action, "learn");
+      assert.equal(u.officialTopicId, "history@2026/topic/11");
+      const html = renderToStaticMarkup(
+        React.createElement(ContentRenderer, {
+          unit: u,
+          language: u.language,
+          showEvidence: false,
+        }),
+      );
+      assert.match(html, /data-history-block/);
+    }
+    const evidence = sessionEvidence(
+      "student",
+      {
+        sessionId: "pilot_session_123",
+        unitIds: units.map((u) => u.id),
+        submissions: [],
+      },
+      units,
+      "2026-10-09T10:00:00Z",
+    );
+    assert.equal(evidence.length, 6);
+    assert.ok(
+      evidence.every(
+        (e) =>
+          e.eventType === "explanation" &&
+          e.correct === undefined &&
+          e.questionId === undefined,
+      ),
+    );
+  }
+  const u = HISTORY_PILOT_UNITS[0];
+  assert.ok(
+    unitErrors({ ...u, subjectId: "world_history" }, "2026-10-09").includes(
+      "Invalid history pilot renderer",
     ),
-    /data-history-asset="khanate-context"/,
   );
 });

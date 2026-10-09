@@ -1,3 +1,4 @@
+import { HISTORY_PILOT_UNITS } from "./historyPilot";
 import { useEffect, useMemo, useState } from "react";
 import { useApp } from "../../context/AppContext";
 import { auth } from "../../lib/firebase";
@@ -124,6 +125,7 @@ export function SubjectHubMain({ subjectId }: { subjectId: string }) {
     () =>
       subjectHubModel(subjectId, asOf, language, evidence, [
         ...SEED_LEARNING_UNITS,
+        ...(subjectId === "history" ? HISTORY_PILOT_UNITS : []),
         ...(content.key === contentKey && content.status === "ready"
           ? content.units
           : []),
@@ -169,7 +171,11 @@ export function SubjectHubMain({ subjectId }: { subjectId: string }) {
       }
       publishedContentCount={
         authorised && content.key === contentKey && content.status === "ready"
-          ? content.units.length
+          ? content.units.length +
+            (subjectId === "history"
+              ? HISTORY_PILOT_UNITS.filter((u) => u.language === language)
+                  .length
+              : 0)
           : undefined
       }
       onSave={async (result, units) => {

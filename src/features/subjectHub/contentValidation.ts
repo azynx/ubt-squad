@@ -45,7 +45,9 @@ export function unitErrors(unit: LearningUnit, asOf: string): string[] {
       unit.action,
     ) ||
     !["draft", "needs_review", "published", "archived"].includes(unit.status) ||
-    !["ai_generated", "authored", "canonical_question"].includes(unit.sourceType) ||
+    !["ai_generated", "authored", "canonical_question"].includes(
+      unit.sourceType,
+    ) ||
     !Number.isFinite(Date.parse(unit.createdAt))
   )
     errors.push("Invalid unit envelope");
@@ -94,6 +96,22 @@ export function unitErrors(unit: LearningUnit, asOf: string): string[] {
     )
   )
     errors.push("Unknown content renderer");
+  if (
+    unit.content.historyVisual &&
+    (unit.subjectId !== "history" ||
+      unit.action !== "learn" ||
+      unit.officialTopicId !== "history@2026/topic/11" ||
+      unit.content.historyVisual.topicId !== "khanate_foundation" ||
+      ![
+        "history_hero",
+        "history_figure",
+        "history_map",
+        "history_timeline",
+        "history_artifact",
+        "history_event_flow",
+      ].includes(unit.content.historyVisual.kind))
+  )
+    errors.push("Invalid history pilot renderer");
   if (unit.contentType === "interactive" && !unit.content.visual)
     errors.push("Missing interactive renderer model");
   if (

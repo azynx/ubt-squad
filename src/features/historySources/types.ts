@@ -17,7 +17,7 @@ export type ReviewStatus =
 export interface HistoryAsset {
   id: string;
   topicId: string;
-  /** null only for quarantined legacy media whose type cannot be established. */
+  /** Unknown asset type stays null and cannot be published. */
   assetType: AssetType | null;
   depictionKind:
     | "period_photo"
@@ -41,15 +41,18 @@ export interface HistoryAsset {
   authenticityNote: Localized;
   reviewStatus: ReviewStatus;
   localFilename?: string;
-  inlineKey?:
-    | "landscape"
-    | "studio"
-    | "chronicle-before"
-    | "chronicle-after"
-    | "chronicle-center"
-    | "khanate-context";
+  renditions?: { filename: string; width: number }[];
+  dimensions?: { width: number; height: number };
+  caption?: Localized;
+  role?: Localized;
+  draftPreviewAllowed?: boolean;
+  changes?: string;
+
   mapCategory?:
-    "original_historical" | "modern_scholarly" | "squad_educational";
+    | "original_historical"
+    | "modern_scholarly"
+    | "modern_educational"
+    | "squad_educational";
   boundaries?: "not_shown" | "approximate" | "source_defined";
   citations: string[];
   review?: {
@@ -78,4 +81,38 @@ export interface HistoryManifest {
   artifacts: HistoryAsset[];
   documents: HistoryAsset[];
   citations: HistoryCitation[];
+  presentation?: {
+    title: Localized;
+    subtitle: Localized;
+    period: string;
+    intro: Localized;
+    mapAssetId: string;
+    overviewAssetId: string;
+    timeline: { date: Localized; title: Localized; detail: Localized }[];
+    eventFlow: Localized[];
+    hotspots: {
+      id: string;
+      x: number;
+      y: number;
+      label: Localized;
+      detail: Localized;
+    }[];
+    learnBlocks: {
+      kind: HistoryVisualKind;
+      title: Localized;
+      body: Localized;
+    }[];
+  };
+}
+
+export type HistoryVisualKind =
+  | "history_hero"
+  | "history_figure"
+  | "history_map"
+  | "history_timeline"
+  | "history_artifact"
+  | "history_event_flow";
+export interface HistoryVisualConfig {
+  topicId: string;
+  kind: HistoryVisualKind;
 }

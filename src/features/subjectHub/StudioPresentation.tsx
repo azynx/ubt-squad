@@ -1,6 +1,3 @@
-import { HistorySourceInfo } from '../historySources/HistorySources';
-import { historyAsset } from '../historySources/registry';
-import { canRenderHistoryAsset } from '../historySources/policy';
 import { useId, type ReactNode } from "react";
 import { ArrowRight, Check, Minus } from "lucide-react";
 import type { HubTopic } from "./model";
@@ -8,13 +5,12 @@ import type { HubLanguage } from "./types";
 import { availabilityLabels, knowledgeLabels, tr } from "./copy";
 
 /** Original decorative subject scenes; geometry conveys no student evidence. */
-export function SubjectMotif({ subjectId, language = "kk" }: { subjectId: string; language?: HubLanguage }) {
+export function SubjectMotif({ subjectId }: { subjectId: string }) {
   const id = useId();
   const reading = subjectId === "reading_literacy" || subjectId.includes("language");
   const history = subjectId.includes("history");
-  if (history && !canRenderHistoryAsset(historyAsset("studio-history-motif"))) return null;
   return (
-    <> <svg className="sh-motif" viewBox="0 0 420 300" fill="none" aria-hidden="true">
+    <svg className="sh-motif" viewBox="0 0 420 300" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id={id} x1="80" y1="30" x2="320" y2="280" gradientUnits="userSpaceOnUse">
           <stop stopColor="#c3b2ff"/><stop offset="1" stopColor="#6a47db"/>
@@ -63,7 +59,7 @@ export function SubjectMotif({ subjectId, language = "kk" }: { subjectId: string
           <path d="m77 225 10 9 15-28h16" stroke="#7954be" strokeWidth="4" strokeLinecap="round"/>
         </g>
       )}
-    </svg>{history && <div className="sh-history-source"><HistorySourceInfo assetId="studio-history-motif" language={language}/></div>}</>
+    </svg>
   );
 }
 

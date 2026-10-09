@@ -17,14 +17,6 @@ export function safeLocalMedia(value: unknown): value is string {
     )
   );
 }
-const inlineKeys = new Set([
-  "landscape",
-  "studio",
-  "chronicle-before",
-  "chronicle-after",
-  "chronicle-center",
-  "khanate-context",
-]);
 /** Fail closed: a status label alone is never a publication receipt. */
 export function canRenderHistoryAsset(
   asset: HistoryAsset | undefined,
@@ -82,9 +74,12 @@ export function canRenderHistoryAsset(
     return false;
   if (
     asset.assetType === "historical_map" &&
-    (!["original_historical", "modern_scholarly", "squad_educational"].includes(
-      asset.mapCategory ?? "",
-    ) ||
+    (![
+      "original_historical",
+      "modern_scholarly",
+      "modern_educational",
+      "squad_educational",
+    ].includes(asset.mapCategory ?? "") ||
       !["not_shown", "approximate", "source_defined"].includes(
         asset.boundaries ?? "",
       ))
@@ -128,13 +123,6 @@ export function canRenderHistoryAsset(
     (!asset.mapCategory || !asset.boundaries || !asset.citations.length)
   )
     return false;
-  if (asset.inlineKey)
-    return (
-      inlineKeys.has(asset.inlineKey) &&
-      !asset.localFilename &&
-      asset.sourceName === "UBT SQUAD" &&
-      asset.license === "UBT SQUAD original artwork — in-project use"
-    );
   return (
     safeLocalMedia(asset.localFilename) &&
     !!safeSourceUrl(asset.sourcePage) &&
@@ -151,4 +139,28 @@ export function manifestAssets(
     ...manifest.artifacts,
     ...manifest.documents,
   ];
+}
+
+/** Explicit development-only review. Never inferred from URL/user role or persisted as approval. */
+export function canPreviewHistoryAsset(
+  asset: HistoryAsset | undefined,
+  development = false,
+): boolean {
+  if (canRenderHistoryAsset(asset)) return true;
+  return !!(
+    development &&
+    asset?.assetType === "generated_reconstruction" &&
+    asset.depictionKind === "ai_reconstruction" &&
+    asset.reviewStatus === "generated_reconstruction" &&
+    asset.draftPreviewAllowed === true &&
+    asset.review?.rightsApproved &&
+    asset.creator &&
+    asset.license &&
+    asset.authenticityNote?.kk &&
+    asset.authenticityNote?.ru &&
+    asset.citations?.length &&
+    safeLocalMedia(asset.localFilename) &&
+    safeSourceUrl(asset.sourcePage) &&
+    safeSourceUrl(asset.licenseUrl)
+  );
 }

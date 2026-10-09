@@ -1,37 +1,212 @@
 {
   "topicId": "khanate_foundation",
-  "hero": null,
-  "figures": [],
+  "hero": {
+    "id": "foundation-hero",
+    "topicId": "khanate_foundation",
+    "assetType": "generated_reconstruction",
+    "depictionKind": "ai_reconstruction",
+    "title": {
+      "kk": "Жаңа мемлекеттің бастауы",
+      "ru": "Начало нового государства"
+    },
+    "sourceName": "UBT SQUAD / OpenAI imagegen",
+    "sourcePage": "https://openai.com/policies/terms-of-use/",
+    "creator": "UBT SQUAD — original synthetic educational illustration",
+    "dateOrPeriod": {
+      "kk": "XV ғасырды көркем түсіндіру · 2026 жылы жасалды",
+      "ru": "Художественная интерпретация XV века · создано в 2026"
+    },
+    "license": "Original generated output — OpenAI terms; no CC license claimed",
+    "licenseUrl": "https://openai.com/policies/terms-of-use/",
+    "attribution": "UBT SQUAD — original synthetic educational illustration; UBT SQUAD / OpenAI imagegen; Original generated output — OpenAI terms; no CC license claimed",
+    "usageAllowed": false,
+    "authenticityNote": {
+      "kk": "Қоныс аударуды бейнелейтін оқу AI-реконструкциясы. Нақты оқиғаның фотосы немесе дәл мекен реконструкциясы емес. Production үшін редакциялық мақұлдау қажет.",
+      "ru": "Учебная AI-реконструкция переселения. Не фотография события или точная реконструкция конкретного места. Требует редакционного одобрения для production."
+    },
+    "reviewStatus": "generated_reconstruction",
+    "localFilename": "/history-media/foundation-hero-1600.webp",
+    "citations": [
+      "foundation-context",
+      "kerey-reference"
+    ],
+    "review": {
+      "reviewer": "Codex file-page/source audit — not founder editorial approval",
+      "method": "source_audit",
+      "reviewedAt": "2026-10-09",
+      "rightsApproved": true,
+      "historicalApproved": false
+    },
+    "retrievedAt": "2026-10-09",
+    "draftPreviewAllowed": true,
+    "changes": "WebP resized from original synthetic image; founder editorial approval pending",
+    "renditions": [
+      {
+        "filename": "/history-media/foundation-hero-768.webp",
+        "width": 768
+      },
+      {
+        "filename": "/history-media/foundation-hero-1600.webp",
+        "width": 1600
+      }
+    ],
+    "dimensions": {
+      "width": 1600,
+      "height": 596
+    }
+  },
+  "figures": [
+    {
+      "id": "kerey-reconstruction",
+      "topicId": "khanate_foundation",
+      "assetType": "generated_reconstruction",
+      "depictionKind": "ai_reconstruction",
+      "title": {
+        "kk": "Керей хан",
+        "ru": "Керей хан"
+      },
+      "sourceName": "UBT SQUAD / OpenAI imagegen",
+      "sourcePage": "https://openai.com/policies/terms-of-use/",
+      "creator": "UBT SQUAD — original synthetic educational illustration",
+      "dateOrPeriod": {
+        "kk": "XV ғасырды көркем түсіндіру · 2026 жылы жасалды",
+        "ru": "Художественная интерпретация XV века · создано в 2026"
+      },
+      "license": "Original generated output — OpenAI terms; no CC license claimed",
+      "licenseUrl": "https://openai.com/policies/terms-of-use/",
+      "attribution": "UBT SQUAD — original synthetic educational illustration; UBT SQUAD / OpenAI imagegen; Original generated output — OpenAI terms; no CC license claimed",
+      "usageAllowed": false,
+      "authenticityNote": {
+        "kk": "Оқу AI-реконструкциясы. Нақты адамның түпнұсқа портреті емес. Бет-әлпеті мен киімі шартты. Production көрсетілімі үшін негізін қалаушының редакциялық мақұлдауы қажет.",
+        "ru": "Учебная AI-реконструкция. Не подлинный портрет человека. Лицо и одежда условны. Для показа в production требуется редакционное одобрение основателя."
+      },
+      "reviewStatus": "generated_reconstruction",
+      "localFilename": "/history-media/kerey-reconstruction-960.webp",
+      "citations": [
+        "foundation-context",
+        "kerey-reference"
+      ],
+      "review": {
+        "reviewer": "Codex file-page/source audit — not founder editorial approval",
+        "method": "source_audit",
+        "reviewedAt": "2026-10-09",
+        "rightsApproved": true,
+        "historicalApproved": false
+      },
+      "retrievedAt": "2026-10-09",
+      "draftPreviewAllowed": true,
+      "changes": "WebP resized from original synthetic image; founder editorial approval pending",
+      "role": {
+        "kk": "Алғашқы қазақ ханы",
+        "ru": "Первый казахский хан"
+      },
+      "renditions": [
+        {
+          "filename": "/history-media/kerey-reconstruction-480.webp",
+          "width": 480
+        },
+        {
+          "filename": "/history-media/kerey-reconstruction-960.webp",
+          "width": 960
+        }
+      ],
+      "dimensions": {
+        "width": 960,
+        "height": 1200
+      }
+    },
+    {
+      "id": "janibek-reconstruction",
+      "topicId": "khanate_foundation",
+      "assetType": "generated_reconstruction",
+      "depictionKind": "ai_reconstruction",
+      "title": {
+        "kk": "Жәнібек хан",
+        "ru": "Жанибек хан"
+      },
+      "sourceName": "UBT SQUAD / OpenAI imagegen",
+      "sourcePage": "https://openai.com/policies/terms-of-use/",
+      "creator": "UBT SQUAD — original synthetic educational illustration",
+      "dateOrPeriod": {
+        "kk": "XV ғасырды көркем түсіндіру · 2026 жылы жасалды",
+        "ru": "Художественная интерпретация XV века · создано в 2026"
+      },
+      "license": "Original generated output — OpenAI terms; no CC license claimed",
+      "licenseUrl": "https://openai.com/policies/terms-of-use/",
+      "attribution": "UBT SQUAD — original synthetic educational illustration; UBT SQUAD / OpenAI imagegen; Original generated output — OpenAI terms; no CC license claimed",
+      "usageAllowed": false,
+      "authenticityNote": {
+        "kk": "Оқу AI-реконструкциясы. Нақты адамның түпнұсқа портреті емес. Бет-әлпеті мен киімі шартты. Production көрсетілімі үшін негізін қалаушының редакциялық мақұлдауы қажет.",
+        "ru": "Учебная AI-реконструкция. Не подлинный портрет человека. Лицо и одежда условны. Для показа в production требуется редакционное одобрение основателя."
+      },
+      "reviewStatus": "generated_reconstruction",
+      "localFilename": "/history-media/janibek-reconstruction-960.webp",
+      "citations": [
+        "foundation-context",
+        "kerey-reference"
+      ],
+      "review": {
+        "reviewer": "Codex file-page/source audit — not founder editorial approval",
+        "method": "source_audit",
+        "reviewedAt": "2026-10-09",
+        "rightsApproved": true,
+        "historicalApproved": false
+      },
+      "retrievedAt": "2026-10-09",
+      "draftPreviewAllowed": true,
+      "changes": "WebP resized from original synthetic image; founder editorial approval pending",
+      "role": {
+        "kk": "Қазақ хандығының негізін қалаушылардың бірі",
+        "ru": "Один из основателей Казахского ханства"
+      },
+      "renditions": [
+        {
+          "filename": "/history-media/janibek-reconstruction-480.webp",
+          "width": 480
+        },
+        {
+          "filename": "/history-media/janibek-reconstruction-960.webp",
+          "width": 960
+        }
+      ],
+      "dimensions": {
+        "width": 960,
+        "height": 1200
+      }
+    }
+  ],
   "maps": [
     {
-      "id": "khanate-context",
+      "id": "foundation-context-map",
       "topicId": "khanate_foundation",
       "assetType": "historical_map",
       "depictionKind": "educational_diagram",
       "title": {
-        "kk": "Хандықтың қалыптасуы · байланыс сызбасы",
-        "ru": "Формирование ханства · схема связей"
+        "kk": "Батыс Жетісу · негізі қалану контексті",
+        "ru": "Западное Жетысу · контекст основания"
       },
       "sourceName": "UBT SQUAD",
-      "sourcePage": null,
-      "creator": "UBT SQUAD / Codex — original HTML/CSS diagram",
+      "sourcePage": "https://e-history.kz/en/amp/history-of-kazakhstan/show/9556",
+      "creator": "UBT SQUAD — original SVG educational cartography",
       "dateOrPeriod": {
-        "kk": "XV ғасыр · қалыптасу кезеңі",
-        "ru": "XV век · период формирования"
+        "kk": "XV ғасыр · негізі қалану контексті",
+        "ru": "XV век · контекст основания"
       },
       "license": "UBT SQUAD original artwork — in-project use",
-      "licenseUrl": null,
-      "attribution": "UBT SQUAD; original code artwork, not external museum media",
+      "licenseUrl": "https://github.com/azynx/ubt-squad",
+      "attribution": "UBT SQUAD — original SVG educational cartography; UBT SQUAD; UBT SQUAD original artwork — in-project use",
       "usageAllowed": true,
       "authenticityNote": {
-        "kk": "Дешті Қыпшақтан Батыс Жетісуға көшу бағыты ғана көрсетілген. Моғолстан — тарихи контекст. Масштаб, нақты маршрут және шекаралар көрсетілмеген.",
-        "ru": "Показано только направление переселения из Дешт-и-Кыпчака в Западное Жетысу. Могулистан — исторический контекст. Масштаб, точный маршрут и границы не показаны."
+        "kk": "Аймақтар, өзендер мен бағыттар шартты, масштабсыз көрсетілген. Мемлекет шекаралары, дәл координаттар немесе нақты маршрут көрсетілмейді.",
+        "ru": "Регионы, реки и направления показаны условно, без масштаба. Нет границ государств, точных координат или точного маршрута."
       },
       "reviewStatus": "verified_reusable",
-      "inlineKey": "khanate-context",
-      "citations": ["foundation-context"],
+      "localFilename": "/history-media/foundation-context.svg",
+      "citations": [
+        "foundation-context"
+      ],
       "review": {
-        "reviewer": "Codex source audit (not human historical editorial approval)",
+        "reviewer": "Codex file-page/source audit — not founder editorial approval",
         "method": "source_audit",
         "reviewedAt": "2026-10-09",
         "rightsApproved": true,
@@ -42,35 +217,155 @@
       "boundaries": "not_shown"
     },
     {
-      "id": "commons-khanate-16c",
+      "id": "khanate-overview",
       "topicId": "khanate_foundation",
       "assetType": "historical_map",
       "depictionKind": "reconstruction",
       "title": {
-        "kk": "Қазақ хандығы · XVI ғасырдың бірінші ширегі",
-        "ru": "Казахское ханство · первая четверть XVI века"
+        "kk": "Хандық дәуірінің авторлық шолу картасы",
+        "ru": "Авторская обзорная карта эпохи ханства"
       },
       "sourceName": "Wikimedia Commons",
-      "sourcePage": "https://commons.wikimedia.org/wiki/File:Map_of_the_Kazakh_Khanate.png",
-      "creator": "naturalearthdata.com (base per file page); historical overlay creator not explicitly established",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Map_of_Kazakh_khanate_(kk-cyrillic).png",
+      "creator": "Dimash Kenesbek",
       "dateOrPeriod": {
-        "kk": "XVI ғасырдың бірінші ширегі; файл күні: 23.03.2023",
-        "ru": "Первая четверть XVI века; дата файла: 23.03.2023"
+        "kk": "2 наурыз 2025 · бейнеленген нақты жыл анықталмаған",
+        "ru": "2 марта 2025 · точный изображённый год не установлен"
       },
-      "license": "CC BY-SA 4.0 (whole file); public-domain base separately credited",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "attribution": "Map of the Kazakh Khanate; source/creator as stated on Commons; CC BY-SA 4.0. Overlay attribution needs review.",
-      "usageAllowed": false,
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Dimash Kenesbek; Wikimedia Commons; CC BY 4.0",
+      "usageAllowed": true,
       "authenticityNote": {
-        "kk": "1465–1466 жылғы карта емес. Авторлық атрибуция мен ғылыми негізін қосымша тексеру қажет. Тек metadata, сурет көрсетілмейді.",
-        "ru": "Не карта 1465–1466 годов. Авторская атрибуция и научная основа требуют дополнительной проверки. Только metadata, изображение не показывается."
+        "kk": "Авторлық шолу, нақты 1465–1466 шекаралары емес. Картада қазіргі Қазақстан шекаралары және жүздердің шартты шекаралары да бар. Қалыптасу картасымен шатастырма.",
+        "ru": "Авторский обзор, не точные границы 1465–1466 годов. Содержит современные границы Казахстана и условные границы жузов. Не путать с картой контекста основания."
       },
-      "reviewStatus": "needs_rights_review",
-      "citations": ["foundation-context"],
-      "retrievedAt": "2026-10-09"
+      "reviewStatus": "verified_reusable",
+      "localFilename": "/history-media/khanate-overview-1800.webp",
+      "citations": [
+        "foundation-context"
+      ],
+      "review": {
+        "reviewer": "Codex file-page/source audit — not founder editorial approval",
+        "method": "source_audit",
+        "reviewedAt": "2026-10-09",
+        "rightsApproved": true,
+        "historicalApproved": true
+      },
+      "retrievedAt": "2026-10-09",
+      "mapCategory": "modern_educational",
+      "boundaries": "source_defined",
+      "changes": "Resized to 1800px, PNG converted to WebP; complete map retained without crop"
     }
   ],
-  "artifacts": [],
+  "artifacts": [
+    {
+      "id": "chu-river",
+      "topicId": "khanate_foundation",
+      "assetType": "real_photo",
+      "depictionKind": "modern_photo",
+      "title": {
+        "kk": "Шу аңғары · қазіргі көрініс",
+        "ru": "Долина Чу · современный вид"
+      },
+      "sourceName": "Wikimedia Commons",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:E8119-Chu-River.jpg",
+      "creator": "Vmenkov",
+      "dateOrPeriod": {
+        "kk": "14 қыркүйек 2007",
+        "ru": "14 сентября 2007"
+      },
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "Vmenkov; Wikimedia Commons; CC BY-SA 3.0",
+      "usageAllowed": true,
+      "authenticityNote": {
+        "kk": "Қырғызстаннан Қордай ауданына қарай түсірілген қазіргі фото. XV ғасырдағы қоныс аударудың немесе хандықтың шекарасының дәлелі емес.",
+        "ru": "Современный вид из Кыргызстана в сторону Кордайского района. Не документирует переселение XV века или границы ханства."
+      },
+      "reviewStatus": "verified_reusable",
+      "localFilename": "/history-media/chu-river-1280.webp",
+      "citations": [
+        "foundation-context"
+      ],
+      "review": {
+        "reviewer": "Codex file-page/source audit — not founder editorial approval",
+        "method": "source_audit",
+        "reviewedAt": "2026-10-09",
+        "rightsApproved": true,
+        "historicalApproved": true
+      },
+      "retrievedAt": "2026-10-09",
+      "changes": "Resized and converted to WebP; displayed crops are visual framing only; adaptation distributed under CC BY-SA 3.0",
+      "renditions": [
+        {
+          "filename": "/history-media/chu-river-640.webp",
+          "width": 640
+        },
+        {
+          "filename": "/history-media/chu-river-1280.webp",
+          "width": 1280
+        }
+      ],
+      "dimensions": {
+        "width": 1280,
+        "height": 856
+      }
+    },
+    {
+      "id": "talas-river",
+      "topicId": "khanate_foundation",
+      "assetType": "real_photo",
+      "depictionKind": "modern_photo",
+      "title": {
+        "kk": "Талас · Тараз маңындағы өзен",
+        "ru": "Талас · река около Тараза"
+      },
+      "sourceName": "Wikimedia Commons",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:TALAS_RIVER.JPG",
+      "creator": "Thermokarst",
+      "dateOrPeriod": {
+        "kk": "2010 · EXIF: 4 сәуір; жүктелді 14 желтоқсан",
+        "ru": "2010 · EXIF: 4 апреля; загружено 14 декабря"
+      },
+      "license": "Public Domain (author dedication)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:TALAS_RIVER.JPG",
+      "attribution": "Thermokarst; Wikimedia Commons; Public Domain (author dedication)",
+      "usageAllowed": true,
+      "authenticityNote": {
+        "kk": "Қазіргі фото; негізі қаланған кезеңнің фотосы емес. Өзендер өңірді түсінуге көмектеседі, нақты көшу маршрутын белгілемейді.",
+        "ru": "Современная фотография, не снимок эпохи основания. Помогает представить местность, не устанавливает точный маршрут переселения."
+      },
+      "reviewStatus": "verified_reusable",
+      "localFilename": "/history-media/talas-river-1280.webp",
+      "citations": [
+        "foundation-context"
+      ],
+      "review": {
+        "reviewer": "Codex file-page/source audit — not founder editorial approval",
+        "method": "source_audit",
+        "reviewedAt": "2026-10-09",
+        "rightsApproved": true,
+        "historicalApproved": true
+      },
+      "retrievedAt": "2026-10-09",
+      "changes": "Resized and converted to WebP",
+      "renditions": [
+        {
+          "filename": "/history-media/talas-river-640.webp",
+          "width": 640
+        },
+        {
+          "filename": "/history-media/talas-river-1280.webp",
+          "width": 1280
+        }
+      ],
+      "dimensions": {
+        "width": 1280,
+        "height": 960
+      }
+    }
+  ],
   "documents": [],
   "citations": [
     {
@@ -102,21 +397,207 @@
       },
       "mediaReuse": "reference_only",
       "retrievedAt": "2026-10-09"
-    },
-    {
-      "id": "museum-collections",
-      "title": {
-        "kk": "Ұлттық музей қорлары",
-        "ru": "Фонды Национального музея"
-      },
-      "sourceName": "nmrk.kz",
-      "sourcePage": "https://nmrk.kz/en/structure/funds/",
-      "scope": {
-        "kk": "Қорлар каталогы ғана. Нақты XV–XVI ғасыр заттары және сурет құқықтары әлі тексерілмеген.",
-        "ru": "Только каталог фондов. Конкретные предметы XV–XVI веков и права на изображения ещё не проверены."
-      },
-      "mediaReuse": "reference_only",
-      "retrievedAt": "2026-10-09"
     }
-  ]
+  ],
+  "presentation": {
+    "title": {
+      "kk": "Қазақ хандығының құрылуы",
+      "ru": "Образование Казахского ханства"
+    },
+    "subtitle": {
+      "kk": "Керей мен Жәнібек",
+      "ru": "Керей и Жанибек"
+    },
+    "period": "1465–1466",
+    "intro": {
+      "kk": "Жаңа мемлекеттің бастауы. Билік үшін күрес, қоныс аудару және Батыс Жетісудағы жаңа саяси бірлестік.",
+      "ru": "Начало нового государства. Борьба за власть, переселение и новое политическое объединение в Западном Жетысу."
+    },
+    "mapAssetId": "foundation-context-map",
+    "overviewAssetId": "khanate-overview",
+    "eventFlow": [
+      {
+        "kk": "Әбілқайыр хандығындағы саяси қысым",
+        "ru": "Политическое давление в ханстве Абулхаира"
+      },
+      {
+        "kk": "Керей мен Жәнібектің бөлінуі",
+        "ru": "Отделение Керея и Жанибека"
+      },
+      {
+        "kk": "Моғолстан · Батыс Жетісу",
+        "ru": "Могулистан · Западное Жетысу"
+      },
+      {
+        "kk": "Қазақ хандығының қалыптасуы",
+        "ru": "Формирование Казахского ханства"
+      }
+    ],
+    "timeline": [
+      {
+        "date": {
+          "kk": "1450–1460-жылдар",
+          "ru": "1450–1460-е"
+        },
+        "title": {
+          "kk": "Бөліну алғышарттары",
+          "ru": "Предпосылки отделения"
+        },
+        "detail": {
+          "kk": "Саяси күрес дербес билікке ұмтылысты күшейтті.",
+          "ru": "Политическая борьба усилила стремление к самостоятельной власти."
+        }
+      },
+      {
+        "date": {
+          "kk": "XV ғасырдың ортасы",
+          "ru": "Середина XV века"
+        },
+        "title": {
+          "kk": "Батыс Жетісуға көшу",
+          "ru": "Переселение в Западное Жетысу"
+        },
+        "detail": {
+          "kk": "Керей мен Жәнібек бастаған топтар Моғолстанға өтті.",
+          "ru": "Группы во главе с Кереем и Жанибеком перешли в Могулистан."
+        }
+      },
+      {
+        "date": {
+          "kk": "1465–1466",
+          "ru": "1465–1466"
+        },
+        "title": {
+          "kk": "Қазақ хандығы құрылды",
+          "ru": "Образовалось Казахское ханство"
+        },
+        "detail": {
+          "kk": "Қалыптасу дәстүрлі түрде осы жылдармен байланыстырылады. Керей — алғашқы хан.",
+          "ru": "Формирование традиционно связывают с этими годами. Керей — первый хан."
+        }
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "zhetysu",
+        "x": 69,
+        "y": 44,
+        "label": {
+          "kk": "Батыс Жетісу",
+          "ru": "Западное Жетысу"
+        },
+        "detail": {
+          "kk": "Қалыптасудың бастапқы өңірі. Белгі шартты, шекара емес.",
+          "ru": "Первоначальный регион формирования. Метка условная, не граница."
+        }
+      },
+      {
+        "id": "chu",
+        "x": 61,
+        "y": 64,
+        "label": {
+          "kk": "Шу",
+          "ru": "Чу"
+        },
+        "detail": {
+          "kk": "Шу аңғары бастапқы қоныстану контекстімен байланысты.",
+          "ru": "Долина Чу связана с первоначальным расселением."
+        }
+      },
+      {
+        "id": "talas",
+        "x": 45,
+        "y": 71,
+        "label": {
+          "kk": "Талас",
+          "ru": "Талас"
+        },
+        "detail": {
+          "kk": "Талас аңғары Батыс Жетісудың тарихи контекстіне кіреді.",
+          "ru": "Долина Таласа входит в исторический контекст Западного Жетысу."
+        }
+      },
+      {
+        "id": "moghulistan",
+        "x": 83,
+        "y": 70,
+        "label": {
+          "kk": "Моғолстан",
+          "ru": "Могулистан"
+        },
+        "detail": {
+          "kk": "Батыс Жетісу сол кезеңдегі Моғолстанмен байланысты. Белгі астана немесе шекара емес.",
+          "ru": "Западное Жетысу связано с Могулистаном той эпохи. Метка не обозначает столицу или границу."
+        }
+      }
+    ],
+    "learnBlocks": [
+      {
+        "kind": "history_hero",
+        "title": {
+          "kk": "Жаңа мемлекеттің бастауы",
+          "ru": "Начало нового государства"
+        },
+        "body": {
+          "kk": "1465–1466. Керей мен Жәнібек. Батыс Жетісу. Алдымен осы үш байланысты көрініспен байланыстыр.",
+          "ru": "1465–1466. Керей и Жанибек. Западное Жетысу. Свяжи эти три опоры с увиденной сценой."
+        }
+      },
+      {
+        "kind": "history_figure",
+        "title": {
+          "kk": "Екі тұлға, ортақ бастау",
+          "ru": "Две личности, общее начало"
+        },
+        "body": {
+          "kk": "Керей — алғашқы қазақ ханы. Жәнібек — хандықтың негізін қалаушылардың бірі. Бейнелер оқу реконструкциялары.",
+          "ru": "Керей — первый казахский хан. Жанибек — один из основателей ханства. Изображения являются учебными реконструкциями."
+        }
+      },
+      {
+        "kind": "history_map",
+        "title": {
+          "kk": "Кеңістікті түсін",
+          "ru": "Пойми пространство"
+        },
+        "body": {
+          "kk": "Картадағы белгілерді аш: Шу, Талас және Батыс Жетісу бір тарихи контекстке қалай бірігеді?",
+          "ru": "Открой метки: как Чу, Талас и Западное Жетысу объединяются в один исторический контекст?"
+        }
+      },
+      {
+        "kind": "history_timeline",
+        "title": {
+          "kk": "Оқиғалардың байланысы",
+          "ru": "Связь событий"
+        },
+        "body": {
+          "kk": "Алғышарт → көшу → қалыптасу. 1465–1466 — жаттайтын сан ғана емес, үдерістің тарихи тірегі.",
+          "ru": "Предпосылки → переселение → формирование. 1465–1466 — историческая опора процесса, а не только число для запоминания."
+        }
+      },
+      {
+        "kind": "history_artifact",
+        "title": {
+          "kk": "Мекенді көзбен көр",
+          "ru": "Увидь местность"
+        },
+        "body": {
+          "kk": "Бұл қазіргі өзен фотолары. Оларды XV ғасыр оқиғасының фотосымен шатастырмай, өңірді елестетуге пайдалан.",
+          "ru": "Это современные фотографии рек. Используй их, чтобы представить регион, не путай со снимками событий XV века."
+        }
+      },
+      {
+        "kind": "history_event_flow",
+        "title": {
+          "kk": "Есте сақта",
+          "ru": "Сохрани в памяти"
+        },
+        "body": {
+          "kk": "1465–1466 · Керей · Жәнібек · Батыс Жетісу. Келесі әрекетте осы байланыстарды сұрақтар арқылы тексер.",
+          "ru": "1465–1466 · Керей · Жанибек · Западное Жетысу. В следующем действии проверь эти связи вопросами."
+        }
+      }
+    ]
+  }
 }

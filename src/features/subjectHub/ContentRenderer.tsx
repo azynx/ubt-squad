@@ -1,4 +1,4 @@
-import { HistoryTopicSources } from "../historySources/HistorySources";
+import { HistoryLearningBlock } from "../historySources/HistoryTopicVisualIntro";
 import { useState } from "react";
 import type { HubLanguage, LearningUnit, UnitContent } from "./types";
 import { tr } from "./copy";
@@ -207,10 +207,10 @@ export function ContentRenderer(props: {
   return Renderer ? (
     <>
       <Renderer {...props} />
-      {props.unit.subjectId.includes("history") &&
-        (props.unit.action === "learn" || props.showEvidence) && (
-          <HistoryTopicSources
-            topicId={props.unit.evidenceTopicId ?? props.unit.officialTopicId}
+      {props.unit.subjectId === "history" &&
+        props.unit.content.historyVisual && (
+          <HistoryLearningBlock
+            config={props.unit.content.historyVisual}
             language={props.language}
           />
         )}
