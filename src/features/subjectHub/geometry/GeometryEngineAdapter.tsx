@@ -11,4 +11,3 @@ export function GeometryEngineAdapter({diagram}:{diagram:GeometryDiagram}) {
     <Vertex at={map(points[0])} label="A"/><Vertex at={map(points[1])} label="B"/>
   </GeometryCanvas>;
 }
-

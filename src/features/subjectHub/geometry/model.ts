@@ -78,4 +78,3 @@ export function projectVectorPair(from:readonly number[],to:readonly number[]):[
   const axes = Math.abs(to[0]-from[0])+Math.abs(to[1]-from[1])>1e-8?[0,1]:[0,2];
   return [[from[axes[0]],from[axes[1]]],[to[axes[0]],to[axes[1]]]];
 }
-

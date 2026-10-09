@@ -34,4 +34,3 @@ export function GeometryVisual({diagram,language,allowExplore=false}:{
     {allowExplore&&controls.length>0&&<div className="sh-geometry-controls">{controls.map(c=><button type="button" key={c.id} aria-pressed={selected===c.id} onClick={()=>setSelected(selected===c.id?null:c.id)}>{c.label}</button>)}</div>}
   </figure>;
 }
-
