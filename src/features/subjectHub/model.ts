@@ -147,6 +147,12 @@ export function subjectHubModel(
         units: usableUnits.filter(
           (u) => u.skillId === skill.skillId && u.officialTopicId === topic.id,
         ),
+        // Exact skill ownership only; broad topic history cannot become split-skill progress.
+        events: ownEvents.filter(
+          (e) =>
+            e.skillIds?.includes(skill.skillId) &&
+            e.metadata?.officialTopicId === topic.id,
+        ),
         twin:
           skill.mappingReview === "reviewed" &&
           skill.officialTopicIds.length === 1

@@ -1427,6 +1427,52 @@ body:has(.sh-page.is-focus) .squad-study-widget {
 .sh-action { background: #e0d5f4; border-radius: 14px; padding: 16px 12px; border: 0; }
 .sh-action.is-available { border: 0; background: #dbc7fb; }
 .sh-action.is-available:hover { background: #cbb0f5; }
+.sh-math-build { margin: 24px 0; padding: 24px; border-radius: 20px; background: #e1d7f3; }
+.sh-math-build h2 { font-size: 1.2rem; margin: 8px 0 20px; max-width: 620px; }
+.sh-math-build dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.sh-math-build dl > div { padding: 16px; border-radius: 12px; background: #f5f1ff; }
+.sh-math-build dd { margin: 0 0 8px; font-size: 1.8rem; font-weight: 800; color: #554080; }
+.sh-math-build dt, .sh-math-build p { font-size: .78rem; line-height: 1.6; }
+.sh-math-build p { margin: 18px 0 0; max-width: 860px; }
+.sh-math-topic-card { border-bottom: 1px solid #d5c9e9; }
+.sh-math-topic-toggle { width: 100%; text-align: left; }
+.sh-math-topic-toggle > svg { transition: transform .2s; }
+.sh-math-topic-toggle > svg.is-open { transform: rotate(180deg); }
+.sh-math-topic-toggle .sh-kicker { font-size: .6rem; color: #67527d; }
+.sh-math-topic-skills { padding: 0 20px 20px; background: #ece6f7; }
+.sh-math-topic-skills[hidden] { display: none; }
+.sh-math-topic-intro { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 0; }
+.sh-math-topic-intro p { font-size: .8rem; margin: 0; }
+.sh-math-skill { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; width: 100%; min-height: 68px; padding: 16px; margin: 8px 0; text-align: left; color: #302640; background: #faf7ff; border: 1px solid #d8cbe8; border-radius: 14px; }
+.sh-math-skill:hover, .sh-math-skill.is-active { background: #e2d3f8; border-color: #8065aa; }
+.sh-math-skill-number { font-size: .78rem; padding-top: 2px; color: #67527d; }
+.sh-math-skill-body { display: grid; gap: 7px; min-width: 0; }
+.sh-math-skill-body strong { font-size: .94rem; line-height: 1.4; overflow-wrap: anywhere; }
+.sh-math-skill-meta, .sh-math-action-tags { display: flex; gap: 6px 12px; flex-wrap: wrap; font-size: .72rem; }
+.sh-math-visual-label, .sh-math-evidence { font-size: .7rem; line-height: 1.6; color: #61506d; }
+.sh-math-action-tags > span { padding: 3px 6px; background: #d4ecdf; border-radius: 4px; }
+.sh-math-skill-open { display: flex; align-items: center; gap: 6px; font-size: .72rem; color: #655082; }
+.sh-math-compatibility { margin-top: 16px; padding: 14px; border-radius: 12px; background: #f4dfbf; font-size: .76rem; line-height: 1.6; }
+.sh-math-compatibility p { margin: 0 0 8px; }
+.sh-math-compatibility .sh-text-button { text-align: left; overflow-wrap: anywhere; }
+.sh-math-compatibility summary { min-height: 44px; cursor: pointer; }
+.sh-math-workspace-skills .sh-math-skill { grid-template-columns: 20px minmax(0, 1fr); padding: 12px; gap: 8px; }
+.sh-math-workspace-skills .sh-math-skill-open { display: none; }
+.sh-math-selected { padding: 20px; background: #f4dfbf; border-radius: 18px; margin-bottom: 20px; }
+.sh-math-selected h3 { margin: 10px 0; }
+.sh-math-selected p { margin: 0; font-size: .8rem; line-height: 1.6; }
+@media (max-width: 767px) {
+  .sh-math-build { padding: 18px; }
+  .sh-math-build dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sh-math-build dl > div { padding: 12px; }
+  .sh-math-topic-skills { padding: 0 12px 12px; }
+  .sh-math-topic-intro { display: block; }
+  .sh-math-topic-intro .sh-text-button { margin-top: 8px; }
+  .sh-math-skill { grid-template-columns: 22px minmax(0, 1fr); padding: 14px 10px; gap: 8px; }
+  .sh-math-skill-open { grid-column: 2; }
+  .sh-math-workspace-skills { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .sh-math-topic-toggle > svg { transition: none; } }
 .sh-recipe { background: #f4dfbf; padding: 24px; border-radius: 20px; border: 0; }
 .sh-page.is-focus { background: #edeaf8; border-top: 5px solid #ad91ed; }
 .sh-session-top { padding: 12px 16px; background: #ded3f4; border-radius: 14px; }

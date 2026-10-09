@@ -3,8 +3,32 @@ import { build } from "esbuild";
 import express from "express";
 import { mkdirSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import {
+  MATH_SKILL_DEFINITIONS,
+  mathSkillId,
+} from "../src/curriculum/mathCourse";
 import { activeSpecification } from "../src/curriculum/catalog";
 import { SEED_LEARNING_UNITS } from "../src/features/subjectHub/seedContent";
+
+// Mathematics has two distinct entry points: granular lessons and retained old content.
+async function openMathTopic(
+  page: any,
+  code: string,
+  existing = false,
+  touch = false,
+) {
+  const toggle = page.locator(`[data-topic="math@2026/topic/${code}"]`);
+  if ((await toggle.getAttribute("aria-expanded")) !== "true") {
+    if (touch) await toggle.tap();
+    else await toggle.click();
+  }
+  const target = page
+    .locator(`#math-skills-${code}`)
+    .locator(existing ? "[data-math-existing]" : "[data-math-workspace]")
+    .first();
+  if (touch) await target.tap();
+  else await target.click();
+}
 
 // Actual Dashboard entry, route hook, HubMain, workspace, renderer, player and
 // evidence builder. Auth/Firestore transport is isolated; no production writes.
@@ -132,6 +156,7 @@ else {
       })
       .waitFor();
     assert.equal(await page.locator("[data-topic]").count(), 18);
+    assert.equal(await page.locator("[data-math-skill]").count(), 145);
     assert.equal(
       await page
         .getByText("Жарияланған жаңа материалдар әзірше жоқ.", { exact: true })
@@ -151,6 +176,102 @@ else {
         .count(),
       0,
     );
+    const mathOutput = "docs/math-course/hub-screenshots";
+    mkdirSync(mathOutput, { recursive: true });
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 950 });
+      await page.goto("http://127.0.0.1:4202/learn/math");
+      await page
+        .getByText("Жарияланған жаңа материалдар әзірше жоқ.", { exact: true })
+        .waitFor();
+      await page.screenshot({
+        path: mathOutput + `/math-${width}.png`,
+        fullPage: true,
+      });
+      assert.equal(await page.locator("[data-math-skill]").count(), 145);
+      await page.locator('[data-topic="math@2026/topic/01"]').click();
+      const firstPanel = page.locator("#math-skills-01");
+      const firstSkills = MATH_SKILL_DEFINITIONS.filter(
+        (d) => d.topic === "01",
+      );
+      assert.equal(
+        await firstPanel.locator("[data-math-skill]:visible").count(),
+        firstSkills.length,
+      );
+      assert.ok((await firstPanel.innerText()).includes("0/10"));
+      await firstPanel
+        .locator('[data-math-skill="' + mathSkillId(firstSkills[0].id) + '"]')
+        .click();
+      await page.locator(".sh-math-selected h3").waitFor();
+      assert.equal(
+        await page.locator(".sh-math-selected h3").innerText(),
+        firstSkills[0].name.kk,
+      );
+      assert.equal(
+        await page.locator("[data-action]:enabled").count(),
+        0,
+        "coarse published seed must not be attributed to a new skill",
+      );
+      assert.equal(
+        await page
+          .locator(".sh-math-workspace-skills [data-math-skill]")
+          .count(),
+        firstSkills.length,
+      );
+      await page
+        .locator('[data-math-skill="' + mathSkillId(firstSkills[1].id) + '"]')
+        .click();
+      assert.equal(
+        await page.locator(".sh-math-selected h3").innerText(),
+        firstSkills[1].name.kk,
+      );
+      assert.equal(await page.locator("[data-action]:enabled").count(), 0);
+      await page
+        .getByRole("button", { name: "Пән картасына", exact: true })
+        .click();
+      await page
+        .locator('[data-topic="math@2026/topic/01"]')
+        .scrollIntoViewIfNeeded();
+      await page
+        .locator(".sh-math-topic-card")
+        .first()
+        .screenshot({ path: mathOutput + `/first-topic-${width}.png` });
+      const geometrySection = page.locator(
+        '[data-section="math@2026/section/08"]',
+      );
+      await geometrySection.locator(".sh-section-heading").click();
+      for (const code of ["14", "15"])
+        await page
+          .locator('[data-topic="math@2026/topic/' + code + '"]')
+          .click();
+      assert.equal(
+        await geometrySection.locator("[data-math-skill]:visible").count(),
+        30,
+      );
+      await geometrySection.screenshot({
+        path: mathOutput + `/geometry-${width}.png`,
+      });
+      assert.equal(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        true,
+      );
+    }
+    await page.setViewportSize({ width: 1440, height: 950 });
+    await page.goto("http://127.0.0.1:4202/learn/math");
+    await page.getByRole("button", { name: "RU", exact: true }).click();
+    await page.locator('[data-topic="math@2026/topic/01"]').click();
+    assert.equal(
+      await page
+        .locator(
+          '[data-math-skill="' +
+            mathSkillId(MATH_SKILL_DEFINITIONS[0].id) +
+            '"] strong',
+        )
+        .innerText(),
+      MATH_SKILL_DEFINITIONS[0].name.ru,
+    );
     for (const width of [1440, 1024, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 950 });
       await page.goto("http://127.0.0.1:4202/learn/math");
@@ -168,6 +289,7 @@ else {
       );
       assert.equal(await page.locator("[data-section]").count(), 10);
       assert.equal(await page.locator("[data-topic]").count(), 18);
+      assert.equal(await page.locator("[data-math-skill]").count(), 145);
       assert.equal(
         await page
           .getByText("Диагностика әлі қолжетімсіз", { exact: true })
@@ -191,7 +313,11 @@ else {
                 ),
             )
             .map((c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]);
-          return (Math.max(...luminances) + 0.05) / (Math.min(...luminances) + 0.05) >= 4.5;
+          return (
+            (Math.max(...luminances) + 0.05) /
+              (Math.min(...luminances) + 0.05) >=
+            4.5
+          );
         }),
         "small muted text must retain readable contrast",
       );
@@ -208,7 +334,7 @@ else {
         path: output + `/home-viewport-${width}.png`,
         fullPage: false,
       });
-      await page.locator('[data-topic="math@2026/topic/01"]').click();
+      await openMathTopic(page, "01", true);
       assert.equal(
         await page.locator("[data-recipe]").getAttribute("data-recipe"),
         "mathematics",
@@ -335,10 +461,10 @@ else {
         .getByRole("button", { name: "Жалғастыру", exact: false })
         .first()
         .waitFor();
-      await page.locator('[data-topic="math@2026/topic/02"]').click();
+      await openMathTopic(page, "02");
       assert.equal(await page.locator("[data-action]:enabled").count(), 0);
       await page
-        .getByText("Бұл тақырыпқа оқу материалы дайындалып жатыр.", {
+        .getByText("Бұл дағдының контенті дайындалуда.", {
           exact: true,
         })
         .waitFor();
@@ -427,7 +553,7 @@ else {
     for (const action of ["transfer", "recall", "challenge"] as const) {
       await page.setViewportSize({ width: 390, height: 950 });
       await page.goto("http://127.0.0.1:4202/learn/math");
-      await page.locator('[data-topic="math@2026/topic/01"]').click();
+      await openMathTopic(page, "01", true);
       await page.locator(`[data-action="${action}"]`).click();
       const units = SEED_LEARNING_UNITS.filter(
         (u) =>
@@ -512,9 +638,11 @@ else {
     await page.goto("http://127.0.0.1:4202/learn/math?feed=error");
     await page.getByRole("alert").waitFor();
     assert.equal(await page.locator("[data-topic]").count(), 18);
+    assert.equal(await page.locator("[data-math-skill]").count(), 145);
     await page.goto("http://127.0.0.1:4202/learn/math?feed=pending");
     await page.locator("h1").waitFor();
     assert.equal(await page.locator("[data-topic]").count(), 18);
+    assert.equal(await page.locator("[data-math-skill]").count(), 145);
     await page.goto("http://127.0.0.1:4202/learn/math_literacy?proven=1");
     await page.locator('[data-skill-state="proven"]').waitFor();
     await page.locator('[data-topic="math_literacy@2026/topic/01"]').click();
@@ -542,11 +670,11 @@ else {
     assert.ok((await page.locator("[data-action]:enabled").count()) > 0);
     assert.equal(await page.locator('[data-state="proven"]').count(), 0);
     await page.goto("http://127.0.0.1:4202/learn/math?guest=1");
-    await page.locator('[data-topic="math@2026/topic/01"]').click();
+    await openMathTopic(page, "01", true);
     assert.equal(await page.locator("[data-action]:enabled").count(), 0);
     assert.equal(await page.evaluate(() => (window as any).hubReads || 0), 0);
     await page.goto("http://127.0.0.1:4202/learn/math");
-    await page.locator('[data-topic="math@2026/topic/01"]').click();
+    await openMathTopic(page, "01", true);
     await page.locator('[data-action="apply"]').click();
     await page.evaluate(() => (window as any).switchHubUser("other"));
     await page.locator("[data-topic]").first().waitFor();
@@ -569,7 +697,7 @@ else {
     });
     const touch = await touchContext.newPage();
     await touch.goto("http://127.0.0.1:4202/learn/math");
-    await touch.locator('[data-topic="math@2026/topic/01"]').tap();
+    await openMathTopic(touch, "01", true, true);
     await touch.locator('[data-action="learn"]').tap();
     await touch.getByRole("slider").waitFor();
     await touchContext.close();

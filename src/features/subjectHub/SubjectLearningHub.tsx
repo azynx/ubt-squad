@@ -28,6 +28,14 @@ import type {
   LearningUnit,
 } from "./types";
 import "./subjectHub.css";
+import {
+  MathTopicCard,
+  MathSkillRow,
+  MathCourseBuildStatus,
+  mathTopicSkills,
+  mathCompatibilitySkills,
+  type PublishedContentStatus,
+} from "./MathCoursePresentation";
 
 const actions: LearningAction[] = [
   "learn",
@@ -43,16 +51,27 @@ function TopicWorkspace({
   language,
   onBack,
   onStart,
+  initialSkillId,
+  contentStatus,
 }: {
   topic: HubTopic;
   model: SubjectHubModel;
   language: HubLanguage;
   onBack: () => void;
   onStart: (units: LearningUnit[]) => void;
+  initialSkillId?: string;
+  contentStatus?: PublishedContentStatus;
 }) {
+  const isMath = model.subject.id === "math";
+  const courseSkills = isMath ? mathTopicSkills(topic) : topic.skills;
+  const compatibility = isMath ? mathCompatibilitySkills(topic) : [];
   const [skillId, setSkillId] = useState(
-    topic.skills.find((s) => s.units.some((u) => u.status === "published"))
-      ?.skill.skillId ?? topic.skills[0]?.skill.skillId,
+    initialSkillId ??
+      (isMath
+        ? courseSkills[0]?.skill.skillId
+        : (topic.skills.find((s) =>
+            s.units.some((u) => u.status === "published"),
+          )?.skill.skillId ?? topic.skills[0]?.skill.skillId)),
   );
   const selected = topic.skills.find((s) => s.skill.skillId === skillId);
   const section = model.spec.sections.find(
@@ -99,9 +118,11 @@ function TopicWorkspace({
             "Один навык. Разные действия. Настоящие доказательства.",
           )}
         </p>
-        <span className="sh-topic-availability">
-          {availabilityLabels[topic.availability][language]}
-        </span>
+        {!isMath && (
+          <span className="sh-topic-availability">
+            {availabilityLabels[topic.availability][language]}
+          </span>
+        )}
       </div>
       {topic.topic.sourceReview === "unresolved" && (
         <p role="status" className="sh-alert">
@@ -119,22 +140,78 @@ function TopicWorkspace({
         <aside className="sh-skill-list">
           <span className="sh-kicker">SQUAD SKILLS</span>
           <h3>{tr(language, "Нені жаттықтырамыз", "Что тренируем")}</h3>
-          {topic.skills.map((s) => (
-            <button
-              key={s.skill.skillId}
-              className={`sh-skill-button ${skillId === s.skill.skillId ? "is-active" : ""}`}
-              aria-pressed={skillId === s.skill.skillId}
-              onClick={() => setSkillId(s.skill.skillId)}
-            >
-              <span>{s.skill.name[language]}</span>
-              <small>
-                {s.units.filter((u) => u.status === "published").length}{" "}
-                {tr(language, "материал", "материалов")}
-              </small>
-            </button>
-          ))}
+          {isMath ? (
+            <div className="sh-math-workspace-skills">
+              {courseSkills.map((s, i) => (
+                <MathSkillRow
+                  key={s.skill.skillId}
+                  skill={s}
+                  index={i}
+                  language={language}
+                  selected={skillId === s.skill.skillId}
+                  onOpen={() => setSkillId(s.skill.skillId)}
+                  contentStatus={contentStatus}
+                />
+              ))}
+              {compatibility.length > 0 && (
+                <details
+                  className="sh-math-compatibility"
+                  open={compatibility.some((s) => s.skill.skillId === skillId)}
+                >
+                  <summary>
+                    {tr(language, "Бұрынғы материалдар", "Прежние материалы")}
+                  </summary>
+                  {compatibility.map((s) => (
+                    <button
+                      className="sh-skill-button"
+                      key={s.skill.skillId}
+                      data-math-existing={s.skill.skillId}
+                      aria-pressed={skillId === s.skill.skillId}
+                      onClick={() => setSkillId(s.skill.skillId)}
+                    >
+                      {s.skill.name[language]}{" "}
+                      <small>
+                        {s.units.filter((u) => u.status === "published").length}{" "}
+                        {tr(language, "материал", "материалов")}
+                      </small>
+                    </button>
+                  ))}
+                </details>
+              )}
+            </div>
+          ) : (
+            topic.skills.map((s) => (
+              <button
+                key={s.skill.skillId}
+                className={`sh-skill-button ${skillId === s.skill.skillId ? "is-active" : ""}`}
+                aria-pressed={skillId === s.skill.skillId}
+                onClick={() => setSkillId(s.skill.skillId)}
+              >
+                <span>{s.skill.name[language]}</span>
+                <small>
+                  {s.units.filter((u) => u.status === "published").length}{" "}
+                  {tr(language, "материал", "материалов")}
+                </small>
+              </button>
+            ))
+          )}
         </aside>
         <div className="sh-workspace-main">
+          {isMath && selected && (
+            <div className="sh-math-selected">
+              <span className="sh-kicker">
+                SQUAD / {tr(language, "ОҚУ ДАҒДЫСЫ", "УЧЕБНЫЙ НАВЫК")}
+              </span>
+              <h3>{selected.skill.name[language]}</h3>
+              <p>
+                {tr(
+                  language,
+                  "Төмендегі әрекеттер тек таңдалған дағдыға тиесілі.",
+                  "Действия ниже относятся только к выбранному навыку.",
+                )}
+              </p>
+            </div>
+          )}
           {selected && <ProofPassport skill={selected} language={language} />}
           <section className="sh-learning-track">
             <span className="sh-kicker">LEARNING TRACK</span>
@@ -199,11 +276,17 @@ function TopicWorkspace({
                         "Бұл пәннің материалдары әзірше жүктелмеді.",
                         "Материалы этого предмета пока не загружены.",
                       )
-                    : tr(
-                        language,
-                        "Бұл тақырыпқа оқу материалы дайындалып жатыр.",
-                        "Учебный материал для этой темы готовится.",
-                      )}
+                    : isMath
+                      ? tr(
+                          language,
+                          "Бұл дағдының контенті дайындалуда.",
+                          "Контент для этого навыка готовится.",
+                        )
+                      : tr(
+                          language,
+                          "Бұл тақырыпқа оқу материалы дайындалып жатыр.",
+                          "Учебный материал для этой темы готовится.",
+                        )}
                 </p>
               </div>
             )}
@@ -236,11 +319,15 @@ function TopicWorkspace({
             </ol>
           </section>
           <p className="sh-muted sh-small">
-            {topic.events.length}{" "}
+            {isMath ? (selected?.events.length ?? 0) : topic.events.length}{" "}
             {tr(
               language,
-              "нақты оқу әрекеті осы тақырыппен байланысты. Материалды ашу меңгеруді дәлелдемейді.",
-              "реальных учебных действий связано с этой темой. Открытие материала не доказывает освоение.",
+              isMath
+                ? "нақты оқу әрекеті таңдалған дағдымен байланысты. Материалды ашу меңгеруді дәлелдемейді."
+                : "нақты оқу әрекеті осы тақырыппен байланысты. Материалды ашу меңгеруді дәлелдемейді.",
+              isMath
+                ? "реальных учебных действий связано с выбранным навыком. Открытие материала не доказывает освоение."
+                : "реальных учебных действий связано с этой темой. Открытие материала не доказывает освоение.",
             )}
           </p>
         </div>
@@ -275,11 +362,14 @@ export function SubjectLearningHub({
 }) {
   const [topicId, setTopicId] = useState<string | null>(null),
     [session, setSession] = useState<LearningUnit[] | null>(null);
+  const [initialSkillId, setInitialSkillId] = useState<string | undefined>();
+  const [expandedTopics, setExpandedTopics] = useState(() => new Set<string>());
   const [expanded, setExpanded] = useState(
     () => new Set([model.sections[0]?.section.id]),
   );
   const topic = model.topics.find((t) => t.topic.id === topicId);
-  const selectTopic = (id: string) => {
+  const selectTopic = (id: string, skillId?: string) => {
+    setInitialSkillId(skillId);
     setTopicId(id);
     requestAnimationFrame(() =>
       document.getElementById("sh-destination")?.focus(),
@@ -421,6 +511,9 @@ export function SubjectLearningHub({
           </div>
         </section>
       )}
+      {!topic && model.subject.id === "math" && (
+        <MathCourseBuildStatus model={model} language={language} />
+      )}
       <div className="sh-provider-status">
         {contentStatus === "ready" && publishedContentCount === 0 && (
           <p className="sh-muted sh-small" role="status">
@@ -480,7 +573,9 @@ export function SubjectLearningHub({
       <div id="sh-destination" tabIndex={-1}>
         {topic ? (
           <TopicWorkspace
-            key={topic.topic.id}
+            key={`${topic.topic.id}/${initialSkillId ?? "default"}`}
+            initialSkillId={initialSkillId}
+            contentStatus={contentStatus}
             topic={topic}
             model={model}
             language={language}
@@ -519,8 +614,12 @@ export function SubjectLearningHub({
                 <p className="sh-muted">
                   {tr(
                     language,
-                    "Ресми тақырыптар. Өз бағытыңды таңда.",
-                    "Официальные темы. Выбери своё направление.",
+                    model.subject.id === "math"
+                      ? "Ресми тақырып — топтау. Оқу дағдысы — нақты сабақ. Тақырыпты ашып, дағдыны таңда."
+                      : "Ресми тақырыптар. Өз бағытыңды таңда.",
+                    model.subject.id === "math"
+                      ? "Официальная тема — группа. Учебный навык — отдельный урок. Раскрой тему и выбери навык."
+                      : "Официальные темы. Выбери своё направление.",
                   )}
                 </p>
               </div>
@@ -564,15 +663,35 @@ export function SubjectLearningHub({
                     hidden={!expanded.has(s.section.id)}
                     className="sh-topics"
                   >
-                    {s.topics.map((t) => (
-                      <TopicRow
-                        key={t.topic.id}
-                        topic={t}
-                        language={language}
-                        bankPending={model.bankPending}
-                        onSelect={() => selectTopic(t.topic.id)}
-                      />
-                    ))}
+                    {s.topics.map((t) =>
+                      model.subject.id === "math" ? (
+                        <MathTopicCard
+                          key={t.topic.id}
+                          topic={t}
+                          language={language}
+                          contentStatus={contentStatus}
+                          expanded={expandedTopics.has(t.topic.id)}
+                          onToggle={() =>
+                            setExpandedTopics((current) => {
+                              const next = new Set(current);
+                              next.has(t.topic.id)
+                                ? next.delete(t.topic.id)
+                                : next.add(t.topic.id);
+                              return next;
+                            })
+                          }
+                          onOpen={(skillId) => selectTopic(t.topic.id, skillId)}
+                        />
+                      ) : (
+                        <TopicRow
+                          key={t.topic.id}
+                          topic={t}
+                          language={language}
+                          bankPending={model.bankPending}
+                          onSelect={() => selectTopic(t.topic.id)}
+                        />
+                      ),
+                    )}
                   </div>
                 </section>
               ))}
