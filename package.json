@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "test:learning-content": "tsx --test tests/reviewed-content.test.ts tests/learning-content-backend.test.ts",
     "test:knowledge-map": "tsx --test tests/knowledge-map.test.ts",
     "test:knowledge-map:browser": "tsx tests/knowledge-map-browser.test.ts",
     "test:squad-twin": "tsx --test tests/squad-twin.test.ts",

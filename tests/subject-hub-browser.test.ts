@@ -38,7 +38,7 @@ createRoot(document.getElementById('root')).render(<Preview/>);`,
           path: "context",
           namespace: "test",
         }));
-        b.onResolve({ filter: /lib\/firebase$/ }, () => ({
+        b.onResolve({ filter: /(?:lib\/firebase|^\.\/firebase)$/ }, () => ({
           path: "auth",
           namespace: "test",
         }));
@@ -51,21 +51,15 @@ createRoot(document.getElementById('root')).render(<Preview/>);`,
           path: "quiz",
           namespace: "test",
         }));
-        b.onResolve({ filter: /^\.\/reviewedContent$/ }, () => ({
-          path: "reviewed",
-          namespace: "test",
-        }));
         b.onLoad({ filter: /.*/, namespace: "test" }, (a) => ({
           contents:
             a.path === "context"
               ? `export const useApp=()=>window.hubApp;`
               : a.path === "auth"
-                ? `export const auth={get currentUser(){return window.hubApp.isAuthenticated?window.hubApp.firebaseUser:null;}};`
-                : a.path === "reviewed"
-                  ? "export const loadReviewedContent=async()=>[];"
-                  : a.path === "quiz"
-                    ? `export const QuizModal=()=>null;`
-                    : `
+                ? `export const auth={authStateReady:async()=>{},get currentUser(){return window.hubApp.isAuthenticated?{...window.hubApp.firebaseUser,getIdToken:async()=> 'fixture-token'}:null;}};`
+                : a.path === "quiz"
+                  ? `export const QuizModal=()=>null;`
+                  : `
 import {sessionEvidence} from './src/features/subjectHub/sessionEvidence';
 export const watchHubEvidence=(uid,bank,next,fail)=>{window.hubReads=(window.hubReads||0)+1;const listener=()=>{if(window.feedMode==='error')fail(Error('permission-denied'));next({status:window.feedMode==='error'?'error':window.feedMode==='pending'?'loading':'ready',bankStatus:'ready',userId:uid,events:window.feedMode==='ready'?window.savedEvents.filter(e=>e.userId===uid):[],questions:bank?window.bankQuestions:[],partial:false});};window.feedListeners.push(listener);const timer=setTimeout(listener,0);return()=>{clearTimeout(timer);window.feedListeners=window.feedListeners.filter(l=>l!==listener);};};
 export const saveHubSession=async(uid,result,units)=>{window.hubWrites=(window.hubWrites||0)+1;if(window.failHubSave)throw Error('permission-denied');if(window.hubApp.firebaseUser.uid!==uid)throw Error('account changed');const events=sessionEvidence(uid,result,units,new Date().toISOString());window.savedEvents.push(...events);window.lastSession=result;window.feedListeners.forEach(f=>f());return events.map(e=>e.id);};`,
@@ -77,6 +71,17 @@ export const saveHubSession=async(uid,result,units)=>{window.hubWrites=(window.h
   ],
 });
 const app = express();
+let contentFailure = false;
+app.get("/api/learning-content", (req, res) => {
+  assert.equal(req.get("Authorization"), "Bearer fixture-token");
+  res
+    .status(contentFailure ? 503 : 200)
+    .json(
+      contentFailure
+        ? { error: "Storage unavailable", code: "permission-denied" }
+        : { units: [] },
+    );
+});
 app.use("/fonts", express.static("public/fonts"));
 app.get("/hub.js", (_, res) =>
   res
@@ -117,11 +122,43 @@ else {
   const output = "../../outputs/subject-hub";
   mkdirSync(output, { recursive: true });
   try {
+    // Real reviewedContent + apiFetch: successful zero units and backend failures
+    // remain distinct from curriculum/evidence and allow an explicit retry.
+    contentFailure = true;
+    await page.goto("http://127.0.0.1:4202/learn/math");
+    await page
+      .getByText("Жарияланған жаңа материалдар жүктелмеді. Қайта көріңіз.", {
+        exact: false,
+      })
+      .waitFor();
+    assert.equal(await page.locator("[data-topic]").count(), 18);
+    assert.equal(
+      await page
+        .getByText("Жарияланған жаңа материалдар әзірше жоқ.", { exact: true })
+        .count(),
+      0,
+    );
+    contentFailure = false;
+    await page.getByRole("button", { name: "Қайта көру", exact: true }).click();
+    await page
+      .getByText("Жарияланған жаңа материалдар әзірше жоқ.", { exact: true })
+      .waitFor();
+    assert.equal(
+      await page
+        .getByText("Жарияланған жаңа материалдар жүктелмеді. Қайта көріңіз.", {
+          exact: false,
+        })
+        .count(),
+      0,
+    );
     for (const width of [1440, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 950 });
       await page.goto("http://127.0.0.1:4202/learn/math");
       await page
         .getByRole("heading", { name: "Математика", exact: true, level: 1 })
+        .waitFor();
+      await page
+        .getByText("Жарияланған жаңа материалдар әзірше жоқ.", { exact: true })
         .waitFor();
       assert.equal(
         await page.evaluate(

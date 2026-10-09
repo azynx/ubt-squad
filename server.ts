@@ -5,6 +5,7 @@ import { registerContentFactory } from './server/contentFactory/routes';
 import { blockPrivateArtifacts } from './server/privateArtifacts';
 import path from 'path';
 import dotenv from 'dotenv';
+import { apiNotFound } from './server/apiNotFound';
 import { createServer as createViteServer } from 'vite';
 import {
   hasApiKey,
@@ -699,6 +700,7 @@ app.post('/api/telegram-notify-purchase', async (req, res) => {
 
 // Vite & Static Serving
 async function start() {
+  app.use('/api', apiNotFound);
   app.use(blockPrivateArtifacts);
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({

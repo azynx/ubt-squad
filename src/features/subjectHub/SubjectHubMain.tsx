@@ -167,6 +167,11 @@ export function SubjectHubMain({ subjectId }: { subjectId: string }) {
             : "loading"
           : undefined
       }
+      publishedContentCount={
+        authorised && content.key === contentKey && content.status === "ready"
+          ? content.units.length
+          : undefined
+      }
       onSave={async (result, units) => {
         if (!uid || !authorised) throw new Error("Authentication required");
         await saveHubSession(uid, result, units);
