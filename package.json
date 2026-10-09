@@ -37,7 +37,10 @@
     "test:content-factory": "tsx --test tests/content-factory.test.ts tests/content-factory-editorial.test.ts tests/content-factory-api.test.ts tests/content-factory-emulator.test.ts",
     "test:content-factory:browser": "tsx tests/content-factory-browser.test.ts",
     "generate:content-factory:pilot": "tsx scripts/content-factory-pilot.ts",
-    "plan:content-factory": "tsx scripts/plan-content-factory.ts"
+    "plan:content-factory": "tsx scripts/plan-content-factory.ts",
+    "report:history-course": "tsx scripts/report-history-course.ts",
+    "validate:history-course": "tsx scripts/validate-history-course.ts",
+    "test:history-course": "tsx --test tests/history-course.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
