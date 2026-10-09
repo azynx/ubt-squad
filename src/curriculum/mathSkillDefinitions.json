@@ -1,0 +1,2282 @@
+[
+  {
+    "id": "principal_square_root",
+    "topic": "01",
+    "name": {
+      "kk": "Арифметикалық квадрат түбір",
+      "ru": "Арифметический квадратный корень"
+    },
+    "prerequisites": [],
+    "visualRequirements": [
+      "root_tiles"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "root_properties",
+    "topic": "01",
+    "name": {
+      "kk": "Түбірдің қасиеттері",
+      "ru": "Свойства корней"
+    },
+    "prerequisites": [
+      "principal_square_root"
+    ],
+    "visualRequirements": [
+      "root_tiles"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "simplifying_radicals",
+    "topic": "01",
+    "name": {
+      "kk": "Түбірлерді ықшамдау",
+      "ru": "Упрощение радикалов"
+    },
+    "prerequisites": [
+      "root_properties"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "radical_operations",
+    "topic": "01",
+    "name": {
+      "kk": "Түбірлерге амалдар қолдану",
+      "ru": "Действия с радикалами"
+    },
+    "prerequisites": [
+      "simplifying_radicals"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "rationalizing_denominator",
+    "topic": "01",
+    "name": {
+      "kk": "Бөлімді иррационалдықтан арылту",
+      "ru": "Рационализация знаменателя"
+    },
+    "prerequisites": [
+      "radical_operations",
+      "identities"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "numeric_expression_order",
+    "topic": "01",
+    "name": {
+      "kk": "Санды өрнектердегі амалдар реті",
+      "ru": "Порядок действий в числовых выражениях"
+    },
+    "prerequisites": [],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "variable_expressions",
+    "topic": "01",
+    "name": {
+      "kk": "Әріпті өрнектер және мәнін табу",
+      "ru": "Буквенные выражения и подстановка"
+    },
+    "prerequisites": [
+      "numeric_expression_order"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "fraction_expressions",
+    "topic": "01",
+    "name": {
+      "kk": "Бүтін және бөлшек өрнектердің мәні",
+      "ru": "Значения целых и дробных выражений"
+    },
+    "prerequisites": [
+      "variable_expressions"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "integer_powers",
+    "topic": "02",
+    "name": {
+      "kk": "Бүтін көрсеткішті дәреже",
+      "ru": "Степень с целым показателем"
+    },
+    "prerequisites": [
+      "numeric_expression_order"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "zero_exponent",
+    "topic": "02",
+    "name": {
+      "kk": "Нөлдік көрсеткіш",
+      "ru": "Нулевой показатель"
+    },
+    "prerequisites": [
+      "integer_powers"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "negative_exponent",
+    "topic": "02",
+    "name": {
+      "kk": "Теріс көрсеткіш",
+      "ru": "Отрицательный показатель"
+    },
+    "prerequisites": [
+      "zero_exponent",
+      "fraction_expressions"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "exponent_laws",
+    "topic": "02",
+    "name": {
+      "kk": "Дәрежелердің қасиеттері",
+      "ru": "Законы степеней"
+    },
+    "prerequisites": [
+      "integer_powers"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "scientific_notation",
+    "topic": "02",
+    "name": {
+      "kk": "Санның стандарт түрі",
+      "ru": "Стандартный вид числа"
+    },
+    "prerequisites": [
+      "negative_exponent",
+      "exponent_laws"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "trig_ratios",
+    "topic": "03",
+    "name": {
+      "kk": "Синус, косинус және тангенс",
+      "ru": "Синус, косинус и тангенс"
+    },
+    "prerequisites": [
+      "fraction_expressions"
+    ],
+    "visualRequirements": [
+      "triangle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "radians_unit_circle",
+    "topic": "03",
+    "name": {
+      "kk": "Радиан және бірлік шеңбер",
+      "ru": "Радианы и единичная окружность"
+    },
+    "prerequisites": [
+      "trig_ratios"
+    ],
+    "visualRequirements": [
+      "angle",
+      "circle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "unit_circle_values",
+    "topic": "03",
+    "name": {
+      "kk": "Бірлік шеңбердегі мәндер мен таңбалар",
+      "ru": "Значения и знаки на единичной окружности"
+    },
+    "prerequisites": [
+      "radians_unit_circle"
+    ],
+    "visualRequirements": [
+      "circle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "trig_identities",
+    "topic": "03",
+    "name": {
+      "kk": "Негізгі тригонометриялық тепе-теңдіктер",
+      "ru": "Основные тригонометрические тождества"
+    },
+    "prerequisites": [
+      "trig_ratios"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "trig_reduction",
+    "topic": "03",
+    "name": {
+      "kk": "Келтіру формулалары",
+      "ru": "Формулы приведения"
+    },
+    "prerequisites": [
+      "unit_circle_values"
+    ],
+    "visualRequirements": [
+      "circle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "trig_sum_double_angle",
+    "topic": "03",
+    "name": {
+      "kk": "Қосу және қос бұрыш формулалары",
+      "ru": "Формулы сложения и двойного угла"
+    },
+    "prerequisites": [
+      "trig_identities",
+      "unit_circle_values"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "trig_expression_transform",
+    "topic": "03",
+    "name": {
+      "kk": "Тригонометриялық өрнектерді түрлендіру",
+      "ru": "Преобразование тригонометрических выражений"
+    },
+    "prerequisites": [
+      "trig_reduction",
+      "trig_sum_double_angle"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "polynomial_operations",
+    "topic": "04",
+    "name": {
+      "kk": "Көпмүшелерге амалдар",
+      "ru": "Действия с многочленами"
+    },
+    "prerequisites": [
+      "variable_expressions"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "identities",
+    "topic": "04",
+    "name": {
+      "kk": "Қысқаша көбейту формулалары",
+      "ru": "Формулы сокращённого умножения"
+    },
+    "prerequisites": [
+      "polynomial_operations"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "common_factor",
+    "topic": "04",
+    "name": {
+      "kk": "Ортақ көбейткішті шығару",
+      "ru": "Вынесение общего множителя"
+    },
+    "prerequisites": [
+      "polynomial_operations"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "factorization_grouping",
+    "topic": "04",
+    "name": {
+      "kk": "Топтау арқылы жіктеу",
+      "ru": "Разложение группировкой"
+    },
+    "prerequisites": [
+      "common_factor"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "factorization_identities",
+    "topic": "04",
+    "name": {
+      "kk": "Формулалар арқылы жіктеу",
+      "ru": "Разложение с помощью тождеств"
+    },
+    "prerequisites": [
+      "identities",
+      "common_factor"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "algebraic_fractions",
+    "topic": "04",
+    "name": {
+      "kk": "Алгебралық бөлшектерді ықшамдау",
+      "ru": "Упрощение алгебраических дробей"
+    },
+    "prerequisites": [
+      "fraction_expressions",
+      "factorization_identities"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "fraction_power",
+    "topic": "04",
+    "name": {
+      "kk": "Бөлшектің дәрежесі және формуланы түрлендіру",
+      "ru": "Степень дроби и преобразование формулы"
+    },
+    "prerequisites": [
+      "algebraic_fractions",
+      "exponent_laws"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "linear_equations",
+    "topic": "05",
+    "name": {
+      "kk": "Сызықтық теңдеулер",
+      "ru": "Линейные уравнения"
+    },
+    "prerequisites": [
+      "variable_expressions"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "quadratic_equations",
+    "topic": "05",
+    "name": {
+      "kk": "Квадрат теңдеудің құрылымы",
+      "ru": "Структура квадратного уравнения"
+    },
+    "prerequisites": [
+      "linear_equations",
+      "identities"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "discriminant",
+    "topic": "05",
+    "name": {
+      "kk": "Дискриминант және түбірлер саны",
+      "ru": "Дискриминант и число корней"
+    },
+    "prerequisites": [
+      "quadratic_equations",
+      "principal_square_root"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "quadratic_formula",
+    "topic": "05",
+    "name": {
+      "kk": "Квадрат теңдеудің түбірлері",
+      "ru": "Корни квадратного уравнения"
+    },
+    "prerequisites": [
+      "discriminant"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "vieta",
+    "topic": "05",
+    "name": {
+      "kk": "Виет теоремасы",
+      "ru": "Теорема Виета"
+    },
+    "prerequisites": [
+      "quadratic_equations"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "quadratic_factorization",
+    "topic": "05",
+    "name": {
+      "kk": "Түбірлер арқылы квадрат үшмүшені жіктеу",
+      "ru": "Разложение квадратного трёхчлена по корням"
+    },
+    "prerequisites": [
+      "vieta",
+      "quadratic_formula"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "rational_equation_domain",
+    "topic": "05",
+    "name": {
+      "kk": "Рационал теңдеудің мүмкін мәндері",
+      "ru": "Допустимые значения рационального уравнения"
+    },
+    "prerequisites": [
+      "algebraic_fractions",
+      "linear_equations"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "rational_equations",
+    "topic": "05",
+    "name": {
+      "kk": "Бөлшек-рационал теңдеулерді шешу",
+      "ru": "Решение дробно-рациональных уравнений"
+    },
+    "prerequisites": [
+      "rational_equation_domain",
+      "quadratic_formula"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "basic_trig_equations",
+    "topic": "06",
+    "name": {
+      "kk": "Қарапайым тригонометриялық теңдеулер",
+      "ru": "Простейшие тригонометрические уравнения"
+    },
+    "prerequisites": [
+      "unit_circle_values"
+    ],
+    "visualRequirements": [
+      "circle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "trig_equation_transform",
+    "topic": "06",
+    "name": {
+      "kk": "Тригонометриялық теңдеуді түрлендіру",
+      "ru": "Преобразование тригонометрических уравнений"
+    },
+    "prerequisites": [
+      "basic_trig_equations",
+      "trig_expression_transform"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "trig_equations_interval",
+    "topic": "06",
+    "name": {
+      "kk": "Берілген аралықтағы тригонометриялық түбірлер",
+      "ru": "Тригонометрические корни на заданном промежутке"
+    },
+    "prerequisites": [
+      "basic_trig_equations"
+    ],
+    "visualRequirements": [
+      "circle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "irrational_equation_domain",
+    "topic": "06",
+    "name": {
+      "kk": "Иррационал теңдеудегі шектеулер",
+      "ru": "Ограничения в иррациональном уравнении"
+    },
+    "prerequisites": [
+      "root_properties",
+      "linear_equations"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "irrational_equations",
+    "topic": "06",
+    "name": {
+      "kk": "Иррационал теңдеулер және бөгде түбірлер",
+      "ru": "Иррациональные уравнения и посторонние корни"
+    },
+    "prerequisites": [
+      "irrational_equation_domain",
+      "quadratic_formula"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "exponential_equations",
+    "topic": "07",
+    "name": {
+      "kk": "Бір негізге келтірілетін көрсеткіштік теңдеулер",
+      "ru": "Показательные уравнения с общим основанием"
+    },
+    "prerequisites": [
+      "exponent_laws",
+      "linear_equations"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "exponential_substitution",
+    "topic": "07",
+    "name": {
+      "kk": "Көрсеткіштік теңдеудегі алмастыру",
+      "ru": "Замена в показательном уравнении"
+    },
+    "prerequisites": [
+      "exponential_equations",
+      "quadratic_formula"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "logarithm_definition",
+    "topic": "07",
+    "name": {
+      "kk": "Логарифмнің анықтамасы",
+      "ru": "Определение логарифма"
+    },
+    "prerequisites": [
+      "exponent_laws"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "logarithm_laws",
+    "topic": "07",
+    "name": {
+      "kk": "Логарифмнің қасиеттері",
+      "ru": "Свойства логарифмов"
+    },
+    "prerequisites": [
+      "logarithm_definition"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "log_equation_domain",
+    "topic": "07",
+    "name": {
+      "kk": "Логарифмдік теңдеудегі анықталу облысы",
+      "ru": "Область определения логарифмического уравнения"
+    },
+    "prerequisites": [
+      "logarithm_definition",
+      "linear_equations"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "logarithmic_equations",
+    "topic": "07",
+    "name": {
+      "kk": "Логарифмдік теңдеулерді шешу",
+      "ru": "Решение логарифмических уравнений"
+    },
+    "prerequisites": [
+      "logarithm_laws",
+      "log_equation_domain",
+      "quadratic_formula"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "linear_system_substitution",
+    "topic": "08",
+    "name": {
+      "kk": "Сызықтық жүйені алмастыру әдісі",
+      "ru": "Подстановка в линейной системе"
+    },
+    "prerequisites": [
+      "linear_equations"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "linear_system_elimination",
+    "topic": "08",
+    "name": {
+      "kk": "Сызықтық жүйені қосу әдісі",
+      "ru": "Исключение в линейной системе"
+    },
+    "prerequisites": [
+      "linear_equations"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "system_solution_count",
+    "topic": "08",
+    "name": {
+      "kk": "Сызықтық жүйенің шешімдер саны",
+      "ru": "Число решений линейной системы"
+    },
+    "prerequisites": [
+      "linear_system_elimination"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "nonlinear_systems",
+    "topic": "08",
+    "name": {
+      "kk": "Сызықтық емес жүйені алмастыру",
+      "ru": "Подстановка в нелинейной системе"
+    },
+    "prerequisites": [
+      "linear_system_substitution",
+      "quadratic_formula"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "symmetric_systems",
+    "topic": "08",
+    "name": {
+      "kk": "Симметриялы жүйелер",
+      "ru": "Симметричные системы"
+    },
+    "prerequisites": [
+      "nonlinear_systems",
+      "vieta"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "trig_systems",
+    "topic": "09",
+    "name": {
+      "kk": "Тригонометриялық теңдеулер жүйесі",
+      "ru": "Системы тригонометрических уравнений"
+    },
+    "prerequisites": [
+      "trig_equation_transform",
+      "linear_system_substitution"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "irrational_systems",
+    "topic": "09",
+    "name": {
+      "kk": "Иррационал теңдеулер жүйесі",
+      "ru": "Системы иррациональных уравнений"
+    },
+    "prerequisites": [
+      "irrational_equations",
+      "nonlinear_systems"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "exponential_systems",
+    "topic": "09",
+    "name": {
+      "kk": "Көрсеткіштік теңдеулер жүйесі",
+      "ru": "Системы показательных уравнений"
+    },
+    "prerequisites": [
+      "exponential_substitution",
+      "linear_system_substitution"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "logarithmic_systems",
+    "topic": "09",
+    "name": {
+      "kk": "Логарифмдік теңдеулер жүйесі",
+      "ru": "Системы логарифмических уравнений"
+    },
+    "prerequisites": [
+      "logarithmic_equations",
+      "nonlinear_systems"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "linear_inequalities",
+    "topic": "10",
+    "name": {
+      "kk": "Сызықтық теңсіздіктер",
+      "ru": "Линейные неравенства"
+    },
+    "prerequisites": [
+      "linear_equations"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "quadratic_inequalities",
+    "topic": "10",
+    "name": {
+      "kk": "Квадрат теңсіздіктер",
+      "ru": "Квадратные неравенства"
+    },
+    "prerequisites": [
+      "quadratic_formula",
+      "linear_inequalities"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "interval_method",
+    "topic": "10",
+    "name": {
+      "kk": "Аралықтар әдісі",
+      "ru": "Метод интервалов"
+    },
+    "prerequisites": [
+      "quadratic_factorization",
+      "linear_inequalities"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "rational_inequalities",
+    "topic": "10",
+    "name": {
+      "kk": "Рационал теңсіздіктер",
+      "ru": "Рациональные неравенства"
+    },
+    "prerequisites": [
+      "interval_method",
+      "rational_equation_domain"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "irrational_inequalities",
+    "topic": "10",
+    "name": {
+      "kk": "Қарапайым иррационал теңсіздіктер",
+      "ru": "Простейшие иррациональные неравенства"
+    },
+    "prerequisites": [
+      "irrational_equation_domain",
+      "quadratic_inequalities"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "exponential_inequalities",
+    "topic": "10",
+    "name": {
+      "kk": "Көрсеткіштік теңсіздіктер",
+      "ru": "Показательные неравенства"
+    },
+    "prerequisites": [
+      "exponential_equations",
+      "linear_inequalities"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "logarithmic_inequalities",
+    "topic": "10",
+    "name": {
+      "kk": "Логарифмдік теңсіздіктер",
+      "ru": "Логарифмические неравенства"
+    },
+    "prerequisites": [
+      "logarithm_laws",
+      "log_equation_domain",
+      "linear_inequalities"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "trig_inequalities",
+    "topic": "10",
+    "name": {
+      "kk": "Қарапайым тригонометриялық теңсіздіктер",
+      "ru": "Простейшие тригонометрические неравенства"
+    },
+    "prerequisites": [
+      "unit_circle_values",
+      "linear_inequalities"
+    ],
+    "visualRequirements": [
+      "circle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "linear_inequality_systems",
+    "topic": "11",
+    "name": {
+      "kk": "Сызықтық теңсіздіктер жүйесі",
+      "ru": "Системы линейных неравенств"
+    },
+    "prerequisites": [
+      "linear_inequalities"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "rational_inequality_systems",
+    "topic": "11",
+    "name": {
+      "kk": "Бөлшек-рационал теңсіздіктер жүйесі",
+      "ru": "Системы дробно-рациональных неравенств"
+    },
+    "prerequisites": [
+      "rational_inequalities",
+      "linear_inequality_systems"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "nonlinear_inequality_systems",
+    "topic": "11",
+    "name": {
+      "kk": "Сызықтық емес теңсіздіктер жүйесі",
+      "ru": "Системы нелинейных неравенств"
+    },
+    "prerequisites": [
+      "quadratic_inequalities",
+      "linear_inequality_systems"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "exponential_inequality_systems",
+    "topic": "11",
+    "name": {
+      "kk": "Көрсеткіштік теңсіздіктер жүйесі",
+      "ru": "Системы показательных неравенств"
+    },
+    "prerequisites": [
+      "exponential_inequalities",
+      "linear_inequality_systems"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "logarithmic_inequality_systems",
+    "topic": "11",
+    "name": {
+      "kk": "Логарифмдік теңсіздіктер жүйесі",
+      "ru": "Системы логарифмических неравенств"
+    },
+    "prerequisites": [
+      "logarithmic_inequalities",
+      "linear_inequality_systems"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "arithmetic_progression",
+    "topic": "12",
+    "name": {
+      "kk": "Арифметикалық прогрессия және айырма",
+      "ru": "Арифметическая прогрессия и разность"
+    },
+    "prerequisites": [
+      "variable_expressions"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "arithmetic_nth_term",
+    "topic": "12",
+    "name": {
+      "kk": "Арифметикалық прогрессияның n-ші мүшесі",
+      "ru": "n-й член арифметической прогрессии"
+    },
+    "prerequisites": [
+      "arithmetic_progression"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "arithmetic_sum",
+    "topic": "12",
+    "name": {
+      "kk": "Арифметикалық прогрессияның қосындысы",
+      "ru": "Сумма арифметической прогрессии"
+    },
+    "prerequisites": [
+      "arithmetic_nth_term"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "geometric_progression",
+    "topic": "12",
+    "name": {
+      "kk": "Геометриялық прогрессия және еселік",
+      "ru": "Геометрическая прогрессия и знаменатель"
+    },
+    "prerequisites": [
+      "exponent_laws"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "geometric_nth_term",
+    "topic": "12",
+    "name": {
+      "kk": "Геометриялық прогрессияның n-ші мүшесі",
+      "ru": "n-й член геометрической прогрессии"
+    },
+    "prerequisites": [
+      "geometric_progression"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "geometric_sum",
+    "topic": "12",
+    "name": {
+      "kk": "Геометриялық прогрессияның қосындысы",
+      "ru": "Сумма геометрической прогрессии"
+    },
+    "prerequisites": [
+      "geometric_nth_term"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "infinite_geometric_sum",
+    "topic": "12",
+    "name": {
+      "kk": "Шексіз кемімелі геометриялық прогрессия",
+      "ru": "Бесконечно убывающая геометрическая прогрессия"
+    },
+    "prerequisites": [
+      "geometric_sum",
+      "fraction_expressions"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "textbook_alignment_required",
+    "track": "algebra"
+  },
+  {
+    "id": "progression_modeling",
+    "topic": "12",
+    "name": {
+      "kk": "Прогрессиямен мәтіндік есептер",
+      "ru": "Текстовые задачи на прогрессии"
+    },
+    "prerequisites": [
+      "arithmetic_sum",
+      "geometric_sum"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "algebra"
+  },
+  {
+    "id": "function_domain_range",
+    "topic": "13",
+    "name": {
+      "kk": "Функцияның анықталу облысы мен мәндері",
+      "ru": "Область определения и значения функции"
+    },
+    "prerequisites": [
+      "rational_equation_domain",
+      "log_equation_domain"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "textbook_alignment_required",
+    "track": "analysis"
+  },
+  {
+    "id": "function_graphs",
+    "topic": "13",
+    "name": {
+      "kk": "Функция графигін оқу",
+      "ru": "Чтение графика функции"
+    },
+    "prerequisites": [
+      "function_domain_range"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "textbook_alignment_required",
+    "track": "analysis"
+  },
+  {
+    "id": "function_transformations",
+    "topic": "13",
+    "name": {
+      "kk": "Функция графигін түрлендіру",
+      "ru": "Преобразования графика функции"
+    },
+    "prerequisites": [
+      "function_graphs"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "textbook_alignment_required",
+    "track": "analysis"
+  },
+  {
+    "id": "derivative_meaning",
+    "topic": "13",
+    "name": {
+      "kk": "Туындының геометриялық және физикалық мағынасы",
+      "ru": "Геометрический и физический смысл производной"
+    },
+    "prerequisites": [
+      "function_graphs"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "textbook_alignment_required",
+    "track": "analysis"
+  },
+  {
+    "id": "derivative_rules",
+    "topic": "13",
+    "name": {
+      "kk": "Туындыны есептеу ережелері",
+      "ru": "Правила вычисления производной"
+    },
+    "prerequisites": [
+      "derivative_meaning",
+      "exponent_laws"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "textbook_alignment_required",
+    "track": "analysis"
+  },
+  {
+    "id": "tangent_line",
+    "topic": "13",
+    "name": {
+      "kk": "Графикке жанаманың теңдеуі",
+      "ru": "Уравнение касательной к графику"
+    },
+    "prerequisites": [
+      "derivative_rules",
+      "linear_equations"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "textbook_alignment_required",
+    "track": "analysis"
+  },
+  {
+    "id": "monotonicity_extrema",
+    "topic": "13",
+    "name": {
+      "kk": "Функцияның өсуі, кемуі және экстремумдары",
+      "ru": "Монотонность и экстремумы функции"
+    },
+    "prerequisites": [
+      "derivative_rules",
+      "interval_method"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "textbook_alignment_required",
+    "track": "analysis"
+  },
+  {
+    "id": "optimization_modeling",
+    "topic": "13",
+    "name": {
+      "kk": "Шектеулері бар оңтайландыру моделі",
+      "ru": "Модель оптимизации с ограничениями"
+    },
+    "prerequisites": [
+      "monotonicity_extrema"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "textbook_alignment_required",
+    "track": "analysis"
+  },
+  {
+    "id": "antiderivative_integral",
+    "topic": "13",
+    "name": {
+      "kk": "Алғашқы функция және анықталған интеграл",
+      "ru": "Первообразная и определённый интеграл"
+    },
+    "prerequisites": [
+      "derivative_rules"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "textbook_alignment_required",
+    "track": "analysis"
+  },
+  {
+    "id": "area_under_graph",
+    "topic": "13",
+    "name": {
+      "kk": "График астындағы аудан",
+      "ru": "Площадь под графиком"
+    },
+    "prerequisites": [
+      "antiderivative_integral",
+      "function_graphs"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "textbook_alignment_required",
+    "track": "analysis"
+  },
+  {
+    "id": "applied_equation_models",
+    "topic": "13",
+    "name": {
+      "kk": "Мәтіндік есептің математикалық моделі",
+      "ru": "Математическая модель текстовой задачи"
+    },
+    "prerequisites": [
+      "rational_equations",
+      "linear_system_substitution"
+    ],
+    "visualRequirements": [],
+    "scopeReview": "textbook_alignment_required",
+    "track": "analysis"
+  },
+  {
+    "id": "points_lines_angles",
+    "topic": "14",
+    "name": {
+      "kk": "Нүкте, түзу, сәуле және бұрыш",
+      "ru": "Точка, прямая, луч и угол"
+    },
+    "prerequisites": [],
+    "visualRequirements": [
+      "angle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "parallel_perpendicular_plane",
+    "topic": "14",
+    "name": {
+      "kk": "Жазықтықтағы параллельдік және перпендикулярлық",
+      "ru": "Параллельность и перпендикулярность на плоскости"
+    },
+    "prerequisites": [
+      "points_lines_angles"
+    ],
+    "visualRequirements": [
+      "angle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "angle_relationships",
+    "topic": "14",
+    "name": {
+      "kk": "Сыбайлас, вертикаль және сәйкес бұрыштар",
+      "ru": "Смежные, вертикальные и соответственные углы"
+    },
+    "prerequisites": [
+      "parallel_perpendicular_plane"
+    ],
+    "visualRequirements": [
+      "angle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "triangle_types_angles",
+    "topic": "14",
+    "name": {
+      "kk": "Үшбұрыш түрлері және бұрыштар қосындысы",
+      "ru": "Виды треугольников и сумма углов"
+    },
+    "prerequisites": [
+      "angle_relationships"
+    ],
+    "visualRequirements": [
+      "triangle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "triangle_congruence",
+    "topic": "14",
+    "name": {
+      "kk": "Үшбұрыштар теңдігінің белгілері",
+      "ru": "Признаки равенства треугольников"
+    },
+    "prerequisites": [
+      "triangle_types_angles"
+    ],
+    "visualRequirements": [
+      "triangle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "triangle_similarity",
+    "topic": "14",
+    "name": {
+      "kk": "Үшбұрыштар ұқсастығының белгілері",
+      "ru": "Признаки подобия треугольников"
+    },
+    "prerequisites": [
+      "triangle_types_angles"
+    ],
+    "visualRequirements": [
+      "triangle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "triangle_special_lines",
+    "topic": "14",
+    "name": {
+      "kk": "Үшбұрыштың медианасы, биссектрисасы, биіктігі",
+      "ru": "Медиана, биссектриса и высота треугольника"
+    },
+    "prerequisites": [
+      "triangle_types_angles"
+    ],
+    "visualRequirements": [
+      "triangle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "quadrilateral_properties",
+    "topic": "14",
+    "name": {
+      "kk": "Төртбұрыштар және параллелограмм",
+      "ru": "Четырёхугольники и параллелограмм"
+    },
+    "prerequisites": [
+      "parallel_perpendicular_plane"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "rectangle_rhombus_square",
+    "topic": "14",
+    "name": {
+      "kk": "Тіктөртбұрыш, ромб және шаршы қасиеттері",
+      "ru": "Свойства прямоугольника, ромба и квадрата"
+    },
+    "prerequisites": [
+      "quadrilateral_properties"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "trapezoid_properties",
+    "topic": "14",
+    "name": {
+      "kk": "Трапеция және орта сызық",
+      "ru": "Трапеция и средняя линия"
+    },
+    "prerequisites": [
+      "quadrilateral_properties"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "polygon_angles",
+    "topic": "14",
+    "name": {
+      "kk": "Көпбұрыштардың бұрыштары",
+      "ru": "Углы многоугольников"
+    },
+    "prerequisites": [
+      "triangle_types_angles"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "circle_elements",
+    "topic": "14",
+    "name": {
+      "kk": "Шеңбер, радиус, диаметр және хорда",
+      "ru": "Окружность, радиус, диаметр и хорда"
+    },
+    "prerequisites": [
+      "points_lines_angles"
+    ],
+    "visualRequirements": [
+      "circle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "tangent_secant_relations",
+    "topic": "14",
+    "name": {
+      "kk": "Жанама, қиюшы және олардың орналасуы",
+      "ru": "Касательная, секущая и их положение"
+    },
+    "prerequisites": [
+      "circle_elements",
+      "parallel_perpendicular_plane"
+    ],
+    "visualRequirements": [
+      "circle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "central_inscribed_angles",
+    "topic": "14",
+    "name": {
+      "kk": "Центрлік және іштей сызылған бұрыштар",
+      "ru": "Центральные и вписанные углы"
+    },
+    "prerequisites": [
+      "circle_elements",
+      "triangle_types_angles"
+    ],
+    "visualRequirements": [
+      "circle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "pythagorean_theorem",
+    "topic": "15",
+    "name": {
+      "kk": "Пифагор теоремасы",
+      "ru": "Теорема Пифагора"
+    },
+    "prerequisites": [
+      "triangle_types_angles",
+      "root_properties"
+    ],
+    "visualRequirements": [
+      "triangle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "special_right_triangles",
+    "topic": "15",
+    "name": {
+      "kk": "30°, 45°, 60° тікбұрышты үшбұрыштар",
+      "ru": "Прямоугольные треугольники 30°, 45°, 60°"
+    },
+    "prerequisites": [
+      "pythagorean_theorem",
+      "trig_ratios"
+    ],
+    "visualRequirements": [
+      "triangle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "triangle_metric_lines",
+    "topic": "15",
+    "name": {
+      "kk": "Медиана, биссектриса және биіктік ұзындықтары",
+      "ru": "Длины медианы, биссектрисы и высоты"
+    },
+    "prerequisites": [
+      "triangle_special_lines",
+      "pythagorean_theorem"
+    ],
+    "visualRequirements": [
+      "triangle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "triangle_area",
+    "topic": "15",
+    "name": {
+      "kk": "Үшбұрыш ауданы",
+      "ru": "Площадь треугольника"
+    },
+    "prerequisites": [
+      "triangle_special_lines"
+    ],
+    "visualRequirements": [
+      "triangle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "sine_cosine_rules",
+    "topic": "15",
+    "name": {
+      "kk": "Синустар және косинустар теоремалары",
+      "ru": "Теоремы синусов и косинусов"
+    },
+    "prerequisites": [
+      "trig_ratios",
+      "triangle_types_angles"
+    ],
+    "visualRequirements": [
+      "triangle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "similarity_metric_ratios",
+    "topic": "15",
+    "name": {
+      "kk": "Ұқсастықтағы ұзындық пен аудан қатынастары",
+      "ru": "Отношения длин и площадей при подобии"
+    },
+    "prerequisites": [
+      "triangle_similarity",
+      "triangle_area"
+    ],
+    "visualRequirements": [
+      "triangle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "quadrilateral_areas",
+    "topic": "15",
+    "name": {
+      "kk": "Төртбұрыштардың аудандары",
+      "ru": "Площади четырёхугольников"
+    },
+    "prerequisites": [
+      "quadrilateral_properties",
+      "triangle_area"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "circle_length_arc",
+    "topic": "15",
+    "name": {
+      "kk": "Шеңбер ұзындығы және доға",
+      "ru": "Длина окружности и дуга"
+    },
+    "prerequisites": [
+      "circle_elements",
+      "radians_unit_circle"
+    ],
+    "visualRequirements": [
+      "circle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "circle_area_sector",
+    "topic": "15",
+    "name": {
+      "kk": "Дөңгелек және сектор ауданы",
+      "ru": "Площадь круга и сектора"
+    },
+    "prerequisites": [
+      "circle_length_arc"
+    ],
+    "visualRequirements": [
+      "circle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "circle_metric_relations",
+    "topic": "15",
+    "name": {
+      "kk": "Хорда, жанама және қиюшының метрлік қатынастары",
+      "ru": "Метрические соотношения хорд, касательных и секущих"
+    },
+    "prerequisites": [
+      "tangent_secant_relations",
+      "triangle_similarity"
+    ],
+    "visualRequirements": [
+      "circle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "inscribed_circumscribed",
+    "topic": "15",
+    "name": {
+      "kk": "Іштей және сырттай сызылған шеңберлер",
+      "ru": "Вписанные и описанные окружности"
+    },
+    "prerequisites": [
+      "triangle_metric_lines",
+      "central_inscribed_angles"
+    ],
+    "visualRequirements": [
+      "triangle",
+      "circle"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "coordinate_distance_midpoint",
+    "topic": "15",
+    "name": {
+      "kk": "Жазықтықтағы қашықтық және кесінді ортасы",
+      "ru": "Расстояние и середина отрезка на плоскости"
+    },
+    "prerequisites": [
+      "pythagorean_theorem"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "line_circle_equations",
+    "topic": "15",
+    "name": {
+      "kk": "Түзу және шеңбер теңдеулері",
+      "ru": "Уравнения прямой и окружности"
+    },
+    "prerequisites": [
+      "coordinate_distance_midpoint",
+      "linear_equations"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "planar_vector_operations",
+    "topic": "15",
+    "name": {
+      "kk": "Жазықтықтағы векторлар және амалдар",
+      "ru": "Векторы на плоскости и операции"
+    },
+    "prerequisites": [
+      "coordinate_distance_midpoint"
+    ],
+    "visualRequirements": [
+      "vector"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "planar_scalar_product",
+    "topic": "15",
+    "name": {
+      "kk": "Жазықтықтағы скаляр көбейтінді",
+      "ru": "Скалярное произведение на плоскости"
+    },
+    "prerequisites": [
+      "planar_vector_operations",
+      "sine_cosine_rules"
+    ],
+    "visualRequirements": [
+      "vector"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "planar_transformations",
+    "topic": "15",
+    "name": {
+      "kk": "Қозғалыс, симметрия және гомотетия",
+      "ru": "Движение, симметрия и гомотетия"
+    },
+    "prerequisites": [
+      "coordinate_distance_midpoint",
+      "triangle_similarity"
+    ],
+    "visualRequirements": [
+      "coordinate"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "planimetry"
+  },
+  {
+    "id": "space_incidence",
+    "topic": "16",
+    "name": {
+      "kk": "Кеңістіктегі нүкте, түзу және жазықтық",
+      "ru": "Точка, прямая и плоскость в пространстве"
+    },
+    "prerequisites": [
+      "points_lines_angles"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "stereometry"
+  },
+  {
+    "id": "space_parallelism",
+    "topic": "16",
+    "name": {
+      "kk": "Кеңістіктегі параллельдік",
+      "ru": "Параллельность в пространстве"
+    },
+    "prerequisites": [
+      "space_incidence",
+      "parallel_perpendicular_plane"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "stereometry"
+  },
+  {
+    "id": "space_perpendicularity",
+    "topic": "16",
+    "name": {
+      "kk": "Кеңістіктегі перпендикулярлық",
+      "ru": "Перпендикулярность в пространстве"
+    },
+    "prerequisites": [
+      "space_incidence",
+      "parallel_perpendicular_plane"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "stereometry"
+  },
+  {
+    "id": "prisms_structure",
+    "topic": "16",
+    "name": {
+      "kk": "Призма және параллелепипед құрылысы",
+      "ru": "Строение призмы и параллелепипеда"
+    },
+    "prerequisites": [
+      "space_parallelism",
+      "quadrilateral_properties"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "stereometry"
+  },
+  {
+    "id": "pyramids_structure",
+    "topic": "16",
+    "name": {
+      "kk": "Пирамида және оның элементтері",
+      "ru": "Пирамида и её элементы"
+    },
+    "prerequisites": [
+      "space_incidence",
+      "triangle_types_angles"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "stereometry"
+  },
+  {
+    "id": "cylinder_structure",
+    "topic": "16",
+    "name": {
+      "kk": "Цилиндр және оның элементтері",
+      "ru": "Цилиндр и его элементы"
+    },
+    "prerequisites": [
+      "space_parallelism",
+      "circle_elements"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "stereometry"
+  },
+  {
+    "id": "cone_structure",
+    "topic": "16",
+    "name": {
+      "kk": "Конус және оның элементтері",
+      "ru": "Конус и его элементы"
+    },
+    "prerequisites": [
+      "pyramids_structure",
+      "circle_elements"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "stereometry"
+  },
+  {
+    "id": "sphere_structure",
+    "topic": "16",
+    "name": {
+      "kk": "Сфера және шар",
+      "ru": "Сфера и шар"
+    },
+    "prerequisites": [
+      "circle_elements",
+      "space_incidence"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "stereometry"
+  },
+  {
+    "id": "polyhedron_sections",
+    "topic": "16",
+    "name": {
+      "kk": "Көпжақтың жазықтықпен қимасы",
+      "ru": "Сечение многогранника плоскостью"
+    },
+    "prerequisites": [
+      "prisms_structure",
+      "pyramids_structure",
+      "space_incidence"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "textbook_alignment_required",
+    "track": "stereometry"
+  },
+  {
+    "id": "space_angles",
+    "topic": "17",
+    "name": {
+      "kk": "Кеңістіктегі түзулер мен жазықтықтар арасындағы бұрыш",
+      "ru": "Углы между прямыми и плоскостями"
+    },
+    "prerequisites": [
+      "space_parallelism",
+      "space_perpendicularity",
+      "trig_ratios"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "stereometry"
+  },
+  {
+    "id": "space_distances",
+    "topic": "17",
+    "name": {
+      "kk": "Нүктеден түзуге және жазықтыққа қашықтық",
+      "ru": "Расстояние от точки до прямой и плоскости"
+    },
+    "prerequisites": [
+      "space_perpendicularity",
+      "pythagorean_theorem"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "stereometry"
+  },
+  {
+    "id": "skew_lines_distance",
+    "topic": "17",
+    "name": {
+      "kk": "Айқас түзулер арасындағы қашықтық",
+      "ru": "Расстояние между скрещивающимися прямыми"
+    },
+    "prerequisites": [
+      "space_distances"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "stereometry"
+  },
+  {
+    "id": "prism_surface",
+    "topic": "17",
+    "name": {
+      "kk": "Призманың бетінің ауданы",
+      "ru": "Площадь поверхности призмы"
+    },
+    "prerequisites": [
+      "prisms_structure",
+      "quadrilateral_areas"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "stereometry"
+  },
+  {
+    "id": "prism_volume",
+    "topic": "17",
+    "name": {
+      "kk": "Призманың көлемі",
+      "ru": "Объём призмы"
+    },
+    "prerequisites": [
+      "prisms_structure",
+      "triangle_area",
+      "quadrilateral_areas"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "stereometry"
+  },
+  {
+    "id": "pyramid_surface",
+    "topic": "17",
+    "name": {
+      "kk": "Пирамиданың бетінің ауданы",
+      "ru": "Площадь поверхности пирамиды"
+    },
+    "prerequisites": [
+      "pyramids_structure",
+      "triangle_area",
+      "pythagorean_theorem"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "stereometry"
+  },
+  {
+    "id": "pyramid_volume",
+    "topic": "17",
+    "name": {
+      "kk": "Пирамиданың көлемі",
+      "ru": "Объём пирамиды"
+    },
+    "prerequisites": [
+      "pyramids_structure",
+      "prism_volume"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "stereometry"
+  },
+  {
+    "id": "cylinder_surface_volume",
+    "topic": "17",
+    "name": {
+      "kk": "Цилиндрдің бетінің ауданы және көлемі",
+      "ru": "Площадь поверхности и объём цилиндра"
+    },
+    "prerequisites": [
+      "cylinder_structure",
+      "circle_area_sector",
+      "prism_volume"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "stereometry"
+  },
+  {
+    "id": "cone_surface_volume",
+    "topic": "17",
+    "name": {
+      "kk": "Конустың бетінің ауданы және көлемі",
+      "ru": "Площадь поверхности и объём конуса"
+    },
+    "prerequisites": [
+      "cone_structure",
+      "pythagorean_theorem",
+      "circle_area_sector"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "stereometry"
+  },
+  {
+    "id": "sphere_surface_volume",
+    "topic": "17",
+    "name": {
+      "kk": "Шардың бетінің ауданы және көлемі",
+      "ru": "Площадь поверхности и объём шара"
+    },
+    "prerequisites": [
+      "sphere_structure",
+      "circle_area_sector"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "stereometry"
+  },
+  {
+    "id": "section_metric_relations",
+    "topic": "17",
+    "name": {
+      "kk": "Қимадағы метрлік қатынастар",
+      "ru": "Метрические соотношения в сечениях"
+    },
+    "prerequisites": [
+      "polyhedron_sections",
+      "space_distances",
+      "triangle_area"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "textbook_alignment_required",
+    "track": "stereometry"
+  },
+  {
+    "id": "composite_solids",
+    "topic": "17",
+    "name": {
+      "kk": "Құрама денелердің аудан-көлем моделі",
+      "ru": "Модели площади и объёма составных тел"
+    },
+    "prerequisites": [
+      "prism_volume",
+      "pyramid_volume",
+      "cylinder_surface_volume",
+      "cone_surface_volume"
+    ],
+    "visualRequirements": [
+      "solid"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "stereometry"
+  },
+  {
+    "id": "vector_3d_coordinates",
+    "topic": "18",
+    "name": {
+      "kk": "Кеңістіктегі вектор координаталары",
+      "ru": "Координаты вектора в пространстве"
+    },
+    "prerequisites": [
+      "planar_vector_operations",
+      "space_incidence"
+    ],
+    "visualRequirements": [
+      "vector"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "vectors_3d"
+  },
+  {
+    "id": "vector_3d_operations",
+    "topic": "18",
+    "name": {
+      "kk": "Кеңістіктегі векторларға амалдар",
+      "ru": "Операции с векторами в пространстве"
+    },
+    "prerequisites": [
+      "vector_3d_coordinates"
+    ],
+    "visualRequirements": [
+      "vector"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "vectors_3d"
+  },
+  {
+    "id": "vector_3d_length",
+    "topic": "18",
+    "name": {
+      "kk": "Кеңістіктегі вектор ұзындығы",
+      "ru": "Длина вектора в пространстве"
+    },
+    "prerequisites": [
+      "vector_3d_coordinates",
+      "pythagorean_theorem"
+    ],
+    "visualRequirements": [
+      "vector"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "vectors_3d"
+  },
+  {
+    "id": "vector_3d_scalar_product",
+    "topic": "18",
+    "name": {
+      "kk": "Кеңістіктегі скаляр көбейтінді",
+      "ru": "Скалярное произведение в пространстве"
+    },
+    "prerequisites": [
+      "vector_3d_operations",
+      "planar_scalar_product"
+    ],
+    "visualRequirements": [
+      "vector"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "vectors_3d"
+  },
+  {
+    "id": "vector_3d_angle",
+    "topic": "18",
+    "name": {
+      "kk": "Векторлар арасындағы бұрыш",
+      "ru": "Угол между векторами"
+    },
+    "prerequisites": [
+      "vector_3d_scalar_product",
+      "vector_3d_length"
+    ],
+    "visualRequirements": [
+      "vector"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "vectors_3d"
+  },
+  {
+    "id": "vector_space_relations",
+    "topic": "18",
+    "name": {
+      "kk": "Векторлармен параллельдік пен перпендикулярлық",
+      "ru": "Параллельность и перпендикулярность через векторы"
+    },
+    "prerequisites": [
+      "vector_3d_scalar_product",
+      "space_parallelism",
+      "space_perpendicularity"
+    ],
+    "visualRequirements": [
+      "vector"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "vectors_3d"
+  },
+  {
+    "id": "space_transformations",
+    "topic": "18",
+    "name": {
+      "kk": "Кеңістіктегі симметрия және түрлендірулер",
+      "ru": "Симметрия и преобразования в пространстве"
+    },
+    "prerequisites": [
+      "vector_3d_coordinates",
+      "planar_transformations"
+    ],
+    "visualRequirements": [
+      "vector"
+    ],
+    "scopeReview": "topic_alignment_proposed",
+    "track": "vectors_3d"
+  }
+]

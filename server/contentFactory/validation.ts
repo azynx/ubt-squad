@@ -12,6 +12,7 @@ import type {
   AnswerModel,
 } from "./types";
 import type { LearningUnit } from "../../src/features/subjectHub/types";
+import { isGeometryVisual } from "../../src/features/subjectHub/geometry/model";
 
 const requestKeys = [
   "subjectId",
@@ -368,6 +369,7 @@ export function validateUnit(
   if (
     v &&
     !(
+      isGeometryVisual(v) ||
       (v.kind === "root_tiles" &&
         Number.isInteger(v.area) &&
         v.area >= 1 &&

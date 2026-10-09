@@ -2,6 +2,7 @@ import { activeSpecification } from "../../curriculum/catalog";
 import { internalSkill } from "../../curriculum/skills";
 import { learningRecipe } from "../../curriculum/recipes";
 import type { LearningUnit, UnitSubmission } from "./types";
+import { isGeometryVisual, assessmentGeometryErrors } from "./geometry/model";
 
 export function unitErrors(unit: LearningUnit, asOf: string): string[] {
   const errors: string[] = [];
@@ -96,6 +97,10 @@ export function unitErrors(unit: LearningUnit, asOf: string): string[] {
     errors.push("Unknown content renderer");
   if (unit.contentType === "interactive" && !unit.content.visual)
     errors.push("Missing interactive renderer model");
+  if (unit.content.visual?.kind === "geometry" && !isGeometryVisual(unit.content.visual))
+    errors.push("Invalid geometry visual");
+  if (isAssessment(unit) && isGeometryVisual(unit.content.visual))
+    errors.push(...assessmentGeometryErrors(unit.content.visual.diagram));
   if (
     unit.sourceType === "canonical_question" &&
     !nonempty(unit.canonicalQuestionId)
