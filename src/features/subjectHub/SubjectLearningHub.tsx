@@ -326,6 +326,7 @@ export function SubjectLearningHub({
   onSave,
   onRetry,
   contentStatus,
+  publishedContentCount,
 }: {
   model: SubjectHubModel;
   language: HubLanguage;
@@ -338,6 +339,7 @@ export function SubjectLearningHub({
   ) => Promise<void>;
   onRetry: () => void;
   contentStatus?: "loading" | "ready" | "error";
+  publishedContentCount?: number;
 }) {
   const [topicId, setTopicId] = useState<string | null>(null),
     [session, setSession] = useState<LearningUnit[] | null>(null);
@@ -372,6 +374,15 @@ export function SubjectLearningHub({
   };
   return (
     <div className="sh-page">
+      {contentStatus === "ready" && publishedContentCount === 0 && (
+        <p className="sh-muted" role="status">
+          {tr(
+            language,
+            "Жарияланған жаңа материалдар әзірше жоқ.",
+            "Новых опубликованных материалов пока нет.",
+          )}
+        </p>
+      )}
       {contentStatus === "error" && (
         <p className="sh-alert" role="status">
           {tr(

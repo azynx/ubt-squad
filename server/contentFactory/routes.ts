@@ -21,6 +21,7 @@ import { SUBJECT_REGISTRY } from "../../src/curriculum/registry";
 import { activeSpecification } from "../../src/curriculum/catalog";
 import { INTERNAL_SKILLS } from "../../src/curriculum/skills";
 import { LEARNING_RECIPES } from "../../src/curriculum/recipes";
+import { backendErrorCode } from "./backendErrorCode";
 
 export function registerContentFactory(
   app: Express,
@@ -54,18 +55,28 @@ export function registerContentFactory(
         const message = (error as Error)?.message ?? "";
         const validation =
           error instanceof FactoryError && message.length < 350;
+        const status = validation ? 400 : 503;
+        const code = backendErrorCode(
+          error,
+          validation ? "invalid-argument" : "internal",
+        );
         console.warn({
-          operation: "contentFactory",
-          path: req.path,
-          code:
-            (error as any)?.code ??
-            (validation ? "invalid-argument" : "internal"),
+          operation:
+            req.path === "/api/learning-content"
+              ? "readPublished"
+              : "contentFactory",
+          status,
+          code,
         });
-        res.status(validation ? 400 : 503).json({
-          error: validation
-            ? message
-            : "Content Factory temporarily unavailable. Retry later.",
-        });
+        res
+          .status(status)
+          .set("Cache-Control", "no-store")
+          .json({
+            code,
+            error: validation
+              ? message
+              : "Content Factory temporarily unavailable. Retry later.",
+          });
       }
     };
   app.get(
