@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Check, RotateCcw } from "lucide-react";
 import { ContentRenderer } from "./ContentRenderer";
 import { gradeSubmission, isAssessment } from "./contentValidation";
 import { actionLabels, tr } from "./copy";
+import { FeedbackPanel } from "./StudioPresentation";
 import type {
   HubLanguage,
   LearningSessionResult,
@@ -15,11 +16,13 @@ export function LearningSession({
   language,
   onFinish,
   onClose,
+  subjectLabel,
 }: {
   units: LearningUnit[];
   language: HubLanguage;
   onFinish: (result: LearningSessionResult) => Promise<void>;
   onClose: () => void;
+  subjectLabel?: string;
 }) {
   const [sessionId] = useState(() => crypto.randomUUID()),
     [index, setIndex] = useState(0),
@@ -102,7 +105,7 @@ export function LearningSession({
   if (saved)
     return (
       <section
-        className="sh-session sh-panel"
+        className="sh-session sh-session-complete"
         aria-label={tr(language, "Сессия аяқталды", "Сессия завершена")}
       >
         <div className="sh-success-icon">
@@ -110,6 +113,15 @@ export function LearningSession({
         </div>
         <span className="sh-kicker">LEARNING EVIDENCE</span>
         <h2>{tr(language, "Сессия сақталды", "Сессия сохранена")}</h2>
+        {units.every((u) => u.action === "challenge") && (
+          <p className="sh-challenge-receipt">
+            {tr(
+              language,
+              "Challenge дәлелі тіркелді.",
+              "Challenge evidence записано.",
+            )}
+          </p>
+        )}
         <p>
           {tr(
             language,
@@ -131,7 +143,8 @@ export function LearningSession({
     );
   return (
     <section
-      className="sh-session sh-panel"
+      className={`sh-session ${unit.action === "challenge" ? "is-challenge" : ""}`}
+      data-session-action={unit.action}
       aria-label={tr(language, "Оқу сессиясы", "Учебная сессия")}
     >
       <header className="sh-session-top">
@@ -139,6 +152,10 @@ export function LearningSession({
           <ArrowLeft size={16} />
           {tr(language, "Тақырып", "Тема")}
         </button>
+        <span className="sh-focus-identity">
+          {subjectLabel ?? "SQUAD"} /{" "}
+          {unit.action === "challenge" ? "CHALLENGE" : "FOCUS MODE"}
+        </span>
         <span>
           {index + 1} / {units.length}
         </span>
@@ -149,83 +166,93 @@ export function LearningSession({
         max={units.length}
       />
       <span className="sh-kicker">
-        {actionLabels[unit.action][language]} ·{" "}
-        {unit.contentType.replaceAll("_", " ")}
+        {unit.action.toUpperCase()} / {actionLabels[unit.action][language]}
       </span>
-      <h2>{unit.content.title}</h2>
-      <ContentRenderer unit={unit} language={language} />
-      {assessment && (
-        <div className="sh-question" data-testid="assessment">
-          <h3>{unit.content.prompt}</h3>
-          {unit.contentType === "short_answer" ? (
-            <label>
-              {tr(language, "Жауабың", "Твой ответ")}
-              <input
-                className="sh-answer-input"
-                value={answerText}
-                onChange={(e) => setAnswerText(e.target.value)}
-                disabled={!!answer || saving}
-              />
-            </label>
-          ) : (
-            <fieldset disabled={!!answer || saving}>
-              <legend className="sh-sr-only">{unit.content.prompt}</legend>
-              {unit.content.options?.map((option) => (
-                <label
-                  className={`sh-answer-option ${selected.includes(option.id) ? "is-selected" : ""}`}
-                  key={option.id}
-                >
-                  <input
-                    type={
-                      unit.contentType === "multi_select" ? "checkbox" : "radio"
-                    }
-                    name={unit.id}
-                    value={option.id}
-                    checked={selected.includes(option.id)}
-                    onChange={() =>
-                      setSelected((s) =>
-                        unit.contentType === "multi_select"
-                          ? s.includes(option.id)
-                            ? s.filter((id) => id !== option.id)
-                            : [...s, option.id]
-                          : [option.id],
-                      )
-                    }
-                  />
-                  <span>{option.text}</span>
-                </label>
-              ))}
-            </fieldset>
-          )}
-          {!answer && (
-            <button
-              className="sh-button sh-button-gold"
-              disabled={
-                saving ||
-                (unit.contentType === "short_answer"
-                  ? !answerText.trim()
-                  : !selected.length)
-              }
-              onClick={submit}
-            >
-              {tr(language, "Жауапты тексеру", "Проверить ответ")}
-            </button>
-          )}
-          {answer && (
-            <div
-              className={`sh-feedback ${gradeSubmission(unit, answer) ? "is-correct" : "is-incorrect"}`}
-              role="status"
-            >
-              <strong>
-                {gradeSubmission(unit, answer)
-                  ? tr(language, "Дұрыс", "Верно")
-                  : tr(language, "Қайта талдап көр", "Разберём ошибку")}
-              </strong>
-              <p>{unit.content.feedback}</p>
-            </div>
-          )}
-        </div>
+      {unit.action === "challenge" && (
+        <p className="sh-challenge-meta">
+          {unit.difficulty.toUpperCase()} · {unit.proofType.toUpperCase()}
+        </p>
       )}
+      <h2>{unit.content.title}</h2>
+      <div
+        className={`sh-task-layout ${unit.subjectId === "reading_literacy" && assessment ? "is-reading" : ""}`}
+      >
+        <div className="sh-task-content">
+          <ContentRenderer
+            unit={unit}
+            language={language}
+            showEvidence={!!answer}
+          />
+        </div>
+        {assessment && (
+          <div className="sh-question" data-testid="assessment">
+            <h3>{unit.content.prompt}</h3>
+            {unit.contentType === "short_answer" ? (
+              <label>
+                {tr(language, "Жауабың", "Твой ответ")}
+                <input
+                  className="sh-answer-input"
+                  value={answerText}
+                  onChange={(e) => setAnswerText(e.target.value)}
+                  disabled={!!answer || saving}
+                />
+              </label>
+            ) : (
+              <fieldset disabled={!!answer || saving}>
+                <legend className="sh-sr-only">{unit.content.prompt}</legend>
+                {unit.content.options?.map((option) => (
+                  <label
+                    className={`sh-answer-option ${selected.includes(option.id) ? "is-selected" : ""}`}
+                    key={option.id}
+                  >
+                    <input
+                      type={
+                        unit.contentType === "multi_select"
+                          ? "checkbox"
+                          : "radio"
+                      }
+                      name={unit.id}
+                      value={option.id}
+                      checked={selected.includes(option.id)}
+                      onChange={() =>
+                        setSelected((s) =>
+                          unit.contentType === "multi_select"
+                            ? s.includes(option.id)
+                              ? s.filter((id) => id !== option.id)
+                              : [...s, option.id]
+                            : [option.id],
+                        )
+                      }
+                    />
+                    <span>{option.text}</span>
+                  </label>
+                ))}
+              </fieldset>
+            )}
+            {!answer && (
+              <button
+                className="sh-button sh-button-gold"
+                disabled={
+                  saving ||
+                  (unit.contentType === "short_answer"
+                    ? !answerText.trim()
+                    : !selected.length)
+                }
+                onClick={submit}
+              >
+                {tr(language, "Жауапты тексеру", "Проверить ответ")}
+              </button>
+            )}
+            {answer && (
+              <FeedbackPanel
+                correct={gradeSubmission(unit, answer)}
+                feedback={unit.content.feedback}
+                language={language}
+              />
+            )}
+          </div>
+        )}
+      </div>
       {error && (
         <p role="alert" className="sh-alert">
           {tr(

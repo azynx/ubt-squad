@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { HubLanguage, LearningUnit, UnitContent } from "./types";
 import { tr } from "./copy";
+import { isAssessment } from "./contentValidation";
 
 function TeachingVisual({
   visual,
@@ -95,20 +96,79 @@ function TeachingVisual({
 function Prose({
   unit,
   language,
+  showEvidence,
 }: {
   unit: LearningUnit;
   language: HubLanguage;
+  showEvidence?: boolean;
 }) {
   return (
     <>
-      <div className="sh-prose">
-        {unit.content.body.split("\n\n").map((p, i) => (
-          <p key={i}>{p}</p>
-        ))}
-      </div>
+      {(unit.content.body !== unit.content.prompt || !isAssessment(unit)) && (
+        <div
+          className={`sh-prose ${unit.action === "learn" ? "sh-textbook" : ""}`}
+        >
+          {unit.content.body.split("\n\n").map((p, i) => (
+            <p key={i}>
+              <span className="sh-paragraph-number" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              {showEvidence &&
+              unit.content.evidenceReference &&
+              p.includes(unit.content.evidenceReference) ? (
+                <>
+                  {p.slice(0, p.indexOf(unit.content.evidenceReference))}
+                  <mark>{unit.content.evidenceReference}</mark>
+                  {p.slice(
+                    p.indexOf(unit.content.evidenceReference) +
+                      unit.content.evidenceReference.length,
+                  )}
+                </>
+              ) : (
+                p
+              )}
+            </p>
+          ))}
+        </div>
+      )}
       {unit.content.code && (
-        <pre className="sh-code">
-          <code>{unit.content.code}</code>
+        <pre
+          className={`sh-code ${unit.contentType === "code_debug" ? "is-debug" : ""}`}
+        >
+          <code>
+            {unit.content.code.split("\n").map((line, i) => (
+              <span className="sh-code-line" key={i}>
+                <span className="sh-code-number" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <span>
+                  {(line || " ")
+                    .split(
+                      /("[^"\n]*"|'[^'\n]*'|\b(?:for|in|if|else|elif|while|def|return|print|range|len|True|False|and|or|not)\b|\b\d+\b)/g,
+                    )
+                    .map((token, j) => (
+                      <span
+                        key={j}
+                        className={
+                          /^['"]/.test(token)
+                            ? "sh-code-string"
+                            : /^\d+$/.test(token)
+                              ? "sh-code-value"
+                              : /^(for|in|if|else|elif|while|def|return|print|range|len|True|False|and|or|not)$/.test(
+                                    token,
+                                  )
+                                ? "sh-code-keyword"
+                                : undefined
+                        }
+                      >
+                        {token}
+                      </span>
+                    ))}
+                </span>
+                {"\n"}
+              </span>
+            ))}
+          </code>
         </pre>
       )}
       {unit.content.visual && (
@@ -140,6 +200,7 @@ export const CONTENT_RENDERERS: Record<
 export function ContentRenderer(props: {
   unit: LearningUnit;
   language: HubLanguage;
+  showEvidence?: boolean;
 }) {
   const Renderer = CONTENT_RENDERERS[props.unit.contentType];
   return Renderer ? (
