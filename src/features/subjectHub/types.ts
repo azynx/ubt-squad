@@ -41,6 +41,8 @@ export interface UnitContent {
 }
 export interface LearningUnit {
   id: string;
+  version?: number;
+  logicalId?: string;
   subjectId: string;
   specId: string;
   officialTopicId: string;
@@ -52,7 +54,7 @@ export interface LearningUnit {
   contentType: ContentType;
   content: UnitContent;
   difficulty: Difficulty;
-  sourceType: "ai_generated" | "canonical_question";
+  sourceType: "ai_generated" | "authored" | "canonical_question";
   status: UnitStatus;
   createdAt: string;
   /** Explicit publication gate, not a claim of human editorial review. */

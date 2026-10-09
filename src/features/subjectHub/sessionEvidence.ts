@@ -80,6 +80,9 @@ export function sessionEvidence(
         hubSessionId: result.sessionId,
         hubSessionFinished: index === checked.length - 1,
         unitId: unit.id,
+        ...(unit.version
+          ? { unitVersion: unit.version, logicalUnitId: unit.logicalId }
+          : {}),
         specId: unit.specId,
         officialTopicId: unit.officialTopicId,
         officialSectionId: section.id,

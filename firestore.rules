@@ -598,6 +598,9 @@ service cloud.firestore {
     }
 
     // Idempotency records used by trusted reward and FLOW mutations.
+    // Factory controls are accessible only through verified server routes.
+    match /contentFactoryUnits/{unitId} { allow read, write: if false; }
+    match /contentFactoryControl/{controlId} { allow read, write: if false; }
     match /learningRewards/{rewardId} { allow read, write: if false; }
     match /flowEngagements/{engagementId} { allow read, write: if false; }
   }

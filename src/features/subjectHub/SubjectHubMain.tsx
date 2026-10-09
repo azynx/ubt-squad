@@ -9,6 +9,9 @@ import { navigateToSubject } from "./routing";
 import { tr } from "./copy";
 import type { HubLanguage } from "./types";
 import "./subjectHub.css";
+import { loadReviewedContent } from "./reviewedContent";
+import { SEED_LEARNING_UNITS } from "./seedContent";
+import type { LearningUnit } from "./types";
 
 export function SubjectHubMain({ subjectId }: { subjectId: string }) {
   const app = useApp(),
@@ -34,6 +37,44 @@ export function SubjectHubMain({ subjectId }: { subjectId: string }) {
     partial: false,
   });
   const subject = curriculumSubject(subjectId);
+  const [content, setContent] = useState<{
+    key: string;
+    status: "loading" | "ready" | "error";
+    units: LearningUnit[];
+  }>({ key: "", status: "loading", units: [] });
+  const contentKey = `${uid ?? "guest"}/${subjectId}/${language}`;
+  useEffect(() => {
+    const controller = new AbortController();
+    let disposed = false,
+      busy = false;
+    setContent({ key: contentKey, status: "loading", units: [] });
+    if (!authorised || !subject) return () => controller.abort();
+    const refresh = async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        const units = await loadReviewedContent(
+          subjectId,
+          language,
+          controller.signal,
+        );
+        if (!disposed && auth.currentUser?.uid === uid)
+          setContent({ key: contentKey, status: "ready", units });
+      } catch {
+        if (!disposed)
+          setContent({ key: contentKey, status: "error", units: [] });
+      } finally {
+        busy = false;
+      }
+    };
+    void refresh();
+    const timer = setInterval(refresh, 30000);
+    return () => {
+      disposed = true;
+      controller.abort();
+      clearInterval(timer);
+    };
+  }, [uid, authorised, subjectId, language, revision]);
   useEffect(() => {
     setFeed({
       status: authorised ? "loading" : "signed_out",
@@ -80,8 +121,14 @@ export function SubjectHubMain({ subjectId }: { subjectId: string }) {
           partial: false,
         };
   const model = useMemo(
-    () => subjectHubModel(subjectId, asOf, language, evidence),
-    [subjectId, asOf, language, evidence],
+    () =>
+      subjectHubModel(subjectId, asOf, language, evidence, [
+        ...SEED_LEARNING_UNITS,
+        ...(content.key === contentKey && content.status === "ready"
+          ? content.units
+          : []),
+      ]),
+    [subjectId, asOf, language, evidence, content, contentKey],
   );
   const back = () => {
     window.history.pushState({}, "", "/");
@@ -113,6 +160,13 @@ export function SubjectHubMain({ subjectId }: { subjectId: string }) {
       onSubject={(id) => navigateToSubject(id, app.setActiveTab)}
       onBack={back}
       onRetry={() => setRevision((r) => r + 1)}
+      contentStatus={
+        authorised
+          ? content.key === contentKey
+            ? content.status
+            : "loading"
+          : undefined
+      }
       onSave={async (result, units) => {
         if (!uid || !authorised) throw new Error("Authentication required");
         await saveHubSession(uid, result, units);

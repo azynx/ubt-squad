@@ -28,7 +28,9 @@ export const AdminPanel: React.FC = () => {
     createGroup,
     joinGroupByCode,
     allMembers,
-    currentUser
+    currentUser,
+    firebaseUser,
+    setActiveTab
   } = useApp();
 
   // Group settings state
@@ -97,6 +99,7 @@ export const AdminPanel: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-12 animate-in fade-in duration-300">
+      {firebaseUser?.email === 'dalelhanali517@gmail.com' && firebaseUser.emailVerified && <button className="px-5 py-3 rounded-xl border border-amber-500/40 text-amber-200" onClick={()=>setActiveTab('content_factory')}>Content Factory →</button>}
       {/* Header */}
       <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-slate-900 to-amber-950/30 border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>

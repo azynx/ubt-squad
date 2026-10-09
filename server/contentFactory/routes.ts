@@ -1,0 +1,176 @@
+import { randomUUID } from "node:crypto";
+import { FactoryError } from "./errors";
+import type { Express, RequestHandler } from "express";
+import {
+  requireFounder,
+  createUserRateLimit,
+  type AuthenticatedRequest,
+} from "../apiAuth";
+import { generateContentSafe } from "../aiService";
+import { draftUnit, transition } from "./workflow";
+import {
+  validateRequest,
+  validateUnit,
+  buildDuplicateIndex,
+} from "./validation";
+import { publishedUnits } from "./provider";
+import { coverageReport } from "./report";
+import { generationPrompt, parseGenerated, planBatch } from "./generation";
+import { FirestoreFactoryStore, type FactoryStore } from "./store";
+import { SUBJECT_REGISTRY } from "../../src/curriculum/registry";
+import { activeSpecification } from "../../src/curriculum/catalog";
+import { INTERNAL_SKILLS } from "../../src/curriculum/skills";
+import { LEARNING_RECIPES } from "../../src/curriculum/recipes";
+
+export function registerContentFactory(
+  app: Express,
+  options: {
+    store?: FactoryStore;
+    generate?: (prompt: string) => Promise<string>;
+    founderGuard?: RequestHandler;
+    now?: () => string;
+  } = {},
+) {
+  const store = options.store ?? new FirestoreFactoryStore(),
+    now = options.now ?? (() => new Date().toISOString());
+  const generate =
+    options.generate ??
+    (async (prompt) => {
+      const result = await generateContentSafe({
+        contents: prompt,
+        config: { responseMimeType: "application/json", maxOutputTokens: 6000 },
+      });
+      return result.text ?? "";
+    });
+  const wrap =
+    (
+      handler: (req: AuthenticatedRequest, res: any) => Promise<void>,
+    ): RequestHandler =>
+    async (req, res) => {
+      try {
+        await handler(req as AuthenticatedRequest, res);
+      } catch (error) {
+        // Return bounded validation messages; credentials/SDK internals are never returned.
+        const message = (error as Error)?.message ?? "";
+        const validation =
+          error instanceof FactoryError && message.length < 350;
+        console.warn({
+          operation: "contentFactory",
+          path: req.path,
+          code:
+            (error as any)?.code ??
+            (validation ? "invalid-argument" : "internal"),
+        });
+        res.status(validation ? 400 : 503).json({
+          error: validation
+            ? message
+            : "Content Factory temporarily unavailable. Retry later.",
+        });
+      }
+    };
+  app.get(
+    "/api/learning-content",
+    wrap(async (req, res) => {
+      const subjectId = req.query.subjectId,
+        language = req.query.language;
+      if (
+        typeof subjectId !== "string" ||
+        !SUBJECT_REGISTRY.some((s) => s.id === subjectId) ||
+        !["kk", "ru"].includes(language as string)
+      )
+        throw new FactoryError("Invalid student content scope");
+      const units = store.readPublished
+        ? await store.readPublished(subjectId, language as "kk" | "ru")
+        : await store.read();
+      res.set("Cache-Control", "no-store").json({
+        units: publishedUnits(units, subjectId, language as "kk" | "ru", now()),
+      });
+    }),
+  );
+  const root = "/api/content-factory";
+  app.use(root, options.founderGuard ?? requireFounder);
+  app.get(
+    root,
+    wrap(async (_req, res) => {
+      const units = await store.read();
+      const duplicateIndex = buildDuplicateIndex(units);
+      res.set("Cache-Control", "no-store").json({
+        units: units.map((u) => ({
+          ...u,
+          validationResults: validateUnit(u, units, now(), duplicateIndex),
+        })),
+        coverage: coverageReport(units, now()),
+        curriculum: {
+          subjects: SUBJECT_REGISTRY,
+          specifications: SUBJECT_REGISTRY.map((s) =>
+            activeSpecification(s.id, now().slice(0, 10)),
+          ).filter(Boolean),
+          skills: INTERNAL_SKILLS,
+          recipes: LEARNING_RECIPES,
+        },
+      });
+    }),
+  );
+  app.post(
+    `${root}/plan`,
+    wrap(async (req, res) => {
+      res.json({ requests: planBatch(req.body, await store.read(), now()) });
+    }),
+  );
+  // One unit per call. Batch preparation never invokes models or publishes content.
+  app.post(
+    `${root}/generate`,
+    createUserRateLimit(5),
+    wrap(async (req, res) => {
+      validateRequest(req.body, now());
+      const request = req.body,
+        at = now(),
+        requestId = randomUUID();
+      const output = parseGenerated(
+        await generate(generationPrompt(request, at)),
+      );
+      const unit = draftUnit(
+        request,
+        output,
+        `cf_${randomUUID().replaceAll("-", "")}`,
+        at,
+        requestId,
+        "server-gemini-draft-v1",
+      );
+      const saved = await store.mutate((all) => {
+        unit.validationResults = validateUnit(unit, all, at);
+        return [unit];
+      });
+      res.status(201).json({ unit: saved[0] });
+    }),
+  );
+  app.post(
+    `${root}/units/:id`,
+    createUserRateLimit(60),
+    wrap(async (req, res) => {
+      if (
+        !/^cf_[a-zA-Z0-9_-]{3,100}_v[1-9]\d*$/.test(req.params.id as string) ||
+        !req.body ||
+        Object.keys(req.body).some(
+          (k) =>
+            ![
+              "operation",
+              "expectedRevision",
+              "note",
+              "acknowledgedWarnings",
+              "payload",
+              "answerModel",
+            ].includes(k),
+        )
+      )
+        throw new FactoryError("Invalid editorial command");
+      const actor = { id: req.firebaseUser!.uid, kind: "founder" as const },
+        at = now();
+      res.json({
+        units: await store.mutate((all) =>
+          transition(all, req.params.id as string, req.body, actor, at),
+        ),
+      });
+    }),
+  );
+}
