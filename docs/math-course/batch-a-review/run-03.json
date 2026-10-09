@@ -28,82 +28,122 @@
   "digests": [
     {
       "id": "cf_math_a_rationalizing_denominator_01_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "651b4f4d2ce185cfa828b59614c55dfd71cef748f3eedb50eed7abc1f27f9bd4"
     },
     {
       "id": "cf_math_a_rationalizing_denominator_02_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "63aa277db36dc36d293ce764ebeac7fa7a4cde82d9c3675d7a4b405bdb811b8b"
     },
     {
       "id": "cf_math_a_rationalizing_denominator_03_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "60d0e25a3f452327537ab9f9a4ec6759a62eb3bda2edef0f216a0f22c211daa5"
     },
     {
       "id": "cf_math_a_rationalizing_denominator_04_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "884d5d7aa12dd573bbae09d1bf72023e45bf1dcfe95c835623dc1f8d8b7c6e05"
     },
     {
       "id": "cf_math_a_rationalizing_denominator_05_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "33f04dbd774047ddc239f565471257e51cdf196b4bc3c9ef18a8848424e4089c"
     },
     {
       "id": "cf_math_a_rationalizing_denominator_06_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "08ebc44699562831c1c391c3e699615fa94f4d771efd74dbe24c5f4d00b4a384"
     },
     {
       "id": "cf_math_a_rationalizing_denominator_07_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "6726b1056746fce8ef3a6c99655ffb0d5bef1d1df2fe8d49fdca1a4b049afe8c"
     },
     {
       "id": "cf_math_a_rationalizing_denominator_08_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "98cff34502225846d1b030ff108d67125cbe1558992953a9ab732142163676a7"
     },
     {
       "id": "cf_math_a_rationalizing_denominator_09_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "f3044a109333df78c6d05bcf5cff582f68a1089bea0aa9718f2e459ae0702239"
     },
     {
       "id": "cf_math_a_rationalizing_denominator_10_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "bc2d5103c64b8243950527b54594c3174aa7bce994a313b7a4d8e0637ce69d87"
     },
     {
       "id": "cf_math_a_numeric_expression_order_01_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "3bbda79a203dd0212a8f94d7e6922c79ad8ca0ec83c8fb4e42647935d37edfe3"
     },
     {
       "id": "cf_math_a_numeric_expression_order_02_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "e195bf8fc490f29327b0310f1a51949e61159b8477fced64be325111f050dafd"
     },
     {
       "id": "cf_math_a_numeric_expression_order_03_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "0e122da4252ec9934ecef5bfab92ea9651221af3707242c529cd27afb6055f09"
     },
     {
       "id": "cf_math_a_numeric_expression_order_04_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "3d95d6a69286e4437fddd1aebb9eed2e863c84568f0db6408ee5be5ec9403e92"
     },
     {
       "id": "cf_math_a_numeric_expression_order_05_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "03c028dea92722387556bb3d46cfb27dbd6f944f1888e94e63fa0d0aaf2a74a2"
     },
     {
       "id": "cf_math_a_numeric_expression_order_06_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "5041729a2cc00e80711a3daad5c3f21943195745b5bb106a117f72d2c1ac494d"
     },
     {
       "id": "cf_math_a_numeric_expression_order_07_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "f4cf44da468c22e2fdcc4b0083b3da20fd901444ea5dc1dd309350c15164382a"
     },
     {
       "id": "cf_math_a_numeric_expression_order_08_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "81f502094ab8efad4cc2be5b5eecaf4b6c31cda0bb4574293ce938b997447836"
     },
     {
       "id": "cf_math_a_numeric_expression_order_09_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "cc293a3419ded362c19b563975ba76c33ce20f07b86d04ed8d1e67eacd284955"
     },
     {
       "id": "cf_math_a_numeric_expression_order_10_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "100499f8569b5e9682954fed8063c1ee8cb07cb0c678f8b0f73cd49c70f4bed2"
     }
   ]

@@ -37,86 +37,128 @@
   "warnings": [
     "Automatic validation does not establish educational quality or language quality"
   ],
-  "correctedErrors": [],
+  "correctedErrors": [
+    "Clarified radical scope in three units through explicit agent edit, revision 2; no approval."
+  ],
   "digests": [
     {
       "id": "cf_math_a_principal_square_root_01_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "b1e6562165e7709185bd38c9710e6d12de5c36983db29bf483a03b37958d0f29"
     },
     {
       "id": "cf_math_a_principal_square_root_02_v1",
-      "contentDigest": "a05a1b1d09fa66ca26d274ec8e7bd6853da7164f5e0f9de1f908eb7c31975ed5"
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "b9fb41348be593a5277cbd85e0157dd9942446d5e552d552b8b4abe55e46a3ca"
     },
     {
       "id": "cf_math_a_principal_square_root_03_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "61dd830dd57c20e3f1019a6c5bb96ec932863610ed92c3488d7c4d63bf872e30"
     },
     {
       "id": "cf_math_a_principal_square_root_04_v1",
-      "contentDigest": "6669ded0a7f89f624dc6444c7f4a81079cdbb55d0fb3a02d8671cd177a3b66dc"
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "5442219570ca4a65395a8ff0536fe3f0e51937e89aefd9052627249dd8d6a265"
     },
     {
       "id": "cf_math_a_principal_square_root_05_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "52974757a20cdb27010c1d6c6b89cdb5ae72c9ff63cfeba31195aa7b4d2cb21a"
     },
     {
       "id": "cf_math_a_principal_square_root_06_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "727e220765b24e10499cdd17c7f77503756a8880b99685eaa4de9d8186e00102"
     },
     {
       "id": "cf_math_a_principal_square_root_07_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "829f46a00f17651f13cd0ad65ccf1ce310948bcc639cfed3451e299c0b1a60d7"
     },
     {
       "id": "cf_math_a_principal_square_root_08_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "33e819f3694e9fe49d1eea7d2dd6f0302356a065495472ba67073624709047f5"
     },
     {
       "id": "cf_math_a_principal_square_root_09_v1",
-      "contentDigest": "b7b47da93a97f83aeb2bdc2c398d9a0ef8f8f6e63f0ef3cc4917066da539f0aa"
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "50cf3429ec907acfbfcbe94bcb1cc993d8117c5b614a91324e8afe74c34117b3"
     },
     {
       "id": "cf_math_a_principal_square_root_10_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "5e0def8528ee47fe95c798314db7e22425ee62a6d206ada651bd8f29a1b5bfbd"
     },
     {
       "id": "cf_math_a_root_properties_01_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "22f697db361cf37452ff106841106f66320ab197fda828869e673b497c761a5d"
     },
     {
       "id": "cf_math_a_root_properties_02_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "433beb24ba03d89b3a9497026a3b32b5b8a57d26ff74317c6e4e0ee7f409594f"
     },
     {
       "id": "cf_math_a_root_properties_03_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "a4a12926d6ef3acd453c9e279815be16ffc9702922606bfbb3b46698e7215a54"
     },
     {
       "id": "cf_math_a_root_properties_04_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "3982397b4e33c096fdf47e9d238de6d5b7343c9f67424bfd849e17d49c4e4411"
     },
     {
       "id": "cf_math_a_root_properties_05_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "ad671c2fa1705292bdb8355a776219873a91011196601dbf6f3323f7354d4cc4"
     },
     {
       "id": "cf_math_a_root_properties_06_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "62417cfcf5a26b566bf43e1b157fe00feac7ddcf4b8275f7f261870de10a8910"
     },
     {
       "id": "cf_math_a_root_properties_07_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "8ae4bdf25d99b2be13a2b82721059aac73e69951fdc4961ee6ea61176e62246a"
     },
     {
       "id": "cf_math_a_root_properties_08_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "d9c86bae902871373b68e2dd840a701aca4a6a246fed864b2cb1006321635347"
     },
     {
       "id": "cf_math_a_root_properties_09_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "0cf4059f19800c2a4f8b6e0aee200cc01e98485a3199d11a4253f5dc5d86a33d"
     },
     {
       "id": "cf_math_a_root_properties_10_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "3a72fed6bb7704e0b0201b0da4799ab2b9491dcd2f29b1a8d2e6f15cbacb228a"
     }
   ]

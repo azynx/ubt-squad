@@ -7,7 +7,7 @@
 
 ## cf_math_a_rationalizing_denominator_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Бөлімдегі түбірден қалай арыламыз?
 
@@ -23,7 +23,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_rationalizing_denominator_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Түйіндесті таңдау
 
@@ -39,7 +39,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_rationalizing_denominator_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Бір түбірі бар бөлім
 
@@ -64,7 +64,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_rationalizing_denominator_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Түйіндес таңбаның қатесі
 
@@ -89,7 +89,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_rationalizing_denominator_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Қосынды бөлім
 
@@ -114,7 +114,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_rationalizing_denominator_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Дәл өлшем коэффициенті
 
@@ -139,7 +139,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_rationalizing_denominator_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Екі кері шаманың қосындысы
 
@@ -164,7 +164,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_rationalizing_denominator_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Коэффициентті қысқарт
 
@@ -189,7 +189,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_rationalizing_denominator_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Айырмалы түбірлер
 
@@ -214,7 +214,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_rationalizing_denominator_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Түйіндес жұптың айырмасы
 
@@ -239,7 +239,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_numeric_expression_order_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Амалдардың реті
 
@@ -255,7 +255,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_numeric_expression_order_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Теріс сан мен жақша
 
@@ -271,7 +271,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_numeric_expression_order_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Жақшадан баста
 
@@ -296,7 +296,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_numeric_expression_order_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Бір деңгейдегі амал қатесі
 
@@ -321,7 +321,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_numeric_expression_order_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Минус дәрежеден тыс
 
@@ -346,7 +346,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_numeric_expression_order_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Билетке жеңілдік
 
@@ -371,7 +371,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_numeric_expression_order_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Ортақ шығынды бөлу
 
@@ -396,7 +396,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_numeric_expression_order_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Дәрежеден кейін көбейту
 
@@ -421,7 +421,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_numeric_expression_order_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Ішкі азайтуды сақта
 
@@ -446,7 +446,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_numeric_expression_order_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Кезеңді тариф
 

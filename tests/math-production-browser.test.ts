@@ -382,7 +382,7 @@ try {
   );
   assert.ok(
     productionRecords.every(
-      (u: any) => u.status === "needs_review" && u.reviewMetadata.length === 0,
+      (u: any) => u.status === "needs_review" && u.reviewMetadata.every((r: any) => r.operation === "edit"),
     ),
   );
   console.log(

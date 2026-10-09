@@ -7,7 +7,7 @@
 
 ## cf_math_a_scientific_notation_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Стандарт түрдің екі шарты
 
@@ -23,7 +23,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_scientific_notation_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Көбейтіндіден кейін қайта қалыпқа келтір
 
@@ -39,7 +39,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_scientific_notation_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Көрсеткішті анықта
 
@@ -64,7 +64,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_scientific_notation_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Кішкентай санның таңбасы
 
@@ -89,7 +89,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_scientific_notation_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Коэффициентті қалыпқа келтір
 
@@ -114,7 +114,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_scientific_notation_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Файлдардың жалпы көлемі
 
@@ -139,7 +139,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_scientific_notation_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Салыстырмалы өлшем
 
@@ -164,7 +164,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_scientific_notation_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Стандарт коэффициент
 
@@ -189,7 +189,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_scientific_notation_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Әртүрлі дәрежені қосу
 
@@ -214,7 +214,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_scientific_notation_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Өлшем мен санды бірге түрлендір
 
@@ -239,7 +239,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_ratios_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Қай катет қай бұрышқа қатысты?
 
@@ -255,7 +255,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_ratios_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Бір үшбұрыш, екі сүйір бұрыш
 
@@ -271,7 +271,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_ratios_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Қарсы катетті анықта
 
@@ -296,7 +296,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_ratios_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Гипотенузаны шатастыру
 
@@ -321,7 +321,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_ratios_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Іргелес катетті өзгерт
 
@@ -346,7 +346,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_ratios_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Баспалдақтың биіктігі
 
@@ -371,7 +371,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_ratios_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Көлбеу жолдың көлденең проекциясы
 
@@ -396,7 +396,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_ratios_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Синус қатынасын еске түсір
 
@@ -421,7 +421,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_ratios_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Бұрыштың рөлін ауыстыр
 
@@ -446,7 +446,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_ratios_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Тангенс пен Пифагорды біріктір
 

@@ -7,7 +7,7 @@
 
 ## cf_math_a_trig_sum_double_angle_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Қосынды бұрыштың формулалары
 
@@ -23,7 +23,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_sum_double_angle_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Қос бұрыштағы екі түрлі таңба
 
@@ -39,7 +39,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_sum_double_angle_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Қос бұрыштың синусы
 
@@ -64,7 +64,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_sum_double_angle_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Қосынды орнына қосу қатесі
 
@@ -89,7 +89,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_sum_double_angle_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Косинустың балама түрі
 
@@ -114,7 +114,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_sum_double_angle_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Қос бұрыш арқылы проекция
 
@@ -139,7 +139,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_sum_double_angle_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Қосындыдағы арнайы бұрыш
 
@@ -164,7 +164,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_sum_double_angle_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Косинус айырмасын еске түсір
 
@@ -189,7 +189,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_sum_double_angle_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Квадраттардың айырмасы
 
@@ -214,7 +214,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_sum_double_angle_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Қосынды, квадрат және аралас мүше
 
@@ -239,7 +239,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_expression_transform_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Өрнек түрін не үшін өзгертеміз?
 
@@ -255,7 +255,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_expression_transform_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Теңдік арқылы қысқарту
 
@@ -271,7 +271,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_expression_transform_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Бірді таны
 
@@ -296,7 +296,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_expression_transform_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Қысқартудағы квадрат қатесі
 
@@ -321,7 +321,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_expression_transform_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Айырманы қайта жаз
 
@@ -346,7 +346,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_expression_transform_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Модельдің бұрышқа тәуелсіздігі
 
@@ -371,7 +371,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_expression_transform_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Күрделі қатынасты қысқарт
 
@@ -396,7 +396,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_expression_transform_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Негізгі теңдікті қайта қолдан
 
@@ -421,7 +421,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_expression_transform_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Қатынастың шарты
 
@@ -446,7 +446,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_expression_transform_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Үш түрлі түрлендіру
 

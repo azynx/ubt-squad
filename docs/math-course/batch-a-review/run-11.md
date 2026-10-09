@@ -7,7 +7,7 @@
 
 ## cf_math_a_polynomial_operations_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Ұқсас мүшелер және жақшалар
 
@@ -23,7 +23,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_polynomial_operations_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Коэффициент және мән қоюмен тексеру
 
@@ -39,7 +39,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_polynomial_operations_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Ұқсас мүшелер
 
@@ -64,7 +64,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_polynomial_operations_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Жақша алдындағы минус
 
@@ -89,7 +89,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_polynomial_operations_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Көбейтінді коэффициенті
 
@@ -114,7 +114,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_polynomial_operations_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Екі бөліктің ауданы
 
@@ -139,7 +139,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_polynomial_operations_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Модельдің өзгерісі
 
@@ -164,7 +164,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_polynomial_operations_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Бірмүшелерді көбейту
 
@@ -189,7 +189,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_polynomial_operations_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Қосындының бос мүшесі
 
@@ -214,7 +214,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_polynomial_operations_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Жиектеменің ауданы
 
@@ -239,7 +239,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_identities_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Қысқаша көбейту формулалары
 
@@ -255,7 +255,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_identities_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Үлкен сандарды құрылыммен есепте
 
@@ -271,7 +271,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_identities_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Аралас мүшенің коэффициенті
 
@@ -296,7 +296,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_identities_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Квадраттар қосындысы емес
 
@@ -321,7 +321,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_identities_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Айырманың таңбасы
 
@@ -346,7 +346,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_identities_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Ойша көбейту
 
@@ -371,7 +371,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_identities_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Ауданның өзгерісі
 
@@ -396,7 +396,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_identities_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Қосынды мен айырма
 
@@ -421,7 +421,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_identities_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Аралас мүшені алып таста
 
@@ -446,7 +446,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_identities_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Екі квадрат пен көбейтінді
 

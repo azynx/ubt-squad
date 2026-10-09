@@ -5,7 +5,7 @@ import {
   existsSync,
   renameSync,
 } from "node:fs";
-import { draftUnit } from "../server/contentFactory/workflow";
+import { draftUnit, transition } from "../server/contentFactory/workflow";
 import {
   validateUnit,
   buildDuplicateIndex,
@@ -115,11 +115,21 @@ for (const run of selection) {
     )
       throw Error(unit.id + ": " + JSON.stringify(unit.validationResults));
     const old = saved.find((u) => u.id === unit.id);
-    if (old && contentDigest(old) !== contentDigest(unit))
-      throw Error(
-        "Existing draft content differs; use explicit editorial revision: " +
-          unit.id,
-      );
+    if (old && contentDigest(old) !== contentDigest(unit)) {
+      const permitted = ["02", "04", "09"].map(slot => `cf_math_a_principal_square_root_${slot}_v1`);
+      if (!process.argv.includes("--clarify-root-notation") || old.status !== "needs_review" || !permitted.includes(old.id))
+        throw Error("Existing draft content differs; use explicit editorial revision: " + unit.id);
+      const edited = transition(catalog.map(u => u.id === old.id ? old : u), old.id, {
+        operation: "edit", expectedRevision: old.revision,
+        note: "Clarify radical scope with explicit parentheses; mathematical answer remains unchanged.",
+        acknowledgedWarnings: old.validationResults.warnings,
+        payload: unit.payload, answerModel: unit.answerModel,
+      }, { id: "codex-math-production", kind: "agent_editor" }, at)[0];
+      Object.assign(unit, edited);
+    } else if (old) {
+      // Preserve revision and audit history on idempotent production reruns.
+      Object.assign(unit, old);
+    }
   }
   saved = [...saved.filter((u) => !incomingIds.has(u.id)), ...drafts];
   writeFileSync(output + ".tmp", JSON.stringify(saved, null, 2) + "\n");
@@ -151,7 +161,7 @@ for (const run of selection) {
       })),
     warnings: [...new Set(drafts.flatMap((u) => u.validationResults.warnings))],
     correctedErrors:
-      run === 11
+      run === 1 ? ["Clarified radical scope in three units through explicit agent edit, revision 2; no approval."] : run === 11
         ? [
             "Replaced accidentally Russian polynomial teaching text with KK before draft persistence.",
           ]
@@ -160,7 +170,7 @@ for (const run of selection) {
               "Closed a missing parenthesis in the independent checking expression before draft persistence.",
             ]
           : [],
-    digests: drafts.map((u) => ({ id: u.id, contentDigest: contentDigest(u) })),
+    digests: drafts.map((u) => ({ id: u.id, version: u.version, revision: u.revision, contentDigest: contentDigest(u) })),
   };
   writeFileSync(
     `${reviewDir}/run-${String(run).padStart(2, "0")}.json`,
@@ -178,7 +188,7 @@ for (const run of selection) {
       ...drafts.flatMap((u) => [
         "## " + u.id,
         "",
-        `${u.learningAction} / ${u.recipeAction} / ${u.difficulty}`,
+        `${u.learningAction} / ${u.recipeAction} / ${u.difficulty} · version ${u.version} / revision ${u.revision}`,
         "",
         u.payload.title,
         "",

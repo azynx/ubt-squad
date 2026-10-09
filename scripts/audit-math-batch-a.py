@@ -35,7 +35,7 @@ def number(expression):
 
 errors, checked = [], []
 for unit in records:
-    if unit["status"] != "needs_review" or unit["reviewMetadata"]:
+    if unit["status"] != "needs_review" or any(r["operation"] != "edit" for r in unit["reviewMetadata"]):
         errors.append(unit["id"] + ": unexpected editorial state")
     if unit["learningAction"] == "learn": continue
     try:
@@ -66,7 +66,7 @@ for unit in records:
         errors.append(unit["id"] + ": " + str(exc))
 
 assert len(records) == 270 and len(checked) == 216, (len(records), len(checked), errors)
-report = {"implementation":"independent Python AST interpreter; no eval", "records":len(records), "assessmentsChecked":len(checked), "errors":errors, "factoryFileSha256":hashlib.sha256(data_path.read_bytes()).hexdigest(),"editorialApproval":False,"answers":checked}
+report = {"implementation":"independent Python AST interpreter; no eval", "records":len(records), "assessmentsChecked":len(checked), "errors":errors, "factoryFileSha256":hashlib.sha256(data_path.read_text(encoding="utf-8").encode("utf-8")).hexdigest(),"fileDigestEncoding":"UTF-8 with LF line endings","editorialApproval":False,"answers":checked}
 Path("docs/math-course/batch-a-review/independent-audit.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
 if errors: raise SystemExit("\n".join(errors))
 for path in (Path("src/curriculum/mathProductionStatus.json"),Path("docs/math-course/batch-a-review/summary.json")):

@@ -7,7 +7,7 @@
 
 ## cf_math_a_factorization_identities_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Формуланы кері бағытта оқы
 
@@ -23,7 +23,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_identities_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Коэффициент пен толық квадрат
 
@@ -39,7 +39,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_identities_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Айырмадағы көбейткіш
 
@@ -64,7 +64,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_identities_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Квадраттың коэффициенті
 
@@ -89,7 +89,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_identities_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Толық квадратты тану
 
@@ -114,7 +114,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_identities_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Ойша үлкен айырма
 
@@ -139,7 +139,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_identities_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Куб көлемдерінің айырмасы
 
@@ -164,7 +164,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_identities_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Куб қосындысындағы белгі
 
@@ -189,7 +189,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_identities_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Айырманың квадраты
 
@@ -214,7 +214,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_identities_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Үш мүшеден түбір қосындысына
 
@@ -239,7 +239,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_algebraic_fractions_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Қысқартылатын нәрсе — көбейткіш
 
@@ -255,7 +255,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_algebraic_fractions_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Ортақ бөлім және бастапқы тыйым
 
@@ -271,7 +271,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_algebraic_fractions_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Жіктеп қысқарт
 
@@ -296,7 +296,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_algebraic_fractions_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Қосынды мүшесін қысқарту қатесі
 
@@ -321,7 +321,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_algebraic_fractions_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Ортақ бөліммен қос
 
@@ -346,7 +346,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_algebraic_fractions_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Өнімділіктерді біріктіру
 
@@ -371,7 +371,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_algebraic_fractions_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Бөліндінің бастапқы шектеуі
 
@@ -396,7 +396,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_algebraic_fractions_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Айырманы ортақ бөлімге келтір
 
@@ -421,7 +421,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_algebraic_fractions_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Қысқартудан кейінгі тыйым
 
@@ -446,7 +446,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_algebraic_fractions_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Екі бөлшек пен мән қою
 

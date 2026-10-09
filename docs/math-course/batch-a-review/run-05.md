@@ -7,7 +7,7 @@
 
 ## cf_math_a_integer_powers_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Дәреже және оның негізі
 
@@ -23,7 +23,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_integer_powers_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Жұп пен тақ дәрежені салыстыр
 
@@ -39,7 +39,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_integer_powers_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Қайталанған көбейту
 
@@ -64,7 +64,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_integer_powers_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Теріс негіздің қатесі
 
@@ -89,7 +89,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_integer_powers_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Жақшаны өзгерту
 
@@ -114,7 +114,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_integer_powers_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Қайталанған екі еселену
 
@@ -139,7 +139,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_integer_powers_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Көлемге масштаб
 
@@ -164,7 +164,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_integer_powers_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Таңба мен жұп дәреже
 
@@ -189,7 +189,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_integer_powers_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Дәреже дәрежесі
 
@@ -214,7 +214,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_integer_powers_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Қайталану және тұрақты шығын
 
@@ -239,7 +239,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_zero_exponent_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Нөлінші дәреженің шарты
 
@@ -255,7 +255,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_zero_exponent_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Нөл нәтиже емес, көрсеткіш
 
@@ -271,7 +271,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_zero_exponent_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Нөлінші дәреже
 
@@ -296,7 +296,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_zero_exponent_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Қате теріс нәтиже
 
@@ -321,7 +321,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_zero_exponent_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Жақшадан кейін тексер
 
@@ -346,7 +346,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_zero_exponent_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Өсу моделі бастапқы сәтте
 
@@ -371,7 +371,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_zero_exponent_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Бірлік көбейткішті бөліп ал
 
@@ -396,7 +396,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_zero_exponent_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Шартты қайта шақыр
 
@@ -421,7 +421,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_zero_exponent_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Нөл негіз бен нөл көрсеткіш
 
@@ -446,7 +446,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_zero_exponent_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Тыйым салынған аргумент
 

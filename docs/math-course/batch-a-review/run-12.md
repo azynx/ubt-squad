@@ -7,7 +7,7 @@
 
 ## cf_math_a_common_factor_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Ортақ көбейткішті шығару
 
@@ -23,7 +23,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_common_factor_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Теріс көбейткішті шығар
 
@@ -39,7 +39,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_common_factor_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Сандық ортақ көбейткіш
 
@@ -64,7 +64,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_common_factor_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Бір мүшені ғана бөлу қатесі
 
@@ -89,7 +89,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_common_factor_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Ең кіші дәрежені ал
 
@@ -114,7 +114,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_common_factor_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Ортақ тариф
 
@@ -139,7 +139,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_common_factor_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Бірдей жақшаны таны
 
@@ -164,7 +164,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_common_factor_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Сыртқы минусты сақта
 
@@ -189,7 +189,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_common_factor_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Бірдей әріптік бөлік
 
@@ -214,7 +214,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_common_factor_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Екі ортақ көбейткіш
 
@@ -239,7 +239,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_grouping_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Топтастырудың мақсаты
 
@@ -255,7 +255,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_grouping_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Жақшаны бірдей жаса
 
@@ -271,7 +271,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_grouping_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Ортақ жақша
 
@@ -296,7 +296,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_grouping_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Теріс топтағы таңба
 
@@ -321,7 +321,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_grouping_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Топтау реті өзгеше
 
@@ -346,7 +346,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_grouping_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Аудан бөліктерін біріктір
 
@@ -371,7 +371,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_grouping_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Жаңа әріптік модель
 
@@ -396,7 +396,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_grouping_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Соңғы көбейткіштің саны
 
@@ -421,7 +421,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_grouping_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Жақшаны −1-мен ауыстыру
 
@@ -446,7 +446,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_grouping_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Топтау және нөлдер
 

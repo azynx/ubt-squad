@@ -7,7 +7,7 @@
 
 ## cf_math_a_simplifying_radicals_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Толық квадрат көбейткішін шығар
 
@@ -23,7 +23,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_simplifying_radicals_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Әріп болғанда таңбаны тексер
 
@@ -39,7 +39,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_simplifying_radicals_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Толық квадратты тап
 
@@ -64,7 +64,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_simplifying_radicals_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Ықшамдау қатесі
 
@@ -89,7 +89,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_simplifying_radicals_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Таңба өзгергендегі коэффициент
 
@@ -114,7 +114,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_simplifying_radicals_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Диагональдың дәл жазылуы
 
@@ -139,7 +139,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_simplifying_radicals_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Бірдей радикалға келтір
 
@@ -164,7 +164,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_simplifying_radicals_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Ең соңғы коэффициент
 
@@ -189,7 +189,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_simplifying_radicals_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Айнымалының модулі
 
@@ -214,7 +214,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_simplifying_radicals_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Үш мүшені бір радикалға жина
 
@@ -239,7 +239,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radical_operations_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Қандай түбірлер қосылады?
 
@@ -255,7 +255,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radical_operations_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Түйіндес көбейткіштер
 
@@ -271,7 +271,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radical_operations_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Түйіндес көбейтінді
 
@@ -296,7 +296,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radical_operations_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Коэффициентті жоғалтпа
 
@@ -321,7 +321,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radical_operations_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Жақша ішіндегі ықшамдау
 
@@ -346,7 +346,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radical_operations_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Тіктөртбұрыштың ауданы
 
@@ -371,7 +371,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radical_operations_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Қосылған кесіндінің квадраты
 
@@ -396,7 +396,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radical_operations_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Бөліндіні еске түсір
 
@@ -421,7 +421,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radical_operations_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Квадратты ашпай ықшамда
 
@@ -446,7 +446,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radical_operations_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Өрнектің екі бөлігін салыстыр
 

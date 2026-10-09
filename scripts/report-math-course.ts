@@ -94,7 +94,7 @@ const scopePending = skills
   .map((s) => s.skillId);
 const report = {
   schemaVersion: 1,
-  baseMainCommit: "cfcbba1",
+  baseMainCommit: "9a88296",
   specId: spec.id,
   sourceUrl: spec.sourceUrl,
   sourceSha256: spec.sourceSha256,

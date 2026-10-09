@@ -7,7 +7,7 @@
 
 ## cf_math_a_trig_identities_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Негізгі теңдік және шарт
 
@@ -23,7 +23,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_identities_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Ширек таңбаны анықтайды
 
@@ -39,7 +39,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_identities_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Квадраттар қосындысы
 
@@ -64,7 +64,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_identities_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Косинус таңбасын түзет
 
@@ -89,7 +89,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_identities_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Бөлінді арқылы тангенс
 
@@ -114,7 +114,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_identities_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Көлбеудің жетіспейтін проекциясы
 
@@ -139,7 +139,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_identities_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Квадраттар теңдігін қолдан
 
@@ -164,7 +164,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_identities_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Қалған квадрат
 
@@ -189,7 +189,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_identities_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Бөліндінің таңбасы
 
@@ -214,7 +214,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_identities_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Ширек, квадрат және қатынас
 
@@ -239,7 +239,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_reduction_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Келтіру формуласы және тірек бұрыш
 
@@ -255,7 +255,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_reduction_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Ширекті бөлек тексер
 
@@ -271,7 +271,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_reduction_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Толық айналымды қысқарт
 
@@ -296,7 +296,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_reduction_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Функция атауын шатастыру
 
@@ -321,7 +321,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_reduction_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Теріс аргумент
 
@@ -346,7 +346,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_reduction_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Бағыт ауысқан проекция
 
@@ -371,7 +371,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_reduction_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Екі толық айналымнан кейін
 
@@ -396,7 +396,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_reduction_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Косинустың жұптығы
 
@@ -421,7 +421,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_reduction_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 180° арқылы келтір
 
@@ -446,7 +446,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_reduction_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Период пен тақтықты біріктір
 

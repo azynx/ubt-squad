@@ -6,7 +6,7 @@
 
 ## cf_math_a_fraction_power_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Бөлшек көрсеткіш пен түбір
 
@@ -22,7 +22,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_power_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Алдымен түбір, кейін дәреже
 
@@ -38,7 +38,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_power_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Жарты көрсеткіш
 
@@ -63,7 +63,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_power_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Көрсеткіштің бөлшегін қате бөлу
 
@@ -88,7 +88,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_power_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Теріс бөлшек көрсеткіш
 
@@ -113,7 +113,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_power_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Көлемнен қырды қалпына келтір
 
@@ -138,7 +138,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_power_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Масштаб көрсеткіші
 
@@ -163,7 +163,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_power_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Төртінші түбір
 
@@ -188,7 +188,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_power_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Бірдей негізді қысқарт
 
@@ -213,7 +213,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_power_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Түбір, кері шама және қатынас
 

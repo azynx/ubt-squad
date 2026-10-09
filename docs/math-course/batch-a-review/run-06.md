@@ -7,7 +7,7 @@
 
 ## cf_math_a_negative_exponent_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Теріс көрсеткіш — кері шама
 
@@ -23,7 +23,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_negative_exponent_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Бөлшек негізді аудар
 
@@ -39,7 +39,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_negative_exponent_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Кері дәрежені тап
 
@@ -64,7 +64,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_negative_exponent_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Теріс негіздің белгісі
 
@@ -89,7 +89,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_negative_exponent_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Бөлшек негізді өзгерту
 
@@ -114,7 +114,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_negative_exponent_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Кезең сайын кемитін сигнал
 
@@ -139,7 +139,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_negative_exponent_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Бірлікті түрлендіру
 
@@ -164,7 +164,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_negative_exponent_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Теріс тақ дәреже
 
@@ -189,7 +189,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_negative_exponent_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Кері дәрежемен қысқарту
 
@@ -214,7 +214,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_negative_exponent_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Екі модельді салыстыр
 
@@ -239,7 +239,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_exponent_laws_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Негіз бен көрсеткішті тексер
 
@@ -255,7 +255,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_exponent_laws_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Үш түрлі ережені ажырат
 
@@ -271,7 +271,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_exponent_laws_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Бірдей негіздің көбейтіндісі
 
@@ -296,7 +296,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_exponent_laws_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Бөлуді қосумен шатастыру
 
@@ -321,7 +321,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_exponent_laws_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Негіздері әртүрлі
 
@@ -346,7 +346,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_exponent_laws_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Екі кезеңдік көбейту
 
@@ -371,7 +371,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_exponent_laws_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Өлшем масштабын біріктіру
 
@@ -396,7 +396,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_exponent_laws_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Дәреже дәрежесін шақыр
 
@@ -421,7 +421,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_exponent_laws_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Бір негізге келтір
 
@@ -446,7 +446,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_exponent_laws_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Қуаттарды араластыр
 

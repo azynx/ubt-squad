@@ -11,7 +11,7 @@
 | Units with closed-schema visual configurations | 15 |
 | Complete published granular packs | 0 |
 
-All records are `needs_review`, version 1 / revision 1, with empty editorial receipts. IDs and exact payload digests are pinned in the run JSON files. Re-running production refuses to overwrite a changed payload. The prior 60-unit pilot is unchanged.
+All records are `needs_review`, version 1. Three root-notation clarifications have revision 2 and agent edit receipts; the other 267 have revision 1. No founder approval/publication receipts exist. IDs and exact payload digests are pinned in the run JSON files. Re-running production refuses to overwrite a changed payload without an explicit edit and preserves existing revision history. The prior 60-unit pilot is unchanged.
 
 ## Review all content
 
@@ -39,7 +39,7 @@ Each linked Markdown packet contains the actual KK teaching text, question, opti
 - Factory validation: schema, topic/skill scope, exact pack slots, one valid key, domains supported by the checking expression, options, duplicate and near-duplicate checks. No unresolved validation errors or duplicate warnings.
 - Independent Python AST arithmetic interpreter checks all 216 numeric assessment keys separately from the TypeScript parser. It verifies one matching option and the authored key, triangle geometry and assessment visual leakage. This validates calculations, not whether a prompt semantically matches its model; founder review must check that distinction.
 - [Independent audit](independent-audit.json) pins the complete draft file SHA-256 and assessment results. Units contain varied solve/error diagnosis/context/recall/multi-step tasks; difficulty and KK language remain editorial review items.
-- Corrections before draft persistence: run 11 replaced accidentally Russian polynomial text with KK; run 13 fixed an unclosed checking-expression parenthesis. Persisted revision-1 payloads passed revalidation.
+- Corrections before draft persistence: run 11 replaced accidentally Russian polynomial text with KK; run 13 fixed an unclosed checking-expression parenthesis. A final notation audit added explicit root-scope parentheses in principal-square-root units 02, 04 and 09 via the existing edit transition (revision 2). All current payloads passed revalidation.
 - Real SubjectHubMain, LearningSession, API auth middleware and Factory routes were exercised locally on `/learn/math`: all 270 units rendered, 216 correct answers received feedback, 15 visuals rendered, 135 sessions completed and 270 learningEvents received persistence acknowledgements.
 - Browser release transitions and persistence are disposable in-memory fixtures. No live account, production Firebase write or production publication is claimed. Only fixtures were approved/published to test student access; repository records remain private.
 - Student access checks: signed-out 401, student founder-queue access 403, needs_review and approved-only units invisible, published fixtures visible, successful empty catalog accepted. Errors propagate independently of the curriculum map.
@@ -51,7 +51,7 @@ Each linked Markdown packet contains the actual KK teaching text, question, opti
 
 ## Checks run
 
-TypeScript and production build passed. Relevant suites: 103 tests passed; one Firestore emulator integration test was skipped because no emulator was running. The final browser sweep passed all 27 packs. It exposed and resolved a transition race that could erase a fast first answer; input now resets before the next unit paints. Build retains its existing large-chunk warning.
+TypeScript and production build passed. Relevant suites: 113 tests passed (including 10 upstream History regression checks); one Firestore emulator integration test was skipped because no emulator was running. The final browser sweep passed all 27 packs. It exposed and resolved a transition race that could erase a fast first answer; input now resets before the next unit paints. Build retains its existing large-chunk warning.
 
 ## Storage and publication checkpoint
 

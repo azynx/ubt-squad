@@ -7,7 +7,7 @@
 
 ## cf_math_a_variable_expressions_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Әріпті санмен алмастыру
 
@@ -23,7 +23,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_variable_expressions_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Мәнді қойып, амал ретін сақта
 
@@ -39,7 +39,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_variable_expressions_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Теріс мәнді алмастыр
 
@@ -64,7 +64,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_variable_expressions_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Квадраттау қатесі
 
@@ -89,7 +89,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_variable_expressions_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Екі әріпті алмастыр
 
@@ -114,7 +114,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_variable_expressions_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Жол формуласындағы бірліктер
 
@@ -139,7 +139,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_variable_expressions_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Бастапқы қор бар модель
 
@@ -164,7 +164,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_variable_expressions_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Жақшалы айырманы еске түсір
 
@@ -189,7 +189,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_variable_expressions_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Бөлшектегі мән қою
 
@@ -214,7 +214,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_variable_expressions_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Екі формуланы байланыстыр
 
@@ -239,7 +239,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_expressions_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Бөлшек өрнектің анықталуы
 
@@ -255,7 +255,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_expressions_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Анықталмаған мен нөлдің айырмасы
 
@@ -271,7 +271,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_expressions_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Алым мен бөлімді жеке есепте
 
@@ -296,7 +296,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_expressions_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Қысқартуға дейінгі шектеу
 
@@ -321,7 +321,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_expressions_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Алым нөл болғанда
 
@@ -346,7 +346,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_expressions_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Өнімділік қатынасы
 
@@ -371,7 +371,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_expressions_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Өзгермелі орташа шығын
 
@@ -396,7 +396,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_expressions_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Теріс бөлімнің таңбасы
 
@@ -421,7 +421,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_expressions_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Ортақ бөлімге келтіру
 
@@ -446,7 +446,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_expressions_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Шектеуді сақтап қосынды есепте
 

@@ -3,7 +3,8 @@
   "records": 270,
   "assessmentsChecked": 216,
   "errors": [],
-  "factoryFileSha256": "8c78fa55208e813e727e80e9ec7af29d9f83ead1ea24d05c792146c03b4152fc",
+  "factoryFileSha256": "87fc2e90507538ce1b5e952ec1f230aed0431852691eff8ec6435887dd45e5e4",
+  "fileDigestEncoding": "UTF-8 with LF line endings",
   "editorialApproval": false,
   "answers": [
     {

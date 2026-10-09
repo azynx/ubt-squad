@@ -24,42 +24,62 @@
   "digests": [
     {
       "id": "cf_math_a_fraction_power_01_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "478bb65e8c4640be921a05e1a1139af18029e0dde6d5288a5c6f14c8a7589363"
     },
     {
       "id": "cf_math_a_fraction_power_02_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "d6b4574d67e9728df2db4f92a38295c303c056dca3b2139460673cd69e723015"
     },
     {
       "id": "cf_math_a_fraction_power_03_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "cd7b57fd14bc14e43c3d11a23afa1b2ac1e43462f3c88778bc640954d03d81d3"
     },
     {
       "id": "cf_math_a_fraction_power_04_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "2705019d269cd81f6412cde359938a891d2f4692ebfbd3174b1fdf4d494bc5a9"
     },
     {
       "id": "cf_math_a_fraction_power_05_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "8059484c12c4c495871e1afa0fd090ba218a8d0905ee1cd6a9c65033bd5c9d07"
     },
     {
       "id": "cf_math_a_fraction_power_06_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "0ff08bafe096af5c52f85f39d99306e74bfd5afea65f60d26e4fc1bddd9cf357"
     },
     {
       "id": "cf_math_a_fraction_power_07_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "6104e6790173c41bbb0198d2b4b16d2a6aa6a22e444039d176ca57c6087f9a91"
     },
     {
       "id": "cf_math_a_fraction_power_08_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "c3cfdcb4f49682b739d423f0a5af38a234a5350a3de1a839b6efc2f0d0c7988c"
     },
     {
       "id": "cf_math_a_fraction_power_09_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "037e2faf9b15beb971f81c9ac9b3c1685552d309d27ff8318833ed8d7634eb99"
     },
     {
       "id": "cf_math_a_fraction_power_10_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "11c24cb3c0d4cf9c29c4edda119a4de0c9d1f7a18d8d9db746fb233216530b93"
     }
   ]

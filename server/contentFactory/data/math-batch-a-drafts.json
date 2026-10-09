@@ -69,10 +69,10 @@
     "id": "cf_math_a_principal_square_root_02_v1",
     "logicalId": "cf_math_a_principal_square_root_02",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Теңдеудің түбірі мен түбір таңбасын ажырат",
-      "body": "x² = 64 теңдеуінде x = 8 немесе x = −8. Ал √64 = 8: түбір таңбасы теріс емес мәнді таңдайды. √(−8)² = 8, өйткені алдымен квадрат есептеледі.\n\nЖауапты тексеру үшін 8² = 64 екенін және 8 ≥ 0 шартын бірге тексер.",
+      "body": "x² = 64 теңдеуінде x = 8 немесе x = −8. Ал √64 = 8: түбір таңбасы теріс емес мәнді таңдайды. √((−8)²) = 8, өйткені алдымен квадрат есептеледі.\n\nЖауапты тексеру үшін 8² = 64 екенін және 8 ≥ 0 шартын бірге тексер.",
       "visual": {
         "kind": "root_tiles",
         "area": 64
@@ -96,11 +96,23 @@
       "checks": [
         "Reviewed current curriculum and recipe references"
       ],
-      "fingerprint": "1ef4bd30efd3475f105bc11ea16be1cd5e5d6d5152955b5bba8888a0a49167f3",
+      "fingerprint": "3c0f60ea44ee8c352eb842cb460c2a6e4aa71df3e6596a331299cf2197f90ba9",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T15:00:00.000Z",
+        "note": "Clarify radical scope with explicit parentheses; mathematical answer remains unchanged.",
+        "contentDigest": "b9fb41348be593a5277cbd85e0157dd9942446d5e552d552b8b4abe55e46a3ca",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -202,11 +214,11 @@
     "id": "cf_math_a_principal_square_root_04_v1",
     "logicalId": "cf_math_a_principal_square_root_04",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Қате таңбаны түзет",
-      "body": "Оқушы √(−12)² = −12 деді. Дұрыс мән қандай?",
-      "prompt": "Оқушы √(−12)² = −12 деді. Дұрыс мән қандай?",
+      "body": "Оқушы √((−12)²) = −12 деді. Дұрыс мән қандай?",
+      "prompt": "Оқушы √((−12)²) = −12 деді. Дұрыс мән қандай?",
       "options": [
         {
           "id": "d",
@@ -228,7 +240,7 @@
       "correctAnswerIds": [
         "a"
       ],
-      "feedback": "√a² = |a|. −12 квадраты 144, оның теріс емес түбірі 12; түбір мен квадратты таңбасын ескермей қысқартуға болмайды.\n\nТексеру өрнегі: sqrt((-12)^2)",
+      "feedback": "√(a²) = |a|. −12 квадраты 144, оның теріс емес түбірі 12; түбір мен квадратты таңбасын ескермей қысқартуға болмайды.\n\nТексеру өрнегі: sqrt((-12)^2)",
       "evidenceReference": "sqrt((-12)^2)"
     },
     "answerModel": {
@@ -254,11 +266,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "c78fb830b8632ecf7acfc6d3d88e823fbf412a41472e041f1619e89a9cebeeee",
+      "fingerprint": "33cdaabfff457016651d12767e5328feaed05a25395757dabb9d945c779f8fa8",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T15:00:00.000Z",
+        "note": "Clarify radical scope with explicit parentheses; mathematical answer remains unchanged.",
+        "contentDigest": "4431ea6c608cff13b9c9c56ffa805a95fb8a6b06b780e57188ca200ae1a48595",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -597,11 +621,11 @@
     "id": "cf_math_a_principal_square_root_09_v1",
     "logicalId": "cf_math_a_principal_square_root_09",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Модульді еске түсір",
-      "body": "a = −7 болса, √a² − a мәнін тап.",
-      "prompt": "a = −7 болса, √a² − a мәнін тап.",
+      "body": "a = −7 болса, √(a²) − a мәнін тап.",
+      "prompt": "a = −7 болса, √(a²) − a мәнін тап.",
       "options": [
         {
           "id": "a",
@@ -623,7 +647,7 @@
       "correctAnswerIds": [
         "a"
       ],
-      "feedback": "√a² = |a| = 7. Сондықтан 7 − (−7) = 14. √a²-ты a деп алсаң, қате 0 шығар еді.\n\nТексеру өрнегі: sqrt((-7)^2)-(-7)",
+      "feedback": "√(a²) = |a| = 7. Сондықтан 7 − (−7) = 14. √(a²)-ты a деп алсаң, қате 0 шығар еді.\n\nТексеру өрнегі: sqrt((-7)^2)-(-7)",
       "evidenceReference": "sqrt((-7)^2)-(-7)"
     },
     "answerModel": {
@@ -649,11 +673,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "a00cbae5438a5e01daddc3129c6d35fc1d885f14603ab7694d2665d4740c5cbf",
+      "fingerprint": "d27b8f4576aa0fe977405ca5e3d9944b2f567b6f22735facaf7504d188c42ab9",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T15:00:00.000Z",
+        "note": "Clarify radical scope with explicit parentheses; mathematical answer remains unchanged.",
+        "contentDigest": "202a9ce9955ece58400c019545497690a226da32e73ebb7bb5a6cf820f881962",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],

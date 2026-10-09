@@ -7,7 +7,7 @@
 
 ## cf_math_a_principal_square_root_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Түбірдің таңбасы неге теріс емес?
 
@@ -23,23 +23,23 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_principal_square_root_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 2
 
 Теңдеудің түбірі мен түбір таңбасын ажырат
 
-x² = 64 теңдеуінде x = 8 немесе x = −8. Ал √64 = 8: түбір таңбасы теріс емес мәнді таңдайды. √(−8)² = 8, өйткені алдымен квадрат есептеледі.
+x² = 64 теңдеуінде x = 8 немесе x = −8. Ал √64 = 8: түбір таңбасы теріс емес мәнді таңдайды. √((−8)²) = 8, өйткені алдымен квадрат есептеледі.
 
 Жауапты тексеру үшін 8² = 64 екенін және 8 ≥ 0 шартын бірге тексер.
 
 Visual: {"kind":"root_tiles","area":64}
 
-Digest: a05a1b1d09fa66ca26d274ec8e7bd6853da7164f5e0f9de1f908eb7c31975ed5
+Digest: b9fb41348be593a5277cbd85e0157dd9942446d5e552d552b8b4abe55e46a3ca
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
 ## cf_math_a_principal_square_root_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Теріс емес түбір
 
@@ -64,11 +64,11 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_principal_square_root_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 2
 
 Қате таңбаны түзет
 
-Оқушы √(−12)² = −12 деді. Дұрыс мән қандай?
+Оқушы √((−12)²) = −12 деді. Дұрыс мән қандай?
 
 d. -144
 a. 12
@@ -77,19 +77,19 @@ c. 144
 
 Answer: a
 
-√a² = |a|. −12 квадраты 144, оның теріс емес түбірі 12; түбір мен квадратты таңбасын ескермей қысқартуға болмайды.
+√(a²) = |a|. −12 квадраты 144, оның теріс емес түбірі 12; түбір мен квадратты таңбасын ескермей қысқартуға болмайды.
 
 Тексеру өрнегі: sqrt((-12)^2)
 
 Visual: null
 
-Digest: 6669ded0a7f89f624dc6444c7f4a81079cdbb55d0fb3a02d8671cd177a3b66dc
+Digest: 5442219570ca4a65395a8ff0536fe3f0e51937e89aefd9052627249dd8d6a265
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
 ## cf_math_a_principal_square_root_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Нөлге қатысты шарт
 
@@ -114,7 +114,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_principal_square_root_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Ауданнан өлшемге
 
@@ -139,7 +139,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_principal_square_root_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Қабырғадан қоршауға
 
@@ -164,7 +164,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_principal_square_root_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Қай мән белгіленеді?
 
@@ -189,11 +189,11 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_principal_square_root_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 2
 
 Модульді еске түсір
 
-a = −7 болса, √a² − a мәнін тап.
+a = −7 болса, √(a²) − a мәнін тап.
 
 a. 14
 b. 0
@@ -202,19 +202,19 @@ d. 49
 
 Answer: a
 
-√a² = |a| = 7. Сондықтан 7 − (−7) = 14. √a²-ты a деп алсаң, қате 0 шығар еді.
+√(a²) = |a| = 7. Сондықтан 7 − (−7) = 14. √(a²)-ты a деп алсаң, қате 0 шығар еді.
 
 Тексеру өрнегі: sqrt((-7)^2)-(-7)
 
 Visual: null
 
-Digest: b7b47da93a97f83aeb2bdc2c398d9a0ef8f8f6e63f0ef3cc4917066da539f0aa
+Digest: 50cf3429ec907acfbfcbe94bcb1cc993d8117c5b614a91324e8afe74c34117b3
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
 ## cf_math_a_principal_square_root_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Екі шаршыдан сыртқы жиекке
 
@@ -239,7 +239,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_root_properties_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Көбейтінді мен бөліндінің түбірі
 
@@ -255,7 +255,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_root_properties_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Қосындыны түбір астында қалдыр
 
@@ -271,7 +271,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_root_properties_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Көбейтінді ережесі
 
@@ -296,7 +296,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_root_properties_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Қосындыға қате ереже
 
@@ -321,7 +321,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_root_properties_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Бөліндіні түрлендір
 
@@ -346,7 +346,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_root_properties_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Тең аудандардың қатынасы
 
@@ -371,7 +371,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_root_properties_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Масштабтағы аудан
 
@@ -396,7 +396,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_root_properties_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Екі түбірді біріктір
 
@@ -421,7 +421,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_root_properties_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Бөлімнің түбірін ұмытпа
 
@@ -446,7 +446,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_root_properties_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Қатынас пен айырманы біріктір
 

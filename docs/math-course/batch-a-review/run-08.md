@@ -7,7 +7,7 @@
 
 ## cf_math_a_radians_unit_circle_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Радиан мен градус
 
@@ -23,7 +23,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radians_unit_circle_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Бөлшек айналымды есепте
 
@@ -39,7 +39,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radians_unit_circle_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Градустан радианға
 
@@ -64,7 +64,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radians_unit_circle_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 Кері түрлендіру қатесі
 
@@ -89,7 +89,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radians_unit_circle_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Үлкен бұрышты түрлендір
 
@@ -114,7 +114,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radians_unit_circle_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Дөңгелектің жарты айналымы
 
@@ -139,7 +139,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radians_unit_circle_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Доға мен радиус
 
@@ -164,7 +164,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radians_unit_circle_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 Жарты айналым
 
@@ -189,7 +189,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radians_unit_circle_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Теріс бағытты сақта
 
@@ -214,7 +214,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radians_unit_circle_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Екі бұрылыс пен қалған бұрыш
 
@@ -239,7 +239,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_unit_circle_values_01_v1
 
-learn / concept / easy
+learn / concept / easy · version 1 / revision 1
 
 Нүктенің координаталары
 
@@ -255,7 +255,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_unit_circle_values_02_v1
 
-learn / worked_example / medium
+learn / worked_example / medium · version 1 / revision 1
 
 Тірек бұрыш пен ширек
 
@@ -271,7 +271,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_unit_circle_values_03_v1
 
-apply / solve / easy
+apply / solve / easy · version 1 / revision 1
 
 Осьтегі координата
 
@@ -296,7 +296,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_unit_circle_values_04_v1
 
-apply / error_diagnosis / medium
+apply / error_diagnosis / medium · version 1 / revision 1
 
 II ширектегі таңба
 
@@ -321,7 +321,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_unit_circle_values_05_v1
 
-apply / variation / medium
+apply / variation / medium · version 1 / revision 1
 
 Тірек бұрышты ауыстыр
 
@@ -346,7 +346,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_unit_circle_values_06_v1
 
-transfer / transfer / medium
+transfer / transfer / medium · version 1 / revision 1
 
 Тік проекция
 
@@ -371,7 +371,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_unit_circle_values_07_v1
 
-transfer / transfer / hard
+transfer / transfer / hard · version 1 / revision 1
 
 Қарама-қарсы бағыттағы проекция
 
@@ -396,7 +396,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_unit_circle_values_08_v1
 
-recall / recall / easy
+recall / recall / easy · version 1 / revision 1
 
 IV ширектегі синус
 
@@ -421,7 +421,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_unit_circle_values_09_v1
 
-recall / recall / medium
+recall / recall / medium · version 1 / revision 1
 
 Арнайы бұрыштың квадраты
 
@@ -446,7 +446,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_unit_circle_values_10_v1
 
-challenge / exam_mix / hard
+challenge / exam_mix / hard · version 1 / revision 1
 
 Екі нүктенің биіктіктерін салыстыр
 

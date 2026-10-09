@@ -28,82 +28,122 @@
   "digests": [
     {
       "id": "cf_math_a_negative_exponent_01_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "717afcc308e75773e1c65f8258880696b31f3f88ccc53bcbd2b3cc28a4f324b8"
     },
     {
       "id": "cf_math_a_negative_exponent_02_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "aac2b04a6f5c601ea00fcd7cc5ad2e68a6b48370b49fa55dc5cb8b2600cdab1d"
     },
     {
       "id": "cf_math_a_negative_exponent_03_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "7857ef8412a6eea5a6a4c4b9b7a36956550a64b72d3d78913c3a495d7c525d72"
     },
     {
       "id": "cf_math_a_negative_exponent_04_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "d512b3ac2bdbeb71a3633d725c3664e072aadb1f82872ad104cdc9261185643a"
     },
     {
       "id": "cf_math_a_negative_exponent_05_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "159bf6b0251e013115bdaf688631249b204947375541d6f36b12d47f29cf29f9"
     },
     {
       "id": "cf_math_a_negative_exponent_06_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "b068aac4a005306c04b2e573018cbd7df97e60afea9e64fc741c5e1646a4f809"
     },
     {
       "id": "cf_math_a_negative_exponent_07_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "2d5e1b63bad431b4085dd38edcdac804fe5a75a3b012de50ea654be22cde067b"
     },
     {
       "id": "cf_math_a_negative_exponent_08_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "d972f595f309e2eab94d36b662a2e9729f6500edea3b5d930fc2ac4bc2e73a51"
     },
     {
       "id": "cf_math_a_negative_exponent_09_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "54e50ddea1cce2ba125364d99784b95d30cb963e90141d9183323c8ae8e06793"
     },
     {
       "id": "cf_math_a_negative_exponent_10_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "f86bb1fe063b494d8a2dee3e459ae23319b3b5eec9908df646d33986f0111d8d"
     },
     {
       "id": "cf_math_a_exponent_laws_01_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "02b481e26a4610ea7e7c8bb76b17ff734ec5712b0e922806e2d24e16c35d419c"
     },
     {
       "id": "cf_math_a_exponent_laws_02_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "744c0bc70aae93711c6cb313394dca3c9d0f8fb95ba191a5431a18e9b8902a30"
     },
     {
       "id": "cf_math_a_exponent_laws_03_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "0d1449140272c3b14debe5ab732f334bdf1b16aac8685c531261967e17a642b5"
     },
     {
       "id": "cf_math_a_exponent_laws_04_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "f3125a43dbaffe3f594ca79527d2f15a33b173d2165717193cd2b7b1b6f30d9e"
     },
     {
       "id": "cf_math_a_exponent_laws_05_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "f8180239682fd1ffa35c3c78e44c09f99d1b8acc6e01595319218a626860b766"
     },
     {
       "id": "cf_math_a_exponent_laws_06_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "036db3fdaf81a71b0ed5d4f5bb472ed2d9fc25222378b7deef19d6bf6b89f044"
     },
     {
       "id": "cf_math_a_exponent_laws_07_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "302cfbe66b18eb0ecf68d645b994d671be96c5507e2ba8a3d4e43d603c8b2b7a"
     },
     {
       "id": "cf_math_a_exponent_laws_08_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "75fcfef8a97b835b25685f5f0bb8f44b9ca46de4a639df03f97c95c6a3edd156"
     },
     {
       "id": "cf_math_a_exponent_laws_09_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "57686c178255675458e1a2f3a7796c56ba702b4a974faee05d51c1dfe9bd5ecd"
     },
     {
       "id": "cf_math_a_exponent_laws_10_v1",
+      "version": 1,
+      "revision": 1,
       "contentDigest": "5a8b5c7be0365258d65caedabc0fc8d962277645dc4a7481e5469c0e6fc54764"
     }
   ]
