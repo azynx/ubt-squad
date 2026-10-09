@@ -23,6 +23,7 @@ export interface FreeCourse {
   subtitle?: string;
   theme: CourseTheme;
   coverImage: string;
+  historyAssetId?: string;
   coverAlt: string;
   badges: CourseBadgeData[];
   description: string;

@@ -1,0 +1,109 @@
+{
+  "topicId": "history_overview",
+  "hero": {
+    "id": "legacy-history-cover",
+    "topicId": "history_overview",
+    "assetType": null,
+    "depictionKind": "unclassified",
+    "title": {
+      "kk": "Бұрынғы тарих мұқабасы",
+      "ru": "Прежняя историческая обложка"
+    },
+    "sourceName": "Unknown",
+    "sourcePage": null,
+    "creator": "Unknown",
+    "dateOrPeriod": {
+      "kk": "Анықталмаған",
+      "ru": "Не установлено"
+    },
+    "license": "Unknown — no reuse approval",
+    "licenseUrl": null,
+    "attribution": "Not established",
+    "usageAllowed": false,
+    "authenticityNote": {
+      "kk": "Автор, шығу тегі және құқықтары анықталмаған. Сурет көрсетілмейді.",
+      "ru": "Автор, происхождение и права не установлены. Изображение не показывается."
+    },
+    "reviewStatus": "needs_rights_review",
+    "citations": [],
+    "retrievedAt": "2026-10-09"
+  },
+  "figures": [
+    {
+      "id": "chronicle-landscape",
+      "topicId": "history_overview",
+      "assetType": "historical_reconstruction",
+      "depictionKind": "decorative_illustration",
+      "title": {
+        "kk": "Даланың көркем сызбасы",
+        "ru": "Условный пейзаж степи"
+      },
+      "sourceName": "UBT SQUAD",
+      "sourcePage": null,
+      "creator": "UBT SQUAD / Codex — original SVG code",
+      "dateOrPeriod": {
+        "kk": "Оқу иллюстрациясы · 2026",
+        "ru": "Учебная иллюстрация · 2026"
+      },
+      "license": "UBT SQUAD original artwork — in-project use",
+      "licenseUrl": null,
+      "attribution": "UBT SQUAD; original code artwork, not external museum media",
+      "usageAllowed": true,
+      "authenticityNote": {
+        "kk": "Символдық ойдан құрастырылған көрініс. Нақты орын, кезең, түпнұсқа сурет немесе археологиялық реконструкция емес.",
+        "ru": "Символическая вымышленная сцена. Не конкретное место, эпоха, подлинное изображение или археологическая реконструкция."
+      },
+      "reviewStatus": "verified_reusable",
+      "inlineKey": "landscape",
+      "citations": [],
+      "review": {
+        "reviewer": "Codex source audit (not human historical editorial approval)",
+        "method": "source_audit",
+        "reviewedAt": "2026-10-09",
+        "rightsApproved": true,
+        "historicalApproved": true
+      },
+      "retrievedAt": "2026-10-09"
+    },
+    {
+      "id": "studio-history-motif",
+      "topicId": "history_overview",
+      "assetType": "historical_reconstruction",
+      "depictionKind": "decorative_illustration",
+      "title": {
+        "kk": "Сәндік сәулет белгісі",
+        "ru": "Декоративный архитектурный символ"
+      },
+      "sourceName": "UBT SQUAD",
+      "sourcePage": null,
+      "creator": "UBT SQUAD / Codex — original SVG code",
+      "dateOrPeriod": {
+        "kk": "Оқу иллюстрациясы · 2026",
+        "ru": "Учебная иллюстрация · 2026"
+      },
+      "license": "UBT SQUAD original artwork — in-project use",
+      "licenseUrl": null,
+      "attribution": "UBT SQUAD; original code artwork, not external museum media",
+      "usageAllowed": true,
+      "authenticityNote": {
+        "kk": "Нақты ескерткіш емес. Тарихи ғимараттың дәл бейнесі ретінде қолданылмайды.",
+        "ru": "Не реальный памятник. Не используется как достоверное изображение исторического здания."
+      },
+      "reviewStatus": "verified_reusable",
+      "inlineKey": "studio",
+      "citations": [],
+      "review": {
+        "reviewer": "Codex source audit (not human historical editorial approval)",
+        "method": "source_audit",
+        "reviewedAt": "2026-10-09",
+        "rightsApproved": true,
+        "historicalApproved": true
+      },
+      "retrievedAt": "2026-10-09"
+    }
+  ],
+  "maps": [],
+  "artifacts": [],
+  "documents": [],
+  "citations": []
+}

@@ -1,24 +1,18 @@
 import React, { useState } from 'react';
+import { HistoricalVisual } from '../../../features/historySources/HistorySources';
 import type { ChronicleInteraction, ChronicleMapLayer } from '../../../types/chronicle';
 import type { StorySceneState } from '../../../types/story';
 import { placeChronicleItem } from '../../../utils/chronicle';
 
 export function ChronicleLandscape() {
-  return <svg className="chronicle-landscape" viewBox="0 0 1000 260" role="img" aria-label="Дала көрінісінің көркем сызбасы">
-    <circle cx="770" cy="82" r="45" fill="#d3b06b" opacity=".5"/>
-    <path d="M0 150L90 125L190 153L310 104L450 150L575 111L720 156L850 110L1000 150V260H0Z" fill="#605d4a"/>
-    <path d="M0 175Q180 120 365 184T700 170T1000 185V260H0Z" fill="#3f4a40"/>
-    <path d="M0 212Q230 175 450 219T1000 205V260H0Z" fill="#28392f"/>
-    <path d="M650 239Q660 185 695 184Q733 185 744 239Z" fill="#aca18a" opacity=".55"/>
-    <path d="M693 217V239M685 184H707" stroke="#22372d" strokeWidth="5"/>
-  </svg>;
+  return <HistoricalVisual assetId="chronicle-landscape" className="chronicle-landscape-source"/>;
 }
 export function ChronicleMap({ layers, selected, disabled, onSelect }: { layers: ChronicleMapLayer[]; selected?: string; disabled: boolean; onSelect: (id: string) => void }) {
   const [layerIndex, setLayerIndex] = useState(0);
   const layer = layers[layerIndex];
   return <section className="chronicle-map" aria-label="Тарихи сызба карта">
     <div className="chronicle-tabs">{layers.map((item, i) => <button key={item.id} aria-pressed={i === layerIndex} onClick={() => setLayerIndex(i)}>{item.label}</button>)}</div>
-    <svg viewBox="0 0 640 310" role="group" aria-label={layer.label}>
+    <HistoricalVisual assetId={`chronicle-${layer.id}`} inlineKey={`chronicle-${layer.id}` as 'chronicle-before'}><svg viewBox="0 0 640 310" role="group" aria-label={layer.label}>
       <path d="M0 75Q150 15 310 75T640 70M0 260Q170 190 320 260T640 250" fill="none" stroke="#857858" strokeDasharray="4 9"/>
       <text x="25" y="40" fill="#b6b6a3" fontSize="14">БАТЫС</text><text x="545" y="40" fill="#b6b6a3" fontSize="14">ШЫҒЫС</text>
       {!layer.regions.length && <text x="320" y="155" textAnchor="middle" fill="#ead8ad" fontSize="20">552 · Түрік қағанаты құрылды</text>}
@@ -29,7 +23,7 @@ export function ChronicleMap({ layers, selected, disabled, onSelect }: { layers:
       </g>)}
       {layer.centers?.map(center => <g key={center.label} pointerEvents="none"><circle cx={center.x} cy={center.y} r="5" fill="#efcf8c"/><text x={center.x + 12} y={center.y + 4} fill="#fff4d8" fontSize="16">{center.label}</text></g>)}
       {layer.routes?.map(route => <g key={route.label}><path d={route.path} fill="none" stroke="#efcf8c" strokeWidth="3" strokeDasharray="8 5"/><title>{route.label}</title></g>)}
-    </svg>
+    </svg></HistoricalVisual>
     <p>{layer.caption}</p><small>Оқу сызбасы. Нақты тарихи шекаралар көрсетілмеген.</small>
     <div className="chronicle-tabs">{layer.regions.map(region => <button key={region.id} disabled={disabled} aria-pressed={selected === region.id} onClick={() => onSelect(region.id)}>{region.label}</button>)}</div>
   </section>;

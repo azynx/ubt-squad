@@ -1,3 +1,4 @@
+import { HistoricalVisual } from '../../features/historySources/HistorySources';
 import React, { useState } from 'react';
 import { BookOpen, Clock, BarChart3, ImageOff } from 'lucide-react';
 import { FreeCourse } from './types';
@@ -45,7 +46,7 @@ export const FreeCourseCard: React.FC<FreeCourseCardProps> = ({ course }) => {
     >
       {/* 1. COVER / HERO IMAGE */}
       <div className="relative w-full aspect-[16/9] overflow-hidden bg-slate-950">
-        {!imageError ? (
+        {course.historyAssetId ? <HistoricalVisual assetId={course.historyAssetId} className="hs-course-cover"/> : !imageError ? (
           <img
             src={course.coverImage}
             alt={course.coverAlt}

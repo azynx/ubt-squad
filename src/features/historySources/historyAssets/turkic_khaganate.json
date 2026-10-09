@@ -1,0 +1,182 @@
+{
+  "topicId": "turkic_khaganate",
+  "hero": null,
+  "figures": [],
+  "maps": [
+    {
+      "id": "chronicle-before",
+      "topicId": "turkic_khaganate",
+      "assetType": "historical_map",
+      "depictionKind": "educational_diagram",
+      "title": {
+        "kk": "552 · Бастау",
+        "ru": "552 · Начало"
+      },
+      "sourceName": "UBT SQUAD",
+      "sourcePage": null,
+      "creator": "UBT SQUAD / Codex — original SVG code",
+      "dateOrPeriod": {
+        "kk": "552 жыл",
+        "ru": "552 год"
+      },
+      "license": "UBT SQUAD original artwork — in-project use",
+      "licenseUrl": null,
+      "attribution": "UBT SQUAD; original code artwork, not external museum media",
+      "usageAllowed": true,
+      "authenticityNote": {
+        "kk": "Шартты оқу сызбасы. Пішіндер — таңдау аймақтары, мемлекет шекаралары емес. Нүктелер дәл координат емес.",
+        "ru": "Условная учебная схема. Фигуры — области выбора, а не границы государств. Точки не являются точными координатами."
+      },
+      "reviewStatus": "verified_reusable",
+      "inlineKey": "chronicle-before",
+      "citations": [
+        "turkic-context",
+        "silk-roads-geography",
+        "turkic-division-kk"
+      ],
+      "review": {
+        "reviewer": "Codex source audit (not human historical editorial approval)",
+        "method": "source_audit",
+        "reviewedAt": "2026-10-09",
+        "rightsApproved": true,
+        "historicalApproved": true
+      },
+      "retrievedAt": "2026-10-09",
+      "mapCategory": "squad_educational",
+      "boundaries": "not_shown"
+    },
+    {
+      "id": "chronicle-after",
+      "topicId": "turkic_khaganate",
+      "assetType": "historical_map",
+      "depictionKind": "educational_diagram",
+      "title": {
+        "kk": "603 · Бөліну",
+        "ru": "603 · Разделение"
+      },
+      "sourceName": "UBT SQUAD",
+      "sourcePage": null,
+      "creator": "UBT SQUAD / Codex — original SVG code",
+      "dateOrPeriod": {
+        "kk": "603 жыл",
+        "ru": "603 год"
+      },
+      "license": "UBT SQUAD original artwork — in-project use",
+      "licenseUrl": null,
+      "attribution": "UBT SQUAD; original code artwork, not external museum media",
+      "usageAllowed": true,
+      "authenticityNote": {
+        "kk": "Шартты оқу сызбасы. Пішіндер — таңдау аймақтары, мемлекет шекаралары емес. Нүктелер дәл координат емес.",
+        "ru": "Условная учебная схема. Фигуры — области выбора, а не границы государств. Точки не являются точными координатами."
+      },
+      "reviewStatus": "verified_reusable",
+      "inlineKey": "chronicle-after",
+      "citations": [
+        "turkic-context",
+        "silk-roads-geography",
+        "turkic-division-kk"
+      ],
+      "review": {
+        "reviewer": "Codex source audit (not human historical editorial approval)",
+        "method": "source_audit",
+        "reviewedAt": "2026-10-09",
+        "rightsApproved": true,
+        "historicalApproved": true
+      },
+      "retrievedAt": "2026-10-09",
+      "mapCategory": "squad_educational",
+      "boundaries": "not_shown"
+    },
+    {
+      "id": "chronicle-center",
+      "topicId": "turkic_khaganate",
+      "assetType": "historical_map",
+      "depictionKind": "educational_diagram",
+      "title": {
+        "kk": "Суяб және Шу аңғары",
+        "ru": "Суяб и долина Чу"
+      },
+      "sourceName": "UBT SQUAD",
+      "sourcePage": null,
+      "creator": "UBT SQUAD / Codex — original SVG code",
+      "dateOrPeriod": {
+        "kk": "VII ғасыр",
+        "ru": "VII век"
+      },
+      "license": "UBT SQUAD original artwork — in-project use",
+      "licenseUrl": null,
+      "attribution": "UBT SQUAD; original code artwork, not external museum media",
+      "usageAllowed": true,
+      "authenticityNote": {
+        "kk": "Шартты оқу сызбасы. Пішіндер — таңдау аймақтары, мемлекет шекаралары емес. Нүктелер дәл координат емес.",
+        "ru": "Условная учебная схема. Фигуры — области выбора, а не границы государств. Точки не являются точными координатами."
+      },
+      "reviewStatus": "verified_reusable",
+      "inlineKey": "chronicle-center",
+      "citations": [
+        "turkic-context",
+        "silk-roads-geography",
+        "turkic-division-kk"
+      ],
+      "review": {
+        "reviewer": "Codex source audit (not human historical editorial approval)",
+        "method": "source_audit",
+        "reviewedAt": "2026-10-09",
+        "rightsApproved": true,
+        "historicalApproved": true
+      },
+      "retrievedAt": "2026-10-09",
+      "mapCategory": "squad_educational",
+      "boundaries": "not_shown"
+    }
+  ],
+  "artifacts": [],
+  "documents": [],
+  "citations": [
+    {
+      "id": "turkic-context",
+      "title": {
+        "kk": "Түрік және Түргеш қағанаттары",
+        "ru": "Тюркский и Тюргешский каганаты"
+      },
+      "sourceName": "e-history.kz",
+      "sourcePage": "https://e-history.kz/en/history-of-kazakhstan/show/9511",
+      "scope": {
+        "kk": "552, 603 жылдар және Суяб / Шу. Суреттерді қолдануға лицензия емес.",
+        "ru": "552, 603 годы и Суяб / Чу. Не лицензия на использование изображений."
+      },
+      "mediaReuse": "reference_only",
+      "retrievedAt": "2026-10-09"
+    },
+    {
+      "id": "silk-roads-geography",
+      "title": {
+        "kk": "Жібек жолы нысандары",
+        "ru": "Объекты Шёлкового пути"
+      },
+      "sourceName": "whc.unesco.org",
+      "sourcePage": "https://whc.unesco.org/en/list/1442/maps/",
+      "scope": {
+        "kk": "Суяб / Ақ-Бешімнің қазіргі орналасуы. Медиа құқықтары тексерілмеген.",
+        "ru": "Современное расположение Суяб / Ак-Бешим. Права на медиа не проверены."
+      },
+      "mediaReuse": "reference_only",
+      "retrievedAt": "2026-10-09"
+    },
+    {
+      "id": "turkic-division-kk",
+      "title": {
+        "kk": "Түрік қағанатының құрылуы және бөлінуі",
+        "ru": "Создание и разделение Тюркского каганата"
+      },
+      "sourceName": "Qazaqstan Tarihy",
+      "sourcePage": "https://e-history.kz/kz/educational-materials/show/12460",
+      "scope": {
+        "kk": "552 және 603 жылдар, Шығыс / Моңғолия және Батыс / Суяб–Шу байланысы. Суреттерді қолдануға рұқсат емес.",
+        "ru": "552 и 603 годы, связь Востока с Монголией и Запада с Суяб–Чу. Не разрешение на использование изображений."
+      },
+      "mediaReuse": "reference_only",
+      "retrievedAt": "2026-10-09"
+    }
+  ]
+}

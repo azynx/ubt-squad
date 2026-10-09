@@ -1,0 +1,122 @@
+{
+  "topicId": "khanate_foundation",
+  "hero": null,
+  "figures": [],
+  "maps": [
+    {
+      "id": "khanate-context",
+      "topicId": "khanate_foundation",
+      "assetType": "historical_map",
+      "depictionKind": "educational_diagram",
+      "title": {
+        "kk": "Хандықтың қалыптасуы · байланыс сызбасы",
+        "ru": "Формирование ханства · схема связей"
+      },
+      "sourceName": "UBT SQUAD",
+      "sourcePage": null,
+      "creator": "UBT SQUAD / Codex — original HTML/CSS diagram",
+      "dateOrPeriod": {
+        "kk": "XV ғасыр · қалыптасу кезеңі",
+        "ru": "XV век · период формирования"
+      },
+      "license": "UBT SQUAD original artwork — in-project use",
+      "licenseUrl": null,
+      "attribution": "UBT SQUAD; original code artwork, not external museum media",
+      "usageAllowed": true,
+      "authenticityNote": {
+        "kk": "Дешті Қыпшақтан Батыс Жетісуға көшу бағыты ғана көрсетілген. Моғолстан — тарихи контекст. Масштаб, нақты маршрут және шекаралар көрсетілмеген.",
+        "ru": "Показано только направление переселения из Дешт-и-Кыпчака в Западное Жетысу. Могулистан — исторический контекст. Масштаб, точный маршрут и границы не показаны."
+      },
+      "reviewStatus": "verified_reusable",
+      "inlineKey": "khanate-context",
+      "citations": ["foundation-context"],
+      "review": {
+        "reviewer": "Codex source audit (not human historical editorial approval)",
+        "method": "source_audit",
+        "reviewedAt": "2026-10-09",
+        "rightsApproved": true,
+        "historicalApproved": true
+      },
+      "retrievedAt": "2026-10-09",
+      "mapCategory": "squad_educational",
+      "boundaries": "not_shown"
+    },
+    {
+      "id": "commons-khanate-16c",
+      "topicId": "khanate_foundation",
+      "assetType": "historical_map",
+      "depictionKind": "reconstruction",
+      "title": {
+        "kk": "Қазақ хандығы · XVI ғасырдың бірінші ширегі",
+        "ru": "Казахское ханство · первая четверть XVI века"
+      },
+      "sourceName": "Wikimedia Commons",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Map_of_the_Kazakh_Khanate.png",
+      "creator": "naturalearthdata.com (base per file page); historical overlay creator not explicitly established",
+      "dateOrPeriod": {
+        "kk": "XVI ғасырдың бірінші ширегі; файл күні: 23.03.2023",
+        "ru": "Первая четверть XVI века; дата файла: 23.03.2023"
+      },
+      "license": "CC BY-SA 4.0 (whole file); public-domain base separately credited",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Map of the Kazakh Khanate; source/creator as stated on Commons; CC BY-SA 4.0. Overlay attribution needs review.",
+      "usageAllowed": false,
+      "authenticityNote": {
+        "kk": "1465–1466 жылғы карта емес. Авторлық атрибуция мен ғылыми негізін қосымша тексеру қажет. Тек metadata, сурет көрсетілмейді.",
+        "ru": "Не карта 1465–1466 годов. Авторская атрибуция и научная основа требуют дополнительной проверки. Только metadata, изображение не показывается."
+      },
+      "reviewStatus": "needs_rights_review",
+      "citations": ["foundation-context"],
+      "retrievedAt": "2026-10-09"
+    }
+  ],
+  "artifacts": [],
+  "documents": [],
+  "citations": [
+    {
+      "id": "foundation-context",
+      "title": {
+        "kk": "Қазақ хандығының қалыптасуы",
+        "ru": "Формирование Казахского ханства"
+      },
+      "sourceName": "e-history.kz",
+      "sourcePage": "https://e-history.kz/en/amp/history-of-kazakhstan/show/9556",
+      "scope": {
+        "kk": "Көшу бағыты, Батыс Жетісу, Шу–Талас және Моғолстан.",
+        "ru": "Направление переселения, Западное Жетысу, Чу–Талас и Могулистан."
+      },
+      "mediaReuse": "reference_only",
+      "retrievedAt": "2026-10-09"
+    },
+    {
+      "id": "kerey-reference",
+      "title": {
+        "kk": "Керей хан",
+        "ru": "Керей хан"
+      },
+      "sourceName": "e-history.kz",
+      "sourcePage": "https://e-history.kz/en/biography/view/29",
+      "scope": {
+        "kk": "Тұлға және тарихи контекст. Портретке лицензия анықталмаған.",
+        "ru": "Личность и исторический контекст. Лицензия на портрет не установлена."
+      },
+      "mediaReuse": "reference_only",
+      "retrievedAt": "2026-10-09"
+    },
+    {
+      "id": "museum-collections",
+      "title": {
+        "kk": "Ұлттық музей қорлары",
+        "ru": "Фонды Национального музея"
+      },
+      "sourceName": "nmrk.kz",
+      "sourcePage": "https://nmrk.kz/en/structure/funds/",
+      "scope": {
+        "kk": "Қорлар каталогы ғана. Нақты XV–XVI ғасыр заттары және сурет құқықтары әлі тексерілмеген.",
+        "ru": "Только каталог фондов. Конкретные предметы XV–XVI веков и права на изображения ещё не проверены."
+      },
+      "mediaReuse": "reference_only",
+      "retrievedAt": "2026-10-09"
+    }
+  ]
+}

@@ -14,6 +14,19 @@ if (import.meta.env.DEV && window.location.pathname === "/dev/math-visuals") {
       );
     },
   );
+} else if (
+  import.meta.env.DEV &&
+  window.location.pathname === "/dev/history-sources"
+) {
+  import("./features/historySources/HistorySourcesGallery").then(
+    ({ HistorySourcesGallery }) => {
+      createRoot(document.getElementById("root")!).render(
+        <StrictMode>
+          <HistorySourcesGallery />
+        </StrictMode>,
+      );
+    },
+  );
 } else {
   createRoot(document.getElementById("root")!).render(
     <StrictMode>

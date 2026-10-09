@@ -10,7 +10,7 @@ export const blockPrivateArtifacts: RequestHandler = (req, res, next) => {
     return;
   }
   if (
-    /(?:^|\/)(?:server(?:\/|\.ts(?:$|\?)|\.cjs(?:\.map)?$)|scripts\/|docs\/content-factory\/)/i.test(
+    /(?:^|\/)(?:server(?:\/|\.ts(?:$|\?)|\.cjs(?:\.map)?$)|scripts\/|docs\/(?:content-factory|history\/quarantine)\/)/i.test(
       decoded,
     ) ||
     /(?:^|\/)pilot-drafts\.json$/i.test(decoded)

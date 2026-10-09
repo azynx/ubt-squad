@@ -347,8 +347,8 @@ export function SubjectLearningHub({
         </div>
       </header>
       {!topic && (
-        <section className="sh-hero">
-          <SubjectMotif subjectId={model.subject.id} />
+        <section className={`sh-hero ${model.subject.id.includes("history") ? "sh-hero-history" : ""}`}>
+          <SubjectMotif subjectId={model.subject.id} language={language} />
           <span className="sh-kicker">
             UBT SQUAD / {model.subject.name[language]}
           </span>

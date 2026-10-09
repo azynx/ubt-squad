@@ -19,7 +19,6 @@ import { FreeCourseCard } from './FreeCourseCard';
 import { FreeCourseFeatured } from './FreeCourseFeatured';
 import { FreeCourseGrid } from './FreeCourseGrid';
 
-const KAZAKHSTAN_HISTORY_COVER = '/story/covers/kazakhstan-history-cover.jpg';
 const MATH_LITERACY_COVER = '/story/covers/math-literacy-cover.jpg';
 
 export const CoursesHub: React.FC = () => {
@@ -143,7 +142,8 @@ export const CoursesHub: React.FC = () => {
       title: 'ҰЛЫ ДАЛА ХРОНИКАСЫ',
       subtitle: 'Қазақстан тарихы · Түркі әлемі',
       theme: 'crimson',
-      coverImage: KAZAKHSTAN_HISTORY_COVER,
+      coverImage: '',
+      historyAssetId: 'chronicle-landscape',
       coverAlt: 'Ұлы дала хроникасы — Түркі қағанаты',
       badges: [
         { label: 'ТЕГІН', variant: 'free' },
@@ -174,7 +174,8 @@ export const CoursesHub: React.FC = () => {
       title: 'Қазақстан тарихы',
       subtitle: 'Дәуірлер бойынша 1000+ тест',
       theme: 'crimson',
-      coverImage: KAZAKHSTAN_HISTORY_COVER,
+      coverImage: '',
+      historyAssetId: 'chronicle-landscape',
       coverAlt: 'Қазақстан тарихы тренажері',
       badges: [
         { label: 'ТЕГІН', variant: 'free' },
