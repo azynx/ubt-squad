@@ -41,10 +41,10 @@ for unit in records:
     try:
         expected = number(unit["answerModel"]["expression"])
         options = unit["payload"]["options"]
-        correct = [o["id"] for o in options if math.isclose(float(o["text"]), expected, rel_tol=0, abs_tol=1e-9)]
+        correct = [o["id"] for o in options if math.isclose(number(o["text"]), expected, rel_tol=0, abs_tol=1e-9)]
         if correct != unit["payload"]["correctAnswerIds"] or len(correct) != 1:
             raise ValueError("Exactly one numeric key must match independently recomputed answer")
-        if len(set(float(o["text"]) for o in options)) != 4:
+        if len(set(number(o["text"]) for o in options)) != 4:
             raise ValueError("Duplicate numeric options")
         visual = unit["payload"].get("visual")
         if visual and visual["kind"] == "geometry":

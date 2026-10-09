@@ -17,6 +17,13 @@
   "approved": 0,
   "published": 0,
   "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_a_radical_operations_10_v1",
+      "revision": 2,
+      "contentDigest": "47fbec109ec1c4804165e313266bcfd1120651ffaf1a9421321d280ae6a238a8"
+    }
+  ],
   "errors": [],
   "duplicateIds": [],
   "nearDuplicateIds": [],
@@ -143,8 +150,8 @@
     {
       "id": "cf_math_a_radical_operations_10_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "de7f8bc5fb2cccf21be711e77489b9fb3f0473f01ba109f96155b957094ee81d"
+      "revision": 2,
+      "contentDigest": "47fbec109ec1c4804165e313266bcfd1120651ffaf1a9421321d280ae6a238a8"
     }
   ]
 }

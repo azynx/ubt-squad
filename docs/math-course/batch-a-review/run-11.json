@@ -17,6 +17,7 @@
   "approved": 0,
   "published": 0,
   "status": "needs_review",
+  "editorialChanges": [],
   "errors": [],
   "duplicateIds": [],
   "nearDuplicateIds": [],

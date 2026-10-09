@@ -7,17 +7,17 @@
 
 ## cf_math_a_rationalizing_denominator_01_v1
 
-learn / concept / easy · version 1 / revision 1
+learn / concept / easy · version 1 / revision 2
 
 Бөлімдегі түбірден қалай арыламыз?
 
 1/√a, a > 0 үшін алым мен бөлімді √a-ға көбейт: 1/√a = √a/a. Бөлшектің мәнін сақтау үшін екі бөлікті де бірдей нөл емес санға көбейтесің.
 
-Бөлім √a + √b болса, түйіндесі √a − √b. Олардың көбейтіндісі a − b; a ≠ b болмаса жаңа бөлім нөл болар еді.
+a,b ≥ 0 және √a + √b ≠ 0 болса, қосынды бөлімінің түйіндесі √a − √b. Олардың көбейтіндісі a − b. Бұл тәсіл a ≠ b кезінде жарайды; a = b > 0 болса, бөлімді 2√a деп ықшамдап, бір түбірлі бөлім тәсілін қолдан.
 
 Visual: null
 
-Digest: 651b4f4d2ce185cfa828b59614c55dfd71cef748f3eedb50eed7abc1f27f9bd4
+Digest: f050fc35e448de3cc7eb7f1d160bf6e4c7f8cf5cbe0f637306aeff66d0d9f232
 
 Warnings: Automatic validation does not establish educational quality or language quality
 

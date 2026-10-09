@@ -34,10 +34,15 @@ test("270 actual private Factory units fill 27 exact ten-slot packs with correct
     assert.deepEqual(validation.duplicateIds, [], u.id);
     assert.deepEqual(validation.nearDuplicateIds, [], u.id);
     assert.equal(u.status, "needs_review");
-    assert.ok(u.reviewMetadata.every(r => r.operation === "edit" && r.actorKind === "agent_editor"));
+    assert.ok(
+      u.reviewMetadata.every(
+        (r) => r.operation === "edit" && r.actorKind === "agent_editor",
+      ),
+    );
     assert.equal(u.language, "kk");
     assert.equal(u.version, 1);
-    assert.equal(u.revision, ["02", "04", "09"].map(slot => `cf_math_a_principal_square_root_${slot}_v1`).includes(u.id) ? 2 : 1);
+    assert.ok(u.revision >= 1);
+    assert.equal(u.revision, 1 + u.reviewMetadata.length);
     if (u.learningAction !== "learn") {
       for (const option of u.payload.options!) {
         assert.equal(
@@ -103,7 +108,10 @@ test("run packets are digest-pinned and caps are enforced; independent audit ver
     audit.factoryFileSha256,
     createHash("sha256")
       .update(
-        readFileSync("server/contentFactory/data/math-batch-a-drafts.json", "utf8").replace(/\r\n/g, "\n"),
+        readFileSync(
+          "server/contentFactory/data/math-batch-a-drafts.json",
+          "utf8",
+        ).replace(/\r\n/g, "\n"),
       )
       .digest("hex"),
   );

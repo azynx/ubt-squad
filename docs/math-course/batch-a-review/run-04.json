@@ -17,6 +17,13 @@
   "approved": 0,
   "published": 0,
   "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_a_fraction_expressions_09_v1",
+      "revision": 2,
+      "contentDigest": "e7c5567125bd4bad457266aad3bfa38c7b50f9d38a91f5cf88b649b7f1acdff3"
+    }
+  ],
   "errors": [],
   "duplicateIds": [],
   "nearDuplicateIds": [],
@@ -137,8 +144,8 @@
     {
       "id": "cf_math_a_fraction_expressions_09_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "a4135cc652bfb7143f8005614681517eda6478e1efdf4aad443f91e5bad44e35"
+      "revision": 2,
+      "contentDigest": "e7c5567125bd4bad457266aad3bfa38c7b50f9d38a91f5cf88b649b7f1acdff3"
     },
     {
       "id": "cf_math_a_fraction_expressions_10_v1",

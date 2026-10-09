@@ -114,11 +114,11 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_sum_double_angle_06_v1
 
-transfer / transfer / medium · version 1 / revision 1
+transfer / transfer / medium · version 1 / revision 2
 
 Қос бұрыш арқылы проекция
 
-Радиусы 25 м иіннің α бұрышы үшін sin α = 3/5, cos α = 4/5. Иін 2α бағытына ауысқанда y координатасы қандай?
+Ұзындығы 25 м иін координаталар басынан шығады, бұрыш оң x осінен өлшенеді. sin α = 3/5, cos α = 4/5. Иін 2α бағытына ауысқанда ұшының y координатасы қандай?
 
 d. 35
 a. 24
@@ -133,32 +133,32 @@ y = 25sin 2α. sin 2α = 24/25, сондықтан y = 24 м. 7 м косину�
 
 Visual: null
 
-Digest: fee507d0d8631b4eb8ef662d4b161ec68ac2df03e5cb558de44091a580d9cab2
+Digest: 44abd1874a48101fa16aaac7088dcc6608ca3a6216ca9e4c4eea344a1cdb5ede
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
 ## cf_math_a_trig_sum_double_angle_07_v1
 
-transfer / transfer / hard · version 1 / revision 1
+transfer / transfer / hard · version 1 / revision 2
 
-Қосындыдағы арнайы бұрыш
+Жаңа бағыттағы тік координата
 
-sin 75° = (√6 + √2)/k. k неге тең?
+Координаталар басынан шығатын ұзындығы 8 м иін оң x осімен 45° бұрыш жасайды. Оны сағат тіліне қарсы тағы 30° бұрады. Соңғы тік координатасы k(√6 + √2) м түрінде. k қандай?
 
-a. 4
-b. 2
+a. 2
+b. 4
 c. 1
 d. 8
 
 Answer: a
 
-75° = 45° + 30°. Қосынды формуласы √2/2 · √3/2 + √2/2 · 1/2 = (√6 + √2)/4 береді.
+Соңғы бұрыш 75°. sin(45° + 30°) = (√6 + √2)/4. Тік координата 8sin 75° = 2(√6 + √2), сондықтан k = 2. Бұрыштарды дұрыс қосу жеткіліксіз: иін ұзындығын да ескеру керек.
 
-Тексеру өрнегі: 4
+Тексеру өрнегі: 8/4
 
 Visual: null
 
-Digest: 02a01dfb69255c7953af08656d4a7d446ddb555b411678b593153ccdc942c374
+Digest: 0f9f78c0d180cf28e04604c04a9481a38d89ef66d1eb0d6f2cb712826ccd9a23
 
 Warnings: Automatic validation does not establish educational quality or language quality
 

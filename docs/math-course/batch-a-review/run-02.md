@@ -446,9 +446,9 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radical_operations_10_v1
 
-challenge / exam_mix / hard · version 1 / revision 1
+challenge / exam_mix / hard · version 1 / revision 2
 
-Өрнектің екі бөлігін салыстыр
+Екі квадраттың қосындысы
 
 A = (√6 + √2)², B = (√6 − √2)². A + B мәнін тап.
 
@@ -465,6 +465,6 @@ Answer: a
 
 Visual: null
 
-Digest: de7f8bc5fb2cccf21be711e77489b9fb3f0473f01ba109f96155b957094ee81d
+Digest: 47fbec109ec1c4804165e313266bcfd1120651ffaf1a9421321d280ae6a238a8
 
 Warnings: Automatic validation does not establish educational quality or language quality

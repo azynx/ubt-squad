@@ -17,6 +17,13 @@
   "approved": 0,
   "published": 0,
   "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_a_rationalizing_denominator_01_v1",
+      "revision": 2,
+      "contentDigest": "f050fc35e448de3cc7eb7f1d160bf6e4c7f8cf5cbe0f637306aeff66d0d9f232"
+    }
+  ],
   "errors": [],
   "duplicateIds": [],
   "nearDuplicateIds": [],
@@ -29,8 +36,8 @@
     {
       "id": "cf_math_a_rationalizing_denominator_01_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "651b4f4d2ce185cfa828b59614c55dfd71cef748f3eedb50eed7abc1f27f9bd4"
+      "revision": 2,
+      "contentDigest": "f050fc35e448de3cc7eb7f1d160bf6e4c7f8cf5cbe0f637306aeff66d0d9f232"
     },
     {
       "id": "cf_math_a_rationalizing_denominator_02_v1",

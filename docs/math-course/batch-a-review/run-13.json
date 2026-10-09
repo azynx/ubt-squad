@@ -17,6 +17,23 @@
   "approved": 0,
   "published": 0,
   "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_a_factorization_identities_02_v1",
+      "revision": 2,
+      "contentDigest": "195967fb8a0b9fea187b2319f463a569d2ee00bea9d19d6dfcf769935ef466e2"
+    },
+    {
+      "id": "cf_math_a_factorization_identities_10_v1",
+      "revision": 2,
+      "contentDigest": "2d8e860e6c7f2c419335417bb3e45e2a88f48f41b79268808f4f3dabef972185"
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_06_v1",
+      "revision": 2,
+      "contentDigest": "62c6acdffe6e67c88ac1ec4008d307263016caf2dbc593a2b817a30c8c93985a"
+    }
+  ],
   "errors": [],
   "duplicateIds": [],
   "nearDuplicateIds": [],
@@ -37,8 +54,8 @@
     {
       "id": "cf_math_a_factorization_identities_02_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "6dde0697efbc03c6cf963340444cc78506f11cf391df39fb5e75e64bf25b5197"
+      "revision": 2,
+      "contentDigest": "195967fb8a0b9fea187b2319f463a569d2ee00bea9d19d6dfcf769935ef466e2"
     },
     {
       "id": "cf_math_a_factorization_identities_03_v1",
@@ -85,8 +102,8 @@
     {
       "id": "cf_math_a_factorization_identities_10_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "42bac1fce7190fd1c88e92320a1703ae3bc9f81266fb10a112192e65bf23e442"
+      "revision": 2,
+      "contentDigest": "2d8e860e6c7f2c419335417bb3e45e2a88f48f41b79268808f4f3dabef972185"
     },
     {
       "id": "cf_math_a_algebraic_fractions_01_v1",
@@ -121,8 +138,8 @@
     {
       "id": "cf_math_a_algebraic_fractions_06_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "d583fedcb8b1a9450a296a10aa38889f1aa599be53db80c2caf859fee65c05d1"
+      "revision": 2,
+      "contentDigest": "62c6acdffe6e67c88ac1ec4008d307263016caf2dbc593a2b817a30c8c93985a"
     },
     {
       "id": "cf_math_a_algebraic_fractions_07_v1",

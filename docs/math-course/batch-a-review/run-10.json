@@ -17,6 +17,18 @@
   "approved": 0,
   "published": 0,
   "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_a_trig_sum_double_angle_06_v1",
+      "revision": 2,
+      "contentDigest": "44abd1874a48101fa16aaac7088dcc6608ca3a6216ca9e4c4eea344a1cdb5ede"
+    },
+    {
+      "id": "cf_math_a_trig_sum_double_angle_07_v1",
+      "revision": 2,
+      "contentDigest": "0f9f78c0d180cf28e04604c04a9481a38d89ef66d1eb0d6f2cb712826ccd9a23"
+    }
+  ],
   "errors": [],
   "duplicateIds": [],
   "nearDuplicateIds": [],
@@ -59,14 +71,14 @@
     {
       "id": "cf_math_a_trig_sum_double_angle_06_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "fee507d0d8631b4eb8ef662d4b161ec68ac2df03e5cb558de44091a580d9cab2"
+      "revision": 2,
+      "contentDigest": "44abd1874a48101fa16aaac7088dcc6608ca3a6216ca9e4c4eea344a1cdb5ede"
     },
     {
       "id": "cf_math_a_trig_sum_double_angle_07_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "02a01dfb69255c7953af08656d4a7d446ddb555b411678b593153ccdc942c374"
+      "revision": 2,
+      "contentDigest": "0f9f78c0d180cf28e04604c04a9481a38d89ef66d1eb0d6f2cb712826ccd9a23"
     },
     {
       "id": "cf_math_a_trig_sum_double_angle_08_v1",

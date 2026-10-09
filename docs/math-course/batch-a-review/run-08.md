@@ -114,9 +114,9 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_radians_unit_circle_06_v1
 
-transfer / transfer / medium · version 1 / revision 1
+transfer / transfer / medium · version 1 / revision 2
 
-Дөңгелектің жарты айналымы
+Робот бағытын радианнан градусқа түрлендір
 
 Роботтың бағыты 3π/4 рад өзгерді. Бұл неше градус?
 
@@ -133,13 +133,13 @@ Answer: a
 
 Visual: null
 
-Digest: 07dbd2099519f8187ee30d6714812dc2e7b87a9f738e0f7fea046da8d737dcc0
+Digest: b23f732e5aa4a0d9f1876254ac3a4b1b31f0fa927ad4ac552534f5a23289d220
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
 ## cf_math_a_radians_unit_circle_07_v1
 
-transfer / transfer / hard · version 1 / revision 1
+transfer / transfer / hard · version 1 / revision 2
 
 Доға мен радиус
 
@@ -147,7 +147,7 @@ transfer / transfer / hard · version 1 / revision 1
 
 a. 1.5
 b. 24
-c. 0.6666666666666666
+c. 2/3
 d. 10
 
 Answer: a
@@ -158,7 +158,7 @@ Answer: a
 
 Visual: null
 
-Digest: f60983a7a492e1af3b345b2f104994c3e80e118282e639f437c5715651957f50
+Digest: a676f3235d49304e88a1a93ad42cec23a7b95c7aa2b12862af5169a39d3dafb5
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
@@ -346,11 +346,11 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_unit_circle_values_06_v1
 
-transfer / transfer / medium · version 1 / revision 1
+transfer / transfer / medium · version 1 / revision 2
 
 Тік проекция
 
-Радиусы 12 м айналмалы иін 30° бұрышта тұр. Оның тік проекциясының ұзындығы неше метр?
+Ұзындығы 12 м айналмалы иіннің басы координаталар басында. Иін оң x осімен 30° бұрыш жасайды. Оның тік проекциясының ұзындығы неше метр?
 
 a. 6
 b. 12
@@ -365,17 +365,17 @@ Answer: a
 
 Visual: null
 
-Digest: 82aa561f26d91bec99856af8090c955fd8cfc7008b308827a15a39e0d8a7ef36
+Digest: fcc1b79466269f684c207b668b0106c9baa5f9d6225e0c9f84f5b033fb1d9003
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
 ## cf_math_a_unit_circle_values_07_v1
 
-transfer / transfer / hard · version 1 / revision 1
+transfer / transfer / hard · version 1 / revision 2
 
 Қарама-қарсы бағыттағы проекция
 
-Радиусы 10 м иін 180° бағытта. Оның x координатасы қандай?
+Ұзындығы 10 м иіннің басы координаталар басында, бағыты оң x осінен сағат тіліне қарсы 180° бұрышпен өлшенеді. Иін ұшының x координатасы қандай?
 
 b. 10
 c. 0
@@ -390,15 +390,15 @@ cos 180° = −1, x = 10 · (−1) = −10 м. −1 — бірлік шеңбе�
 
 Visual: null
 
-Digest: 47039643407b9cf0cd58fc53a3cd8f454b69254223c963e6b91ae2f7431fca21
+Digest: 637e64e25e81d4df8cca167cee16eaf7dc9254ec9b12c00e21240f91842f1f9a
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
 ## cf_math_a_unit_circle_values_08_v1
 
-recall / recall / easy · version 1 / revision 1
+recall / recall / easy · version 1 / revision 2
 
-IV ширектегі синус
+Осьтегі синус: 270°
 
 sin 270° мәнін тап.
 
@@ -415,7 +415,7 @@ Answer: a
 
 Visual: null
 
-Digest: b7318d32255d1b9f535eefe826b1935e4d4cdeb2e433b230b8f4f8641db3dd71
+Digest: 521511a3c8ad4e8201ed0df2af4e99d2a26755cfdfc8de50f459cc8b395acf45
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
@@ -446,11 +446,11 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_unit_circle_values_10_v1
 
-challenge / exam_mix / hard · version 1 / revision 1
+challenge / exam_mix / hard · version 1 / revision 2
 
 Екі нүктенің биіктіктерін салыстыр
 
-Радиусы 8 м иіннің 30° және 210° бағыттардағы y координаталарының айырмасы y₃₀ − y₂₁₀ қандай?
+Ұзындығы 8 м иін координаталар басынан шығады. Бұрыштар оң x осінен сағат тіліне қарсы өлшенеді. Иін ұшының 30° және 210° бағыттардағы y координаталарының айырмасы y₃₀ − y₂₁₀ неше метр?
 
 a. 8
 b. 0
@@ -465,6 +465,6 @@ sin 30° = 1/2, sin 210° = −1/2. Координаталар 4 және −4 �
 
 Visual: null
 
-Digest: 25bbf1f785d783fa4a4f3e3e9da0f427804bf6e26e658c7acad625375e4122c6
+Digest: f631ba04b85feeb0fd310c72e0f1a1d281d25127daa78fcd1af893b6e5b73850
 
 Warnings: Automatic validation does not establish educational quality or language quality

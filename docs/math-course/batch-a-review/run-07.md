@@ -321,7 +321,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_ratios_05_v1
 
-apply / variation / medium · version 1 / revision 1
+apply / variation / medium · version 1 / revision 2
 
 Іргелес катетті өзгерт
 
@@ -329,7 +329,7 @@ apply / variation / medium · version 1 / revision 1
 
 b. 0.6
 c. 0.8
-d. 1.3333333333333333
+d. 4/3
 a. 0.75
 
 Answer: a
@@ -340,7 +340,7 @@ Answer: a
 
 Visual: null
 
-Digest: d6c4b41c9dee856db647d18819b92aef3760ba0e8b8898ca4a62600f1c548bdf
+Digest: 459d757d3ee6fa0e48350ac7954b5f43e68641b4edc690efcad34c8e26a7a3aa
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
@@ -396,7 +396,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_ratios_08_v1
 
-recall / recall / easy · version 1 / revision 1
+recall / recall / easy · version 1 / revision 2
 
 Синус қатынасын еске түсір
 
@@ -404,7 +404,7 @@ recall / recall / easy · version 1 / revision 1
 
 a. 0.6
 b. 0.75
-c. 1.6666666666666667
+c. 5/3
 d. 0.8
 
 Answer: a
@@ -415,13 +415,13 @@ Answer: a
 
 Visual: null
 
-Digest: c8afbdb08c1247b184eaef3a0becf5997cc2295016f3ba16f5d394d1c63a540c
+Digest: f20bc1ac4fd701cd46917a9dcb82dd7bbacd437317e03775a18e9beed84b50d9
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
 ## cf_math_a_trig_ratios_09_v1
 
-recall / recall / medium · version 1 / revision 1
+recall / recall / medium · version 1 / revision 2
 
 Бұрыштың рөлін ауыстыр
 
@@ -438,9 +438,9 @@ C-ге іргелес катет AC = 3, гипотенуза 5. Сондықт�
 
 Тексеру өрнегі: 3/5
 
-Visual: {"kind":"geometry","diagram":{"version":1,"type":"triangle","title":"Катеттер мен гипотенуза","description":"A — тік бұрыш, AB = 4, AC = 3, BC = 5. B бұрышына қатысты қарсы және іргелес катетті ажырат.","points":[[0,0],[4,0],[0,3]],"vertices":["A","B","C"],"sides":["4","5","3"],"rightAngle":0}}
+Visual: {"kind":"geometry","diagram":{"version":1,"type":"triangle","title":"Катеттер мен гипотенуза","description":"A — тік бұрыш, AB = 4, AC = 3, BC = 5. C бұрышына қатысты қарсы және іргелес катетті ажырат.","points":[[0,0],[4,0],[0,3]],"vertices":["A","B","C"],"sides":["4","5","3"],"rightAngle":0}}
 
-Digest: a01739ab8e18ccce5316e2309e704c958ad1d90910c8ff91b8bc5d741f657165
+Digest: c23b5392d10711934c168ede16383de0d48b6c8f681dd5c475504398a4fd01bb
 
 Warnings: Automatic validation does not establish educational quality or language quality
 

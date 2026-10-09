@@ -13,6 +13,28 @@
   "approved": 0,
   "published": 0,
   "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_a_fraction_power_01_v1",
+      "revision": 2,
+      "contentDigest": "4d9478f5e3c98ff7964d0a72490f564b04f9424a099a73b4596121b824df7562"
+    },
+    {
+      "id": "cf_math_a_fraction_power_04_v1",
+      "revision": 2,
+      "contentDigest": "5cffa9b3cdfd051e78d77fc6ff61cc88fd772b5a9077df4591dd8b7e13ba970e"
+    },
+    {
+      "id": "cf_math_a_fraction_power_06_v1",
+      "revision": 2,
+      "contentDigest": "7e7167a51acc7c9909a3782bd1775feaae6fc194b4b0bbc2bccdd3fa35201522"
+    },
+    {
+      "id": "cf_math_a_fraction_power_07_v1",
+      "revision": 2,
+      "contentDigest": "c386a80238f9168d4aaacc099c8bd1942c542e66ed38315edb5511e16e020f7c"
+    }
+  ],
   "errors": [],
   "duplicateIds": [],
   "nearDuplicateIds": [],
@@ -25,8 +47,8 @@
     {
       "id": "cf_math_a_fraction_power_01_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "478bb65e8c4640be921a05e1a1139af18029e0dde6d5288a5c6f14c8a7589363"
+      "revision": 2,
+      "contentDigest": "4d9478f5e3c98ff7964d0a72490f564b04f9424a099a73b4596121b824df7562"
     },
     {
       "id": "cf_math_a_fraction_power_02_v1",
@@ -43,8 +65,8 @@
     {
       "id": "cf_math_a_fraction_power_04_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "2705019d269cd81f6412cde359938a891d2f4692ebfbd3174b1fdf4d494bc5a9"
+      "revision": 2,
+      "contentDigest": "5cffa9b3cdfd051e78d77fc6ff61cc88fd772b5a9077df4591dd8b7e13ba970e"
     },
     {
       "id": "cf_math_a_fraction_power_05_v1",
@@ -55,14 +77,14 @@
     {
       "id": "cf_math_a_fraction_power_06_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "0ff08bafe096af5c52f85f39d99306e74bfd5afea65f60d26e4fc1bddd9cf357"
+      "revision": 2,
+      "contentDigest": "7e7167a51acc7c9909a3782bd1775feaae6fc194b4b0bbc2bccdd3fa35201522"
     },
     {
       "id": "cf_math_a_fraction_power_07_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "6104e6790173c41bbb0198d2b4b16d2a6aa6a22e444039d176ca57c6087f9a91"
+      "revision": 2,
+      "contentDigest": "c386a80238f9168d4aaacc099c8bd1942c542e66ed38315edb5511e16e020f7c"
     },
     {
       "id": "cf_math_a_fraction_power_08_v1",

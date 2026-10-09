@@ -1132,9 +1132,9 @@
     "id": "cf_math_a_root_properties_06_v1",
     "logicalId": "cf_math_a_root_properties_06",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
-      "title": "Тең аудандардың қатынасы",
+      "title": "Әртүрлі аудандардың қабырғалары",
       "body": "Екі шаршының аудандары 196 см² және 49 см². Үлкен қабырғаның кіші қабырғаға қатынасы қандай?",
       "prompt": "Екі шаршының аудандары 196 см² және 49 см². Үлкен қабырғаның кіші қабырғаға қатынасы қандай?",
       "options": [
@@ -1168,14 +1168,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_1_root_properties_6",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -1184,11 +1184,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "c4cf77b4566732106947edce85b8bb97b02e4069f19911acc7c3ce4f5bb7de32",
+      "fingerprint": "a269261587bf8be826a0779da85d7d563570778a4bb0754e1be97f87b9f5999f",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "3d691f01d147c715b2357d59befd4d32c6209a77c1e7721c1d96f66aa4a50999",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -1448,50 +1460,50 @@
     "id": "cf_math_a_root_properties_10_v1",
     "logicalId": "cf_math_a_root_properties_10",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
-      "title": "Қатынас пен айырманы біріктір",
-      "body": "Аудандары 400 м² және 100 м² екі шаршының қабырғаларын жеке тап. Үлкен қабырға кіші қабырғадан неше метр ұзын?",
-      "prompt": "Аудандары 400 м² және 100 м² екі шаршының қабырғаларын жеке тап. Үлкен қабырға кіші қабырғадан неше метр ұзын?",
+      "title": "Аудан қатынасынан қоршау құнына",
+      "body": "Екі шаршының аудандарының қатынасы 4:1, ал қабырғаларының қосындысы 30 м. Үлкен шаршының жиегін қоршаудың әр метрі 250 тг. Қоршау құны неше теңге?",
+      "prompt": "Екі шаршының аудандарының қатынасы 4:1, ал қабырғаларының қосындысы 30 м. Үлкен шаршының жиегін қоршаудың әр метрі 250 тг. Қоршау құны неше теңге?",
       "options": [
         {
           "id": "c",
-          "text": "30"
+          "text": "24000"
         },
         {
           "id": "d",
-          "text": "2"
+          "text": "5000"
         },
         {
           "id": "a",
-          "text": "10"
+          "text": "20000"
         },
         {
           "id": "b",
-          "text": "300"
+          "text": "10000"
         }
       ],
       "correctAnswerIds": [
         "a"
       ],
-      "feedback": "Қабырғалар 20 м және 10 м. Айырма 10 м. √(400 − 100) есептеу қабырғалар айырмасына тең емес; қатынас 2 де сұралған айырма емес.\n\nТексеру өрнегі: sqrt(400)-sqrt(100)",
-      "evidenceReference": "sqrt(400)-sqrt(100)"
+      "feedback": "Аудан қатынасының түбірі √4 = 2, сондықтан қабырғалар қатынасы 2:1. Қосынды 30 м болғанда қабырғалар 20 м және 10 м. Үлкенінің периметрі 80 м, құны 80 · 250 = 20000 тг. Аудан қатынасын қабырға қатынасы деп алу немесе бір қабырғаның бағасымен тоқтау қате.\n\nТексеру өрнегі: 4*(30*sqrt(4)/(sqrt(4)+1))*250",
+      "evidenceReference": "4*(30*sqrt(4)/(sqrt(4)+1))*250"
     },
     "answerModel": {
       "kind": "numeric",
-      "expression": "sqrt(400)-sqrt(100)"
+      "expression": "4*(30*sqrt(4)/(sqrt(4)+1))*250"
     },
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_1_root_properties_10",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -1500,11 +1512,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "ecb8299a754a06380dbe21d1ba47a3e6b87c72d0d87b448223b53ef8fbde52ee",
+      "fingerprint": "dc27d71fd214ee917c285bdcf977d685ce5df0857fd2d41dfb8a6ba652981b86",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "b1044600e2c1615d8cbca46a8871b91cc0de91dc60170788393ce670c24d48f5",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -2912,9 +2936,9 @@
     "id": "cf_math_a_radical_operations_10_v1",
     "logicalId": "cf_math_a_radical_operations_10",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
-      "title": "Өрнектің екі бөлігін салыстыр",
+      "title": "Екі квадраттың қосындысы",
       "body": "A = (√6 + √2)², B = (√6 − √2)². A + B мәнін тап.",
       "prompt": "A = (√6 + √2)², B = (√6 − √2)². A + B мәнін тап.",
       "options": [
@@ -2948,14 +2972,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_2_radical_operations_10",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -2964,11 +2988,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "ec54d5ca0e7a5795a52f6389eb0b94eeb7678f4c983586a8953eadb2e35acb1c",
+      "fingerprint": "40754c8c358fffbdb7088c5615911dae033973e413c95d245785bacb04556386",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "b8951281f083db78225eb25174540933a3c315b5aabb5fc5c4a8592770565212",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -2991,22 +3027,22 @@
     "id": "cf_math_a_rationalizing_denominator_01_v1",
     "logicalId": "cf_math_a_rationalizing_denominator_01",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Бөлімдегі түбірден қалай арыламыз?",
-      "body": "1/√a, a > 0 үшін алым мен бөлімді √a-ға көбейт: 1/√a = √a/a. Бөлшектің мәнін сақтау үшін екі бөлікті де бірдей нөл емес санға көбейтесің.\n\nБөлім √a + √b болса, түйіндесі √a − √b. Олардың көбейтіндісі a − b; a ≠ b болмаса жаңа бөлім нөл болар еді."
+      "body": "1/√a, a > 0 үшін алым мен бөлімді √a-ға көбейт: 1/√a = √a/a. Бөлшектің мәнін сақтау үшін екі бөлікті де бірдей нөл емес санға көбейтесің.\n\na,b ≥ 0 және √a + √b ≠ 0 болса, қосынды бөлімінің түйіндесі √a − √b. Олардың көбейтіндісі a − b. Бұл тәсіл a ≠ b кезінде жарайды; a = b > 0 болса, бөлімді 2√a деп ықшамдап, бір түбірлі бөлім тәсілін қолдан."
     },
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_3_rationalizing_denominator_1",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -3014,11 +3050,23 @@
       "checks": [
         "Reviewed current curriculum and recipe references"
       ],
-      "fingerprint": "315d444d9d8e86fb099b727326535eb886a90ee6e9a935b598e0ae9105729fd4",
+      "fingerprint": "dedef8c02cf24d34bd602fac85c4e3ba05f1bfa6420d41fbb56a066e3ee462f7",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "f050fc35e448de3cc7eb7f1d160bf6e4c7f8cf5cbe0f637306aeff66d0d9f232",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -5761,7 +5809,7 @@
     "id": "cf_math_a_fraction_expressions_09_v1",
     "logicalId": "cf_math_a_fraction_expressions_09",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Ортақ бөлімге келтіру",
       "body": "1/2 + 1/4 мәнін тап.",
@@ -5777,7 +5825,7 @@
         },
         {
           "id": "b",
-          "text": "0.3333333333333333"
+          "text": "1/3"
         },
         {
           "id": "c",
@@ -5797,14 +5845,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_4_fraction_expressions_9",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -5813,11 +5861,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "78206a7fc6496f82fb89be5311e4bbd2e61a65aa2406a7a8e785efde64a54cb6",
+      "fingerprint": "c2133228501647314ffee53b1dbe2f7ca76d88eeea6b4ef7592be17cdc1255ab",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "48f07cd573dbf5db09688763766091572bf64b41a14975d09d953e0b2096c458",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -7067,11 +7127,11 @@
     "id": "cf_math_a_zero_exponent_07_v1",
     "logicalId": "cf_math_a_zero_exponent_07",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Бірлік көбейткішті бөліп ал",
-      "body": "K = a⁰ + b⁰ + 2, a = −4, b = 9. K арқылы 6 қаптағы зат санын 6K деп есептесе, жалпы саны қандай?",
-      "prompt": "K = a⁰ + b⁰ + 2, a = −4, b = 9. K арқылы 6 қаптағы зат санын 6K деп есептесе, жалпы саны қандай?",
+      "body": "Қоймадағы әр қапта K = a⁰ + b⁰ + 2 зат бар, a = −4, b = 9. Алты қапта барлығы неше зат бар?",
+      "prompt": "Қоймадағы әр қапта K = a⁰ + b⁰ + 2 зат бар, a = −4, b = 9. Алты қапта барлығы неше зат бар?",
       "options": [
         {
           "id": "d",
@@ -7103,14 +7163,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_5_zero_exponent_7",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -7119,11 +7179,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "10913e5218f873712dbb4d6d3633ac38e9a370be407f00c2b3e4e9d46745d893",
+      "fingerprint": "b0dc3c11cd5708046124d315ee522ebf96033d97c946ccecf9d0b162c23a6a29",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "8a9865cbb0975cdabe02ffe00e075bd38b5870b0ab7136f3fa56da7042b2cc19",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -7146,9 +7218,9 @@
     "id": "cf_math_a_zero_exponent_08_v1",
     "logicalId": "cf_math_a_zero_exponent_08",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
-      "title": "Шартты қайта шақыр",
+      "title": "Нөлінші дәреже шартын еске түсір",
       "body": "(1/5)⁰ мәнін тап.",
       "prompt": "(1/5)⁰ мәнін тап.",
       "options": [
@@ -7182,14 +7254,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_5_zero_exponent_8",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -7198,11 +7270,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "bea60ffc90cdd93246f6ed6588a0a02dbf2dc009758390b14ab091d219ab768e",
+      "fingerprint": "14e2db56b862139eafa0187d6d7ba0be6e4f7a05a8b21f0735175c697d5c1ec7",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "98c93576b021b9805c616aa86f68f1e8dbe44607cae13c760a10f8e5d0e189a0",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -7641,7 +7725,7 @@
     "id": "cf_math_a_negative_exponent_05_v1",
     "logicalId": "cf_math_a_negative_exponent_05",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Бөлшек негізді өзгерту",
       "body": "(1/3)⁻² мәнін тап.",
@@ -7661,7 +7745,7 @@
         },
         {
           "id": "b",
-          "text": "0.1111111111111111"
+          "text": "1/9"
         }
       ],
       "correctAnswerIds": [
@@ -7677,14 +7761,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_6_negative_exponent_5",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -7693,11 +7777,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "614548686040e060fe8844f8d283c3b83d3ba404c281ba416f77f7e3c6c10716",
+      "fingerprint": "12880cdb0ec84fc01114c04bef61bba7930dc1533b0da18d2068ef9eadb05421",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "dccdbc0211e7294ff632703fc096c6f2900695be8a9c3e50cc72d520485e70a1",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -8115,22 +8211,22 @@
     "id": "cf_math_a_exponent_laws_01_v1",
     "logicalId": "cf_math_a_exponent_laws_01",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Негіз бен көрсеткішті тексер",
-      "body": "Бірдей негізді дәрежелер көбейсе, көрсеткіштер қосылады: aᵐaⁿ = aᵐ⁺ⁿ. Бөлінсе, азайтылады: aᵐ/aⁿ = aᵐ⁻ⁿ, a ≠ 0. Дәреженің дәрежесінде көрсеткіштер көбейеді.\n\nНегіздері әртүрлі болса, көрсеткіштерді қосу заңын қолданба. Бірақ көрсеткіштері бірдей болғанда aⁿbⁿ = (ab)ⁿ қолдануға болады."
+      "body": "Бұл бөлімде m,n — бүтін көрсеткіштер; теріс не нөл көрсеткіш қолданылса, негіз нөл болмауы тиіс. Бірдей негізді дәрежелер көбейсе, көрсеткіштер қосылады: aᵐaⁿ = aᵐ⁺ⁿ. Бөлінсе, азайтылады: aᵐ/aⁿ = aᵐ⁻ⁿ, a ≠ 0. Дәреженің дәрежесінде көрсеткіштер көбейеді.\n\nНегіздері әртүрлі болса, көрсеткіштерді қосу заңын қолданба. Бірақ көрсеткіштері бірдей болғанда aⁿbⁿ = (ab)ⁿ қолдануға болады."
     },
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_6_exponent_laws_1",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -8138,11 +8234,23 @@
       "checks": [
         "Reviewed current curriculum and recipe references"
       ],
-      "fingerprint": "23ae1d5da10a22f0a225933d428a42a93dc151fd0ab44b0d970204be1a205ab1",
+      "fingerprint": "f2c7ea494e53e5672238795e6c524038ff614dd014118f845b146bef1d72d550",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "1b89877d012b7867386e65f8ce4531381c3d91624bfcd3d610322041cc3d5cb0",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -8610,9 +8718,9 @@
     "id": "cf_math_a_exponent_laws_08_v1",
     "logicalId": "cf_math_a_exponent_laws_08",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
-      "title": "Дәреже дәрежесін шақыр",
+      "title": "Дәреженің дәрежесін еске түсір",
       "body": "(3²)² мәнін тап.",
       "prompt": "(3²)² мәнін тап.",
       "options": [
@@ -8646,14 +8754,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_6_exponent_laws_8",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -8662,11 +8770,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "41186761569bb5495b60d830e592e0de8c25f03e6b01b12e1c50d4042261a9c7",
+      "fingerprint": "84d86dd2c76a78f1af7374488da2002e9ed583191ee81ff7a23dcdf3262f610a",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "7d0c0ca1fbc1cc624e1642802122c835c218577ac0420696873209058b482664",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -9939,7 +10059,7 @@
     "id": "cf_math_a_trig_ratios_05_v1",
     "logicalId": "cf_math_a_trig_ratios_05",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Іргелес катетті өзгерт",
       "body": "Тікбұрышты үшбұрышта α-ға қарсы катет 6, іргелес катет 8. tan α қандай?",
@@ -9955,7 +10075,7 @@
         },
         {
           "id": "d",
-          "text": "1.3333333333333333"
+          "text": "4/3"
         },
         {
           "id": "a",
@@ -9975,14 +10095,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_7_trig_ratios_5",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -9991,11 +10111,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "4d2a4557df1f692eb596bd22087f477f2b7dab3eb411ea73e5ee98ffd20b6dce",
+      "fingerprint": "926b6c863a2e53cb29ee713c60a17e73ccf582a15042e38d83a8877a9106530f",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "b7dac2dde790c9ac37c73c71fd34b22dcb2334f9f82821f4c9bf39f0fb9955a7",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -10176,7 +10308,7 @@
     "id": "cf_math_a_trig_ratios_08_v1",
     "logicalId": "cf_math_a_trig_ratios_08",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Синус қатынасын еске түсір",
       "body": "Қарсы катет 9, гипотенуза 15. sin α қандай?",
@@ -10192,7 +10324,7 @@
         },
         {
           "id": "c",
-          "text": "1.6666666666666667"
+          "text": "5/3"
         },
         {
           "id": "d",
@@ -10212,14 +10344,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_7_trig_ratios_8",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -10228,11 +10360,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "5bfdb582679f3f9453f139603c413432eb765f0297da2b442b531fd6c0da0641",
+      "fingerprint": "6c289d4244c7bb8971d9f6fba9c838d40c4d637fd077f71b8abfc57b0561c35a",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "fb021478221ba974367c0b89494c3b24c47ef9ff01ebe39fe38f0226117883c8",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -10255,7 +10399,7 @@
     "id": "cf_math_a_trig_ratios_09_v1",
     "logicalId": "cf_math_a_trig_ratios_09",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Бұрыштың рөлін ауыстыр",
       "body": "Сызбадағы C бұрышы үшін cos C сандық мәні қандай?",
@@ -10289,7 +10433,7 @@
           "version": 1,
           "type": "triangle",
           "title": "Катеттер мен гипотенуза",
-          "description": "A — тік бұрыш, AB = 4, AC = 3, BC = 5. B бұрышына қатысты қарсы және іргелес катетті ажырат.",
+          "description": "A — тік бұрыш, AB = 4, AC = 3, BC = 5. C бұрышына қатысты қарсы және іргелес катетті ажырат.",
           "points": [
             [
               0,
@@ -10325,14 +10469,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_7_trig_ratios_9",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -10345,7 +10489,19 @@
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "a2184de07fb13f815629ec4c088b7e098fe2be97b66bdd0810a096996bb9e87d",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -10825,9 +10981,9 @@
     "id": "cf_math_a_radians_unit_circle_06_v1",
     "logicalId": "cf_math_a_radians_unit_circle_06",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
-      "title": "Дөңгелектің жарты айналымы",
+      "title": "Робот бағытын радианнан градусқа түрлендір",
       "body": "Роботтың бағыты 3π/4 рад өзгерді. Бұл неше градус?",
       "prompt": "Роботтың бағыты 3π/4 рад өзгерді. Бұл неше градус?",
       "options": [
@@ -10861,14 +11017,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_8_radians_unit_circle_6",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -10877,11 +11033,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "4a00bf2cac1aed867fd3b6fcb8354179a48b3df2a3f7bea2d159af69b7a24188",
+      "fingerprint": "4243824437acf3e7fb8768d0abc66f280d2d5fe727e219306a49ee41ef0ce8f5",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "9ac78ea6a2c53e17c1d0d8d1807782002dff0d69040c0eeff85edfd5329442dc",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -10904,7 +11072,7 @@
     "id": "cf_math_a_radians_unit_circle_07_v1",
     "logicalId": "cf_math_a_radians_unit_circle_07",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Доға мен радиус",
       "body": "Дөңгелектің радиусы 4 м, доғасының ұзындығы 6 м. Доғаны керетін бұрыш неше радиан?",
@@ -10920,7 +11088,7 @@
         },
         {
           "id": "c",
-          "text": "0.6666666666666666"
+          "text": "2/3"
         },
         {
           "id": "d",
@@ -10940,14 +11108,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_8_radians_unit_circle_7",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -10956,11 +11124,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "9dc1a1391e7ba5a02697bacdb1e4e1f5a740e48d0992dab166668e0e40e47045",
+      "fingerprint": "c5c2f9a08cee38347dc8dd193460f33951bed0dd23534669515fbe6786308924",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "b02381c12be7c9a0f4a42fdf1f5f0c9d7070b60b63fc2faf71088233a1e6b3ea",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -11579,11 +11759,11 @@
     "id": "cf_math_a_unit_circle_values_06_v1",
     "logicalId": "cf_math_a_unit_circle_values_06",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Тік проекция",
-      "body": "Радиусы 12 м айналмалы иін 30° бұрышта тұр. Оның тік проекциясының ұзындығы неше метр?",
-      "prompt": "Радиусы 12 м айналмалы иін 30° бұрышта тұр. Оның тік проекциясының ұзындығы неше метр?",
+      "body": "Ұзындығы 12 м айналмалы иіннің басы координаталар басында. Иін оң x осімен 30° бұрыш жасайды. Оның тік проекциясының ұзындығы неше метр?",
+      "prompt": "Ұзындығы 12 м айналмалы иіннің басы координаталар басында. Иін оң x осімен 30° бұрыш жасайды. Оның тік проекциясының ұзындығы неше метр?",
       "options": [
         {
           "id": "a",
@@ -11615,14 +11795,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_8_unit_circle_values_6",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -11631,11 +11811,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "67c4a86a21072422500abfbf88f929cdefd6bad36fbc8118c78bfb62c759cf4b",
+      "fingerprint": "055eccdba6de1dc6bd81a533ab8ce176e00b8c6fd903189e84225bee60274a74",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "f2d564ec24fade086c51cf467832e4c2a892a7f278c44068dba36427503663e8",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -11658,11 +11850,11 @@
     "id": "cf_math_a_unit_circle_values_07_v1",
     "logicalId": "cf_math_a_unit_circle_values_07",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Қарама-қарсы бағыттағы проекция",
-      "body": "Радиусы 10 м иін 180° бағытта. Оның x координатасы қандай?",
-      "prompt": "Радиусы 10 м иін 180° бағытта. Оның x координатасы қандай?",
+      "body": "Ұзындығы 10 м иіннің басы координаталар басында, бағыты оң x осінен сағат тіліне қарсы 180° бұрышпен өлшенеді. Иін ұшының x координатасы қандай?",
+      "prompt": "Ұзындығы 10 м иіннің басы координаталар басында, бағыты оң x осінен сағат тіліне қарсы 180° бұрышпен өлшенеді. Иін ұшының x координатасы қандай?",
       "options": [
         {
           "id": "b",
@@ -11694,14 +11886,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_8_unit_circle_values_7",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -11710,11 +11902,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "f1a58cdc3aada02305c5173934a9a268fc6e81d6a65c6e621bd17508a689b389",
+      "fingerprint": "f3efdf365fa10d216d87c3161c6e47d5e4f6881e5ff2d6ecd646f5b3ee1cd9dc",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "546da9176c7936908d0c684675ae2e3d8972364c5a3e15c6834ec3b4f439bea4",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -11737,9 +11941,9 @@
     "id": "cf_math_a_unit_circle_values_08_v1",
     "logicalId": "cf_math_a_unit_circle_values_08",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
-      "title": "IV ширектегі синус",
+      "title": "Осьтегі синус: 270°",
       "body": "sin 270° мәнін тап.",
       "prompt": "sin 270° мәнін тап.",
       "options": [
@@ -11773,14 +11977,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_8_unit_circle_values_8",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -11789,11 +11993,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "c50af8a3037e189974d2f91a0ffab8bf557bf5c0e15a1e27fa5253c0ca390623",
+      "fingerprint": "5cae172b933a2898999468b385d75392d78d661d367df3cf710fdd4d48698b3f",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "6bfb1a7414c0e4141514b0e9c29c0bb5dd7f3e8e487ce51b68076c7fd5f520e7",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -11895,11 +12111,11 @@
     "id": "cf_math_a_unit_circle_values_10_v1",
     "logicalId": "cf_math_a_unit_circle_values_10",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Екі нүктенің биіктіктерін салыстыр",
-      "body": "Радиусы 8 м иіннің 30° және 210° бағыттардағы y координаталарының айырмасы y₃₀ − y₂₁₀ қандай?",
-      "prompt": "Радиусы 8 м иіннің 30° және 210° бағыттардағы y координаталарының айырмасы y₃₀ − y₂₁₀ қандай?",
+      "body": "Ұзындығы 8 м иін координаталар басынан шығады. Бұрыштар оң x осінен сағат тіліне қарсы өлшенеді. Иін ұшының 30° және 210° бағыттардағы y координаталарының айырмасы y₃₀ − y₂₁₀ неше метр?",
+      "prompt": "Ұзындығы 8 м иін координаталар басынан шығады. Бұрыштар оң x осінен сағат тіліне қарсы өлшенеді. Иін ұшының 30° және 210° бағыттардағы y координаталарының айырмасы y₃₀ − y₂₁₀ неше метр?",
       "options": [
         {
           "id": "a",
@@ -11931,14 +12147,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_8_unit_circle_values_10",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -11947,11 +12163,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "d1f26184ad6bfc729cebec74dd0869c152f8a2440ba299960cb6e33d9bcb5b8b",
+      "fingerprint": "0fc438f61fa2feb4298eac1ea84ad0e9d4ebf0c022f83a382eee9a388b4a50c9",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "c25d78cc9fe8a7d703c5aec667cf1830637f356ed84e7fb4606ffeb9422f9593",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -12243,7 +12471,7 @@
     "id": "cf_math_a_trig_identities_05_v1",
     "logicalId": "cf_math_a_trig_identities_05",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Бөлінді арқылы тангенс",
       "body": "sin α = 0.6, cos α = 0.8. tan α қандай?",
@@ -12259,7 +12487,7 @@
         },
         {
           "id": "c",
-          "text": "1.3333333333333333"
+          "text": "4/3"
         },
         {
           "id": "d",
@@ -12279,14 +12507,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_9_trig_identities_5",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -12295,11 +12523,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "977c28edb07fb16f0d668bf488d965be6c63b19d7a1af2a7ef5e3ed071906f36",
+      "fingerprint": "3aa776b9ae377a1bbe5063e1f042950c995168cb1615a995513fd1c13dbfb8c8",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "9a3d61cea8b6013e6dfa3c2280c22dab9f466a9377b9c88c9f9b1c26d9e319e2",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -12559,7 +12799,7 @@
     "id": "cf_math_a_trig_identities_09_v1",
     "logicalId": "cf_math_a_trig_identities_09",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Бөліндінің таңбасы",
       "body": "sin α = −0.6, cos α = 0.8. tan α қандай?",
@@ -12575,7 +12815,7 @@
         },
         {
           "id": "c",
-          "text": "-1.3333333333333333"
+          "text": "-4/3"
         },
         {
           "id": "d",
@@ -12595,14 +12835,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_9_trig_identities_9",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -12611,11 +12851,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "4db1fe331b75d588ad615033a7607707268aa9abd6c6cd40bad6e7fae0946f60",
+      "fingerprint": "098e650f7bce4e20da31d5ea4c5df2757b39556b7f56e68eddbca9d65180294d",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "f0fd447cfdd91b0a97f429e0ece5618b79d18b7557b1906c5a454ae1fd7d043d",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -12638,7 +12890,7 @@
     "id": "cf_math_a_trig_identities_10_v1",
     "logicalId": "cf_math_a_trig_identities_10",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Ширек, квадрат және қатынас",
       "body": "cos α = −0.6, α III ширекте. 10(sin α + tan α) мәнін тап.",
@@ -12646,7 +12898,7 @@
       "options": [
         {
           "id": "b",
-          "text": "-21.333333333333332"
+          "text": "-64/3"
         },
         {
           "id": "c",
@@ -12654,11 +12906,11 @@
         },
         {
           "id": "d",
-          "text": "1.3333333333333333"
+          "text": "4/3"
         },
         {
           "id": "a",
-          "text": "5.333333333333333"
+          "text": "16/3"
         }
       ],
       "correctAnswerIds": [
@@ -12674,14 +12926,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_9_trig_identities_10",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -12690,11 +12942,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "4c4f7211e6bd8a59931f68e7a821dabd55a59411c727c4a51c135180a7656228",
+      "fingerprint": "d0d725a175e3170f204ef410a1d7170063c32236d579a1f4729ceaebced01886",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "1d00ad7bc8e7d3ab01d2004159a2799d7f803004eb2be1c70a7a005a7bac52b2",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -13065,11 +13329,11 @@
     "id": "cf_math_a_trig_reduction_06_v1",
     "logicalId": "cf_math_a_trig_reduction_06",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Бағыт ауысқан проекция",
-      "body": "Ұзындығы 20 м иін 120° бағытта. Оның x координатасы қандай?",
-      "prompt": "Ұзындығы 20 м иін 120° бағытта. Оның x координатасы қандай?",
+      "body": "Ұзындығы 20 м иін координаталар басынан шығады. Бағыты оң x осінен сағат тіліне қарсы 120°. Иін ұшының x координатасы қандай?",
+      "prompt": "Ұзындығы 20 м иін координаталар басынан шығады. Бағыты оң x осінен сағат тіліне қарсы 120°. Иін ұшының x координатасы қандай?",
       "options": [
         {
           "id": "c",
@@ -13101,14 +13365,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_9_trig_reduction_6",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -13117,11 +13381,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "399bf872d123e4dec3feea52f091b70c383afd188d24dcf60cd5bba20f44cb36",
+      "fingerprint": "f8ae8a4a8a78b28e610261f4396890804298b7cbd598156c15545a7f894fabfa",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "cc34aba7e5dc0455131a9257d2989897f8b3dd7535e4d5d898ab19cc92e35eb9",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -13144,11 +13420,11 @@
     "id": "cf_math_a_trig_reduction_07_v1",
     "logicalId": "cf_math_a_trig_reduction_07",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Екі толық айналымнан кейін",
-      "body": "Дөңгелек 750° бұрылды. Радиусы 6 м нүктенің y координатасы қандай?",
-      "prompt": "Дөңгелек 750° бұрылды. Радиусы 6 м нүктенің y координатасы қандай?",
+      "body": "Центрі координаталар басында болатын дөңгелектегі нүкте бастапқыда (6; 0) орнында. Дөңгелек сағат тіліне қарсы 750° бұрылды. Нүктенің соңғы y координатасы қандай?",
+      "prompt": "Центрі координаталар басында болатын дөңгелектегі нүкте бастапқыда (6; 0) орнында. Дөңгелек сағат тіліне қарсы 750° бұрылды. Нүктенің соңғы y координатасы қандай?",
       "options": [
         {
           "id": "d",
@@ -13180,14 +13456,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_9_trig_reduction_7",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -13196,11 +13472,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "74f9f584e9a4bdeb76612d695b57b1c80ea2138e60b60e5d28fb457e4581394e",
+      "fingerprint": "3d57e3dfdb4ea66addc8413b8b186c4964d721621c61b8b6b11ecc28d12a8ee5",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "63c5363527b73617b20a064517a2f41f045511431ca3b61a84903c0878c181e9",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -13797,11 +14085,11 @@
     "id": "cf_math_a_trig_sum_double_angle_06_v1",
     "logicalId": "cf_math_a_trig_sum_double_angle_06",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Қос бұрыш арқылы проекция",
-      "body": "Радиусы 25 м иіннің α бұрышы үшін sin α = 3/5, cos α = 4/5. Иін 2α бағытына ауысқанда y координатасы қандай?",
-      "prompt": "Радиусы 25 м иіннің α бұрышы үшін sin α = 3/5, cos α = 4/5. Иін 2α бағытына ауысқанда y координатасы қандай?",
+      "body": "Ұзындығы 25 м иін координаталар басынан шығады, бұрыш оң x осінен өлшенеді. sin α = 3/5, cos α = 4/5. Иін 2α бағытына ауысқанда ұшының y координатасы қандай?",
+      "prompt": "Ұзындығы 25 м иін координаталар басынан шығады, бұрыш оң x осінен өлшенеді. sin α = 3/5, cos α = 4/5. Иін 2α бағытына ауысқанда ұшының y координатасы қандай?",
       "options": [
         {
           "id": "d",
@@ -13833,14 +14121,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_10_trig_sum_double_angle_6",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -13849,11 +14137,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "4effe224d9a07ff24c06e64c0739886aa976feb910d4e81033b305bfb7dddbef",
+      "fingerprint": "874724725171c3c271f61f059db09e289ea6b32785d5e6ce3a7d43cd010f766a",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "fa664682da91fa81587c36ba5aef4f6825d92845bc0a9b4191d42188a6737cca",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -13876,19 +14176,19 @@
     "id": "cf_math_a_trig_sum_double_angle_07_v1",
     "logicalId": "cf_math_a_trig_sum_double_angle_07",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
-      "title": "Қосындыдағы арнайы бұрыш",
-      "body": "sin 75° = (√6 + √2)/k. k неге тең?",
-      "prompt": "sin 75° = (√6 + √2)/k. k неге тең?",
+      "title": "Жаңа бағыттағы тік координата",
+      "body": "Координаталар басынан шығатын ұзындығы 8 м иін оң x осімен 45° бұрыш жасайды. Оны сағат тіліне қарсы тағы 30° бұрады. Соңғы тік координатасы k(√6 + √2) м түрінде. k қандай?",
+      "prompt": "Координаталар басынан шығатын ұзындығы 8 м иін оң x осімен 45° бұрыш жасайды. Оны сағат тіліне қарсы тағы 30° бұрады. Соңғы тік координатасы k(√6 + √2) м түрінде. k қандай?",
       "options": [
         {
           "id": "a",
-          "text": "4"
+          "text": "2"
         },
         {
           "id": "b",
-          "text": "2"
+          "text": "4"
         },
         {
           "id": "c",
@@ -13902,24 +14202,24 @@
       "correctAnswerIds": [
         "a"
       ],
-      "feedback": "75° = 45° + 30°. Қосынды формуласы √2/2 · √3/2 + √2/2 · 1/2 = (√6 + √2)/4 береді.\n\nТексеру өрнегі: 4",
-      "evidenceReference": "4"
+      "feedback": "Соңғы бұрыш 75°. sin(45° + 30°) = (√6 + √2)/4. Тік координата 8sin 75° = 2(√6 + √2), сондықтан k = 2. Бұрыштарды дұрыс қосу жеткіліксіз: иін ұзындығын да ескеру керек.\n\nТексеру өрнегі: 8/4",
+      "evidenceReference": "8/4"
     },
     "answerModel": {
       "kind": "numeric",
-      "expression": "4"
+      "expression": "8/4"
     },
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_10_trig_sum_double_angle_7",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -13928,11 +14228,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "675fefc687c95446570cf7d064d4b0b64d525ffd40ce7ae9a1070edc3d26397e",
+      "fingerprint": "fbcbe0173bd1af034fef94ad2b89f3efd45730b1a3403bcb0349e580f5bbd064",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "a51e9037bcc4c9124b06dabd82f2fc6775606b83e8951de3dbaf00dc2fa6897e",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -17041,50 +17353,50 @@
     "id": "cf_math_a_common_factor_10_v1",
     "logicalId": "cf_math_a_common_factor_10",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Екі ортақ көбейткіш",
-      "body": "3x(x + 2) − 2(x + 2) = (x + 2)(3x − 2). x = −1 болғанда мәнін тап.",
-      "prompt": "3x(x + 2) − 2(x + 2) = (x + 2)(3x − 2). x = −1 болғанда мәнін тап.",
+      "body": "P(x) = 3x(x + 2) − 2(x + 2). P(x) = 0 теңдеуінің екі нақты түбірінің қосындысын тап. x + 2 көбейткішіне бөлгенде жоғалатын түбірді де ескер.",
+      "prompt": "P(x) = 3x(x + 2) − 2(x + 2). P(x) = 0 теңдеуінің екі нақты түбірінің қосындысын тап. x + 2 көбейткішіне бөлгенде жоғалатын түбірді де ескер.",
       "options": [
         {
           "id": "d",
-          "text": "1"
+          "text": "4/3"
         },
         {
           "id": "a",
-          "text": "-5"
+          "text": "-4/3"
         },
         {
           "id": "b",
-          "text": "5"
+          "text": "2/3"
         },
         {
           "id": "c",
-          "text": "-1"
+          "text": "-2"
         }
       ],
       "correctAnswerIds": [
         "a"
       ],
-      "feedback": "Бірінші жақша 1, екіншісі −5, көбейтінді −5. x + 2-ні шығарғанда 3x пен −2 екеуі де жақшада қалуы керек.\n\nТексеру өрнегі: ((-1)+2)*(3*(-1)-2)",
-      "evidenceReference": "((-1)+2)*(3*(-1)-2)"
+      "feedback": "Ортақ көбейткішті шығар: P(x) = (x + 2)(3x − 2). Шешімдер x = −2 және x = 2/3. Қосынды −4/3. x + 2-ге бірден бөлу x = −2 шешімін жоғалтады.\n\nТексеру өрнегі: -2+2/3",
+      "evidenceReference": "-2+2/3"
     },
     "answerModel": {
       "kind": "numeric",
-      "expression": "((-1)+2)*(3*(-1)-2)"
+      "expression": "-2+2/3"
     },
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_12_common_factor_10",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -17093,11 +17405,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "936c42776811537633f830d3145f2e7b1cec85c84bf27578b2f9b71c768debfa",
+      "fingerprint": "f871d04a4c091ef92da4b36bdd97e49f2024f7a249ddb5af30e414e25735d065",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "9fcff4c9b502b7b7ce704cc40e5b6c6bdf14124abc2eac459a2196f5437975e6",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -17536,11 +17860,11 @@
     "id": "cf_math_a_factorization_grouping_07_v1",
     "logicalId": "cf_math_a_factorization_grouping_07",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Жаңа әріптік модель",
-      "body": "ab + 2a + 3b + 6 = (a + 3)(b + 2). a = −1, b = 4. Мәнін тап.",
-      "prompt": "ab + 2a + 3b + 6 = (a + 3)(b + 2). a = −1, b = 4. Мәнін тап.",
+      "body": "Екі үлес ab + 2a және 3b + 6 өрнектерімен берілген. a = −1, b = 4 болғанда үлестердің қосындысын топтастыру арқылы есепте.",
+      "prompt": "Екі үлес ab + 2a және 3b + 6 өрнектерімен берілген. a = −1, b = 4 болғанда үлестердің қосындысын топтастыру арқылы есепте.",
       "options": [
         {
           "id": "b",
@@ -17572,14 +17896,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_12_factorization_grouping_7",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -17588,11 +17912,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "f4aa1052cb6cfe340c1d036ce8466915aa3ef61af7834841257b9bd505d5f221",
+      "fingerprint": "49c049f952acd61e0430df75d4800622a0120283a924c995377a8999f96be234",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "2b9474a789a24f19c0f84687b0ac7edd29ee2e0ce69f21eef885d85ab5e17713",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -17902,22 +18238,22 @@
     "id": "cf_math_a_factorization_identities_02_v1",
     "logicalId": "cf_math_a_factorization_identities_02",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Коэффициент пен толық квадрат",
-      "body": "9x² − 25 = (3x − 5)(3x + 5). 9x²-тің түбірі 3x, 9x емес.\n\nx² − 6x + 9 = (x − 3)²: соңғы мүшеден 3, ортаңғы мүшеден −2 · 3 = −6 шығады. Екі шартты бірге тексер."
+      "body": "9x² − 25 = (3x − 5)(3x + 5), өйткені 9x² = (3x)². Мұнда 3x квадратталатын өрнек ретінде алынады. Арифметикалық түбір √(9x²) = 3|x|; x теріс болса, оны 3x деп жазуға болмайды.\n\nx² − 6x + 9 = (x − 3)²: соңғы мүшеден 3, ортаңғы мүшеден −2 · 3 = −6 шығады. Екі шартты бірге тексер."
     },
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_13_factorization_identities_2",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -17925,11 +18261,23 @@
       "checks": [
         "Reviewed current curriculum and recipe references"
       ],
-      "fingerprint": "b053dbee679495f536c17e83802cd3528243f39487a41eb1aa5a894fce43f640",
+      "fingerprint": "8b7f692044f9e9ccdc49b66279a7925cf35956dab9ffb93b656ad4dddf62fbea",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "195967fb8a0b9fea187b2319f463a569d2ee00bea9d19d6dfcf769935ef466e2",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -18505,50 +18853,50 @@
     "id": "cf_math_a_factorization_identities_10_v1",
     "logicalId": "cf_math_a_factorization_identities_10",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
-      "title": "Үш мүшеден түбір қосындысына",
-      "body": "Q(x) = 4x² − 12x + 9. Q(x) = 0 теңдеуінің бір ғана нақты түбірін тап.",
-      "prompt": "Q(x) = 4x² − 12x + 9. Q(x) = 0 теңдеуінің бір ғана нақты түбірін тап.",
+      "title": "Толық квадрат пен сыртқы көбейткіш",
+      "body": "(x + 1)(4x² − 12x + 9) = 0 теңдеуінің әртүрлі нақты түбірлерінің қосындысын тап. Еселік бір түбірді екі рет қосуға себеп емес.",
+      "prompt": "(x + 1)(4x² − 12x + 9) = 0 теңдеуінің әртүрлі нақты түбірлерінің қосындысын тап. Еселік бір түбірді екі рет қосуға себеп емес.",
       "options": [
         {
           "id": "b",
-          "text": "-1.5"
+          "text": "2"
         },
         {
           "id": "c",
-          "text": "3"
+          "text": "1.5"
         },
         {
           "id": "d",
-          "text": "4.5"
+          "text": "-2.5"
         },
         {
           "id": "a",
-          "text": "1.5"
+          "text": "0.5"
         }
       ],
       "correctAnswerIds": [
         "a"
       ],
-      "feedback": "Q = (2x − 3)². Квадрат нөл болса, 2x − 3 = 0, x = 1.5. Бір еселі жазылуы емес, қос түбір; бөлек екі түрлі шешім жоқ.\n\nТексеру өрнегі: 3/2",
-      "evidenceReference": "3/2"
+      "feedback": "Жіктеу (x + 1)(2x − 3)² = 0. Әртүрлі түбірлер −1 және 3/2, қосындысы 1/2. 3/2 — еселігі екі түбір, бірақ әртүрлі түбірлер қосындысына бір рет қана кіреді.\n\nТексеру өрнегі: -1+3/2",
+      "evidenceReference": "-1+3/2"
     },
     "answerModel": {
       "kind": "numeric",
-      "expression": "3/2"
+      "expression": "-1+3/2"
     },
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_13_factorization_identities_10",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -18557,11 +18905,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "5f31576338191530cefeebb33ca93d26a56600bc40e6ac421ab41f9bb20fd21d",
+      "fingerprint": "73718df358553299ca31f1ec8102503cb9fb57422a414760bf6c3ee03d294191",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "2c91cbf1202c02c75177abe326ba897a5f63521dec0788ffed31e5e1067f4f3e",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -18921,50 +19281,50 @@
     "id": "cf_math_a_algebraic_fractions_06_v1",
     "logicalId": "cf_math_a_algebraic_fractions_06",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Өнімділіктерді біріктіру",
-      "body": "Бір құрылғы бір сағатта жұмыстың 1/x бөлігін, екіншісі 2/x бөлігін атқарады. x = 6 болса, бірлескен бір сағаттық үлесі қандай?",
-      "prompt": "Бір құрылғы бір сағатта жұмыстың 1/x бөлігін, екіншісі 2/x бөлігін атқарады. x = 6 болса, бірлескен бір сағаттық үлесі қандай?",
+      "body": "Бірінші құрылғы бір сағатта жұмыстың 1/x бөлігін, екіншісі 2/x бөлігін орындайды. x = 6. Екінші құрылғы жарты сағаттан кейін қосылады. Алғашқы бір сағатта жұмыстың қандай үлесі орындалады?",
+      "prompt": "Бірінші құрылғы бір сағатта жұмыстың 1/x бөлігін, екіншісі 2/x бөлігін орындайды. x = 6. Екінші құрылғы жарты сағаттан кейін қосылады. Алғашқы бір сағатта жұмыстың қандай үлесі орындалады?",
       "options": [
         {
           "id": "c",
-          "text": "6"
+          "text": "1/6"
         },
         {
           "id": "d",
-          "text": "0.16666666666666666"
+          "text": "2/3"
         },
         {
           "id": "a",
-          "text": "0.5"
+          "text": "1/3"
         },
         {
           "id": "b",
-          "text": "2"
+          "text": "0.5"
         }
       ],
       "correctAnswerIds": [
         "a"
       ],
-      "feedback": "Бір мезгілде жасалған жұмыс үлестері қосылады: 1/6 + 2/6 = 1/2. Бөлгіш уақытты көбейту емес, өнімділікті қосу қажет.\n\nТексеру өрнегі: (1+2)/6",
-      "evidenceReference": "(1+2)/6"
+      "feedback": "Бірінші құрылғы толық бір сағатта 1/6 үлесті орындайды. Екіншісі тек жарты сағат жұмыс істейді: (1/2) · (2/6) = 1/6. Барлығы 1/3. Екі құрылғыны да бір сағат істеді деу 1/2 деген қате береді.\n\nТексеру өрнегі: 1/6+(1/2)*(2/6)",
+      "evidenceReference": "1/6+(1/2)*(2/6)"
     },
     "answerModel": {
       "kind": "numeric",
-      "expression": "(1+2)/6"
+      "expression": "1/6+(1/2)*(2/6)"
     },
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_13_algebraic_fractions_6",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -18973,11 +19333,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "efe8e1f9a8338639bcc923dcb95565b52734eea0dcb4e3782ccd69c8d4e8fdd5",
+      "fingerprint": "919a27a86fcea969e3ef9fa9657462d453f887d6ec530c04dcce88d98d8ec5f8",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "75e915a9dd4f7279e1b0574d3074ba1b978c4db5d92a86374b7b8c46a63d50d8",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -19316,22 +19688,22 @@
     "id": "cf_math_a_fraction_power_01_v1",
     "logicalId": "cf_math_a_fraction_power_01",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Бөлшек көрсеткіш пен түбір",
-      "body": "a > 0 үшін aᵐ/ⁿ жазылуын a^(m/n) деп түсін: бұл ⁿ√(aᵐ). Көрсеткіштің бөлшегі түгел дәреже көрсеткіші; aᵐ/n деп бөлу емес.\n\nБұл пакет оң негіздермен жұмыс істейді. Жұп түбір үшін теріс нақты негізге формуланы қолданба; теріс көрсеткіш қосылса, негіз нөл болмауы керек."
+      "body": "a > 0, m бүтін және n оң бүтін болғанда a^(m/n) = ⁿ√(aᵐ). Жақшадағы m/n бөлшегі түгел дәреже көрсеткіші; aᵐ-ді n-ге бөлу емес.\n\nБұл пакет оң негіздермен жұмыс істейді. Жұп түбір үшін теріс нақты негізге формуланы қолданба; теріс көрсеткіш қосылса, негіз нөл болмауы керек."
     },
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_14_fraction_power_1",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -19339,11 +19711,23 @@
       "checks": [
         "Reviewed current curriculum and recipe references"
       ],
-      "fingerprint": "9e5e11db0bea426e8be69b72c9950f3dfd2c19e7c0a4c25d2e5e3586c15db368",
+      "fingerprint": "83fa7df808cf163859823c5bd0346e1adcad1a348b8e27a2182670cbcc9c3ee5",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "4d9478f5e3c98ff7964d0a72490f564b04f9424a099a73b4596121b824df7562",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -19495,7 +19879,7 @@
     "id": "cf_math_a_fraction_power_04_v1",
     "logicalId": "cf_math_a_fraction_power_04",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Көрсеткіштің бөлшегін қате бөлу",
       "body": "Оқушы 8^(2/3) = 8²/3 деді. Дұрыс мән қандай?",
@@ -19503,7 +19887,7 @@
       "options": [
         {
           "id": "b",
-          "text": "21.333333333333332"
+          "text": "64/3"
         },
         {
           "id": "c",
@@ -19531,14 +19915,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_14_fraction_power_4",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -19547,11 +19931,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "f6b2c84f0a662d24f3f01945318b23ad73ef5c1f5c914fe63fb4b9265eb20451",
+      "fingerprint": "c04afcf32d034031943851487584be9dcac8593e149d9a5bf5a4bf744110f774",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "21a375593b77490c824f594c9b5f23bff546bf87e48b30bef157eb4c592799d0",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -19653,7 +20049,7 @@
     "id": "cf_math_a_fraction_power_06_v1",
     "logicalId": "cf_math_a_fraction_power_06",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
       "title": "Көлемнен қырды қалпына келтір",
       "body": "Кубтың көлемі 125 см³. Қыры 125^(1/3) см. Қыр ұзындығы қандай?",
@@ -19673,7 +20069,7 @@
         },
         {
           "id": "c",
-          "text": "41.666666666666664"
+          "text": "125/3"
         }
       ],
       "correctAnswerIds": [
@@ -19689,14 +20085,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_14_fraction_power_6",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -19705,11 +20101,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "93b2a77fadcd6880c6748c698682b272548a8a5fc46caa724a9d0d73f38f7211",
+      "fingerprint": "062d7410ff00c50792a40474ce39c2b32531d37c8be67cb2ea6495088000ad5c",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "228fdbed69d947e8a4ad060cfeba73c1112795af889cb23c20e5036d7c060df8",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],
@@ -19732,11 +20140,11 @@
     "id": "cf_math_a_fraction_power_07_v1",
     "logicalId": "cf_math_a_fraction_power_07",
     "version": 1,
-    "revision": 1,
+    "revision": 2,
     "payload": {
-      "title": "Масштаб көрсеткіші",
-      "body": "Модельде F = 27^(2/3) · 4. F мәнін тап.",
-      "prompt": "Модельде F = 27^(2/3) · 4. F мәнін тап.",
+      "title": "Көлем өзгергендегі бет ауданы",
+      "body": "Куб моделінің бастапқы бет ауданы 4 см². Оның көлемін 27 есе арттырғанда пішіні сақталады. Жаңа бет ауданы неше см²?",
+      "prompt": "Куб моделінің бастапқы бет ауданы 4 см². Оның көлемін 27 есе арттырғанда пішіні сақталады. Жаңа бет ауданы неше см²?",
       "options": [
         {
           "id": "a",
@@ -19758,7 +20166,7 @@
       "correctAnswerIds": [
         "a"
       ],
-      "feedback": "27-нің куб түбірі 3, оның квадраты 9. Коэффициент 4-ті сақтап, 9 · 4 = 36 аламыз.\n\nТексеру өрнегі: 27^(2/3)*4",
+      "feedback": "Көлем 27 есе артса, қыр 27^(1/3) = 3 есе артады. Аудан коэффициенті 3² = 27^(2/3) = 9. Жаңа бет ауданы 4 · 9 = 36 см²; көлем коэффициентін ауданға тікелей қолдану 108 береді.\n\nТексеру өрнегі: 27^(2/3)*4",
       "evidenceReference": "27^(2/3)*4"
     },
     "answerModel": {
@@ -19768,14 +20176,14 @@
     "sourceType": "ai_generated",
     "status": "needs_review",
     "createdAt": "2026-10-09T15:00:00.000Z",
-    "updatedAt": "2026-10-09T15:00:00.000Z",
+    "updatedAt": "2026-10-09T19:21:38.000Z",
     "generationMetadata": {
       "generator": "codex-controlled-math-production-v1",
       "requestId": "math_a_run_14_fraction_power_7",
       "generatedAt": "2026-10-09T15:00:00.000Z"
     },
     "validationResults": {
-      "checkedAt": "2026-10-09T15:00:00.000Z",
+      "checkedAt": "2026-10-09T19:21:38.000Z",
       "errors": [],
       "warnings": [
         "Automatic validation does not establish educational quality or language quality"
@@ -19784,11 +20192,23 @@
         "Reviewed current curriculum and recipe references",
         "Numeric answer independently evaluated"
       ],
-      "fingerprint": "7e3dd188b45515fe85374606420208f6e3c2ca2aaf3ff065d69a0a9cccea1671",
+      "fingerprint": "5d35bb5deb21ea95c1a123a02042e1196e20ea505469f23e858487d157823b6e",
       "duplicateIds": [],
       "nearDuplicateIds": []
     },
-    "reviewMetadata": [],
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-09T19:21:38.000Z",
+        "note": "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "a078a0a94a1f09047672d0560e5c35b587f717fd40864c067678fb96ee054ea3",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
     "provenance": {
       "origin": "Original SQUAD draft",
       "sourceReferences": [],

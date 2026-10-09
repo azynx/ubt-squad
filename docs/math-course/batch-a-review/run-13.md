@@ -23,17 +23,17 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_identities_02_v1
 
-learn / worked_example / medium · version 1 / revision 1
+learn / worked_example / medium · version 1 / revision 2
 
 Коэффициент пен толық квадрат
 
-9x² − 25 = (3x − 5)(3x + 5). 9x²-тің түбірі 3x, 9x емес.
+9x² − 25 = (3x − 5)(3x + 5), өйткені 9x² = (3x)². Мұнда 3x квадратталатын өрнек ретінде алынады. Арифметикалық түбір √(9x²) = 3|x|; x теріс болса, оны 3x деп жазуға болмайды.
 
 x² − 6x + 9 = (x − 3)²: соңғы мүшеден 3, ортаңғы мүшеден −2 · 3 = −6 шығады. Екі шартты бірге тексер.
 
 Visual: null
 
-Digest: 6dde0697efbc03c6cf963340444cc78506f11cf391df39fb5e75e64bf25b5197
+Digest: 195967fb8a0b9fea187b2319f463a569d2ee00bea9d19d6dfcf769935ef466e2
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
@@ -214,26 +214,26 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_identities_10_v1
 
-challenge / exam_mix / hard · version 1 / revision 1
+challenge / exam_mix / hard · version 1 / revision 2
 
-Үш мүшеден түбір қосындысына
+Толық квадрат пен сыртқы көбейткіш
 
-Q(x) = 4x² − 12x + 9. Q(x) = 0 теңдеуінің бір ғана нақты түбірін тап.
+(x + 1)(4x² − 12x + 9) = 0 теңдеуінің әртүрлі нақты түбірлерінің қосындысын тап. Еселік бір түбірді екі рет қосуға себеп емес.
 
-b. -1.5
-c. 3
-d. 4.5
-a. 1.5
+b. 2
+c. 1.5
+d. -2.5
+a. 0.5
 
 Answer: a
 
-Q = (2x − 3)². Квадрат нөл болса, 2x − 3 = 0, x = 1.5. Бір еселі жазылуы емес, қос түбір; бөлек екі түрлі шешім жоқ.
+Жіктеу (x + 1)(2x − 3)² = 0. Әртүрлі түбірлер −1 және 3/2, қосындысы 1/2. 3/2 — еселігі екі түбір, бірақ әртүрлі түбірлер қосындысына бір рет қана кіреді.
 
-Тексеру өрнегі: 3/2
+Тексеру өрнегі: -1+3/2
 
 Visual: null
 
-Digest: 42bac1fce7190fd1c88e92320a1703ae3bc9f81266fb10a112192e65bf23e442
+Digest: 2d8e860e6c7f2c419335417bb3e45e2a88f48f41b79268808f4f3dabef972185
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
@@ -346,26 +346,26 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_algebraic_fractions_06_v1
 
-transfer / transfer / medium · version 1 / revision 1
+transfer / transfer / medium · version 1 / revision 2
 
 Өнімділіктерді біріктіру
 
-Бір құрылғы бір сағатта жұмыстың 1/x бөлігін, екіншісі 2/x бөлігін атқарады. x = 6 болса, бірлескен бір сағаттық үлесі қандай?
+Бірінші құрылғы бір сағатта жұмыстың 1/x бөлігін, екіншісі 2/x бөлігін орындайды. x = 6. Екінші құрылғы жарты сағаттан кейін қосылады. Алғашқы бір сағатта жұмыстың қандай үлесі орындалады?
 
-c. 6
-d. 0.16666666666666666
-a. 0.5
-b. 2
+c. 1/6
+d. 2/3
+a. 1/3
+b. 0.5
 
 Answer: a
 
-Бір мезгілде жасалған жұмыс үлестері қосылады: 1/6 + 2/6 = 1/2. Бөлгіш уақытты көбейту емес, өнімділікті қосу қажет.
+Бірінші құрылғы толық бір сағатта 1/6 үлесті орындайды. Екіншісі тек жарты сағат жұмыс істейді: (1/2) · (2/6) = 1/6. Барлығы 1/3. Екі құрылғыны да бір сағат істеді деу 1/2 деген қате береді.
 
-Тексеру өрнегі: (1+2)/6
+Тексеру өрнегі: 1/6+(1/2)*(2/6)
 
 Visual: null
 
-Digest: d583fedcb8b1a9450a296a10aa38889f1aa599be53db80c2caf859fee65c05d1
+Digest: 62c6acdffe6e67c88ac1ec4008d307263016caf2dbc593a2b817a30c8c93985a
 
 Warnings: Automatic validation does not establish educational quality or language quality
 

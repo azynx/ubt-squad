@@ -89,7 +89,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_identities_05_v1
 
-apply / variation / medium · version 1 / revision 1
+apply / variation / medium · version 1 / revision 2
 
 Бөлінді арқылы тангенс
 
@@ -97,7 +97,7 @@ sin α = 0.6, cos α = 0.8. tan α қандай?
 
 a. 0.75
 b. 0.48
-c. 1.3333333333333333
+c. 4/3
 d. 1.4
 
 Answer: a
@@ -108,7 +108,7 @@ tan α = sin α/cos α = 0.75. Көбейту немесе қатынасты к
 
 Visual: null
 
-Digest: 92ff8bea82d600521d68b25361c1d1e49e79d0a623ab57ae533d2d35167c1b08
+Digest: 2e4f639163d714273d1b7cc423d5be331a937e31d5ec25391e1e5f01d92b969c
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
@@ -189,7 +189,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_identities_09_v1
 
-recall / recall / medium · version 1 / revision 1
+recall / recall / medium · version 1 / revision 2
 
 Бөліндінің таңбасы
 
@@ -197,7 +197,7 @@ sin α = −0.6, cos α = 0.8. tan α қандай?
 
 a. -0.75
 b. 0.75
-c. -1.3333333333333333
+c. -4/3
 d. -0.48
 
 Answer: a
@@ -208,22 +208,22 @@ Answer: a
 
 Visual: null
 
-Digest: 1fea68a146b6f3763d388959531a6b9aadabf3b2682485fafd2f14f8c5f3e460
+Digest: b3416ca266f4bf978dfc5cec2a2158d457a0fdf10a0e118cf56d711679654c5b
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
 ## cf_math_a_trig_identities_10_v1
 
-challenge / exam_mix / hard · version 1 / revision 1
+challenge / exam_mix / hard · version 1 / revision 2
 
 Ширек, квадрат және қатынас
 
 cos α = −0.6, α III ширекте. 10(sin α + tan α) мәнін тап.
 
-b. -21.333333333333332
+b. -64/3
 c. 8
-d. 1.3333333333333333
-a. 5.333333333333333
+d. 4/3
+a. 16/3
 
 Answer: a
 
@@ -233,7 +233,7 @@ III ширекте синус теріс: sin α = −0.8. tan α = (−0.8)/(�
 
 Visual: null
 
-Digest: 9319d842ec01aec193772495cd50ce841822ef3127dbffaf2d9f72daa5cfc7bf
+Digest: 51f4338d409067c835e3ee13f79553059888df14f42138eb5bcb1e84625f5fce
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
@@ -346,11 +346,11 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_trig_reduction_06_v1
 
-transfer / transfer / medium · version 1 / revision 1
+transfer / transfer / medium · version 1 / revision 2
 
 Бағыт ауысқан проекция
 
-Ұзындығы 20 м иін 120° бағытта. Оның x координатасы қандай?
+Ұзындығы 20 м иін координаталар басынан шығады. Бағыты оң x осінен сағат тіліне қарсы 120°. Иін ұшының x координатасы қандай?
 
 c. 20
 d. -20
@@ -365,17 +365,17 @@ cos 120° = cos(180° − 60°) = −1/2. x = 20 · (−1/2) = −10 м; шир�
 
 Visual: null
 
-Digest: bb8548335bac6ddfb4d77f5f2a8864c727108c97289e0cebe00605292d1722fb
+Digest: a917a91090f2db452bb63b5f24b16ff064a9e00f205899771dae123d86c9373d
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
 ## cf_math_a_trig_reduction_07_v1
 
-transfer / transfer / hard · version 1 / revision 1
+transfer / transfer / hard · version 1 / revision 2
 
 Екі толық айналымнан кейін
 
-Дөңгелек 750° бұрылды. Радиусы 6 м нүктенің y координатасы қандай?
+Центрі координаталар басында болатын дөңгелектегі нүкте бастапқыда (6; 0) орнында. Дөңгелек сағат тіліне қарсы 750° бұрылды. Нүктенің соңғы y координатасы қандай?
 
 d. 0
 a. 3
@@ -390,7 +390,7 @@ Answer: a
 
 Visual: null
 
-Digest: 8478cd07e42384e3da29f2405625c8a4bbcf542269707e264a92835138529a8b
+Digest: 6fbb5ca2f2a3a1cc3f1c04824d4bbbb1540228bb982151c727d4e0658f1805aa
 
 Warnings: Automatic validation does not establish educational quality or language quality
 

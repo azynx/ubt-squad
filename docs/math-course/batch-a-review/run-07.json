@@ -17,6 +17,23 @@
   "approved": 0,
   "published": 0,
   "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_a_trig_ratios_05_v1",
+      "revision": 2,
+      "contentDigest": "459d757d3ee6fa0e48350ac7954b5f43e68641b4edc690efcad34c8e26a7a3aa"
+    },
+    {
+      "id": "cf_math_a_trig_ratios_08_v1",
+      "revision": 2,
+      "contentDigest": "f20bc1ac4fd701cd46917a9dcb82dd7bbacd437317e03775a18e9beed84b50d9"
+    },
+    {
+      "id": "cf_math_a_trig_ratios_09_v1",
+      "revision": 2,
+      "contentDigest": "c23b5392d10711934c168ede16383de0d48b6c8f681dd5c475504398a4fd01bb"
+    }
+  ],
   "errors": [],
   "duplicateIds": [],
   "nearDuplicateIds": [],
@@ -130,8 +147,8 @@
     {
       "id": "cf_math_a_trig_ratios_05_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "d6c4b41c9dee856db647d18819b92aef3760ba0e8b8898ca4a62600f1c548bdf"
+      "revision": 2,
+      "contentDigest": "459d757d3ee6fa0e48350ac7954b5f43e68641b4edc690efcad34c8e26a7a3aa"
     },
     {
       "id": "cf_math_a_trig_ratios_06_v1",
@@ -148,14 +165,14 @@
     {
       "id": "cf_math_a_trig_ratios_08_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "c8afbdb08c1247b184eaef3a0becf5997cc2295016f3ba16f5d394d1c63a540c"
+      "revision": 2,
+      "contentDigest": "f20bc1ac4fd701cd46917a9dcb82dd7bbacd437317e03775a18e9beed84b50d9"
     },
     {
       "id": "cf_math_a_trig_ratios_09_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "a01739ab8e18ccce5316e2309e704c958ad1d90910c8ff91b8bc5d741f657165"
+      "revision": 2,
+      "contentDigest": "c23b5392d10711934c168ede16383de0d48b6c8f681dd5c475504398a4fd01bb"
     },
     {
       "id": "cf_math_a_trig_ratios_10_v1",

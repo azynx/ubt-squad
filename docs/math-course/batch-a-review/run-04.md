@@ -421,7 +421,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_expressions_09_v1
 
-recall / recall / medium · version 1 / revision 1
+recall / recall / medium · version 1 / revision 2
 
 Ортақ бөлімге келтіру
 
@@ -429,7 +429,7 @@ recall / recall / medium · version 1 / revision 1
 
 d. 1
 a. 0.75
-b. 0.3333333333333333
+b. 1/3
 c. 0.5
 
 Answer: a
@@ -440,7 +440,7 @@ Answer: a
 
 Visual: null
 
-Digest: a4135cc652bfb7143f8005614681517eda6478e1efdf4aad443f91e5bad44e35
+Digest: e7c5567125bd4bad457266aad3bfa38c7b50f9d38a91f5cf88b649b7f1acdff3
 
 Warnings: Automatic validation does not establish educational quality or language quality
 

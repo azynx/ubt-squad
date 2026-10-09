@@ -17,6 +17,23 @@
   "approved": 0,
   "published": 0,
   "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_a_negative_exponent_05_v1",
+      "revision": 2,
+      "contentDigest": "d93b3cf4dff5187851c23f3b6f7b460a9f1aefc748c607dd17eb78731cd5ed67"
+    },
+    {
+      "id": "cf_math_a_exponent_laws_01_v1",
+      "revision": 2,
+      "contentDigest": "1b89877d012b7867386e65f8ce4531381c3d91624bfcd3d610322041cc3d5cb0"
+    },
+    {
+      "id": "cf_math_a_exponent_laws_08_v1",
+      "revision": 2,
+      "contentDigest": "8ec5b8ea37c678d35925dc15db522001bbbe379d85fbebecdd73cfbc6fa16216"
+    }
+  ],
   "errors": [],
   "duplicateIds": [],
   "nearDuplicateIds": [],
@@ -53,8 +70,8 @@
     {
       "id": "cf_math_a_negative_exponent_05_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "159bf6b0251e013115bdaf688631249b204947375541d6f36b12d47f29cf29f9"
+      "revision": 2,
+      "contentDigest": "d93b3cf4dff5187851c23f3b6f7b460a9f1aefc748c607dd17eb78731cd5ed67"
     },
     {
       "id": "cf_math_a_negative_exponent_06_v1",
@@ -89,8 +106,8 @@
     {
       "id": "cf_math_a_exponent_laws_01_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "02b481e26a4610ea7e7c8bb76b17ff734ec5712b0e922806e2d24e16c35d419c"
+      "revision": 2,
+      "contentDigest": "1b89877d012b7867386e65f8ce4531381c3d91624bfcd3d610322041cc3d5cb0"
     },
     {
       "id": "cf_math_a_exponent_laws_02_v1",
@@ -131,8 +148,8 @@
     {
       "id": "cf_math_a_exponent_laws_08_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "75fcfef8a97b835b25685f5f0bb8f44b9ca46de4a639df03f97c95c6a3edd156"
+      "revision": 2,
+      "contentDigest": "8ec5b8ea37c678d35925dc15db522001bbbe379d85fbebecdd73cfbc6fa16216"
     },
     {
       "id": "cf_math_a_exponent_laws_09_v1",

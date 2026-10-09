@@ -214,26 +214,26 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_common_factor_10_v1
 
-challenge / exam_mix / hard · version 1 / revision 1
+challenge / exam_mix / hard · version 1 / revision 2
 
 Екі ортақ көбейткіш
 
-3x(x + 2) − 2(x + 2) = (x + 2)(3x − 2). x = −1 болғанда мәнін тап.
+P(x) = 3x(x + 2) − 2(x + 2). P(x) = 0 теңдеуінің екі нақты түбірінің қосындысын тап. x + 2 көбейткішіне бөлгенде жоғалатын түбірді де ескер.
 
-d. 1
-a. -5
-b. 5
-c. -1
+d. 4/3
+a. -4/3
+b. 2/3
+c. -2
 
 Answer: a
 
-Бірінші жақша 1, екіншісі −5, көбейтінді −5. x + 2-ні шығарғанда 3x пен −2 екеуі де жақшада қалуы керек.
+Ортақ көбейткішті шығар: P(x) = (x + 2)(3x − 2). Шешімдер x = −2 және x = 2/3. Қосынды −4/3. x + 2-ге бірден бөлу x = −2 шешімін жоғалтады.
 
-Тексеру өрнегі: ((-1)+2)*(3*(-1)-2)
+Тексеру өрнегі: -2+2/3
 
 Visual: null
 
-Digest: ca181e06817323f28803a91370298d46fe8a140cd7a7963595c38fe1c4e5aba2
+Digest: bef694d2155a8a7297815f542738458a3d7514a6a52029e8a1cf0b6218c57fbb
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
@@ -371,11 +371,11 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_factorization_grouping_07_v1
 
-transfer / transfer / hard · version 1 / revision 1
+transfer / transfer / hard · version 1 / revision 2
 
 Жаңа әріптік модель
 
-ab + 2a + 3b + 6 = (a + 3)(b + 2). a = −1, b = 4. Мәнін тап.
+Екі үлес ab + 2a және 3b + 6 өрнектерімен берілген. a = −1, b = 4 болғанда үлестердің қосындысын топтастыру арқылы есепте.
 
 b. -12
 c. 6
@@ -390,7 +390,7 @@ Answer: a
 
 Visual: null
 
-Digest: ea2aa51726f73427f091536c602fdccc840fc055ec5a6e4ab523da3cb1bdf0e4
+Digest: 24febdd03b43a4a2e86fc19a7bf9ac409fcce850f4b38e84aa390e194c9f629f
 
 Warnings: Automatic validation does not establish educational quality or language quality
 

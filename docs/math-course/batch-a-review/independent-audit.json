@@ -3,7 +3,7 @@
   "records": 270,
   "assessmentsChecked": 216,
   "errors": [],
-  "factoryFileSha256": "87fc2e90507538ce1b5e952ec1f230aed0431852691eff8ec6435887dd45e5e4",
+  "factoryFileSha256": "99c232c9b97fbb96249bb97514ac4de121cd0ba05fd2cb3e2411ab9f34a85f2e",
   "fileDigestEncoding": "UTF-8 with LF line endings",
   "editorialApproval": false,
   "answers": [
@@ -69,7 +69,7 @@
     },
     {
       "id": "cf_math_a_root_properties_10_v1",
-      "answer": 10.0
+      "answer": 20000.0
     },
     {
       "id": "cf_math_a_simplifying_radicals_03_v1",
@@ -601,7 +601,7 @@
     },
     {
       "id": "cf_math_a_trig_sum_double_angle_07_v1",
-      "answer": 4
+      "answer": 2.0
     },
     {
       "id": "cf_math_a_trig_sum_double_angle_08_v1",
@@ -741,7 +741,7 @@
     },
     {
       "id": "cf_math_a_common_factor_10_v1",
-      "answer": -5
+      "answer": -1.3333333333333335
     },
     {
       "id": "cf_math_a_factorization_grouping_03_v1",
@@ -805,7 +805,7 @@
     },
     {
       "id": "cf_math_a_factorization_identities_10_v1",
-      "answer": 1.5
+      "answer": 0.5
     },
     {
       "id": "cf_math_a_algebraic_fractions_03_v1",
@@ -821,7 +821,7 @@
     },
     {
       "id": "cf_math_a_algebraic_fractions_06_v1",
-      "answer": 0.5
+      "answer": 0.3333333333333333
     },
     {
       "id": "cf_math_a_algebraic_fractions_07_v1",

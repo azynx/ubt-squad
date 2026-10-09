@@ -17,6 +17,33 @@
   "approved": 0,
   "published": 0,
   "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_a_trig_identities_05_v1",
+      "revision": 2,
+      "contentDigest": "2e4f639163d714273d1b7cc423d5be331a937e31d5ec25391e1e5f01d92b969c"
+    },
+    {
+      "id": "cf_math_a_trig_identities_09_v1",
+      "revision": 2,
+      "contentDigest": "b3416ca266f4bf978dfc5cec2a2158d457a0fdf10a0e118cf56d711679654c5b"
+    },
+    {
+      "id": "cf_math_a_trig_identities_10_v1",
+      "revision": 2,
+      "contentDigest": "51f4338d409067c835e3ee13f79553059888df14f42138eb5bcb1e84625f5fce"
+    },
+    {
+      "id": "cf_math_a_trig_reduction_06_v1",
+      "revision": 2,
+      "contentDigest": "a917a91090f2db452bb63b5f24b16ff064a9e00f205899771dae123d86c9373d"
+    },
+    {
+      "id": "cf_math_a_trig_reduction_07_v1",
+      "revision": 2,
+      "contentDigest": "6fbb5ca2f2a3a1cc3f1c04824d4bbbb1540228bb982151c727d4e0658f1805aa"
+    }
+  ],
   "errors": [],
   "duplicateIds": [],
   "nearDuplicateIds": [],
@@ -62,8 +89,8 @@
     {
       "id": "cf_math_a_trig_identities_05_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "92ff8bea82d600521d68b25361c1d1e49e79d0a623ab57ae533d2d35167c1b08"
+      "revision": 2,
+      "contentDigest": "2e4f639163d714273d1b7cc423d5be331a937e31d5ec25391e1e5f01d92b969c"
     },
     {
       "id": "cf_math_a_trig_identities_06_v1",
@@ -86,14 +113,14 @@
     {
       "id": "cf_math_a_trig_identities_09_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "1fea68a146b6f3763d388959531a6b9aadabf3b2682485fafd2f14f8c5f3e460"
+      "revision": 2,
+      "contentDigest": "b3416ca266f4bf978dfc5cec2a2158d457a0fdf10a0e118cf56d711679654c5b"
     },
     {
       "id": "cf_math_a_trig_identities_10_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "9319d842ec01aec193772495cd50ce841822ef3127dbffaf2d9f72daa5cfc7bf"
+      "revision": 2,
+      "contentDigest": "51f4338d409067c835e3ee13f79553059888df14f42138eb5bcb1e84625f5fce"
     },
     {
       "id": "cf_math_a_trig_reduction_01_v1",
@@ -128,14 +155,14 @@
     {
       "id": "cf_math_a_trig_reduction_06_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "bb8548335bac6ddfb4d77f5f2a8864c727108c97289e0cebe00605292d1722fb"
+      "revision": 2,
+      "contentDigest": "a917a91090f2db452bb63b5f24b16ff064a9e00f205899771dae123d86c9373d"
     },
     {
       "id": "cf_math_a_trig_reduction_07_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "8478cd07e42384e3da29f2405625c8a4bbcf542269707e264a92835138529a8b"
+      "revision": 2,
+      "contentDigest": "6fbb5ca2f2a3a1cc3f1c04824d4bbbb1540228bb982151c727d4e0658f1805aa"
     },
     {
       "id": "cf_math_a_trig_reduction_08_v1",

@@ -24,7 +24,7 @@ import type {
 } from "../server/contentFactory/types";
 import pilot from "../server/contentFactory/data/pilot-drafts.json";
 
-const at = "2026-10-09T15:00:00.000Z";
+const at = "2026-10-09T19:21:38.000Z";
 const output = "server/contentFactory/data/math-batch-a-drafts.json";
 const reviewDir = "docs/math-course/batch-a-review";
 const scope = MATH_SKILL_DEFINITIONS.filter((d) =>
@@ -116,15 +116,36 @@ for (const run of selection) {
       throw Error(unit.id + ": " + JSON.stringify(unit.validationResults));
     const old = saved.find((u) => u.id === unit.id);
     if (old && contentDigest(old) !== contentDigest(unit)) {
-      const permitted = ["02", "04", "09"].map(slot => `cf_math_a_principal_square_root_${slot}_v1`);
-      if (!process.argv.includes("--clarify-root-notation") || old.status !== "needs_review" || !permitted.includes(old.id))
-        throw Error("Existing draft content differs; use explicit editorial revision: " + unit.id);
-      const edited = transition(catalog.map(u => u.id === old.id ? old : u), old.id, {
-        operation: "edit", expectedRevision: old.revision,
-        note: "Clarify radical scope with explicit parentheses; mathematical answer remains unchanged.",
-        acknowledgedWarnings: old.validationResults.warnings,
-        payload: unit.payload, answerModel: unit.answerModel,
-      }, { id: "codex-math-production", kind: "agent_editor" }, at)[0];
+      const permitted = ["02", "04", "09"].map(
+        (slot) => `cf_math_a_principal_square_root_${slot}_v1`,
+      );
+      const auditEdit = process.argv.includes("--editorial-audit");
+      if (
+        (!auditEdit &&
+          (!process.argv.includes("--clarify-root-notation") ||
+            !permitted.includes(old.id))) ||
+        old.status !== "needs_review"
+      )
+        throw Error(
+          "Existing draft content differs; use explicit editorial revision: " +
+            unit.id,
+        );
+      const edited = transition(
+        catalog.map((u) => (u.id === old.id ? old : u)),
+        old.id,
+        {
+          operation: "edit",
+          expectedRevision: old.revision,
+          note: auditEdit
+            ? "Batch A editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report."
+            : "Clarify radical scope with explicit parentheses; mathematical answer remains unchanged.",
+          acknowledgedWarnings: old.validationResults.warnings,
+          payload: unit.payload,
+          answerModel: unit.answerModel,
+        },
+        { id: "codex-math-production", kind: "agent_editor" },
+        at,
+      )[0];
       Object.assign(unit, edited);
     } else if (old) {
       // Preserve revision and audit history on idempotent production reruns.
@@ -147,6 +168,19 @@ for (const run of selection) {
     approved: 0,
     published: 0,
     status: "needs_review",
+    editorialChanges: drafts
+      .filter((u) =>
+        u.reviewMetadata.some(
+          (r) =>
+            r.operation === "edit" &&
+            r.note.startsWith("Batch A editorial audit"),
+        ),
+      )
+      .map((u) => ({
+        id: u.id,
+        revision: u.revision,
+        contentDigest: contentDigest(u),
+      })),
     errors: [],
     duplicateIds: [],
     nearDuplicateIds: [],
@@ -161,16 +195,25 @@ for (const run of selection) {
       })),
     warnings: [...new Set(drafts.flatMap((u) => u.validationResults.warnings))],
     correctedErrors:
-      run === 1 ? ["Clarified radical scope in three units through explicit agent edit, revision 2; no approval."] : run === 11
+      run === 1
         ? [
-            "Replaced accidentally Russian polynomial teaching text with KK before draft persistence.",
+            "Clarified radical scope in three units through explicit agent edit, revision 2; no approval.",
           ]
-        : run === 13
+        : run === 11
           ? [
-              "Closed a missing parenthesis in the independent checking expression before draft persistence.",
+              "Replaced accidentally Russian polynomial teaching text with KK before draft persistence.",
             ]
-          : [],
-    digests: drafts.map((u) => ({ id: u.id, version: u.version, revision: u.revision, contentDigest: contentDigest(u) })),
+          : run === 13
+            ? [
+                "Closed a missing parenthesis in the independent checking expression before draft persistence.",
+              ]
+            : [],
+    digests: drafts.map((u) => ({
+      id: u.id,
+      version: u.version,
+      revision: u.revision,
+      contentDigest: contentDigest(u),
+    })),
   };
   writeFileSync(
     `${reviewDir}/run-${String(run).padStart(2, "0")}.json`,

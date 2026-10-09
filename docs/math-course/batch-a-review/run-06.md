@@ -89,7 +89,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_negative_exponent_05_v1
 
-apply / variation / medium · version 1 / revision 1
+apply / variation / medium · version 1 / revision 2
 
 Бөлшек негізді өзгерту
 
@@ -98,7 +98,7 @@ apply / variation / medium · version 1 / revision 1
 c. -9
 d. 6
 a. 9
-b. 0.1111111111111111
+b. 1/9
 
 Answer: a
 
@@ -108,7 +108,7 @@ Answer: a
 
 Visual: null
 
-Digest: 159bf6b0251e013115bdaf688631249b204947375541d6f36b12d47f29cf29f9
+Digest: d93b3cf4dff5187851c23f3b6f7b460a9f1aefc748c607dd17eb78731cd5ed67
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
@@ -239,17 +239,17 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_exponent_laws_01_v1
 
-learn / concept / easy · version 1 / revision 1
+learn / concept / easy · version 1 / revision 2
 
 Негіз бен көрсеткішті тексер
 
-Бірдей негізді дәрежелер көбейсе, көрсеткіштер қосылады: aᵐaⁿ = aᵐ⁺ⁿ. Бөлінсе, азайтылады: aᵐ/aⁿ = aᵐ⁻ⁿ, a ≠ 0. Дәреженің дәрежесінде көрсеткіштер көбейеді.
+Бұл бөлімде m,n — бүтін көрсеткіштер; теріс не нөл көрсеткіш қолданылса, негіз нөл болмауы тиіс. Бірдей негізді дәрежелер көбейсе, көрсеткіштер қосылады: aᵐaⁿ = aᵐ⁺ⁿ. Бөлінсе, азайтылады: aᵐ/aⁿ = aᵐ⁻ⁿ, a ≠ 0. Дәреженің дәрежесінде көрсеткіштер көбейеді.
 
 Негіздері әртүрлі болса, көрсеткіштерді қосу заңын қолданба. Бірақ көрсеткіштері бірдей болғанда aⁿbⁿ = (ab)ⁿ қолдануға болады.
 
 Visual: null
 
-Digest: 02b481e26a4610ea7e7c8bb76b17ff734ec5712b0e922806e2d24e16c35d419c
+Digest: 1b89877d012b7867386e65f8ce4531381c3d91624bfcd3d610322041cc3d5cb0
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
@@ -396,9 +396,9 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_exponent_laws_08_v1
 
-recall / recall / easy · version 1 / revision 1
+recall / recall / easy · version 1 / revision 2
 
-Дәреже дәрежесін шақыр
+Дәреженің дәрежесін еске түсір
 
 (3²)² мәнін тап.
 
@@ -415,7 +415,7 @@ Answer: a
 
 Visual: null
 
-Digest: 75fcfef8a97b835b25685f5f0bb8f44b9ca46de4a639df03f97c95c6a3edd156
+Digest: 8ec5b8ea37c678d35925dc15db522001bbbe379d85fbebecdd73cfbc6fa16216
 
 Warnings: Automatic validation does not establish educational quality or language quality
 

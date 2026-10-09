@@ -17,6 +17,18 @@
   "approved": 0,
   "published": 0,
   "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_a_root_properties_06_v1",
+      "revision": 2,
+      "contentDigest": "dd44124b694621c6a6cd0e5f28db243c481f737723e02aa8f41a27bd3f734263"
+    },
+    {
+      "id": "cf_math_a_root_properties_10_v1",
+      "revision": 2,
+      "contentDigest": "c62259043f83d774917c49dbdf3dfcbe28442b007fe9d681ed6f4d1d7710603a"
+    }
+  ],
   "errors": [],
   "duplicateIds": [],
   "nearDuplicateIds": [],
@@ -134,8 +146,8 @@
     {
       "id": "cf_math_a_root_properties_06_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "62417cfcf5a26b566bf43e1b157fe00feac7ddcf4b8275f7f261870de10a8910"
+      "revision": 2,
+      "contentDigest": "dd44124b694621c6a6cd0e5f28db243c481f737723e02aa8f41a27bd3f734263"
     },
     {
       "id": "cf_math_a_root_properties_07_v1",
@@ -158,8 +170,8 @@
     {
       "id": "cf_math_a_root_properties_10_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "3a72fed6bb7704e0b0201b0da4799ab2b9491dcd2f29b1a8d2e6f15cbacb228a"
+      "revision": 2,
+      "contentDigest": "c62259043f83d774917c49dbdf3dfcbe28442b007fe9d681ed6f4d1d7710603a"
     }
   ]
 }

@@ -6,17 +6,17 @@
 
 ## cf_math_a_fraction_power_01_v1
 
-learn / concept / easy · version 1 / revision 1
+learn / concept / easy · version 1 / revision 2
 
 Бөлшек көрсеткіш пен түбір
 
-a > 0 үшін aᵐ/ⁿ жазылуын a^(m/n) деп түсін: бұл ⁿ√(aᵐ). Көрсеткіштің бөлшегі түгел дәреже көрсеткіші; aᵐ/n деп бөлу емес.
+a > 0, m бүтін және n оң бүтін болғанда a^(m/n) = ⁿ√(aᵐ). Жақшадағы m/n бөлшегі түгел дәреже көрсеткіші; aᵐ-ді n-ге бөлу емес.
 
 Бұл пакет оң негіздермен жұмыс істейді. Жұп түбір үшін теріс нақты негізге формуланы қолданба; теріс көрсеткіш қосылса, негіз нөл болмауы керек.
 
 Visual: null
 
-Digest: 478bb65e8c4640be921a05e1a1139af18029e0dde6d5288a5c6f14c8a7589363
+Digest: 4d9478f5e3c98ff7964d0a72490f564b04f9424a099a73b4596121b824df7562
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
@@ -63,13 +63,13 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_power_04_v1
 
-apply / error_diagnosis / medium · version 1 / revision 1
+apply / error_diagnosis / medium · version 1 / revision 2
 
 Көрсеткіштің бөлшегін қате бөлу
 
 Оқушы 8^(2/3) = 8²/3 деді. Дұрыс мән қандай?
 
-b. 21.333333333333332
+b. 64/3
 c. 16
 d. 2
 a. 4
@@ -82,7 +82,7 @@ Answer: a
 
 Visual: null
 
-Digest: 2705019d269cd81f6412cde359938a891d2f4692ebfbd3174b1fdf4d494bc5a9
+Digest: 5cffa9b3cdfd051e78d77fc6ff61cc88fd772b5a9077df4591dd8b7e13ba970e
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
@@ -113,7 +113,7 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_fraction_power_06_v1
 
-transfer / transfer / medium · version 1 / revision 1
+transfer / transfer / medium · version 1 / revision 2
 
 Көлемнен қырды қалпына келтір
 
@@ -122,7 +122,7 @@ transfer / transfer / medium · version 1 / revision 1
 d. 15
 a. 5
 b. 25
-c. 41.666666666666664
+c. 125/3
 
 Answer: a
 
@@ -132,17 +132,17 @@ Answer: a
 
 Visual: null
 
-Digest: 0ff08bafe096af5c52f85f39d99306e74bfd5afea65f60d26e4fc1bddd9cf357
+Digest: 7e7167a51acc7c9909a3782bd1775feaae6fc194b4b0bbc2bccdd3fa35201522
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
 ## cf_math_a_fraction_power_07_v1
 
-transfer / transfer / hard · version 1 / revision 1
+transfer / transfer / hard · version 1 / revision 2
 
-Масштаб көрсеткіші
+Көлем өзгергендегі бет ауданы
 
-Модельде F = 27^(2/3) · 4. F мәнін тап.
+Куб моделінің бастапқы бет ауданы 4 см². Оның көлемін 27 есе арттырғанда пішіні сақталады. Жаңа бет ауданы неше см²?
 
 a. 36
 b. 12
@@ -151,13 +151,13 @@ d. 9
 
 Answer: a
 
-27-нің куб түбірі 3, оның квадраты 9. Коэффициент 4-ті сақтап, 9 · 4 = 36 аламыз.
+Көлем 27 есе артса, қыр 27^(1/3) = 3 есе артады. Аудан коэффициенті 3² = 27^(2/3) = 9. Жаңа бет ауданы 4 · 9 = 36 см²; көлем коэффициентін ауданға тікелей қолдану 108 береді.
 
 Тексеру өрнегі: 27^(2/3)*4
 
 Visual: null
 
-Digest: 6104e6790173c41bbb0198d2b4b16d2a6aa6a22e444039d176ca57c6087f9a91
+Digest: c386a80238f9168d4aaacc099c8bd1942c542e66ed38315edb5511e16e020f7c
 
 Warnings: Automatic validation does not establish educational quality or language quality
 

@@ -371,11 +371,11 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_zero_exponent_07_v1
 
-transfer / transfer / hard · version 1 / revision 1
+transfer / transfer / hard · version 1 / revision 2
 
 Бірлік көбейткішті бөліп ал
 
-K = a⁰ + b⁰ + 2, a = −4, b = 9. K арқылы 6 қаптағы зат санын 6K деп есептесе, жалпы саны қандай?
+Қоймадағы әр қапта K = a⁰ + b⁰ + 2 зат бар, a = −4, b = 9. Алты қапта барлығы неше зат бар?
 
 d. 6
 a. 24
@@ -390,15 +390,15 @@ Answer: a
 
 Visual: null
 
-Digest: 44a67c534901a77c1efbd40821a0bc57ffec912c9a52465a8a075a4f44a855ac
+Digest: 1c5ff6b4e93ae3270699566c0206203b9333c60c08b8e767d3e74375b5e889e6
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
 ## cf_math_a_zero_exponent_08_v1
 
-recall / recall / easy · version 1 / revision 1
+recall / recall / easy · version 1 / revision 2
 
-Шартты қайта шақыр
+Нөлінші дәреже шартын еске түсір
 
 (1/5)⁰ мәнін тап.
 
@@ -415,7 +415,7 @@ Answer: a
 
 Visual: null
 
-Digest: 8f6562cb460db66832001b9a14fcdb694ddd9ef96e081dffb4f485a06baa2262
+Digest: e86bc518ac0415d422970e05176fcc5e7b8d8e1153bb34765d321046a296b320
 
 Warnings: Automatic validation does not establish educational quality or language quality
 

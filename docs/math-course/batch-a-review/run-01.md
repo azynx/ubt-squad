@@ -346,9 +346,9 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_root_properties_06_v1
 
-transfer / transfer / medium · version 1 / revision 1
+transfer / transfer / medium · version 1 / revision 2
 
-Тең аудандардың қатынасы
+Әртүрлі аудандардың қабырғалары
 
 Екі шаршының аудандары 196 см² және 49 см². Үлкен қабырғаның кіші қабырғаға қатынасы қандай?
 
@@ -365,7 +365,7 @@ Answer: a
 
 Visual: null
 
-Digest: 62417cfcf5a26b566bf43e1b157fe00feac7ddcf4b8275f7f261870de10a8910
+Digest: dd44124b694621c6a6cd0e5f28db243c481f737723e02aa8f41a27bd3f734263
 
 Warnings: Automatic validation does not establish educational quality or language quality
 
@@ -446,25 +446,25 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_a_root_properties_10_v1
 
-challenge / exam_mix / hard · version 1 / revision 1
+challenge / exam_mix / hard · version 1 / revision 2
 
-Қатынас пен айырманы біріктір
+Аудан қатынасынан қоршау құнына
 
-Аудандары 400 м² және 100 м² екі шаршының қабырғаларын жеке тап. Үлкен қабырға кіші қабырғадан неше метр ұзын?
+Екі шаршының аудандарының қатынасы 4:1, ал қабырғаларының қосындысы 30 м. Үлкен шаршының жиегін қоршаудың әр метрі 250 тг. Қоршау құны неше теңге?
 
-c. 30
-d. 2
-a. 10
-b. 300
+c. 24000
+d. 5000
+a. 20000
+b. 10000
 
 Answer: a
 
-Қабырғалар 20 м және 10 м. Айырма 10 м. √(400 − 100) есептеу қабырғалар айырмасына тең емес; қатынас 2 де сұралған айырма емес.
+Аудан қатынасының түбірі √4 = 2, сондықтан қабырғалар қатынасы 2:1. Қосынды 30 м болғанда қабырғалар 20 м және 10 м. Үлкенінің периметрі 80 м, құны 80 · 250 = 20000 тг. Аудан қатынасын қабырға қатынасы деп алу немесе бір қабырғаның бағасымен тоқтау қате.
 
-Тексеру өрнегі: sqrt(400)-sqrt(100)
+Тексеру өрнегі: 4*(30*sqrt(4)/(sqrt(4)+1))*250
 
 Visual: null
 
-Digest: 3a72fed6bb7704e0b0201b0da4799ab2b9491dcd2f29b1a8d2e6f15cbacb228a
+Digest: c62259043f83d774917c49dbdf3dfcbe28442b007fe9d681ed6f4d1d7710603a
 
 Warnings: Automatic validation does not establish educational quality or language quality

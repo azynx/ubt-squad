@@ -11,7 +11,11 @@
 | Units with closed-schema visual configurations | 15 |
 | Complete published granular packs | 0 |
 
-All records are `needs_review`, version 1. Three root-notation clarifications have revision 2 and agent edit receipts; the other 267 have revision 1. No founder approval/publication receipts exist. IDs and exact payload digests are pinned in the run JSON files. Re-running production refuses to overwrite a changed payload without an explicit edit and preserves existing revision history. The prior 60-unit pilot is unchanged.
+All records are `needs_review`, version 1. Thirty-five editorial amendments and three earlier root-notation clarifications have revision 2 and agent edit receipts; the other 232 have revision 1. No founder approval/publication receipts exist. IDs and exact payload digests are pinned in the run JSON files. Re-running production refuses to overwrite a changed payload without an explicit edit and preserves existing revision history. The prior 60-unit pilot is unchanged.
+
+## Editorial revision
+
+[One compact editorial report with 20 representative examples](editorial-audit.md): all 270 audited; 35 amended through agent edit, 235 unchanged. The current digest/revision ledger covers all 270. User publication authorization has been received, but trusted founder operations are pending a server containing the exact audited Batch A revision (the verified Preview founder queue has only the prior 60 pilot units); no live publication is claimed.
 
 ## Review all content
 
@@ -55,9 +59,9 @@ TypeScript and production build passed. Relevant suites: 113 tests passed (inclu
 
 ## Storage and publication checkpoint
 
-The records are persisted in `server/contentFactory/data/math-batch-a-drafts.json`, integrated into the existing server-only Factory base queue alongside the original pilot. Firestore overlays and existing trusted founder approve/publish transactions remain unchanged. Nothing was written to live Firestore, merged or deployed. A deployment/publication is not part of this change.
+The records are persisted in `server/contentFactory/data/math-batch-a-drafts.json`, integrated into the existing server-only Factory base queue alongside the original pilot. Firestore overlays and existing trusted founder approve/publish transactions remain unchanged. Nothing was written to live Firestore, merged or deployed. Publication is authorized but remains pending: the available Preview does not contain Batch A; deployment is not authorized.
 
-Batch A is ready for one founder editorial review checkpoint. Review content, keys, explanations, language, difficulty, visual purpose and prompt/model agreement against the pinned digests before approval. Approval and explicit publication remain separate operations; neither is performed by this packet.
+Batch A is ready for one founder editorial review checkpoint. User authorization to publish has been received. Review the compact editorial report and use the current pinned digests in the trusted founder workflow. Approval and explicit publication remain separate operations; neither is performed by this packet.
 
 Course remainder: 118 skills / 1180 planned units in B–E are not generated yet (B 28, C 32, D 30, E 28 skills). The existing 20 Mathematics pilot units are preserved separately, not counted as complete granular packs or silently reassigned.
 

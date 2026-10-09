@@ -17,6 +17,18 @@
   "approved": 0,
   "published": 0,
   "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_a_common_factor_10_v1",
+      "revision": 2,
+      "contentDigest": "bef694d2155a8a7297815f542738458a3d7514a6a52029e8a1cf0b6218c57fbb"
+    },
+    {
+      "id": "cf_math_a_factorization_grouping_07_v1",
+      "revision": 2,
+      "contentDigest": "24febdd03b43a4a2e86fc19a7bf9ac409fcce850f4b38e84aa390e194c9f629f"
+    }
+  ],
   "errors": [],
   "duplicateIds": [],
   "nearDuplicateIds": [],
@@ -83,8 +95,8 @@
     {
       "id": "cf_math_a_common_factor_10_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "ca181e06817323f28803a91370298d46fe8a140cd7a7963595c38fe1c4e5aba2"
+      "revision": 2,
+      "contentDigest": "bef694d2155a8a7297815f542738458a3d7514a6a52029e8a1cf0b6218c57fbb"
     },
     {
       "id": "cf_math_a_factorization_grouping_01_v1",
@@ -125,8 +137,8 @@
     {
       "id": "cf_math_a_factorization_grouping_07_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "ea2aa51726f73427f091536c602fdccc840fc055ec5a6e4ab523da3cb1bdf0e4"
+      "revision": 2,
+      "contentDigest": "24febdd03b43a4a2e86fc19a7bf9ac409fcce850f4b38e84aa390e194c9f629f"
     },
     {
       "id": "cf_math_a_factorization_grouping_08_v1",

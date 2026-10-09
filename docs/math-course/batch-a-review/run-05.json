@@ -17,6 +17,18 @@
   "approved": 0,
   "published": 0,
   "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_a_zero_exponent_07_v1",
+      "revision": 2,
+      "contentDigest": "1c5ff6b4e93ae3270699566c0206203b9333c60c08b8e767d3e74375b5e889e6"
+    },
+    {
+      "id": "cf_math_a_zero_exponent_08_v1",
+      "revision": 2,
+      "contentDigest": "e86bc518ac0415d422970e05176fcc5e7b8d8e1153bb34765d321046a296b320"
+    }
+  ],
   "errors": [],
   "duplicateIds": [],
   "nearDuplicateIds": [],
@@ -125,14 +137,14 @@
     {
       "id": "cf_math_a_zero_exponent_07_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "44a67c534901a77c1efbd40821a0bc57ffec912c9a52465a8a075a4f44a855ac"
+      "revision": 2,
+      "contentDigest": "1c5ff6b4e93ae3270699566c0206203b9333c60c08b8e767d3e74375b5e889e6"
     },
     {
       "id": "cf_math_a_zero_exponent_08_v1",
       "version": 1,
-      "revision": 1,
-      "contentDigest": "8f6562cb460db66832001b9a14fcdb694ddd9ef96e081dffb4f485a06baa2262"
+      "revision": 2,
+      "contentDigest": "e86bc518ac0415d422970e05176fcc5e7b8d8e1153bb34765d321046a296b320"
     },
     {
       "id": "cf_math_a_zero_exponent_09_v1",
