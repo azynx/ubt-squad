@@ -6,14 +6,24 @@ import { mkdirSync } from "node:fs";
 import { createRequireFirebaseAuth, FOUNDER_EMAIL } from "../server/apiAuth";
 import { registerContentFactory } from "../server/contentFactory/routes";
 import { pilotDrafts } from "../server/contentFactory/pilotDrafts";
+import { hubUnit } from "../server/contentFactory/validation";
 import { mergeUnits } from "../server/contentFactory/workflow";
 import type { FactoryStore } from "../server/contentFactory/store";
 
 const entry = [
   "import React,{useState} from 'react';import {createRoot} from 'react-dom/client';",
   "import {ContentFactoryAdmin} from './src/features/contentFactory/ContentFactoryAdmin';import {SubjectHubMain} from './src/features/subjectHub/SubjectHubMain';",
+  "import {LearningSession} from './src/features/subjectHub/LearningSession';",
+  "function CodePreview(){return <LearningSession units={" +
+    JSON.stringify([hubUnit(pilotDrafts()[25])]) +
+    "} language='kk' onFinish={async()=>{}} onClose={()=>{}}/>;}",
   "function Preview(){const p=new URLSearchParams(location.search);const [role,setRole]=useState(p.get('role')||'founder');window.switchFactoryRole=setRole;const uid=role==='founder'?'founder-uid':'student-uid';window.fixtureRole=role;window.fixtureApp={firebaseUser:{uid,email:role==='founder'?'dalelhanali517@gmail.com':'student@example.test',emailVerified:true},isAuthenticated:true,setActiveTab:()=>{},studyProfile:{language:'kk'}};return <div>{p.get('view')==='hub'?<SubjectHubMain subjectId='math'/>:<ContentFactoryAdmin/>}</div>};createRoot(document.getElementById('root')).render(<Preview/>);",
-].join("\n");
+]
+  .join("\n")
+  .replace(
+    "p.get('view')==='hub'?",
+    "p.get('view')==='code'?<CodePreview/>:p.get('view')==='hub'?",
+  );
 const compiled = await build({
   stdin: { contents: entry, loader: "tsx", resolveDir: process.cwd() },
   bundle: true,
@@ -199,6 +209,28 @@ try {
   );
   await page.screenshot({
     path: output + "/student-published-390.png",
+    fullPage: true,
+  });
+  // Direct isolated lesson fixture; no real publication or user evidence write.
+  await page.goto("http://127.0.0.1:4203/?view=code&role=student");
+  await page
+    .getByRole("heading", { name: "Қоймадағы жарамды өлшемдер" })
+    .waitFor();
+  const fragment = page
+    .locator(".sh-answer-option span")
+    .filter({ hasText: "if n >= 0:\n    total += n" });
+  assert.equal(await fragment.count(), 1);
+  assert.equal(
+    await fragment.evaluate((el: Element) => getComputedStyle(el).whiteSpace),
+    "pre-wrap",
+  );
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  );
+  await page.screenshot({
+    path: output + "/code-fragment-390.png",
     fullPage: true,
   });
   const count = privilegedReads;

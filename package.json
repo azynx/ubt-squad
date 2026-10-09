@@ -26,7 +26,7 @@
     "report:curriculum": "tsx scripts/report-curriculum.ts",
     "test:subject-hub": "tsx --test tests/subject-hub.test.ts tests/subject-hub-service.test.ts",
     "test:subject-hub:browser": "tsx tests/subject-hub-browser.test.ts",
-    "test:content-factory": "tsx --test tests/content-factory.test.ts tests/content-factory-api.test.ts tests/content-factory-emulator.test.ts",
+    "test:content-factory": "tsx --test tests/content-factory.test.ts tests/content-factory-editorial.test.ts tests/content-factory-api.test.ts tests/content-factory-emulator.test.ts",
     "test:content-factory:browser": "tsx tests/content-factory-browser.test.ts",
     "generate:content-factory:pilot": "tsx scripts/content-factory-pilot.ts",
     "plan:content-factory": "tsx scripts/plan-content-factory.ts"

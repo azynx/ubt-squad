@@ -82,8 +82,8 @@ server generator is wired; no paid external calls were run.
 | --- | --- | --- | ---: |
 | Mathematics | math@2026/skill/topic_01_reasoning | Nonnegative roots; small arithmetic/context examples | 10 |
 | Mathematics | math@2026/skill/topic_02_reasoning | Integer powers and exponent properties | 10 |
-| Informatics | cs@2026/skill/loops | Bounded additive loop traces | 10 |
-| Informatics | cs@2026/skill/lists | Zero-based indexing and selected element sums | 10 |
+| Informatics | cs@2026/skill/loops | Trace, conditions, bugs, fragments, ranges, nested aggregation | 10 |
+| Informatics | cs@2026/skill/lists | Index, mutation, code repairs, slicing, swapping, filtering | 10 |
 | Reading | reading_literacy@2026/skill/topic_07_reasoning | Original school/science texts and evidence | 10 |
 | Reading | reading_literacy@2026/skill/topic_05_reasoning | Weather observation texts and limitations | 10 |
 
@@ -100,7 +100,14 @@ KK wording, template similarity, difficulty and context diversity require editor
 decisions. No RU pilot packs exist yet.
 
 pilot-review-packet.md contains every payload/key/model for concrete review.
-pilot-report.json is the initial machine-readable coverage snapshot. The admin
+pilot-editorial-revision.md lists all 60 changed IDs and the reason for each change.
+Revision 2 retains unpublished v1 IDs, preserves creation time and updates revision/time.
+All drafts still need founder review. Reading uses semantic answer contracts, not
+quote-matching as a substitute for interpretation. Arbitrary generated code is not
+executed by runtime validation; tests execute only trusted authored fixtures through
+a restricted Python AST harness. Python 3 is required for test:content-factory
+(optionally set PYTHON to its executable path).
+pilot-report.json is the revised machine-readable coverage snapshot. The admin
 API/UI report reflects live releases, with separate KK/RU full/partial/uncovered
 skill counts. Counts concern Factory units; existing Hub starter/canonical content
 is not falsely counted as Factory output. No Factory published coverage exists

@@ -899,6 +899,11 @@
   height: 17px;
   flex-shrink: 0;
 }
+.sh-answer-option span {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .sh-answer-option.is-selected {
   border-color: var(--sh-gold);
   background: #e8c98b0b;

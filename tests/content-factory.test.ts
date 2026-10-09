@@ -220,7 +220,7 @@ test("validation rejects invalid answer keys, duplicate choices, missing text, u
     assert.ok(validateUnit(u, drafts, at).errors.length);
   }
   const reading = clone(drafts[42]);
-  (reading.answerModel as any).quotation = "not in source";
+  reading.answerModel = { kind: "quote", quotation: "not in source" };
   assert.ok(
     validateUnit(reading, drafts, at).errors.includes(
       "Quoted evidence answer inconsistent",
@@ -259,7 +259,9 @@ test("fingerprints ignore option IDs/order but flag numeric near-duplicates; exa
     .replace("7", "8");
   near.payload.evidenceReference = "sqrt(64)";
   near.answerModel = { kind: "numeric", expression: "sqrt(64)" };
-  near.payload.options!.forEach((o) => (o.text = String(Number(o.text) + 1)));
+  near.payload.options!.forEach(
+    (o) => (o.text = o.text.replace(/\d+/g, (n) => String(Number(n) + 1))),
+  );
   assert.ok(
     validateUnit(near, drafts, at).nearDuplicateIds.includes(drafts[2].id),
   );
@@ -290,7 +292,7 @@ test("review is deliberate; warnings, failed validation, missing notes and stale
         u.id,
         {
           operation: "approve",
-          expectedRevision: 1,
+          expectedRevision: u.revision,
           note: "Educational review complete",
           acknowledgedWarnings: [],
         },
@@ -306,7 +308,7 @@ test("review is deliberate; warnings, failed validation, missing notes and stale
         u.id,
         {
           operation: "approve",
-          expectedRevision: 1,
+          expectedRevision: u.revision,
           note: "ok",
           acknowledgedWarnings: [],
         },
