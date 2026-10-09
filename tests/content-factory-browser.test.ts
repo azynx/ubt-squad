@@ -216,10 +216,7 @@ try {
   );
   await page.screenshot({ path: output + "/editor-390.png", fullPage: true });
   await page.goto("http://127.0.0.1:4203/?view=hub&role=student");
-  await page.waitForFunction(
-    () =>
-      document.querySelectorAll(".sh-summary strong")[1]?.textContent === "2",
-  );
+  await page.getByText("2 материалы бар тақырып", { exact: true }).waitFor();
   assert.equal(await page.locator(".sh-topic").count(), 18);
   await page.locator(".sh-topic").nth(1).click();
   await page

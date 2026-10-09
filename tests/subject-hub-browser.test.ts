@@ -20,7 +20,7 @@ window.bankQuestions=ALL_COMBINED_STARTER_QUESTIONS.filter(q=>q.status==='publis
 if(new URLSearchParams(location.search).has('proven')){const all=window.bankQuestions.filter(q=>q.subjectId==='math_literacy'&&q.topicId==='numeric_expressions');const questions=[...all.filter(q=>q.difficulty==='easy').slice(0,2),...all.filter(q=>q.difficulty==='medium').slice(0,2),...all.filter(q=>q.difficulty==='hard').slice(0,1)];window.savedEvents=questions.map((q,i)=>({id:'fixture-e'+i,userId:'student',subjectId:q.subjectId,topicId:q.topicId,questionId:q.id,eventType:'question_answer',source:'course',correct:true,createdAt:'2026-10-05T00:00:0'+i+'Z'}));window.savedEvents.push({...window.savedEvents[0],id:'fixture-recall',createdAt:'2026-10-07T00:00:00Z'});}
 function Preview(){const [tab,setTab]=useState('dashboard'),[uid,setUid]=useState('student');window.switchHubUser=setUid;useSubjectHubRouting(tab,setTab);
 window.hubApp={firebaseUser:{uid},isAuthenticated:!new URLSearchParams(location.search).has('guest'),studyProfile:{profileSubjectIds:['math','cs'],configurationId:'standard',language:'kk'},currentUser:{id:uid},questions:[],setActiveTab:setTab,setSelectedSubject:s=>window.lastLegacySubject=s};
-return <div style={{maxWidth:1200,margin:'auto',padding:16}}>{tab.startsWith('learn:')?<SubjectHubMain key={tab} subjectId={tab.slice(6)}/>:tab==='dashboard'?<DashboardHome/>:<h1>{tab}</h1>}</div>;}
+return <><header className="squad-app-chrome" data-global-nav/><aside className="squad-app-sidebar" data-global-sidebar/><div className="squad-study-widget" data-study-widget/><div style={{maxWidth:1200,margin:'auto',padding:16}}>{tab.startsWith('learn:')?<SubjectHubMain key={tab} subjectId={tab.slice(6)}/>:tab==='dashboard'?<DashboardHome/>:<h1>{tab}</h1>}</div></>;}
 createRoot(document.getElementById('root')).render(<Preview/>);`,
     loader: "tsx",
     resolveDir: process.cwd(),
@@ -151,7 +151,7 @@ else {
         .count(),
       0,
     );
-    for (const width of [1440, 768, 390, 320]) {
+    for (const width of [1440, 1024, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 950 });
       await page.goto("http://127.0.0.1:4202/learn/math");
       await page
@@ -175,9 +175,38 @@ else {
         1,
       );
       assert.equal(await page.getByText("0%", { exact: true }).count(), 0);
+      assert.ok(
+        await page.locator(".sh-hero-meta").evaluate((el: Element) => {
+          const luminances = [
+            getComputedStyle(el).color,
+            getComputedStyle(el.closest(".sh-page")!).backgroundColor,
+          ]
+            .map((color) =>
+              color
+                .match(/\d+/g)!
+                .slice(0, 3)
+                .map((v) => Number(v) / 255)
+                .map((v) =>
+                  v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4,
+                ),
+            )
+            .map((c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]);
+          return (luminances[1] + 0.05) / (luminances[0] + 0.05) >= 4.5;
+        }),
+        "small muted text must retain readable contrast",
+      );
+      for (const button of await page.locator(".sh-page button:visible").all())
+        assert.ok(
+          (await button.boundingBox())!.height >= 44,
+          "touch controls must be at least 44px high",
+        );
       await page.screenshot({
         path: output + `/math-${width}.png`,
         fullPage: true,
+      });
+      await page.screenshot({
+        path: output + `/home-viewport-${width}.png`,
+        fullPage: false,
       });
       await page.locator('[data-topic="math@2026/topic/01"]').click();
       assert.equal(
@@ -185,7 +214,42 @@ else {
         "mathematics",
       );
       assert.equal(await page.locator("[data-action]:enabled").count(), 5);
+      await page.screenshot({
+        path: output + `/workspace-${width}.png`,
+        fullPage: true,
+      });
       await page.locator('[data-action="learn"]').click();
+      assert.equal(await page.locator(".sh-toolbar").count(), 0);
+      assert.equal(await page.locator(".sh-context-rail").count(), 0);
+      assert.equal(
+        await page
+          .locator("[data-global-nav]")
+          .evaluate((el: Element) => getComputedStyle(el).display),
+        "none",
+      );
+      assert.equal(
+        await page
+          .locator("[data-global-sidebar]")
+          .evaluate((el: Element) => getComputedStyle(el).display),
+        "none",
+      );
+      assert.equal(
+        await page
+          .locator("[data-study-widget]")
+          .evaluate((el: Element) => getComputedStyle(el).display),
+        "none",
+      );
+      if (width < 768)
+        assert.equal(
+          await page
+            .locator(".sh-session-footer")
+            .evaluate((el: Element) => getComputedStyle(el).position),
+          "sticky",
+        );
+      await page.screenshot({
+        path: output + `/learn-focus-${width}.png`,
+        fullPage: true,
+      });
       await page.getByRole("slider", { name: "Шаршы қабырғасы" }).fill("8");
       assert.equal(await page.getByText("√64 = 8", { exact: true }).count(), 1);
       await page.getByRole("button", { name: "Келесі", exact: true }).click();
@@ -210,6 +274,12 @@ else {
       await page
         .getByRole("button", { name: "Тақырыпқа оралу", exact: false })
         .click();
+      assert.notEqual(
+        await page
+          .locator("[data-global-nav]")
+          .evaluate((el: Element) => getComputedStyle(el).display),
+        "none",
+      );
       await page.locator('[data-action="apply"]').click();
       const unit = SEED_LEARNING_UNITS.find(
         (u) =>
@@ -220,6 +290,13 @@ else {
       )!.text;
       await page.getByRole("radio", { name: correct, exact: true }).check();
       await page.getByRole("button", { name: "Жауапты тексеру" }).click();
+      await page.locator(".sh-feedback").evaluate(async (el: Element) => {
+        await Promise.all(el.getAnimations().map((a) => a.finished));
+      });
+      await page.screenshot({
+        path: output + `/math-feedback-${width}.png`,
+        fullPage: true,
+      });
       await page.evaluate(() => {
         (window as any).failHubSave = true;
       });
@@ -277,54 +354,127 @@ else {
       });
     }
     for (const subjectId of ["cs", "reading_literacy"]) {
+      for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: 950 });
+        await page.goto("http://127.0.0.1:4202/learn/" + subjectId);
+        await page.locator("h1").waitFor();
+        const spec = activeSpecification(subjectId, "2026-10-08")!;
+        assert.equal(
+          await page.locator("[data-topic]").count(),
+          spec.sections.flatMap((s) => s.topics).length,
+        );
+        const seed = SEED_LEARNING_UNITS.find(
+          (u) =>
+            u.subjectId === subjectId &&
+            u.language === "kk" &&
+            u.action === "apply",
+        )!;
+        const section = spec.sections.find((s) =>
+          s.topics.some((t) => t.id === seed.officialTopicId),
+        )!;
+        const heading = page.locator(
+          '[data-section="' + section.id + '"] > button',
+        );
+        if ((await heading.getAttribute("aria-expanded")) === "false")
+          await heading.click();
+        await page
+          .locator('[data-topic="' + seed.officialTopicId + '"]')
+          .click();
+        assert.equal(
+          await page.locator("[data-recipe]").getAttribute("data-recipe"),
+          subjectId === "cs" ? "informatics" : "reading",
+        );
+        await page.locator('[data-action="apply"]').click();
+        if (subjectId === "reading_literacy")
+          assert.equal(
+            await page
+              .locator(".sh-task-layout")
+              .evaluate((el: Element) => getComputedStyle(el).display),
+            width === 1440 ? "grid" : "block",
+          );
+        if (subjectId === "cs")
+          assert.ok((await page.locator(".sh-code-number").count()) > 0);
+        await page
+          .getByRole("radio", {
+            name: seed.content.options!.find(
+              (o) => o.id === seed.content.correctAnswerIds![0],
+            )!.text,
+            exact: true,
+          })
+          .check();
+        await page.getByRole("button", { name: "Жауапты тексеру" }).click();
+        await page.locator(".sh-feedback").evaluate(async (el: Element) => {
+          await Promise.all(el.getAnimations().map((a) => a.finished));
+        });
+        await page.screenshot({
+          path: output + "/" + subjectId + `-session-${width}.png`,
+          fullPage: true,
+        });
+        await page
+          .getByRole("button", { name: "Сессияны аяқтау", exact: true })
+          .click();
+        await page.getByRole("heading", { name: "Сессия сақталды" }).waitFor();
+        assert.equal(
+          await page.evaluate(
+            () => (window as any).savedEvents.at(-1).subjectId,
+          ),
+          subjectId,
+        );
+      }
+    }
+    // Every remaining action uses the existing player, exact authored answer key,
+    // finish acknowledgement and evidence path; no proof is granted by UI completion.
+    for (const action of ["transfer", "recall", "challenge"] as const) {
       await page.setViewportSize({ width: 390, height: 950 });
-      await page.goto("http://127.0.0.1:4202/learn/" + subjectId);
-      await page.locator("h1").waitFor();
-      const spec = activeSpecification(subjectId, "2026-10-08")!;
-      assert.equal(
-        await page.locator("[data-topic]").count(),
-        spec.sections.flatMap((s) => s.topics).length,
-      );
-      const seed = SEED_LEARNING_UNITS.find(
+      await page.goto("http://127.0.0.1:4202/learn/math");
+      await page.locator('[data-topic="math@2026/topic/01"]').click();
+      await page.locator(`[data-action="${action}"]`).click();
+      const units = SEED_LEARNING_UNITS.filter(
         (u) =>
-          u.subjectId === subjectId &&
-          u.language === "kk" &&
-          u.action === "apply",
-      )!;
-      const section = spec.sections.find((s) =>
-        s.topics.some((t) => t.id === seed.officialTopicId),
-      )!;
-      const heading = page.locator(
-        '[data-section="' + section.id + '"] > button',
-      );
-      if ((await heading.getAttribute("aria-expanded")) === "false")
-        await heading.click();
-      await page.locator('[data-topic="' + seed.officialTopicId + '"]').click();
-      assert.equal(
-        await page.locator("[data-recipe]").getAttribute("data-recipe"),
-        subjectId === "cs" ? "informatics" : "reading",
-      );
-      await page.locator('[data-action="apply"]').click();
-      await page
-        .getByRole("radio", {
-          name: seed.content.options!.find(
-            (o) => o.id === seed.content.correctAnswerIds![0],
-          )!.text,
-          exact: true,
-        })
-        .check();
-      await page.getByRole("button", { name: "Жауапты тексеру" }).click();
-      await page.screenshot({
-        path: output + "/" + subjectId + "-session-mobile.png",
-        fullPage: true,
-      });
+          u.subjectId === "math" && u.language === "kk" && u.action === action,
+      ).slice(0, 6);
+      for (const [i, u] of units.entries()) {
+        if (u.contentType === "short_answer")
+          await page
+            .getByRole("textbox", { name: "Жауабың" })
+            .fill(u.content.acceptedAnswers![0]);
+        else
+          for (const id of u.content.correctAnswerIds!)
+            await page
+              .getByRole(
+                u.contentType === "multi_select" ? "checkbox" : "radio",
+                {
+                  name: u.content.options!.find((o) => o.id === id)!.text,
+                  exact: true,
+                },
+              )
+              .check();
+        await page.getByRole("button", { name: "Жауапты тексеру" }).click();
+        await page.locator(".sh-feedback").evaluate(async (el: Element) => {
+          await Promise.all(el.getAnimations().map((a) => a.finished));
+        });
+        assert.equal(await page.locator(".sh-feedback.is-correct").count(), 1);
+        assert.equal(
+          await page.getByText("topic mastered", { exact: false }).count(),
+          0,
+        );
+        if (i === 0)
+          await page.screenshot({
+            path: output + `/${action}-focus-390.png`,
+            fullPage: true,
+          });
+        if (i < units.length - 1)
+          await page
+            .getByRole("button", { name: "Келесі", exact: true })
+            .click();
+      }
       await page
         .getByRole("button", { name: "Сессияны аяқтау", exact: true })
         .click();
       await page.getByRole("heading", { name: "Сессия сақталды" }).waitFor();
       assert.equal(
-        await page.evaluate(() => (window as any).savedEvents.at(-1).subjectId),
-        subjectId,
+        await page.evaluate(() => (window as any).savedEvents.at(-1).correct),
+        true,
       );
     }
     await page.goto("http://127.0.0.1:4202/");
@@ -425,7 +575,7 @@ else {
     await touchContext.close();
     assert.deepEqual(errors, []);
     console.log(
-      "PASS: Dashboard→deep route→curriculum→skill→action→acknowledged evidence; all three slices; responsive 1440/768/390/320; no invented mastery; unavailable/error/guest states; retry; history navigation; account reset; keyboard/touch and reduced motion.",
+      "PASS: Studio map/workspace/focus; all five learning actions; three subject slices; responsive 1440/1024/768/390/320; acknowledged evidence and save retry; no invented mastery; provider error/empty/guest states; history/account reset; keyboard/touch and reduced motion.",
     );
   } finally {
     await browser.close();

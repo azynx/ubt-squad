@@ -215,7 +215,7 @@ const AppContent: React.FC = () => {
       <XPToasts />
 
       {/* Floating Live AI Curator: Али */}
-      <AliCuratorWidget />
+      <div className="squad-study-widget"><AliCuratorWidget /></div>
 
       {/* Private Group Authentication / Onboarding */}
       {!isAuthenticated && <AuthModal />}
