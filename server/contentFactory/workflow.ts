@@ -81,6 +81,7 @@ export function transition(
   command: ReviewCommand,
   actor: { id: string; kind: ReviewEntry["actorKind"] },
   at: string,
+  duplicateIndex?: ReturnType<typeof import("./validation").buildDuplicateIndex>,
 ): FactoryUnit[] {
   const old = all.find((u) => u.id === id);
   if (!old) throw new Error("Unit not found");
@@ -163,7 +164,7 @@ export function transition(
       );
     next.status = "needs_review";
   }
-  next.validationResults = validateUnit(next, all, at);
+  next.validationResults = validateUnit(next, all, at, duplicateIndex);
   if (["approve", "publish"].includes(command.operation)) {
     if (next.validationResults.errors.length)
       throw new Error("Validation errors block approval/publication");

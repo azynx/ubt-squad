@@ -14,11 +14,11 @@
     "dev": "tsx server.ts",
     "test:planner": "tsx --test tests/planner.test.ts",
     "test:planner:browser": "tsx tests/planner-browser.test.ts",
-    "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
+    "build": "tsx scripts/build-batch-catalog.ts && vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
     "start": "node dist/server.cjs",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit",
+    "lint": "tsx scripts/build-batch-catalog.ts && tsc --noEmit",
     "test:question-bank": "tsx --test tests/question-bank.test.ts",
     "validate:question-bank": "tsx scripts/validate-question-bank.ts --complete",
     "report:question-bank": "tsx scripts/report-question-bank.ts",
@@ -50,7 +50,10 @@
     "audit:math:b": "python scripts/audit-math-batches-bc.py b",
     "audit:math:c": "python scripts/audit-math-batches-bc.py c",
     "audit:math:semantic": "python scripts/math-bc-reference-solutions.py",
-    "report:math:abc": "tsx scripts/report-math-batches-abc.ts"
+    "report:math:abc": "tsx scripts/report-math-batches-abc.ts",
+    "predev": "tsx scripts/build-batch-catalog.ts",
+    "test:audited-batches": "tsx --test tests/audited-batches.test.ts",
+    "test:audited-batches:browser": "tsx tests/audited-batches-browser.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

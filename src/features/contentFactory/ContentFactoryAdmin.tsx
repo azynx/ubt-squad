@@ -13,8 +13,11 @@ import type {
   LearningRecipe,
 } from "../../curriculum/types";
 import "./contentFactory.css";
+import { AuditedBatchCards, BatchReviewDialog } from "./AuditedBatchCards";
+import type { AuditedBatchReport } from "../../../server/contentFactory/batchTypes";
 
 interface Queue {
+  batches: AuditedBatchReport[];
   units: FactoryUnit[];
   coverage: any[];
   curriculum: {
@@ -38,6 +41,8 @@ export function ContentFactoryAdmin() {
   );
 }
 function FactoryEditor({ uid }: { uid: string }) {
+  const [batchReview, setBatchReview] = useState<{report: AuditedBatchReport; audit: unknown} | null>(null);
+  const [batchProgress, setBatchProgress] = useState("");
   const [queue, setQueue] = useState<Queue | null>(null),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
@@ -106,12 +111,19 @@ function FactoryEditor({ uid }: { uid: string }) {
       await fn();
       if (auth.currentUser?.uid === uid) await load();
     } catch (e) {
-      if (auth.currentUser?.uid === uid) setError((e as Error).message);
+      if (auth.currentUser?.uid === uid) {
+        // A stopped multi-chunk operation may already have committed earlier
+        // chunks. Refresh real counts; never claim an all-or-nothing rollback.
+        await load().catch(() => {});
+        setError((e as Error).message);
+        if (batchReview) setBatchProgress(`${(e as Error).message}. Close and reopen the report before retrying; earlier approved chunks remain saved.`);
+      }
     } finally {
       if (auth.currentUser?.uid === uid) setBusy(false);
     }
   };
   const post = async (path: string, body: unknown) => {
+    if (auth.currentUser?.uid !== uid) throw new Error("Account changed");
     const r = await apiFetch(path, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -185,6 +197,30 @@ function FactoryEditor({ uid }: { uid: string }) {
       setEditing(false);
       setAck([]);
     });
+  const viewBatch = (key: string) => operation(async () => {
+    const response = await apiFetch(`/api/content-factory/batches/${encodeURIComponent(key)}/report`);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error ?? "Batch report unavailable");
+    if (auth.currentUser?.uid !== uid) throw new Error("Account changed");
+    setBatchProgress("");
+    setBatchReview(data);
+  });
+  const approveBatch = (note: string, acknowledgedWarnings: string[]) => operation(async () => {
+    if (!batchReview) return;
+    let report = batchReview.report;
+    while (report.needsReview > 0) {
+      const result = await post(`/api/content-factory/batches/${encodeURIComponent(report.key)}/approve`, {
+        reviewToken: report.reviewToken, note, acknowledgedWarnings,
+      });
+      if (!result.approvedThisRequest || !result.report || result.publishedThisRequest !== 0)
+        throw new Error("Batch approval did not return verified progress; reload report");
+      report = result.report;
+      setBatchReview(previous => previous ? {...previous, report} : null);
+      setBatchProgress(`${report.approved} approved · ${report.needsReview} still need review · no publication`);
+      await load();
+      if (!result.hasMore) break;
+    }
+  });
   return (
     <main className="cf-admin">
       <header>
@@ -205,6 +241,10 @@ function FactoryEditor({ uid }: { uid: string }) {
       </button>
       {queue && (
         <>
+          <AuditedBatchCards batches={queue.batches ?? []} busy={busy} onView={viewBatch}/>
+          {batchReview && <BatchReviewDialog key={batchReview.report.key} batch={batchReview.report}
+            audit={batchReview.audit} busy={busy} progress={batchProgress}
+            onClose={() => setBatchReview(null)} onApprove={approveBatch}/>}
           <section className="cf-panel">
             <h2>Generate one draft</h2>
             <div className="cf-fields">

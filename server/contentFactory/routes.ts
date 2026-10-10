@@ -26,6 +26,9 @@ import { isHistoryBatchASkill } from "../../src/curriculum/historyBatchA";
 import { hubUnit, contentDigest } from "./validation";
 import { historyReviewReceipt } from "./historyReview";
 import { serverDb } from "../firebaseServer";
+import { BATCH_CATALOG } from "./batchCatalog.generated";
+import { batchReport, approveBatchChunk } from "./batches";
+import type { BatchCatalogEntry } from "./batchTypes";
 
 export function registerContentFactory(
   app: Express,
@@ -35,10 +38,12 @@ export function registerContentFactory(
     founderGuard?: RequestHandler;
     now?: () => string;
     reviewSink?: (receipt: ReturnType<typeof historyReviewReceipt>) => Promise<void>;
+    batches?: readonly BatchCatalogEntry[];
   } = {},
 ) {
   const store = options.store ?? new FirestoreFactoryStore(),
     now = options.now ?? (() => new Date().toISOString());
+  const batches = options.batches ?? BATCH_CATALOG;
   const generate =
     options.generate ??
     (async (prompt) => {
@@ -105,6 +110,29 @@ export function registerContentFactory(
   );
   const root = "/api/content-factory";
   app.use(root, options.founderGuard ?? requireFounder);
+  const findBatch = (key: string) => {
+    const batch = batches.find(b => b.manifest.key === key);
+    if (!batch) throw new FactoryError("Unknown audited batch");
+    return batch;
+  };
+  app.get(`${root}/batches/:key/report`, wrap(async (req,res) => {
+    const batch = findBatch(req.params.key as string);
+    res.set("Cache-Control", "no-store").json({ report: batchReport(batch, await store.read(), now()), audit: batch.audit });
+  }));
+  app.post(`${root}/batches/:key/approve`, createUserRateLimit(30), wrap(async (req,res) => {
+    const batch = findBatch(req.params.key as string);
+    if (!req.body || Object.keys(req.body).some(k => !["reviewToken", "note", "acknowledgedWarnings"].includes(k)))
+      throw new FactoryError("Invalid audited batch approval command");
+    let nextReport: ReturnType<typeof batchReport> | undefined;
+    const updates = await store.mutate(all => {
+      const changed = approveBatchChunk(batch, all, req.body, req.firebaseUser!.uid, now());
+      const byId = new Map(changed.map(u => [u.id, u]));
+      nextReport = batchReport(batch, all.map(u => byId.get(u.id) ?? u), now());
+      return changed;
+    });
+    res.set("Cache-Control", "no-store").json({ approvedThisRequest: updates.length,
+      hasMore: !!nextReport?.needsReview, report: nextReport, publishedThisRequest: 0 });
+  }));
   app.get(`${root}/history-batch-a/preview`, wrap(async (_req,res)=>{
     const all = await store.read();
     const drafts = all.filter(u=>isHistoryBatchASkill(u.skillId) && u.status==="needs_review" && !validateUnit(u,all,now()).errors.length);
@@ -122,6 +150,7 @@ export function registerContentFactory(
       const units = await store.read();
       const duplicateIndex = buildDuplicateIndex(units);
       res.set("Cache-Control", "no-store").json({
+        batches: batches.map(b => batchReport(b, units, now(), duplicateIndex)),
         units: units.map((u) => ({
           ...u,
           validationResults: validateUnit(u, units, now(), duplicateIndex),
