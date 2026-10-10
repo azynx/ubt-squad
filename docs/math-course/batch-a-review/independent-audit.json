@@ -1,0 +1,875 @@
+{
+  "implementation": "independent Python AST interpreter; no eval",
+  "records": 270,
+  "assessmentsChecked": 216,
+  "errors": [],
+  "factoryFileSha256": "99c232c9b97fbb96249bb97514ac4de121cd0ba05fd2cb3e2411ab9f34a85f2e",
+  "fileDigestEncoding": "UTF-8 with LF line endings",
+  "editorialApproval": false,
+  "answers": [
+    {
+      "id": "cf_math_a_principal_square_root_03_v1",
+      "answer": 11.0
+    },
+    {
+      "id": "cf_math_a_principal_square_root_04_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_a_principal_square_root_05_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_a_principal_square_root_06_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_a_principal_square_root_07_v1",
+      "answer": 36.0
+    },
+    {
+      "id": "cf_math_a_principal_square_root_08_v1",
+      "answer": 14.0
+    },
+    {
+      "id": "cf_math_a_principal_square_root_09_v1",
+      "answer": 14.0
+    },
+    {
+      "id": "cf_math_a_principal_square_root_10_v1",
+      "answer": 32.0
+    },
+    {
+      "id": "cf_math_a_root_properties_03_v1",
+      "answer": 20.0
+    },
+    {
+      "id": "cf_math_a_root_properties_04_v1",
+      "answer": 10.0
+    },
+    {
+      "id": "cf_math_a_root_properties_05_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_a_root_properties_06_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_a_root_properties_07_v1",
+      "answer": 18.0
+    },
+    {
+      "id": "cf_math_a_root_properties_08_v1",
+      "answer": 4.000000000000001
+    },
+    {
+      "id": "cf_math_a_root_properties_09_v1",
+      "answer": 5.000000000000001
+    },
+    {
+      "id": "cf_math_a_root_properties_10_v1",
+      "answer": 20000.0
+    },
+    {
+      "id": "cf_math_a_simplifying_radicals_03_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_a_simplifying_radicals_04_v1",
+      "answer": 7.0
+    },
+    {
+      "id": "cf_math_a_simplifying_radicals_05_v1",
+      "answer": 6.0
+    },
+    {
+      "id": "cf_math_a_simplifying_radicals_06_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_a_simplifying_radicals_07_v1",
+      "answer": 7.0
+    },
+    {
+      "id": "cf_math_a_simplifying_radicals_08_v1",
+      "answer": 10.0
+    },
+    {
+      "id": "cf_math_a_simplifying_radicals_09_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_a_simplifying_radicals_10_v1",
+      "answer": 9.0
+    },
+    {
+      "id": "cf_math_a_radical_operations_03_v1",
+      "answer": 7.999999999999999
+    },
+    {
+      "id": "cf_math_a_radical_operations_04_v1",
+      "answer": 30.000000000000004
+    },
+    {
+      "id": "cf_math_a_radical_operations_05_v1",
+      "answer": 1.0000000000000002
+    },
+    {
+      "id": "cf_math_a_radical_operations_06_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_a_radical_operations_07_v1",
+      "answer": 27.0
+    },
+    {
+      "id": "cf_math_a_radical_operations_08_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_a_radical_operations_09_v1",
+      "answer": 6.0
+    },
+    {
+      "id": "cf_math_a_radical_operations_10_v1",
+      "answer": 15.999999999999996
+    },
+    {
+      "id": "cf_math_a_rationalizing_denominator_03_v1",
+      "answer": 1.0
+    },
+    {
+      "id": "cf_math_a_rationalizing_denominator_04_v1",
+      "answer": 1.0
+    },
+    {
+      "id": "cf_math_a_rationalizing_denominator_05_v1",
+      "answer": -1.0
+    },
+    {
+      "id": "cf_math_a_rationalizing_denominator_06_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_a_rationalizing_denominator_07_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_a_rationalizing_denominator_08_v1",
+      "answer": 1.0
+    },
+    {
+      "id": "cf_math_a_rationalizing_denominator_09_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_a_rationalizing_denominator_10_v1",
+      "answer": 8.000000000000002
+    },
+    {
+      "id": "cf_math_a_numeric_expression_order_03_v1",
+      "answer": 12
+    },
+    {
+      "id": "cf_math_a_numeric_expression_order_04_v1",
+      "answer": 18.0
+    },
+    {
+      "id": "cf_math_a_numeric_expression_order_05_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_a_numeric_expression_order_06_v1",
+      "answer": 5200
+    },
+    {
+      "id": "cf_math_a_numeric_expression_order_07_v1",
+      "answer": 2700.0
+    },
+    {
+      "id": "cf_math_a_numeric_expression_order_08_v1",
+      "answer": 22
+    },
+    {
+      "id": "cf_math_a_numeric_expression_order_09_v1",
+      "answer": 10
+    },
+    {
+      "id": "cf_math_a_numeric_expression_order_10_v1",
+      "answer": 7000.0
+    },
+    {
+      "id": "cf_math_a_variable_expressions_03_v1",
+      "answer": -10
+    },
+    {
+      "id": "cf_math_a_variable_expressions_04_v1",
+      "answer": 15
+    },
+    {
+      "id": "cf_math_a_variable_expressions_05_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_a_variable_expressions_06_v1",
+      "answer": 180
+    },
+    {
+      "id": "cf_math_a_variable_expressions_07_v1",
+      "answer": 44
+    },
+    {
+      "id": "cf_math_a_variable_expressions_08_v1",
+      "answer": 9
+    },
+    {
+      "id": "cf_math_a_variable_expressions_09_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_a_variable_expressions_10_v1",
+      "answer": 1620
+    },
+    {
+      "id": "cf_math_a_fraction_expressions_03_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_a_fraction_expressions_04_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_a_fraction_expressions_05_v1",
+      "answer": 0.0
+    },
+    {
+      "id": "cf_math_a_fraction_expressions_06_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_a_fraction_expressions_07_v1",
+      "answer": 70.0
+    },
+    {
+      "id": "cf_math_a_fraction_expressions_08_v1",
+      "answer": 2.5
+    },
+    {
+      "id": "cf_math_a_fraction_expressions_09_v1",
+      "answer": 0.75
+    },
+    {
+      "id": "cf_math_a_fraction_expressions_10_v1",
+      "answer": 6.0
+    },
+    {
+      "id": "cf_math_a_integer_powers_03_v1",
+      "answer": 81
+    },
+    {
+      "id": "cf_math_a_integer_powers_04_v1",
+      "answer": -27
+    },
+    {
+      "id": "cf_math_a_integer_powers_05_v1",
+      "answer": -32
+    },
+    {
+      "id": "cf_math_a_integer_powers_06_v1",
+      "answer": 40
+    },
+    {
+      "id": "cf_math_a_integer_powers_07_v1",
+      "answer": 216
+    },
+    {
+      "id": "cf_math_a_integer_powers_08_v1",
+      "answer": 25
+    },
+    {
+      "id": "cf_math_a_integer_powers_09_v1",
+      "answer": 64
+    },
+    {
+      "id": "cf_math_a_integer_powers_10_v1",
+      "answer": 24.0
+    },
+    {
+      "id": "cf_math_a_zero_exponent_03_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_a_zero_exponent_04_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_a_zero_exponent_05_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_a_zero_exponent_06_v1",
+      "answer": 40
+    },
+    {
+      "id": "cf_math_a_zero_exponent_07_v1",
+      "answer": 24
+    },
+    {
+      "id": "cf_math_a_zero_exponent_08_v1",
+      "answer": 1.0
+    },
+    {
+      "id": "cf_math_a_zero_exponent_09_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_a_zero_exponent_10_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_a_negative_exponent_03_v1",
+      "answer": 0.125
+    },
+    {
+      "id": "cf_math_a_negative_exponent_04_v1",
+      "answer": 0.25
+    },
+    {
+      "id": "cf_math_a_negative_exponent_05_v1",
+      "answer": 9.000000000000002
+    },
+    {
+      "id": "cf_math_a_negative_exponent_06_v1",
+      "answer": 10.0
+    },
+    {
+      "id": "cf_math_a_negative_exponent_07_v1",
+      "answer": 2.5
+    },
+    {
+      "id": "cf_math_a_negative_exponent_08_v1",
+      "answer": -0.125
+    },
+    {
+      "id": "cf_math_a_negative_exponent_09_v1",
+      "answer": 1.0
+    },
+    {
+      "id": "cf_math_a_negative_exponent_10_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_a_exponent_laws_03_v1",
+      "answer": 243
+    },
+    {
+      "id": "cf_math_a_exponent_laws_04_v1",
+      "answer": 16.0
+    },
+    {
+      "id": "cf_math_a_exponent_laws_05_v1",
+      "answer": 36
+    },
+    {
+      "id": "cf_math_a_exponent_laws_06_v1",
+      "answer": 640
+    },
+    {
+      "id": "cf_math_a_exponent_laws_07_v1",
+      "answer": 192
+    },
+    {
+      "id": "cf_math_a_exponent_laws_08_v1",
+      "answer": 81
+    },
+    {
+      "id": "cf_math_a_exponent_laws_09_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_a_exponent_laws_10_v1",
+      "answer": 0.5
+    },
+    {
+      "id": "cf_math_a_scientific_notation_03_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_a_scientific_notation_04_v1",
+      "answer": -3
+    },
+    {
+      "id": "cf_math_a_scientific_notation_05_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_a_scientific_notation_06_v1",
+      "answer": 6.0
+    },
+    {
+      "id": "cf_math_a_scientific_notation_07_v1",
+      "answer": 39.99999999999999
+    },
+    {
+      "id": "cf_math_a_scientific_notation_08_v1",
+      "answer": 8
+    },
+    {
+      "id": "cf_math_a_scientific_notation_09_v1",
+      "answer": 3.2
+    },
+    {
+      "id": "cf_math_a_scientific_notation_10_v1",
+      "answer": 80.0
+    },
+    {
+      "id": "cf_math_a_trig_ratios_03_v1",
+      "answer": 0.6
+    },
+    {
+      "id": "cf_math_a_trig_ratios_04_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_a_trig_ratios_05_v1",
+      "answer": 0.75
+    },
+    {
+      "id": "cf_math_a_trig_ratios_06_v1",
+      "answer": 6.0
+    },
+    {
+      "id": "cf_math_a_trig_ratios_07_v1",
+      "answer": 20.0
+    },
+    {
+      "id": "cf_math_a_trig_ratios_08_v1",
+      "answer": 0.6
+    },
+    {
+      "id": "cf_math_a_trig_ratios_09_v1",
+      "answer": 0.6
+    },
+    {
+      "id": "cf_math_a_trig_ratios_10_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_03_v1",
+      "answer": 0.5
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_04_v1",
+      "answer": 30.0
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_05_v1",
+      "answer": 1.5
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_06_v1",
+      "answer": 135.0
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_07_v1",
+      "answer": 1.5
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_08_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_09_v1",
+      "answer": -60.0
+    },
+    {
+      "id": "cf_math_a_radians_unit_circle_10_v1",
+      "answer": 165.0
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_03_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_04_v1",
+      "answer": -0.5
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_05_v1",
+      "answer": 1.0
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_06_v1",
+      "answer": 6.0
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_07_v1",
+      "answer": -10
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_08_v1",
+      "answer": -1
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_09_v1",
+      "answer": 0.5000000000000001
+    },
+    {
+      "id": "cf_math_a_unit_circle_values_10_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_a_trig_identities_03_v1",
+      "answer": 0.3599999999999999
+    },
+    {
+      "id": "cf_math_a_trig_identities_04_v1",
+      "answer": -0.8
+    },
+    {
+      "id": "cf_math_a_trig_identities_05_v1",
+      "answer": 0.7499999999999999
+    },
+    {
+      "id": "cf_math_a_trig_identities_06_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_a_trig_identities_07_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_a_trig_identities_08_v1",
+      "answer": 0.75
+    },
+    {
+      "id": "cf_math_a_trig_identities_09_v1",
+      "answer": -0.7499999999999999
+    },
+    {
+      "id": "cf_math_a_trig_identities_10_v1",
+      "answer": 5.333333333333334
+    },
+    {
+      "id": "cf_math_a_trig_reduction_03_v1",
+      "answer": 1.0
+    },
+    {
+      "id": "cf_math_a_trig_reduction_04_v1",
+      "answer": 0.5
+    },
+    {
+      "id": "cf_math_a_trig_reduction_05_v1",
+      "answer": -1.5
+    },
+    {
+      "id": "cf_math_a_trig_reduction_06_v1",
+      "answer": -10.0
+    },
+    {
+      "id": "cf_math_a_trig_reduction_07_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_a_trig_reduction_08_v1",
+      "answer": 0.5
+    },
+    {
+      "id": "cf_math_a_trig_reduction_09_v1",
+      "answer": 0.0
+    },
+    {
+      "id": "cf_math_a_trig_reduction_10_v1",
+      "answer": 0.5
+    },
+    {
+      "id": "cf_math_a_trig_sum_double_angle_03_v1",
+      "answer": 0.96
+    },
+    {
+      "id": "cf_math_a_trig_sum_double_angle_04_v1",
+      "answer": 0.7499999999999999
+    },
+    {
+      "id": "cf_math_a_trig_sum_double_angle_05_v1",
+      "answer": 0.5
+    },
+    {
+      "id": "cf_math_a_trig_sum_double_angle_06_v1",
+      "answer": 24.0
+    },
+    {
+      "id": "cf_math_a_trig_sum_double_angle_07_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_a_trig_sum_double_angle_08_v1",
+      "answer": 0.9999999999999999
+    },
+    {
+      "id": "cf_math_a_trig_sum_double_angle_09_v1",
+      "answer": 0.28000000000000014
+    },
+    {
+      "id": "cf_math_a_trig_sum_double_angle_10_v1",
+      "answer": 2.2399999999999998
+    },
+    {
+      "id": "cf_math_a_trig_expression_transform_03_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_a_trig_expression_transform_04_v1",
+      "answer": 0.5
+    },
+    {
+      "id": "cf_math_a_trig_expression_transform_05_v1",
+      "answer": -0.28
+    },
+    {
+      "id": "cf_math_a_trig_expression_transform_06_v1",
+      "answer": 15
+    },
+    {
+      "id": "cf_math_a_trig_expression_transform_07_v1",
+      "answer": 0.6
+    },
+    {
+      "id": "cf_math_a_trig_expression_transform_08_v1",
+      "answer": 0.48999999999999994
+    },
+    {
+      "id": "cf_math_a_trig_expression_transform_09_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_a_trig_expression_transform_10_v1",
+      "answer": 1.6800000000000002
+    },
+    {
+      "id": "cf_math_a_polynomial_operations_03_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_a_polynomial_operations_04_v1",
+      "answer": -5
+    },
+    {
+      "id": "cf_math_a_polynomial_operations_05_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_a_polynomial_operations_06_v1",
+      "answer": 36
+    },
+    {
+      "id": "cf_math_a_polynomial_operations_07_v1",
+      "answer": 13
+    },
+    {
+      "id": "cf_math_a_polynomial_operations_08_v1",
+      "answer": -6
+    },
+    {
+      "id": "cf_math_a_polynomial_operations_09_v1",
+      "answer": -3
+    },
+    {
+      "id": "cf_math_a_polynomial_operations_10_v1",
+      "answer": 32
+    },
+    {
+      "id": "cf_math_a_identities_03_v1",
+      "answer": 8
+    },
+    {
+      "id": "cf_math_a_identities_04_v1",
+      "answer": 25
+    },
+    {
+      "id": "cf_math_a_identities_05_v1",
+      "answer": -10
+    },
+    {
+      "id": "cf_math_a_identities_06_v1",
+      "answer": 2496
+    },
+    {
+      "id": "cf_math_a_identities_07_v1",
+      "answer": 69
+    },
+    {
+      "id": "cf_math_a_identities_08_v1",
+      "answer": 65
+    },
+    {
+      "id": "cf_math_a_identities_09_v1",
+      "answer": 58
+    },
+    {
+      "id": "cf_math_a_identities_10_v1",
+      "answer": 104
+    },
+    {
+      "id": "cf_math_a_common_factor_03_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_a_common_factor_04_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_a_common_factor_05_v1",
+      "answer": -2.0
+    },
+    {
+      "id": "cf_math_a_common_factor_06_v1",
+      "answer": 19200
+    },
+    {
+      "id": "cf_math_a_common_factor_07_v1",
+      "answer": 49
+    },
+    {
+      "id": "cf_math_a_common_factor_08_v1",
+      "answer": -3.0
+    },
+    {
+      "id": "cf_math_a_common_factor_09_v1",
+      "answer": 14
+    },
+    {
+      "id": "cf_math_a_common_factor_10_v1",
+      "answer": -1.3333333333333335
+    },
+    {
+      "id": "cf_math_a_factorization_grouping_03_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_a_factorization_grouping_04_v1",
+      "answer": -5
+    },
+    {
+      "id": "cf_math_a_factorization_grouping_05_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_a_factorization_grouping_06_v1",
+      "answer": 40
+    },
+    {
+      "id": "cf_math_a_factorization_grouping_07_v1",
+      "answer": 12
+    },
+    {
+      "id": "cf_math_a_factorization_grouping_08_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_a_factorization_grouping_09_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_a_factorization_grouping_10_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_a_factorization_identities_03_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_a_factorization_identities_04_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_a_factorization_identities_05_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_a_factorization_identities_06_v1",
+      "answer": 1200
+    },
+    {
+      "id": "cf_math_a_factorization_identities_07_v1",
+      "answer": 98
+    },
+    {
+      "id": "cf_math_a_factorization_identities_08_v1",
+      "answer": -2
+    },
+    {
+      "id": "cf_math_a_factorization_identities_09_v1",
+      "answer": -7
+    },
+    {
+      "id": "cf_math_a_factorization_identities_10_v1",
+      "answer": 0.5
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_03_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_04_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_05_v1",
+      "answer": 0.5
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_06_v1",
+      "answer": 0.3333333333333333
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_07_v1",
+      "answer": 1.5
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_08_v1",
+      "answer": 0.5
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_09_v1",
+      "answer": -1
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_10_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_a_fraction_power_03_v1",
+      "answer": 9.0
+    },
+    {
+      "id": "cf_math_a_fraction_power_04_v1",
+      "answer": 3.9999999999999996
+    },
+    {
+      "id": "cf_math_a_fraction_power_05_v1",
+      "answer": 0.25
+    },
+    {
+      "id": "cf_math_a_fraction_power_06_v1",
+      "answer": 4.999999999999999
+    },
+    {
+      "id": "cf_math_a_fraction_power_07_v1",
+      "answer": 35.99999999999999
+    },
+    {
+      "id": "cf_math_a_fraction_power_08_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_a_fraction_power_09_v1",
+      "answer": 3.9999999999999996
+    },
+    {
+      "id": "cf_math_a_fraction_power_10_v1",
+      "answer": 36.0
+    }
+  ]
+}

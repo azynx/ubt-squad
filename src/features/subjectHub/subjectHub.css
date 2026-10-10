@@ -2,6 +2,7 @@
 @import "../historySources/historyExperience.css";
 @import "../../components/landing/landing-fonts.css";
 @import "./geometry/geometry.css";
+@import "../mathVisuals/mathVisuals.css";
 
 /* Constellation Studio: isolated presentation tokens. */
 .sh-page {
@@ -1433,6 +1434,7 @@ body:has(.sh-page.is-focus) .squad-study-widget {
 .sh-math-build dl > div { padding: 16px; border-radius: 12px; background: #f5f1ff; }
 .sh-math-build dd { margin: 0 0 8px; font-size: 1.8rem; font-weight: 800; color: #554080; }
 .sh-math-build dt, .sh-math-build p { font-size: .78rem; line-height: 1.6; }
+.sh-math-build .sh-math-production-counts { margin-top: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sh-math-build p { margin: 18px 0 0; max-width: 860px; }
 .sh-math-topic-card { border-bottom: 1px solid #d5c9e9; }
 .sh-math-topic-toggle { width: 100%; text-align: left; }
@@ -1464,6 +1466,7 @@ body:has(.sh-page.is-focus) .squad-study-widget {
 @media (max-width: 767px) {
   .sh-math-build { padding: 18px; }
   .sh-math-build dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sh-math-build .sh-math-production-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sh-math-build dl > div { padding: 12px; }
   .sh-math-topic-skills { padding: 0 12px 12px; }
   .sh-math-topic-intro { display: block; }

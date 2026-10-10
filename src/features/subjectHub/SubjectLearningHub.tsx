@@ -512,7 +512,7 @@ export function SubjectLearningHub({
         </section>
       )}
       {!topic && model.subject.id === "math" && (
-        <MathCourseBuildStatus model={model} language={language} />
+        <MathCourseBuildStatus model={model} language={language} contentStatus={contentStatus} />
       )}
       <div className="sh-provider-status">
         {contentStatus === "ready" && publishedContentCount === 0 && (

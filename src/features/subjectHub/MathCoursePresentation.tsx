@@ -8,6 +8,7 @@ import {
 import type { HubTopic, SubjectHubModel } from "./model";
 import type { HubLanguage, LearningAction } from "./types";
 import { tr } from "./copy";
+import production from "../../curriculum/mathProductionStatus.json";
 
 type HubSkill = HubTopic["skills"][number];
 export type PublishedContentStatus = "loading" | "ready" | "error" | undefined;
@@ -159,9 +160,11 @@ export function MathSkillRow({
 export function MathCourseBuildStatus({
   model,
   language,
+  contentStatus,
 }: {
   model: SubjectHubModel;
   language: HubLanguage;
+  contentStatus?: PublishedContentStatus;
 }) {
   const skills = model.topics.flatMap(mathTopicSkills);
   return (
@@ -215,6 +218,49 @@ export function MathCourseBuildStatus({
               language,
               "жоспарланған KK материалы",
               "планируемых материалов KK",
+            )}
+          </dt>
+        </div>
+      </dl>
+      <dl className="sh-math-production-counts">
+        <div>
+          <dd>{production.generated}</dd>
+          <dt>
+            {tr(
+              language,
+              "жасалған KK units · жеке кезек",
+              "созданных KK units · приватная очередь",
+            )}
+          </dt>
+        </div>
+        <div>
+          <dd>{production.validated}</dd>
+          <dt>
+            {tr(
+              language,
+              "техникалық тексерілген · редактор мақұлдауы емес",
+              "технически проверено · не одобрение редактора",
+            )}
+          </dt>
+        </div>
+        <div>
+          <dd>{production.approved}</dd>
+          <dt>{tr(language, "Batch A мақұлданған", "одобрено в Batch A")}</dt>
+        </div>
+        <div>
+          <dd>
+            {contentStatus === "loading" || contentStatus === "error"
+              ? "—"
+              : skills.reduce(
+                  (count, s) => count + mathSkillCoverage(s).ready,
+                  0,
+                )}
+          </dd>
+          <dt>
+            {tr(
+              language,
+              "жүктелген жарияланған дағды материалы",
+              "загруженных опубликованных материалов навыков",
             )}
           </dt>
         </div>

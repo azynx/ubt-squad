@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, RotateCcw } from "lucide-react";
 import { ContentRenderer } from "./ContentRenderer";
 import { gradeSubmission, isAssessment } from "./contentValidation";
@@ -48,7 +48,9 @@ export function LearningSession({
       alive.current = false;
     };
   }, []);
-  useEffect(() => {
+  // Reset draft input before the next unit paints, so a fast first selection
+  // cannot be erased by a delayed passive effect from the unit transition.
+  useLayoutEffect(() => {
     start.current = performance.now();
     setSelected(submissions[unit?.id]?.selected ?? []);
     setAnswerText(submissions[unit?.id]?.selected[0] ?? "");
@@ -247,6 +249,11 @@ export function LearningSession({
               <FeedbackPanel
                 correct={gradeSubmission(unit, answer)}
                 feedback={unit.content.feedback}
+                mathReference={
+                  unit.subjectId === "math"
+                    ? unit.content.evidenceReference
+                    : undefined
+                }
                 language={language}
               />
             )}

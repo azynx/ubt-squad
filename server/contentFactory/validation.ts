@@ -175,6 +175,15 @@ function fingerprint(u: FactoryUnit, maskNumbers = false) {
   return digest(maskNumbers ? f.replace(/\d+(?:[.,]\d+)?/g, "#") : f);
 }
 /** Small arithmetic parser: bounded literals/operators/sqrt only, no dynamic evaluation. */
+/** Numeric choices may use an exact bounded integer fraction. No expression/code execution. */
+export function numericOptionValue(text: string): number {
+  text = text.replace(/−/g, "-");
+  if (text.length > 64) return NaN;
+  if (!text.includes("/")) return text.trim() ? Number(text) : NaN;
+  if (!/^-?\d{1,12}\/[1-9]\d{0,11}$/.test(text)) return NaN;
+  const [numerator, denominator] = text.split("/").map(Number);
+  return numerator / denominator;
+}
 export function numericAnswer(expression: string): number {
   if (typeof expression !== "string" || expression.length > 240)
     throw new Error("Invalid numeric fixture");
@@ -417,11 +426,30 @@ export function validateUnit(
           answers.some(
             (a) =>
               !a.trim() ||
-              !Number.isFinite(Number(a)) ||
-              Math.abs(Number(a) - n) > 1e-9,
+              !Number.isFinite(numericOptionValue(a)) ||
+              Math.abs(numericOptionValue(a) - n) > 1e-9,
           )
         )
           throw new Error("Numeric answer inconsistent");
+        if (u.contentType === "single_select") {
+          // Existing symbolic distractors (e.g. √65 or ±12) remain authored prose.
+          // Compare the numeric choices we can parse without interpreting arbitrary text.
+          const values = (u.payload.options ?? [])
+            .map((o) => numericOptionValue(o.text))
+            .filter(Number.isFinite);
+          if (
+            values.filter((value) => Math.abs(value - n) <= 1e-9).length !==
+              1 ||
+            values.some((value, i) =>
+              values
+                .slice(i + 1)
+                .some((other) => Math.abs(value - other) <= 1e-9),
+            )
+          )
+            throw new Error(
+              "Numeric options require exactly one distinct correct value",
+            );
+        }
         if (
           u.payload.evidenceReference !== u.answerModel.expression ||
           ![u.payload.body, u.payload.prompt, u.payload.feedback].some((s) =>
