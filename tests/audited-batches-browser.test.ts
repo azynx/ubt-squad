@@ -30,8 +30,12 @@ assert.ok(!javascript.includes("cf_math_a_principal_square_root_01_v1"),"audit r
 let units = structuredClone(BATCH_CATALOG.flatMap(b=>b.seeds));
 const original = structuredClone(units);
 let mutateCalls = 0;
+let failPublication = false;
 const store:FactoryStore={read:async()=>structuredClone(units),mutate:async fn=>{
-  const updates=fn(structuredClone(units));assert.ok(updates.length<=80);mutateCalls++;units=mergeUnits(units,updates);return updates;
+  const updates=fn(structuredClone(units));assert.ok(updates.length<=80);
+  if(failPublication && updates.some(u=>u.status==="published") && units.some(u=>u.status==="published"))
+    throw new Error("Isolated simulated storage interruption");
+  mutateCalls++;units=mergeUnits(units,updates);return updates;
 }};
 const app=express();
 app.use("/api",createRequireFirebaseAuth(async token=>({uid:token,email:token==="founder"?FOUNDER_EMAIL:"student@example.test",email_verified:true} as any)));
@@ -72,6 +76,45 @@ try{
   assert.ok(mutateCalls>1);
   assert.deepEqual(units.filter(u=>other.manifest.requiredUnitIds.includes(u.id)),other.seeds);
   await dialog.getByRole("button",{name:"Close report"}).click();
+  // Individual publication remains gated before any request is sent.
+  const status=page.locator(".cf-layout aside select");await status.selectOption("approved");
+  await page.locator(".cf-layout aside button").first().click();
+  const individual=page.getByRole("button",{name:"Publish reviewed version",exact:true});
+  assert.equal(await individual.isDisabled(),true);
+  await page.getByLabel("Editorial reasoning",{exact:false}).fill("Founder reviewed this unit before publication");
+  assert.equal(await individual.isDisabled(),true,"unacknowledged warnings block publication");
+  const unitChecks=page.locator(".cf-layout .cf-check input");
+  for(let i=0;i<await unitChecks.count();i++)await unitChecks.nth(i).check();
+  assert.equal(await individual.isEnabled(),true);
+  assert.ok(units.every(u=>u.status!=="published"),"UI gating test did not publish individually");
+  await page.locator(`[data-batch-key="${target.manifest.key}"]`).getByRole("button",{name:"Publish approved batch",exact:true}).click();
+  await dialog.waitFor();
+  assert.ok((await dialog.innerText()).includes(`${target.seeds.length} approved units will become visible to students.`));
+  const confirm=dialog.getByRole("button",{name:"Confirm publication",exact:true});
+  assert.equal(await confirm.isDisabled(),true);
+  await dialog.screenshot({path:resolve(output,"publication-confirmation.png")});
+  await dialog.getByRole("textbox").fill("Founder explicitly confirms publication in the isolated browser fixture");
+  assert.equal(await confirm.isDisabled(),true);
+  for(let i=0;i<await checks.count();i++)await checks.nth(i).check();
+  failPublication=true;await confirm.click();
+  await page.waitForFunction((total:number)=>document.querySelector('dialog [role="status"]')?.textContent?.includes(`80 / ${total} published;`),target.seeds.length);
+  assert.equal(units.filter(u=>u.status==="published").length,80);
+  assert.equal(await confirm.isDisabled(),true,"failed chunk stops automatic/repeated confirmation until report is reopened");
+  await dialog.screenshot({path:resolve(output,"publication-partial-failure.png")});
+  await dialog.getByRole("button",{name:"Close report"}).click();
+  const targetCard=page.locator(`[data-batch-key="${target.manifest.key}"]`);
+  assert.ok((await targetCard.innerText()).includes(`80 / ${target.seeds.length} published`));
+  failPublication=false;
+  await targetCard.getByRole("button",{name:"Continue publication",exact:true}).click();
+  await dialog.waitFor();assert.equal(await confirm.isDisabled(),true,"resumption needs fresh explicit confirmation");
+  await dialog.getByRole("textbox").fill("Founder explicitly confirms continuing partially completed publication");
+  for(let i=0;i<await checks.count();i++)await checks.nth(i).check();
+  await confirm.click();
+  await page.waitForFunction((total:number)=>document.querySelector('dialog [role="status"]')?.textContent?.startsWith(`${total} / ${total} published`),target.seeds.length);
+  assert.equal(units.filter(u=>u.status==="published").length,target.seeds.length);
+  assert.deepEqual(units.filter(u=>other.manifest.requiredUnitIds.includes(u.id)),other.seeds);
+  await dialog.getByRole("button",{name:"Close report"}).click();
+  assert.ok((await targetCard.innerText()).includes("Published ✓"));
   await page.setViewportSize({width:390,height:844});
   try { await page.waitForFunction(()=>innerWidth===390 && document.documentElement.scrollWidth<=innerWidth+1); }
   catch(error){console.log("Overflow",await page.evaluate(()=>Array.from(document.querySelectorAll('*')).filter(e=>e.scrollWidth>e.clientWidth+2).slice(0,18).map(e=>({tag:e.tagName,cls:e.className,scroll:e.scrollWidth,client:e.clientWidth,overflow:getComputedStyle(e).overflowX}))));await page.screenshot({path:resolve(output,"overflow.png")});throw error;}
@@ -89,9 +132,10 @@ try{
   assert.equal((await page.request.get(origin+`/api/content-factory/batches/${other.manifest.key}/report`,{headers})).status(),403);
   for(const subjectId of new Set(BATCH_CATALOG.map(b=>b.manifest.subjectId))){
     const response=await page.request.get(origin+`/api/learning-content?subjectId=${subjectId}&language=kk`,{headers});
-    assert.deepEqual((await response.json()).units,[]);
+    const visible=(await response.json()).units;
+    assert.equal(visible.length,subjectId===target.manifest.subjectId?target.seeds.length:0);
   }
   assert.deepEqual(errors,[]);
   assert.ok(BATCH_CATALOG.flatMap(b=>b.seeds).every(u=>u.status==="needs_review"),"repository records unchanged");
-  console.log("PASS generic batch UI: all manifests, server counts, founder confirmation, multi-chunk approval, other-subject preservation, no publication, private report, account-switch cleanup, desktop/mobile.");
+  console.log("PASS generic batch UI: individual publication gates, separate batch confirmation, bounded approval/publication, truthful partial failure/resumption, student visibility, other-subject preservation, private reports, account-switch cleanup, desktop/mobile.");
 }finally{await browser.close();await new Promise<void>(r=>server.close(()=>r()));}

@@ -27,7 +27,7 @@ import { hubUnit, contentDigest } from "./validation";
 import { historyReviewReceipt } from "./historyReview";
 import { serverDb } from "../firebaseServer";
 import { BATCH_CATALOG } from "./batchCatalog.generated";
-import { batchReport, approveBatchChunk } from "./batches";
+import { batchReport, approveBatchChunk, publishBatchChunk } from "./batches";
 import type { BatchCatalogEntry } from "./batchTypes";
 
 export function registerContentFactory(
@@ -132,6 +132,23 @@ export function registerContentFactory(
     });
     res.set("Cache-Control", "no-store").json({ approvedThisRequest: updates.length,
       hasMore: !!nextReport?.needsReview, report: nextReport, publishedThisRequest: 0 });
+  }));
+  app.post(`${root}/batches/:key/publish`, createUserRateLimit(30), wrap(async (req,res) => {
+    const batch = findBatch(req.params.key as string);
+    if (!req.body || Object.keys(req.body).some(k => !["reviewToken", "note", "acknowledgedWarnings"].includes(k)))
+      throw new FactoryError("Invalid audited batch publication command");
+    let nextReport: ReturnType<typeof batchReport> | undefined;
+    const updates = await store.mutate(all => {
+      const changed = publishBatchChunk(batch, all, req.body, req.firebaseUser!.uid, now());
+      const byId = new Map(changed.map(u => [u.id,u]));
+      nextReport = batchReport(batch, all.map(u => byId.get(u.id) ?? u), now());
+      return changed;
+    });
+    const required = new Set(batch.manifest.requiredUnitIds);
+    res.set("Cache-Control", "no-store").json({
+      publishedThisRequest: updates.filter(u => required.has(u.id) && u.status === "published").length,
+      hasMore: !!nextReport?.approved, report:nextReport,
+    });
   }));
   app.get(`${root}/history-batch-a/preview`, wrap(async (_req,res)=>{
     const all = await store.read();

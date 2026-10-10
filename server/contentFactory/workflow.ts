@@ -184,7 +184,7 @@ export function transition(
     const approval = [...old.reviewMetadata]
       .reverse()
       .find((r) => r.operation === "approve");
-    if (!approval || approval.contentDigest !== contentDigest(old))
+    if (!approval || approval.actorKind !== "founder" || !approval.actorId || approval.contentDigest !== contentDigest(old))
       throw new Error("Approval does not match current content");
     next.status = "published";
     for (const previous of all.filter(
