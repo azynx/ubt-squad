@@ -18,7 +18,8 @@ import {
   ShieldCheck,
   Check,
   UploadCloud,
-  FileCheck
+  FileCheck,
+  CheckSquare
 } from 'lucide-react';
 import {
   getTopicStatsSummary,
@@ -26,6 +27,9 @@ import {
   saveQuestionToBank,
   deleteQuestionFromBank,
   approveQuestionInBank,
+  bulkApproveQuestions,
+  isMathQuestionValidated,
+  findDuplicateInList,
   syncStarterQuestionsToFirestore,
   TopicStatItem
 } from '../../services/questionBankService';
@@ -148,6 +152,16 @@ export const AdminQuestionManager: React.FC<AdminQuestionManagerProps> = ({
     setIsAiModalOpen(true);
   };
 
+  // Bulk selection state
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [isBulkApproving, setIsBulkApproving] = useState(false);
+  const [bulkFeedback, setBulkFeedback] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSelectedIds(new Set());
+    setBulkFeedback(null);
+  }, [activeSubject, selectedTopicId, filterStatus]);
+
   // Filter displayed questions
   const filteredQuestions = displayedQuestions.filter((q) => {
     const matchesTopic = selectedTopicId === 'all' || q.topicId === selectedTopicId;
@@ -160,14 +174,87 @@ export const AdminQuestionManager: React.FC<AdminQuestionManagerProps> = ({
     return matchesTopic && matchesStatus && matchesSearch;
   });
 
+  const visibleNeedsReview = filteredQuestions.filter((q) => q.status === 'needs_review');
+  const currentTopicNeedsReview = displayedQuestions.filter(
+    (q) => (selectedTopicId === 'all' || q.topicId === selectedTopicId) && q.status === 'needs_review'
+  );
+
+  const toggleSelect = (id: string) => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const handleSelectVisible = () => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      visibleNeedsReview.forEach((q) => next.add(q.id));
+      return next;
+    });
+  };
+
+  const handleSelectCurrentTopic = () => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      currentTopicNeedsReview.forEach((q) => next.add(q.id));
+      return next;
+    });
+  };
+
+  const handleClearSelection = () => {
+    setSelectedIds(new Set());
+  };
+
+  const handleBulkApprove = async () => {
+    if (selectedIds.size === 0) return;
+    const count = selectedIds.size;
+    const confirmed = window.confirm(`${count} сұрақ жарияланады. Жалғастыру керек пе?`);
+    if (!confirmed) return;
+
+    setIsBulkApproving(true);
+    setBulkFeedback(null);
+    try {
+      const res = await bulkApproveQuestions(Array.from(selectedIds), currentUser?.email);
+      if (res.success) {
+        setSelectedIds(new Set());
+        if (triggerCelebration) triggerCelebration();
+        const msg = `${res.count} сұрақ сәтті жарияланды`;
+        setBulkFeedback(msg);
+        if (addXpNotification) addXpNotification(res.count * 5, msg);
+        await loadData();
+      } else {
+        alert(`Қате орын алды: ${res.error || 'Бекіту сәтсіз'}`);
+      }
+    } catch (err) {
+      alert(`Қате: ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      setIsBulkApproving(false);
+    }
+  };
+
   const handleDelete = async (id: string) => {
     if (!window.confirm('Бұл сұрақты қордан жоюға сенімдісіз бе?')) return;
     if (!(await deleteQuestionFromBank(id))) { alert('Сұрақ өшірілмеді'); return; }
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      next.delete(id);
+      return next;
+    });
     loadData();
   };
 
   const handleApprove = async (id: string) => {
     if (!(await approveQuestionInBank(id, currentUser?.email))) { alert('Сұрақ жарияланбады'); return; }
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      next.delete(id);
+      return next;
+    });
+    if (triggerCelebration) triggerCelebration();
+    if (addXpNotification) addXpNotification(10, '1 сұрақ сәтті жарияланды');
     loadData();
   };
 
@@ -443,6 +530,93 @@ export const AdminQuestionManager: React.FC<AdminQuestionManagerProps> = ({
           </div>
         </div>
 
+        {/* Bulk Moderation Toolbar */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-2xl bg-slate-950/90 border border-slate-800 shrink-0 my-1">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="font-bold text-amber-300 text-xs flex items-center gap-1.5 mr-1">
+              <CheckSquare className="w-4 h-4 text-amber-400" />
+              <span>Топтық модерация:</span>
+            </span>
+
+            <button
+              type="button"
+              onClick={handleSelectVisible}
+              disabled={visibleNeedsReview.length === 0}
+              className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 border border-slate-700 font-medium text-xs transition-colors cursor-pointer"
+              title="Ағымдағы сүзгіде көрініп тұрған тексерілмеген сұрақтарды таңдау"
+            >
+              Көрінетіндерді таңдау ({visibleNeedsReview.length})
+            </button>
+
+            <button
+              type="button"
+              onClick={handleSelectCurrentTopic}
+              disabled={currentTopicNeedsReview.length === 0}
+              className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 border border-slate-700 font-medium text-xs transition-colors cursor-pointer"
+              title="Осы тақырыптың тексеруді күткен барлық сұрақтарын таңдау"
+            >
+              Тақырыпты таңдау ({currentTopicNeedsReview.length})
+            </button>
+
+            {selectedIds.size > 0 && (
+              <button
+                type="button"
+                onClick={handleClearSelection}
+                className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white font-medium text-xs transition-colors cursor-pointer"
+              >
+                Тазарту
+              </button>
+            )}
+
+            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700/60">
+              Таңдалды: <strong className="text-amber-400 font-bold">{selectedIds.size}</strong>
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {selectedIds.size > 0 && (
+              <button
+                type="button"
+                onClick={handleClearSelection}
+                className="px-2.5 py-1.5 rounded-xl text-xs text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+                title="Таңдауды алып тастау және тексеруде қалдыру"
+              >
+                needs_review қалдыру
+              </button>
+            )}
+
+            <button
+              type="button"
+              disabled={selectedIds.size === 0 || isBulkApproving}
+              onClick={handleBulkApprove}
+              className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 disabled:opacity-40 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-md shadow-emerald-500/20 transition-all cursor-pointer"
+            >
+              <Check className="w-4 h-4 stroke-[3]" />
+              <span>
+                {isBulkApproving
+                  ? 'Жариялануда...'
+                  : `✓ Таңдалған ${selectedIds.size} сұрақты бекіту`}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {bulkFeedback && (
+          <div className="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs flex items-center justify-between shrink-0 my-1 animate-in fade-in duration-150">
+            <span className="flex items-center gap-1.5 font-bold">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <span>{bulkFeedback}</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setBulkFeedback(null)}
+              className="text-slate-400 hover:text-white cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+
         {/* Questions Table / List */}
         <div className="flex-1 min-h-[320px] sm:min-h-[380px] min-h-0 overflow-y-auto pr-1 space-y-2.5 mt-2">
           {filteredQuestions.length === 0 ? (
@@ -454,9 +628,29 @@ export const AdminQuestionManager: React.FC<AdminQuestionManagerProps> = ({
             filteredQuestions.map((q) => (
               <div
                 key={q.id}
-                className="p-3.5 sm:p-4 rounded-2xl bg-slate-950/70 border border-slate-800/80 hover:border-slate-700 transition-all space-y-3"
+                className={`p-3.5 sm:p-4 rounded-2xl border transition-all space-y-3 ${
+                  selectedIds.has(q.id)
+                    ? 'bg-amber-500/10 border-amber-500/60 shadow-lg shadow-amber-500/5'
+                    : 'bg-slate-950/70 border-slate-800/80 hover:border-slate-700'
+                }`}
               >
                 <div className="flex items-start justify-between gap-3">
+                  {/* Selection Checkbox */}
+                  {q.status === 'needs_review' ? (
+                    <label className="flex items-center cursor-pointer shrink-0 mt-1 select-none" title="Топтық бекітуге таңдау">
+                      <input
+                        type="checkbox"
+                        checked={selectedIds.has(q.id)}
+                        onChange={() => toggleSelect(q.id)}
+                        className="w-4 h-4 rounded border-slate-700 bg-slate-900 text-amber-500 focus:ring-amber-500 focus:ring-offset-slate-950 cursor-pointer"
+                      />
+                    </label>
+                  ) : (
+                    <div className="w-4 h-4 shrink-0 mt-1 flex items-center justify-center text-emerald-400" title="Жарияланған">
+                      <Check className="w-3.5 h-3.5" />
+                    </div>
+                  )}
+
                   <div className="space-y-1.5 flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
                       <span className="px-2 py-0.5 rounded bg-slate-800 font-bold text-amber-400">
@@ -474,8 +668,32 @@ export const AdminQuestionManager: React.FC<AdminQuestionManagerProps> = ({
                           ✓ Жарияланған
                         </span>
                       )}
-                      {q.sourceType === 'ai_generated' && (
-                        <span className="text-slate-500">AI арқылы жасалды</span>
+                      <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-semibold">
+                        {q.sourceType === 'ai_generated'
+                          ? '🤖 AI жасаған'
+                          : (q.sourceType as string) === 'official_sample'
+                          ? '🏛️ Ресми ҰБТ'
+                          : (q.sourceType as string) === 'uploaded_material'
+                          ? '📄 Жүктелген'
+                          : '✍️ Қолмен'}
+                      </span>
+                      {isMathQuestionValidated(q) && (
+                        <span
+                          className="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 font-bold border border-sky-500/30 flex items-center gap-1"
+                          title="Математикалық есептеу мен жауаптары расталған"
+                        >
+                          <Check className="w-3 h-3 text-sky-400 stroke-[3]" />
+                          <span>Математика тексерілген</span>
+                        </span>
+                      )}
+                      {findDuplicateInList(q, displayedQuestions) && (
+                        <span
+                          className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold border border-rose-500/40 flex items-center gap-1"
+                          title="Базада осыған ұқсас сұрақ анықталды"
+                        >
+                          <AlertTriangle className="w-3 h-3 text-rose-400" />
+                          <span>Қайталану қаупі бар</span>
+                        </span>
                       )}
                     </div>
                     <h4 className="text-xs sm:text-sm font-bold text-white leading-relaxed break-words">

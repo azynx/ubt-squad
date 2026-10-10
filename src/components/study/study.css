@@ -260,6 +260,30 @@
   font-weight: 600;
 }
 
+.study-hud-reward-btn {
+  margin-left: 6px;
+  padding: 2px 10px !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  min-height: 22px !important;
+  background: linear-gradient(135deg, #ffd978 0%, #f5c451 100%) !important;
+  color: #0b1220 !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 2px 8px rgba(245, 196, 81, 0.35) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.study-hud-reward-btn:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #ffe399 0%, #f7cb64 100%) !important;
+  box-shadow: 0 4px 14px rgba(245, 196, 81, 0.5) !important;
+}
+
 .study-hero-greeting {
   font-size: 15px;
   font-weight: 700;
@@ -284,6 +308,10 @@
 /* 2. SECTION HEADERS */
 .study-section-header {
   margin: 36px 0 20px;
+}
+
+.study-home > .study-section-header:first-child {
+  margin-top: 20px;
 }
 
 .study-section-header-features {

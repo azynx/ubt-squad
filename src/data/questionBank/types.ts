@@ -20,6 +20,10 @@ export interface QuestionBankItem {
   tags?: string[];
   normalizedQuestionText?: string;
   verifiedBy?: string;
+  authorId?: string;
+  creatorName?: string;
+  diagram?: any;
+  xpReward?: number;
 }
 
 /**

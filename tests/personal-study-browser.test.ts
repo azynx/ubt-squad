@@ -140,10 +140,8 @@ if (process.env.STUDY_PREVIEW === "1") {
       assert.deepEqual(subjects.slice(0, 2), suffix.includes('configured') ? ['biology', 'chemistry'] : ['history', 'math_literacy']);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       if (!suffix.includes('&evidence=1')) assert.equal(await page.getByText('0%', {exact:true}).count(), 0);
-      const hasProfile = suffix.includes('configured');
-      const adapted = hasProfile && suffix.includes('&evidence=1');
-      assert.equal(await page.getByRole('heading', {name:'Деректерге негізделген жоспар',exact:true}).count(), adapted ? 1 : 0);
-      assert.equal(await page.getByRole('heading', {name:'Бастапқы жоспар',exact:true}).count(), hasProfile && !adapted ? 1 : 0);
+      // Redundant study-time cards block removed from main dashboard
+      assert.equal(await page.locator('[aria-labelledby="study-today"]').count(), 0);
       if (!hasProfile) {
         await page.getByRole('button', {name:'2 минутта баптау →',exact:true}).click();
         await page.locator('dialog[open]').waitFor();
@@ -221,7 +219,7 @@ if (process.env.STUDY_PREVIEW === "1") {
     assert.deepEqual(saved.profileSubjectIds, ["math", "cs"]);
     assert.deepEqual(saved.selfAssessedLevels, {});
     assert.equal(await page.locator(".study-invitation").count(), 0);
-    assert.equal(await page.getByRole('heading',{name:/Бастапқы жоспар|Начальный план/}).count(),1);
+    assert.equal(await page.locator('[aria-labelledby="study-today"]').count(), 0);
     assert.deepEqual(await page.locator('.study-home-subjects [data-subject]').evaluateAll((nodes: HTMLElement[])=>nodes.slice(0,2).map(n=>n.getAttribute('data-subject'))),['math','cs']);
     assert.deepEqual(await page.evaluate(()=>(window as any).studyApp.currentUser.selectedSubjects),[]);
     assert.equal(await page.evaluate(()=>(window as any).studyApp.currentUser.createdAt),'2020-01-01');

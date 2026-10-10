@@ -268,32 +268,36 @@ export async function saveQuestionToBank(
     };
   }
 
+  // Look up existing question if editing/updating
+  const existingInMemory = memoryQuestionBank.find((q) => q.id === id) || ALL_COMBINED_STARTER_QUESTIONS.find((q) => q.id === id);
+
   const fullItem: QuestionBankItem = {
     id,
-    subjectId: item.subjectId as 'history' | 'math_literacy',
-    sectionId: item.sectionId || 'general',
-    topicId: item.topicId || 'general',
-    topicName: item.topicName || item.topicId || 'Жалпы тақырып',
+    subjectId: (item.subjectId || existingInMemory?.subjectId) as 'history' | 'math_literacy',
+    sectionId: item.sectionId || existingInMemory?.sectionId || 'general',
+    topicId: item.topicId || existingInMemory?.topicId || 'general',
+    topicName: item.topicName || item.topicId || existingInMemory?.topicName || 'Жалпы тақырып',
     questionText: item.questionText!.trim(),
-    options: item.options!,
-    correctAnswer: item.correctAnswer as 'A' | 'B' | 'C' | 'D',
-    explanation: item.explanation!.trim(),
-    difficulty: item.difficulty || 'medium',
-    sourceType: item.sourceType || 'manual',
-    status: item.status || 'published',
-    ...(item.visibility ? { visibility: item.visibility } : !item.id ? { visibility: 'public' as const } : {}),
-    createdAt: item.createdAt || new Date().toISOString(),
+    options: item.options || existingInMemory?.options!,
+    correctAnswer: (item.correctAnswer || existingInMemory?.correctAnswer) as 'A' | 'B' | 'C' | 'D',
+    explanation: (item.explanation || existingInMemory?.explanation || '').trim(),
+    difficulty: item.difficulty || existingInMemory?.difficulty || 'medium',
+    sourceType: item.sourceType || existingInMemory?.sourceType || 'manual',
+    status: item.status || existingInMemory?.status || 'published',
+    visibility: item.visibility || existingInMemory?.visibility || 'public',
+    createdAt: item.createdAt || existingInMemory?.createdAt || new Date().toISOString(),
     updatedAt: new Date().toISOString(),
-    usageCount: item.usageCount || 0,
+    usageCount: item.usageCount ?? existingInMemory?.usageCount ?? 0,
     normalizedQuestionText: normalized,
-    verifiedBy: userEmail || item.verifiedBy
+    verifiedBy: userEmail || item.verifiedBy || existingInMemory?.verifiedBy,
+    ...(existingInMemory?.tags || item.tags ? { tags: item.tags || existingInMemory?.tags } : {}),
+    ...(existingInMemory?.diagram || item.diagram ? { diagram: item.diagram || existingInMemory?.diagram } : {}),
+    ...(existingInMemory?.authorId || item.authorId ? { authorId: item.authorId || existingInMemory?.authorId } : {}),
+    ...(existingInMemory?.creatorName || item.creatorName ? { creatorName: item.creatorName || existingInMemory?.creatorName } : {}),
+    ...(existingInMemory?.xpReward || item.xpReward ? { xpReward: item.xpReward || existingInMemory?.xpReward } : {})
   };
 
   try {
-    if (!item.visibility) {
-      const existing = await getDoc(doc(db, 'questionBank', id));
-      if (!existing.exists()) fullItem.visibility = 'public';
-    }
     await setDoc(doc(db, 'questionBank', id), removeUndefined(fullItem), { merge: true });
   } catch (err) {
     return { success: false, error: err instanceof Error ? err.message : String(err) };
@@ -311,7 +315,7 @@ export async function saveQuestionToBank(
 }
 
 /**
- * Deletes a question from the question bank
+ * Deletes a question from the question bank (Firestore & Memory)
  */
 export async function deleteQuestionFromBank(id: string): Promise<boolean> {
   try {
@@ -326,28 +330,169 @@ export async function deleteQuestionFromBank(id: string): Promise<boolean> {
 }
 
 /**
- * Approves a question from needs_review to published
+ * Approves a question from needs_review to published.
+ * Safely supports both existing Firestore questions and local starter/canonical questions not yet persisted.
+ * Preserves all complete question fields and writes with setDoc(..., { merge: true }).
  */
 export async function approveQuestionInBank(id: string, userEmail?: string): Promise<boolean> {
+  const existing = memoryQuestionBank.find((q) => q.id === id) || ALL_COMBINED_STARTER_QUESTIONS.find((q) => q.id === id);
+  if (!existing) {
+    console.error('approveQuestionInBank: Question not found in memory bank:', id);
+    return false;
+  }
+
+  const now = new Date().toISOString();
+  const updatedItem: QuestionBankItem = {
+    id: existing.id,
+    subjectId: existing.subjectId,
+    sectionId: existing.sectionId || 'general',
+    topicId: existing.topicId || 'general',
+    topicName: existing.topicName || 'Жалпы тақырып',
+    questionText: existing.questionText.trim(),
+    options: existing.options,
+    correctAnswer: existing.correctAnswer,
+    explanation: existing.explanation.trim(),
+    difficulty: existing.difficulty || 'medium',
+    sourceType: existing.sourceType || 'manual',
+    status: 'published',
+    visibility: 'public',
+    createdAt: existing.createdAt || now,
+    updatedAt: now,
+    usageCount: existing.usageCount || 0,
+    normalizedQuestionText: existing.normalizedQuestionText || normalizeQuestionText(existing.questionText),
+    verifiedBy: userEmail || 'admin',
+    ...(existing.tags ? { tags: existing.tags } : {}),
+    ...(existing.diagram ? { diagram: existing.diagram } : {}),
+    ...(existing.authorId ? { authorId: existing.authorId } : {}),
+    ...(existing.creatorName ? { creatorName: existing.creatorName } : {}),
+    ...(existing.xpReward ? { xpReward: existing.xpReward } : {})
+  };
+
   try {
-    await updateDoc(doc(db, 'questionBank', id), removeUndefined({
-      status: 'published',
-      verifiedBy: userEmail || 'admin',
-      updatedAt: new Date().toISOString()
-    }));
+    // Persist with setDoc and merge: true so it creates missing docs and updates existing ones
+    await setDoc(doc(db, 'questionBank', id), removeUndefined(updatedItem), { merge: true });
   } catch (err) {
     console.error('Firestore approveQuestionInBank failed:', err);
     return false;
   }
 
-  const item = memoryQuestionBank.find((q) => q.id === id);
-  if (item) {
-    item.status = 'published';
-    item.verifiedBy = userEmail || 'admin';
-    item.updatedAt = new Date().toISOString();
+  const idx = memoryQuestionBank.findIndex((q) => q.id === id);
+  if (idx >= 0) {
+    memoryQuestionBank[idx] = updatedItem;
+  } else {
+    memoryQuestionBank.push(updatedItem);
   }
 
   return true;
+}
+
+/**
+ * Safely approves multiple questions in bulk.
+ * Respects Firestore batch limits (chunks up to 100).
+ * Writes complete question documents for both synced and unsynced local questions.
+ */
+export async function bulkApproveQuestions(
+  ids: string[],
+  userEmail?: string
+): Promise<{ success: boolean; count: number; error?: string }> {
+  if (!ids || ids.length === 0) return { success: true, count: 0 };
+  const uniqueIds = Array.from(new Set(ids));
+  const now = new Date().toISOString();
+  const admin = userEmail || 'admin';
+  const toApprove: QuestionBankItem[] = [];
+
+  for (const id of uniqueIds) {
+    const existing = memoryQuestionBank.find((q) => q.id === id) || ALL_COMBINED_STARTER_QUESTIONS.find((q) => q.id === id);
+    if (!existing) continue;
+
+    const fullItem: QuestionBankItem = {
+      id: existing.id,
+      subjectId: existing.subjectId,
+      sectionId: existing.sectionId || 'general',
+      topicId: existing.topicId || 'general',
+      topicName: existing.topicName || 'Жалпы тақырып',
+      questionText: existing.questionText.trim(),
+      options: existing.options,
+      correctAnswer: existing.correctAnswer,
+      explanation: existing.explanation.trim(),
+      difficulty: existing.difficulty || 'medium',
+      sourceType: existing.sourceType || 'manual',
+      status: 'published',
+      visibility: 'public',
+      createdAt: existing.createdAt || now,
+      updatedAt: now,
+      usageCount: existing.usageCount || 0,
+      normalizedQuestionText: existing.normalizedQuestionText || normalizeQuestionText(existing.questionText),
+      verifiedBy: admin,
+      ...(existing.tags ? { tags: existing.tags } : {}),
+      ...(existing.diagram ? { diagram: existing.diagram } : {}),
+      ...(existing.authorId ? { authorId: existing.authorId } : {}),
+      ...(existing.creatorName ? { creatorName: existing.creatorName } : {}),
+      ...(existing.xpReward ? { xpReward: existing.xpReward } : {})
+    };
+    toApprove.push(fullItem);
+  }
+
+  if (toApprove.length === 0) {
+    return { success: true, count: 0 };
+  }
+
+  // Chunk into safe batches of 100 to stay well within the 500 Firestore limit
+  const chunkSize = 100;
+  try {
+    for (let i = 0; i < toApprove.length; i += chunkSize) {
+      const chunk = toApprove.slice(i, i + chunkSize);
+      const batch = writeBatch(db);
+      for (const item of chunk) {
+        const ref = doc(db, 'questionBank', item.id);
+        batch.set(ref, removeUndefined(item), { merge: true });
+      }
+      await batch.commit();
+    }
+  } catch (err) {
+    console.error('Firestore bulkApproveQuestions failed:', err);
+    return { success: false, count: 0, error: err instanceof Error ? err.message : String(err) };
+  }
+
+  // Update in-memory cache
+  for (const item of toApprove) {
+    const idx = memoryQuestionBank.findIndex((q) => q.id === item.id);
+    if (idx >= 0) {
+      memoryQuestionBank[idx] = item;
+    } else {
+      memoryQuestionBank.push(item);
+    }
+  }
+
+  return { success: true, count: toApprove.length };
+}
+
+/**
+ * Checks if a question has verified math validity (options parsed, answer valid, explanation present)
+ */
+export function isMathQuestionValidated(q: QuestionBankItem): boolean {
+  if (q.subjectId !== 'math_literacy') return false;
+  if (!q.options || q.options.length !== 4) return false;
+  if (!['A', 'B', 'C', 'D'].includes(q.correctAnswer)) return false;
+  const correctOpt = q.options.find((o) => o.id === q.correctAnswer);
+  if (!correctOpt || !correctOpt.text.trim()) return false;
+  return !!q.explanation && q.explanation.length > 5;
+}
+
+/**
+ * Detects if a question appears to have a potential duplicate in a list of questions
+ */
+export function findDuplicateInList(
+  q: QuestionBankItem,
+  list: QuestionBankItem[]
+): QuestionBankItem | undefined {
+  const norm = q.normalizedQuestionText || normalizeQuestionText(q.questionText);
+  if (!norm || norm.length < 10) return undefined;
+  return list.find(
+    (other) =>
+      other.id !== q.id &&
+      (other.normalizedQuestionText || normalizeQuestionText(other.questionText)) === norm
+  );
 }
 
 /**

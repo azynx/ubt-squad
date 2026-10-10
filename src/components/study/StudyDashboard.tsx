@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useApp } from "../../context/AppContext";
 import { studySubject } from "../../data/study/subjectCatalog";
-import { buildStudyWeek, relevantMockScores } from "../../services/studyPlanEngine";
+import { relevantMockScores } from "../../services/studyPlanEngine";
 import { DashboardHome } from './DashboardHome';
-import { QuizModal } from "../QuizModal";
-import { Flame, Zap, Target, Sparkles, Clock, CheckCircle2 } from "lucide-react";
+import { Flame, Zap, Target } from "lucide-react";
 import "./study.css";
 
 export function StudyDashboard({
@@ -18,12 +17,6 @@ export function StudyDashboard({
     profile?.language ||
       (localStorage.getItem("ubt_landing_language") === "ru" ? "ru" : "kk"),
   );
-  const [practice, setPractice] = useState<string | null>(null),
-    [timer, setTimer] = useState<string | null>(null);
-  useEffect(() => {
-    setPractice(null);
-    setTimer(null);
-  }, [app.firebaseUser?.uid]);
   useEffect(() => {
     if (profile) setLanguage(profile.language);
   }, [profile?.language]);
@@ -44,26 +37,6 @@ export function StudyDashboard({
     app.studySnapshot.mockScores,
     app.studyAnalytics.map((s) => s.subjectId),
   )[0] : undefined;
-  // A verified profile is enough for an initial plan, even if evidence is unavailable.
-  const week = profile ? (evidenceReady ? app.studyWeek : buildStudyWeek(profile, [])) : [];
-  const today = week[0];
-  const subjectQuestions = practice
-    ? app.questions.filter(
-        (q) =>
-          q.subjectId === (practice === "math_literacy" ? "math" : practice) ||
-          q.subjectId === practice,
-      )
-    : [];
-  const practiceTask = today?.tasks.find((task) => task.subjectId === practice);
-  const topicQuestions = practiceTask?.topicId
-    ? subjectQuestions.filter(
-        (q) =>
-          q.topic === practiceTask.topicId ||
-          q.topic === practiceTask.topicName ||
-          q.sourceTopic === practiceTask.topicId,
-      )
-    : [];
-  const questions = topicQuestions.length ? topicQuestions : subjectQuestions;
   return (
     <main className="study-ui study-page">
       <section className="study-hero">
@@ -113,6 +86,14 @@ export function StudyDashboard({
                 ? t("Күн мақсаты орындалды ✓", "Цель дня выполнена ✓")
                 : t("Күн мақсаты: 1 жаттығу", "Цель дня: 1 занятие")}
             </span>
+            {evidenceReady && app.dailyMission?.completed && (
+              <button
+                className="study-hud-reward-btn"
+                onClick={() => void app.completeDailyMission()}
+              >
+                {t("Сыйлықты алу 🎁", "Забрать 🎁")}
+              </button>
+            )}
           </div>
         </div>
 
@@ -163,107 +144,6 @@ export function StudyDashboard({
             "Показатели основаны только на загруженных ответах. Полная история недоступна: тренд не показывается.",
           )}
         </p>
-      )}
-      {!analyticsOnly && profile && (
-        <section aria-labelledby="study-today">
-          <div className="study-row">
-            <h2 id="study-today">
-              {today?.kind === "adapted"
-                ? t("Деректерге негізделген жоспар", "План на основе данных")
-                : t("Бастапқы жоспар", "Начальный план")}
-            </h2>
-            <span>
-              {today?.totalMinutes || 0} {t("минут", "минут")}
-            </span>
-          </div>
-          <p className="study-muted">
-            {today?.isStudyDay
-              ? today?.kind === 'adapted' ? t('Жоспар нақты жауаптарың мен қателеріңе негізделген. Оқу уақыты меңгеру деңгейін анықтамайды.', 'План основан на твоих реальных ответах и ошибках. Время занятий не определяет уровень знаний.') : t(
-                  "Нақты жауаптар жиналғанша — баптауларыңа негізделген жоспар. Бұл AI диагностика емес.",
-                  "До накопления ответов план основан на твоих настройках. Это не AI диагностика.",
-                )
-              : t(
-                  "Бүгін жоспарлы оқу жоқ. Қаласаң, өз бетіңше қайталай аласың.",
-                  "Сегодня нет запланированного занятия. При желании можно повторить самостоятельно.",
-                )}
-          </p>
-          <div
-            className="study-week"
-            aria-label={t("Апталық жоспар", "Недельный план")}
-          >
-            {week.map((d) => (
-              <div className="study-day" key={d.date}>
-                <time dateTime={d.date}>
-                  {new Date(d.date + "T12:00:00Z").toLocaleDateString(
-                    language === "kk" ? "kk-KZ" : "ru-RU",
-                    { weekday: "short", day: "numeric", month: "short" },
-                  )}
-                </time>
-                {d.totalMinutes
-                  ? `${d.totalMinutes} ${t("мин", "мин")}`
-                  : t("Демалыс", "Отдых")}
-              </div>
-            ))}
-          </div>
-          <div className="study-grid">
-            {today?.tasks.map((task) => (
-              <article className="study-card" key={task.subjectId}>
-                <h3>{names(task.subjectId)}</h3>
-                <strong>
-                  {task.studyMinutesTarget} {t("минут", "минут")}
-                  {task.topicName && ` · ${task.topicName}`}
-                </strong>
-                <p className="study-muted">{task.reason[language]}</p>
-                {evidenceReady && <p>
-                  {Math.min(
-                    task.studyMinutesCompleted,
-                    task.studyMinutesTarget,
-                  )}{" "}
-                  / {task.studyMinutesTarget} {t("мин", "мин")}
-                  {task.questionTarget > 0 &&
-                    ` · ${task.questionsCompleted} / ${task.questionTarget} ${t("жауап", "ответов")}`}
-                </p>}
-                {evidenceReady && <progress
-                  max={task.studyMinutesTarget}
-                  value={Math.min(
-                    task.studyMinutesCompleted,
-                    task.studyMinutesTarget,
-                  )}
-                  aria-label={names(task.subjectId)}
-                />}
-                <div className="study-task-actions">
-                  {studySubject(task.subjectId)?.questionBank && (
-                    <button
-                      className="study-primary"
-                      onClick={() => setPractice(task.subjectId)}
-                    >
-                      {t("Сұрақтарды шешу", "Решать вопросы")}
-                    </button>
-                  )}
-                  <button onClick={() => setTimer(task.subjectId)}>
-                    {t("Оқу таймері", "Таймер занятия")}
-                  </button>
-                </div>
-                {!studySubject(task.subjectId)?.questionBank && (
-                  <p className="study-muted">
-                    {t(
-                      "Осы пәннің сұрақ банкі әзірше жоқ. Өз материалыңмен оқып, уақытты тіркей аласың.",
-                      "Банк вопросов этого предмета пока недоступен. Можно учиться по своему материалу и фиксировать время.",
-                    )}
-                  </p>
-                )}
-              </article>
-            ))}
-          </div>
-          {evidenceReady && app.dailyMission.completed && (
-            <button onClick={() => void app.completeDailyMission()}>
-              {t(
-                "Күнделікті жоспардың сыйлығын алу",
-                "Получить награду за дневной план",
-              )}
-            </button>
-          )}
-        </section>
       )}
       {!analyticsOnly && <DashboardHome key={app.firebaseUser?.uid || 'guest'} language={language}/>}
       {evidenceReady && (analyticsOnly || (!!profile && app.studyAnalytics.some(s => s.attempts > 0))) && <section>
@@ -380,138 +260,6 @@ export function StudyDashboard({
           {t("Mock UNT ашу", "Открыть Mock UNT")}
         </button>
       </section>}
-      {practice && questions.length > 0 && (
-        <QuizModal
-          questions={questions}
-          title={names(practice)}
-          infoMessage={
-            practiceTask?.topicId && !topicQuestions.length
-              ? t(
-                  "Бұл тақырыпқа дәл сәйкес сұрақтар жоқ. Қазір пән бойынша жалпы қайталау ашылды; тақырыпты өз материалыңмен оқи аласың.",
-                  "Точных вопросов по этой теме нет. Сейчас открыто общее повторение предмета; тему можно изучить по своему материалу.",
-                )
-              : undefined
-          }
-          onClose={() => setPractice(null)}
-        />
-      )}
-      {practice && !questions.length && (
-        <p role="status">
-          {t("Қолжетімді сұрақтар жоқ", "Нет доступных вопросов")}{" "}
-          <button onClick={() => setPractice(null)}>×</button>
-        </p>
-      )}
-      {timer && (
-        <StudyTimer
-          key={timer + app.firebaseUser?.uid}
-          subjectId={timer}
-          name={names(timer)}
-          language={language}
-          onClose={() => setTimer(null)}
-        />
-      )}
     </main>
-  );
-}
-
-function StudyTimer({
-  subjectId,
-  name,
-  language,
-  onClose,
-}: {
-  subjectId: string;
-  name: string;
-  language: "kk" | "ru";
-  onClose: () => void;
-}) {
-  const app = useApp();
-  const dialog = useRef<HTMLDialogElement>(null),
-    started = useRef(performance.now()),
-    inflight = useRef(false),
-    [seconds, setSeconds] = useState(0),
-    [busy, setBusy] = useState(false),
-    [saved, setSaved] = useState(false),
-    [error, setError] = useState("");
-  const t = (kk: string, ru: string) => (language === "ru" ? ru : kk);
-  useEffect(() => {
-    dialog.current?.showModal();
-    const interval = setInterval(
-      () =>
-        setSeconds(Math.floor((performance.now() - started.current) / 1000)),
-      1000,
-    );
-    return () => {
-      clearInterval(interval);
-      dialog.current?.close();
-    };
-  }, []);
-  const finish = async () => {
-    if (inflight.current) return;
-    inflight.current = true;
-    setBusy(true);
-    try {
-      const result = await app.recordPersonalStudySession(
-        subjectId,
-        Math.min(120, Math.floor(seconds / 60)),
-      );
-      if (result.rewardError) {
-        setSaved(true);
-        setBusy(false);
-        setError(
-          t(
-            "Уақыт сақталды. XP сервері жауап бермеді.",
-            "Время сохранено. Сервер XP не подтвердил награду.",
-          ),
-        );
-      } else onClose();
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Save failed");
-      inflight.current = false;
-      setBusy(false);
-    }
-  };
-  return (
-    <dialog
-      ref={dialog}
-      className="study-dialog study-ui"
-      aria-labelledby="timer-title"
-      onCancel={(e) => {
-        e.preventDefault();
-        if (!busy) onClose();
-      }}
-    >
-      <h2 id="timer-title">{name}</h2>
-      <p>
-        {t(
-          "Өз материалыңмен оқы. Бұл таймер меңгеру деңгейін өлшемейді.",
-          "Занимайся по своему материалу. Таймер не измеряет уровень знаний.",
-        )}
-      </p>
-      <output aria-live="off">
-        {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
-      </output>
-      <p className="study-muted">
-        {t(
-          "Тек өткен толық минуттар сақталады (120 минутқа дейін).",
-          "Сохраняются только прошедшие полные минуты (до 120).",
-        )}
-      </p>
-      {error && <p role="alert">{error}</p>}
-      <footer>
-        <button disabled={busy} onClick={onClose}>
-          {saved
-            ? t("Жабу", "Закрыть")
-            : t("Сақтамай жабу", "Закрыть без сохранения")}
-        </button>
-        <button
-          disabled={seconds < 60 || busy || saved}
-          className="study-primary"
-          onClick={() => void finish()}
-        >
-          {t("Аяқтап сақтау", "Завершить и сохранить")}
-        </button>
-      </footer>
-    </dialog>
   );
 }
