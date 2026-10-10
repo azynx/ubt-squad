@@ -13,6 +13,7 @@ import "./subjectHub.css";
 import { loadReviewedContent } from "./reviewedContent";
 import { SEED_LEARNING_UNITS } from "./seedContent";
 import type { LearningUnit } from "./types";
+import { loadHistoryReview, saveHistoryReview, type HistoryReviewPreview } from "./historyReviewClient";
 
 export function SubjectHubMain({ subjectId }: { subjectId: string }) {
   const app = useApp(),
@@ -44,6 +45,17 @@ export function SubjectHubMain({ subjectId }: { subjectId: string }) {
     units: LearningUnit[];
   }>({ key: "", status: "loading", units: [] });
   const contentKey = `${uid ?? "guest"}/${subjectId}/${language}`;
+  const reviewRequested = subjectId === "history" && language === "kk" && new URLSearchParams(window.location.search).get("factoryPreview") === "history_batch_a";
+  const [review,setReview] = useState<{key:string;data:HistoryReviewPreview}|null>(null);
+  const [reviewError,setReviewError] = useState(false);
+  const reviewKey=contentKey+"/"+revision;
+  useEffect(()=>{
+    const controller=new AbortController();
+    setReview(null);setReviewError(false);
+    if (authorised && reviewRequested) void loadHistoryReview(controller.signal).then(data=>{if(!controller.signal.aborted)setReview({key:reviewKey,data});}).catch(()=>{if(!controller.signal.aborted)setReviewError(true);});
+    return ()=>controller.abort();
+  },[reviewKey,authorised,reviewRequested]);
+  const reviewMode=authorised && reviewRequested && review?.key===reviewKey;
   useEffect(() => {
     const controller = new AbortController();
     let disposed = false,
@@ -126,11 +138,12 @@ export function SubjectHubMain({ subjectId }: { subjectId: string }) {
       subjectHubModel(subjectId, asOf, language, evidence, [
         ...SEED_LEARNING_UNITS,
         ...(subjectId === "history" ? HISTORY_PILOT_UNITS : []),
+        ...(reviewMode ? review!.data.units : []),
         ...(content.key === contentKey && content.status === "ready"
           ? content.units
           : []),
       ]),
-    [subjectId, asOf, language, evidence, content, contentKey],
+    [subjectId, asOf, language, evidence, content, contentKey, review, reviewMode],
   );
   const back = () => {
     window.history.pushState({}, "", "/");
@@ -157,6 +170,8 @@ export function SubjectHubMain({ subjectId }: { subjectId: string }) {
     <SubjectLearningHub
       key={`${subjectId}/${uid ?? "guest"}/${language}`}
       model={model}
+      reviewMode={reviewMode}
+      reviewError={reviewRequested && reviewError}
       language={language}
       onLanguage={setLanguage}
       onSubject={(id) => navigateToSubject(id, app.setActiveTab)}
@@ -180,6 +195,10 @@ export function SubjectHubMain({ subjectId }: { subjectId: string }) {
       }
       onSave={async (result, units) => {
         if (!uid || !authorised) throw new Error("Authentication required");
+        if (reviewMode && units.some(u=>u.status==="needs_review")) {
+          await saveHistoryReview(uid,result,review!.data.digests);
+          return;
+        }
         await saveHubSession(uid, result, units);
         setAsOf(new Date().toISOString());
       }}

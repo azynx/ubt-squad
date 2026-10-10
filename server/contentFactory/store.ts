@@ -3,6 +3,7 @@ import type { Firestore } from "firebase-admin/firestore";
 import type { FactoryUnit } from "./types";
 import { mergeUnits } from "./workflow";
 import pilot from "./data/pilot-drafts.json";
+import historyBatchA from "./data/history-batch-a.json";
 
 export interface FactoryStore {
   read(): Promise<FactoryUnit[]>;
@@ -20,7 +21,7 @@ const MAX_RECORDS = 5000;
 export class FirestoreFactoryStore implements FactoryStore {
   constructor(
     private db: Firestore = serverDb,
-    private base: readonly FactoryUnit[] = pilot as unknown as FactoryUnit[],
+    private base: readonly FactoryUnit[] = [...pilot, ...historyBatchA] as unknown as FactoryUnit[],
   ) {}
   async readPublished(subjectId: string, language: "kk" | "ru") {
     const snapshot = await this.db

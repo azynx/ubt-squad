@@ -221,6 +221,7 @@ export function TopicRow({
               /4
             </span>
           ))}
+        {topic.skills.some(s=>s.skill.skillId.endsWith("_a1") || s.units.some(u=>u.content.historyStage)) && <span className="sh-topic-proof">{tr(language,"Гранулярлы оқу жолы — тақырыпты аш","Гранулярный учебный путь — открой тему")}</span>}
       </span>
       <span className="sh-topic-arrow">
         <span>{tr(language, "Ашу", "Открыть")}</span>

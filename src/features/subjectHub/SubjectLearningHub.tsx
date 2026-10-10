@@ -28,6 +28,8 @@ import type {
   LearningUnit,
 } from "./types";
 import "./subjectHub.css";
+import { isHistoryBatchASkill } from "../../curriculum/historyBatchA";
+import type { HistoryPackSlot } from "../../curriculum/historyCourse";
 import {
   MathTopicCard,
   MathSkillRow,
@@ -53,6 +55,8 @@ function TopicWorkspace({
   onStart,
   initialSkillId,
   contentStatus,
+  reviewMode = false,
+  onSelectSkill,
 }: {
   topic: HubTopic;
   model: SubjectHubModel;
@@ -61,23 +65,34 @@ function TopicWorkspace({
   onStart: (units: LearningUnit[]) => void;
   initialSkillId?: string;
   contentStatus?: PublishedContentStatus;
+  reviewMode?: boolean;
+  onSelectSkill?: (id:string|undefined)=>void;
 }) {
   const isMath = model.subject.id === "math";
-  const courseSkills = isMath ? mathTopicSkills(topic) : topic.skills;
-  const compatibility = isMath ? mathCompatibilitySkills(topic) : [];
+  const ancientSkills = topic.skills.filter(s=>isHistoryBatchASkill(s.skill.skillId));
+  const courseSkills = isMath ? mathTopicSkills(topic) : ancientSkills.length ? ancientSkills : topic.skills;
+  const compatibility = isMath ? mathCompatibilitySkills(topic) : ancientSkills.length ? topic.skills.filter(s=>!isHistoryBatchASkill(s.skill.skillId)) : [];
   const [skillId, setSkillId] = useState(
     initialSkillId ??
-      (isMath
+      (isMath || ancientSkills.length
         ? courseSkills[0]?.skill.skillId
         : (topic.skills.find((s) =>
             s.units.some((u) => u.status === "published"),
           )?.skill.skillId ?? topic.skills[0]?.skill.skillId)),
   );
   const selected = topic.skills.find((s) => s.skill.skillId === skillId);
+  useEffect(()=>{onSelectSkill?.(skillId);},[skillId,onSelectSkill]);
   const section = model.spec.sections.find(
     (s) => s.id === topic.topic.sectionId,
   )!;
-  const units = selected?.units.filter((u) => u.status === "published") ?? [];
+  const units = selected?.units.filter((u) => reviewMode && isHistoryBatchASkill(u.skillId) ? u.status === "needs_review" : u.status === "published") ?? [];
+  const ancientSelected = !!selected && isHistoryBatchASkill(selected.skill.skillId);
+  const tracks: {action:LearningAction;stage?:HistoryPackSlot["stage"];kk?:string;ru?:string}[] = ancientSelected ? [
+    {action:"learn",stage:"LEARN"},{action:"apply",stage:"APPLY"},
+    {action:"apply",stage:"MAP/VISUAL",kk:"Карта / визуал",ru:"Карта / визуал"},
+    {action:"apply",stage:"CAUSE-EFFECT",kk:"Себеп пен салдар",ru:"Причина и следствие"},
+    {action:"transfer",stage:"TRANSFER"},{action:"recall",stage:"RECALL"},{action:"challenge",stage:"CHALLENGE"},
+  ] : actions.map(action=>({action}));
   return (
     <section
       className="sh-workspace"
@@ -140,10 +155,10 @@ function TopicWorkspace({
         <aside className="sh-skill-list">
           <span className="sh-kicker">SQUAD SKILLS</span>
           <h3>{tr(language, "Нені жаттықтырамыз", "Что тренируем")}</h3>
-          {isMath ? (
+          {isMath || ancientSkills.length ? (
             <div className="sh-math-workspace-skills">
               {courseSkills.map((s, i) => (
-                <MathSkillRow
+                isMath ? <MathSkillRow
                   key={s.skill.skillId}
                   skill={s}
                   index={i}
@@ -151,7 +166,7 @@ function TopicWorkspace({
                   selected={skillId === s.skill.skillId}
                   onOpen={() => setSkillId(s.skill.skillId)}
                   contentStatus={contentStatus}
-                />
+                /> : <button key={s.skill.skillId} className={`sh-skill-button ${skillId===s.skill.skillId?"is-active":""}`} data-history-skill={s.skill.skillId} aria-pressed={skillId===s.skill.skillId} onClick={()=>setSkillId(s.skill.skillId)}><span>{String(i+1).padStart(2,"0")} · {s.skill.name[language]}</span><small>{s.units.filter(u=>u.status==="published").length} {tr(language,"жарияланған","опубликовано")}{reviewMode && <> · {s.units.filter(u=>u.status==="needs_review").length} needs_review</>}</small></button>
               ))}
               {compatibility.length > 0 && (
                 <details
@@ -217,15 +232,15 @@ function TopicWorkspace({
             <span className="sh-kicker">LEARNING TRACK</span>
             <h3>{tr(language, "Бір әрекетті таңда", "Выбери действие")}</h3>
             <div className="sh-actions">
-              {actions.map((action, i) => {
-                const available = units.filter((u) => u.action === action);
+              {tracks.map(({action,stage,kk,ru}, i) => {
+                const available = units.filter((u) => stage ? u.content.historyStage === stage : u.action === action);
                 const supported =
                   selected?.passport.proofs[
                     action === "learn" ? "understand" : action
                   ]?.state === "supported";
                 return (
                   <button
-                    key={action}
+                    key={stage ?? action}
                     className={`sh-action ${available.length ? "is-available" : ""}`}
                     disabled={
                       !available.length ||
@@ -234,6 +249,7 @@ function TopicWorkspace({
                     }
                     onClick={() => onStart(available.slice(0, 6))}
                     data-action={action}
+                    data-history-stage={stage}
                   >
                     <span className="sh-action-number">
                       {supported ? (
@@ -243,9 +259,9 @@ function TopicWorkspace({
                       )}
                     </span>
                     <span className="sh-action-name">
-                      {action.toUpperCase()}
+                      {stage ?? action.toUpperCase()}
                     </span>
-                    <strong>{actionLabels[action][language]}</strong>
+                    <strong>{kk && ru ? tr(language,kk,ru) : actionLabels[action][language]}</strong>
                     <small>
                       {available.length
                         ? `${available.length} ${tr(language, "материал", "материалов")}`
@@ -346,6 +362,8 @@ export function SubjectLearningHub({
   onRetry,
   contentStatus,
   publishedContentCount,
+  reviewMode = false,
+  reviewError = false,
 }: {
   model: SubjectHubModel;
   language: HubLanguage;
@@ -359,6 +377,8 @@ export function SubjectLearningHub({
   onRetry: () => void;
   contentStatus?: "loading" | "ready" | "error";
   publishedContentCount?: number;
+  reviewMode?: boolean;
+  reviewError?: boolean;
 }) {
   const [topicId, setTopicId] = useState<string | null>(null),
     [session, setSession] = useState<LearningUnit[] | null>(null);
@@ -402,6 +422,7 @@ export function SubjectLearningHub({
     return (
       <FocusShell subjectId={model.subject.id}>
         <LearningSession
+          reviewMode={reviewMode && session.some(u=>u.status==="needs_review")}
           key={session.map((u) => u.id).join("|")}
           units={session}
           language={language}
@@ -416,6 +437,8 @@ export function SubjectLearningHub({
       className={`sh-page ${topic ? "is-workspace" : "is-map"}`}
       data-studio-subject={model.subject.id}
     >
+      {reviewMode && <p className="sh-alert" role="status">{tr(language,"FOUNDER PREVIEW · needs_review. Редакциялық сынақ; оқу дәлелі, XP немесе approval жазылмайды.","FOUNDER PREVIEW · needs_review. Редакционный тест; учебные доказательства, XP и approval не записываются.")}</p>}
+      {reviewError && <p className="sh-alert" role="alert">{tr(language,"Жеке preview қолжетімсіз. Founder рұқсаты қажет немесе сервер қатесін қайталап көр.","Приватный preview недоступен. Требуется доступ founder или повтор после ошибки сервера.")}</p>}
       <header className="sh-toolbar">
         <button className="sh-text-button" onClick={onBack}>
           <ArrowLeft size={17} />
@@ -573,6 +596,8 @@ export function SubjectLearningHub({
       <div id="sh-destination" tabIndex={-1}>
         {topic ? (
           <TopicWorkspace
+            onSelectSkill={model.subject.id === "history" ? setInitialSkillId : undefined}
+            reviewMode={reviewMode}
             key={`${topic.topic.id}/${initialSkillId ?? "default"}`}
             initialSkillId={initialSkillId}
             contentStatus={contentStatus}

@@ -4,6 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "validate:history-batch-a": "tsx scripts/validate-history-batch-a.ts",
+    "test:history-batch-a": "tsx --test tests/history-batch-a.test.ts",
+    "test:history-batch-a:browser": "tsx tests/history-batch-a-browser.test.ts",
     "test:learning-content": "tsx --test tests/reviewed-content.test.ts tests/learning-content-backend.test.ts",
     "test:knowledge-map": "tsx --test tests/knowledge-map.test.ts",
     "test:knowledge-map:browser": "tsx tests/knowledge-map-browser.test.ts",

@@ -3,9 +3,10 @@ import { internalSkill } from "../../curriculum/skills";
 import { learningRecipe } from "../../curriculum/recipes";
 import type { LearningUnit, UnitSubmission } from "./types";
 import { isGeometryVisual, assessmentGeometryErrors } from "./geometry/model";
+import { ancientContentErrors } from "../historySources/batchA";
 
 export function unitErrors(unit: LearningUnit, asOf: string): string[] {
-  const errors: string[] = [];
+  const errors: string[] = ancientContentErrors(unit);
   const nonempty = (value: unknown) =>
     typeof value === "string" && !!value.trim();
   const spec = activeSpecification(unit.subjectId, asOf),
