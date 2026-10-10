@@ -6,9 +6,9 @@ import { resolve, join } from "node:path";
 import { execFileSync } from "node:child_process";
 import express from "express";
 import { BATCH_CATALOG } from "../server/contentFactory/batchCatalog.generated";
-import { batchReport, approveBatchChunk } from "../server/contentFactory/batches";
+import { batchReport, approveBatchChunk, publishBatchChunk } from "../server/contentFactory/batches";
 import { contentDigest, buildDuplicateIndex } from "../server/contentFactory/validation";
-import { mergeUnits, draftUnit } from "../server/contentFactory/workflow";
+import { mergeUnits, draftUnit, transition } from "../server/contentFactory/workflow";
 import { registerContentFactory } from "../server/contentFactory/routes";
 import { createRequireFirebaseAuth, FOUNDER_EMAIL } from "../server/apiAuth";
 import { blockPrivateArtifacts } from "../server/privateArtifacts";
@@ -18,6 +18,7 @@ import { LEARNING_RECIPES } from "../src/curriculum/recipes";
 import type { BatchCatalogEntry } from "../server/contentFactory/batchTypes";
 import type { FactoryUnit, FactoryRequest } from "../server/contentFactory/types";
 import type { FactoryStore } from "../server/contentFactory/store";
+import { publishedUnits } from "../server/contentFactory/provider";
 
 const at = "2026-10-10T12:00:00Z";
 const all = BATCH_CATALOG.flatMap(b => b.seeds), index = buildDuplicateIndex(all);
@@ -168,6 +169,7 @@ test("real founder API guards batch reports and transactional approval; stale re
     for(const token of ["student","spoof"]){
       assert.equal((await fetch(url+"/report",{headers:{Authorization:"Bearer "+token}})).status,403);
       assert.equal((await fetch(url+"/approve",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:"{}"})).status,403);
+      assert.equal((await fetch(url+"/publish",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:"{}"})).status,403);
     }
     const response=await fetch(url+"/report",{headers:{Authorization:"Bearer founder"}});
     assert.equal(response.headers.get("cache-control"),"no-store");
@@ -181,7 +183,139 @@ test("real founder API guards batch reports and transactional approval; stale re
     assert.equal((await approve(command)).status,400);assert.equal(writes,1);
     const student=await fetch(origin+`/api/learning-content?subjectId=${entry.manifest.subjectId}&language=kk`,{headers:{Authorization:"Bearer student"}});
     assert.deepEqual((await student.json()).units,[]);
+    const publish=(body:unknown)=>fetch(url+"/publish",{method:"POST",headers:{Authorization:"Bearer founder","Content-Type":"application/json"},body:JSON.stringify(body)});
+    const publication={...command,reviewToken:saved.report.reviewToken,note:"Founder explicitly authorizes reviewed publication"};
+    assert.equal((await publish({...publication,payload:{}})).status,400);
+    assert.equal((await publish({...publication,note:""})).status,400);
+    assert.equal((await publish({...publication,acknowledgedWarnings:[]})).status,400);
+    assert.equal((await publish({...publication,reviewToken:"stale"})).status,400);
+    assert.equal(writes,1);
+    const released=await publish(publication);assert.equal(released.status,200);
+    const release=await released.json();assert.equal(release.publishedThisRequest,2);assert.equal(release.report.published,2);
+    const retry=await publish({...publication,reviewToken:release.report.reviewToken});assert.equal(retry.status,200);
+    assert.equal((await retry.json()).publishedThisRequest,0);
+    const visible=await fetch(origin+`/api/learning-content?subjectId=${entry.manifest.subjectId}&language=kk`,{headers:{Authorization:"Bearer student"}});
+    assert.equal((await visible.json()).units.length,2);
     for(const path of ["/server/contentFactory/batch-manifests/history-a.json","/docs/math-course/batch-a-review/editorial-audit.json"])
       assert.equal((await fetch(origin+path)).status,404);
   }finally{await new Promise<void>(r=>server.close(()=>r()));}
+});
+
+function approvedFixture(entry: BatchCatalogEntry) {
+  let units = structuredClone([...entry.seeds]);
+  while (batchReport(entry, units, at).needsReview) {
+    const report=batchReport(entry,units,at);
+    units=mergeUnits(units,approveBatchChunk(entry,units,{reviewToken:report.reviewToken,
+      note:"Founder reviewed the complete audited educational material",acknowledgedWarnings:report.warnings},"founder-test",at));
+  }
+  return units;
+}
+const publishCommand = (report:ReturnType<typeof batchReport>) => ({reviewToken:report.reviewToken,
+  note:"Founder explicitly confirms publication after reviewing audit and warnings",acknowledgedWarnings:report.warnings});
+
+test("batch publication rejects unaudited/lifecycle drift, stale approval receipts, validation and warning/note failures", () => {
+  const entry=fixtureBatch(structuredClone(all.slice(0,2))), approved=approvedFixture(entry);
+  const report=batchReport(entry,approved,at), command=publishCommand(report);
+  assert.equal(report.publicationReady,true);
+  for(const status of ["draft","needs_review","rejected","archived"] as const){
+    const bad=structuredClone(approved);bad[0].status=status;
+    const current=batchReport(entry,bad,at);
+    assert.equal(current.publicationReady,false);
+    assert.throws(()=>publishBatchChunk(entry,bad,publishCommand(current),"founder-test",at));
+  }
+  for(const mutate of [
+    (u:FactoryUnit)=>{u.payload.body+=" Changed since audit.";},
+    (u:FactoryUnit)=>{u.reviewMetadata.at(-1)!.contentDigest="stale";},
+    (u:FactoryUnit)=>{u.reviewMetadata.at(-1)!.actorKind="agent_editor";},
+    (u:FactoryUnit)=>{u.reviewMetadata.push({...u.reviewMetadata.at(-1)!,contentDigest:"stale"});},
+  ]){
+    const bad=structuredClone(approved);mutate(bad[0]);const current=batchReport(entry,bad,at);
+    assert.equal(current.publicationReady,false);
+    assert.throws(()=>publishBatchChunk(entry,bad,publishCommand(current),"founder-test",at));
+  }
+  assert.throws(()=>publishBatchChunk(entry,approved,{...command,note:"short"},"founder-test",at),/note/);
+  assert.ok(report.warnings.length);
+  assert.throws(()=>publishBatchChunk(entry,approved,{...command,acknowledgedWarnings:[]},"founder-test",at),/warnings/);
+  assert.throws(()=>publishBatchChunk(entry,approved,command,"",at));
+  const invalid=structuredClone(approved);
+  invalid[0].payload={...invalid[0].payload,unexpectedPublicationField:true} as any;
+  invalid[0].reviewMetadata.at(-1)!.contentDigest=contentDigest(invalid[0]);
+  const invalidEntry=fixtureBatch(invalid), invalidReport=batchReport(invalidEntry,invalid,at);
+  assert.equal(invalidReport.digestMatches,invalid.length,"validation is rerun even when audit/approval digests match");
+  assert.ok(invalidReport.blockers.some(b=>b.includes("Unexpected payload fields")));
+  assert.throws(()=>publishBatchChunk(invalidEntry,invalid,publishCommand(invalidReport),"founder-test",at));
+  const duplicate=structuredClone(approved[0]);duplicate.id="cf_duplicate_release_v1";duplicate.logicalId="cf_duplicate_release";
+  const duplicated=[...approved,duplicate], blocked=batchReport(entry,duplicated,at);
+  assert.equal(blocked.publicationReady,false);
+  assert.throws(()=>publishBatchChunk(entry,duplicated,publishCommand(blocked),"founder-test",at));
+});
+
+test("274+ batch publication uses bounded chunks, preserves payloads/other subjects and is idempotent", () => {
+  const entry=BATCH_CATALOG.find(b=>b.seeds.length>=274)!, approved=approvedFixture(entry);
+  const other=structuredClone(all.filter(u=>!entry.manifest.requiredUnitIds.includes(u.id)));
+  let units=[...approved,...other], chunks=0, released=0;
+  assert.deepEqual(publishedUnits(units,entry.manifest.subjectId,entry.manifest.language,at),[]);
+  while(true){
+    const report=batchReport(entry,units,at);
+    if(!report.approved)break;
+    const updates=publishBatchChunk(entry,units,publishCommand(report),"founder-test",at);
+    assert.ok(updates.length<=80 && updates.length>0);chunks++;released+=updates.length;
+    for(const unit of updates){
+      const before=approved.find(u=>u.id===unit.id)!;
+      assert.deepEqual(unit.payload,before.payload);assert.deepEqual(unit.answerModel,before.answerModel);
+      assert.equal(contentDigest(unit),contentDigest(before));
+      assert.equal(unit.reviewMetadata.at(-1)?.operation,"publish");
+      assert.equal(unit.reviewMetadata.at(-1)?.actorId,"founder-test");
+    }
+    units=mergeUnits(units,updates);
+    assert.equal(batchReport(entry,units,at).published,released);
+  }
+  assert.ok(chunks>=4);assert.equal(released,entry.seeds.length);
+  assert.deepEqual(units.filter(u=>!entry.manifest.requiredUnitIds.includes(u.id)),other);
+  assert.equal(publishedUnits(units,entry.manifest.subjectId,entry.manifest.language,at).length,released);
+  const done=batchReport(entry,units,at);
+  assert.deepEqual(publishBatchChunk(entry,units,publishCommand(done),"founder-test",at),[]);
+  assert.equal(done.approved,0);assert.equal(done.publicationReady,false);
+});
+
+test("concurrent edits stop later publication chunks and retain accurate partial release counts", () => {
+  const entry=BATCH_CATALOG.find(b=>b.seeds.length>=274)!;
+  const initial=approvedFixture(entry), first=batchReport(entry,initial,at);
+  const updates=publishBatchChunk(entry,initial,publishCommand(first),"founder-test",at);
+  const current=mergeUnits(initial,updates), report=batchReport(entry,current,at);
+  const pending=current.find(u=>u.status==="approved")!;pending.revision++;
+  assert.throws(()=>publishBatchChunk(entry,current,publishCommand(report),"founder-test",at),/changed/);
+  pending.payload.body+=" Concurrent modification.";
+  const changed=batchReport(entry,current,at);
+  assert.throws(()=>publishBatchChunk(entry,current,publishCommand(changed),"founder-test",at),/not publication-ready/);
+  assert.equal(changed.published,80);assert.equal(changed.changedSinceAudit,1);
+  assert.equal(current.filter(u=>u.status==="published").length,80);
+});
+
+test("publication write bound includes atomic archives of replaced versions", () => {
+  const originalEntry=fixtureBatch(structuredClone(BATCH_CATALOG[0].seeds.slice(0,41)));
+  let units=approvedFixture(originalEntry);
+  let report=batchReport(originalEntry,units,at);
+  units=mergeUnits(units,publishBatchChunk(originalEntry,units,publishCommand(report),"founder-test",at));
+  const originals=structuredClone(units);
+  for(const old of originals){
+    units=mergeUnits(units,transition(units,old.id,{operation:"edit",expectedRevision:old.revision,
+      note:"Reviewed replacement with additional explanation",acknowledgedWarnings:[],
+      payload:{...old.payload,body:old.payload.body+" Қосымша түсіндірме."},
+      ...(old.answerModel?{answerModel:old.answerModel}:{})},{id:"founder-test",kind:"founder"},at));
+  }
+  const replacementEntry=fixtureBatch(units.filter(u=>u.status==="needs_review"),"replacement-fixture");
+  report=batchReport(replacementEntry,units,at);
+  units=mergeUnits(units,approveBatchChunk(replacementEntry,units,publishCommand(report),"founder-test",at));
+  report=batchReport(replacementEntry,units,at);
+  const first=publishBatchChunk(replacementEntry,units,publishCommand(report),"founder-test",at);
+  assert.equal(first.length,80);assert.equal(first.filter(u=>u.status==="published").length,40);
+  assert.equal(first.filter(u=>u.status==="archived").length,40);
+  units=mergeUnits(units,first);report=batchReport(replacementEntry,units,at);
+  assert.equal(report.approved,1);assert.equal(report.publicationReady,true);
+  const final=publishBatchChunk(replacementEntry,units,publishCommand(report),"founder-test",at);
+  assert.equal(final.length,2);
+  units=mergeUnits(units,final);
+  assert.equal(units.filter(u=>u.status==="published").length,41);
+  for(const old of originals)assert.equal(contentDigest(units.find(u=>u.id===old.id)!),contentDigest(old));
 });

@@ -41,8 +41,9 @@ export function ContentFactoryAdmin() {
   );
 }
 function FactoryEditor({ uid }: { uid: string }) {
-  const [batchReview, setBatchReview] = useState<{report: AuditedBatchReport; audit: unknown} | null>(null);
+  const [batchReview, setBatchReview] = useState<{report: AuditedBatchReport; audit: unknown; mode: "approve" | "publish"} | null>(null);
   const [batchProgress, setBatchProgress] = useState("");
+  const [batchStopped, setBatchStopped] = useState(false);
   const [queue, setQueue] = useState<Queue | null>(null),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
@@ -116,7 +117,15 @@ function FactoryEditor({ uid }: { uid: string }) {
         // chunks. Refresh real counts; never claim an all-or-nothing rollback.
         await load().catch(() => {});
         setError((e as Error).message);
-        if (batchReview) setBatchProgress(`${(e as Error).message}. Close and reopen the report before retrying; earlier approved chunks remain saved.`);
+        if (batchReview) {
+          setBatchStopped(true);
+          const response = await apiFetch(`/api/content-factory/batches/${encodeURIComponent(batchReview.report.key)}/report`).catch(() => null);
+          const current = response?.ok ? await response.json().catch(() => null) : null;
+          if (auth.currentUser?.uid === uid) {
+            if (current?.report) setBatchReview(previous => previous ? {...previous, ...current} : null);
+            setBatchProgress(`${(e as Error).message}. ${current?.report ? `${current.report.published} / ${current.report.totalUnits} published; ${current.report.approved} approved remain.` : "Current counts unavailable; refresh before retrying."} Close and reopen the report before retrying; earlier committed chunks remain saved.`);
+          }
+        }
       }
     } finally {
       if (auth.currentUser?.uid === uid) setBusy(false);
@@ -197,13 +206,31 @@ function FactoryEditor({ uid }: { uid: string }) {
       setEditing(false);
       setAck([]);
     });
-  const viewBatch = (key: string) => operation(async () => {
+  const viewBatch = (key: string, mode?: "approve" | "publish") => operation(async () => {
     const response = await apiFetch(`/api/content-factory/batches/${encodeURIComponent(key)}/report`);
     const data = await response.json();
     if (!response.ok) throw new Error(data.error ?? "Batch report unavailable");
     if (auth.currentUser?.uid !== uid) throw new Error("Account changed");
     setBatchProgress("");
-    setBatchReview(data);
+    setBatchStopped(false);
+    setBatchReview({...data, mode: mode ?? (data.report.needsReview ? "approve" : "publish")});
+  });
+  const publishBatch = (note: string, acknowledgedWarnings: string[]) => operation(async () => {
+    if (!batchReview || batchReview.mode !== "publish") return;
+    let report = batchReview.report;
+    while (report.approved > 0) {
+      const previousPublished = report.published;
+      const result = await post(`/api/content-factory/batches/${encodeURIComponent(report.key)}/publish`, {
+        reviewToken:report.reviewToken, note, acknowledgedWarnings,
+      });
+      if (!result.publishedThisRequest || !result.report || result.report.published <= previousPublished)
+        throw new Error("Batch publication did not return verified progress; reload report");
+      report = result.report;
+      setBatchReview(previous => previous ? {...previous, report} : null);
+      setBatchProgress(`${report.published} / ${report.totalUnits} published · ${report.approved} approved remain`);
+      await load();
+      if (!result.hasMore) break;
+    }
   });
   const approveBatch = (note: string, acknowledgedWarnings: string[]) => operation(async () => {
     if (!batchReview) return;
@@ -242,9 +269,9 @@ function FactoryEditor({ uid }: { uid: string }) {
       {queue && (
         <>
           <AuditedBatchCards batches={queue.batches ?? []} busy={busy} onView={viewBatch}/>
-          {batchReview && <BatchReviewDialog key={batchReview.report.key} batch={batchReview.report}
+          {batchReview && <BatchReviewDialog key={`${batchReview.report.key}:${batchReview.mode}`} batch={batchReview.report}
             audit={batchReview.audit} busy={busy} progress={batchProgress}
-            onClose={() => setBatchReview(null)} onApprove={approveBatch}/>}
+            stopped={batchStopped} mode={batchReview.mode} onClose={() => setBatchReview(null)} onApprove={approveBatch} onPublish={publishBatch}/>}
           <section className="cf-panel">
             <h2>Generate one draft</h2>
             <div className="cf-fields">
@@ -444,13 +471,15 @@ function FactoryEditor({ uid }: { uid: string }) {
                     )}
                   </pre>
                   <label>
-                    Editorial reasoning
+                    Editorial reasoning (required, at least 12 characters)
                     <textarea
+                      required minLength={12} maxLength={3000} disabled={busy}
                       value={note}
                       onChange={(e) => setNote(e.target.value)}
                       placeholder="Verify skill fit, correctness, language, distractors, duplicates and limitations."
                     />
                   </label>
+                  {unit.status === "approved" && <p>Жариялау үшін редакциялық түсіндірме және барлық ескертулерді растау қажет.</p>}
                   {editing && (
                     <label>
                       Edited payload / answer model
@@ -486,7 +515,10 @@ function FactoryEditor({ uid }: { uid: string }) {
                       </button>
                     )}
                     {unit.status === "approved" && (
-                      <button disabled={busy} onClick={() => review("publish")}>
+                      <button disabled={busy || note.trim().length < 12 || note.length > 3000 ||
+                        unit.validationResults.warnings.some(w => !ack.includes(w)) ||
+                        unit.validationResults.errors.length > 0 || unit.validationResults.duplicateIds.length > 0}
+                        onClick={() => review("publish")}>
                         Publish reviewed version
                       </button>
                     )}

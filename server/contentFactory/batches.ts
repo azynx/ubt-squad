@@ -3,7 +3,7 @@ import { INTERNAL_SKILLS } from "../../src/curriculum/skills";
 import type { FactoryUnit } from "./types";
 import type { AuditedBatchReport, BatchCatalogEntry } from "./batchTypes";
 import { buildDuplicateIndex, contentDigest, digest, validateUnit } from "./validation";
-import { transition } from "./workflow";
+import { transition, mergeUnits } from "./workflow";
 import { FactoryError } from "./errors";
 
 export function batchReport(entry: BatchCatalogEntry, all: readonly FactoryUnit[], at: string,
@@ -65,9 +65,14 @@ export function batchReport(entry: BatchCatalogEntry, all: readonly FactoryUnit[
     for (const error of validation.errors) blockers.push(`${u.id}: ${error}`);
     if (validation.duplicateIds.length) blockers.push(`${u.id}: exact duplicate content`);
     validation.warnings.forEach(w => warnings.add(w));
-    if (["approved", "published"].includes(u.status) && !u.reviewMetadata.some(r =>
-      r.operation === "approve" && r.actorKind === "founder" && r.actorId && r.contentDigest === hash))
+    const approval = [...u.reviewMetadata].reverse().find(r => r.operation === "approve");
+    if (["approved", "published"].includes(u.status) && !(approval &&
+      approval.actorKind === "founder" && approval.actorId && approval.contentDigest === hash))
       blockers.push(`${u.id}: matching founder approval receipt missing`);
+    const publication = [...u.reviewMetadata].reverse().find(r => r.operation === "publish");
+    if (u.status === "published" && !(publication && publication.actorKind === "founder" &&
+        publication.actorId && publication.contentDigest === hash))
+      blockers.push(`${u.id}: matching founder publication receipt missing`);
   }
   if (digestMatches !== required.size) blockers.push("Current content does not match every audited digest");
   if (new Set(units.map(u => u.skillId)).size !== skillIds.size) blockers.push("Required skills missing");
@@ -82,9 +87,36 @@ export function batchReport(entry: BatchCatalogEntry, all: readonly FactoryUnit[
     visualUnits: units.filter(u => u.payload.visual || u.payload.ancientVisual || u.payload.historyVisual).length,
     auditDate, auditFile: m.auditFile, auditExists,
     approvalReady: !blockers.length && needsReview > 0,
+    publicationReady: !blockers.length && needsReview === 0 && units.some(u => u.status === "approved"),
     blockers: [...new Set(blockers)], warnings: [...warnings].sort(),
-    reviewToken: digest({ manifest: m, audit: entry.audit, units: units.map(u => [u.id, u.logicalId, u.version, u.revision, u.status, contentDigest(u)]) }),
+    reviewToken: digest({ manifest: m, audit: entry.audit, units: units.map(u => [u.id, u.logicalId, u.version, u.revision, u.status, contentDigest(u), u.reviewMetadata]) }),
   };
+}
+
+/** Publication is a separate founder command, with fresh validation inside the catalog transaction. */
+export function publishBatchChunk(entry: BatchCatalogEntry, all: readonly FactoryUnit[],
+  command: { reviewToken: string; note: string; acknowledgedWarnings: string[] }, actorId: string, at: string) {
+  const index = buildDuplicateIndex(all), report = batchReport(entry, all, at, index);
+  if (!actorId || !command || typeof command.note !== "string" || command.note.trim().length < 12 ||
+      command.note.length > 3000 || !Array.isArray(command.acknowledgedWarnings) ||
+      command.acknowledgedWarnings.some(w => typeof w !== "string"))
+    throw new FactoryError("A substantive founder publication note and warning acknowledgement are required");
+  if (command.reviewToken !== report.reviewToken) throw new FactoryError("Batch changed; reload its current audit report");
+  if (report.blockers.length || report.needsReview || (!report.publicationReady && report.published !== report.totalUnits))
+    throw new FactoryError("Batch is not publication-ready; inspect the current report");
+  if (report.warnings.some(w => !command.acknowledgedWarnings.includes(w)))
+    throw new FactoryError("Acknowledge all current batch validation warnings");
+  const required = new Set(entry.manifest.requiredUnitIds), updates: FactoryUnit[] = [];
+  let current = all;
+  for (const u of all.filter(u => required.has(u.id) && u.status === "approved")) {
+    const changed = transition(current, u.id, {operation:"publish", expectedRevision:u.revision,
+      note:command.note, acknowledgedWarnings:command.acknowledgedWarnings}, {id:actorId,kind:"founder"}, at, index);
+    // Replacing an older release also archives it. Count all writes against the bound.
+    if (updates.length + changed.length > 80) break;
+    updates.push(...changed); current = mergeUnits(current, changed);
+  }
+  if (report.approved && !updates.length) throw new FactoryError("Publication exceeds bounded mutation limit");
+  return updates;
 }
 
 /** One guarded chunk per transaction. No publication or learningEvents writes. */

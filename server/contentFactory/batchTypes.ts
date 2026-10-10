@@ -38,6 +38,7 @@ export interface AuditedBatchReport {
   auditFile: string;
   auditExists: boolean;
   approvalReady: boolean;
+  publicationReady: boolean;
   blockers: string[];
   warnings: string[];
   reviewToken: string;

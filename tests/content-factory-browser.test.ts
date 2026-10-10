@@ -170,7 +170,7 @@ try {
     .waitFor();
   assert.equal(await page.locator("aside button").count(), 60);
   await page.locator("aside button").nth(12).click();
-  assert.ok((await page.locator("dl").innerText()).includes("cf_pilot_2_3_v1"));
+  assert.ok((await page.locator(".cf-layout dl").innerText()).includes("cf_pilot_2_3_v1"));
   await page
     .getByLabel("Editorial reasoning")
     .fill(
@@ -190,11 +190,8 @@ try {
     { headers: { Authorization: "Bearer student" } },
   );
   assert.equal((await before.json()).units.length, 0);
-  await page
-    .getByRole("button", { name: "Publish reviewed version", exact: true })
-    .click();
-  await page.getByRole("alert").waitFor();
-  assert.match(await page.getByRole("alert").innerText(), /warning/i);
+  assert.equal(await page.getByRole("button", { name: "Publish reviewed version", exact: true }).isDisabled(),true);
+  assert.equal(await page.getByRole("alert").count(),0,"known incomplete requirements do not trigger a server error");
   for (const c of await page.locator(".cf-check input").all()) await c.check();
   await page
     .getByRole("button", { name: "Publish reviewed version", exact: true })
@@ -222,6 +219,8 @@ try {
   await page
     .getByRole("heading", { name: "Дәрежелерге амалдар қолдану." })
     .waitFor();
+  // The current granular map keeps pilot material on its original parent skill.
+  await page.getByRole("button",{name:/Бар материалдарды ашу/}).click();
   const apply = page.locator(".sh-action").filter({ hasText: "Қолдану" });
   assert.equal(await apply.count(), 1);
   assert.equal(await apply.isDisabled(), false);
