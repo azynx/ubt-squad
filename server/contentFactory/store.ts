@@ -3,10 +3,7 @@ import type { Firestore } from "firebase-admin/firestore";
 import type { FactoryUnit } from "./types";
 import { mergeUnits } from "./workflow";
 import pilot from "./data/pilot-drafts.json";
-import historyBatchA from "./data/history-batch-a.json";
-import mathBatchA from "./data/math-batch-a-drafts.json";
-import mathBatchB from "./data/math-batch-b-drafts.json";
-import mathBatchC from "./data/math-batch-c-drafts.json";
+import { BATCH_CATALOG } from "./batchCatalog.generated";
 
 export interface FactoryStore {
   read(): Promise<FactoryUnit[]>;
@@ -25,11 +22,7 @@ export class FirestoreFactoryStore implements FactoryStore {
   constructor(
     private db: Firestore = serverDb,
     private base: readonly FactoryUnit[] = [
-      ...pilot,
-      ...mathBatchA,
-      ...mathBatchB,
-      ...mathBatchC,
-      ...historyBatchA,
+      ...pilot, ...BATCH_CATALOG.flatMap(batch => batch.seeds),
     ] as unknown as FactoryUnit[],
   ) {}
   async readPublished(subjectId: string, language: "kk" | "ru") {
