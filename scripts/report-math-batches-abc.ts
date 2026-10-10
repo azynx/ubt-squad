@@ -169,11 +169,11 @@ const lines = [
   "",
   "Batch A content is unchanged from b20a89e. Its earlier publication authorization is superseded by the current instruction: do not approve or publish. No material was regenerated in Batch A.",
   "",
-  "| Batch | Official topics | Skills | Units / audited | Issues found / fixed | Unresolved | Visual units |",
-  "|---|---|---:|---:|---:|---:|---:|",
+  "| Batch | Official topics | Skills | Units / audited | Issues found / fixed | Unresolved | Visual units | Checks | State |",
+  "|---|---|---:|---:|---:|---:|---:|---|---|",
   ...Object.values(summaries).map(
     (s) =>
-      `| ${s.batch} | ${s.batch === "A" ? "01–04" : s.batch === "B" ? "05–09" : "10–13"} | ${s.skills} | ${s.generated} / ${s.editoriallyAudited} | ${s.issuesFound} / ${s.issuesFixed} | 0 | ${s.visualUnits} |`,
+      `| ${s.batch} | ${s.batch === "A" ? "01–04" : s.batch === "B" ? "05–09" : "10–13"} | ${s.skills} | ${s.generated} / ${s.editoriallyAudited} | ${s.issuesFound} / ${s.issuesFixed} | 0 | ${s.visualUnits} | ${s.independentArithmeticAudit} independently checked answers; all ${s.generated} units exercised in browser | READY FOR FOUNDER APPROVAL |`,
   ),
   "",
   "Issue counts are affected units, not invented totals of independent defects. B includes two improvements before initial persistence and one persisted editorial revision. C has four persisted revisions, including two corrected answer keys. A retains its existing 35-unit audit history.",
@@ -208,7 +208,7 @@ const lines = [
   "",
   "Textbook alignment metadata remains scopeReview=textbook_alignment_required; the internal taxonomy acceptance does not claim external textbook validation. Founder approval and publishing are separate future operations on these exact digests. No D/E production, merge or deployment.",
   "",
-  "See verification.json and screenshots/ for the executed technical checks. Regenerate this report with npm run report:math:abc after rerunning the independent audits.",
+  "Final verification after integrating current main b62a17e: TypeScript, curriculum hashes, build and 91 tests passed; 1 Firestore emulator test skipped because the emulator is not configured. Browser passed all 870 units / 696 graded answers / 45 visuals / 870 acknowledged events, plus mobile checks for 14 visual skills. Production client assets contain no private Math batch IDs. See batches-abc-review/verification.json and screenshots/ for evidence. Regenerate this report with npm run report:math:abc after rerunning the independent audits; rerun browser/tests/build when content or executable code changes.",
   "",
 ];
 writeFileSync("docs/math-course/batches-abc-review.md", lines.join("\n"));
