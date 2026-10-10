@@ -12,7 +12,10 @@ import {
 } from "../src/curriculum/mathCourse";
 import { SEED_LEARNING_UNITS } from "../src/features/subjectHub/seedContent";
 import pilot from "../server/contentFactory/data/pilot-drafts.json";
-import production from "../server/contentFactory/data/math-batch-a-drafts.json";
+import batchA from "../server/contentFactory/data/math-batch-a-drafts.json";
+import batchB from "../server/contentFactory/data/math-batch-b-drafts.json";
+import batchC from "../server/contentFactory/data/math-batch-c-drafts.json";
+const production = [...batchA, ...batchB, ...batchC];
 import preflight from "../docs/content-factory/pilot-release-preflight.json";
 import { contentDigest } from "../server/contentFactory/validation";
 import type { FactoryUnit } from "../server/contentFactory/types";
@@ -82,7 +85,9 @@ const batches = MATH_BATCHES.map((b) => {
     skills: relevant.map((s) => s.skillId),
     skillCount: relevant.length,
     plannedUnitsKK: relevant.length * MATH_PACK_SLOTS.length,
-    state: b.id === "A" ? "awaiting_founder_editorial_review" : "plan_only",
+    state: ["A", "B", "C"].includes(b.id)
+      ? "ready_for_founder_approval"
+      : "plan_only",
     maxSkillsPerProductionRun: 2,
     maxUnitsPerProductionRun: 20,
     stopAfterEachReviewPacket: false,
@@ -94,11 +99,11 @@ const scopePending = skills
   .map((s) => s.skillId);
 const report = {
   schemaVersion: 1,
-  baseMainCommit: "9a88296",
+  baseMainCommit: "b62a17e",
   specId: spec.id,
   sourceUrl: spec.sourceUrl,
   sourceSha256: spec.sourceSha256,
-  stage: "batch_a_content_production; private_needs_review",
+  stage: "batches_abc_content_production; private_needs_review",
   officialSections: spec.sections.length,
   officialTopics: spec.sections.flatMap((s) => s.topics).length,
   granularSkills: skills.length,
@@ -145,7 +150,7 @@ const report = {
     ).length,
     visualLearningUnits: produced.filter((u) => u.payload.visual).length,
     geometryVisuals:
-      "Validated real Batch A root, angle, triangle and unit-circle configurations. Geometry-track batches D/E remain ungenerated.",
+      "Validated real A�C root, angle, triangle, unit-circle, number-line and function-graph configurations. Geometry-track batches D/E remain ungenerated.",
     pilotUnits: inventory,
   },
   batches,
@@ -162,9 +167,9 @@ const lines = [
   "",
   "Base main: `" + report.baseMainCommit + "`. Specification: `math@2026`.",
   "",
-  `**${skills.length} skills, ${report.plannedUnitsKK} planned KK units. Batch A: ${produced.length} generated units, ${stagedSkillIds.size} staged packs, 0 new approvals/publications.**`,
+  `**${skills.length} skills, ${report.plannedUnitsKK} planned KK units. Batches A�C: ${produced.length} generated units, ${stagedSkillIds.size} staged packs, 0 new approvals/publications.**`,
   "",
-  "Official IDs and KK wording below are read from the unchanged pinned specification. KK/RU skill names, prerequisites, pack recipes and proposed scopes are SQUAD pedagogy. Batch A uses the merged topic/skill mapping authorized for production; remaining mappings retain their review gates. Content approval is separate and all new units remain needs_review. Prerequisites guide teaching, never unlock gates.",
+  "Official IDs and KK wording below are read from the unchanged pinned specification. KK/RU skill names, prerequisites, pack recipes and proposed scopes are SQUAD pedagogy. Batches A–C use the merged topic/skill mapping authorized for production; D/E retain their review gates. Content approval is separate and all new units remain needs_review. Prerequisites guide teaching, never unlock gates.",
   "",
   "## Pack budget",
   "",
@@ -174,7 +179,7 @@ const lines = [
   "",
   "## Review-sensitive scope",
   "",
-  "The official analysis topic is broad; it does not explicitly enumerate derivatives, integrals or optimization. Topic-13 choices, infinite geometric sums and cross-sections below require textbook alignment before production. They are proposals, not new official NTC claims. Batch A has no unresolved mapping ambiguity; remaining batches retain their review gates.",
+  "The official analysis topic is broad; it does not explicitly enumerate derivatives, integrals or optimization. Topic-13 choices, infinite geometric sums and cross-sections retain their proposed textbook-alignment metadata. The user authorized production using the merged internal taxonomy for A–C. These are SQUAD teaching scopes, not additional official NTC topics or claims of externally verified textbook alignment.",
   "",
   ...scopePending.map((id) => "- `" + id + "`"),
   "",
@@ -182,7 +187,7 @@ const lines = [
   "",
   "20 Mathematics revision-2 pilot units have a prior founder editorial APPROVE decision in the pinned preflight manifest, while the repository Factory records remain needs_review. This report does not infer production Firestore publication. IDs, versions, skillIds and content digests are preserved. Proposed reuse references below are not remappings, duplicated content, or credited complete granular packs. An editor must confirm each fit; changing an approved payload requires a new reviewed revision.",
   "",
-  `${stagedSkillIds.size} granular skills have 10 private directly assigned units each; 118 have no generated pack. There are 0 published complete granular packs. 20 pilot reuse candidates and existing Hub seed slices stay accessible under their original foundation skill IDs. No foundation or legacy ID is removed.`,
+  `${stagedSkillIds.size} granular skills have 10 private directly assigned units each; ${skills.length - stagedSkillIds.size} have no generated pack. There are 0 published complete granular packs. 20 pilot reuse candidates and existing Hub seed slices stay accessible under their original foundation skill IDs. No foundation or legacy ID is removed.`,
   "",
   "## Batches",
   "",

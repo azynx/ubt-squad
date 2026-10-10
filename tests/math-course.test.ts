@@ -60,9 +60,7 @@ test("all 18 official topics have granular bilingual skills with valid acyclic s
     assert.ok(skill.name.kk && skill.name.ru);
     assert.equal(
       skill.mappingReview,
-      ["01", "02", "03", "04"].includes(
-        skill.officialTopicIds[0].split("/").at(-1)!,
-      )
+      Number(skill.officialTopicIds[0].split("/").at(-1)!) <= 13
         ? "reviewed"
         : "needs_review",
     );
@@ -176,9 +174,9 @@ test("coverage artifact counts repository records separately from production and
     coverage.plannedUnitsKK,
     MATH_COURSE_SKILLS.length * MATH_PACK_SLOTS.length,
   );
-  assert.equal(coverage.inventory.factoryRepositoryMathUnits, 290);
+  assert.equal(coverage.inventory.factoryRepositoryMathUnits, 890);
   assert.equal(coverage.inventory.factoryRepositoryStatuses.published, 0);
-  assert.equal(coverage.inventory.newUnitsGenerated, 270);
+  assert.equal(coverage.inventory.newUnitsGenerated, 870);
   assert.equal(coverage.inventory.granularPacksReady, 0);
   assert.equal(
     coverage.inventory.missingGranularPacks.length,
@@ -188,7 +186,7 @@ test("coverage artifact counts repository records separately from production and
   for (const s of coverage.skills) {
     assert.equal(
       s.currentContentCoverage.directlyAssignedUnits.length,
-      ["01", "02", "03", "04"].includes(s.officialTopic.officialCode) ? 10 : 0,
+      Number(s.officialTopic.officialCode) <= 13 ? 10 : 0,
     );
     assert.equal(s.currentContentCoverage.packReady, false);
     if (["planimetry", "stereometry", "vectors_3d"].includes(s.track))

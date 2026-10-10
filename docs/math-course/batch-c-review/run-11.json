@@ -1,0 +1,160 @@
+{
+  "run": 11,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/progression_modeling",
+      "name": "Прогрессиямен мәтіндік есептер"
+    },
+    {
+      "skillId": "math@2026/skill/function_domain_range",
+      "name": "Функцияның анықталу облысы мен мәндері"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_c_function_domain_range_01_v1",
+      "type": "function"
+    },
+    {
+      "id": "cf_math_c_function_domain_range_02_v1",
+      "type": "function"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_c_progression_modeling_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7404f25192cd75257e3e8beac3c4f5e4820e24958106d024c99ffd807ab63f35"
+    },
+    {
+      "id": "cf_math_c_progression_modeling_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "53654a3bcdedb087bbee65dbc421758266e4a2a54c1104ef5eb6d67265a32d81"
+    },
+    {
+      "id": "cf_math_c_progression_modeling_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "eac76b3221a88078d78b03d94ce392d0272f578c8b273ebbc7e5a01ecdd6170c"
+    },
+    {
+      "id": "cf_math_c_progression_modeling_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "06890e745f36d8a8d316230bcbbb8d47d12dbf07403b4a10d50edbd3c61fc23c"
+    },
+    {
+      "id": "cf_math_c_progression_modeling_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9cc9cfcd8566c420795e08cb57cb329a6a6509185357af2b0519109e53bd3b78"
+    },
+    {
+      "id": "cf_math_c_progression_modeling_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "fdfc868b45e051204d3a790cc0bcbb1860e9b7833df7df8cfe7b57c7a569b878"
+    },
+    {
+      "id": "cf_math_c_progression_modeling_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "181b921b5cb350e39520b1ba13b66c7bb9a7f575eb893548bc883e0cc0465fe9"
+    },
+    {
+      "id": "cf_math_c_progression_modeling_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "901e60d21fb9ae18e6642a8600106e53fea096fb2662efda987be4845316b380"
+    },
+    {
+      "id": "cf_math_c_progression_modeling_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3d247cea634d0df6784d07b62d161eab5667644a6340e78e8035425dc3347994"
+    },
+    {
+      "id": "cf_math_c_progression_modeling_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "fabefc5766f48f07a20461f48087b82665e604cfeb17a96c0345720f79c55be6"
+    },
+    {
+      "id": "cf_math_c_function_domain_range_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "bd60018a655fd349c20f7b1292d113d7dabb657cd87cb569805453987655558e"
+    },
+    {
+      "id": "cf_math_c_function_domain_range_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f71e8d49f63901e9b9f8555e310e50b56c6195e394ad51a74fff2f181a80d3ec"
+    },
+    {
+      "id": "cf_math_c_function_domain_range_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5e687d43673f89ce5aaf030dff1c45fe1bb9fe7cf07bb20d5d4a8713ac6fd194"
+    },
+    {
+      "id": "cf_math_c_function_domain_range_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4f7e2e783fa3fe75b4826512776715ca53fb7ff3282a738242f2c611d8a2f8e9"
+    },
+    {
+      "id": "cf_math_c_function_domain_range_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "abef55e891e941fb7366981a929e8894cb316007d9b977301dd88d5201d1c259"
+    },
+    {
+      "id": "cf_math_c_function_domain_range_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a022dd6d9785cfd35ee9947db44d92591145ea7b444ed5fcb91070fe8c210f39"
+    },
+    {
+      "id": "cf_math_c_function_domain_range_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "85c394d1d1845e771e8a61b5850feb3fc15d1a582d51f645797fee30b198a565"
+    },
+    {
+      "id": "cf_math_c_function_domain_range_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "01e8fa4b453a96c1bb4dfc0c0cf0dc7dbca45ba48971dafe4ff3856d88c7a0a1"
+    },
+    {
+      "id": "cf_math_c_function_domain_range_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "85a9bc6d1292018c28053e02926ad89463eced934271aa3f393896fbdfb1a36b"
+    },
+    {
+      "id": "cf_math_c_function_domain_range_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "30116c47db5b6b7259ed4bc5ff344d7f86fbcf4b1de8cb7cee2782834d6ce9a7"
+    }
+  ]
+}

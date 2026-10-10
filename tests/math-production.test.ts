@@ -6,6 +6,8 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import records from "../server/contentFactory/data/math-batch-a-drafts.json";
 import pilot from "../server/contentFactory/data/pilot-drafts.json";
+import batchB from "../server/contentFactory/data/math-batch-b-drafts.json";
+import batchC from "../server/contentFactory/data/math-batch-c-drafts.json";
 import historyRecords from "../server/contentFactory/data/history-batch-a.json";
 import { FirestoreFactoryStore } from "../server/contentFactory/store";
 import {
@@ -116,8 +118,8 @@ test("run packets are digest-pinned and caps are enforced; independent audit ver
       )
       .digest("hex"),
   );
-  assert.equal(production.generated, 270);
-  assert.equal(production.validated, 270);
+  assert.equal(production.batches.A.generated, 270);
+  assert.equal(production.batches.A.validated, 270);
   assert.equal(production.approved, 0);
   assert.equal(production.published, 0);
 });
@@ -180,10 +182,20 @@ test("production store integrates drafts into founder queue and never substitute
   const store = new FirestoreFactoryStore(fakeDb as any);
   const queue = await store.read();
   assert.equal(queue.filter((u) => u.id.startsWith("cf_math_a_")).length, 270);
-  assert.equal(queue.length, pilot.length + records.length + historyRecords.length);
+  assert.equal(
+    queue.length,
+    pilot.length +
+      records.length +
+      batchB.length +
+      batchC.length +
+      historyRecords.length,
+  );
   assert.equal(new Set(queue.map((u) => u.id)).size, queue.length);
-  for (const record of [...records, ...historyRecords]) {
-    assert.deepEqual(queue.find((u) => u.id === record.id), record);
+  for (const record of [...records, ...batchB, ...batchC, ...historyRecords]) {
+    assert.deepEqual(
+      queue.find((u) => u.id === record.id),
+      record,
+    );
   }
   assert.deepEqual(await store.readPublished("math", "kk"), []);
   assert.deepEqual(await store.readPublished("history", "kk"), []);

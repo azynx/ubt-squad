@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "baseMainCommit": "9a88296",
+  "baseMainCommit": "b62a17e",
   "specId": "math@2026",
   "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/09_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
   "sourceSha256": "820241f58f448ab1519396e21150c57bf776f6d24b62735ce1d7042523c58074",
-  "stage": "batch_a_content_production; private_needs_review",
+  "stage": "batches_abc_content_production; private_needs_review",
   "officialSections": 10,
   "officialTopics": 18,
   "granularSkills": 145,
@@ -30,10 +30,10 @@
   "difficultyPolicy": "Pedagogical pack mix; official 50/30/20 applies to exam assembly, not every teaching pack.",
   "inventory": {
     "productionFirestore": "not_queried; publication status unknown",
-    "factoryRepositoryMathUnits": 290,
+    "factoryRepositoryMathUnits": 890,
     "factoryRepositoryStatuses": {
       "draft": 0,
-      "needs_review": 290,
+      "needs_review": 890,
       "approved": 0,
       "published": 0,
       "archived": 0
@@ -114,13 +114,13 @@
         "skillId": "math@2026/skill/topic_01_reasoning"
       }
     ],
-    "newUnitsGenerated": 270,
-    "newUnitsValidated": 270,
+    "newUnitsGenerated": 870,
+    "newUnitsValidated": 870,
     "newUnitsReviewed": 0,
     "newUnitsApproved": 0,
     "newUnitsPublished": 0,
     "granularPacksReady": 0,
-    "generatedPacksAwaitingReview": 27,
+    "generatedPacksAwaitingReview": 87,
     "missingGranularPacks": [
       "math@2026/skill/principal_square_root",
       "math@2026/skill/root_properties",
@@ -269,66 +269,6 @@
       "math@2026/skill/space_transformations"
     ],
     "skillsAwaitingGeneration": [
-      "math@2026/skill/linear_equations",
-      "math@2026/skill/quadratic_equations",
-      "math@2026/skill/discriminant",
-      "math@2026/skill/quadratic_formula",
-      "math@2026/skill/vieta",
-      "math@2026/skill/quadratic_factorization",
-      "math@2026/skill/rational_equation_domain",
-      "math@2026/skill/rational_equations",
-      "math@2026/skill/basic_trig_equations",
-      "math@2026/skill/trig_equation_transform",
-      "math@2026/skill/trig_equations_interval",
-      "math@2026/skill/irrational_equation_domain",
-      "math@2026/skill/irrational_equations",
-      "math@2026/skill/exponential_equations",
-      "math@2026/skill/exponential_substitution",
-      "math@2026/skill/logarithm_definition",
-      "math@2026/skill/logarithm_laws",
-      "math@2026/skill/log_equation_domain",
-      "math@2026/skill/logarithmic_equations",
-      "math@2026/skill/linear_system_substitution",
-      "math@2026/skill/linear_system_elimination",
-      "math@2026/skill/system_solution_count",
-      "math@2026/skill/nonlinear_systems",
-      "math@2026/skill/symmetric_systems",
-      "math@2026/skill/trig_systems",
-      "math@2026/skill/irrational_systems",
-      "math@2026/skill/exponential_systems",
-      "math@2026/skill/logarithmic_systems",
-      "math@2026/skill/linear_inequalities",
-      "math@2026/skill/quadratic_inequalities",
-      "math@2026/skill/interval_method",
-      "math@2026/skill/rational_inequalities",
-      "math@2026/skill/irrational_inequalities",
-      "math@2026/skill/exponential_inequalities",
-      "math@2026/skill/logarithmic_inequalities",
-      "math@2026/skill/trig_inequalities",
-      "math@2026/skill/linear_inequality_systems",
-      "math@2026/skill/rational_inequality_systems",
-      "math@2026/skill/nonlinear_inequality_systems",
-      "math@2026/skill/exponential_inequality_systems",
-      "math@2026/skill/logarithmic_inequality_systems",
-      "math@2026/skill/arithmetic_progression",
-      "math@2026/skill/arithmetic_nth_term",
-      "math@2026/skill/arithmetic_sum",
-      "math@2026/skill/geometric_progression",
-      "math@2026/skill/geometric_nth_term",
-      "math@2026/skill/geometric_sum",
-      "math@2026/skill/infinite_geometric_sum",
-      "math@2026/skill/progression_modeling",
-      "math@2026/skill/function_domain_range",
-      "math@2026/skill/function_graphs",
-      "math@2026/skill/function_transformations",
-      "math@2026/skill/derivative_meaning",
-      "math@2026/skill/derivative_rules",
-      "math@2026/skill/tangent_line",
-      "math@2026/skill/monotonicity_extrema",
-      "math@2026/skill/optimization_modeling",
-      "math@2026/skill/antiderivative_integral",
-      "math@2026/skill/area_under_graph",
-      "math@2026/skill/applied_equation_models",
       "math@2026/skill/points_lines_angles",
       "math@2026/skill/parallel_perpendicular_plane",
       "math@2026/skill/angle_relationships",
@@ -388,9 +328,9 @@
       "math@2026/skill/vector_space_relations",
       "math@2026/skill/space_transformations"
     ],
-    "geometryLearningUnits": 12,
-    "visualLearningUnits": 15,
-    "geometryVisuals": "Validated real Batch A root, angle, triangle and unit-circle configurations. Geometry-track batches D/E remain ungenerated.",
+    "geometryLearningUnits": 42,
+    "visualLearningUnits": 45,
+    "geometryVisuals": "Validated real A�C root, angle, triangle, unit-circle, number-line and function-graph configurations. Geometry-track batches D/E remain ungenerated.",
     "pilotUnits": [
       {
         "unitId": "cf_pilot_1_1_v1",
@@ -694,7 +634,7 @@
       ],
       "skillCount": 27,
       "plannedUnitsKK": 270,
-      "state": "awaiting_founder_editorial_review",
+      "state": "ready_for_founder_approval",
       "maxSkillsPerProductionRun": 2,
       "maxUnitsPerProductionRun": 20,
       "stopAfterEachReviewPacket": false,
@@ -741,7 +681,7 @@
       ],
       "skillCount": 28,
       "plannedUnitsKK": 280,
-      "state": "plan_only",
+      "state": "ready_for_founder_approval",
       "maxSkillsPerProductionRun": 2,
       "maxUnitsPerProductionRun": 20,
       "stopAfterEachReviewPacket": false,
@@ -791,7 +731,7 @@
       ],
       "skillCount": 32,
       "plannedUnitsKK": 320,
-      "state": "plan_only",
+      "state": "ready_for_founder_approval",
       "maxSkillsPerProductionRun": 2,
       "maxUnitsPerProductionRun": 20,
       "stopAfterEachReviewPacket": false,
@@ -4684,7 +4624,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -4778,11 +4718,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_linear_equations_01_v1",
+          "cf_math_b_linear_equations_02_v1",
+          "cf_math_b_linear_equations_03_v1",
+          "cf_math_b_linear_equations_04_v1",
+          "cf_math_b_linear_equations_05_v1",
+          "cf_math_b_linear_equations_06_v1",
+          "cf_math_b_linear_equations_07_v1",
+          "cf_math_b_linear_equations_08_v1",
+          "cf_math_b_linear_equations_09_v1",
+          "cf_math_b_linear_equations_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -4812,7 +4763,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -4906,11 +4857,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_quadratic_equations_01_v1",
+          "cf_math_b_quadratic_equations_02_v1",
+          "cf_math_b_quadratic_equations_03_v1",
+          "cf_math_b_quadratic_equations_04_v1",
+          "cf_math_b_quadratic_equations_05_v1",
+          "cf_math_b_quadratic_equations_06_v1",
+          "cf_math_b_quadratic_equations_07_v1",
+          "cf_math_b_quadratic_equations_08_v1",
+          "cf_math_b_quadratic_equations_09_v1",
+          "cf_math_b_quadratic_equations_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -4940,7 +4902,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -5034,11 +4996,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_discriminant_01_v1",
+          "cf_math_b_discriminant_02_v1",
+          "cf_math_b_discriminant_03_v1",
+          "cf_math_b_discriminant_04_v1",
+          "cf_math_b_discriminant_05_v1",
+          "cf_math_b_discriminant_06_v1",
+          "cf_math_b_discriminant_07_v1",
+          "cf_math_b_discriminant_08_v1",
+          "cf_math_b_discriminant_09_v1",
+          "cf_math_b_discriminant_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -5067,7 +5040,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -5161,11 +5134,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_quadratic_formula_01_v1",
+          "cf_math_b_quadratic_formula_02_v1",
+          "cf_math_b_quadratic_formula_03_v1",
+          "cf_math_b_quadratic_formula_04_v1",
+          "cf_math_b_quadratic_formula_05_v1",
+          "cf_math_b_quadratic_formula_06_v1",
+          "cf_math_b_quadratic_formula_07_v1",
+          "cf_math_b_quadratic_formula_08_v1",
+          "cf_math_b_quadratic_formula_09_v1",
+          "cf_math_b_quadratic_formula_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -5194,7 +5178,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -5288,11 +5272,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_vieta_01_v1",
+          "cf_math_b_vieta_02_v1",
+          "cf_math_b_vieta_03_v1",
+          "cf_math_b_vieta_04_v1",
+          "cf_math_b_vieta_05_v1",
+          "cf_math_b_vieta_06_v1",
+          "cf_math_b_vieta_07_v1",
+          "cf_math_b_vieta_08_v1",
+          "cf_math_b_vieta_09_v1",
+          "cf_math_b_vieta_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -5322,7 +5317,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -5416,11 +5411,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_quadratic_factorization_01_v1",
+          "cf_math_b_quadratic_factorization_02_v1",
+          "cf_math_b_quadratic_factorization_03_v1",
+          "cf_math_b_quadratic_factorization_04_v1",
+          "cf_math_b_quadratic_factorization_05_v1",
+          "cf_math_b_quadratic_factorization_06_v1",
+          "cf_math_b_quadratic_factorization_07_v1",
+          "cf_math_b_quadratic_factorization_08_v1",
+          "cf_math_b_quadratic_factorization_09_v1",
+          "cf_math_b_quadratic_factorization_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -5450,7 +5456,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -5544,11 +5550,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_rational_equation_domain_01_v1",
+          "cf_math_b_rational_equation_domain_02_v1",
+          "cf_math_b_rational_equation_domain_03_v1",
+          "cf_math_b_rational_equation_domain_04_v1",
+          "cf_math_b_rational_equation_domain_05_v1",
+          "cf_math_b_rational_equation_domain_06_v1",
+          "cf_math_b_rational_equation_domain_07_v1",
+          "cf_math_b_rational_equation_domain_08_v1",
+          "cf_math_b_rational_equation_domain_09_v1",
+          "cf_math_b_rational_equation_domain_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -5578,7 +5595,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -5672,11 +5689,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_rational_equations_01_v1",
+          "cf_math_b_rational_equations_02_v1",
+          "cf_math_b_rational_equations_03_v1",
+          "cf_math_b_rational_equations_04_v1",
+          "cf_math_b_rational_equations_05_v1",
+          "cf_math_b_rational_equations_06_v1",
+          "cf_math_b_rational_equations_07_v1",
+          "cf_math_b_rational_equations_08_v1",
+          "cf_math_b_rational_equations_09_v1",
+          "cf_math_b_rational_equations_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -5705,7 +5733,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -5801,11 +5829,22 @@
         "circle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_basic_trig_equations_01_v1",
+          "cf_math_b_basic_trig_equations_02_v1",
+          "cf_math_b_basic_trig_equations_03_v1",
+          "cf_math_b_basic_trig_equations_04_v1",
+          "cf_math_b_basic_trig_equations_05_v1",
+          "cf_math_b_basic_trig_equations_06_v1",
+          "cf_math_b_basic_trig_equations_07_v1",
+          "cf_math_b_basic_trig_equations_08_v1",
+          "cf_math_b_basic_trig_equations_09_v1",
+          "cf_math_b_basic_trig_equations_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -5835,7 +5874,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -5929,11 +5968,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_trig_equation_transform_01_v1",
+          "cf_math_b_trig_equation_transform_02_v1",
+          "cf_math_b_trig_equation_transform_03_v1",
+          "cf_math_b_trig_equation_transform_04_v1",
+          "cf_math_b_trig_equation_transform_05_v1",
+          "cf_math_b_trig_equation_transform_06_v1",
+          "cf_math_b_trig_equation_transform_07_v1",
+          "cf_math_b_trig_equation_transform_08_v1",
+          "cf_math_b_trig_equation_transform_09_v1",
+          "cf_math_b_trig_equation_transform_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -5962,7 +6012,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -6058,11 +6108,22 @@
         "circle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_trig_equations_interval_01_v1",
+          "cf_math_b_trig_equations_interval_02_v1",
+          "cf_math_b_trig_equations_interval_03_v1",
+          "cf_math_b_trig_equations_interval_04_v1",
+          "cf_math_b_trig_equations_interval_05_v1",
+          "cf_math_b_trig_equations_interval_06_v1",
+          "cf_math_b_trig_equations_interval_07_v1",
+          "cf_math_b_trig_equations_interval_08_v1",
+          "cf_math_b_trig_equations_interval_09_v1",
+          "cf_math_b_trig_equations_interval_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -6092,7 +6153,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -6186,11 +6247,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_irrational_equation_domain_01_v1",
+          "cf_math_b_irrational_equation_domain_02_v1",
+          "cf_math_b_irrational_equation_domain_03_v1",
+          "cf_math_b_irrational_equation_domain_04_v1",
+          "cf_math_b_irrational_equation_domain_05_v1",
+          "cf_math_b_irrational_equation_domain_06_v1",
+          "cf_math_b_irrational_equation_domain_07_v1",
+          "cf_math_b_irrational_equation_domain_08_v1",
+          "cf_math_b_irrational_equation_domain_09_v1",
+          "cf_math_b_irrational_equation_domain_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -6220,7 +6292,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -6314,11 +6386,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_irrational_equations_01_v1",
+          "cf_math_b_irrational_equations_02_v1",
+          "cf_math_b_irrational_equations_03_v1",
+          "cf_math_b_irrational_equations_04_v1",
+          "cf_math_b_irrational_equations_05_v1",
+          "cf_math_b_irrational_equations_06_v1",
+          "cf_math_b_irrational_equations_07_v1",
+          "cf_math_b_irrational_equations_08_v1",
+          "cf_math_b_irrational_equations_09_v1",
+          "cf_math_b_irrational_equations_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -6348,7 +6431,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -6442,11 +6525,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_exponential_equations_01_v1",
+          "cf_math_b_exponential_equations_02_v1",
+          "cf_math_b_exponential_equations_03_v1",
+          "cf_math_b_exponential_equations_04_v1",
+          "cf_math_b_exponential_equations_05_v1",
+          "cf_math_b_exponential_equations_06_v1",
+          "cf_math_b_exponential_equations_07_v1",
+          "cf_math_b_exponential_equations_08_v1",
+          "cf_math_b_exponential_equations_09_v1",
+          "cf_math_b_exponential_equations_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -6476,7 +6570,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -6570,11 +6664,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_exponential_substitution_01_v1",
+          "cf_math_b_exponential_substitution_02_v1",
+          "cf_math_b_exponential_substitution_03_v1",
+          "cf_math_b_exponential_substitution_04_v1",
+          "cf_math_b_exponential_substitution_05_v1",
+          "cf_math_b_exponential_substitution_06_v1",
+          "cf_math_b_exponential_substitution_07_v1",
+          "cf_math_b_exponential_substitution_08_v1",
+          "cf_math_b_exponential_substitution_09_v1",
+          "cf_math_b_exponential_substitution_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -6603,7 +6708,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -6697,11 +6802,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_logarithm_definition_01_v1",
+          "cf_math_b_logarithm_definition_02_v1",
+          "cf_math_b_logarithm_definition_03_v1",
+          "cf_math_b_logarithm_definition_04_v1",
+          "cf_math_b_logarithm_definition_05_v1",
+          "cf_math_b_logarithm_definition_06_v1",
+          "cf_math_b_logarithm_definition_07_v1",
+          "cf_math_b_logarithm_definition_08_v1",
+          "cf_math_b_logarithm_definition_09_v1",
+          "cf_math_b_logarithm_definition_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -6730,7 +6846,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -6824,11 +6940,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_logarithm_laws_01_v1",
+          "cf_math_b_logarithm_laws_02_v1",
+          "cf_math_b_logarithm_laws_03_v1",
+          "cf_math_b_logarithm_laws_04_v1",
+          "cf_math_b_logarithm_laws_05_v1",
+          "cf_math_b_logarithm_laws_06_v1",
+          "cf_math_b_logarithm_laws_07_v1",
+          "cf_math_b_logarithm_laws_08_v1",
+          "cf_math_b_logarithm_laws_09_v1",
+          "cf_math_b_logarithm_laws_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -6858,7 +6985,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -6952,11 +7079,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_log_equation_domain_01_v1",
+          "cf_math_b_log_equation_domain_02_v1",
+          "cf_math_b_log_equation_domain_03_v1",
+          "cf_math_b_log_equation_domain_04_v1",
+          "cf_math_b_log_equation_domain_05_v1",
+          "cf_math_b_log_equation_domain_06_v1",
+          "cf_math_b_log_equation_domain_07_v1",
+          "cf_math_b_log_equation_domain_08_v1",
+          "cf_math_b_log_equation_domain_09_v1",
+          "cf_math_b_log_equation_domain_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -6987,7 +7125,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -7081,11 +7219,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_logarithmic_equations_01_v1",
+          "cf_math_b_logarithmic_equations_02_v1",
+          "cf_math_b_logarithmic_equations_03_v1",
+          "cf_math_b_logarithmic_equations_04_v1",
+          "cf_math_b_logarithmic_equations_05_v1",
+          "cf_math_b_logarithmic_equations_06_v1",
+          "cf_math_b_logarithmic_equations_07_v1",
+          "cf_math_b_logarithmic_equations_08_v1",
+          "cf_math_b_logarithmic_equations_09_v1",
+          "cf_math_b_logarithmic_equations_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -7114,7 +7263,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -7208,11 +7357,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_linear_system_substitution_01_v1",
+          "cf_math_b_linear_system_substitution_02_v1",
+          "cf_math_b_linear_system_substitution_03_v1",
+          "cf_math_b_linear_system_substitution_04_v1",
+          "cf_math_b_linear_system_substitution_05_v1",
+          "cf_math_b_linear_system_substitution_06_v1",
+          "cf_math_b_linear_system_substitution_07_v1",
+          "cf_math_b_linear_system_substitution_08_v1",
+          "cf_math_b_linear_system_substitution_09_v1",
+          "cf_math_b_linear_system_substitution_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -7241,7 +7401,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -7335,11 +7495,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_linear_system_elimination_01_v1",
+          "cf_math_b_linear_system_elimination_02_v1",
+          "cf_math_b_linear_system_elimination_03_v1",
+          "cf_math_b_linear_system_elimination_04_v1",
+          "cf_math_b_linear_system_elimination_05_v1",
+          "cf_math_b_linear_system_elimination_06_v1",
+          "cf_math_b_linear_system_elimination_07_v1",
+          "cf_math_b_linear_system_elimination_08_v1",
+          "cf_math_b_linear_system_elimination_09_v1",
+          "cf_math_b_linear_system_elimination_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -7368,7 +7539,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -7464,11 +7635,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_system_solution_count_01_v1",
+          "cf_math_b_system_solution_count_02_v1",
+          "cf_math_b_system_solution_count_03_v1",
+          "cf_math_b_system_solution_count_04_v1",
+          "cf_math_b_system_solution_count_05_v1",
+          "cf_math_b_system_solution_count_06_v1",
+          "cf_math_b_system_solution_count_07_v1",
+          "cf_math_b_system_solution_count_08_v1",
+          "cf_math_b_system_solution_count_09_v1",
+          "cf_math_b_system_solution_count_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -7498,7 +7680,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -7592,11 +7774,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_nonlinear_systems_01_v1",
+          "cf_math_b_nonlinear_systems_02_v1",
+          "cf_math_b_nonlinear_systems_03_v1",
+          "cf_math_b_nonlinear_systems_04_v1",
+          "cf_math_b_nonlinear_systems_05_v1",
+          "cf_math_b_nonlinear_systems_06_v1",
+          "cf_math_b_nonlinear_systems_07_v1",
+          "cf_math_b_nonlinear_systems_08_v1",
+          "cf_math_b_nonlinear_systems_09_v1",
+          "cf_math_b_nonlinear_systems_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -7626,7 +7819,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -7720,11 +7913,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_symmetric_systems_01_v1",
+          "cf_math_b_symmetric_systems_02_v1",
+          "cf_math_b_symmetric_systems_03_v1",
+          "cf_math_b_symmetric_systems_04_v1",
+          "cf_math_b_symmetric_systems_05_v1",
+          "cf_math_b_symmetric_systems_06_v1",
+          "cf_math_b_symmetric_systems_07_v1",
+          "cf_math_b_symmetric_systems_08_v1",
+          "cf_math_b_symmetric_systems_09_v1",
+          "cf_math_b_symmetric_systems_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -7754,7 +7958,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -7848,11 +8052,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_trig_systems_01_v1",
+          "cf_math_b_trig_systems_02_v1",
+          "cf_math_b_trig_systems_03_v1",
+          "cf_math_b_trig_systems_04_v1",
+          "cf_math_b_trig_systems_05_v1",
+          "cf_math_b_trig_systems_06_v1",
+          "cf_math_b_trig_systems_07_v1",
+          "cf_math_b_trig_systems_08_v1",
+          "cf_math_b_trig_systems_09_v1",
+          "cf_math_b_trig_systems_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -7882,7 +8097,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -7976,11 +8191,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_irrational_systems_01_v1",
+          "cf_math_b_irrational_systems_02_v1",
+          "cf_math_b_irrational_systems_03_v1",
+          "cf_math_b_irrational_systems_04_v1",
+          "cf_math_b_irrational_systems_05_v1",
+          "cf_math_b_irrational_systems_06_v1",
+          "cf_math_b_irrational_systems_07_v1",
+          "cf_math_b_irrational_systems_08_v1",
+          "cf_math_b_irrational_systems_09_v1",
+          "cf_math_b_irrational_systems_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -8010,7 +8236,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -8104,11 +8330,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_exponential_systems_01_v1",
+          "cf_math_b_exponential_systems_02_v1",
+          "cf_math_b_exponential_systems_03_v1",
+          "cf_math_b_exponential_systems_04_v1",
+          "cf_math_b_exponential_systems_05_v1",
+          "cf_math_b_exponential_systems_06_v1",
+          "cf_math_b_exponential_systems_07_v1",
+          "cf_math_b_exponential_systems_08_v1",
+          "cf_math_b_exponential_systems_09_v1",
+          "cf_math_b_exponential_systems_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -8138,7 +8375,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -8232,11 +8469,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_b_logarithmic_systems_01_v1",
+          "cf_math_b_logarithmic_systems_02_v1",
+          "cf_math_b_logarithmic_systems_03_v1",
+          "cf_math_b_logarithmic_systems_04_v1",
+          "cf_math_b_logarithmic_systems_05_v1",
+          "cf_math_b_logarithmic_systems_06_v1",
+          "cf_math_b_logarithmic_systems_07_v1",
+          "cf_math_b_logarithmic_systems_08_v1",
+          "cf_math_b_logarithmic_systems_09_v1",
+          "cf_math_b_logarithmic_systems_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -8265,7 +8513,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -8361,11 +8609,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_linear_inequalities_01_v1",
+          "cf_math_c_linear_inequalities_02_v1",
+          "cf_math_c_linear_inequalities_03_v1",
+          "cf_math_c_linear_inequalities_04_v1",
+          "cf_math_c_linear_inequalities_05_v1",
+          "cf_math_c_linear_inequalities_06_v1",
+          "cf_math_c_linear_inequalities_07_v1",
+          "cf_math_c_linear_inequalities_08_v1",
+          "cf_math_c_linear_inequalities_09_v1",
+          "cf_math_c_linear_inequalities_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -8395,7 +8654,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -8489,11 +8748,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_quadratic_inequalities_01_v1",
+          "cf_math_c_quadratic_inequalities_02_v1",
+          "cf_math_c_quadratic_inequalities_03_v1",
+          "cf_math_c_quadratic_inequalities_04_v1",
+          "cf_math_c_quadratic_inequalities_05_v1",
+          "cf_math_c_quadratic_inequalities_06_v1",
+          "cf_math_c_quadratic_inequalities_07_v1",
+          "cf_math_c_quadratic_inequalities_08_v1",
+          "cf_math_c_quadratic_inequalities_09_v1",
+          "cf_math_c_quadratic_inequalities_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -8523,7 +8793,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -8619,11 +8889,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_interval_method_01_v1",
+          "cf_math_c_interval_method_02_v1",
+          "cf_math_c_interval_method_03_v1",
+          "cf_math_c_interval_method_04_v1",
+          "cf_math_c_interval_method_05_v1",
+          "cf_math_c_interval_method_06_v1",
+          "cf_math_c_interval_method_07_v1",
+          "cf_math_c_interval_method_08_v1",
+          "cf_math_c_interval_method_09_v1",
+          "cf_math_c_interval_method_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -8653,7 +8934,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -8747,11 +9028,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_rational_inequalities_01_v1",
+          "cf_math_c_rational_inequalities_02_v1",
+          "cf_math_c_rational_inequalities_03_v1",
+          "cf_math_c_rational_inequalities_04_v1",
+          "cf_math_c_rational_inequalities_05_v1",
+          "cf_math_c_rational_inequalities_06_v1",
+          "cf_math_c_rational_inequalities_07_v1",
+          "cf_math_c_rational_inequalities_08_v1",
+          "cf_math_c_rational_inequalities_09_v1",
+          "cf_math_c_rational_inequalities_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -8781,7 +9073,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -8875,11 +9167,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_irrational_inequalities_01_v1",
+          "cf_math_c_irrational_inequalities_02_v1",
+          "cf_math_c_irrational_inequalities_03_v1",
+          "cf_math_c_irrational_inequalities_04_v1",
+          "cf_math_c_irrational_inequalities_05_v1",
+          "cf_math_c_irrational_inequalities_06_v1",
+          "cf_math_c_irrational_inequalities_07_v1",
+          "cf_math_c_irrational_inequalities_08_v1",
+          "cf_math_c_irrational_inequalities_09_v1",
+          "cf_math_c_irrational_inequalities_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -8909,7 +9212,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -9003,11 +9306,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_exponential_inequalities_01_v1",
+          "cf_math_c_exponential_inequalities_02_v1",
+          "cf_math_c_exponential_inequalities_03_v1",
+          "cf_math_c_exponential_inequalities_04_v1",
+          "cf_math_c_exponential_inequalities_05_v1",
+          "cf_math_c_exponential_inequalities_06_v1",
+          "cf_math_c_exponential_inequalities_07_v1",
+          "cf_math_c_exponential_inequalities_08_v1",
+          "cf_math_c_exponential_inequalities_09_v1",
+          "cf_math_c_exponential_inequalities_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -9038,7 +9352,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -9132,11 +9446,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_logarithmic_inequalities_01_v1",
+          "cf_math_c_logarithmic_inequalities_02_v1",
+          "cf_math_c_logarithmic_inequalities_03_v1",
+          "cf_math_c_logarithmic_inequalities_04_v1",
+          "cf_math_c_logarithmic_inequalities_05_v1",
+          "cf_math_c_logarithmic_inequalities_06_v1",
+          "cf_math_c_logarithmic_inequalities_07_v1",
+          "cf_math_c_logarithmic_inequalities_08_v1",
+          "cf_math_c_logarithmic_inequalities_09_v1",
+          "cf_math_c_logarithmic_inequalities_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -9166,7 +9491,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -9262,11 +9587,22 @@
         "circle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_trig_inequalities_01_v1",
+          "cf_math_c_trig_inequalities_02_v1",
+          "cf_math_c_trig_inequalities_03_v1",
+          "cf_math_c_trig_inequalities_04_v1",
+          "cf_math_c_trig_inequalities_05_v1",
+          "cf_math_c_trig_inequalities_06_v1",
+          "cf_math_c_trig_inequalities_07_v1",
+          "cf_math_c_trig_inequalities_08_v1",
+          "cf_math_c_trig_inequalities_09_v1",
+          "cf_math_c_trig_inequalities_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -9295,7 +9631,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -9391,11 +9727,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_linear_inequality_systems_01_v1",
+          "cf_math_c_linear_inequality_systems_02_v1",
+          "cf_math_c_linear_inequality_systems_03_v1",
+          "cf_math_c_linear_inequality_systems_04_v1",
+          "cf_math_c_linear_inequality_systems_05_v1",
+          "cf_math_c_linear_inequality_systems_06_v1",
+          "cf_math_c_linear_inequality_systems_07_v1",
+          "cf_math_c_linear_inequality_systems_08_v1",
+          "cf_math_c_linear_inequality_systems_09_v1",
+          "cf_math_c_linear_inequality_systems_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -9425,7 +9772,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -9521,11 +9868,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_rational_inequality_systems_01_v1",
+          "cf_math_c_rational_inequality_systems_02_v1",
+          "cf_math_c_rational_inequality_systems_03_v1",
+          "cf_math_c_rational_inequality_systems_04_v1",
+          "cf_math_c_rational_inequality_systems_05_v1",
+          "cf_math_c_rational_inequality_systems_06_v1",
+          "cf_math_c_rational_inequality_systems_07_v1",
+          "cf_math_c_rational_inequality_systems_08_v1",
+          "cf_math_c_rational_inequality_systems_09_v1",
+          "cf_math_c_rational_inequality_systems_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -9555,7 +9913,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -9649,11 +10007,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_nonlinear_inequality_systems_01_v1",
+          "cf_math_c_nonlinear_inequality_systems_02_v1",
+          "cf_math_c_nonlinear_inequality_systems_03_v1",
+          "cf_math_c_nonlinear_inequality_systems_04_v1",
+          "cf_math_c_nonlinear_inequality_systems_05_v1",
+          "cf_math_c_nonlinear_inequality_systems_06_v1",
+          "cf_math_c_nonlinear_inequality_systems_07_v1",
+          "cf_math_c_nonlinear_inequality_systems_08_v1",
+          "cf_math_c_nonlinear_inequality_systems_09_v1",
+          "cf_math_c_nonlinear_inequality_systems_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -9683,7 +10052,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -9777,11 +10146,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_exponential_inequality_systems_01_v1",
+          "cf_math_c_exponential_inequality_systems_02_v1",
+          "cf_math_c_exponential_inequality_systems_03_v1",
+          "cf_math_c_exponential_inequality_systems_04_v1",
+          "cf_math_c_exponential_inequality_systems_05_v1",
+          "cf_math_c_exponential_inequality_systems_06_v1",
+          "cf_math_c_exponential_inequality_systems_07_v1",
+          "cf_math_c_exponential_inequality_systems_08_v1",
+          "cf_math_c_exponential_inequality_systems_09_v1",
+          "cf_math_c_exponential_inequality_systems_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -9811,7 +10191,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -9905,11 +10285,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_logarithmic_inequality_systems_01_v1",
+          "cf_math_c_logarithmic_inequality_systems_02_v1",
+          "cf_math_c_logarithmic_inequality_systems_03_v1",
+          "cf_math_c_logarithmic_inequality_systems_04_v1",
+          "cf_math_c_logarithmic_inequality_systems_05_v1",
+          "cf_math_c_logarithmic_inequality_systems_06_v1",
+          "cf_math_c_logarithmic_inequality_systems_07_v1",
+          "cf_math_c_logarithmic_inequality_systems_08_v1",
+          "cf_math_c_logarithmic_inequality_systems_09_v1",
+          "cf_math_c_logarithmic_inequality_systems_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -9938,7 +10329,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -10032,11 +10423,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_arithmetic_progression_01_v1",
+          "cf_math_c_arithmetic_progression_02_v1",
+          "cf_math_c_arithmetic_progression_03_v1",
+          "cf_math_c_arithmetic_progression_04_v1",
+          "cf_math_c_arithmetic_progression_05_v1",
+          "cf_math_c_arithmetic_progression_06_v1",
+          "cf_math_c_arithmetic_progression_07_v1",
+          "cf_math_c_arithmetic_progression_08_v1",
+          "cf_math_c_arithmetic_progression_09_v1",
+          "cf_math_c_arithmetic_progression_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -10065,7 +10467,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -10159,11 +10561,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_arithmetic_nth_term_01_v1",
+          "cf_math_c_arithmetic_nth_term_02_v1",
+          "cf_math_c_arithmetic_nth_term_03_v1",
+          "cf_math_c_arithmetic_nth_term_04_v1",
+          "cf_math_c_arithmetic_nth_term_05_v1",
+          "cf_math_c_arithmetic_nth_term_06_v1",
+          "cf_math_c_arithmetic_nth_term_07_v1",
+          "cf_math_c_arithmetic_nth_term_08_v1",
+          "cf_math_c_arithmetic_nth_term_09_v1",
+          "cf_math_c_arithmetic_nth_term_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -10192,7 +10605,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -10286,11 +10699,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_arithmetic_sum_01_v1",
+          "cf_math_c_arithmetic_sum_02_v1",
+          "cf_math_c_arithmetic_sum_03_v1",
+          "cf_math_c_arithmetic_sum_04_v1",
+          "cf_math_c_arithmetic_sum_05_v1",
+          "cf_math_c_arithmetic_sum_06_v1",
+          "cf_math_c_arithmetic_sum_07_v1",
+          "cf_math_c_arithmetic_sum_08_v1",
+          "cf_math_c_arithmetic_sum_09_v1",
+          "cf_math_c_arithmetic_sum_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -10319,7 +10743,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -10413,11 +10837,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_geometric_progression_01_v1",
+          "cf_math_c_geometric_progression_02_v1",
+          "cf_math_c_geometric_progression_03_v1",
+          "cf_math_c_geometric_progression_04_v1",
+          "cf_math_c_geometric_progression_05_v1",
+          "cf_math_c_geometric_progression_06_v1",
+          "cf_math_c_geometric_progression_07_v1",
+          "cf_math_c_geometric_progression_08_v1",
+          "cf_math_c_geometric_progression_09_v1",
+          "cf_math_c_geometric_progression_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -10446,7 +10881,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -10540,11 +10975,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_geometric_nth_term_01_v1",
+          "cf_math_c_geometric_nth_term_02_v1",
+          "cf_math_c_geometric_nth_term_03_v1",
+          "cf_math_c_geometric_nth_term_04_v1",
+          "cf_math_c_geometric_nth_term_05_v1",
+          "cf_math_c_geometric_nth_term_06_v1",
+          "cf_math_c_geometric_nth_term_07_v1",
+          "cf_math_c_geometric_nth_term_08_v1",
+          "cf_math_c_geometric_nth_term_09_v1",
+          "cf_math_c_geometric_nth_term_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -10573,7 +11019,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -10667,11 +11113,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_geometric_sum_01_v1",
+          "cf_math_c_geometric_sum_02_v1",
+          "cf_math_c_geometric_sum_03_v1",
+          "cf_math_c_geometric_sum_04_v1",
+          "cf_math_c_geometric_sum_05_v1",
+          "cf_math_c_geometric_sum_06_v1",
+          "cf_math_c_geometric_sum_07_v1",
+          "cf_math_c_geometric_sum_08_v1",
+          "cf_math_c_geometric_sum_09_v1",
+          "cf_math_c_geometric_sum_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -10701,7 +11158,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "textbook_alignment_required",
       "officialTopic": {
@@ -10795,11 +11252,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_infinite_geometric_sum_01_v1",
+          "cf_math_c_infinite_geometric_sum_02_v1",
+          "cf_math_c_infinite_geometric_sum_03_v1",
+          "cf_math_c_infinite_geometric_sum_04_v1",
+          "cf_math_c_infinite_geometric_sum_05_v1",
+          "cf_math_c_infinite_geometric_sum_06_v1",
+          "cf_math_c_infinite_geometric_sum_07_v1",
+          "cf_math_c_infinite_geometric_sum_08_v1",
+          "cf_math_c_infinite_geometric_sum_09_v1",
+          "cf_math_c_infinite_geometric_sum_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -10829,7 +11297,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -10923,11 +11391,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_progression_modeling_01_v1",
+          "cf_math_c_progression_modeling_02_v1",
+          "cf_math_c_progression_modeling_03_v1",
+          "cf_math_c_progression_modeling_04_v1",
+          "cf_math_c_progression_modeling_05_v1",
+          "cf_math_c_progression_modeling_06_v1",
+          "cf_math_c_progression_modeling_07_v1",
+          "cf_math_c_progression_modeling_08_v1",
+          "cf_math_c_progression_modeling_09_v1",
+          "cf_math_c_progression_modeling_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -10957,7 +11436,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "analysis",
       "scopeReview": "textbook_alignment_required",
       "officialTopic": {
@@ -11053,11 +11532,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_function_domain_range_01_v1",
+          "cf_math_c_function_domain_range_02_v1",
+          "cf_math_c_function_domain_range_03_v1",
+          "cf_math_c_function_domain_range_04_v1",
+          "cf_math_c_function_domain_range_05_v1",
+          "cf_math_c_function_domain_range_06_v1",
+          "cf_math_c_function_domain_range_07_v1",
+          "cf_math_c_function_domain_range_08_v1",
+          "cf_math_c_function_domain_range_09_v1",
+          "cf_math_c_function_domain_range_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -11086,7 +11576,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "analysis",
       "scopeReview": "textbook_alignment_required",
       "officialTopic": {
@@ -11182,11 +11672,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_function_graphs_01_v1",
+          "cf_math_c_function_graphs_02_v1",
+          "cf_math_c_function_graphs_03_v1",
+          "cf_math_c_function_graphs_04_v1",
+          "cf_math_c_function_graphs_05_v1",
+          "cf_math_c_function_graphs_06_v1",
+          "cf_math_c_function_graphs_07_v1",
+          "cf_math_c_function_graphs_08_v1",
+          "cf_math_c_function_graphs_09_v1",
+          "cf_math_c_function_graphs_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -11215,7 +11716,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "analysis",
       "scopeReview": "textbook_alignment_required",
       "officialTopic": {
@@ -11311,11 +11812,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_function_transformations_01_v1",
+          "cf_math_c_function_transformations_02_v1",
+          "cf_math_c_function_transformations_03_v1",
+          "cf_math_c_function_transformations_04_v1",
+          "cf_math_c_function_transformations_05_v1",
+          "cf_math_c_function_transformations_06_v1",
+          "cf_math_c_function_transformations_07_v1",
+          "cf_math_c_function_transformations_08_v1",
+          "cf_math_c_function_transformations_09_v1",
+          "cf_math_c_function_transformations_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -11344,7 +11856,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "analysis",
       "scopeReview": "textbook_alignment_required",
       "officialTopic": {
@@ -11440,11 +11952,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_derivative_meaning_01_v1",
+          "cf_math_c_derivative_meaning_02_v1",
+          "cf_math_c_derivative_meaning_03_v1",
+          "cf_math_c_derivative_meaning_04_v1",
+          "cf_math_c_derivative_meaning_05_v1",
+          "cf_math_c_derivative_meaning_06_v1",
+          "cf_math_c_derivative_meaning_07_v1",
+          "cf_math_c_derivative_meaning_08_v1",
+          "cf_math_c_derivative_meaning_09_v1",
+          "cf_math_c_derivative_meaning_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -11474,7 +11997,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "analysis",
       "scopeReview": "textbook_alignment_required",
       "officialTopic": {
@@ -11568,11 +12091,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_derivative_rules_01_v1",
+          "cf_math_c_derivative_rules_02_v1",
+          "cf_math_c_derivative_rules_03_v1",
+          "cf_math_c_derivative_rules_04_v1",
+          "cf_math_c_derivative_rules_05_v1",
+          "cf_math_c_derivative_rules_06_v1",
+          "cf_math_c_derivative_rules_07_v1",
+          "cf_math_c_derivative_rules_08_v1",
+          "cf_math_c_derivative_rules_09_v1",
+          "cf_math_c_derivative_rules_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -11602,7 +12136,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "analysis",
       "scopeReview": "textbook_alignment_required",
       "officialTopic": {
@@ -11698,11 +12232,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_tangent_line_01_v1",
+          "cf_math_c_tangent_line_02_v1",
+          "cf_math_c_tangent_line_03_v1",
+          "cf_math_c_tangent_line_04_v1",
+          "cf_math_c_tangent_line_05_v1",
+          "cf_math_c_tangent_line_06_v1",
+          "cf_math_c_tangent_line_07_v1",
+          "cf_math_c_tangent_line_08_v1",
+          "cf_math_c_tangent_line_09_v1",
+          "cf_math_c_tangent_line_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -11732,7 +12277,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "analysis",
       "scopeReview": "textbook_alignment_required",
       "officialTopic": {
@@ -11828,11 +12373,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_monotonicity_extrema_01_v1",
+          "cf_math_c_monotonicity_extrema_02_v1",
+          "cf_math_c_monotonicity_extrema_03_v1",
+          "cf_math_c_monotonicity_extrema_04_v1",
+          "cf_math_c_monotonicity_extrema_05_v1",
+          "cf_math_c_monotonicity_extrema_06_v1",
+          "cf_math_c_monotonicity_extrema_07_v1",
+          "cf_math_c_monotonicity_extrema_08_v1",
+          "cf_math_c_monotonicity_extrema_09_v1",
+          "cf_math_c_monotonicity_extrema_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -11861,7 +12417,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "analysis",
       "scopeReview": "textbook_alignment_required",
       "officialTopic": {
@@ -11955,11 +12511,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_optimization_modeling_01_v1",
+          "cf_math_c_optimization_modeling_02_v1",
+          "cf_math_c_optimization_modeling_03_v1",
+          "cf_math_c_optimization_modeling_04_v1",
+          "cf_math_c_optimization_modeling_05_v1",
+          "cf_math_c_optimization_modeling_06_v1",
+          "cf_math_c_optimization_modeling_07_v1",
+          "cf_math_c_optimization_modeling_08_v1",
+          "cf_math_c_optimization_modeling_09_v1",
+          "cf_math_c_optimization_modeling_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -11988,7 +12555,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "analysis",
       "scopeReview": "textbook_alignment_required",
       "officialTopic": {
@@ -12082,11 +12649,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_antiderivative_integral_01_v1",
+          "cf_math_c_antiderivative_integral_02_v1",
+          "cf_math_c_antiderivative_integral_03_v1",
+          "cf_math_c_antiderivative_integral_04_v1",
+          "cf_math_c_antiderivative_integral_05_v1",
+          "cf_math_c_antiderivative_integral_06_v1",
+          "cf_math_c_antiderivative_integral_07_v1",
+          "cf_math_c_antiderivative_integral_08_v1",
+          "cf_math_c_antiderivative_integral_09_v1",
+          "cf_math_c_antiderivative_integral_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -12116,7 +12694,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "analysis",
       "scopeReview": "textbook_alignment_required",
       "officialTopic": {
@@ -12212,11 +12790,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_area_under_graph_01_v1",
+          "cf_math_c_area_under_graph_02_v1",
+          "cf_math_c_area_under_graph_03_v1",
+          "cf_math_c_area_under_graph_04_v1",
+          "cf_math_c_area_under_graph_05_v1",
+          "cf_math_c_area_under_graph_06_v1",
+          "cf_math_c_area_under_graph_07_v1",
+          "cf_math_c_area_under_graph_08_v1",
+          "cf_math_c_area_under_graph_09_v1",
+          "cf_math_c_area_under_graph_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -12246,7 +12835,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "analysis",
       "scopeReview": "textbook_alignment_required",
       "officialTopic": {
@@ -12340,11 +12929,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_c_applied_equation_models_01_v1",
+          "cf_math_c_applied_equation_models_02_v1",
+          "cf_math_c_applied_equation_models_03_v1",
+          "cf_math_c_applied_equation_models_04_v1",
+          "cf_math_c_applied_equation_models_05_v1",
+          "cf_math_c_applied_equation_models_06_v1",
+          "cf_math_c_applied_equation_models_07_v1",
+          "cf_math_c_applied_equation_models_08_v1",
+          "cf_math_c_applied_equation_models_09_v1",
+          "cf_math_c_applied_equation_models_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {

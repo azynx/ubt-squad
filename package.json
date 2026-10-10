@@ -29,7 +29,7 @@
     "produce:math:a": "tsx scripts/produce-math-batch-a.ts",
     "audit:math:a": "python scripts/audit-math-batch-a.py",
     "report:math:editorial": "tsx scripts/report-math-editorial.ts",
-    "test:math:production": "tsx --test tests/math-production.test.ts tests/math-editorial.test.ts",
+    "test:math:production": "tsx --test tests/math-production.test.ts tests/math-editorial.test.ts tests/math-bc-production.test.ts",
     "test:math:production:browser": "tsx tests/math-production-browser.test.ts",
     "test:math-course": "tsx --test tests/math-course.test.ts",
     "test:math-course:browser": "tsx tests/math-course-browser.test.ts",
@@ -44,7 +44,13 @@
     "plan:content-factory": "tsx scripts/plan-content-factory.ts",
     "report:history-course": "tsx scripts/report-history-course.ts",
     "validate:history-course": "tsx scripts/validate-history-course.ts",
-    "test:history-course": "tsx --test tests/history-course.test.ts"
+    "test:history-course": "tsx --test tests/history-course.test.ts",
+    "produce:math:b": "tsx scripts/produce-math-batches-bc.ts --batch=B",
+    "produce:math:c": "tsx scripts/produce-math-batches-bc.ts --batch=C",
+    "audit:math:b": "python scripts/audit-math-batches-bc.py b",
+    "audit:math:c": "python scripts/audit-math-batches-bc.py c",
+    "audit:math:semantic": "python scripts/math-bc-reference-solutions.py",
+    "report:math:abc": "tsx scripts/report-math-batches-abc.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

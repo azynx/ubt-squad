@@ -1,10 +1,10 @@
 # Mathematics granular skill map — production coverage
 
-Base main: `9a88296`. Specification: `math@2026`.
+Base main: `b62a17e`. Specification: `math@2026`.
 
-**145 skills, 1450 planned KK units. Batch A: 270 generated units, 27 staged packs, 0 new approvals/publications.**
+**145 skills, 1450 planned KK units. Batches A�C: 870 generated units, 87 staged packs, 0 new approvals/publications.**
 
-Official IDs and KK wording below are read from the unchanged pinned specification. KK/RU skill names, prerequisites, pack recipes and proposed scopes are SQUAD pedagogy. Batch A uses the merged topic/skill mapping authorized for production; remaining mappings retain their review gates. Content approval is separate and all new units remain needs_review. Prerequisites guide teaching, never unlock gates.
+Official IDs and KK wording below are read from the unchanged pinned specification. KK/RU skill names, prerequisites, pack recipes and proposed scopes are SQUAD pedagogy. Batches A–C use the merged topic/skill mapping authorized for production; D/E retain their review gates. Content approval is separate and all new units remain needs_review. Prerequisites guide teaching, never unlock gates.
 
 ## Pack budget
 
@@ -14,7 +14,7 @@ KK first. RU names are provided; RU course-unit production is not included in th
 
 ## Review-sensitive scope
 
-The official analysis topic is broad; it does not explicitly enumerate derivatives, integrals or optimization. Topic-13 choices, infinite geometric sums and cross-sections below require textbook alignment before production. They are proposals, not new official NTC claims. Batch A has no unresolved mapping ambiguity; remaining batches retain their review gates.
+The official analysis topic is broad; it does not explicitly enumerate derivatives, integrals or optimization. Topic-13 choices, infinite geometric sums and cross-sections retain their proposed textbook-alignment metadata. The user authorized production using the merged internal taxonomy for A–C. These are SQUAD teaching scopes, not additional official NTC topics or claims of externally verified textbook alignment.
 
 - `math@2026/skill/infinite_geometric_sum`
 - `math@2026/skill/function_domain_range`
@@ -35,7 +35,7 @@ The official analysis topic is broad; it does not explicitly enumerate derivativ
 
 20 Mathematics revision-2 pilot units have a prior founder editorial APPROVE decision in the pinned preflight manifest, while the repository Factory records remain needs_review. This report does not infer production Firestore publication. IDs, versions, skillIds and content digests are preserved. Proposed reuse references below are not remappings, duplicated content, or credited complete granular packs. An editor must confirm each fit; changing an approved payload requires a new reviewed revision.
 
-27 granular skills have 10 private directly assigned units each; 118 have no generated pack. There are 0 published complete granular packs. 20 pilot reuse candidates and existing Hub seed slices stay accessible under their original foundation skill IDs. No foundation or legacy ID is removed.
+87 granular skills have 10 private directly assigned units each; 58 have no generated pack. There are 0 published complete granular packs. 20 pilot reuse candidates and existing Hub seed slices stay accessible under their original foundation skill IDs. No foundation or legacy ID is removed.
 
 ## Batches
 
@@ -114,14 +114,14 @@ Official topic: `math@2026/topic/05`
 
 | skillId | KK / RU name | Prerequisites (math@2026/skill/ prefix) | Recipe / count | Visual requirement | Current coverage |
 | --- | --- | --- | --- | --- | --- |
-| math@2026/skill/linear_equations | Сызықтық теңдеулер<br>Линейные уравнения | variable_expressions | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/quadratic_equations | Квадрат теңдеудің құрылымы<br>Структура квадратного уравнения | linear_equations, identities | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/discriminant | Дискриминант және түбірлер саны<br>Дискриминант и число корней | quadratic_equations, principal_square_root | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/quadratic_formula | Квадрат теңдеудің түбірлері<br>Корни квадратного уравнения | discriminant | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/vieta | Виет теоремасы<br>Теорема Виета | quadratic_equations | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/quadratic_factorization | Түбірлер арқылы квадрат үшмүшені жіктеу<br>Разложение квадратного трёхчлена по корням | vieta, quadratic_formula | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/rational_equation_domain | Рационал теңдеудің мүмкін мәндері<br>Допустимые значения рационального уравнения | algebraic_fractions, linear_equations | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/rational_equations | Бөлшек-рационал теңдеулерді шешу<br>Решение дробно-рациональных уравнений | rational_equation_domain, quadratic_formula | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
+| math@2026/skill/linear_equations | Сызықтық теңдеулер<br>Линейные уравнения | variable_expressions | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/quadratic_equations | Квадрат теңдеудің құрылымы<br>Структура квадратного уравнения | linear_equations, identities | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/discriminant | Дискриминант және түбірлер саны<br>Дискриминант и число корней | quadratic_equations, principal_square_root | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/quadratic_formula | Квадрат теңдеудің түбірлері<br>Корни квадратного уравнения | discriminant | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/vieta | Виет теоремасы<br>Теорема Виета | quadratic_equations | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/quadratic_factorization | Түбірлер арқылы квадрат үшмүшені жіктеу<br>Разложение квадратного трёхчлена по корням | vieta, quadratic_formula | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/rational_equation_domain | Рационал теңдеудің мүмкін мәндері<br>Допустимые значения рационального уравнения | algebraic_fractions, linear_equations | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/rational_equations | Бөлшек-рационал теңдеулерді шешу<br>Решение дробно-рациональных уравнений | rational_equation_domain, quadratic_formula | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
 
 ### 06 — Тригонометриялық теңдеулер. Иррационал теңдеулер.
 
@@ -129,11 +129,11 @@ Official topic: `math@2026/topic/06`
 
 | skillId | KK / RU name | Prerequisites (math@2026/skill/ prefix) | Recipe / count | Visual requirement | Current coverage |
 | --- | --- | --- | --- | --- | --- |
-| math@2026/skill/basic_trig_equations | Қарапайым тригонометриялық теңдеулер<br>Простейшие тригонометрические уравнения | unit_circle_values | mathematics / 10 | circle | 0 private assigned; no candidates |
-| math@2026/skill/trig_equation_transform | Тригонометриялық теңдеуді түрлендіру<br>Преобразование тригонометрических уравнений | basic_trig_equations, trig_expression_transform | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/trig_equations_interval | Берілген аралықтағы тригонометриялық түбірлер<br>Тригонометрические корни на заданном промежутке | basic_trig_equations | mathematics / 10 | circle | 0 private assigned; no candidates |
-| math@2026/skill/irrational_equation_domain | Иррационал теңдеудегі шектеулер<br>Ограничения в иррациональном уравнении | root_properties, linear_equations | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/irrational_equations | Иррационал теңдеулер және бөгде түбірлер<br>Иррациональные уравнения и посторонние корни | irrational_equation_domain, quadratic_formula | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
+| math@2026/skill/basic_trig_equations | Қарапайым тригонометриялық теңдеулер<br>Простейшие тригонометрические уравнения | unit_circle_values | mathematics / 10 | circle | 10 private assigned; no candidates |
+| math@2026/skill/trig_equation_transform | Тригонометриялық теңдеуді түрлендіру<br>Преобразование тригонометрических уравнений | basic_trig_equations, trig_expression_transform | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/trig_equations_interval | Берілген аралықтағы тригонометриялық түбірлер<br>Тригонометрические корни на заданном промежутке | basic_trig_equations | mathematics / 10 | circle | 10 private assigned; no candidates |
+| math@2026/skill/irrational_equation_domain | Иррационал теңдеудегі шектеулер<br>Ограничения в иррациональном уравнении | root_properties, linear_equations | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/irrational_equations | Иррационал теңдеулер және бөгде түбірлер<br>Иррациональные уравнения и посторонние корни | irrational_equation_domain, quadratic_formula | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
 
 ### 07 — Көрсеткіштік теңдеулер. Логарифмдік теңдеулер.
 
@@ -141,12 +141,12 @@ Official topic: `math@2026/topic/07`
 
 | skillId | KK / RU name | Prerequisites (math@2026/skill/ prefix) | Recipe / count | Visual requirement | Current coverage |
 | --- | --- | --- | --- | --- | --- |
-| math@2026/skill/exponential_equations | Бір негізге келтірілетін көрсеткіштік теңдеулер<br>Показательные уравнения с общим основанием | exponent_laws, linear_equations | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/exponential_substitution | Көрсеткіштік теңдеудегі алмастыру<br>Замена в показательном уравнении | exponential_equations, quadratic_formula | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/logarithm_definition | Логарифмнің анықтамасы<br>Определение логарифма | exponent_laws | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/logarithm_laws | Логарифмнің қасиеттері<br>Свойства логарифмов | logarithm_definition | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/log_equation_domain | Логарифмдік теңдеудегі анықталу облысы<br>Область определения логарифмического уравнения | logarithm_definition, linear_equations | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/logarithmic_equations | Логарифмдік теңдеулерді шешу<br>Решение логарифмических уравнений | logarithm_laws, log_equation_domain, quadratic_formula | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
+| math@2026/skill/exponential_equations | Бір негізге келтірілетін көрсеткіштік теңдеулер<br>Показательные уравнения с общим основанием | exponent_laws, linear_equations | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/exponential_substitution | Көрсеткіштік теңдеудегі алмастыру<br>Замена в показательном уравнении | exponential_equations, quadratic_formula | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/logarithm_definition | Логарифмнің анықтамасы<br>Определение логарифма | exponent_laws | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/logarithm_laws | Логарифмнің қасиеттері<br>Свойства логарифмов | logarithm_definition | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/log_equation_domain | Логарифмдік теңдеудегі анықталу облысы<br>Область определения логарифмического уравнения | logarithm_definition, linear_equations | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/logarithmic_equations | Логарифмдік теңдеулерді шешу<br>Решение логарифмических уравнений | logarithm_laws, log_equation_domain, quadratic_formula | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
 
 ## 03 Теңдеулер жүйесі
 
@@ -156,11 +156,11 @@ Official topic: `math@2026/topic/08`
 
 | skillId | KK / RU name | Prerequisites (math@2026/skill/ prefix) | Recipe / count | Visual requirement | Current coverage |
 | --- | --- | --- | --- | --- | --- |
-| math@2026/skill/linear_system_substitution | Сызықтық жүйені алмастыру әдісі<br>Подстановка в линейной системе | linear_equations | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/linear_system_elimination | Сызықтық жүйені қосу әдісі<br>Исключение в линейной системе | linear_equations | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/system_solution_count | Сызықтық жүйенің шешімдер саны<br>Число решений линейной системы | linear_system_elimination | mathematics / 10 | coordinate | 0 private assigned; no candidates |
-| math@2026/skill/nonlinear_systems | Сызықтық емес жүйені алмастыру<br>Подстановка в нелинейной системе | linear_system_substitution, quadratic_formula | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/symmetric_systems | Симметриялы жүйелер<br>Симметричные системы | nonlinear_systems, vieta | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
+| math@2026/skill/linear_system_substitution | Сызықтық жүйені алмастыру әдісі<br>Подстановка в линейной системе | linear_equations | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/linear_system_elimination | Сызықтық жүйені қосу әдісі<br>Исключение в линейной системе | linear_equations | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/system_solution_count | Сызықтық жүйенің шешімдер саны<br>Число решений линейной системы | linear_system_elimination | mathematics / 10 | coordinate | 10 private assigned; no candidates |
+| math@2026/skill/nonlinear_systems | Сызықтық емес жүйені алмастыру<br>Подстановка в нелинейной системе | linear_system_substitution, quadratic_formula | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/symmetric_systems | Симметриялы жүйелер<br>Симметричные системы | nonlinear_systems, vieta | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
 
 ### 09 — Тригонометриялық теңдеулер жүйелері. Иррационал теңдеулер жүйелері. Көрсеткіштік теңдеулер жүйелері. Логарифмдік теңдеулер жүйелері.
 
@@ -168,10 +168,10 @@ Official topic: `math@2026/topic/09`
 
 | skillId | KK / RU name | Prerequisites (math@2026/skill/ prefix) | Recipe / count | Visual requirement | Current coverage |
 | --- | --- | --- | --- | --- | --- |
-| math@2026/skill/trig_systems | Тригонометриялық теңдеулер жүйесі<br>Системы тригонометрических уравнений | trig_equation_transform, linear_system_substitution | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/irrational_systems | Иррационал теңдеулер жүйесі<br>Системы иррациональных уравнений | irrational_equations, nonlinear_systems | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/exponential_systems | Көрсеткіштік теңдеулер жүйесі<br>Системы показательных уравнений | exponential_substitution, linear_system_substitution | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/logarithmic_systems | Логарифмдік теңдеулер жүйесі<br>Системы логарифмических уравнений | logarithmic_equations, nonlinear_systems | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
+| math@2026/skill/trig_systems | Тригонометриялық теңдеулер жүйесі<br>Системы тригонометрических уравнений | trig_equation_transform, linear_system_substitution | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/irrational_systems | Иррационал теңдеулер жүйесі<br>Системы иррациональных уравнений | irrational_equations, nonlinear_systems | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/exponential_systems | Көрсеткіштік теңдеулер жүйесі<br>Системы показательных уравнений | exponential_substitution, linear_system_substitution | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/logarithmic_systems | Логарифмдік теңдеулер жүйесі<br>Системы логарифмических уравнений | logarithmic_equations, nonlinear_systems | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
 
 ## 04 Теңсіздіктер
 
@@ -181,14 +181,14 @@ Official topic: `math@2026/topic/10`
 
 | skillId | KK / RU name | Prerequisites (math@2026/skill/ prefix) | Recipe / count | Visual requirement | Current coverage |
 | --- | --- | --- | --- | --- | --- |
-| math@2026/skill/linear_inequalities | Сызықтық теңсіздіктер<br>Линейные неравенства | linear_equations | mathematics / 10 | coordinate | 0 private assigned; no candidates |
-| math@2026/skill/quadratic_inequalities | Квадрат теңсіздіктер<br>Квадратные неравенства | quadratic_formula, linear_inequalities | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/interval_method | Аралықтар әдісі<br>Метод интервалов | quadratic_factorization, linear_inequalities | mathematics / 10 | coordinate | 0 private assigned; no candidates |
-| math@2026/skill/rational_inequalities | Рационал теңсіздіктер<br>Рациональные неравенства | interval_method, rational_equation_domain | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/irrational_inequalities | Қарапайым иррационал теңсіздіктер<br>Простейшие иррациональные неравенства | irrational_equation_domain, quadratic_inequalities | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/exponential_inequalities | Көрсеткіштік теңсіздіктер<br>Показательные неравенства | exponential_equations, linear_inequalities | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/logarithmic_inequalities | Логарифмдік теңсіздіктер<br>Логарифмические неравенства | logarithm_laws, log_equation_domain, linear_inequalities | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/trig_inequalities | Қарапайым тригонометриялық теңсіздіктер<br>Простейшие тригонометрические неравенства | unit_circle_values, linear_inequalities | mathematics / 10 | circle | 0 private assigned; no candidates |
+| math@2026/skill/linear_inequalities | Сызықтық теңсіздіктер<br>Линейные неравенства | linear_equations | mathematics / 10 | coordinate | 10 private assigned; no candidates |
+| math@2026/skill/quadratic_inequalities | Квадрат теңсіздіктер<br>Квадратные неравенства | quadratic_formula, linear_inequalities | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/interval_method | Аралықтар әдісі<br>Метод интервалов | quadratic_factorization, linear_inequalities | mathematics / 10 | coordinate | 10 private assigned; no candidates |
+| math@2026/skill/rational_inequalities | Рационал теңсіздіктер<br>Рациональные неравенства | interval_method, rational_equation_domain | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/irrational_inequalities | Қарапайым иррационал теңсіздіктер<br>Простейшие иррациональные неравенства | irrational_equation_domain, quadratic_inequalities | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/exponential_inequalities | Көрсеткіштік теңсіздіктер<br>Показательные неравенства | exponential_equations, linear_inequalities | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/logarithmic_inequalities | Логарифмдік теңсіздіктер<br>Логарифмические неравенства | logarithm_laws, log_equation_domain, linear_inequalities | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/trig_inequalities | Қарапайым тригонометриялық теңсіздіктер<br>Простейшие тригонометрические неравенства | unit_circle_values, linear_inequalities | mathematics / 10 | circle | 10 private assigned; no candidates |
 
 ## 05 Теңсіздіктер жүйесі
 
@@ -198,11 +198,11 @@ Official topic: `math@2026/topic/11`
 
 | skillId | KK / RU name | Prerequisites (math@2026/skill/ prefix) | Recipe / count | Visual requirement | Current coverage |
 | --- | --- | --- | --- | --- | --- |
-| math@2026/skill/linear_inequality_systems | Сызықтық теңсіздіктер жүйесі<br>Системы линейных неравенств | linear_inequalities | mathematics / 10 | coordinate | 0 private assigned; no candidates |
-| math@2026/skill/rational_inequality_systems | Бөлшек-рационал теңсіздіктер жүйесі<br>Системы дробно-рациональных неравенств | rational_inequalities, linear_inequality_systems | mathematics / 10 | coordinate | 0 private assigned; no candidates |
-| math@2026/skill/nonlinear_inequality_systems | Сызықтық емес теңсіздіктер жүйесі<br>Системы нелинейных неравенств | quadratic_inequalities, linear_inequality_systems | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/exponential_inequality_systems | Көрсеткіштік теңсіздіктер жүйесі<br>Системы показательных неравенств | exponential_inequalities, linear_inequality_systems | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/logarithmic_inequality_systems | Логарифмдік теңсіздіктер жүйесі<br>Системы логарифмических неравенств | logarithmic_inequalities, linear_inequality_systems | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
+| math@2026/skill/linear_inequality_systems | Сызықтық теңсіздіктер жүйесі<br>Системы линейных неравенств | linear_inequalities | mathematics / 10 | coordinate | 10 private assigned; no candidates |
+| math@2026/skill/rational_inequality_systems | Бөлшек-рационал теңсіздіктер жүйесі<br>Системы дробно-рациональных неравенств | rational_inequalities, linear_inequality_systems | mathematics / 10 | coordinate | 10 private assigned; no candidates |
+| math@2026/skill/nonlinear_inequality_systems | Сызықтық емес теңсіздіктер жүйесі<br>Системы нелинейных неравенств | quadratic_inequalities, linear_inequality_systems | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/exponential_inequality_systems | Көрсеткіштік теңсіздіктер жүйесі<br>Системы показательных неравенств | exponential_inequalities, linear_inequality_systems | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/logarithmic_inequality_systems | Логарифмдік теңсіздіктер жүйесі<br>Системы логарифмических неравенств | logarithmic_inequalities, linear_inequality_systems | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
 
 ## 06 Тізбектер
 
@@ -212,14 +212,14 @@ Official topic: `math@2026/topic/12`
 
 | skillId | KK / RU name | Prerequisites (math@2026/skill/ prefix) | Recipe / count | Visual requirement | Current coverage |
 | --- | --- | --- | --- | --- | --- |
-| math@2026/skill/arithmetic_progression | Арифметикалық прогрессия және айырма<br>Арифметическая прогрессия и разность | variable_expressions | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/arithmetic_nth_term | Арифметикалық прогрессияның n-ші мүшесі<br>n-й член арифметической прогрессии | arithmetic_progression | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/arithmetic_sum | Арифметикалық прогрессияның қосындысы<br>Сумма арифметической прогрессии | arithmetic_nth_term | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/geometric_progression | Геометриялық прогрессия және еселік<br>Геометрическая прогрессия и знаменатель | exponent_laws | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/geometric_nth_term | Геометриялық прогрессияның n-ші мүшесі<br>n-й член геометрической прогрессии | geometric_progression | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/geometric_sum | Геометриялық прогрессияның қосындысы<br>Сумма геометрической прогрессии | geometric_nth_term | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/infinite_geometric_sum | Шексіз кемімелі геометриялық прогрессия<br>Бесконечно убывающая геометрическая прогрессия | geometric_sum, fraction_expressions | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/progression_modeling | Прогрессиямен мәтіндік есептер<br>Текстовые задачи на прогрессии | arithmetic_sum, geometric_sum | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
+| math@2026/skill/arithmetic_progression | Арифметикалық прогрессия және айырма<br>Арифметическая прогрессия и разность | variable_expressions | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/arithmetic_nth_term | Арифметикалық прогрессияның n-ші мүшесі<br>n-й член арифметической прогрессии | arithmetic_progression | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/arithmetic_sum | Арифметикалық прогрессияның қосындысы<br>Сумма арифметической прогрессии | arithmetic_nth_term | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/geometric_progression | Геометриялық прогрессия және еселік<br>Геометрическая прогрессия и знаменатель | exponent_laws | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/geometric_nth_term | Геометриялық прогрессияның n-ші мүшесі<br>n-й член геометрической прогрессии | geometric_progression | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/geometric_sum | Геометриялық прогрессияның қосындысы<br>Сумма геометрической прогрессии | geometric_nth_term | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/infinite_geometric_sum | Шексіз кемімелі геометриялық прогрессия<br>Бесконечно убывающая геометрическая прогрессия | geometric_sum, fraction_expressions | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/progression_modeling | Прогрессиямен мәтіндік есептер<br>Текстовые задачи на прогрессии | arithmetic_sum, geometric_sum | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
 
 ## 07 Математикалық модельдеу мен талдау
 
@@ -229,17 +229,17 @@ Official topic: `math@2026/topic/13`
 
 | skillId | KK / RU name | Prerequisites (math@2026/skill/ prefix) | Recipe / count | Visual requirement | Current coverage |
 | --- | --- | --- | --- | --- | --- |
-| math@2026/skill/function_domain_range | Функцияның анықталу облысы мен мәндері<br>Область определения и значения функции | rational_equation_domain, log_equation_domain | mathematics / 10 | coordinate | 0 private assigned; no candidates |
-| math@2026/skill/function_graphs | Функция графигін оқу<br>Чтение графика функции | function_domain_range | mathematics / 10 | coordinate | 0 private assigned; no candidates |
-| math@2026/skill/function_transformations | Функция графигін түрлендіру<br>Преобразования графика функции | function_graphs | mathematics / 10 | coordinate | 0 private assigned; no candidates |
-| math@2026/skill/derivative_meaning | Туындының геометриялық және физикалық мағынасы<br>Геометрический и физический смысл производной | function_graphs | mathematics / 10 | coordinate | 0 private assigned; no candidates |
-| math@2026/skill/derivative_rules | Туындыны есептеу ережелері<br>Правила вычисления производной | derivative_meaning, exponent_laws | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/tangent_line | Графикке жанаманың теңдеуі<br>Уравнение касательной к графику | derivative_rules, linear_equations | mathematics / 10 | coordinate | 0 private assigned; no candidates |
-| math@2026/skill/monotonicity_extrema | Функцияның өсуі, кемуі және экстремумдары<br>Монотонность и экстремумы функции | derivative_rules, interval_method | mathematics / 10 | coordinate | 0 private assigned; no candidates |
-| math@2026/skill/optimization_modeling | Шектеулері бар оңтайландыру моделі<br>Модель оптимизации с ограничениями | monotonicity_extrema | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/antiderivative_integral | Алғашқы функция және анықталған интеграл<br>Первообразная и определённый интеграл | derivative_rules | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
-| math@2026/skill/area_under_graph | График астындағы аудан<br>Площадь под графиком | antiderivative_integral, function_graphs | mathematics / 10 | coordinate | 0 private assigned; no candidates |
-| math@2026/skill/applied_equation_models | Мәтіндік есептің математикалық моделі<br>Математическая модель текстовой задачи | rational_equations, linear_system_substitution | mathematics / 10 | No required diagram | 0 private assigned; no candidates |
+| math@2026/skill/function_domain_range | Функцияның анықталу облысы мен мәндері<br>Область определения и значения функции | rational_equation_domain, log_equation_domain | mathematics / 10 | coordinate | 10 private assigned; no candidates |
+| math@2026/skill/function_graphs | Функция графигін оқу<br>Чтение графика функции | function_domain_range | mathematics / 10 | coordinate | 10 private assigned; no candidates |
+| math@2026/skill/function_transformations | Функция графигін түрлендіру<br>Преобразования графика функции | function_graphs | mathematics / 10 | coordinate | 10 private assigned; no candidates |
+| math@2026/skill/derivative_meaning | Туындының геометриялық және физикалық мағынасы<br>Геометрический и физический смысл производной | function_graphs | mathematics / 10 | coordinate | 10 private assigned; no candidates |
+| math@2026/skill/derivative_rules | Туындыны есептеу ережелері<br>Правила вычисления производной | derivative_meaning, exponent_laws | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/tangent_line | Графикке жанаманың теңдеуі<br>Уравнение касательной к графику | derivative_rules, linear_equations | mathematics / 10 | coordinate | 10 private assigned; no candidates |
+| math@2026/skill/monotonicity_extrema | Функцияның өсуі, кемуі және экстремумдары<br>Монотонность и экстремумы функции | derivative_rules, interval_method | mathematics / 10 | coordinate | 10 private assigned; no candidates |
+| math@2026/skill/optimization_modeling | Шектеулері бар оңтайландыру моделі<br>Модель оптимизации с ограничениями | monotonicity_extrema | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/antiderivative_integral | Алғашқы функция және анықталған интеграл<br>Первообразная и определённый интеграл | derivative_rules | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
+| math@2026/skill/area_under_graph | График астындағы аудан<br>Площадь под графиком | antiderivative_integral, function_graphs | mathematics / 10 | coordinate | 10 private assigned; no candidates |
+| math@2026/skill/applied_equation_models | Мәтіндік есептің математикалық моделі<br>Математическая модель текстовой задачи | rational_equations, linear_system_substitution | mathematics / 10 | No required diagram | 10 private assigned; no candidates |
 
 ## 08 Планиметрия
 
