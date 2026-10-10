@@ -1,0 +1,134 @@
+[
+  {
+    "id": "batch_a_besshatyr",
+    "topicId": "batch_a",
+    "assetType": "real_photo",
+    "depictionKind": "modern_photo",
+    "title": {
+      "kk": "Бесшатыр қорымының қазіргі көрінісі",
+      "ru": "Современный вид некрополя Бесшатыр"
+    },
+    "sourceName": "Wikimedia Commons",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Besshatyr.jpg",
+    "creator": "Yakov Fedorov",
+    "dateOrPeriod": {
+      "kk": "2016-09-10 13:27:45",
+      "ru": "2016-09-10 13:27:45"
+    },
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution": "Yakov Fedorov / File:Besshatyr.jpg / CC BY-SA 4.0",
+    "usageAllowed": true,
+    "authenticityNote": {
+      "kk": "Бесшатыр қорымының қазіргі көрінісі Бұл ежелгі кезеңде түсірілген фото емес.",
+      "ru": "Современная фотография; не фотография древней эпохи. Атрибуция отдельных музейных предметов не предполагается."
+    },
+    "reviewStatus": "verified_reusable",
+    "localFilename": "/history-media/batch_a_besshatyr.webp",
+    "changes": "Resized to max 1280px; re-encoded WebP. Derivative retains original CC BY-SA license.",
+    "citations": [],
+    "review": {
+      "reviewer": "Codex source and rights audit (not founder publication approval)",
+      "method": "source_audit",
+      "reviewedAt": "2026-10-10",
+      "rightsApproved": true,
+      "historicalApproved": true
+    },
+    "retrievedAt": "2026-10-10",
+    "dimensions": {
+      "width": 1280,
+      "height": 853
+    },
+    "sha256": "b5645a5ee68492309315b8ad5da2331f9eaa0490c6d6c66aec512c26349fcca2",
+    "bytes": 204132,
+    "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Besshatyr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "id": "batch_a_gold",
+    "topicId": "batch_a",
+    "assetType": "museum_artifact",
+    "depictionKind": "modern_photo",
+    "title": {
+      "kk": "Музей көрмесіндегі сақ алтын бұйымдары: жеке қорым атрибуциясы берілмеген",
+      "ru": "Золотые предметы сакской культуры в музейной экспозиции; отдельные могильники не атрибутируются"
+    },
+    "sourceName": "Wikimedia Commons",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Saka_gold_objects.jpg",
+    "creator": "eggry",
+    "dateOrPeriod": {
+      "kk": "2018-12-05",
+      "ru": "2018-12-05"
+    },
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "attribution": "eggry / File:Saka gold objects.jpg / CC BY-SA 2.0",
+    "usageAllowed": true,
+    "authenticityNote": {
+      "kk": "Музей көрмесіндегі сақ алтын бұйымдары: жеке қорым атрибуциясы берілмеген Бұл ежелгі кезеңде түсірілген фото емес.",
+      "ru": "Современная фотография; не фотография древней эпохи. Атрибуция отдельных музейных предметов не предполагается."
+    },
+    "reviewStatus": "verified_reusable",
+    "localFilename": "/history-media/batch_a_gold.webp",
+    "changes": "Resized to max 1280px; re-encoded WebP. Derivative retains original CC BY-SA license.",
+    "citations": [],
+    "review": {
+      "reviewer": "Codex source and rights audit (not founder publication approval)",
+      "method": "source_audit",
+      "reviewedAt": "2026-10-10",
+      "rightsApproved": true,
+      "historicalApproved": true
+    },
+    "retrievedAt": "2026-10-10",
+    "dimensions": {
+      "width": 1280,
+      "height": 854
+    },
+    "sha256": "22c1fb9629285a4967aebdad8ee8125c8129a4b7839ca52bbae4d7cf3e7e4fe0",
+    "bytes": 80604,
+    "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Saka_gold_objects.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "id": "batch_a_pot",
+    "topicId": "batch_a",
+    "assetType": "museum_artifact",
+    "depictionKind": "modern_photo",
+    "title": {
+      "kk": "Музей көрмесіндегі сақ қола қазаны: нақты қазба орны бұл фото арқылы анықталмайды",
+      "ru": "Сакский бронзовый котёл в музейной экспозиции; место раскопок по фотографии не определяется"
+    },
+    "sourceName": "Wikimedia Commons",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Saka_bronze_pot.jpg",
+    "creator": "eggry",
+    "dateOrPeriod": {
+      "kk": "2018-12-05 19:29:03",
+      "ru": "2018-12-05 19:29:03"
+    },
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "attribution": "eggry / File:Saka bronze pot.jpg / CC BY-SA 2.0",
+    "usageAllowed": true,
+    "authenticityNote": {
+      "kk": "Музей көрмесіндегі сақ қола қазаны: нақты қазба орны бұл фото арқылы анықталмайды Бұл ежелгі кезеңде түсірілген фото емес.",
+      "ru": "Современная фотография; не фотография древней эпохи. Атрибуция отдельных музейных предметов не предполагается."
+    },
+    "reviewStatus": "verified_reusable",
+    "localFilename": "/history-media/batch_a_pot.webp",
+    "changes": "Resized to max 1280px; re-encoded WebP. Derivative retains original CC BY-SA license.",
+    "citations": [],
+    "review": {
+      "reviewer": "Codex source and rights audit (not founder publication approval)",
+      "method": "source_audit",
+      "reviewedAt": "2026-10-10",
+      "rightsApproved": true,
+      "historicalApproved": true
+    },
+    "retrievedAt": "2026-10-10",
+    "dimensions": {
+      "width": 1280,
+      "height": 854
+    },
+    "sha256": "8e991a08b9a316b55052a8d20b63f27a5fecc0330f792a714fe3239ada34a455",
+    "bytes": 87512,
+    "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/Saka_bronze_pot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  }
+]

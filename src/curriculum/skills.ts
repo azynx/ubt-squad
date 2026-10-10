@@ -4,6 +4,7 @@ import { curriculumSubject } from './registry';
 import { learningRecipe } from './recipes';
 import type { InternalSkill } from './types';
 import { MATH_COURSE_SKILLS } from './mathCourse';
+import { HISTORY_BATCH_A_SKILLS } from './historyBatchA';
 
 /** Explicit editorial crosswalk. Multiple candidates never become question-level mappings. */
 export const LEGACY_TOPIC_CROSSWALK: Record<string, string[]> = {
@@ -58,6 +59,7 @@ const cs = (id: string, kk: string, ru: string, code: string, prereqs: string[])
 });
 export const INTERNAL_SKILLS: readonly InternalSkill[] = [...foundationSkills, ...legacySkills,
   ...MATH_COURSE_SKILLS,
+  ...HISTORY_BATCH_A_SKILLS,
   cs('variables','Айнымалылар','Переменные','06',[]),
   cs('conditions','Шарттар','Условия','06',['variables']),
   cs('loops','Циклдер','Циклы','06',['variables','conditions']),

@@ -17,12 +17,14 @@ export function LearningSession({
   onFinish,
   onClose,
   subjectLabel,
+  reviewMode = false,
 }: {
   units: LearningUnit[];
   language: HubLanguage;
   onFinish: (result: LearningSessionResult) => Promise<void>;
   onClose: () => void;
   subjectLabel?: string;
+  reviewMode?: boolean;
 }) {
   const [sessionId] = useState(() => crypto.randomUUID()),
     [index, setIndex] = useState(0),
@@ -113,9 +115,9 @@ export function LearningSession({
         <div className="sh-success-icon">
           <Check />
         </div>
-        <span className="sh-kicker">LEARNING EVIDENCE</span>
+        <span className="sh-kicker">{reviewMode ? "EDITORIAL TEST / needs_review" : "LEARNING EVIDENCE"}</span>
         <h2>{tr(language, "Сессия сақталды", "Сессия сохранена")}</h2>
-        {units.every((u) => u.action === "challenge") && (
+        {!reviewMode && units.every((u) => u.action === "challenge") && (
           <p className="sh-challenge-receipt">
             {tr(
               language,
@@ -127,15 +129,15 @@ export function LearningSession({
         <p>
           {tr(
             language,
-            "Оқу әрекеттері аккаунтыңа жазылды. Бұл тақырыпты толық меңгердің деген белгі емес.",
-            "Учебные действия записаны в аккаунт. Это не означает, что тема полностью освоена.",
+            reviewMode ? "Редакциялық сынақ сақталды. Оқушы learningEvents, XP және mastery өзгермеді." : "Оқу әрекеттері аккаунтыңа жазылды. Бұл тақырыпты толық меңгердің деген белгі емес.",
+            reviewMode ? "Редакционный тест сохранён. Ученические learningEvents, XP и mastery не изменены." : "Учебные действия записаны в аккаунт. Это не означает, что тема полностью освоена.",
           )}
         </p>
         <p className="sh-muted">
           {tr(
             language,
-            "Дәлел күйін нақты жауаптар, сұрақтардың әртүрлілігі және уақыт аралығы анықтайды.",
-            "Состояние доказательств определяют реальные ответы, разнообразие вопросов и временные интервалы.",
+            reviewMode ? "Сынақ founder мақұлдауы немесе жариялау емес." : "Дәлел күйін нақты жауаптар, сұрақтардың әртүрлілігі және уақыт аралығы анықтайды.",
+            reviewMode ? "Тест не является founder approval или публикацией." : "Состояние доказательств определяют реальные ответы, разнообразие вопросов и временные интервалы.",
           )}
         </p>
         <button className="sh-button sh-button-gold" onClick={onClose}>
@@ -309,8 +311,8 @@ export function LearningSession({
       <p className="sh-muted sh-small">
         {tr(
           language,
-          "Сессияны аяқтағанда ғана әрекеттер аккаунтыңа жазылады.",
-          "Действия записываются в аккаунт после завершения сессии.",
+          reviewMode ? "Сессия аяқталғанда редакциялық сынақ қана сақталады. Оқушы деректері өзгермейді." : "Сессияны аяқтағанда ғана әрекеттер аккаунтыңа жазылады.",
+          reviewMode ? "После завершения сохранится только редакционный тест. Данные ученика не изменятся." : "Действия записываются в аккаунт после завершения сессии.",
         )}
       </p>
     </section>

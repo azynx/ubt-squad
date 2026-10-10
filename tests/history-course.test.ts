@@ -100,13 +100,13 @@ test("KK budgets derive from realistic 8–10-slot profiles and visual slots, no
 });
 
 test("new review catalog does not activate unreviewed skills or reinterpret existing evidence", () => {
-  const fresh = HISTORY_COURSE_SKILLS.find(s => s.skillId === historySkillId("first_humans_kazakhstan"))!;
+  const fresh = HISTORY_COURSE_SKILLS.find(s => s.skillId === historySkillId("first_turkic_khaganate"))!;
   assert.equal(internalSkill(fresh.skillId), undefined);
   assert.throws(() => validateGenerationRequest({ subjectId: "history", specId: "history@2026", officialSectionId: "history@2026/section/01", officialTopicId: "history@2026/topic/01", skillId: fresh.skillId, learningAction: "timeline", proofType: "understand", difficulty: "easy", questionFormat: "single_choice", language: "kk" }, "2026-10-09"), /Unknown or unreviewed/);
   const live = internalSkill(historySkillId("khanate_foundation"))!;
   assert.equal(live.mappingReview, "reviewed");
   assert.equal(HISTORY_COURSE_SKILLS.find(s => s.skillId === live.skillId)!.mappingReview, "needs_review");
-  assert.equal(INTERNAL_SKILLS.filter(s => s.subjectId === "history").length, 86);
+  assert.equal(INTERNAL_SKILLS.filter(s => s.subjectId === "history").length, 119);
 });
 
 test("legacy, question mappings, Khanate units/assets and media retain pinned original identities and digests", () => {
@@ -143,10 +143,11 @@ test("planned slots and reuse candidates cannot be reported as completed or newl
   assert.ok(r.scopePending.some(s => s.skillId === historySkillId("camp_system_comparison")));
 });
 
-test("JSON and full bilingual Markdown report regenerate deterministically", () => {
-  const files = historyReportFiles();
-  for (const [file, expected] of Object.entries(files)) assert.equal(readFileSync(file, "utf8").replace(/\r\n/g, "\n"), expected, file);
-  const markdown = files["docs/history-course/skill-map.md"];
+test("immutable PR37 planning snapshot retains its complete bilingual taxonomy", () => {
+  const snapshot=JSON.parse(readFileSync("docs/history-course/coverage.json","utf8"));
+  const current=buildHistoryCoverage();
+  for (const key of ["granularSkills","plannedUnitsKK","estimatedVisualUnits","visualHeavySkills","topicCoverage","batches","prerequisites","conceptGroups"] as const) assert.deepEqual(snapshot[key],current[key],key);
+  const markdown = readFileSync("docs/history-course/skill-map.md","utf8");
   for (const d of HISTORY_SKILL_DEFINITIONS) {
     assert.ok(markdown.includes(d.name.kk));
     assert.ok(markdown.includes(d.name.ru));

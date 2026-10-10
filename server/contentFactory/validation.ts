@@ -73,7 +73,9 @@ export function validateRequest(
   if (
     (learningAction === "learn" &&
       !["understand", "trace", "debug", "inference"].includes(r.proofType)) ||
-    (learningAction !== "learn" && r.proofType !== learningAction)
+    (learningAction !== "learn" && r.proofType !== learningAction &&
+      !(r.subjectId === "history" && learningAction === "apply" &&
+        ["chronology", "cause_effect"].includes(r.proofType)))
   )
     throw new Error("Learning action/proof mismatch");
   const assessment = [
@@ -344,6 +346,7 @@ export function validateUnit(
   if (!["ai_generated", "authored", "canonical"].includes(u.sourceType))
     errors.push("Invalid source type");
   const payloadKeys = [
+    "historyStage", "sourceReferences", "ancientVisual",
     "title",
     "body",
     "prompt",

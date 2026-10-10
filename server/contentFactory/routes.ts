@@ -22,6 +22,10 @@ import { activeSpecification } from "../../src/curriculum/catalog";
 import { INTERNAL_SKILLS } from "../../src/curriculum/skills";
 import { LEARNING_RECIPES } from "../../src/curriculum/recipes";
 import { backendErrorCode } from "./backendErrorCode";
+import { isHistoryBatchASkill } from "../../src/curriculum/historyBatchA";
+import { hubUnit, contentDigest } from "./validation";
+import { historyReviewReceipt } from "./historyReview";
+import { serverDb } from "../firebaseServer";
 
 export function registerContentFactory(
   app: Express,
@@ -30,6 +34,7 @@ export function registerContentFactory(
     generate?: (prompt: string) => Promise<string>;
     founderGuard?: RequestHandler;
     now?: () => string;
+    reviewSink?: (receipt: ReturnType<typeof historyReviewReceipt>) => Promise<void>;
   } = {},
 ) {
   const store = options.store ?? new FirestoreFactoryStore(),
@@ -100,6 +105,17 @@ export function registerContentFactory(
   );
   const root = "/api/content-factory";
   app.use(root, options.founderGuard ?? requireFounder);
+  app.get(`${root}/history-batch-a/preview`, wrap(async (_req,res)=>{
+    const all = await store.read();
+    const drafts = all.filter(u=>isHistoryBatchASkill(u.skillId) && u.status==="needs_review" && !validateUnit(u,all,now()).errors.length);
+    res.set("Cache-Control","no-store").json({reviewOnly:true,units:drafts.map(hubUnit),digests:Object.fromEntries(drafts.map(u=>[u.id,contentDigest(u)]))});
+  }));
+  app.post(`${root}/history-batch-a/review-session`, createUserRateLimit(30), wrap(async (req,res)=>{
+    const receipt=historyReviewReceipt(req.body,await store.read(),req.firebaseUser!.uid,now());
+    if (options.reviewSink) await options.reviewSink(receipt);
+    else await serverDb.collection("contentFactoryReviewSessions").doc(`${receipt.userId}_${receipt.sessionId}`).create(receipt);
+    res.set("Cache-Control","no-store").json({reviewSaved:true,learningEventsWritten:0});
+  }));
   app.get(
     root,
     wrap(async (_req, res) => {

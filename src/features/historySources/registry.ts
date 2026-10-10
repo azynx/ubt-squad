@@ -1,6 +1,7 @@
 import type { HistoryAsset, HistoryManifest } from "./types";
 import { manifestAssets } from "./policy";
 import pilot from "./historyAssets/khanate_foundation.json";
+import ancientAssets from "./batchAAssets.json";
 export const historyManifests = [pilot] as unknown as HistoryManifest[];
 export const historyManifest = (
   topicId: string,
@@ -9,7 +10,7 @@ export const historyManifest = (
     ? historyManifests[0]
     : undefined;
 export const historyAsset = (id: string): HistoryAsset | undefined =>
-  historyManifests.flatMap(manifestAssets).find((a) => a.id === id);
+  [...historyManifests.flatMap(manifestAssets), ...(ancientAssets as unknown as HistoryAsset[])].find((a) => a.id === id);
 export function assetCitations(asset: HistoryAsset) {
   return (
     historyManifest(asset.topicId)?.citations.filter((c) =>
