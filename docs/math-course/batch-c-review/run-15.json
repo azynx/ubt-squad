@@ -1,0 +1,151 @@
+{
+  "run": 15,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/optimization_modeling",
+      "name": "Шектеулері бар оңтайландыру моделі"
+    },
+    {
+      "skillId": "math@2026/skill/antiderivative_integral",
+      "name": "Алғашқы функция және анықталған интеграл"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_c_optimization_modeling_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "fa4e8c48c0f1ed520d32475cab916c9ecb2be1321dcf30bce1dac64900f60894"
+    },
+    {
+      "id": "cf_math_c_optimization_modeling_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1027e413899526ea364bf4a57e649b7ba5737141afa2ac9717a622672bc1f096"
+    },
+    {
+      "id": "cf_math_c_optimization_modeling_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e0f875f8c9ed99ae019dfe3dd9825935235c7faa1a1eaed7f4de0f6abd51e992"
+    },
+    {
+      "id": "cf_math_c_optimization_modeling_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c14c48417e97720e8c4e72b38919e5eb923f3e45b338b1b284e044772766b6e0"
+    },
+    {
+      "id": "cf_math_c_optimization_modeling_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a8c4c99e9c1e4c989ecdaaef4e3a0323193a45a6b8710d6127e42d6bc839b4c5"
+    },
+    {
+      "id": "cf_math_c_optimization_modeling_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8087e20871460ed97bbc1cee8145038f384a405c05f4b5a6ec46bca8ecef09ad"
+    },
+    {
+      "id": "cf_math_c_optimization_modeling_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2a3dc3f5a02205f9034d369f4d21c66f884e3e0054f5a7fa0ed4005448d53801"
+    },
+    {
+      "id": "cf_math_c_optimization_modeling_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cc30dce5b733b9a9c661bbea5577f2351cc565033da27fd6f06cb75f7f86e7ba"
+    },
+    {
+      "id": "cf_math_c_optimization_modeling_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d210d56b8daedd627b183f3f594404b3900d080152edba41af1c6b0780620e7c"
+    },
+    {
+      "id": "cf_math_c_optimization_modeling_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b3e7554f30a585a29881b8a1deb08fa83deada61c27e9a5bd02f495ad21cba89"
+    },
+    {
+      "id": "cf_math_c_antiderivative_integral_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "beaa3b34d85d501d85538a5f0597076e2961c8345b607c151336209c185e43fa"
+    },
+    {
+      "id": "cf_math_c_antiderivative_integral_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0965e4eaab4120e16958eb38133605e7afd6436a6248151f625c6dfc4cc63f4f"
+    },
+    {
+      "id": "cf_math_c_antiderivative_integral_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8a1b46952aca0017373f77d846cff09609e1355da6dce0048d0fc443c752d7ae"
+    },
+    {
+      "id": "cf_math_c_antiderivative_integral_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ff1db76bcc23ea919c5fafbb2184788ea2eccd80e2af7561da955c0e1a93451d"
+    },
+    {
+      "id": "cf_math_c_antiderivative_integral_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4e9e1fb61121876cae30602902ea72a9d0ff6b41b5f8bfc5af44f4a4ef03f7a9"
+    },
+    {
+      "id": "cf_math_c_antiderivative_integral_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e586aab2d20696ea004c1e0fa1ae92d165283e58868810f6e594826ff4cb1c68"
+    },
+    {
+      "id": "cf_math_c_antiderivative_integral_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "14d6ec9482ea04003547682cffc5b1fbeece93802fcc4503878e2de7ae4b2b18"
+    },
+    {
+      "id": "cf_math_c_antiderivative_integral_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "87dc9dd24f3c383296ca870967f994e3df83b26f97d0af63635eef4f4da41fee"
+    },
+    {
+      "id": "cf_math_c_antiderivative_integral_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ed28bb67f6fc375fc4a194404b0bb482d011822e157e9f1b43d0279b2491900f"
+    },
+    {
+      "id": "cf_math_c_antiderivative_integral_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8c4aed06bf5aa03ff840c027431aafd644e0ab16ba26207298428b774669a8f3"
+    }
+  ]
+}

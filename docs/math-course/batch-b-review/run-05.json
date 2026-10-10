@@ -1,0 +1,160 @@
+{
+  "run": 5,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/basic_trig_equations",
+      "name": "Қарапайым тригонометриялық теңдеулер"
+    },
+    {
+      "skillId": "math@2026/skill/trig_equation_transform",
+      "name": "Тригонометриялық теңдеуді түрлендіру"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_b_basic_trig_equations_01_v1",
+      "type": "unit_circle"
+    },
+    {
+      "id": "cf_math_b_basic_trig_equations_02_v1",
+      "type": "unit_circle"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_b_basic_trig_equations_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "55c52280c0032991980ea3c45f090fdc98019efed0059885496f40763fae0de7"
+    },
+    {
+      "id": "cf_math_b_basic_trig_equations_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c5dd7ad337988de01e57ec37000d266284b3addc4857cf90fbb1cd3c8b990122"
+    },
+    {
+      "id": "cf_math_b_basic_trig_equations_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9fcfa6cb87e6c47c9c010bedef8ee193a73f5f060d06680f362644f6dbd4f438"
+    },
+    {
+      "id": "cf_math_b_basic_trig_equations_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b0a97cde312124a356e2a941fce75265015b14a57021e53b8bd5774b0977be82"
+    },
+    {
+      "id": "cf_math_b_basic_trig_equations_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f22a696bfd66c24eba9e4e8f5ace626dc8bb73cbca6e732147efc5b173154391"
+    },
+    {
+      "id": "cf_math_b_basic_trig_equations_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8fe90b077b2cba68c6ce4858be4da58fd0a969f1be7c66a9a6c2c6742ac758da"
+    },
+    {
+      "id": "cf_math_b_basic_trig_equations_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0c95643fcc2d713f1a11d377c6a0429abbfa7d941eaf46f80071baa6dd8440fc"
+    },
+    {
+      "id": "cf_math_b_basic_trig_equations_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6aa0741215d6ddec53445c8daac3b0912569483592451b512bcc348833ffaabf"
+    },
+    {
+      "id": "cf_math_b_basic_trig_equations_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "82fd27c3f1aa77faf24576888411848efa0132bc9baf401877e9d3cd56df418b"
+    },
+    {
+      "id": "cf_math_b_basic_trig_equations_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7d76731d9d68f1b6f0189b5583197d55472f83cfbde98da719e5e42027ef7629"
+    },
+    {
+      "id": "cf_math_b_trig_equation_transform_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3f667b4613e3671f5f217a60868f1d7996ba82a563f65987019f61a862970906"
+    },
+    {
+      "id": "cf_math_b_trig_equation_transform_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4d325295a62a09b58d5f95b889eb5d5d6c351aebe8cec38f52ea4cd63870680b"
+    },
+    {
+      "id": "cf_math_b_trig_equation_transform_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "db77899546dcf1d662c5e3961457840d8d4e44209524735ef21ceb62a52798ea"
+    },
+    {
+      "id": "cf_math_b_trig_equation_transform_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "354b4e65a7e2d86dfadaa1d2b0a4383fd437b2c92555131d658df84e6a2ba68c"
+    },
+    {
+      "id": "cf_math_b_trig_equation_transform_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f79c1d7dacf54e622badb9a6f577b507f600ff10840236d622ab335c03a7acfe"
+    },
+    {
+      "id": "cf_math_b_trig_equation_transform_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ea387665e302d384102056e1c9db3fd482fedf380478fd565a69d3d5ec47e0ba"
+    },
+    {
+      "id": "cf_math_b_trig_equation_transform_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f1f42658ef04169081eff33520a5201377ccaa1a3e548f5c250fa872ca9fc8f3"
+    },
+    {
+      "id": "cf_math_b_trig_equation_transform_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c4bb6da3c1eab5949ed573cc13b4a1c670530243470685e1c345ad1317c6220b"
+    },
+    {
+      "id": "cf_math_b_trig_equation_transform_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "570991a96d5f3a45239cc9cafb33cc175247be2826fb8e0602f173cd81bc0a18"
+    },
+    {
+      "id": "cf_math_b_trig_equation_transform_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "fee27de9aae27d9bd62aec0a78714f54e0a0c429338de1106c82abe4ab654d46"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "run": 10,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/geometric_sum",
+      "name": "Геометриялық прогрессияның қосындысы"
+    },
+    {
+      "skillId": "math@2026/skill/infinite_geometric_sum",
+      "name": "Шексіз кемімелі геометриялық прогрессия"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_c_geometric_sum_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "89c174378f5303401308bfc10ad2e7e40854a93c551d33f9d04b5e2d133d82ca"
+    },
+    {
+      "id": "cf_math_c_geometric_sum_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ae7e0c2be818c7ce628c14d952d2c2512991a4437585b4c94a7252b947e3547a"
+    },
+    {
+      "id": "cf_math_c_geometric_sum_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c3400f25d82431b9f5cfe5f84e5a19ca01a93f1219521658a8a48da944242881"
+    },
+    {
+      "id": "cf_math_c_geometric_sum_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "32f4eaeaa85d78cfd1b8a52c00944fdaffc676f2c9553496908c45b29aec54f2"
+    },
+    {
+      "id": "cf_math_c_geometric_sum_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1895d4a87970d81e14cc4c8f9c712b2f6ebc3951b5065afebe840fefd62ed9c9"
+    },
+    {
+      "id": "cf_math_c_geometric_sum_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "11ac2d2718a5da889e0e52bb47db7958bdfdee4382746393a8ef9e0134ec772d"
+    },
+    {
+      "id": "cf_math_c_geometric_sum_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "62d02916a75e2a6c252dd96b6806b316f4f3ff0f202b4a2248769a61817cf59f"
+    },
+    {
+      "id": "cf_math_c_geometric_sum_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7d181050bddf25cdfd3b04d4e737813c49cb693214e73ea3346f65b86b1135cc"
+    },
+    {
+      "id": "cf_math_c_geometric_sum_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a33d198e205b04b2762ad00585de440249affeb3383bb9aeb75c1c72e4ba7615"
+    },
+    {
+      "id": "cf_math_c_geometric_sum_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "83a11355b14e4e0cbcd2c5ba634dcaf937574842e3041c071a168e8ed9c8af6a"
+    },
+    {
+      "id": "cf_math_c_infinite_geometric_sum_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c253b2ddbce8e4f4a901b251d841496bdc4c8847334e69d6cf115bc8f6dc05fa"
+    },
+    {
+      "id": "cf_math_c_infinite_geometric_sum_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ae0b051eca6891ee819300b0e77ecb56419d3d61270ae796ed11dbfc058cfcca"
+    },
+    {
+      "id": "cf_math_c_infinite_geometric_sum_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ccb52e77ecb83f433fd1eb3bf5d8e712e52928577e4647679d12c79f19262733"
+    },
+    {
+      "id": "cf_math_c_infinite_geometric_sum_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f81609d0a73bfd0aa10fab931fbaf85a8d505db2f3a5fcc359737a38e1299826"
+    },
+    {
+      "id": "cf_math_c_infinite_geometric_sum_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "da7c4b727d139f61adcad93662dbf7eff7629795c82de456cb127460bf3a3713"
+    },
+    {
+      "id": "cf_math_c_infinite_geometric_sum_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "180d63c22ce203f85b7d2d655e3c21f8608de86fd06d609d577f00fc4ea14d96"
+    },
+    {
+      "id": "cf_math_c_infinite_geometric_sum_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9a493f7eef62204580906745ecfba8d62e4e8a5e24edc11b3bd71e4d7431f9a0"
+    },
+    {
+      "id": "cf_math_c_infinite_geometric_sum_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8fff4357d4a1ee545fe9ef44cacbbd2eaed498e450dac4e4c22cd2aa37fd7dbf"
+    },
+    {
+      "id": "cf_math_c_infinite_geometric_sum_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "20eba3f05a14c382c6ae8aac04f520ca0ecce0408ad674e9fd0c21289cbd7916"
+    },
+    {
+      "id": "cf_math_c_infinite_geometric_sum_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "974db2cd9f732905d555a6f2f31fc624c5ea5b01ef54da101df882c9bcae68ca"
+    }
+  ]
+}

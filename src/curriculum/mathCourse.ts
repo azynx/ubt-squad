@@ -29,8 +29,8 @@ export const MATH_COURSE_SKILLS: readonly InternalSkill[] = MATH_SKILL_DEFINITIO
   supportedProofTypes: ["understand", "apply", "transfer", "recall", "challenge"],
   estimatedLearningMinutes: null,
   // The user's production directive accepts the merged map as source of truth for
-  // unambiguous Batch A scope. Content approval remains separate in Factory.
-  mappingReview: ["01", "02", "03", "04"].includes(d.topic) ? "reviewed" : "needs_review",
+  // unambiguous Batches A–C scope. Content approval remains separate in Factory.
+  mappingReview: Number(d.topic) <= 13 ? "reviewed" : "needs_review",
 }));
 
 /** A quality budget per language, not generated material or a promise of mastery.

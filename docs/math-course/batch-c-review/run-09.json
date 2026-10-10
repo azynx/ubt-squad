@@ -1,0 +1,151 @@
+{
+  "run": 9,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/geometric_progression",
+      "name": "Геометриялық прогрессия және еселік"
+    },
+    {
+      "skillId": "math@2026/skill/geometric_nth_term",
+      "name": "Геометриялық прогрессияның n-ші мүшесі"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_c_geometric_progression_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "67a5a982e14d71f9155789c8dd62e60de053ec93c27115020f3363696022ee6d"
+    },
+    {
+      "id": "cf_math_c_geometric_progression_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e54c7e1375f88f0fbd23bd571521803a041d7e6c8cf772b3107d51688355758c"
+    },
+    {
+      "id": "cf_math_c_geometric_progression_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "136495e60cdce3aa8bf3a529c4f03b5fc3901cdab944474af0dfd2fd67c4b620"
+    },
+    {
+      "id": "cf_math_c_geometric_progression_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f0b73e43135a781f1abd02a38c1143233b3a5216ebb2ba8a7a09e891bb11dbd6"
+    },
+    {
+      "id": "cf_math_c_geometric_progression_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ce37139380f2672612303b627aa23c65fa5e19d172bb2c9cd0b661460f099283"
+    },
+    {
+      "id": "cf_math_c_geometric_progression_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "265a9e40e7bef5889c0952a1967bb77c4f551869e1d4f18452fffff75a9a5028"
+    },
+    {
+      "id": "cf_math_c_geometric_progression_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0f15903ebd68de618de46f96985a8e4b370e66ef39200829be878320b6ae6fdf"
+    },
+    {
+      "id": "cf_math_c_geometric_progression_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "918b158f45bee1ffff6da601245be7b821c64cd09953ced248c845fdb6cedbb9"
+    },
+    {
+      "id": "cf_math_c_geometric_progression_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b5ed194404e1106b5c877e6efac9f6afad3a9cc8e4fc2b6b8b035d617de84b75"
+    },
+    {
+      "id": "cf_math_c_geometric_progression_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5febbff70de8ea25eceb18201773aedd6bf8b0f0212af46c0cd159d366032241"
+    },
+    {
+      "id": "cf_math_c_geometric_nth_term_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "aabf7509f7b35e82e66a2c354abe7e252c799ec46686d2a52c927c24ebeec488"
+    },
+    {
+      "id": "cf_math_c_geometric_nth_term_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "dc161ff20da17cbff7d12ccf8d37098ac3427ee7afcb9913e85063d2966dbc0c"
+    },
+    {
+      "id": "cf_math_c_geometric_nth_term_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "738d99d7b36ce4bc11b5485000476b5e4894f295f9afe175b16b44ed3bda3bb4"
+    },
+    {
+      "id": "cf_math_c_geometric_nth_term_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ea83b02ec1dbab7f0b292269a4cedcd3e1ac8b547b7f28b41b5b5a74b6ef4944"
+    },
+    {
+      "id": "cf_math_c_geometric_nth_term_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6f819e8d9d2a6376247d862e45c78bda83b41bed593b068a201eaffeda55c493"
+    },
+    {
+      "id": "cf_math_c_geometric_nth_term_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "67d427f592473df22bfcf08c6c782b065ef9e18c61a3054daa924a9b0ea6b3e8"
+    },
+    {
+      "id": "cf_math_c_geometric_nth_term_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3fc1f0e2b846f3bf18bb6aafbdd4786955e3d076a4bf7f5cf010f24cdb315695"
+    },
+    {
+      "id": "cf_math_c_geometric_nth_term_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c3aec2cd0e88d1c07f91c1aa7a1aab8d2ca1f3e1af236117c58e8d00527305eb"
+    },
+    {
+      "id": "cf_math_c_geometric_nth_term_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "22e680c2688b1d3436743dad7bc5dc54368584e037e9d2d1a731f3eeffeea3ce"
+    },
+    {
+      "id": "cf_math_c_geometric_nth_term_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d0b2b4184f9c2992ef0473bcc1b3e533d7557e5685691c9da2a6df71bfbb8002"
+    }
+  ]
+}

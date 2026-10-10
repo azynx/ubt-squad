@@ -403,7 +403,7 @@ export function validateUnit(
       "External reference requires provenance and editorial review",
     );
   if (
-    /(?:ҰБТ|ЕНТ|UNT).{0,50}(?:міндетті түрде|әрқашан|always|guaranteed|ежегодно|всегда|пайыз|percent|процент)|(?:official|ресми|официальн).{0,30}(?:rule|ереже|правил)/i.test(
+    /(?:^|[^\p{L}])(?:ҰБТ|ЕНТ|UNT)(?=$|[^\p{L}]).{0,50}(?:міндетті түрде|әрқашан|always|guaranteed|ежегодно|всегда|пайыз|percent|процент)|(?:official|ресми|официальн).{0,30}(?:rule|ереже|правил)/iu.test(
       plain,
     )
   )

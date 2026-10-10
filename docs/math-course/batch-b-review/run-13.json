@@ -1,0 +1,151 @@
+{
+  "run": 13,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/trig_systems",
+      "name": "Тригонометриялық теңдеулер жүйесі"
+    },
+    {
+      "skillId": "math@2026/skill/irrational_systems",
+      "name": "Иррационал теңдеулер жүйесі"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_b_trig_systems_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f06c813b27c388146d3eb38d7a023d2cdb4defa2f5d6e14fd34773038284ec92"
+    },
+    {
+      "id": "cf_math_b_trig_systems_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "151d3c7f424607baed60b9cddcee04188429e5db57c6eda9c3ba6ac019d0dc55"
+    },
+    {
+      "id": "cf_math_b_trig_systems_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3d1fb1bd2366f4877b95e6713cb9adce858be2242a61c8fd2f9f0929849123f8"
+    },
+    {
+      "id": "cf_math_b_trig_systems_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "612b0178920e8f283ad1e705cc651c388be0c6f71207ce45b91ea380a5e45094"
+    },
+    {
+      "id": "cf_math_b_trig_systems_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7c482999894bcb24e50da85e78e613330320755d6e0381ccc51c6c2509ffc1dd"
+    },
+    {
+      "id": "cf_math_b_trig_systems_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "789807eb50f9a9197f1074785dcb17420ff3c5b6dc9ab4c4cae9fedc74acf627"
+    },
+    {
+      "id": "cf_math_b_trig_systems_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b58c226a1ad07def2c325baefe9a85144d6b49cfbd4ea8e1c0dccb56019f0520"
+    },
+    {
+      "id": "cf_math_b_trig_systems_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "601d552921971dc770d49de79991cd7588b292b7e42b22568970df6a5d8a63ee"
+    },
+    {
+      "id": "cf_math_b_trig_systems_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9d46fe85c53a5713af5e8b175846020d54660e1bcbb71cd2029f2938488ce541"
+    },
+    {
+      "id": "cf_math_b_trig_systems_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "44277938c7ec4a59a576626184172f95f10073a00c53e03c01b0fcb54ee7fa24"
+    },
+    {
+      "id": "cf_math_b_irrational_systems_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f6133cf9c8f0f798605c46cc235e34062aa32ea7e50b2bd7aea8a23e2718bba9"
+    },
+    {
+      "id": "cf_math_b_irrational_systems_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "871a4f67b0ade84610ed472283895b5887735934753054ffe78f12828dc52a4b"
+    },
+    {
+      "id": "cf_math_b_irrational_systems_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3d1c0b93a866b1850a83f21351b83433e25854dd9b0b545d65eeee2c8d7134c6"
+    },
+    {
+      "id": "cf_math_b_irrational_systems_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "966ade3aa615e14e53b6edd25f124bacaa5dd37be29ca803a6e1b780a0e0d7b1"
+    },
+    {
+      "id": "cf_math_b_irrational_systems_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2d6e57cf7d8081dce196d2052e9083995eec3e20097573dfd231a1e61f385895"
+    },
+    {
+      "id": "cf_math_b_irrational_systems_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "534a7a7f1f948abefa628a9d5d5c7e652f27f20da29ef253668ccbd01c781ee8"
+    },
+    {
+      "id": "cf_math_b_irrational_systems_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "314a7f725175de5871c000ac97acb5b99b7ba6dd569a0a23ebf554d07e33a786"
+    },
+    {
+      "id": "cf_math_b_irrational_systems_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "92bf25552f7076c6f31ad3a62b1c708605e6f1622d3bc19b81abd9532ebedc07"
+    },
+    {
+      "id": "cf_math_b_irrational_systems_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9002b9c2690f77291aaa1d1dc234afd45116faae7c9008b58029b9922485e345"
+    },
+    {
+      "id": "cf_math_b_irrational_systems_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "96dcaf7bd7e932b4fa15e70f584bd4f9d393d9ba86716e52273ca53615c6d979"
+    }
+  ]
+}

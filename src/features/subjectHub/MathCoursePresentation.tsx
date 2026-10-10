@@ -245,7 +245,7 @@ export function MathCourseBuildStatus({
         </div>
         <div>
           <dd>{production.approved}</dd>
-          <dt>{tr(language, "Batch A мақұлданған", "одобрено в Batch A")}</dt>
+          <dt>{tr(language, "Batch A–C мақұлданған", "одобрено в Batch A–C")}</dt>
         </div>
         <div>
           <dd>

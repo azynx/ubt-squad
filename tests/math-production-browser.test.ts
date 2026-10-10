@@ -3,9 +3,19 @@ import { build } from "esbuild";
 import express from "express";
 import { pathToFileURL } from "node:url";
 import { mkdirSync, readFileSync } from "node:fs";
-import production from "../server/contentFactory/data/math-batch-a-drafts.json";
+import batchA from "../server/contentFactory/data/math-batch-a-drafts.json";
+import batchB from "../server/contentFactory/data/math-batch-b-drafts.json";
+import batchC from "../server/contentFactory/data/math-batch-c-drafts.json";
+const production = [...batchA, ...batchB, ...batchC];
 import { transition } from "../server/contentFactory/workflow";
 import { MATH_BATCH_A_CONTENT } from "../server/contentFactory/mathBatchAContent";
+import { MATH_BATCH_B_CONTENT } from "../server/contentFactory/mathBatchBContent";
+import { MATH_BATCH_C_CONTENT } from "../server/contentFactory/mathBatchCContent";
+const contentPacks = [
+  ...MATH_BATCH_A_CONTENT,
+  ...MATH_BATCH_B_CONTENT,
+  ...MATH_BATCH_C_CONTENT,
+];
 import { mathSkillId } from "../src/curriculum/mathCourse";
 import type { FactoryUnit } from "../server/contentFactory/types";
 import { createRequireFirebaseAuth, FOUNDER_EMAIL } from "../server/apiAuth";
@@ -156,16 +166,26 @@ const browser = await chromium.launch({
     "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+async function openTopic(topicId: string) {
+  const toggle = page.locator(`[data-topic="${topicId}"]`);
+  const heading = toggle
+    .locator("xpath=ancestor::section")
+    .locator(".sh-section-heading");
+  if ((await heading.getAttribute("aria-expanded")) !== "true")
+    await heading.click();
+  if ((await toggle.getAttribute("aria-expanded")) !== "true")
+    await toggle.click();
+}
 const errors: string[] = [];
 page.on("pageerror", (e: Error) => errors.push(e.message));
-const output = "docs/math-course/batch-a-review/screenshots";
+const output = "docs/math-course/batches-abc-review/screenshots";
 mkdirSync(output, { recursive: true });
 try {
   // Actual auth middleware and student provider. No production approval or storage writes.
   const queue = await page.request.get(origin + "/api/content-factory", {
     headers: { Authorization: "Bearer founder" },
   });
-  assert.equal((await queue.json()).units.length, 270);
+  assert.equal((await queue.json()).units.length, 870);
   assert.equal(
     (
       await page.request.get(origin + "/api/content-factory", {
@@ -243,16 +263,15 @@ try {
     origin + "/api/learning-content?subjectId=math&language=kk",
     { headers: { Authorization: "Bearer student" } },
   );
-  assert.equal((await released.json()).units.length, 270);
+  assert.equal((await released.json()).units.length, 870);
   let rendered = 0,
     answered = 0,
     visuals = 0;
-  for (const [packIndex, pack] of MATH_BATCH_A_CONTENT.entries()) {
+  for (const [packIndex, pack] of contentPacks.entries()) {
     await page.goto(origin + "/learn/math?view=hub&role=student");
     const own = units.filter((u) => u.skillId === mathSkillId(pack.slug));
     // Wait for the real HTTP provider response, not the seed's initial model.
-    const toggle = page.locator(`[data-topic="${own[0].officialTopicId}"]`);
-    await toggle.click();
+    await openTopic(own[0].officialTopicId);
     const row = page.locator(`[data-math-skill="${mathSkillId(pack.slug)}"]`);
     await page.waitForFunction(
       (id: string) =>
@@ -305,6 +324,11 @@ try {
             "principal_square_root",
             "trig_ratios",
             "radians_unit_circle",
+            "system_solution_count",
+            "interval_method",
+            "function_graphs",
+            "derivative_meaning",
+            "area_under_graph",
           ].includes(pack.slug) &&
           ["learn", "apply"].includes(action)
         ) {
@@ -345,10 +369,10 @@ try {
       }),
     );
   }
-  assert.equal(rendered, 270);
-  assert.equal(answered, 216);
-  assert.equal(visuals, 15);
-  assert.equal(fixtureEvents.size, 270);
+  assert.equal(rendered, 870);
+  assert.equal(answered, 696);
+  assert.equal(visuals, 45);
+  assert.equal(fixtureEvents.size, 870);
   for (const event of fixtureEvents.values()) {
     assert.equal(event.userId, "student-uid");
     assert.equal(event.skillIds.length, 1);
@@ -360,7 +384,7 @@ try {
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(origin + "/learn/math?view=hub&role=student");
-  await page.locator('[data-topic="math@2026/topic/03"]').click();
+  await openTopic("math@2026/topic/03");
   await page
     .locator('[data-math-skill="math@2026/skill/radians_unit_circle"]')
     .click();
@@ -376,17 +400,59 @@ try {
     path: output + "/unit-circle-mobile.png",
     fullPage: true,
   });
+  for (const slug of [
+    "system_solution_count",
+    "linear_inequalities",
+    "interval_method",
+    "linear_inequality_systems",
+    "rational_inequality_systems",
+    "trig_inequalities",
+    "function_domain_range",
+    "function_graphs",
+    "function_transformations",
+    "derivative_meaning",
+    "tangent_line",
+    "monotonicity_extrema",
+    "area_under_graph",
+  ]) {
+    const own = units.find((u) => u.skillId === mathSkillId(slug))!;
+    await page.goto(origin + "/learn/math?view=hub&role=student");
+    await openTopic(own.officialTopicId);
+    await page.locator(`[data-math-skill="${mathSkillId(slug)}"]`).click();
+    await page.locator('[data-action="learn"]').click();
+    if (!own.payload.visual)
+      await page.getByRole("button", { name: "Келесі", exact: true }).click();
+    await page.locator(".sh-geometry svg").waitFor();
+    assert.equal(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      true,
+      slug,
+    );
+    await page.screenshot({
+      path: output + `/${slug}-mobile.png`,
+      fullPage: true,
+    });
+  }
   assert.deepEqual(errors, []);
-  const productionRecords = JSON.parse(
-    readFileSync("server/contentFactory/data/math-batch-a-drafts.json", "utf8"),
+  const productionRecords = ["a", "b", "c"].flatMap((batch) =>
+    JSON.parse(
+      readFileSync(
+        `server/contentFactory/data/math-batch-${batch}-drafts.json`,
+        "utf8",
+      ),
+    ),
   );
   assert.ok(
     productionRecords.every(
-      (u: any) => u.status === "needs_review" && u.reviewMetadata.every((r: any) => r.operation === "edit"),
+      (u: any) =>
+        u.status === "needs_review" &&
+        u.reviewMetadata.every((r: any) => r.operation === "edit"),
     ),
   );
   console.log(
-    "PASS: real /learn/math Hub/API/player flow; 270 rendered units, 216 graded answers, 15 visuals, 270 acknowledged events. Releases are isolated test fixtures only; repository records remain needs_review.",
+    "PASS: real /learn/math Hub/API/player flow; 870 rendered units, 696 graded answers, 45 visuals, 870 acknowledged events. Releases are isolated test fixtures only; repository records remain needs_review.",
   );
 } finally {
   await browser.close();

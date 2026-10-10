@@ -8,7 +8,7 @@ export interface MathProductionPack {
   slug: string;
   items: MathProductionItem[];
 }
-const lesson = (
+export const lesson = (
   title: string,
   body: string,
   visual?: UnitContent["visual"],
@@ -16,7 +16,7 @@ const lesson = (
   mechanic: "concept",
   payload: { title, body, ...(visual ? { visual } : {}) },
 });
-const worked = (
+export const worked = (
   title: string,
   body: string,
   visual?: UnitContent["visual"],
@@ -38,7 +38,7 @@ function choiceText(value: number): string {
   );
 }
 /** Keys and misconception options are authored, never derived from random ±1 offsets. */
-const q = (
+export const q = (
   title: string,
   prompt: string,
   expression: string,
@@ -62,7 +62,7 @@ const q = (
     ...(visual ? { visual } : {}),
   },
 });
-const pack = (
+export const pack = (
   slug: string,
   ...items: MathProductionItem[]
 ): MathProductionPack => ({ slug, items });
@@ -80,7 +80,7 @@ const angle = (degrees: number): UnitContent["visual"] => ({
     description: "Бұрыш градуспен белгіленген; бұл есептің берілгені.",
   },
 });
-const unitCircle = (degrees: number): UnitContent["visual"] => ({
+export const unitCircle = (degrees: number): UnitContent["visual"] => ({
   kind: "geometry",
   diagram: {
     version: 1,
