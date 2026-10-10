@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "baseMainCommit": "4879c64f5a788025f4776168e68c1c70552fc156",
+  "baseMainCommit": "9a88296",
   "specId": "math@2026",
   "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/09_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
   "sourceSha256": "820241f58f448ab1519396e21150c57bf776f6d24b62735ce1d7042523c58074",
-  "stage": "skill_map_and_geometry_architecture; no_mass_generation",
+  "stage": "batch_a_content_production; private_needs_review",
   "officialSections": 10,
   "officialTopics": 18,
   "granularSkills": 145,
@@ -30,10 +30,10 @@
   "difficultyPolicy": "Pedagogical pack mix; official 50/30/20 applies to exam assembly, not every teaching pack.",
   "inventory": {
     "productionFirestore": "not_queried; publication status unknown",
-    "factoryRepositoryMathUnits": 20,
+    "factoryRepositoryMathUnits": 290,
     "factoryRepositoryStatuses": {
       "draft": 0,
-      "needs_review": 20,
+      "needs_review": 290,
       "approved": 0,
       "published": 0,
       "archived": 0
@@ -114,10 +114,13 @@
         "skillId": "math@2026/skill/topic_01_reasoning"
       }
     ],
-    "newUnitsGenerated": 0,
+    "newUnitsGenerated": 270,
+    "newUnitsValidated": 270,
+    "newUnitsReviewed": 0,
     "newUnitsApproved": 0,
     "newUnitsPublished": 0,
     "granularPacksReady": 0,
+    "generatedPacksAwaitingReview": 27,
     "missingGranularPacks": [
       "math@2026/skill/principal_square_root",
       "math@2026/skill/root_properties",
@@ -265,8 +268,129 @@
       "math@2026/skill/vector_space_relations",
       "math@2026/skill/space_transformations"
     ],
-    "geometryLearningUnits": 0,
-    "geometryVisuals": "PR #33 Math Visual Engine via validated LearningUnit adapter; bounded 3D vector extension; test fixtures only, no course units yet",
+    "skillsAwaitingGeneration": [
+      "math@2026/skill/linear_equations",
+      "math@2026/skill/quadratic_equations",
+      "math@2026/skill/discriminant",
+      "math@2026/skill/quadratic_formula",
+      "math@2026/skill/vieta",
+      "math@2026/skill/quadratic_factorization",
+      "math@2026/skill/rational_equation_domain",
+      "math@2026/skill/rational_equations",
+      "math@2026/skill/basic_trig_equations",
+      "math@2026/skill/trig_equation_transform",
+      "math@2026/skill/trig_equations_interval",
+      "math@2026/skill/irrational_equation_domain",
+      "math@2026/skill/irrational_equations",
+      "math@2026/skill/exponential_equations",
+      "math@2026/skill/exponential_substitution",
+      "math@2026/skill/logarithm_definition",
+      "math@2026/skill/logarithm_laws",
+      "math@2026/skill/log_equation_domain",
+      "math@2026/skill/logarithmic_equations",
+      "math@2026/skill/linear_system_substitution",
+      "math@2026/skill/linear_system_elimination",
+      "math@2026/skill/system_solution_count",
+      "math@2026/skill/nonlinear_systems",
+      "math@2026/skill/symmetric_systems",
+      "math@2026/skill/trig_systems",
+      "math@2026/skill/irrational_systems",
+      "math@2026/skill/exponential_systems",
+      "math@2026/skill/logarithmic_systems",
+      "math@2026/skill/linear_inequalities",
+      "math@2026/skill/quadratic_inequalities",
+      "math@2026/skill/interval_method",
+      "math@2026/skill/rational_inequalities",
+      "math@2026/skill/irrational_inequalities",
+      "math@2026/skill/exponential_inequalities",
+      "math@2026/skill/logarithmic_inequalities",
+      "math@2026/skill/trig_inequalities",
+      "math@2026/skill/linear_inequality_systems",
+      "math@2026/skill/rational_inequality_systems",
+      "math@2026/skill/nonlinear_inequality_systems",
+      "math@2026/skill/exponential_inequality_systems",
+      "math@2026/skill/logarithmic_inequality_systems",
+      "math@2026/skill/arithmetic_progression",
+      "math@2026/skill/arithmetic_nth_term",
+      "math@2026/skill/arithmetic_sum",
+      "math@2026/skill/geometric_progression",
+      "math@2026/skill/geometric_nth_term",
+      "math@2026/skill/geometric_sum",
+      "math@2026/skill/infinite_geometric_sum",
+      "math@2026/skill/progression_modeling",
+      "math@2026/skill/function_domain_range",
+      "math@2026/skill/function_graphs",
+      "math@2026/skill/function_transformations",
+      "math@2026/skill/derivative_meaning",
+      "math@2026/skill/derivative_rules",
+      "math@2026/skill/tangent_line",
+      "math@2026/skill/monotonicity_extrema",
+      "math@2026/skill/optimization_modeling",
+      "math@2026/skill/antiderivative_integral",
+      "math@2026/skill/area_under_graph",
+      "math@2026/skill/applied_equation_models",
+      "math@2026/skill/points_lines_angles",
+      "math@2026/skill/parallel_perpendicular_plane",
+      "math@2026/skill/angle_relationships",
+      "math@2026/skill/triangle_types_angles",
+      "math@2026/skill/triangle_congruence",
+      "math@2026/skill/triangle_similarity",
+      "math@2026/skill/triangle_special_lines",
+      "math@2026/skill/quadrilateral_properties",
+      "math@2026/skill/rectangle_rhombus_square",
+      "math@2026/skill/trapezoid_properties",
+      "math@2026/skill/polygon_angles",
+      "math@2026/skill/circle_elements",
+      "math@2026/skill/tangent_secant_relations",
+      "math@2026/skill/central_inscribed_angles",
+      "math@2026/skill/pythagorean_theorem",
+      "math@2026/skill/special_right_triangles",
+      "math@2026/skill/triangle_metric_lines",
+      "math@2026/skill/triangle_area",
+      "math@2026/skill/sine_cosine_rules",
+      "math@2026/skill/similarity_metric_ratios",
+      "math@2026/skill/quadrilateral_areas",
+      "math@2026/skill/circle_length_arc",
+      "math@2026/skill/circle_area_sector",
+      "math@2026/skill/circle_metric_relations",
+      "math@2026/skill/inscribed_circumscribed",
+      "math@2026/skill/coordinate_distance_midpoint",
+      "math@2026/skill/line_circle_equations",
+      "math@2026/skill/planar_vector_operations",
+      "math@2026/skill/planar_scalar_product",
+      "math@2026/skill/planar_transformations",
+      "math@2026/skill/space_incidence",
+      "math@2026/skill/space_parallelism",
+      "math@2026/skill/space_perpendicularity",
+      "math@2026/skill/prisms_structure",
+      "math@2026/skill/pyramids_structure",
+      "math@2026/skill/cylinder_structure",
+      "math@2026/skill/cone_structure",
+      "math@2026/skill/sphere_structure",
+      "math@2026/skill/polyhedron_sections",
+      "math@2026/skill/space_angles",
+      "math@2026/skill/space_distances",
+      "math@2026/skill/skew_lines_distance",
+      "math@2026/skill/prism_surface",
+      "math@2026/skill/prism_volume",
+      "math@2026/skill/pyramid_surface",
+      "math@2026/skill/pyramid_volume",
+      "math@2026/skill/cylinder_surface_volume",
+      "math@2026/skill/cone_surface_volume",
+      "math@2026/skill/sphere_surface_volume",
+      "math@2026/skill/section_metric_relations",
+      "math@2026/skill/composite_solids",
+      "math@2026/skill/vector_3d_coordinates",
+      "math@2026/skill/vector_3d_operations",
+      "math@2026/skill/vector_3d_length",
+      "math@2026/skill/vector_3d_scalar_product",
+      "math@2026/skill/vector_3d_angle",
+      "math@2026/skill/vector_space_relations",
+      "math@2026/skill/space_transformations"
+    ],
+    "geometryLearningUnits": 12,
+    "visualLearningUnits": 15,
+    "geometryVisuals": "Validated real Batch A root, angle, triangle and unit-circle configurations. Geometry-track batches D/E remain ungenerated.",
     "pilotUnits": [
       {
         "unitId": "cf_pilot_1_1_v1",
@@ -570,10 +694,11 @@
       ],
       "skillCount": 27,
       "plannedUnitsKK": 270,
-      "state": "plan_only",
+      "state": "awaiting_founder_editorial_review",
       "maxSkillsPerProductionRun": 2,
       "maxUnitsPerProductionRun": 20,
-      "stopAfterEachReviewPacket": true
+      "stopAfterEachReviewPacket": false,
+      "stopForBatchEditorialPublication": true
     },
     {
       "id": "B",
@@ -619,7 +744,8 @@
       "state": "plan_only",
       "maxSkillsPerProductionRun": 2,
       "maxUnitsPerProductionRun": 20,
-      "stopAfterEachReviewPacket": true
+      "stopAfterEachReviewPacket": false,
+      "stopForBatchEditorialPublication": true
     },
     {
       "id": "C",
@@ -668,7 +794,8 @@
       "state": "plan_only",
       "maxSkillsPerProductionRun": 2,
       "maxUnitsPerProductionRun": 20,
-      "stopAfterEachReviewPacket": true
+      "stopAfterEachReviewPacket": false,
+      "stopForBatchEditorialPublication": true
     },
     {
       "id": "D",
@@ -713,7 +840,8 @@
       "state": "plan_only",
       "maxSkillsPerProductionRun": 2,
       "maxUnitsPerProductionRun": 20,
-      "stopAfterEachReviewPacket": true
+      "stopAfterEachReviewPacket": false,
+      "stopForBatchEditorialPublication": true
     },
     {
       "id": "E",
@@ -757,7 +885,8 @@
       "state": "plan_only",
       "maxSkillsPerProductionRun": 2,
       "maxUnitsPerProductionRun": 20,
-      "stopAfterEachReviewPacket": true
+      "stopAfterEachReviewPacket": false,
+      "stopForBatchEditorialPublication": true
     }
   ],
   "skills": [
@@ -785,7 +914,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -881,14 +1010,26 @@
         "root_tiles"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_principal_square_root_01_v1",
+          "cf_math_a_principal_square_root_02_v1",
+          "cf_math_a_principal_square_root_03_v1",
+          "cf_math_a_principal_square_root_04_v1",
+          "cf_math_a_principal_square_root_05_v1",
+          "cf_math_a_principal_square_root_06_v1",
+          "cf_math_a_principal_square_root_07_v1",
+          "cf_math_a_principal_square_root_08_v1",
+          "cf_math_a_principal_square_root_09_v1",
+          "cf_math_a_principal_square_root_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [
           "cf_pilot_1_1_v1",
           "cf_pilot_1_3_v1",
           "cf_pilot_1_6_v1"
         ],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -917,7 +1058,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -1013,14 +1154,26 @@
         "root_tiles"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_root_properties_01_v1",
+          "cf_math_a_root_properties_02_v1",
+          "cf_math_a_root_properties_03_v1",
+          "cf_math_a_root_properties_04_v1",
+          "cf_math_a_root_properties_05_v1",
+          "cf_math_a_root_properties_06_v1",
+          "cf_math_a_root_properties_07_v1",
+          "cf_math_a_root_properties_08_v1",
+          "cf_math_a_root_properties_09_v1",
+          "cf_math_a_root_properties_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [
           "cf_pilot_1_5_v1",
           "cf_pilot_1_8_v1",
           "cf_pilot_1_9_v1"
         ],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -1049,7 +1202,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -1143,10 +1296,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_simplifying_radicals_01_v1",
+          "cf_math_a_simplifying_radicals_02_v1",
+          "cf_math_a_simplifying_radicals_03_v1",
+          "cf_math_a_simplifying_radicals_04_v1",
+          "cf_math_a_simplifying_radicals_05_v1",
+          "cf_math_a_simplifying_radicals_06_v1",
+          "cf_math_a_simplifying_radicals_07_v1",
+          "cf_math_a_simplifying_radicals_08_v1",
+          "cf_math_a_simplifying_radicals_09_v1",
+          "cf_math_a_simplifying_radicals_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -1175,7 +1340,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -1269,7 +1434,18 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_radical_operations_01_v1",
+          "cf_math_a_radical_operations_02_v1",
+          "cf_math_a_radical_operations_03_v1",
+          "cf_math_a_radical_operations_04_v1",
+          "cf_math_a_radical_operations_05_v1",
+          "cf_math_a_radical_operations_06_v1",
+          "cf_math_a_radical_operations_07_v1",
+          "cf_math_a_radical_operations_08_v1",
+          "cf_math_a_radical_operations_09_v1",
+          "cf_math_a_radical_operations_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [
           "cf_pilot_1_2_v1",
@@ -1277,7 +1453,8 @@
           "cf_pilot_1_7_v1",
           "cf_pilot_1_10_v1"
         ],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -1307,7 +1484,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -1401,10 +1578,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_rationalizing_denominator_01_v1",
+          "cf_math_a_rationalizing_denominator_02_v1",
+          "cf_math_a_rationalizing_denominator_03_v1",
+          "cf_math_a_rationalizing_denominator_04_v1",
+          "cf_math_a_rationalizing_denominator_05_v1",
+          "cf_math_a_rationalizing_denominator_06_v1",
+          "cf_math_a_rationalizing_denominator_07_v1",
+          "cf_math_a_rationalizing_denominator_08_v1",
+          "cf_math_a_rationalizing_denominator_09_v1",
+          "cf_math_a_rationalizing_denominator_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -1431,7 +1620,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -1525,10 +1714,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_numeric_expression_order_01_v1",
+          "cf_math_a_numeric_expression_order_02_v1",
+          "cf_math_a_numeric_expression_order_03_v1",
+          "cf_math_a_numeric_expression_order_04_v1",
+          "cf_math_a_numeric_expression_order_05_v1",
+          "cf_math_a_numeric_expression_order_06_v1",
+          "cf_math_a_numeric_expression_order_07_v1",
+          "cf_math_a_numeric_expression_order_08_v1",
+          "cf_math_a_numeric_expression_order_09_v1",
+          "cf_math_a_numeric_expression_order_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -1557,7 +1758,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -1651,10 +1852,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_variable_expressions_01_v1",
+          "cf_math_a_variable_expressions_02_v1",
+          "cf_math_a_variable_expressions_03_v1",
+          "cf_math_a_variable_expressions_04_v1",
+          "cf_math_a_variable_expressions_05_v1",
+          "cf_math_a_variable_expressions_06_v1",
+          "cf_math_a_variable_expressions_07_v1",
+          "cf_math_a_variable_expressions_08_v1",
+          "cf_math_a_variable_expressions_09_v1",
+          "cf_math_a_variable_expressions_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -1683,7 +1896,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -1777,10 +1990,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_fraction_expressions_01_v1",
+          "cf_math_a_fraction_expressions_02_v1",
+          "cf_math_a_fraction_expressions_03_v1",
+          "cf_math_a_fraction_expressions_04_v1",
+          "cf_math_a_fraction_expressions_05_v1",
+          "cf_math_a_fraction_expressions_06_v1",
+          "cf_math_a_fraction_expressions_07_v1",
+          "cf_math_a_fraction_expressions_08_v1",
+          "cf_math_a_fraction_expressions_09_v1",
+          "cf_math_a_fraction_expressions_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -1809,7 +2034,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -1903,13 +2128,25 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_integer_powers_01_v1",
+          "cf_math_a_integer_powers_02_v1",
+          "cf_math_a_integer_powers_03_v1",
+          "cf_math_a_integer_powers_04_v1",
+          "cf_math_a_integer_powers_05_v1",
+          "cf_math_a_integer_powers_06_v1",
+          "cf_math_a_integer_powers_07_v1",
+          "cf_math_a_integer_powers_08_v1",
+          "cf_math_a_integer_powers_09_v1",
+          "cf_math_a_integer_powers_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [
           "cf_pilot_2_1_v1",
           "cf_pilot_2_8_v1"
         ],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -1938,7 +2175,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -2032,10 +2269,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_zero_exponent_01_v1",
+          "cf_math_a_zero_exponent_02_v1",
+          "cf_math_a_zero_exponent_03_v1",
+          "cf_math_a_zero_exponent_04_v1",
+          "cf_math_a_zero_exponent_05_v1",
+          "cf_math_a_zero_exponent_06_v1",
+          "cf_math_a_zero_exponent_07_v1",
+          "cf_math_a_zero_exponent_08_v1",
+          "cf_math_a_zero_exponent_09_v1",
+          "cf_math_a_zero_exponent_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -2065,7 +2314,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -2159,10 +2408,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_negative_exponent_01_v1",
+          "cf_math_a_negative_exponent_02_v1",
+          "cf_math_a_negative_exponent_03_v1",
+          "cf_math_a_negative_exponent_04_v1",
+          "cf_math_a_negative_exponent_05_v1",
+          "cf_math_a_negative_exponent_06_v1",
+          "cf_math_a_negative_exponent_07_v1",
+          "cf_math_a_negative_exponent_08_v1",
+          "cf_math_a_negative_exponent_09_v1",
+          "cf_math_a_negative_exponent_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -2191,7 +2452,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -2285,7 +2546,18 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_exponent_laws_01_v1",
+          "cf_math_a_exponent_laws_02_v1",
+          "cf_math_a_exponent_laws_03_v1",
+          "cf_math_a_exponent_laws_04_v1",
+          "cf_math_a_exponent_laws_05_v1",
+          "cf_math_a_exponent_laws_06_v1",
+          "cf_math_a_exponent_laws_07_v1",
+          "cf_math_a_exponent_laws_08_v1",
+          "cf_math_a_exponent_laws_09_v1",
+          "cf_math_a_exponent_laws_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [
           "cf_pilot_2_2_v1",
@@ -2297,7 +2569,8 @@
           "cf_pilot_2_9_v1",
           "cf_pilot_2_10_v1"
         ],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -2327,7 +2600,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -2421,10 +2694,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_scientific_notation_01_v1",
+          "cf_math_a_scientific_notation_02_v1",
+          "cf_math_a_scientific_notation_03_v1",
+          "cf_math_a_scientific_notation_04_v1",
+          "cf_math_a_scientific_notation_05_v1",
+          "cf_math_a_scientific_notation_06_v1",
+          "cf_math_a_scientific_notation_07_v1",
+          "cf_math_a_scientific_notation_08_v1",
+          "cf_math_a_scientific_notation_09_v1",
+          "cf_math_a_scientific_notation_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -2453,7 +2738,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -2549,10 +2834,22 @@
         "triangle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_trig_ratios_01_v1",
+          "cf_math_a_trig_ratios_02_v1",
+          "cf_math_a_trig_ratios_03_v1",
+          "cf_math_a_trig_ratios_04_v1",
+          "cf_math_a_trig_ratios_05_v1",
+          "cf_math_a_trig_ratios_06_v1",
+          "cf_math_a_trig_ratios_07_v1",
+          "cf_math_a_trig_ratios_08_v1",
+          "cf_math_a_trig_ratios_09_v1",
+          "cf_math_a_trig_ratios_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -2581,7 +2878,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -2678,10 +2975,22 @@
         "circle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_radians_unit_circle_01_v1",
+          "cf_math_a_radians_unit_circle_02_v1",
+          "cf_math_a_radians_unit_circle_03_v1",
+          "cf_math_a_radians_unit_circle_04_v1",
+          "cf_math_a_radians_unit_circle_05_v1",
+          "cf_math_a_radians_unit_circle_06_v1",
+          "cf_math_a_radians_unit_circle_07_v1",
+          "cf_math_a_radians_unit_circle_08_v1",
+          "cf_math_a_radians_unit_circle_09_v1",
+          "cf_math_a_radians_unit_circle_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -2710,7 +3019,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -2806,10 +3115,22 @@
         "circle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_unit_circle_values_01_v1",
+          "cf_math_a_unit_circle_values_02_v1",
+          "cf_math_a_unit_circle_values_03_v1",
+          "cf_math_a_unit_circle_values_04_v1",
+          "cf_math_a_unit_circle_values_05_v1",
+          "cf_math_a_unit_circle_values_06_v1",
+          "cf_math_a_unit_circle_values_07_v1",
+          "cf_math_a_unit_circle_values_08_v1",
+          "cf_math_a_unit_circle_values_09_v1",
+          "cf_math_a_unit_circle_values_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -2838,7 +3159,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -2932,10 +3253,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_trig_identities_01_v1",
+          "cf_math_a_trig_identities_02_v1",
+          "cf_math_a_trig_identities_03_v1",
+          "cf_math_a_trig_identities_04_v1",
+          "cf_math_a_trig_identities_05_v1",
+          "cf_math_a_trig_identities_06_v1",
+          "cf_math_a_trig_identities_07_v1",
+          "cf_math_a_trig_identities_08_v1",
+          "cf_math_a_trig_identities_09_v1",
+          "cf_math_a_trig_identities_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -2964,7 +3297,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -3060,10 +3393,22 @@
         "circle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_trig_reduction_01_v1",
+          "cf_math_a_trig_reduction_02_v1",
+          "cf_math_a_trig_reduction_03_v1",
+          "cf_math_a_trig_reduction_04_v1",
+          "cf_math_a_trig_reduction_05_v1",
+          "cf_math_a_trig_reduction_06_v1",
+          "cf_math_a_trig_reduction_07_v1",
+          "cf_math_a_trig_reduction_08_v1",
+          "cf_math_a_trig_reduction_09_v1",
+          "cf_math_a_trig_reduction_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -3093,7 +3438,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -3187,10 +3532,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_trig_sum_double_angle_01_v1",
+          "cf_math_a_trig_sum_double_angle_02_v1",
+          "cf_math_a_trig_sum_double_angle_03_v1",
+          "cf_math_a_trig_sum_double_angle_04_v1",
+          "cf_math_a_trig_sum_double_angle_05_v1",
+          "cf_math_a_trig_sum_double_angle_06_v1",
+          "cf_math_a_trig_sum_double_angle_07_v1",
+          "cf_math_a_trig_sum_double_angle_08_v1",
+          "cf_math_a_trig_sum_double_angle_09_v1",
+          "cf_math_a_trig_sum_double_angle_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -3220,7 +3577,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -3314,10 +3671,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_trig_expression_transform_01_v1",
+          "cf_math_a_trig_expression_transform_02_v1",
+          "cf_math_a_trig_expression_transform_03_v1",
+          "cf_math_a_trig_expression_transform_04_v1",
+          "cf_math_a_trig_expression_transform_05_v1",
+          "cf_math_a_trig_expression_transform_06_v1",
+          "cf_math_a_trig_expression_transform_07_v1",
+          "cf_math_a_trig_expression_transform_08_v1",
+          "cf_math_a_trig_expression_transform_09_v1",
+          "cf_math_a_trig_expression_transform_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -3346,7 +3715,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -3440,10 +3809,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_polynomial_operations_01_v1",
+          "cf_math_a_polynomial_operations_02_v1",
+          "cf_math_a_polynomial_operations_03_v1",
+          "cf_math_a_polynomial_operations_04_v1",
+          "cf_math_a_polynomial_operations_05_v1",
+          "cf_math_a_polynomial_operations_06_v1",
+          "cf_math_a_polynomial_operations_07_v1",
+          "cf_math_a_polynomial_operations_08_v1",
+          "cf_math_a_polynomial_operations_09_v1",
+          "cf_math_a_polynomial_operations_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -3472,7 +3853,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -3566,10 +3947,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_identities_01_v1",
+          "cf_math_a_identities_02_v1",
+          "cf_math_a_identities_03_v1",
+          "cf_math_a_identities_04_v1",
+          "cf_math_a_identities_05_v1",
+          "cf_math_a_identities_06_v1",
+          "cf_math_a_identities_07_v1",
+          "cf_math_a_identities_08_v1",
+          "cf_math_a_identities_09_v1",
+          "cf_math_a_identities_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -3598,7 +3991,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -3692,10 +4085,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_common_factor_01_v1",
+          "cf_math_a_common_factor_02_v1",
+          "cf_math_a_common_factor_03_v1",
+          "cf_math_a_common_factor_04_v1",
+          "cf_math_a_common_factor_05_v1",
+          "cf_math_a_common_factor_06_v1",
+          "cf_math_a_common_factor_07_v1",
+          "cf_math_a_common_factor_08_v1",
+          "cf_math_a_common_factor_09_v1",
+          "cf_math_a_common_factor_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -3724,7 +4129,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -3818,10 +4223,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_factorization_grouping_01_v1",
+          "cf_math_a_factorization_grouping_02_v1",
+          "cf_math_a_factorization_grouping_03_v1",
+          "cf_math_a_factorization_grouping_04_v1",
+          "cf_math_a_factorization_grouping_05_v1",
+          "cf_math_a_factorization_grouping_06_v1",
+          "cf_math_a_factorization_grouping_07_v1",
+          "cf_math_a_factorization_grouping_08_v1",
+          "cf_math_a_factorization_grouping_09_v1",
+          "cf_math_a_factorization_grouping_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -3851,7 +4268,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -3945,10 +4362,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_factorization_identities_01_v1",
+          "cf_math_a_factorization_identities_02_v1",
+          "cf_math_a_factorization_identities_03_v1",
+          "cf_math_a_factorization_identities_04_v1",
+          "cf_math_a_factorization_identities_05_v1",
+          "cf_math_a_factorization_identities_06_v1",
+          "cf_math_a_factorization_identities_07_v1",
+          "cf_math_a_factorization_identities_08_v1",
+          "cf_math_a_factorization_identities_09_v1",
+          "cf_math_a_factorization_identities_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -3978,7 +4407,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -4072,10 +4501,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_algebraic_fractions_01_v1",
+          "cf_math_a_algebraic_fractions_02_v1",
+          "cf_math_a_algebraic_fractions_03_v1",
+          "cf_math_a_algebraic_fractions_04_v1",
+          "cf_math_a_algebraic_fractions_05_v1",
+          "cf_math_a_algebraic_fractions_06_v1",
+          "cf_math_a_algebraic_fractions_07_v1",
+          "cf_math_a_algebraic_fractions_08_v1",
+          "cf_math_a_algebraic_fractions_09_v1",
+          "cf_math_a_algebraic_fractions_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -4105,7 +4546,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "algebra",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -4199,10 +4640,22 @@
       "plannedUnitCount": 10,
       "visualRequirements": [],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_a_fraction_power_01_v1",
+          "cf_math_a_fraction_power_02_v1",
+          "cf_math_a_fraction_power_03_v1",
+          "cf_math_a_fraction_power_04_v1",
+          "cf_math_a_fraction_power_05_v1",
+          "cf_math_a_fraction_power_06_v1",
+          "cf_math_a_fraction_power_07_v1",
+          "cf_math_a_fraction_power_08_v1",
+          "cf_math_a_fraction_power_09_v1",
+          "cf_math_a_fraction_power_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": true
       }
     },
     {
@@ -4328,7 +4781,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -4455,7 +4909,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -4582,7 +5037,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -4708,7 +5164,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -4834,7 +5291,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -4961,7 +5419,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -5088,7 +5547,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -5215,7 +5675,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -5343,7 +5804,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -5470,7 +5932,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -5598,7 +6061,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -5725,7 +6189,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -5852,7 +6317,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -5979,7 +6445,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -6106,7 +6573,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -6232,7 +6700,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -6358,7 +6827,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -6485,7 +6955,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -6613,7 +7084,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -6739,7 +7211,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -6865,7 +7338,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -6993,7 +7467,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -7120,7 +7595,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -7247,7 +7723,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -7374,7 +7851,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -7501,7 +7979,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -7628,7 +8107,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -7755,7 +8235,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -7883,7 +8364,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -8010,7 +8492,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -8139,7 +8622,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -8266,7 +8750,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -8393,7 +8878,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -8520,7 +9006,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -8648,7 +9135,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -8777,7 +9265,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -8905,7 +9394,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -9034,7 +9524,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -9161,7 +9652,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -9288,7 +9780,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -9415,7 +9908,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -9541,7 +10035,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -9667,7 +10162,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -9793,7 +10289,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -9919,7 +10416,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -10045,7 +10543,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -10171,7 +10670,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -10298,7 +10798,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -10425,7 +10926,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -10554,7 +11056,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -10682,7 +11185,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -10810,7 +11314,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -10938,7 +11443,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -11065,7 +11571,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -11194,7 +11701,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -11323,7 +11831,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -11449,7 +11958,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -11575,7 +12085,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -11704,7 +12215,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -11831,7 +12343,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -11957,7 +12470,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -12085,7 +12599,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -12213,7 +12728,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -12341,7 +12857,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -12469,7 +12986,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -12597,7 +13115,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -12725,7 +13244,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -12853,7 +13373,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -12981,7 +13502,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -13109,7 +13631,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -13237,7 +13760,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -13365,7 +13889,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -13494,7 +14019,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -13623,7 +14149,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -13752,7 +14279,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -13881,7 +14409,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -14010,7 +14539,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -14138,7 +14668,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -14267,7 +14798,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -14396,7 +14928,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -14525,7 +15058,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -14654,7 +15188,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -14782,7 +15317,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -14911,7 +15447,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -15041,7 +15578,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -15169,7 +15707,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -15298,7 +15837,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -15426,7 +15966,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -15555,7 +16096,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -15684,7 +16226,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -15812,7 +16355,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -15941,7 +16485,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -16070,7 +16615,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -16199,7 +16745,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -16328,7 +16875,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -16457,7 +17005,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -16586,7 +17135,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -16715,7 +17265,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -16845,7 +17396,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -16975,7 +17527,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -17104,7 +17657,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -17232,7 +17786,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -17361,7 +17916,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -17491,7 +18047,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -17621,7 +18178,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -17750,7 +18308,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -17880,7 +18439,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -18010,7 +18570,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -18139,7 +18700,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -18269,7 +18831,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -18400,7 +18963,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -18529,7 +19093,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -18657,7 +19222,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -18786,7 +19352,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -18915,7 +19482,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -19044,7 +19612,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -19174,7 +19743,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     },
     {
@@ -19303,7 +19873,8 @@
         "directlyAssignedUnits": [],
         "seedUnits": [],
         "reuseCandidates": [],
-        "packReady": false
+        "packReady": false,
+        "generatedPackComplete": false
       }
     }
   ]

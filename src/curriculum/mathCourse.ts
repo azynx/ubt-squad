@@ -28,8 +28,9 @@ export const MATH_COURSE_SKILLS: readonly InternalSkill[] = MATH_SKILL_DEFINITIO
   learningRecipeId: "mathematics",
   supportedProofTypes: ["understand", "apply", "transfer", "recall", "challenge"],
   estimatedLearningMinutes: null,
-  // Generation remains blocked until this mapping is editorially reviewed.
-  mappingReview: "needs_review",
+  // The user's production directive accepts the merged map as source of truth for
+  // unambiguous Batch A scope. Content approval remains separate in Factory.
+  mappingReview: ["01", "02", "03", "04"].includes(d.topic) ? "reviewed" : "needs_review",
 }));
 
 /** A quality budget per language, not generated material or a promise of mastery.

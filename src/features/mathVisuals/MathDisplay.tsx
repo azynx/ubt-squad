@@ -1,6 +1,6 @@
 import { createElement as h } from "react";
 import type { MathNode } from "./types";
-import "./mathVisuals.css";
+// Host styles belong to the visual/Hub stylesheet; this renderer also supports SSR.
 import { parseMath, validMathNode } from "./mathNotation";
 export { parseMath, validMathNode } from "./mathNotation";
 function render(n: MathNode, terms: string[] = []): React.ReactNode {

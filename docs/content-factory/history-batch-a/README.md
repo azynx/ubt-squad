@@ -52,3 +52,11 @@ Commands: `npm run validate:history-course`, `npm run validate:history-batch-a`,
 Browser tests mount the actual Dashboard, routing adapter, SubjectHubMain, Hub, LearningSession, source UI and renderer with isolated auth/Firestore transport. Preview GET/POST uses the real Factory routes and role middleware. They check all seven stages, answer/feedback, source links, source dialogs, image decoding, disabled inapplicable stages, stale-content rejection, ordinary-user exclusion, zero draft learningEvents and 390px mobile overflow. They do not claim a production login or production Firestore write. The optional Firestore emulator test needs a configured emulator.
 
 Final release gate: **GENERATED / VALIDATED / AGENT EDITORIALLY AUDITED / READY FOR FOUNDER REVIEW**. **NOT APPROVED / NOT PUBLISHED / NOT MERGED / NOT DEPLOYED**.
+
+## PR #39 synchronization with Mathematics PR #38
+
+Merged current main `2ac0cefa0615e02af5c519b10066a6af0f5edc25` into the History branch. The only Git conflict was the Factory base queue: retain the pilot, all 270 Math drafts and all 274 History drafts (604 records, unique IDs). Both Batch A content files are unchanged. Shared scripts, validation, MathML feedback, History preview and subject styles are preserved.
+
+Regression results: 92 tests passed, one optional Firestore-emulator test skipped because no emulator is configured. Production build, TypeScript, curriculum, History course and History Batch A validation passed. Both `/learn/math` and `/learn/history` passed Chromium and WebKit desktop/mobile flows with isolated auth/storage. Math verifies 270 rendered units, 216 answers, 15 visuals and 270 acknowledged fixture learningEvents; History verifies seven stages, private receipts and zero draft learningEvents. Public providers return no private drafts for either subject.
+
+The Math browser runner releases its browser between complete five-stage packs to bound memory on Windows; earlier cumulative WebKit runs crashed under host memory pressure. The final complete runs passed for both engines. This does not assert a production Firestore test or alter approval/publication state.
