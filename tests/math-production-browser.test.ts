@@ -145,20 +145,28 @@ app.get("*", (_, res) =>
 const server = app.listen(0, "127.0.0.1");
 await new Promise<void>((r) => server.once("listening", r));
 const origin = `http://127.0.0.1:${(server.address() as any).port}`;
-const { chromium } = await import(
+const { chromium, webkit } = await import(
   process.env.PLAYWRIGHT_MODULE
     ? pathToFileURL(process.env.PLAYWRIGHT_MODULE).href
     : "playwright"
 );
-const browser = await chromium.launch({
-  headless: true,
-  executablePath:
-    "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
-});
-const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+async function launchBrowser() {
+  return process.env.MATH_WEBKIT === "1"
+    ? webkit.launch({ headless: true })
+    : chromium.launch({
+        headless: true,
+        executablePath: "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+      });
+}
+let browser = await launchBrowser();
 const errors: string[] = [];
-page.on("pageerror", (e: Error) => errors.push(e.message));
-const output = "docs/math-course/batch-a-review/screenshots";
+async function newPage() {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  page.on("pageerror", (e: Error) => errors.push(e.message));
+  return page;
+}
+let page = await newPage();
+const output = process.env.MATH_BROWSER_OUTPUT ?? "docs/math-course/batch-a-review/screenshots";
 mkdirSync(output, { recursive: true });
 try {
   // Actual auth middleware and student provider. No production approval or storage writes.
@@ -248,6 +256,11 @@ try {
     answered = 0,
     visuals = 0;
   for (const [packIndex, pack] of MATH_BATCH_A_CONTENT.entries()) {
+    // Keep each complete five-stage pack in one page. Release the browser
+    // between packs to bound renderer memory on constrained Windows hosts.
+    await browser.close();
+    browser = await launchBrowser();
+    page = await newPage();
     await page.goto(origin + "/learn/math?view=hub&role=student");
     const own = units.filter((u) => u.skillId === mathSkillId(pack.slug));
     // Wait for the real HTTP provider response, not the seed's initial model.
@@ -291,7 +304,7 @@ try {
             .check();
           await page
             .getByRole("button", { name: "Жауапты тексеру", exact: true })
-            .click();
+            .click({ noWaitAfter: true });
           await page.locator(".sh-feedback.is-correct").waitFor();
           assert.ok(
             (await page.locator(".sh-feedback math").count()) === 1,
@@ -388,6 +401,14 @@ try {
   console.log(
     "PASS: real /learn/math Hub/API/player flow; 270 rendered units, 216 graded answers, 15 visuals, 270 acknowledged events. Releases are isolated test fixtures only; repository records remain needs_review.",
   );
+} catch (error) {
+  console.error("Browser failure", error, errors);
+  const diagnostics = await Promise.allSettled([
+    page.locator("body").innerText(),
+    page.screenshot({ path: output + "/failure.png", fullPage: true }),
+  ]);
+  if (diagnostics[0].status === "fulfilled") console.error(diagnostics[0].value);
+  throw error;
 } finally {
   await browser.close();
   await new Promise<void>((r) => server.close(() => r()));

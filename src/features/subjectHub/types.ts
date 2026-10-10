@@ -29,6 +29,9 @@ export interface UnitContent {
   /** Reference is the actual text/code/worked model, not an invented diagnosis. */
   evidenceReference?: string;
   historyVisual?: import("../historySources/types").HistoryVisualConfig;
+  historyStage?: import("../../curriculum/historyCourse").HistoryPackSlot["stage"];
+  sourceReferences?: string[];
+  ancientVisual?: { diagramId: string; kind: "squad_educational"; assetId?: string };
   visual?:
     | { kind: "geometry"; diagram: GeometryDiagram }
     | { kind: "root_tiles"; area: number }

@@ -1,4 +1,5 @@
 import { HistoryLearningBlock } from "../historySources/HistoryTopicVisualIntro";
+import { AncientHistoryVisual } from "../historySources/AncientHistoryVisual";
 import { useState } from "react";
 import type { HubLanguage, LearningUnit, UnitContent } from "./types";
 import { tr } from "./copy";
@@ -209,7 +210,9 @@ export function ContentRenderer(props: {
   const Renderer = CONTENT_RENDERERS[props.unit.contentType];
   return Renderer ? (
     <>
+      {props.unit.subjectId === "history" && props.unit.content.ancientVisual && <AncientHistoryVisual content={props.unit.content} language={props.language} showSources={props.unit.action !== "recall" || !!props.showEvidence} />}
       <Renderer {...props} />
+      {props.unit.subjectId === "history" && !props.unit.content.ancientVisual && props.unit.content.sourceReferences && <AncientHistoryVisual content={props.unit.content} language={props.language} showSources={props.unit.action !== "recall" || !!props.showEvidence} />}
       {props.unit.subjectId === "history" &&
         props.unit.content.historyVisual && (
           <HistoryLearningBlock
