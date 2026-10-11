@@ -35,8 +35,12 @@ test("repository discovery covers every manifest and actual private batch withou
   for (const entry of BATCH_CATALOG) {
     assert.deepEqual(entry.seeds, JSON.parse(readFileSync(entry.manifest.unitsFile,"utf8")));
     const report = batchReport(entry, all, at, index);
-    assert.deepEqual(report.blockers, [], entry.manifest.key);
-    assert.equal(report.approvalReady, true);
+    const audit = entry.audit as Record<string,unknown>;
+    const outcome = audit[entry.manifest.auditMapping.blockersField];
+    const blocked = !(outcome === 0 || (Array.isArray(outcome) && outcome.length === 0));
+    assert.deepEqual(report.blockers, blocked ? ["Audit has unresolved blockers or no explicit blocker outcome"] : [], entry.manifest.key);
+    assert.equal(report.approvalReady, !blocked, entry.manifest.key);
+    if (blocked) assert.throws(()=>approveBatchChunk(entry,all,{reviewToken:report.reviewToken,note:"Founder cannot bypass unresolved editorial blockers",acknowledgedWarnings:report.warnings},"founder-fixture",at),/block|ready/i);
     assert.equal(report.totalUnits, entry.seeds.length);
     assert.equal(report.digestMatches, entry.seeds.length);
     assert.equal(report.auditedUnits, entry.seeds.length);

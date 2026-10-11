@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { batchADiagrams, batchASources } from "./batchA";
+import { batchADiagrams, historySources } from "./batchA";
+import { batchBCDiagrams } from "./batchBC";
+import { HistoryEvidenceVisual } from "./HistoryEvidenceVisual";
 import type { HubLanguage, UnitContent } from "../subjectHub/types";
 import { tr } from "../subjectHub/copy";
 import { HistoryMedia } from "./HistorySources";
@@ -44,8 +46,10 @@ function RegionalMap({id}:{id:string}) {
 export function AncientHistoryVisual({ content, language, showSources=true }: { content: UnitContent; language: HubLanguage; showSources?: boolean }) {
   const [active, setActive] = useState<number | null>(null);
   const d = content.ancientVisual && batchADiagrams[content.ancientVisual.diagramId];
+  const bc = content.ancientVisual && batchBCDiagrams[content.ancientVisual.diagramId];
   return <div className="ha-content">
     {content.ancientVisual?.assetId && <HistoryMedia assetId={content.ancientVisual.assetId} language={language} />}
+    {bc && <div data-history-evidence={content.ancientVisual!.diagramId}><HistoryEvidenceVisual key={content.ancientVisual!.diagramId} diagram={bc} language={language}/></div>}
     {d && <figure className={`ha-diagram ha-${d.kind}`} data-ancient-diagram={content.ancientVisual!.diagramId}>
       <div className="ha-diagram-top"><span>{tr(language,"SQUAD ОҚУ СЫЗБАСЫ","УЧЕБНАЯ СХЕМА SQUAD")}</span><span>{d.kind === "map" ? tr(language,"ГЕОГРАФИЯ / ШАМАЛЫ АЙМАҚ","ГЕОГРАФИЯ / ПРИБЛИЗИТЕЛЬНАЯ ОБЛАСТЬ") : tr(language,"ДЕРЕК → ТҮСІНУ","ИСТОЧНИК → ПОНИМАНИЕ")}</span></div>
       {d.kind === "map" && <div className="ha-map-note">{tr(language,"Орналасу қатынастарының схемасы. Шекара мен нақты масштаб көрсетілмеген.","Схема пространственных связей. Границы и точный масштаб не показаны.")}</div>}
@@ -60,6 +64,6 @@ export function AncientHistoryVisual({ content, language, showSources=true }: { 
       {active!==null && <p className="ha-focus" role="status">{d.panels[active].label} — {d.panels[active].detail}</p>}
       <figcaption><details><summary>ⓘ {tr(language,"Сызбаның түрі мен шектеуі","Тип и ограничения схемы")}</summary><p>{tr(language,"SQUAD жасаған оқу диаграммасы. Нақты қазба жоспары, ежелгі адамның фотосы немесе шекарасы дәл тарихи карта емес. Белгішелер шартты; мәтінге қоса дереккөздерді оқы.","Учебная диаграмма SQUAD. Условные значки; не план раскопок, фотография древнего человека или карта точных границ. Смотрите источники текста.")}</p></details></figcaption>
     </figure>}
-    {showSources && !!content.sourceReferences?.length && <details className="ha-sources"><summary>ⓘ {tr(language,"Дереккөздер және дәлел шегі","Источники и границы доказательства")}</summary>{content.sourceReferences.map(id => {const s=batchASources[id];return s && <p key={id}><a href={s.url} target="_blank" rel="noreferrer">{s.title} ↗</a><small>{tr(language,"Тексерілген","Проверено")}: {s.retrievedAt} · {tr(language,"Мәтіндік дерек; медианы көшіруге рұқсат емес","Текстовый источник; не разрешение на копирование медиа")}</small></p>;})}</details>}
+    {showSources && !!content.sourceReferences?.length && <details className="ha-sources"><summary>ⓘ {tr(language,"Дереккөздер және дәлел шегі","Источники и границы доказательства")}</summary>{content.sourceReferences.map(id => {const s=historySources[id];return s && <p key={id}><a href={s.url} target="_blank" rel="noreferrer">{s.title} ↗</a><small>{tr(language,"Алынған","Получено")}: {s.retrievedAt} · {tr(language,"Мәтіндік дерек; медианы көшіруге рұқсат емес","Текстовый источник; не разрешение на копирование медиа")}</small></p>;})}</details>}
   </div>;
 }

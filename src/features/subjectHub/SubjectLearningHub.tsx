@@ -29,6 +29,8 @@ import type {
 } from "./types";
 import "./subjectHub.css";
 import { isHistoryBatchASkill } from "../../curriculum/historyBatchA";
+import { historyBCDefinition } from "../../curriculum/historyBatchBC";
+const isRegisteredHistorySkill = (id: string) => isHistoryBatchASkill(id) || !!historyBCDefinition(id);
 import type { HistoryPackSlot } from "../../curriculum/historyCourse";
 import {
   MathTopicCard,
@@ -69,9 +71,9 @@ function TopicWorkspace({
   onSelectSkill?: (id:string|undefined)=>void;
 }) {
   const isMath = model.subject.id === "math";
-  const ancientSkills = topic.skills.filter(s=>isHistoryBatchASkill(s.skill.skillId));
+  const ancientSkills = topic.skills.filter(s=>isRegisteredHistorySkill(s.skill.skillId));
   const courseSkills = isMath ? mathTopicSkills(topic) : ancientSkills.length ? ancientSkills : topic.skills;
-  const compatibility = isMath ? mathCompatibilitySkills(topic) : ancientSkills.length ? topic.skills.filter(s=>!isHistoryBatchASkill(s.skill.skillId)) : [];
+  const compatibility = isMath ? mathCompatibilitySkills(topic) : ancientSkills.length ? topic.skills.filter(s=>!isRegisteredHistorySkill(s.skill.skillId)) : [];
   const [skillId, setSkillId] = useState(
     initialSkillId ??
       (isMath || ancientSkills.length
@@ -86,7 +88,7 @@ function TopicWorkspace({
     (s) => s.id === topic.topic.sectionId,
   )!;
   const units = selected?.units.filter((u) => reviewMode && isHistoryBatchASkill(u.skillId) ? u.status === "needs_review" : u.status === "published") ?? [];
-  const ancientSelected = !!selected && isHistoryBatchASkill(selected.skill.skillId);
+  const ancientSelected = !!selected && isRegisteredHistorySkill(selected.skill.skillId);
   const tracks: {action:LearningAction;stage?:HistoryPackSlot["stage"];kk?:string;ru?:string}[] = ancientSelected ? [
     {action:"learn",stage:"LEARN"},{action:"apply",stage:"APPLY"},
     {action:"apply",stage:"MAP/VISUAL",kk:"Карта / визуал",ru:"Карта / визуал"},

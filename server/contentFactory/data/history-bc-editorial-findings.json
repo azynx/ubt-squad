@@ -1,0 +1,30 @@
+{
+  "reviewer": "Codex source/structure review; not an independent historian or founder approval",
+  "reviewedAt": "2026-10-11",
+  "scope": "B and C only, current main 420d9d2",
+  "findings": [
+    {
+      "id": "visual-coverage",
+      "severity": "blocker",
+      "description": "Relation/sequence/cause diagrams are useful, but do not fulfill requested geographic maps, figures, artifacts, inscriptions, documents, archaeological views or modern site photographs. A diagram must never be counted as a photograph or artifact.",
+      "affected": "skills with visualRequirements beyond timeline/comparison/cause_effect",
+      "resolutionRequired": "Add substantive source-backed representations for every requested visual requirement, with checked provenance and authenticity. Use licensed local files when a photograph or artifact is required."
+    },
+    {
+      "id": "stage-editorial-depth",
+      "severity": "blocker",
+      "description": "Materialized TRANSFER tasks use source-limit templates and CHALLENGE tasks repeat order discrimination. Their correct keys are structurally valid, but they need authored unfamiliar sources/cases and genuinely mixed skill-level challenges. No completed factual/editorial audit is claimed for these stages.",
+      "affected": "all B/C skills",
+      "resolutionRequired": "Rewrite and source-review each transfer/challenge task separately; review distractors, language and conceptual near-duplication without relying on ID/title-sensitive fingerprints."
+    },
+    {
+      "id": "source-specificity",
+      "severity": "blocker",
+      "description": "The pinned 2010 textbook has broad chapter coverage and some disputed chronology. Generic source-method packets do not establish full skill-specific coverage for medieval travellers, XIII–XV comparison and XVIII-century source studies. Jalayir geography was corrected to the actual locator on page 67.",
+      "affectedSlugs": ["medieval_traveller_accounts", "culture_13_15_comparison", "kazakh_sources_18"],
+      "resolutionRequired": "Pin additional verified curriculum sources with precise claim/page locators; replace generic passages with defensible skill-specific evidence. Do not fill gaps by guessing."
+    }
+  ],
+  "approvalGranted": false,
+  "publicationGranted": false
+}

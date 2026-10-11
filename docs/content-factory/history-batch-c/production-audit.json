@@ -1,0 +1,257 @@
+{
+  "skills": 36,
+  "units": 318,
+  "visualBearingUnits": 138,
+  "digestsRecorded": 318,
+  "completedFactualAudits": 0,
+  "approved": 0,
+  "published": 0,
+  "approvalReady": false,
+  "unresolvedBlockers": [
+    {
+      "id": "visual-coverage",
+      "description": "Relation/sequence/cause diagrams are useful, but do not fulfill requested geographic maps, figures, artifacts, inscriptions, documents, archaeological views or modern site photographs. A diagram must never be counted as a photograph or artifact.",
+      "resolutionRequired": "Add substantive source-backed representations for every requested visual requirement, with checked provenance and authenticity. Use licensed local files when a photograph or artifact is required.",
+      "gaps": [
+        {
+          "skillId": "history@2026/skill/kazakh_ethnonym",
+          "requirements": [
+            "document"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/kazakh_ethnogenesis_c1",
+          "requirements": [
+            "modern_map"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/khanate_foundation_c1",
+          "requirements": [
+            "modern_map"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/kerei_janibek",
+          "requirements": [
+            "figure",
+            "document"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/early_khanate_territory_population",
+          "requirements": [
+            "modern_map",
+            "territory_change"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/early_khanate_domestic_policy",
+          "requirements": [
+            "dynasty_tree"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/early_khanate_foreign_policy",
+          "requirements": [
+            "modern_map"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/khanate_succession_16_17",
+          "requirements": [
+            "dynasty_tree"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/kasym_khan_policy",
+          "requirements": [
+            "figure",
+            "modern_map"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/kasym_khan_territorial_strengthening",
+          "requirements": [
+            "modern_map",
+            "territory_change"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/haqnazar_internal_consolidation",
+          "requirements": [
+            "figure"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/haqnazar_diplomacy",
+          "requirements": [
+            "modern_map",
+            "document"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/tauekel_domestic_policy",
+          "requirements": [
+            "figure"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/tauekel_foreign_policy",
+          "requirements": [
+            "modern_map"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/esim_domestic_policy",
+          "requirements": [
+            "figure",
+            "document"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/esim_foreign_policy",
+          "requirements": [
+            "modern_map"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/zhangir_defence_policy",
+          "requirements": [
+            "figure",
+            "modern_map"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/orbulak_battle",
+          "requirements": [
+            "modern_map",
+            "modern_site_photo"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/tauke_governance",
+          "requirements": [
+            "figure",
+            "dynasty_tree"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/zheti_zhargy",
+          "requirements": [
+            "document"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/great_biys",
+          "requirements": [
+            "figure",
+            "document"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/khanate_administration",
+          "requirements": [
+            "dynasty_tree"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/kazakh_social_stratification",
+          "requirements": [
+            "culture_panel"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/traditional_economic_connections",
+          "requirements": [
+            "modern_map"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/pastoral_economy",
+          "requirements": [
+            "culture_panel",
+            "museum_artifact",
+            "modern_map"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/traditional_agriculture",
+          "requirements": [
+            "modern_map",
+            "museum_artifact"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/kazakh_material_culture_16_17",
+          "requirements": [
+            "museum_artifact",
+            "culture_panel"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/kazakh_spiritual_culture_16_17",
+          "requirements": [
+            "document",
+            "culture_panel"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/literature_16_17",
+          "requirements": [
+            "document",
+            "culture_panel"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/akyn_zhyrau_tradition",
+          "requirements": [
+            "document",
+            "culture_panel"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/traditional_musical_arts",
+          "requirements": [
+            "museum_artifact",
+            "culture_panel"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/akyn_zhyrau_18",
+          "requirements": [
+            "document",
+            "figure",
+            "culture_panel"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/kazakh_sources_18",
+          "requirements": [
+            "document"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/kazakh_applied_arts",
+          "requirements": [
+            "museum_artifact",
+            "culture_panel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage-editorial-depth",
+      "description": "Materialized TRANSFER tasks use source-limit templates and CHALLENGE tasks repeat order discrimination. Their correct keys are structurally valid, but they need authored unfamiliar sources/cases and genuinely mixed skill-level challenges. No completed factual/editorial audit is claimed for these stages.",
+      "resolutionRequired": "Rewrite and source-review each transfer/challenge task separately; review distractors, language and conceptual near-duplication without relying on ID/title-sensitive fingerprints."
+    },
+    {
+      "id": "source-specificity",
+      "description": "The pinned 2010 textbook has broad chapter coverage and some disputed chronology. Generic source-method packets do not establish full skill-specific coverage for medieval travellers, XIII–XV comparison and XVIII-century source studies. Jalayir geography was corrected to the actual locator on page 67.",
+      "resolutionRequired": "Pin additional verified curriculum sources with precise claim/page locators; replace generic passages with defensible skill-specific evidence. Do not fill gaps by guessing.",
+      "skills": [
+        "kazakh_sources_18"
+      ]
+    }
+  ]
+}

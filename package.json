@@ -4,6 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "produce:history:bc": "tsx scripts/produce-history-batches-bc.ts",
+    "audit:history:bc": "tsx scripts/audit-history-batches-bc.ts && tsx scripts/build-batch-catalog.ts",
+    "validate:history:bc": "tsx scripts/validate-history-batches-bc.ts",
+    "test:history:bc": "tsx --test tests/history-batches-bc.test.ts",
+    "test:history:bc:browser": "tsx tests/history-batches-bc-browser.test.ts",
     "validate:history-batch-a": "tsx scripts/validate-history-batch-a.ts",
     "test:history-batch-a": "tsx --test tests/history-batch-a.test.ts",
     "test:history-batch-a:browser": "tsx tests/history-batch-a-browser.test.ts",
