@@ -1,0 +1,333 @@
+[
+  {
+    "id": "bc_kultegin_copy",
+    "topicId": "batch_bc",
+    "assetType": "real_photo",
+    "depictionKind": "modern_photo",
+    "title": {
+      "kk": "Күлтегін ескерткішінің ЕҰУ-дағы көшірмесі",
+      "ru": "Копия памятника Культегину в ЕНУ"
+    },
+    "sourceName": "Wikimedia Commons",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Kultegin.jpg",
+    "creator": "ChelseaFunNumberOne",
+    "dateOrPeriod": {
+      "kk": "2016-09-13",
+      "ru": "2016-09-13"
+    },
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "ChelseaFunNumberOne / Kultegin.jpg / CC BY-SA 4.0",
+    "usageAllowed": true,
+    "authenticityNote": {
+      "kk": "Қазіргі көшірменің фотосы; Моңғолиядағы түпнұсқа емес. Жазудың нысанға қалай орналастырылғанын қарастыр; бұл сурет мәтіннің тексерілген аудармасын алмастырмайды.",
+      "ru": "Фото современной копии, не оригинала в Монголии. Рассмотрите размещение письменности на памятнике; снимок не заменяет проверенный перевод текста."
+    },
+    "caption": {
+      "kk": "Қазіргі көшірменің фотосы; Моңғолиядағы түпнұсқа емес. Жазудың нысанға қалай орналастырылғанын қарастыр; бұл сурет мәтіннің тексерілген аудармасын алмастырмайды.",
+      "ru": "Фото современной копии, не оригинала в Монголии. Рассмотрите размещение письменности на памятнике; снимок не заменяет проверенный перевод текста."
+    },
+    "reviewStatus": "verified_reusable",
+    "localFilename": "/history-media/bc_kultegin_copy.webp",
+    "changes": "Resized to at most 1280px; encoded WebP. Derivative retains the source license.",
+    "citations": [],
+    "review": {
+      "reviewer": "Codex individual file description and license review; no content approval",
+      "method": "source_audit",
+      "reviewedAt": "2026-10-11",
+      "rightsApproved": true,
+      "historicalApproved": true
+    },
+    "retrievedAt": "2026-10-11",
+    "dimensions": {
+      "width": 948,
+      "height": 1280
+    },
+    "sha256": "8e6a2bf337f5febe2c6c98d8dc9bec563953ca75d53d7ec9b3df826f6ea18266",
+    "originalSha256": "2d8493e89c88d97ecf1512267ec5f0b74f9329f7b254325740d5facf039d75c8",
+    "bytes": 136182,
+    "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Kultegin.jpg"
+  },
+  {
+    "id": "bc_yasawi_site",
+    "topicId": "batch_bc",
+    "assetType": "real_photo",
+    "depictionKind": "modern_photo",
+    "title": {
+      "kk": "Қожа Ахмет Ясауи кесенесінің қазіргі көрінісі",
+      "ru": "Современный вид мавзолея Ходжи Ахмеда Ясави"
+    },
+    "sourceName": "Wikimedia Commons",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Khoja_Ahmed_Yasawi.jpg",
+    "creator": "Adam Harangozó",
+    "dateOrPeriod": {
+      "kk": "2018-07-25",
+      "ru": "2018-07-25"
+    },
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Adam Harangozó / Mausoleum_of_Khoja_Ahmed_Yasawi.jpg / CC BY-SA 4.0",
+    "usageAllowed": true,
+    "authenticityNote": {
+      "kk": "2018 жылғы сәулет ескерткіші фотосы. Діни-мәдени ортаны талдауға арналған; барлық халықтың бір мезетте дін қабылдағанын дәлелдемейді.",
+      "ru": "Фотография архитектурного памятника 2018 года для анализа религиозно-культурного пространства; не доказательство одновременного принятия религии всем населением."
+    },
+    "caption": {
+      "kk": "2018 жылғы сәулет ескерткіші фотосы. Діни-мәдени ортаны талдауға арналған; барлық халықтың бір мезетте дін қабылдағанын дәлелдемейді.",
+      "ru": "Фотография архитектурного памятника 2018 года для анализа религиозно-культурного пространства; не доказательство одновременного принятия религии всем населением."
+    },
+    "reviewStatus": "verified_reusable",
+    "localFilename": "/history-media/bc_yasawi_site.webp",
+    "changes": "Resized to at most 1280px; encoded WebP. Derivative retains the source license.",
+    "citations": [],
+    "review": {
+      "reviewer": "Codex individual file description and license review; no content approval",
+      "method": "source_audit",
+      "reviewedAt": "2026-10-11",
+      "rightsApproved": true,
+      "historicalApproved": true
+    },
+    "retrievedAt": "2026-10-11",
+    "dimensions": {
+      "width": 1280,
+      "height": 853
+    },
+    "sha256": "7b85274b3eb9f0aecc20ac97c3dd65ea5408879a4ef4dafc75d55ff294de853a",
+    "originalSha256": "75e6bafb3157eda8cf0104a29b4e72fa47a1e4b34f52a1857237515c87772139",
+    "bytes": 115476,
+    "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Mausoleum_of_Khoja_Ahmed_Yasawi.jpg"
+  },
+  {
+    "id": "bc_otrar_site",
+    "topicId": "batch_bc",
+    "assetType": "real_photo",
+    "depictionKind": "modern_photo",
+    "title": {
+      "kk": "Отрар қалашығы: қазіргі аэрофотосурет",
+      "ru": "Городище Отрар: современная аэрофотография"
+    },
+    "sourceName": "Wikimedia Commons",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Otrar-aerial-view-May-2016-2.jpg",
+    "creator": "GaiJorayev",
+    "dateOrPeriod": {
+      "kk": "2016-05-12",
+      "ru": "2016-05-12"
+    },
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "GaiJorayev / Otrar-aerial-view-May-2016-2.jpg / CC BY 4.0",
+    "usageAllowed": true,
+    "authenticityNote": {
+      "kk": "Бұл 2016 жылғы археологиялық орынның көрінісі. 1219 жылғы қорғанысты немесе ортағасырлық ғимараттардың толық қалпын көрсетпейді.",
+      "ru": "Снимок археологического памятника 2016 года; не изображение обороны 1219 года и не реконструкция всех средневековых зданий."
+    },
+    "caption": {
+      "kk": "Бұл 2016 жылғы археологиялық орынның көрінісі. 1219 жылғы қорғанысты немесе ортағасырлық ғимараттардың толық қалпын көрсетпейді.",
+      "ru": "Снимок археологического памятника 2016 года; не изображение обороны 1219 года и не реконструкция всех средневековых зданий."
+    },
+    "reviewStatus": "verified_reusable",
+    "localFilename": "/history-media/bc_otrar_site.webp",
+    "changes": "Resized to at most 1280px; encoded WebP. Derivative retains the source license.",
+    "citations": [],
+    "review": {
+      "reviewer": "Codex individual file description and license review; no content approval",
+      "method": "source_audit",
+      "reviewedAt": "2026-10-11",
+      "rightsApproved": true,
+      "historicalApproved": true
+    },
+    "retrievedAt": "2026-10-11",
+    "dimensions": {
+      "width": 1280,
+      "height": 960
+    },
+    "sha256": "84ad99956475fcacb7a95345f5a43abc56a758adcce8badd4bb8cbf14f37048c",
+    "originalSha256": "8da340a92eecb4333a85cccfeeddff19d8a5762ca2603452dae05b658560094c",
+    "bytes": 343168,
+    "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Otrar-aerial-view-May-2016-2.jpg"
+  },
+  {
+    "id": "bc_otrar_coin",
+    "topicId": "batch_bc",
+    "assetType": "real_photo",
+    "depictionKind": "modern_photo",
+    "title": {
+      "kk": "Отрарда соғылған XIII ғасыр монетасының қазіргі фотосы",
+      "ru": "Современная фотография монеты XIII века, чеканенной в Отраре"
+    },
+    "sourceName": "Wikimedia Commons",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Mongol_Empire%2C_copper_dirham%2C_Otrar%2C_1258%E2%80%931259.jpg",
+    "creator": "Петров Эдуард",
+    "dateOrPeriod": {
+      "kk": "2023-01-05",
+      "ru": "2023-01-05"
+    },
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Петров Эдуард / Mongol_Empire,_copper_dirham,_Otrar,_1258–1259.jpg / CC BY-SA 4.0",
+    "usageAllowed": true,
+    "authenticityNote": {
+      "kk": "Файл сипаттамасы затты 1258–1259 жылдарға жатқызады. Бұл музей қорына тиесілігі расталған экспонат емес. Бір монета бүкіл аймақтың сауда көлемін дәлелдемейді.",
+      "ru": "Описание файла датирует предмет 1258–1259 годами. Принадлежность музейному фонду не установлена. Одна монета не доказывает объём торговли всего региона."
+    },
+    "caption": {
+      "kk": "Файл сипаттамасы затты 1258–1259 жылдарға жатқызады. Бұл музей қорына тиесілігі расталған экспонат емес. Бір монета бүкіл аймақтың сауда көлемін дәлелдемейді.",
+      "ru": "Описание файла датирует предмет 1258–1259 годами. Принадлежность музейному фонду не установлена. Одна монета не доказывает объём торговли всего региона."
+    },
+    "reviewStatus": "verified_reusable",
+    "localFilename": "/history-media/bc_otrar_coin.webp",
+    "changes": "Resized to at most 1280px; encoded WebP. Derivative retains the source license.",
+    "citations": [],
+    "review": {
+      "reviewer": "Codex individual file description and license review; no content approval",
+      "method": "source_audit",
+      "reviewedAt": "2026-10-11",
+      "rightsApproved": true,
+      "historicalApproved": true
+    },
+    "retrievedAt": "2026-10-11",
+    "dimensions": {
+      "width": 1280,
+      "height": 643
+    },
+    "sha256": "96d56b87e26c32351515a31d33489db7ddca5b1b078982c086fb714fe3b38b20",
+    "originalSha256": "65c915f0b7dc824fbc63a5ddda8bd7c132250c25e0eab6594fd9367899be82fd",
+    "bytes": 89848,
+    "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Mongol_Empire%2C_copper_dirham%2C_Otrar%2C_1258%E2%80%931259.jpg"
+  },
+  {
+    "id": "bc_codex_1880",
+    "topicId": "batch_bc",
+    "assetType": "archival_document",
+    "depictionKind": "archival_scan",
+    "title": {
+      "kk": "Кодекс Куманикус: 1880 жылғы ғылыми басылымның титул беті",
+      "ru": "Кодекс Куманикус: титульный лист научного издания 1880 года"
+    },
+    "sourceName": "Wikimedia Commons / Internet Archive / University of Toronto",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Codex_cumanicus,_Bibliothecae_ad_templum_divi_Marci_Venetiarum_primum_ex_integro_editit_prolegomenis_notis_et_compluribus_glossariis_instruxit_comes_G%C3%A9za_Kuun_(IA_codexcumanicusbi00kuunuoft).pdf",
+    "creator": "Géza Kuun (editor, 1838–1905); Robarts / University of Toronto digitization",
+    "dateOrPeriod": {
+      "kk": "1880 жылғы басылым; ортағасырлық мәтіннің кейінгі ғылыми жариялануы",
+      "ru": "Издание 1880 года; поздняя научная публикация средневекового текста"
+    },
+    "license": "Public domain — pre-1931 publication; editor died 1905, life+100 expired",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "attribution": "Géza Kuun, Codex Cumanicus, Budapest, 1880; scan Robarts / University of Toronto; Public domain",
+    "usageAllowed": true,
+    "authenticityNote": {
+      "kk": "Бұл XIV ғасыр қолжазбасының түпнұсқа беті емес: 1880 жылғы ғылыми басылымның титулы. Мәтіннің дәуірі мен оны кейін жариялаған жылды ажырат. Төмендегі MDCCCLXXX белгісі — 1880.",
+      "ru": "Это не оригинальная страница рукописи XIV века: титул научного издания 1880 года. Различайте эпоху текста и дату поздней публикации. MDCCCLXXX внизу означает 1880."
+    },
+    "reviewStatus": "verified_reusable",
+    "localFilename": "/history-media/bc_codex_1880.webp",
+    "dimensions": {
+      "width": 767,
+      "height": 1280
+    },
+    "changes": "PDF page 9 rendered and resized as WebP; no content retouching. Public-domain source retained.",
+    "citations": [],
+    "review": {
+      "reviewer": "Codex individual PD file description, publication and editor metadata review; no batch approval",
+      "method": "source_audit",
+      "reviewedAt": "2026-10-11",
+      "rightsApproved": true,
+      "historicalApproved": true
+    },
+    "retrievedAt": "2026-10-11",
+    "sha256": "43352642bf15509f6182097bcfd4f7af2ac7677a071f97e38d5911f2d2a7e1e9",
+    "originalSha256": "78be07bc3ebd06f683a6b06501fe38a2fb7f660fb77c9f25845a1035a62e09f9",
+    "bytes": 34370,
+    "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Codex_cumanicus%2C_Bibliothecae_ad_templum_divi_Marci_Venetiarum_primum_ex_integro_editit_prolegomenis_notis_et_compluribus_glossariis_instruxit_comes_G%C3%A9za_Kuun_%28IA_codexcumanicusbi00kuunuoft%29.pdf#page=9"
+  },
+  {
+    "id": "bc_rychkov_1772",
+    "topicId": "batch_bc",
+    "assetType": "archival_document",
+    "depictionKind": "archival_scan",
+    "title": {
+      "kk": "Н. Рычков: 1772 жылғы басылымның титул беті",
+      "ru": "Н. Рычков: титульный лист издания 1772 года"
+    },
+    "sourceName": "Wikimedia Commons",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg",
+    "creator": "Nikolay Petrovich Rychkov (1746–1784)",
+    "dateOrPeriod": {
+      "kk": "1771 жылғы сапар; 1772 жылғы басылым",
+      "ru": "Путешествие 1771 года; издание 1772 года"
+    },
+    "license": "Public domain — expired author term; publication before 1931",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "attribution": "Nikolay Petrovich Rychkov (1746–1784) / 1772-RychkovPP.jpg / Public domain",
+    "usageAllowed": true,
+    "authenticityNote": {
+      "kk": "Титулда сапардың 1771 жылы өткені, ал кітаптың 1772 жылы шыққаны көрсетілген. Бұл — Н. Рычковтың еңбегі; оны П. Рычковтың еңбегімен шатастырма.",
+      "ru": "Титул различает путешествие 1771 года и публикацию 1772 года. Это труд Н. Рычкова; не путайте его с работами П. Рычкова."
+    },
+    "reviewStatus": "verified_reusable",
+    "localFilename": "/history-media/bc_rychkov_1772.webp",
+    "changes": "Resized to at most 1280px and encoded WebP; no content retouching.",
+    "citations": [],
+    "review": {
+      "reviewer": "Codex individual source-description and copyright review; no content approval",
+      "method": "source_audit",
+      "reviewedAt": "2026-10-11",
+      "rightsApproved": true,
+      "historicalApproved": true
+    },
+    "retrievedAt": "2026-10-11",
+    "sha256": "cbb2cf37c1fc71c43f7a58e28ce84aa18af7c8ebd888ff75b58fbf068723ee09",
+    "originalSha256": "11f7531e3163700ff6c4d394e9a3376663e12034a918f8a2873bc5699c6e2f76",
+    "bytes": 85634,
+    "dimensions": {
+      "width": 826,
+      "height": 1280
+    },
+    "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/1772-RychkovPP.jpg"
+  },
+  {
+    "id": "bc_rubruck_manuscript",
+    "topicId": "batch_bc",
+    "assetType": "archival_document",
+    "depictionKind": "archival_scan",
+    "title": {
+      "kk": "Рубрук сапар жазбасының XIV ғасырдағы қолжазба көшірмесі",
+      "ru": "Рукописная копия записок Рубрука XIV века"
+    },
+    "sourceName": "Wikimedia Commons",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:CCCC_MS_66A_f_67r_crop_showing_whole_first_sentence.jpg",
+    "creator": "Anonymous medieval illuminator; text William of Rubruck; Parker Library MS 66A folio 67r",
+    "dateOrPeriod": {
+      "kk": "XIV ғасырдың бірінші үштен бірі; XIII ғасыр сапары туралы мәтін",
+      "ru": "Первая треть XIV века; текст о путешествии XIII века"
+    },
+    "license": "Public domain — expired author term; publication before 1931",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "attribution": "Anonymous medieval illuminator; text William of Rubruck; Parker Library MS 66A folio 67r / CCCC_MS_66A_f_67r_crop_showing_whole_first_sentence.jpg / Public domain",
+    "usageAllowed": true,
+    "authenticityNote": {
+      "kk": "Parker Library, MS 66A, 67r. Бұл XIII ғасыр сапарының кейінгі қолжазба көшірмесі. Миниатюра нақты портрет немесе фотосурет емес; суретшінің аты сақталмаған. Жоғарғы көріністегі іс-әрекеттің түсіндірмесі даулы.",
+      "ru": "Parker Library, MS 66A, 67r. Поздняя рукописная копия текста о путешествии XIII века. Миниатюра не точный портрет и не фотография; художник анонимен. Интерпретация действия в верхней сцене спорна."
+    },
+    "reviewStatus": "verified_reusable",
+    "localFilename": "/history-media/bc_rubruck_manuscript.webp",
+    "changes": "Resized to at most 1280px and encoded WebP; no content retouching.",
+    "citations": [],
+    "review": {
+      "reviewer": "Codex individual source-description and copyright review; no content approval",
+      "method": "source_audit",
+      "reviewedAt": "2026-10-11",
+      "rightsApproved": true,
+      "historicalApproved": true
+    },
+    "retrievedAt": "2026-10-11",
+    "sha256": "93d2b8940ed1d9f3a124478d1350c29962021c825d40d4dc17fe37a3f96e6fb9",
+    "originalSha256": "cc34097c28d3f27097fbf024ca2f690b94345728bad3338e0170ea10f2f7558a",
+    "bytes": 68822,
+    "dimensions": {
+      "width": 649,
+      "height": 588
+    },
+    "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/CCCC_MS_66A_f_67r_crop_showing_whole_first_sentence.jpg"
+  }
+]

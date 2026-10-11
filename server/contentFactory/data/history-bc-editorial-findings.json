@@ -1,0 +1,29 @@
+{
+  "reviewer": "Codex source/structure review; not an independent historian or founder approval",
+  "reviewedAt": "2026-10-11",
+  "scope": "B and C only, current main 420d9d2",
+  "findings": [
+    {
+      "id": "visual-coverage",
+      "severity": "blocker",
+      "description": "Original geographic locators, four source-checked dynasty models and seven licensed local source images now render in student units. Remaining categories are enumerated per skill in visual-coverage.json. Modern locators do not fulfill territory-change requirements; non-museum coin photos and replica inscriptions do not fulfill museum/original-document requirements.",
+      "affected": "skills with visualRequirements beyond timeline/comparison/cause_effect",
+      "resolutionRequired": "Add substantive source-backed representations for every requested visual requirement, with checked provenance and authenticity. Use licensed local files when a photograph or artifact is required."
+    },
+    {
+      "id": "stage-editorial-depth",
+      "severity": "blocker",
+      "description": "All 78 TRANSFER and 76 CHALLENGE tasks have individually authored replacements. Only the nine source-specific stage tasks have completed editorial source/key review. Other 145 tasks still need full depth, plausible distractor, natural Kazakh and semantic-duplication review; authored presence alone is not editorial approval.",
+      "affected": "all B/C skills",
+      "resolutionRequired": "Complete the remaining 73 TRANSFER and 72 CHALLENGE editorial reviews, improving shallow source-limit cases and distractors where necessary."
+    },
+    {
+      "id": "factual-review-completion",
+      "severity": "blocker",
+      "description": "35 named units in four source-specific packs have explicit digest-bound factual reviews. The remaining 638 units have no completed claim-by-claim sign-off. Supplemental sources resolve the previously identified missing anchors, but do not certify the whole batch.",
+      "resolutionRequired": "Review remaining factual claims and answer ambiguity against precise source passages. A changed reviewed revision must be reviewed again."
+    }
+  ],
+  "approvalGranted": false,
+  "publicationGranted": false
+}

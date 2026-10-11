@@ -9,6 +9,7 @@ import pilot from "../server/contentFactory/data/pilot-drafts.json";
 import batchB from "../server/contentFactory/data/math-batch-b-drafts.json";
 import batchC from "../server/contentFactory/data/math-batch-c-drafts.json";
 import historyRecords from "../server/contentFactory/data/history-batch-a.json";
+import { BATCH_CATALOG } from "../server/contentFactory/batchCatalog.generated";
 import { FirestoreFactoryStore } from "../server/contentFactory/store";
 import {
   validateUnit,
@@ -184,14 +185,10 @@ test("production store integrates drafts into founder queue and never substitute
   assert.equal(queue.filter((u) => u.id.startsWith("cf_math_a_")).length, 270);
   assert.equal(
     queue.length,
-    pilot.length +
-      records.length +
-      batchB.length +
-      batchC.length +
-      historyRecords.length,
+    pilot.length + BATCH_CATALOG.reduce((sum,batch)=>sum+batch.seeds.length,0),
   );
   assert.equal(new Set(queue.map((u) => u.id)).size, queue.length);
-  for (const record of [...records, ...batchB, ...batchC, ...historyRecords]) {
+  for (const record of BATCH_CATALOG.flatMap(batch=>batch.seeds)) {
     assert.deepEqual(
       queue.find((u) => u.id === record.id),
       record,
