@@ -1,0 +1,786 @@
+[
+  {
+    "skillId": "history@2026/skill/ethnic_continuity",
+    "requirements": [
+      "timeline",
+      "comparison"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect"
+    ],
+    "fulfilled": [
+      "timeline",
+      "comparison"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/kazakh_ethnonym",
+    "requirements": [
+      "document",
+      "timeline"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect"
+    ],
+    "fulfilled": [
+      "timeline"
+    ],
+    "missing": [
+      "document"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/kazakh_ethnogenesis_c1",
+    "requirements": [
+      "timeline",
+      "modern_map"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "timeline",
+      "modern_map"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/khanate_foundation_c1",
+    "requirements": [
+      "modern_map",
+      "timeline",
+      "cause_effect"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "timeline",
+      "cause_effect"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/kerei_janibek",
+    "requirements": [
+      "figure",
+      "document"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect"
+    ],
+    "fulfilled": [],
+    "missing": [
+      "figure",
+      "document"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/early_khanate_territory_population",
+    "requirements": [
+      "modern_map",
+      "territory_change"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map"
+    ],
+    "missing": [
+      "territory_change"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/early_khanate_domestic_policy",
+    "requirements": [
+      "cause_effect",
+      "dynasty_tree"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect"
+    ],
+    "fulfilled": [
+      "cause_effect"
+    ],
+    "missing": [
+      "dynasty_tree"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/early_khanate_foreign_policy",
+    "requirements": [
+      "modern_map",
+      "cause_effect"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "cause_effect"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/khanate_foundation_significance",
+    "requirements": [
+      "timeline",
+      "cause_effect",
+      "comparison"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect"
+    ],
+    "fulfilled": [
+      "timeline",
+      "cause_effect",
+      "comparison"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/khanate_succession_16_17",
+    "requirements": [
+      "timeline",
+      "dynasty_tree"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "dynasty_tree"
+    ],
+    "fulfilled": [
+      "timeline",
+      "dynasty_tree"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/kasym_khan_policy",
+    "requirements": [
+      "figure",
+      "modern_map"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map"
+    ],
+    "missing": [
+      "figure"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/kasym_khan_territorial_strengthening",
+    "requirements": [
+      "modern_map",
+      "territory_change"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map"
+    ],
+    "missing": [
+      "territory_change"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/haqnazar_internal_consolidation",
+    "requirements": [
+      "figure",
+      "cause_effect"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect"
+    ],
+    "fulfilled": [
+      "cause_effect"
+    ],
+    "missing": [
+      "figure"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/haqnazar_diplomacy",
+    "requirements": [
+      "modern_map",
+      "document"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map"
+    ],
+    "missing": [
+      "document"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/tauekel_domestic_policy",
+    "requirements": [
+      "figure",
+      "cause_effect"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect"
+    ],
+    "fulfilled": [
+      "cause_effect"
+    ],
+    "missing": [
+      "figure"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/tauekel_foreign_policy",
+    "requirements": [
+      "modern_map",
+      "timeline"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "timeline"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/esim_domestic_policy",
+    "requirements": [
+      "figure",
+      "document"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect"
+    ],
+    "fulfilled": [],
+    "missing": [
+      "figure",
+      "document"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/esim_foreign_policy",
+    "requirements": [
+      "modern_map",
+      "timeline"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "timeline"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/zhangir_defence_policy",
+    "requirements": [
+      "figure",
+      "modern_map"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map"
+    ],
+    "missing": [
+      "figure"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/orbulak_battle",
+    "requirements": [
+      "modern_map",
+      "modern_site_photo",
+      "cause_effect"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "cause_effect"
+    ],
+    "missing": [
+      "modern_site_photo"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/tauke_governance",
+    "requirements": [
+      "figure",
+      "dynasty_tree"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "dynasty_tree"
+    ],
+    "fulfilled": [
+      "dynasty_tree"
+    ],
+    "missing": [
+      "figure"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/zheti_zhargy",
+    "requirements": [
+      "document",
+      "comparison"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect"
+    ],
+    "fulfilled": [
+      "comparison"
+    ],
+    "missing": [
+      "document"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/great_biys",
+    "requirements": [
+      "figure",
+      "document"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect"
+    ],
+    "fulfilled": [],
+    "missing": [
+      "figure",
+      "document"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/khanate_administration",
+    "requirements": [
+      "dynasty_tree",
+      "comparison"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect"
+    ],
+    "fulfilled": [
+      "comparison"
+    ],
+    "missing": [
+      "dynasty_tree"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/kazakh_social_stratification",
+    "requirements": [
+      "comparison",
+      "culture_panel"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "culture_panel"
+    ],
+    "fulfilled": [
+      "comparison",
+      "culture_panel"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/traditional_economic_connections",
+    "requirements": [
+      "comparison",
+      "modern_map"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "comparison",
+      "modern_map"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/pastoral_economy",
+    "requirements": [
+      "culture_panel",
+      "museum_artifact",
+      "modern_map"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map",
+      "culture_panel"
+    ],
+    "fulfilled": [
+      "culture_panel",
+      "modern_map"
+    ],
+    "missing": [
+      "museum_artifact"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/traditional_agriculture",
+    "requirements": [
+      "modern_map",
+      "museum_artifact",
+      "comparison"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "comparison"
+    ],
+    "missing": [
+      "museum_artifact"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/kazakh_material_culture_16_17",
+    "requirements": [
+      "museum_artifact",
+      "culture_panel"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "culture_panel"
+    ],
+    "fulfilled": [
+      "culture_panel"
+    ],
+    "missing": [
+      "museum_artifact"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/kazakh_spiritual_culture_16_17",
+    "requirements": [
+      "document",
+      "culture_panel"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "culture_panel"
+    ],
+    "fulfilled": [
+      "culture_panel"
+    ],
+    "missing": [
+      "document"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/literature_16_17",
+    "requirements": [
+      "document",
+      "culture_panel"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "culture_panel"
+    ],
+    "fulfilled": [
+      "culture_panel"
+    ],
+    "missing": [
+      "document"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/akyn_zhyrau_tradition",
+    "requirements": [
+      "document",
+      "culture_panel"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "culture_panel"
+    ],
+    "fulfilled": [
+      "culture_panel"
+    ],
+    "missing": [
+      "document"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/traditional_musical_arts",
+    "requirements": [
+      "museum_artifact",
+      "culture_panel"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "culture_panel"
+    ],
+    "fulfilled": [
+      "culture_panel"
+    ],
+    "missing": [
+      "museum_artifact"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/akyn_zhyrau_18",
+    "requirements": [
+      "document",
+      "figure",
+      "culture_panel"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "culture_panel"
+    ],
+    "fulfilled": [
+      "culture_panel"
+    ],
+    "missing": [
+      "document",
+      "figure"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/kazakh_sources_18",
+    "requirements": [
+      "document",
+      "comparison"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "document"
+    ],
+    "fulfilled": [
+      "document",
+      "comparison"
+    ],
+    "missing": [],
+    "mediaIds": [
+      "bc_rychkov_1772"
+    ],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/kazakh_applied_arts",
+    "requirements": [
+      "museum_artifact",
+      "culture_panel",
+      "comparison"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "culture_panel"
+    ],
+    "fulfilled": [
+      "culture_panel",
+      "comparison"
+    ],
+    "missing": [
+      "museum_artifact"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  }
+]

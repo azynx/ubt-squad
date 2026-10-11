@@ -100,13 +100,13 @@ test("KK budgets derive from realistic 8–10-slot profiles and visual slots, no
 });
 
 test("new review catalog does not activate unreviewed skills or reinterpret existing evidence", () => {
-  const fresh = HISTORY_COURSE_SKILLS.find(s => s.skillId === historySkillId("first_turkic_khaganate"))!;
+  const fresh = HISTORY_COURSE_SKILLS.find(s => s.skillId === historySkillId("early_18_political_context"))!;
   assert.equal(internalSkill(fresh.skillId), undefined);
   assert.throws(() => validateGenerationRequest({ subjectId: "history", specId: "history@2026", officialSectionId: "history@2026/section/01", officialTopicId: "history@2026/topic/01", skillId: fresh.skillId, learningAction: "timeline", proofType: "understand", difficulty: "easy", questionFormat: "single_choice", language: "kk" }, "2026-10-09"), /Unknown or unreviewed/);
   const live = internalSkill(historySkillId("khanate_foundation"))!;
   assert.equal(live.mappingReview, "reviewed");
   assert.equal(HISTORY_COURSE_SKILLS.find(s => s.skillId === live.skillId)!.mappingReview, "needs_review");
-  assert.equal(INTERNAL_SKILLS.filter(s => s.subjectId === "history").length, 119);
+  assert.equal(INTERNAL_SKILLS.filter(s => s.subjectId === "history").length, 195);
 });
 
 test("legacy, question mappings, Khanate units/assets and media retain pinned original identities and digests", () => {

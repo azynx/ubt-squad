@@ -1,0 +1,146 @@
+{
+  "skills": 40,
+  "units": 355,
+  "visualBearingUnits": 155,
+  "realVisualUnits": 139,
+  "maps": 106,
+  "figures": 0,
+  "documents": 8,
+  "artifactPhotos": 17,
+  "museumArtifacts": 0,
+  "inscriptionReplicaPhotos": 6,
+  "sitePhotos": 10,
+  "dynastyTrees": 8,
+  "culturePanels": 21,
+  "transferReviewed": 4,
+  "challengeReviewed": 3,
+  "otherDiagramUnits": 16,
+  "individuallyAuthoredTransfer": 41,
+  "individuallyAuthoredChallenge": 40,
+  "completedFactualAudits": 27,
+  "pendingFactualAudits": 328,
+  "completedSourceSpecificStageReviews": 7,
+  "digestsRecorded": 355,
+  "approved": 0,
+  "published": 0,
+  "approvalReady": false,
+  "unresolvedBlockers": [
+    {
+      "id": "visual-coverage",
+      "description": "Original geographic locators, four source-checked dynasty models and seven licensed local source images now render in student units. Remaining categories are enumerated per skill in visual-coverage.json. Modern locators do not fulfill territory-change requirements; non-museum coin photos and replica inscriptions do not fulfill museum/original-document requirements.",
+      "resolutionRequired": "Add substantive source-backed representations for every requested visual requirement, with checked provenance and authenticity. Use licensed local files when a photograph or artifact is required.",
+      "gaps": [
+        {
+          "skillId": "history@2026/skill/first_turkic_khaganate",
+          "requirements": [
+            "reconstruction"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/western_turkic_governance",
+          "requirements": [
+            "dynasty_tree"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/oguz_state",
+          "requirements": [
+            "dynasty_tree"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/kimak_khaganate",
+          "requirements": [
+            "dynasty_tree"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/karakhan_governance",
+          "requirements": [
+            "dynasty_tree"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/desht_qipchaq_geography",
+          "requirements": [
+            "territory_change"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/late_medieval_political_structure",
+          "requirements": [
+            "dynasty_tree"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/late_medieval_trade",
+          "requirements": [
+            "museum_artifact"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/turkic_material_culture",
+          "requirements": [
+            "museum_artifact",
+            "archaeology"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/turkic_spiritual_culture",
+          "requirements": [
+            "inscription",
+            "document"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/medieval_market_trade",
+          "requirements": [
+            "museum_artifact"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/silk_road_significance",
+          "requirements": [
+            "museum_artifact"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/ancient_turkic_writing",
+          "requirements": [
+            "inscription",
+            "document"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/turkic_thinkers",
+          "requirements": [
+            "document",
+            "figure"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/islam_spread",
+          "requirements": [
+            "document"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/culture_13_15_comparison",
+          "requirements": [
+            "museum_artifact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage-editorial-depth",
+      "description": "All 78 TRANSFER and 76 CHALLENGE tasks have individually authored replacements. Only the nine source-specific stage tasks have completed editorial source/key review. Other 145 tasks still need full depth, plausible distractor, natural Kazakh and semantic-duplication review; authored presence alone is not editorial approval.",
+      "resolutionRequired": "Complete the remaining 73 TRANSFER and 72 CHALLENGE editorial reviews, improving shallow source-limit cases and distractors where necessary."
+    },
+    {
+      "id": "factual-review-completion",
+      "description": "35 named units in four source-specific packs have explicit digest-bound factual reviews. The remaining 638 units have no completed claim-by-claim sign-off. Supplemental sources resolve the previously identified missing anchors, but do not certify the whole batch.",
+      "resolutionRequired": "Review remaining factual claims and answer ambiguity against precise source passages. A changed reviewed revision must be reviewed again."
+    }
+  ]
+}
