@@ -16,6 +16,11 @@ import { sessionEvidence } from "../src/features/subjectHub/sessionEvidence";
 import { AncientHistoryVisual } from "../src/features/historySources/AncientHistoryVisual";
 import { ancientContentErrors } from "../src/features/historySources/batchA";
 import { batchBCSources } from "../src/features/historySources/batchBC";
+import resourcePin from "../src/features/historySources/batchBCResourcePin.json";
+import assets from "../src/features/historySources/batchBCAssets.json";
+import {canRenderHistoryAsset} from "../src/features/historySources/policy";
+import {historyAsset} from "../src/features/historySources/registry";
+import {historyBCVisualCoverage} from "../src/features/historySources/batchBCVisualCoverage";
 const at="2026-10-11T12:00:00Z",all=BATCH_CATALOG.flatMap(e=>e.seeds),index=buildDuplicateIndex(all);
 const entries=BATCH_CATALOG.filter(e=>['history-b','history-c'].includes(e.manifest.key));
 for(const [batch,defs,count,visual] of [["B",HISTORY_BATCH_B_DEFINITIONS,355,155],["C",HISTORY_BATCH_C_DEFINITIONS,318,138]] as const){
@@ -60,7 +65,8 @@ for(const [batch,defs,count,visual] of [["B",HISTORY_BATCH_B_DEFINITIONS,355,155
   for(const d of defs){const u=entry.seeds.find(u=>u.skillId===historyBCSkillId(d.id)&&u.payload.ancientVisual)!;
    const html=renderToStaticMarkup(createElement(AncientHistoryVisual,{content:u.payload,language:"kk"}));
    assert.ok(html.includes('data-history-evidence="'+d.id+'"'),d.id);assert.ok(html.includes("ⓘ"));assert.ok(html.includes("Түпнұсқа")||html.includes("түпнұсқа"));assert.ok(html.includes("#page="));
-   assert.ok(!html.includes('<img'),"No photograph claim for an original diagram");
+   const pictured=["otrar_defence","medieval_city_culture","late_medieval_trade","medieval_market_trade","silk_road_significance","culture_13_15_comparison","ancient_turkic_writing","turkic_spiritual_culture","islam_spread","medieval_traveller_accounts","kazakh_sources_18"].includes(d.id);
+   assert.equal(html.includes('<img'),pictured,"Licensed photographs only in explicitly supported skills");
   }
  });
 }
@@ -77,4 +83,27 @@ test("source pin and authoring hash remain reproducible; cross-skill source subs
  const ledger=JSON.parse(readFileSync('server/contentFactory/data/history-bc-source-ledger.json','utf8'));
  assert.match(ledger.textbook.sha256,/^[a-f0-9]{64}$/);assert.equal(ledger.authoringSha256,createHash('sha256').update(readFileSync('server/contentFactory/data/history-bc-authoring.txt')).digest('hex'));
  const u=structuredClone(hubUnit(entries[0].seeds[0]));u.content.sourceReferences=['bc_khanate_foundation'];assert.ok(ancientContentErrors(u).includes('Unknown/missing ancient sources'));
+});
+test("B/C media are local, digest-bound and correctly qualified; source/resource drift fails closed",()=>{
+ assert.equal(assets.length,7);
+ for(const a of assets){
+  assert.ok(canRenderHistoryAsset(historyAsset(a.id)),a.id);
+  assert.equal(a.sha256,createHash('sha256').update(readFileSync('public'+a.localFilename)).digest('hex'),a.id);
+  assert.ok(a.sourcePage.startsWith('https://commons.wikimedia.org/wiki/File:'));
+ }
+ for(const f of resourcePin.files){const bytes=/\.(ts|tsx|json|css)$/.test(f.path)?readFileSync(f.path,'utf8').replace(/\r\n/g,'\n'):readFileSync(f.path);assert.equal(f.sha256,createHash('sha256').update(bytes).digest('hex'),f.path);}
+ const u=structuredClone(hubUnit(entries[0].seeds.find(u=>u.payload.ancientVisual)!));
+ u.content.ancientVisual!.resourceDigest='0'.repeat(64);
+ assert.ok(ancientContentErrors(u).includes('History B/C visual resources changed since unit revision'));
+ assert.deepEqual(historyBCVisualCoverage('late_medieval_trade',['museum_artifact']).missing,['museum_artifact']);
+ assert.deepEqual(historyBCVisualCoverage('ancient_turkic_writing',['inscription','document']).missing,['inscription','document']);
+ assert.deepEqual(historyBCVisualCoverage('desht_qipchaq_geography',['modern_map','territory_change']).missing,['territory_change']);
+});
+test("explicit factual reviews cover only named unchanged revisions; authored tasks are not blanket approval",()=>{
+ const ledger=JSON.parse(readFileSync('server/contentFactory/data/history-bc-factual-review.json','utf8'));
+ assert.equal(ledger.records.length,35);
+ for(const r of ledger.records){const u=entries.flatMap(e=>e.seeds).find(u=>u.id===r.id)!;assert.equal(r.contentDigest,contentDigest(u));assert.equal(r.editorialApproval,false);assert.ok(r.reviewNote.length>50);}
+ assert.equal(entries.flatMap(e=>e.seeds).filter(u=>!ledger.records.some((r:any)=>r.id===u.id)).length,638);
+ const tasks=entries.flatMap(e=>e.seeds).filter(u=>['TRANSFER','CHALLENGE'].includes(u.payload.historyStage??''));
+ assert.equal(tasks.length,154);assert.equal(new Set(tasks.map(u=>u.payload.prompt)).size,154);
 });

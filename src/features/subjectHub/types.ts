@@ -31,7 +31,7 @@ export interface UnitContent {
   historyVisual?: import("../historySources/types").HistoryVisualConfig;
   historyStage?: import("../../curriculum/historyCourse").HistoryPackSlot["stage"];
   sourceReferences?: string[];
-  ancientVisual?: { diagramId: string; kind: "squad_educational"; assetId?: string };
+  ancientVisual?: { diagramId: string; kind: "squad_educational"; assetId?: string; resourceDigest?: string };
   visual?:
     | { kind: "geometry"; diagram: GeometryDiagram }
     | { kind: "root_tiles"; area: number }

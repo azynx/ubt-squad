@@ -6,23 +6,22 @@
     {
       "id": "visual-coverage",
       "severity": "blocker",
-      "description": "Relation/sequence/cause diagrams are useful, but do not fulfill requested geographic maps, figures, artifacts, inscriptions, documents, archaeological views or modern site photographs. A diagram must never be counted as a photograph or artifact.",
+      "description": "Original geographic locators, four source-checked dynasty models and seven licensed local source images now render in student units. Remaining categories are enumerated per skill in visual-coverage.json. Modern locators do not fulfill territory-change requirements; non-museum coin photos and replica inscriptions do not fulfill museum/original-document requirements.",
       "affected": "skills with visualRequirements beyond timeline/comparison/cause_effect",
       "resolutionRequired": "Add substantive source-backed representations for every requested visual requirement, with checked provenance and authenticity. Use licensed local files when a photograph or artifact is required."
     },
     {
       "id": "stage-editorial-depth",
       "severity": "blocker",
-      "description": "Materialized TRANSFER tasks use source-limit templates and CHALLENGE tasks repeat order discrimination. Their correct keys are structurally valid, but they need authored unfamiliar sources/cases and genuinely mixed skill-level challenges. No completed factual/editorial audit is claimed for these stages.",
+      "description": "All 78 TRANSFER and 76 CHALLENGE tasks have individually authored replacements. Only the nine source-specific stage tasks have completed editorial source/key review. Other 145 tasks still need full depth, plausible distractor, natural Kazakh and semantic-duplication review; authored presence alone is not editorial approval.",
       "affected": "all B/C skills",
-      "resolutionRequired": "Rewrite and source-review each transfer/challenge task separately; review distractors, language and conceptual near-duplication without relying on ID/title-sensitive fingerprints."
+      "resolutionRequired": "Complete the remaining 73 TRANSFER and 72 CHALLENGE editorial reviews, improving shallow source-limit cases and distractors where necessary."
     },
     {
-      "id": "source-specificity",
+      "id": "factual-review-completion",
       "severity": "blocker",
-      "description": "The pinned 2010 textbook has broad chapter coverage and some disputed chronology. Generic source-method packets do not establish full skill-specific coverage for medieval travellers, XIII–XV comparison and XVIII-century source studies. Jalayir geography was corrected to the actual locator on page 67.",
-      "affectedSlugs": ["medieval_traveller_accounts", "culture_13_15_comparison", "kazakh_sources_18"],
-      "resolutionRequired": "Pin additional verified curriculum sources with precise claim/page locators; replace generic passages with defensible skill-specific evidence. Do not fill gaps by guessing."
+      "description": "35 named units in four source-specific packs have explicit digest-bound factual reviews. The remaining 638 units have no completed claim-by-claim sign-off. Supplemental sources resolve the previously identified missing anchors, but do not certify the whole batch.",
+      "resolutionRequired": "Review remaining factual claims and answer ambiguity against precise source passages. A changed reviewed revision must be reviewed again."
     }
   ],
   "approvalGranted": false,

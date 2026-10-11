@@ -9,4 +9,4 @@ export interface HistoryEvidenceDiagram {
   requestedVisuals: string[];
 }
 export const batchBCDiagrams = diagrams as Record<string, HistoryEvidenceDiagram>;
-export const batchBCSources = sources as Record<string, {title:string;url:string;retrievedAt:string;mediaReuse:string;sha256:string;pages:string;scope:string}>;
+export const batchBCSources = sources as Record<string, {title:string;url:string;retrievedAt:string;mediaReuse:string;sha256:string;pages:string;scope:string;supportingSources?:{title:string;url:string;locator:string;sha256:string;retrievedAt:string}[]}>;

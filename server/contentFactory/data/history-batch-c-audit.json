@@ -10,25 +10,13 @@
   "unresolvedBlockers": [
     {
       "id": "visual-coverage",
-      "description": "Relation/sequence/cause diagrams are useful, but do not fulfill requested geographic maps, figures, artifacts, inscriptions, documents, archaeological views or modern site photographs. A diagram must never be counted as a photograph or artifact.",
+      "description": "Original geographic locators, four source-checked dynasty models and seven licensed local source images now render in student units. Remaining categories are enumerated per skill in visual-coverage.json. Modern locators do not fulfill territory-change requirements; non-museum coin photos and replica inscriptions do not fulfill museum/original-document requirements.",
       "resolutionRequired": "Add substantive source-backed representations for every requested visual requirement, with checked provenance and authenticity. Use licensed local files when a photograph or artifact is required.",
       "gaps": [
         {
           "skillId": "history@2026/skill/kazakh_ethnonym",
           "requirements": [
             "document"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/kazakh_ethnogenesis_c1",
-          "requirements": [
-            "modern_map"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/khanate_foundation_c1",
-          "requirements": [
-            "modern_map"
           ]
         },
         {
@@ -41,7 +29,6 @@
         {
           "skillId": "history@2026/skill/early_khanate_territory_population",
           "requirements": [
-            "modern_map",
             "territory_change"
           ]
         },
@@ -52,28 +39,14 @@
           ]
         },
         {
-          "skillId": "history@2026/skill/early_khanate_foreign_policy",
-          "requirements": [
-            "modern_map"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/khanate_succession_16_17",
-          "requirements": [
-            "dynasty_tree"
-          ]
-        },
-        {
           "skillId": "history@2026/skill/kasym_khan_policy",
           "requirements": [
-            "figure",
-            "modern_map"
+            "figure"
           ]
         },
         {
           "skillId": "history@2026/skill/kasym_khan_territorial_strengthening",
           "requirements": [
-            "modern_map",
             "territory_change"
           ]
         },
@@ -86,7 +59,6 @@
         {
           "skillId": "history@2026/skill/haqnazar_diplomacy",
           "requirements": [
-            "modern_map",
             "document"
           ]
         },
@@ -97,12 +69,6 @@
           ]
         },
         {
-          "skillId": "history@2026/skill/tauekel_foreign_policy",
-          "requirements": [
-            "modern_map"
-          ]
-        },
-        {
           "skillId": "history@2026/skill/esim_domestic_policy",
           "requirements": [
             "figure",
@@ -110,30 +76,21 @@
           ]
         },
         {
-          "skillId": "history@2026/skill/esim_foreign_policy",
-          "requirements": [
-            "modern_map"
-          ]
-        },
-        {
           "skillId": "history@2026/skill/zhangir_defence_policy",
           "requirements": [
-            "figure",
-            "modern_map"
+            "figure"
           ]
         },
         {
           "skillId": "history@2026/skill/orbulak_battle",
           "requirements": [
-            "modern_map",
             "modern_site_photo"
           ]
         },
         {
           "skillId": "history@2026/skill/tauke_governance",
           "requirements": [
-            "figure",
-            "dynasty_tree"
+            "figure"
           ]
         },
         {
@@ -156,102 +113,71 @@
           ]
         },
         {
-          "skillId": "history@2026/skill/kazakh_social_stratification",
-          "requirements": [
-            "culture_panel"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/traditional_economic_connections",
-          "requirements": [
-            "modern_map"
-          ]
-        },
-        {
           "skillId": "history@2026/skill/pastoral_economy",
           "requirements": [
-            "culture_panel",
-            "museum_artifact",
-            "modern_map"
+            "museum_artifact"
           ]
         },
         {
           "skillId": "history@2026/skill/traditional_agriculture",
           "requirements": [
-            "modern_map",
             "museum_artifact"
           ]
         },
         {
           "skillId": "history@2026/skill/kazakh_material_culture_16_17",
           "requirements": [
-            "museum_artifact",
-            "culture_panel"
+            "museum_artifact"
           ]
         },
         {
           "skillId": "history@2026/skill/kazakh_spiritual_culture_16_17",
           "requirements": [
-            "document",
-            "culture_panel"
+            "document"
           ]
         },
         {
           "skillId": "history@2026/skill/literature_16_17",
           "requirements": [
-            "document",
-            "culture_panel"
+            "document"
           ]
         },
         {
           "skillId": "history@2026/skill/akyn_zhyrau_tradition",
           "requirements": [
-            "document",
-            "culture_panel"
+            "document"
           ]
         },
         {
           "skillId": "history@2026/skill/traditional_musical_arts",
           "requirements": [
-            "museum_artifact",
-            "culture_panel"
+            "museum_artifact"
           ]
         },
         {
           "skillId": "history@2026/skill/akyn_zhyrau_18",
           "requirements": [
             "document",
-            "figure",
-            "culture_panel"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/kazakh_sources_18",
-          "requirements": [
-            "document"
+            "figure"
           ]
         },
         {
           "skillId": "history@2026/skill/kazakh_applied_arts",
           "requirements": [
-            "museum_artifact",
-            "culture_panel"
+            "museum_artifact"
           ]
         }
       ]
     },
     {
       "id": "stage-editorial-depth",
-      "description": "Materialized TRANSFER tasks use source-limit templates and CHALLENGE tasks repeat order discrimination. Their correct keys are structurally valid, but they need authored unfamiliar sources/cases and genuinely mixed skill-level challenges. No completed factual/editorial audit is claimed for these stages.",
-      "resolutionRequired": "Rewrite and source-review each transfer/challenge task separately; review distractors, language and conceptual near-duplication without relying on ID/title-sensitive fingerprints."
+      "description": "All 78 TRANSFER and 76 CHALLENGE tasks have individually authored replacements. Only the nine source-specific stage tasks have completed editorial source/key review. Other 145 tasks still need full depth, plausible distractor, natural Kazakh and semantic-duplication review; authored presence alone is not editorial approval.",
+      "resolutionRequired": "Complete the remaining 73 TRANSFER and 72 CHALLENGE editorial reviews, improving shallow source-limit cases and distractors where necessary."
     },
     {
-      "id": "source-specificity",
-      "description": "The pinned 2010 textbook has broad chapter coverage and some disputed chronology. Generic source-method packets do not establish full skill-specific coverage for medieval travellers, XIII–XV comparison and XVIII-century source studies. Jalayir geography was corrected to the actual locator on page 67.",
-      "resolutionRequired": "Pin additional verified curriculum sources with precise claim/page locators; replace generic passages with defensible skill-specific evidence. Do not fill gaps by guessing.",
-      "skills": [
-        "kazakh_sources_18"
-      ]
+      "id": "factual-review-completion",
+      "description": "35 named units in four source-specific packs have explicit digest-bound factual reviews. The remaining 638 units have no completed claim-by-claim sign-off. Supplemental sources resolve the previously identified missing anchors, but do not certify the whole batch.",
+      "resolutionRequired": "Review remaining factual claims and answer ambiguity against precise source passages. A changed reviewed revision must be reviewed again."
     }
   ],
   "checks": {
@@ -259,7 +185,7 @@
     "exactProfileCoverage": "pass",
     "keysAndGrading": "tested separately",
     "fingerprintDuplicates": "pass",
-    "factualAccuracy": "partial_source_review_not_complete",
+    "factualAccuracy": "8/318 explicit digest-bound unit reviews; remaining claims pending",
     "chronology": "conservative_draft_pending_editorial_review",
     "distractorQuality": "pending",
     "conceptualNearDuplicates": "pending",
@@ -279,12 +205,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_ethnic_continuity_2_v1",
-      "contentDigest": "df901baea6442509abb3536df65698e189373ede1ae8fb9af23291e8223096d2",
+      "contentDigest": "6051b429d6f6b89c39049ca596c3d9420ee76f290ab8d68e7239a4aa2bf527c7",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=55"
@@ -293,8 +221,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_ethnic_continuity_3_v1",
@@ -307,8 +237,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_ethnic_continuity_4_v1",
@@ -321,12 +253,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_ethnic_continuity_5_v1",
-      "contentDigest": "ce541197ac245f17435e96b158f9c74d0393bcd9f137336f2e61fcd75ea2fb1b",
+      "contentDigest": "26070eee5e0db60d983a50655d4c058427409df91ebb23c18cc37dbbbf470db2",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=55"
@@ -335,12 +269,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_ethnic_continuity_6_v1",
-      "contentDigest": "2ce4823c1db2a8fdeddb468cd4b86b09ad4f31cfba4e0fe6864bffaf5de2cf8a",
+      "contentDigest": "11832e6fca266ce5aac4a8170190e91eef1711cbfbb17b3b66380374f34c07a1",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=55"
@@ -349,12 +285,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_ethnic_continuity_7_v1",
-      "contentDigest": "e6164e82405ee540b4a51a472eb05ce9438f7bd5990998635abb0f936e94123c",
+      "contentDigest": "d63f54ca315751b91cef42789d10b6cfe845b0caf770972907c29bb10fbc450e",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=55"
@@ -363,8 +301,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_ethnic_continuity_8_v1",
@@ -377,12 +317,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_ethnic_continuity_9_v1",
-      "contentDigest": "84ac0d3baed0cf5f49060f791699927f7637f80bc623bd55b094e9c0009cc2d5",
+      "contentDigest": "5e331687d08793229215eff94c5fac115c2c07f72e16a48015ed3eca07a807e7",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=55"
@@ -391,8 +333,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_ethnonym_1_v1",
@@ -405,12 +349,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_ethnonym_2_v1",
-      "contentDigest": "f87266d216c519a99b2c9b4a6db0ddce563889f258c4d29500145a494c4c5a51",
+      "contentDigest": "16b6ba6812dafd5c909afb8067139d2597cd028297c940cf2bc5d2ea2e0c9631",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=75"
@@ -419,8 +365,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_ethnonym_3_v1",
@@ -433,8 +381,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_ethnonym_4_v1",
@@ -447,12 +397,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_ethnonym_5_v1",
-      "contentDigest": "707c78dc45aa0202a18ba8587bd52212cdca8542293fbcae69fe76835e9a4cb3",
+      "contentDigest": "8e0e8bcd26e1bb8e0b13c2931e62600987e022b8565458570e99ed3ce0cf00ad",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=75"
@@ -461,12 +413,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_ethnonym_6_v1",
-      "contentDigest": "0bad4c9764d592bd681e4389c3f9bf1ef91414393d0b706ccdbaec474cc9bc36",
+      "contentDigest": "f0d0469d81baed695663db3cfb240e4e05dee4476c24500ee84cdcd997eb8384",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=75"
@@ -475,12 +429,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_ethnonym_7_v1",
-      "contentDigest": "86848850b8f71d5144903e02bc99419a493ea2525dec692c34df819ffc733e02",
+      "contentDigest": "cd9345091c8bd4220bf97bfbc8f3839ef479e8981d6c88717b1cf9b3b6301992",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=75"
@@ -489,8 +445,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_ethnonym_8_v1",
@@ -503,12 +461,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_ethnonym_9_v1",
-      "contentDigest": "420bfc57a2c833e8261501fd04b27149659dcb6339c03a0d8a0aac27aa9b6338",
+      "contentDigest": "e83c61c005cb00c0b87b5700e96623bd4185676b08d213b3ed73dcb2f124ab64",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=75"
@@ -517,8 +477,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_ethnogenesis_1_v1",
@@ -531,12 +493,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_ethnogenesis_2_v1",
-      "contentDigest": "b4760b1a41c6fb1f7bcb6972614122b31a92ebbf0a4fedfbbaaca41d3d636562",
+      "contentDigest": "35043b5a5a4ea5b4d2d9666cef70489c06d233959ee5cbf1d400fe49c3b91bfe",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=55"
@@ -545,8 +509,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_ethnogenesis_3_v1",
@@ -559,8 +525,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_ethnogenesis_4_v1",
@@ -573,12 +541,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_ethnogenesis_5_v1",
-      "contentDigest": "621261840b999cd49480fcafe45a0a8b674dcc12ea450de21b9d6aa1f3def7da",
+      "contentDigest": "e1790a0f28a5146cbd28fd96c6ac7e3730e774d21fc39aff73db82bde0173ea7",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=55"
@@ -587,12 +557,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_ethnogenesis_6_v1",
-      "contentDigest": "8b1fe1742f6da5a0698c5c25ef2a76546dd2e3c16b99c9b5c4625a535faba88e",
+      "contentDigest": "17ccae2b42834cac774505e3a54b8f6851666cb85b937d5a8eb369d7515b34b6",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=55"
@@ -601,12 +573,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_ethnogenesis_7_v1",
-      "contentDigest": "17dd4e742981664870ecfa34f4ae58e2869cda9e43b22e12839000b3591e8f23",
+      "contentDigest": "2ad66801994dca321c223ec2eba34e470e36f52b9e7778dbbd9bf92c400e4ebe",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=55"
@@ -615,8 +589,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_ethnogenesis_8_v1",
@@ -629,12 +605,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_ethnogenesis_9_v1",
-      "contentDigest": "2d946c7f68d46ce7e5de0109571fa7bfa6cbc2c84e424bf89a4f35dfa80457db",
+      "contentDigest": "45e49dd7ca2d4b200ba18a65c1cfb94dc6dcaf7c9004bcb7fe74e53d148ee296",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=55"
@@ -643,8 +621,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_foundation_1_v1",
@@ -657,12 +637,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_foundation_2_v1",
-      "contentDigest": "9e837697fbf044d39396945fd22129fbca385facf8968023fbbb1f368715b302",
+      "contentDigest": "09353e56daf96053c708f34b1f6e9662e01381b9e9765efd92c5596868d2159d",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -671,8 +653,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_foundation_3_v1",
@@ -685,8 +669,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_foundation_4_v1",
@@ -699,12 +685,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_foundation_5_v1",
-      "contentDigest": "40dc9cd8c45a037b31671ee21df21dec69db6964192c607731434b4a12ad32d3",
+      "contentDigest": "b19bb8bb81f99ff9cb9e3e21c076a183fdcc33dbad0259a53e0ca72ed8a76aaf",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -713,12 +701,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_foundation_6_v1",
-      "contentDigest": "355b6b2567a732170987948b47c4c2c9d421112cc4dc8cb6e73825616244c9be",
+      "contentDigest": "5d2de94fc17c94be9df8f3bb743adab1697612a090ee3130d7228859bb136f7e",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -727,12 +717,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_foundation_7_v1",
-      "contentDigest": "1386a2fde70eeaef7d0ad2cef8a8f9cd6414c12d8fd62395c5b651f5be1f4bb3",
+      "contentDigest": "ac1d965b9eb67d5bfa6808640a94b2a0400e802f46dd65501093e3fd38c1a16f",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -741,8 +733,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_foundation_8_v1",
@@ -755,12 +749,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_foundation_9_v1",
-      "contentDigest": "2dc77a84197331a562a1b9265cabb597cd72cd234d9bb8a3367d9bc0aeb71a17",
+      "contentDigest": "c41955c7b7bb2f56b8bdae3371ddd65019865b34ccfed9bb0de819173472a04d",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -769,8 +765,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kerei_janibek_1_v1",
@@ -783,12 +781,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kerei_janibek_2_v1",
-      "contentDigest": "5120fc1b648ec6b9696e38199cac1abf739698ce172bab880041305e4aff2735",
+      "contentDigest": "2ccb32fe1a4806d0e23a7fc0708059b68e97a68dd4357aef4afca669397f42fb",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -797,8 +797,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kerei_janibek_3_v1",
@@ -811,8 +813,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kerei_janibek_4_v1",
@@ -825,12 +829,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kerei_janibek_5_v1",
-      "contentDigest": "885fc7830b4a49da68d4f46e68d1bf5d2c586b6eee6fb0b48d8493aecadaca49",
+      "contentDigest": "260f63cbb6151372d150da08414247df98b1891ae2a47b93c9b6aeb95430d8a9",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -839,12 +845,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kerei_janibek_6_v1",
-      "contentDigest": "d0de17e1a49502fc9bb4b7f14b26586ea821c51c54935e9a1a40a30b68e03bc0",
+      "contentDigest": "4772913f02f0b2d8173d577ce390b7e4dc0b831729265ce10f8318d9853115eb",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -853,12 +861,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kerei_janibek_7_v1",
-      "contentDigest": "06c924904622aac68d1f89fdfc6f54fd67c8969a007fe194d407e9e5061ff968",
+      "contentDigest": "a98ddedc1916d6790f8075efa60eaaceeb1be8f28b4e0002f79e4ded7abe6572",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -867,8 +877,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kerei_janibek_8_v1",
@@ -881,12 +893,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kerei_janibek_9_v1",
-      "contentDigest": "488d3a21cfdd781de57282a83ed0b139ef7868791a2c9e5d59270ed12cf077cb",
+      "contentDigest": "be3f67d6e6c68ca8dcef92152663967da27a926f45768cbe6c27558910e9e5ec",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -895,8 +909,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_territory_population_1_v1",
@@ -909,12 +925,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_territory_population_2_v1",
-      "contentDigest": "88ff329f7581510a7669905bc305b8d619ac27ddeda9fd2e0bf9c8f9fc848175",
+      "contentDigest": "668e25bf2df6d8c2d3fb724d1345f36fd6faf3b5669aa32e589258fc2da0474b",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -923,8 +941,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_territory_population_3_v1",
@@ -937,8 +957,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_territory_population_4_v1",
@@ -951,12 +973,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_territory_population_5_v1",
-      "contentDigest": "b57ee4192ab9cba940c23a2c3838accde7c1ca92cf08fc54c01c9faed65b4adc",
+      "contentDigest": "fb5bd5fcc09ac29184102812e368eae6422cd879081cdfc26b4c4dedbd41a29f",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -965,12 +989,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_territory_population_6_v1",
-      "contentDigest": "b1e35b4e4acdf5f304d28c2c6b981c73369c87f32e75a012be7f70012365982a",
+      "contentDigest": "0ac42a2176cb50abdd456d6d1f1174dd9447ee555e2d310c026c692721402218",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -979,12 +1005,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_territory_population_7_v1",
-      "contentDigest": "d6d9bfdcd12634edb8b981717cc621b88f9ca379a15403c3940b96fd13f2b318",
+      "contentDigest": "932203169e442d49eb1e6a54c33d0382742b125d6c7a9d3b2d2316eab7c2078b",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -993,8 +1021,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_territory_population_8_v1",
@@ -1007,12 +1037,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_territory_population_9_v1",
-      "contentDigest": "9fb95f0fd192c7f35f041da51b86068e1d4422f3f94444e53db66e0c23309856",
+      "contentDigest": "56768ea1d75a3383ceaf9482a68685a8791a62bf80f3134f41f8bda4f3660040",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -1021,8 +1053,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_domestic_policy_1_v1",
@@ -1035,12 +1069,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_domestic_policy_2_v1",
-      "contentDigest": "8b44605db00d6d6852dd2b314c3b046ba62bdce1ac9bb185d30360f4e0e44b36",
+      "contentDigest": "08a2f88f376fe18d23c59bc2385cdcdffc389dabc8d5604f428defedd082a7f0",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -1049,8 +1085,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_domestic_policy_3_v1",
@@ -1063,8 +1101,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_domestic_policy_4_v1",
@@ -1077,12 +1117,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_domestic_policy_5_v1",
-      "contentDigest": "cc6ef25951e419b41bf832b0a67d3fff288d7678af610f554d6ee73d53bf3e79",
+      "contentDigest": "7801c816b3171ecf4f07f5a0214e0d4f9297cf29fd4ff050e5b151576dc56977",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -1091,12 +1133,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_domestic_policy_6_v1",
-      "contentDigest": "e903fd2da6d794f0d6c3ddf839e7eb25f007a5331d760be56afeb6f37475592d",
+      "contentDigest": "cd3a367e3a6395bcc3cd649f543458b3337906dea4820d542fa2693a2fb9731b",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -1105,12 +1149,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_domestic_policy_7_v1",
-      "contentDigest": "e020d9d9d5526b7486912bdc4b4e0ccb48e77477520ed8d2f3d56cd216f8184d",
+      "contentDigest": "c54739879026685862d66a2bc34714bfa7c8f421739360faeebf6f9445299dd1",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -1119,8 +1165,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_domestic_policy_8_v1",
@@ -1133,12 +1181,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_domestic_policy_9_v1",
-      "contentDigest": "05517ee2cd5819234fe2fca719f4a02693b82c0a30a2f4a32bdffe4173d00dba",
+      "contentDigest": "b13d72d1a05ebd63beb819b152590ae92a27474f1a3f3f94f4bdedf566eda476",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -1147,8 +1197,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_foreign_policy_1_v1",
@@ -1161,12 +1213,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_foreign_policy_2_v1",
-      "contentDigest": "d5a920bf6adbc1ff98381679557842f6d55df5f3da818ec342e35b63614d0db2",
+      "contentDigest": "18c50dc2afcb637d49ec4037f57f8cac923c46b9d82ca3ddf9ca223591769137",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -1175,8 +1229,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_foreign_policy_3_v1",
@@ -1189,8 +1245,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_foreign_policy_4_v1",
@@ -1203,12 +1261,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_foreign_policy_5_v1",
-      "contentDigest": "4f0e6227664568a8ec5b817631d911d8505345c657374d47a251b1ad8fa273b2",
+      "contentDigest": "90a27d19475c76100f332257ecd6d95e346fdbb580ec658bbf411a1822322d1f",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -1217,12 +1277,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_foreign_policy_6_v1",
-      "contentDigest": "3253aa6c6a6fbc3956979a15f1ebdb52a6bdf15528fcf2cfe71a1b67b25e5c50",
+      "contentDigest": "d165e20f4dba7faaeedb70267ea40cfb957f90540ef91f35898eacd3f75f26f9",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -1231,12 +1293,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_foreign_policy_7_v1",
-      "contentDigest": "de97152e5d52616afaa8d591213d7c0688ce491162ff623b5aa1086ccbea2303",
+      "contentDigest": "9e36569e23621fedba92a7991fdd94bf10e40cb6ca89c9e424f794ab83db9832",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -1245,8 +1309,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_foreign_policy_8_v1",
@@ -1259,12 +1325,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_early_khanate_foreign_policy_9_v1",
-      "contentDigest": "8d2d65e10a6bfc341e4cc2f513ce6f6114ff3fb5012751580da5912fecfc11a8",
+      "contentDigest": "61d5c67e84808fdd35857ed881cb752825b9a8fcfc7620f553b5fb91b96d9b00",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -1273,8 +1341,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_foundation_significance_1_v1",
@@ -1287,12 +1357,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_foundation_significance_2_v1",
-      "contentDigest": "30ee3623b3d4f1d9cd24f3829ae54956c42c164e9ac7bfc4ed07c9c30d2b2705",
+      "contentDigest": "791ac0fb402299ea937ea6fb98e04acaea8a537b5f4807f0728159137f632429",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -1301,8 +1373,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_foundation_significance_3_v1",
@@ -1315,8 +1389,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_foundation_significance_4_v1",
@@ -1329,12 +1405,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_foundation_significance_5_v1",
-      "contentDigest": "fa52f76bdef4b84113d79b71d92ecbc441235886089a12f68bbbab10c684a529",
+      "contentDigest": "65cab6a6ae715a8c45343ad34aa427274efe07996681f8231d3ce4ad3d7ec18d",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -1343,12 +1421,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_foundation_significance_6_v1",
-      "contentDigest": "e04afd745e37cf8604ba7e283766245e8abb4c05b5e4d3790e18f0b6a6ed6f66",
+      "contentDigest": "9fd817d69577bc36033a756c80df1b4a2171139aaf0ea744b5d2d406c1708c91",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -1357,12 +1437,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_foundation_significance_7_v1",
-      "contentDigest": "26bb1818f21343c9fc49664cab8d2850cf22d3de881e64f0b46b5971b92ce184",
+      "contentDigest": "306d1044d47be9b195ba6d506b741b6ead4f4f54e2801c383faede4c49f7ac31",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -1371,8 +1453,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_foundation_significance_8_v1",
@@ -1385,12 +1469,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_foundation_significance_9_v1",
-      "contentDigest": "acf84a46a03642b89a98c09e4ccb16d78eab3ba02bded3012f121f8542c60e8a",
+      "contentDigest": "2333e2761e4afe0b2fe1fcbeb68783a4627800214b0cdaa167dbdc4b2da9e6a4",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=133"
@@ -1399,8 +1485,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_succession_16_17_1_v1",
@@ -1413,12 +1501,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_succession_16_17_2_v1",
-      "contentDigest": "fcd98f66519ecadf6cc27a73e2f719764cacacaa5698d60e74dc3421f56f20d8",
+      "contentDigest": "7bb6ad0ba34d614792d3e962182c3f88d50b913d7942dd6e6a310fb13e66f7c8",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=138"
@@ -1427,8 +1517,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_succession_16_17_3_v1",
@@ -1441,8 +1533,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_succession_16_17_4_v1",
@@ -1455,12 +1549,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_succession_16_17_5_v1",
-      "contentDigest": "d224b237dd6a754b34a909349eac7b0a424fb919ac9605a51d533c4a5cb83c6c",
+      "contentDigest": "8171c995762ed7324b036802f1512f4f865994e3138fb5eb4d6a1177f313a32f",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=138"
@@ -1469,12 +1565,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_succession_16_17_6_v1",
-      "contentDigest": "de3e4c4e900f92afd78209d21c3177a83b3eaa638b6ab1f64c546354bc3282e5",
+      "contentDigest": "64159d70cca002c577cecbebf5593dfd8786c565f52c83f3729475d40c79e58e",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=138"
@@ -1483,12 +1581,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_succession_16_17_7_v1",
-      "contentDigest": "8f50ba89f54fa1943946e6b041149841a735f27606e25bf182a28e8a305b9bc0",
+      "contentDigest": "98f9231a2aabeeffaee640a5305191689639d2edf135161694ae96803d07cf03",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=138"
@@ -1497,8 +1597,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_succession_16_17_8_v1",
@@ -1511,12 +1613,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_succession_16_17_9_v1",
-      "contentDigest": "fdf5d04f131c80c72ee0be564688edfa93187c7f8260eac5ef7c6e965c9526f7",
+      "contentDigest": "4ef8b7ffebc8c37047ac00c0ffa5530aede9fb3d4b2f32a66aaccf685aa69a6c",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=138"
@@ -1525,8 +1629,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kasym_khan_policy_1_v1",
@@ -1539,12 +1645,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kasym_khan_policy_2_v1",
-      "contentDigest": "f99ab2a54a48c981837dfd89acb7a4f8849f29a09242396697d82fcec3b66de5",
+      "contentDigest": "74c731e1a02c8081b186cdabf0443c2cf69d76b140677f7df85ddd0e076454a6",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=138"
@@ -1553,8 +1661,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kasym_khan_policy_3_v1",
@@ -1567,8 +1677,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kasym_khan_policy_4_v1",
@@ -1581,12 +1693,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kasym_khan_policy_5_v1",
-      "contentDigest": "0345cb78ad0150f5eb5faf1025f7b1708528d5caa1b48dc0f9e09ce355c41a25",
+      "contentDigest": "267983696cd3c7b714a133d25fb7d5869a8f500e57a62911906b037ae4c31a6a",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=138"
@@ -1595,12 +1709,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kasym_khan_policy_6_v1",
-      "contentDigest": "9d22acdd050de56e87a042733e157ae035553e6d55e40723f38aa5d00f794054",
+      "contentDigest": "011b7c13ea955d1f35e2f8bc926d74e549e0b1822e30fad88187aa62f8f9cef7",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=138"
@@ -1609,12 +1725,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kasym_khan_policy_7_v1",
-      "contentDigest": "7872e58379e2fe8da8a1ebd4ca7187d9c8ead40311183847683b242e34fe9224",
+      "contentDigest": "aafd8f11dfc4a1d12309ff26602e97bc78375f2b2bf587d7be1264d310cea42e",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=138"
@@ -1623,8 +1741,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kasym_khan_policy_8_v1",
@@ -1637,12 +1757,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kasym_khan_policy_9_v1",
-      "contentDigest": "1d73b8314078cc7cbb7b4d9c9744f82037f494beed6aff46729d5940c4356ea1",
+      "contentDigest": "aa09cee9fdc58bd9b991ad69d4048e632b07ba246ee66047e353d82305a20a57",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=138"
@@ -1651,8 +1773,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kasym_khan_territorial_strengthening_1_v1",
@@ -1665,12 +1789,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kasym_khan_territorial_strengthening_2_v1",
-      "contentDigest": "f6d1fdc043c4e41380bd01a358887a3812ba81ccad4d1969d68f30a92c10938e",
+      "contentDigest": "d3a2fafc5b456bc194202d6a3b6bb57c3681dc092c16cbd34bd6f0ad9a6ae24c",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=138"
@@ -1679,8 +1805,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kasym_khan_territorial_strengthening_3_v1",
@@ -1693,8 +1821,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kasym_khan_territorial_strengthening_4_v1",
@@ -1707,12 +1837,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kasym_khan_territorial_strengthening_5_v1",
-      "contentDigest": "ce133b0ec5a18b43908c1d93d72957aec71445c6d141ebbc53352b38123334e5",
+      "contentDigest": "f95fd631b4fe7c04c592c99c76b3c930627c93bc00d8f318a87c2edb2ae0b181",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=138"
@@ -1721,12 +1853,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kasym_khan_territorial_strengthening_6_v1",
-      "contentDigest": "6ecaf9646343614bb671bbfef10fd82217298356d81c3afb855121d7512ccebb",
+      "contentDigest": "315998f441b9bf6b3f43110cfb871d61bde0d35e6fe8cb8a1bc142269959673b",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=138"
@@ -1735,12 +1869,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kasym_khan_territorial_strengthening_7_v1",
-      "contentDigest": "51fc32e71407e64d9dce2d3123bdeb8d93c3558c9d69e5dab23f4c58419e75de",
+      "contentDigest": "06548b753ae670c798508fd9b7569a64f1f5a92e76563072bb8bf3627ac0973e",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=138"
@@ -1749,8 +1885,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kasym_khan_territorial_strengthening_8_v1",
@@ -1763,12 +1901,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kasym_khan_territorial_strengthening_9_v1",
-      "contentDigest": "e08a271151b59911d50697df2483332f038b6e429a740dfefde15ecc90399b1d",
+      "contentDigest": "3dfd370ebe6aee6211f219d754846969c01478de5cba461004c705d2974ce487",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=138"
@@ -1777,8 +1917,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_haqnazar_internal_consolidation_1_v1",
@@ -1791,12 +1933,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_haqnazar_internal_consolidation_2_v1",
-      "contentDigest": "bdf18458d5b9c1958864c23e264c8bdd7ba6ed087723ec0b3bf6dff895d37044",
+      "contentDigest": "df35b3bdf21c17d7526d7286af35d0090bda51f4bf19a266084c229d53a9db8b",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=139"
@@ -1805,8 +1949,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_haqnazar_internal_consolidation_3_v1",
@@ -1819,8 +1965,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_haqnazar_internal_consolidation_4_v1",
@@ -1833,12 +1981,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_haqnazar_internal_consolidation_5_v1",
-      "contentDigest": "0076e00a6ae50ab7e4bb093c72a9429b4bbaf7e57d3a54c820322e85ae2bb265",
+      "contentDigest": "b41b9d0dc49da7062b7697f5a1d53cdf50295ebf5a467264175b4ea2e532ec5e",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=139"
@@ -1847,12 +1997,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_haqnazar_internal_consolidation_6_v1",
-      "contentDigest": "75b84613e259203d9634795fb2dd1f1bd92058330c6d2d382bb4706a75ee7797",
+      "contentDigest": "c27f6165e445b95723cd916ef84d7443ca1002d77bb25713f04917429f8b0b2f",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=139"
@@ -1861,12 +2013,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_haqnazar_internal_consolidation_7_v1",
-      "contentDigest": "db400a539f056f813b223e3dc3b693695c339b860b6fc0196f91815ea1126753",
+      "contentDigest": "7006d884608d1cbf0d83cba2d3fa3cec9b8d9a94dc921665e3780fb53076cf38",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=139"
@@ -1875,8 +2029,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_haqnazar_internal_consolidation_8_v1",
@@ -1889,12 +2045,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_haqnazar_internal_consolidation_9_v1",
-      "contentDigest": "db3dea6877d70d03019ed98a377d9e61f7dc4638399d713beb56797f02816207",
+      "contentDigest": "b88c16ea58207f516abe3898caeabd76dbacf8dcd7f65f35b17b9a4339f77ef8",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=139"
@@ -1903,8 +2061,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_haqnazar_diplomacy_1_v1",
@@ -1917,12 +2077,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_haqnazar_diplomacy_2_v1",
-      "contentDigest": "e6b21653c58b07f8ff38d886eb56927add3d84b2820ffeb02212214d7bc42c3e",
+      "contentDigest": "e3f44a308b99e6b8c70afb1c429cf570c96a087aa3ebf7ec3d41d061ce75a38d",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=140"
@@ -1931,8 +2093,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_haqnazar_diplomacy_3_v1",
@@ -1945,8 +2109,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_haqnazar_diplomacy_4_v1",
@@ -1959,12 +2125,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_haqnazar_diplomacy_5_v1",
-      "contentDigest": "04d902eb02b66e3f732657a2426a6f4d3ae093a3fc5308269b4fdb2bdbf23fd5",
+      "contentDigest": "110f35f2b5cf9da827b290f7c12c712da6464b7788cc1533d5e5b2b453a379c5",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=140"
@@ -1973,12 +2141,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_haqnazar_diplomacy_6_v1",
-      "contentDigest": "fb94244e38754d576fda41b3d2e1164830960b67e4e0a1776cd7ae4359c843bc",
+      "contentDigest": "5d6c079f456fe04f90cefb97a3e211863063f31e87a87f0cffdc0974312eeef1",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=140"
@@ -1987,12 +2157,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_haqnazar_diplomacy_7_v1",
-      "contentDigest": "974084ce0a074edf1e1a599d1a6ebe67103f1c6e6b823b7911813e522012bdaf",
+      "contentDigest": "ae3b64aa1a6c9d85a27363b59fa84a63d402fd49c78c42da8cc19e1e5a6080ee",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=140"
@@ -2001,8 +2173,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_haqnazar_diplomacy_8_v1",
@@ -2015,12 +2189,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_haqnazar_diplomacy_9_v1",
-      "contentDigest": "648f83cf511a3fac6b7e26d33679ce5be8a027ad8aeea6eb85559a6522beee7a",
+      "contentDigest": "f76be41dcff092e026a5c5d413439d85492100b6920594562a23e9d4299f11c3",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=140"
@@ -2029,8 +2205,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauekel_domestic_policy_1_v1",
@@ -2043,12 +2221,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauekel_domestic_policy_2_v1",
-      "contentDigest": "ff49d0868e6432619df7a44c3595e4371385d306725214d976170ff4a172b540",
+      "contentDigest": "2d041c09103976cb16d610983c4b165e2a160d8033f7bafa90bf9982b0f317d8",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=141"
@@ -2057,8 +2237,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauekel_domestic_policy_3_v1",
@@ -2071,8 +2253,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauekel_domestic_policy_4_v1",
@@ -2085,12 +2269,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauekel_domestic_policy_5_v1",
-      "contentDigest": "c9d81f3b5133729ceee88a12d29bf18989e83173497cac2531fb872cbb7496be",
+      "contentDigest": "4416b63a35ef44c27ffd2bc5026d168cd78651090d74a6211e0f5780c66f38fc",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=141"
@@ -2099,12 +2285,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauekel_domestic_policy_6_v1",
-      "contentDigest": "bfa58cabca5876aa7a976a998ef5e18be143d9e6688d0d14ba3b59222e2d0cca",
+      "contentDigest": "470dda772bdb09653367db79ecde72b07f214603838299d685c68a71abc8e2ca",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=141"
@@ -2113,12 +2301,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauekel_domestic_policy_7_v1",
-      "contentDigest": "f57353baa99fc37e10365214db6cd074a422c9f47e27a213b4b5b87a4ae8b2d0",
+      "contentDigest": "fd203d79a03919adee80d68ce48f68f62bf704887c07ace642f6085237980bdb",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=141"
@@ -2127,8 +2317,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauekel_domestic_policy_8_v1",
@@ -2141,12 +2333,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauekel_domestic_policy_9_v1",
-      "contentDigest": "bdfc1475d11a290b3b6c7d5d09d81a3522480cbf6247d668a99bb08761161485",
+      "contentDigest": "6aea7309bdad436a6c79b759c41434e4fb09cafe1aac08606f8ac22447e72a7d",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=141"
@@ -2155,8 +2349,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauekel_foreign_policy_1_v1",
@@ -2169,12 +2365,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauekel_foreign_policy_2_v1",
-      "contentDigest": "5581a0388faa9ab0740faceb7c26fd6c0c9fcd20847c17f792071b24ad4a71f1",
+      "contentDigest": "5fc8dea1d67378a6e80b70c8e7ec87f9dc9cdfa90f2cde6df0b2f2c2ed020f6f",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=141"
@@ -2183,8 +2381,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauekel_foreign_policy_3_v1",
@@ -2197,8 +2397,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauekel_foreign_policy_4_v1",
@@ -2211,12 +2413,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauekel_foreign_policy_5_v1",
-      "contentDigest": "11b722893afabdec08c4122cc5aba9b17d7aeb00da8a8230111c2ef2eed7126b",
+      "contentDigest": "2ecfaa611420dc9ea24dde4ed037aa129a8955b2e2e1964d3f77f0f0131a1135",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=141"
@@ -2225,12 +2429,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauekel_foreign_policy_6_v1",
-      "contentDigest": "1e71a547e65e463417713714d8ba65f9398488e23849289807a8feabdaf95400",
+      "contentDigest": "48295c29daa833490b0c3b86591fb4506ce35432b8d0d02f98d6169b7887225c",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=141"
@@ -2239,12 +2445,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauekel_foreign_policy_7_v1",
-      "contentDigest": "71e32eec5db513ee6e5d1be3969f15163af3cea192abea298fb749cdb22e0d25",
+      "contentDigest": "6fd0c3d90c0dac876a6789b09f76155faab07211c18dcd46646fd7eeaa4e187d",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=141"
@@ -2253,8 +2461,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauekel_foreign_policy_8_v1",
@@ -2267,12 +2477,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauekel_foreign_policy_9_v1",
-      "contentDigest": "04db9cb7228fbfbf80906e5b761dda76cf51c084c1f03465f7265e5c1d2ff7c7",
+      "contentDigest": "1488bfa35adaf673db211901d1ec9398a4db75b9877298be6dd0d1f7bb243fd1",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=141"
@@ -2281,8 +2493,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_esim_domestic_policy_1_v1",
@@ -2295,12 +2509,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_esim_domestic_policy_2_v1",
-      "contentDigest": "c4fea58418a0a8f45f1d6ec5947589c2cdb49c017df7cf539fa81a58f5592063",
+      "contentDigest": "10da07f7d084f6f6feef47a943fdf955b09d846099a3f1329b30598c6328f0ce",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=143"
@@ -2309,8 +2525,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_esim_domestic_policy_3_v1",
@@ -2323,8 +2541,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_esim_domestic_policy_4_v1",
@@ -2337,12 +2557,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_esim_domestic_policy_5_v1",
-      "contentDigest": "61ea0718065d3c2155802495629b11434eadc3a15aaf04f47e3612fca329afa2",
+      "contentDigest": "05db340843d1c3164a6ff1d86b30adb9a862ece7335732a8f9a596b137264626",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=143"
@@ -2351,12 +2573,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_esim_domestic_policy_6_v1",
-      "contentDigest": "87747796894493ad3ff784a814ad6d1310a7a8e354ef321f559bf111f69ad87d",
+      "contentDigest": "8372645f8f6fbe673b704f96c4f52aa9dce04f9d34d75a02aaa7cfa7b3ae2195",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=143"
@@ -2365,12 +2589,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_esim_domestic_policy_7_v1",
-      "contentDigest": "2b5b42712d36b145709e6a41c54b9b12f6887b1df6a1dd85818ff0cba5b042c5",
+      "contentDigest": "09833b8b19fce0b5524d68b6fc01796f2818137e9b98384e222c0b2ee986c86b",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=143"
@@ -2379,8 +2605,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_esim_domestic_policy_8_v1",
@@ -2393,12 +2621,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_esim_domestic_policy_9_v1",
-      "contentDigest": "c1792e18ff5ae2c70be89cc81f6b740bd62b17b0cd4e2085e51ff04a36962458",
+      "contentDigest": "8396f352f3b2d53dd7550e89b55387b66f3c7d8c455ebfdfb561bee5a5586975",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=143"
@@ -2407,8 +2637,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_esim_foreign_policy_1_v1",
@@ -2421,12 +2653,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_esim_foreign_policy_2_v1",
-      "contentDigest": "d9bd82e9d05d297b9bd59e291859d08d162afaa1a0851db52a078b26f25c745f",
+      "contentDigest": "1c7fbdf77d4b9c8c6a5c77d9d1a3d09e4cb451af6ab12bed29e43cec1bb535cb",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=143"
@@ -2435,8 +2669,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_esim_foreign_policy_3_v1",
@@ -2449,8 +2685,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_esim_foreign_policy_4_v1",
@@ -2463,12 +2701,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_esim_foreign_policy_5_v1",
-      "contentDigest": "7aab71336467e1005d93c9526a6942f16fde035a607170a5d30b696a390c1d5c",
+      "contentDigest": "9ebf9f367c2ef79644b27e1236cc965c724aba811368dadc0cfc6b2fb8c8dcd7",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=143"
@@ -2477,12 +2717,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_esim_foreign_policy_6_v1",
-      "contentDigest": "32dd69d8b65121c5671417a0a4f638487faa3ca4a7091b9d6e8f0ac2b1817e61",
+      "contentDigest": "e2328684277e688a084e3ee4deddf64bdbdbf2b76e499cd50c4e9838a55108ed",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=143"
@@ -2491,12 +2733,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_esim_foreign_policy_7_v1",
-      "contentDigest": "54eaa02102f0cee000522214f3cf169650dd7c6df477c6f13ad18d73ecc1d879",
+      "contentDigest": "6f11e8b1904137716cd2df15a530beaa1a77b898d11ecd411e7e22a5fc5ca16c",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=143"
@@ -2505,8 +2749,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_esim_foreign_policy_8_v1",
@@ -2519,12 +2765,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_esim_foreign_policy_9_v1",
-      "contentDigest": "2a203a54aacde244f961a24cbadd802b461d37b967d143ecca353553ae961945",
+      "contentDigest": "0dd3b5d764a18ef8f8b04c85c4363df99598b6d31061d7970ff5092e629361e9",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=143"
@@ -2533,8 +2781,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_zhangir_defence_policy_1_v1",
@@ -2547,12 +2797,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_zhangir_defence_policy_2_v1",
-      "contentDigest": "f47da53ab8cf1b2db1e5164ea5dd1a39b2b346ad3f23940f7b93f80f3b8c6c01",
+      "contentDigest": "e8f40819259fe748d6984c7f03698152af613872ac978e16eb9fc63d730be510",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=144"
@@ -2561,8 +2813,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_zhangir_defence_policy_3_v1",
@@ -2575,8 +2829,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_zhangir_defence_policy_4_v1",
@@ -2589,12 +2845,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_zhangir_defence_policy_5_v1",
-      "contentDigest": "2cbb9166fad6f0ba4722723f6af051a5a4873e8d873d325e920b84597ade01af",
+      "contentDigest": "a55e07b7af2a06539dca4dab96a37a8d281bb2e6fbca9d268096866b932c003c",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=144"
@@ -2603,12 +2861,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_zhangir_defence_policy_6_v1",
-      "contentDigest": "6e0fb1a29aa8364f290b9efd67a1127dd73428e368cbe570cfe2f15c428d1727",
+      "contentDigest": "5561056ea239722a7b76365d13ea994e246670b0827ff9039b0088c144049e9f",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=144"
@@ -2617,12 +2877,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_zhangir_defence_policy_7_v1",
-      "contentDigest": "e66a654ae03f6352c5e167fb0cfb0af09fdafafb682fb8a5dd8a2622ce930bba",
+      "contentDigest": "4e74d0eaa68da0363477274cf04d570e23a374f4b0aaaceded24b28ed9f482de",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=144"
@@ -2631,8 +2893,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_zhangir_defence_policy_8_v1",
@@ -2645,12 +2909,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_zhangir_defence_policy_9_v1",
-      "contentDigest": "e78c7d5e0380e4b8e91034bbc4049ed022cf35069b8250211705d337eb96e84b",
+      "contentDigest": "6fbd065372bb18ba55f5f9242cccb918f3ac7f5a0cbc0cfec9378d8c3ab5c272",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=144"
@@ -2659,8 +2925,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_orbulak_battle_1_v1",
@@ -2673,12 +2941,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_orbulak_battle_2_v1",
-      "contentDigest": "f9de8e043ab52e21966b1d78f7324129e33a1fe7f8fd33e05b42cec399940744",
+      "contentDigest": "6652723d50d5f2a74579a521e8618ac29a9f3c635c7b177005dc83937aed439c",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=144"
@@ -2687,8 +2957,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_orbulak_battle_3_v1",
@@ -2701,8 +2973,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_orbulak_battle_4_v1",
@@ -2715,12 +2989,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_orbulak_battle_5_v1",
-      "contentDigest": "68c4975831059758ef3c05522990e88f4f962c0e4913733ae61921e4b4873cb2",
+      "contentDigest": "69e3468d3e8053b3f732b53a5cb6d2aaa7fda9674f39219dab24fe0d323c1f13",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=144"
@@ -2729,12 +3005,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_orbulak_battle_6_v1",
-      "contentDigest": "fb409506af52548192d739240c620ea356719f4118f0de54d96705dc37b5aa26",
+      "contentDigest": "6041ee60d925e6d5fca9625cca5c5d31e662cc81ac84c1a4668780d9a0b80a21",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=144"
@@ -2743,12 +3021,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_orbulak_battle_7_v1",
-      "contentDigest": "1d31ebe78c3c864f592f544cc1080dacbaf62ebb0d6deb2f32f2191e98fca197",
+      "contentDigest": "8fb694996e11923016263b559946dc4cf32425a28b242bf5b6692f95bef61132",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=144"
@@ -2757,8 +3037,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_orbulak_battle_8_v1",
@@ -2771,12 +3053,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_orbulak_battle_9_v1",
-      "contentDigest": "bd73e679936e3ad75a3f6d799806bf18cb40f673cf4f0e52841ac23962c746f1",
+      "contentDigest": "29bd20f3514c7440aac3821125913f280fca5a588fddc03a3b00076253743a2b",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=144"
@@ -2785,8 +3069,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauke_governance_1_v1",
@@ -2799,12 +3085,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauke_governance_2_v1",
-      "contentDigest": "16a6c898533f51c785ec2a7c90e42e72ee9f73cb02e188d2340ffffa0210613c",
+      "contentDigest": "cd9d088df3bd5eab8be5fcef7573c9c6c515011fe9dd738963f49843ce0a1662",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=145"
@@ -2813,8 +3101,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauke_governance_3_v1",
@@ -2827,8 +3117,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauke_governance_4_v1",
@@ -2841,12 +3133,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauke_governance_5_v1",
-      "contentDigest": "44c1e6b0afcbbaea010f3ac3e05ea364aa24461f8ec4926fcbfa83f2f786163b",
+      "contentDigest": "ed2269ac9fb94b4269c191f7d53541b8ec79b7f87ff8f0440e05c7e4f9d95559",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=145"
@@ -2855,12 +3149,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauke_governance_6_v1",
-      "contentDigest": "f6ac52f933f45d2b6c558dec2b4249a978606c700aaf7b72ea11a37793a2136f",
+      "contentDigest": "c02f7247d5b618f159edb62200ef81e40b230776e404071a7a741769ae7a720c",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=145"
@@ -2869,12 +3165,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauke_governance_7_v1",
-      "contentDigest": "de180c3cd148d3b6a45818796d24d36777cf1d1826b1755430e7fe6b41ca396d",
+      "contentDigest": "476e49d98dfb144d4c72ac35d2d348123ac84c76cc5e51360cfa2895d641b3dc",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=145"
@@ -2883,8 +3181,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauke_governance_8_v1",
@@ -2897,12 +3197,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_tauke_governance_9_v1",
-      "contentDigest": "5a0dd425464707791828fc9038b2c0f35d31b53ef82ccad5510426166133ea54",
+      "contentDigest": "2df4a6076ebed6e0457af0c56533bfbe11db783264bfff5c6ff8ef0d9bb1875e",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=145"
@@ -2911,8 +3213,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_zheti_zhargy_1_v1",
@@ -2925,12 +3229,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_zheti_zhargy_2_v1",
-      "contentDigest": "e27f532012bf7d85b2ab5564b1d07cfd32c2741121af0c6c73780cb7d56c1ab5",
+      "contentDigest": "1e8890a6a93442da363802c0257f28f39acda679890b4474268bd6184bf7aa37",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=146"
@@ -2939,8 +3245,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_zheti_zhargy_3_v1",
@@ -2953,8 +3261,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_zheti_zhargy_4_v1",
@@ -2967,12 +3277,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_zheti_zhargy_5_v1",
-      "contentDigest": "2b8b429d78ccc617d01d30c80255e9645722c17ec019fe56bc3b1ba9762662b1",
+      "contentDigest": "dd70d6b5c6e7a7b32ad1849ec42c77f70cbf7c60742d6eb66efe0473c47d4bc7",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=146"
@@ -2981,12 +3293,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_zheti_zhargy_6_v1",
-      "contentDigest": "e8de478349717854f110805380a3240847e3f96f75a66077343aae52354df6eb",
+      "contentDigest": "424edd57af8a5177c6534e58288249660ebef3926db824f396427bb7fe3e2dc8",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=146"
@@ -2995,12 +3309,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_zheti_zhargy_7_v1",
-      "contentDigest": "a304d1f23639a593c61ca7c1e0356c57f9137c80d3576ab64f71cc3feb3f26f6",
+      "contentDigest": "29cdc4f7ef3daace15853d1bbcfcae2bd710db76704d2c70a615fa5b440bd75e",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=146"
@@ -3009,12 +3325,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_zheti_zhargy_8_v1",
-      "contentDigest": "1b445fd399268a7a2349a53ab996fb4829605cb7c377df3bcedcff3f74251b3c",
+      "contentDigest": "0fe8f416da51c75c66bb29fa7a8fbd39366387e907a9dea8dc70cfee64575bb7",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=146"
@@ -3023,8 +3341,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_zheti_zhargy_9_v1",
@@ -3037,12 +3357,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_zheti_zhargy_10_v1",
-      "contentDigest": "7ebf6941b73fcc8ad3346fa57b911a1292e0073ca75d80bc3560d7ee9f823472",
+      "contentDigest": "df9f1db67c7a706b74a80a91d31b90fcce809f8ec77d37de328f836da199534c",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=146"
@@ -3051,8 +3373,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_great_biys_1_v1",
@@ -3065,12 +3389,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_great_biys_2_v1",
-      "contentDigest": "5071133934fd83f0975ee85d43f698d7e2acde2a59d6b922ebf6ac8875982b4f",
+      "contentDigest": "90859031d1b621b7d2199a431645297c107e08dce68b543fb27f52fd8b46c840",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=148"
@@ -3079,8 +3405,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_great_biys_3_v1",
@@ -3093,8 +3421,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_great_biys_4_v1",
@@ -3107,12 +3437,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_great_biys_5_v1",
-      "contentDigest": "3dffbf0b1565db6f49d2ced0993214ee21868ef60c6b12a36db702a85986dca0",
+      "contentDigest": "0f76f7010459009016cbc4743167a22534cce8057de9e5244e3dcb1291f997e2",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=148"
@@ -3121,12 +3453,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_great_biys_6_v1",
-      "contentDigest": "ae988b09ad4be61126ee79e257fe7912fefcf06fa4da0146bb707ec930555f38",
+      "contentDigest": "ee87b39f01440c500f7f22cd7b9cce6b1ec309ab7bd009921c2e93fc2227ec67",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=148"
@@ -3135,12 +3469,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_great_biys_7_v1",
-      "contentDigest": "0a9c633ac1d68ad3e0159fac433f1cd2ac9563fe1eb7344af76423a7743da123",
+      "contentDigest": "8c96575afcbe8667a2b8de365aa5b9071428ec0f21fc73625993d6729f39d3ae",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=148"
@@ -3149,8 +3485,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_great_biys_8_v1",
@@ -3163,12 +3501,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_great_biys_9_v1",
-      "contentDigest": "8ad6f955a285c74a4f3e07e36de1a2825d120ab78a3e8ae08996993ab70248f0",
+      "contentDigest": "c0bba4b82c17e47a84c5041bf6119c499d0edf0882a0a6247a0f416dc9d9973a",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=148"
@@ -3177,8 +3517,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_administration_1_v1",
@@ -3191,12 +3533,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_administration_2_v1",
-      "contentDigest": "d2d5dcf809c67c1a632f5aec497a9b1f956a4f8b3cdfee04404aec8869911f57",
+      "contentDigest": "003ad0e806547c589fa6ac001b55341435763686b31540cc0c721d48d564a465",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=146"
@@ -3205,8 +3549,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_administration_3_v1",
@@ -3219,8 +3565,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_administration_4_v1",
@@ -3233,12 +3581,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_administration_5_v1",
-      "contentDigest": "5fbb1db93dadbe687b291b7431a0b63878402005eb9fdd924d74cd43f70c4a05",
+      "contentDigest": "8a44bc43496d84064a5d7a2e9d30d21fb91361a7244e73b0fade7e4d0c9d125c",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=146"
@@ -3247,12 +3597,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_administration_6_v1",
-      "contentDigest": "c7d4b550eabd8bd108b3911f774d54ffa0528b80aebe83a501e6b9e4319a4af2",
+      "contentDigest": "b125a7181a5fd9effd8828570cd3e36bb42cb7dceb484fa75eb8d05b16cc2c8c",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=146"
@@ -3261,12 +3613,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_administration_7_v1",
-      "contentDigest": "eb90dad6ebf0385eb592c26bf581bd3e404715f968f195bb59c3f95399bc67cd",
+      "contentDigest": "5dd07124e718e725e40286c59de6a3568cfe29db7098ad28e74fd37fa8b01b59",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=146"
@@ -3275,8 +3629,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_administration_8_v1",
@@ -3289,12 +3645,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_khanate_administration_9_v1",
-      "contentDigest": "f5a00b9b170ac5fab69dd809388e495f029b485a3b15cb6d8544dbc03768d26c",
+      "contentDigest": "4eb6e6fae10d526680bb2c20cec22101689046d54fc731c867ab5500b70fdcdc",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=146"
@@ -3303,8 +3661,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_social_stratification_1_v1",
@@ -3317,12 +3677,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_social_stratification_2_v1",
-      "contentDigest": "5476fda7b203b27ef826f2abb904cb88744d42b304f158ceb3ab36bf17835600",
+      "contentDigest": "f63d1863bda2d6f8e2fbd2389eea9a39b1aa35c4cdcbfc2c38a5976741968d95",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=146"
@@ -3331,8 +3693,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_social_stratification_3_v1",
@@ -3345,8 +3709,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_social_stratification_4_v1",
@@ -3359,12 +3725,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_social_stratification_5_v1",
-      "contentDigest": "b2b54ef063663fe2356a96f1dfc2a23a2c19de4902225eaa9385eab23af3486c",
+      "contentDigest": "7b9505fb6b2e0a9a1facc414704494cb24c981804b0caa9e79261b16254b36b2",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=146"
@@ -3373,12 +3741,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_social_stratification_6_v1",
-      "contentDigest": "0cf1e82ac4a33427c10505d7fc709aa34f5bbc9136b741ce8cb9dbf118cd2095",
+      "contentDigest": "93d1c46dee94a46126801458329957b139d9845842564ebe692dff5fb62af000",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=146"
@@ -3387,12 +3757,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_social_stratification_7_v1",
-      "contentDigest": "accbd25917415722aca0fa0a6e0dd87f571e0c653f97e941cfc51b6d206c2b73",
+      "contentDigest": "9704ba75b9dff931f5edf84afa1b7a703f5a769136b568aada1c9b1be2a763a7",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=146"
@@ -3401,8 +3773,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_social_stratification_8_v1",
@@ -3415,12 +3789,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_social_stratification_9_v1",
-      "contentDigest": "f77e11baff57873c8c4b27a74e88c9f95da887a47dcda6b80f5020b4a222afb5",
+      "contentDigest": "8091e28bd91ce1d9dc62f734407c029ad1e5dad9e748e15f2a9ec4a05a80eba7",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=146"
@@ -3429,8 +3805,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_economic_connections_1_v1",
@@ -3443,12 +3821,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_economic_connections_2_v1",
-      "contentDigest": "2995368620f249a806e1880e9e7e2dbfd9865e41fed1d65fdecc473c31c78e76",
+      "contentDigest": "a1385c0a54e11ba7e603855671921c069124475a35d0a0145473c4b0e3543f09",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=103"
@@ -3457,8 +3837,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_economic_connections_3_v1",
@@ -3471,8 +3853,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_economic_connections_4_v1",
@@ -3485,12 +3869,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_economic_connections_5_v1",
-      "contentDigest": "71934fc12559cf4d81c9ce8ed499b13779b702d8326c7ff47b6e8da8fb813c2d",
+      "contentDigest": "69b39eb91970529ca373025f8b1e424921c63fc70637ef20ea1cd36e5b9f077f",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=103"
@@ -3499,12 +3885,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_economic_connections_6_v1",
-      "contentDigest": "7f402c2cf4e5737a652700a505f9f49c5390d5b994ab604822d89823d1b83585",
+      "contentDigest": "a23b75ef4d53a799bc92e43526f65e73bcf3b1e0ccd72be65b6ebafc00a533bf",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=103"
@@ -3513,12 +3901,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_economic_connections_7_v1",
-      "contentDigest": "344a6de7be8805ebe51820a4c6ee32c8f79b16b251880ab2aab32b90042d3d59",
+      "contentDigest": "3120824d1488f5b57dd707ed27acbb6bdc541a448fed6df48991593caecb391d",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=103"
@@ -3527,8 +3917,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_economic_connections_8_v1",
@@ -3541,12 +3933,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_economic_connections_9_v1",
-      "contentDigest": "43c11ab15c2382d6beb32d65ab1e66ed38382776a99a680fb38bd0d9b8bc1f06",
+      "contentDigest": "e3939d2cd4602ecff0919bdcd89be29b4d3a842c63502d44146b9821d6f313a0",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=103"
@@ -3555,8 +3949,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_pastoral_economy_1_v1",
@@ -3569,12 +3965,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_pastoral_economy_2_v1",
-      "contentDigest": "be212666e97213a5c6e2f572fd957ba416b9cc835bed3966d3d7ccf3ea286684",
+      "contentDigest": "b8ad4e894285489724fe8db685e1d24fa6836fe3d9c3ac7a0eedee6c766aee2e",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=92"
@@ -3583,8 +3981,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_pastoral_economy_3_v1",
@@ -3597,8 +3997,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_pastoral_economy_4_v1",
@@ -3611,12 +4013,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_pastoral_economy_5_v1",
-      "contentDigest": "90a43ab3fa73e65011a8a3fa918b927fe3ad15c97ba082efb2db64ec9875b0f6",
+      "contentDigest": "a6e0e08f77520cf4c69e49f06f2c153daeb8d0777fc0f7a7ccd934f74c279ecf",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=92"
@@ -3625,12 +4029,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_pastoral_economy_6_v1",
-      "contentDigest": "65510f2e74067819387435176aecd1d484a28864f8e9ad4d18679e91c5cbfa6a",
+      "contentDigest": "73a34dfa5509d4492f05fa4622542c7e81301c66daba1c29e789f4284e14d8a9",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=92"
@@ -3639,12 +4045,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_pastoral_economy_7_v1",
-      "contentDigest": "63891482c07b53ccb67451484f59d61e7398192a9bcef58631e3b6c7d8d0959e",
+      "contentDigest": "dc4fbb5ecc81a54a8df424ea6680e5d3a8984835fc6a8fc38e6622850e6aa07d",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=92"
@@ -3653,8 +4061,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_pastoral_economy_8_v1",
@@ -3667,12 +4077,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_pastoral_economy_9_v1",
-      "contentDigest": "c45e04e596b902eecd4cd1183c449d1f98c49e373a27028cb264ea53916bb750",
+      "contentDigest": "19393f62e82a6d82dd2e348794051579436a6131d38111b52eac2796b895496b",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=92"
@@ -3681,8 +4093,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_agriculture_1_v1",
@@ -3695,12 +4109,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_agriculture_2_v1",
-      "contentDigest": "b17d95447021c577a1a1d96cfb2d3ca8dbf9b39d3d1823fdb3c67c3f579a4912",
+      "contentDigest": "bd1546a2736943fead98f3c6a6fc2c1cac776e3fe344cb63f9b89f303acbf9ee",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=103"
@@ -3709,8 +4125,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_agriculture_3_v1",
@@ -3723,8 +4141,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_agriculture_4_v1",
@@ -3737,12 +4157,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_agriculture_5_v1",
-      "contentDigest": "84d78929aaec30f61ff6812fbeb027c5920edfbe7895fa8d849e24d5465f16e6",
+      "contentDigest": "355ff92c6cdafe749eb63aa18dc398978b70b9d8900d582a9bbf4e0a9e5c6b34",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=103"
@@ -3751,12 +4173,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_agriculture_6_v1",
-      "contentDigest": "7b95a7d289eca774e94ff7de80b899421e68048cf16ef1809e51244dcc80a90a",
+      "contentDigest": "6992f775f7055748cb49509405ef5324e407a041eadf020ee76e0f4eaf8bc0a6",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=103"
@@ -3765,12 +4189,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_agriculture_7_v1",
-      "contentDigest": "1405860dd08d455f8ba60d53fe0b373637dc9a2b41fd481eeb814491d8561711",
+      "contentDigest": "5457aab7ae2447b9f14c59e775e1aed077fbc6da95b06964fe7b009f4cbe2078",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=103"
@@ -3779,8 +4205,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_agriculture_8_v1",
@@ -3793,12 +4221,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_agriculture_9_v1",
-      "contentDigest": "6e18263bde266a4144bd80c316c1261bf4075194d665cecbb00cc187ac307352",
+      "contentDigest": "003e3b773f83237aeede3c7a1dad379ea8b1ad06db30de4b943eee0ebcc16f17",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=103"
@@ -3807,8 +4237,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_material_culture_16_17_1_v1",
@@ -3821,12 +4253,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_material_culture_16_17_2_v1",
-      "contentDigest": "9025bf558e32309ebf98d50f97a30163cc38c25503d34fa057aeba7c5d8ecc75",
+      "contentDigest": "8803759692cc23ae91f840601153f3876f7fda247884069ebb78ccf17bee7672",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=179"
@@ -3835,8 +4269,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_material_culture_16_17_3_v1",
@@ -3849,8 +4285,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_material_culture_16_17_4_v1",
@@ -3863,12 +4301,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_material_culture_16_17_5_v1",
-      "contentDigest": "81f543e783ab65b7bfcab673105a5c7eac79deca25f30514104d92c12951ec56",
+      "contentDigest": "dacf7e2c6a338171747dafcd9667cbf36f03cde55192a91a9278f09b8a768d53",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=179"
@@ -3877,12 +4317,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_material_culture_16_17_6_v1",
-      "contentDigest": "e81ae590a58efe3592ec53667b3059ca8d954e94c02e5d22193b410b96566e45",
+      "contentDigest": "ae5dea7b9c21fa4549b9c12423cf88becd778d97f0c0072078eb85982b476055",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=179"
@@ -3891,8 +4333,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_material_culture_16_17_7_v1",
@@ -3905,12 +4349,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_material_culture_16_17_8_v1",
-      "contentDigest": "30c1fa4b614e95386c53ed6a6f416569be9d1619f5eaa8aac181c68153294b46",
+      "contentDigest": "913cc6328a54453b4c993b9ec8091bad494bcb0cc168ab8c8c82e6dc3de48bd9",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=179"
@@ -3919,8 +4365,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_spiritual_culture_16_17_1_v1",
@@ -3933,12 +4381,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_spiritual_culture_16_17_2_v1",
-      "contentDigest": "d3d2ae2de8e17cca9568a92144bfb90669b252faad112b28158ebda8d7bf1fd3",
+      "contentDigest": "1397d570c97977b5ebdf294f24686be3e6ac4874b0958ee76d5fc7012d2d91fb",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
@@ -3947,8 +4397,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_spiritual_culture_16_17_3_v1",
@@ -3961,8 +4413,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_spiritual_culture_16_17_4_v1",
@@ -3975,12 +4429,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_spiritual_culture_16_17_5_v1",
-      "contentDigest": "3f4bb52083e75c972c6233d9415095f9dd8e6f411942b4b491bf2a961235dc36",
+      "contentDigest": "a9c3c08285c27382a28aa3d7d7331a22e8e7df2afdd1f338b9ade0f0bef34b91",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
@@ -3989,12 +4445,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_spiritual_culture_16_17_6_v1",
-      "contentDigest": "403e773f85d9b69b7e36f7b3be7a500776f4661b91ee2f1cffecda1a65302fde",
+      "contentDigest": "dd8486a2c64b63f2e7985e57039b46c922ac4cd1025e71a990ca0e85d31429b7",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
@@ -4003,8 +4461,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_spiritual_culture_16_17_7_v1",
@@ -4017,12 +4477,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_spiritual_culture_16_17_8_v1",
-      "contentDigest": "a23a033c625f9da97810817b8a59321dabf4842a2ec754b4784eb2b44cf319e9",
+      "contentDigest": "f12f10443599b2a88bc8659c901eea095a217e20f000c55af3d1f98f63872922",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
@@ -4031,8 +4493,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_literature_16_17_1_v1",
@@ -4045,12 +4509,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_literature_16_17_2_v1",
-      "contentDigest": "5f17f9fef21b54607d7e231a158c65a515f35de0bb2bb19b5ca21d074a57b913",
+      "contentDigest": "0d74dcf781a7d1f8bd058f3d3efecd4272343fc8eb653a57eeb0cbe5b8fd6993",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
@@ -4059,8 +4525,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_literature_16_17_3_v1",
@@ -4073,8 +4541,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_literature_16_17_4_v1",
@@ -4087,12 +4557,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_literature_16_17_5_v1",
-      "contentDigest": "6c3300d5dfc258833fc5d71995f58e00695e9feac014882a7dd84e9a73351267",
+      "contentDigest": "9292e0c237e52d883c79f468fa42186a068f3b230c3f93d34e8644e317bd6940",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
@@ -4101,12 +4573,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_literature_16_17_6_v1",
-      "contentDigest": "39d0a1d9766e28180fc29306a6b4939b05000c6f142a0f1d85668a9187824aae",
+      "contentDigest": "355667d6e9bdfe80a9f9d4bacff1f90f7dec2486868dccb56140bf8a392c0063",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
@@ -4115,8 +4589,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_literature_16_17_7_v1",
@@ -4129,12 +4605,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_literature_16_17_8_v1",
-      "contentDigest": "735f7d4dab4f1381498a4e7fbb6bf78b08e7a91cc3a9e025cada2c8129d1d4a7",
+      "contentDigest": "4f070ca861b68884ad0d18b1034f9bdc3d2247729140c13cf9bf51a13d378b5b",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
@@ -4143,8 +4621,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_akyn_zhyrau_tradition_1_v1",
@@ -4157,12 +4637,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_akyn_zhyrau_tradition_2_v1",
-      "contentDigest": "71eb8f60498fc32b7753d75f985e675b22b8f35802712095aa30f85b21d57999",
+      "contentDigest": "db0ec5077f4d6f4a877be987b2f24398cf67620ed464e5190ecfcd72dfc841bf",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
@@ -4171,8 +4653,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_akyn_zhyrau_tradition_3_v1",
@@ -4185,8 +4669,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_akyn_zhyrau_tradition_4_v1",
@@ -4199,12 +4685,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_akyn_zhyrau_tradition_5_v1",
-      "contentDigest": "9d1b21e4e949b0011b79d971f147d36e689a7fde8afa6529e44f9e4b87e20473",
+      "contentDigest": "85f988eba48b2efff2740026adae0228883590649b69caf7a23f7621c29ecf3d",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
@@ -4213,12 +4701,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_akyn_zhyrau_tradition_6_v1",
-      "contentDigest": "301ac5beb7974e0e9d6d158b440a805d63f3b8e9e07983a1943401bf287e2718",
+      "contentDigest": "54409c14ba81e7d6ec9261686220c22fa7b460cac4823aa8e901c681adef2735",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
@@ -4227,8 +4717,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_akyn_zhyrau_tradition_7_v1",
@@ -4241,12 +4733,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_akyn_zhyrau_tradition_8_v1",
-      "contentDigest": "adf9abc5a3f908e8b2174b5443ee9997a778dc34c595f5197b39f8bcf42ed1cf",
+      "contentDigest": "95d1fff071781848b9081b9d0cf85b9b2c0a2e6e6627fa5afc42c18191a7a455",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
@@ -4255,8 +4749,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_musical_arts_1_v1",
@@ -4269,12 +4765,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_musical_arts_2_v1",
-      "contentDigest": "af7786e02fae7e917ab13b00f00ddd4b1b0b17b4eec14f1d0687c3620483d26b",
+      "contentDigest": "c2fc5b9c81e13643bba940556100afa58fab334c1e8b2bd90b1b1ee8584c7330",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=179"
@@ -4283,8 +4781,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_musical_arts_3_v1",
@@ -4297,8 +4797,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_musical_arts_4_v1",
@@ -4311,12 +4813,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_musical_arts_5_v1",
-      "contentDigest": "d633cb397aadfec058f6ba72a0674f3c731ae27ec3cc399d6a98fb5dbd75c570",
+      "contentDigest": "801efe21073892ea7655cd2e5ac9fdaaeb800dcb59f596bc89d77610b180eae8",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=179"
@@ -4325,12 +4829,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_musical_arts_6_v1",
-      "contentDigest": "8189d28cf3d2ea5b37845df30afec0358a0e3ebda18f245897cfe5456a604537",
+      "contentDigest": "b2eda396372f77b0daf0b9a8c21822eb0567897e6d03fbfa4fe5301d672b1101",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=179"
@@ -4339,8 +4845,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_musical_arts_7_v1",
@@ -4353,12 +4861,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_traditional_musical_arts_8_v1",
-      "contentDigest": "9f96369b3f5e45afaa048a7c3b8429ae68bf26ffaadea058df95d3026b23f842",
+      "contentDigest": "ebc8c17e8a1c66581e36a13d2a36731de1b322a35d837ecaa2759cc9f804cb40",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=179"
@@ -4367,8 +4877,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_akyn_zhyrau_18_1_v1",
@@ -4381,12 +4893,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_akyn_zhyrau_18_2_v1",
-      "contentDigest": "3aa28cf8293f938c36478cb9e4c4db5ee39f54748b9d5c50440f1353ba953e31",
+      "contentDigest": "a8d1d576542b2569b797b3fbff1830cf9a0221fdfaeb6014b3d9bac4af1986c7",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
@@ -4395,8 +4909,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_akyn_zhyrau_18_3_v1",
@@ -4409,8 +4925,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_akyn_zhyrau_18_4_v1",
@@ -4423,12 +4941,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_akyn_zhyrau_18_5_v1",
-      "contentDigest": "557228dc212a5a76e06582500c03e9ee80d2b1c7e0f64b70cab772ed718373e5",
+      "contentDigest": "3ecf7ff93b8d8d1feab832e48250db2e2cb7b8102c4da2d5cddcfab46c31510a",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
@@ -4437,12 +4957,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_akyn_zhyrau_18_6_v1",
-      "contentDigest": "42f81bc88f256041f721c745f6990a088af6f72a2d6a97689b9602406afa9e37",
+      "contentDigest": "83168ebfb02c7e57610061cd19344e6e4671aa1e13db831d3b87aa90b87fc9de",
       "stage": "CAUSE-EFFECT",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
@@ -4451,12 +4973,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_akyn_zhyrau_18_7_v1",
-      "contentDigest": "1f3eaf51dfc3651f0465fbd72db2bf2a5c2b55e0938a6eedbf97d13763ea2e2c",
+      "contentDigest": "36f0d976676dd29954987f30cf8c6dd4199e0aa687faafebe503f7e2ba7ea721",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
@@ -4465,8 +4989,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_akyn_zhyrau_18_8_v1",
@@ -4479,12 +5005,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_akyn_zhyrau_18_9_v1",
-      "contentDigest": "ab4c31d11a475fdbe1245652b883ae953851eb308062bf489692ec5f4b47bce0",
+      "contentDigest": "107eec1c528ce7cd200d9e8c7bc046e0c48737c582c40e64ced2b92d7922f5eb",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
@@ -4493,120 +5021,250 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_sources_18_1_v1",
-      "contentDigest": "0e6467954d397bcad2fd33b0bd281f83337334f5d81b1620b748bdff284ee003",
+      "contentDigest": "bd8e617f66f0e2bb2d20554bb394794b80e900a7a0dd6df5bb72734db910ed43",
       "stage": "LEARN",
       "sourceReferences": [
-        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+        "https://e-history.kz/ru/kazakhstanika/show/10544",
+        "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
       ],
       "editorialState": "structurally_checked_pending_editorial",
       "unresolvedBlockerIds": [
         "visual-coverage",
-        "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "stage-editorial-depth"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "factualReview": {
+        "id": "cf_history_c_kazakh_sources_18_1_v1",
+        "contentDigest": "bd8e617f66f0e2bb2d20554bb394794b80e900a7a0dd6df5bb72734db910ed43",
+        "reviewedAt": "2026-10-11",
+        "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+        "reviewNote": "e-history XVIII introductory paragraphs and Rychkov1772 title: N.Rychkov journey1771, publication1772. Pal las expedition context only. P.Rychkov is not substituted; XIX article sections excluded.",
+        "sourceReferences": [
+          "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+          "https://e-history.kz/ru/kazakhstanika/show/10544",
+          "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
+        ],
+        "factualState": "completed_for_recorded_revision",
+        "editorialApproval": false
+      }
     },
     {
       "id": "cf_history_c_kazakh_sources_18_2_v1",
-      "contentDigest": "b876083da69b07ce30879ef762bdd92ff58c02e4cb3c9427f7ab56ea5897c108",
+      "contentDigest": "6ceedecc611f4816f52c40daea01c17c7f2678dd3c66319203206bcffcbef36f",
       "stage": "LEARN",
       "sourceReferences": [
-        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+        "https://e-history.kz/ru/kazakhstanika/show/10544",
+        "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
       ],
       "editorialState": "structurally_checked_pending_editorial",
       "unresolvedBlockerIds": [
         "visual-coverage",
-        "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "stage-editorial-depth"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "factualReview": {
+        "id": "cf_history_c_kazakh_sources_18_2_v1",
+        "contentDigest": "6ceedecc611f4816f52c40daea01c17c7f2678dd3c66319203206bcffcbef36f",
+        "reviewedAt": "2026-10-11",
+        "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+        "reviewNote": "Same verified dates with visible primary title scan. Contemporary digitization is not event date. Source panel is explicitly a reading aid, not an original document.",
+        "sourceReferences": [
+          "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+          "https://e-history.kz/ru/kazakhstanika/show/10544",
+          "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
+        ],
+        "factualState": "completed_for_recorded_revision",
+        "editorialApproval": false
+      }
     },
     {
       "id": "cf_history_c_kazakh_sources_18_3_v1",
-      "contentDigest": "c87b25a96da12e877eadcb1b1e47e99eb0b4c954f93635116745a07337c52b50",
+      "contentDigest": "580ccb4f52037890e3a365c66c9a11bacba19eaef782683452ef481c011e08d5",
       "stage": "APPLY",
       "sourceReferences": [
-        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+        "https://e-history.kz/ru/kazakhstanika/show/10544",
+        "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
       ],
       "editorialState": "structurally_checked_pending_editorial",
       "unresolvedBlockerIds": [
         "visual-coverage",
-        "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "stage-editorial-depth"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "factualReview": {
+        "id": "cf_history_c_kazakh_sources_18_3_v1",
+        "contentDigest": "580ccb4f52037890e3a365c66c9a11bacba19eaef782683452ef481c011e08d5",
+        "reviewedAt": "2026-10-11",
+        "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+        "reviewNote": "Source is evidence about past; hypothesis and conclusion are interpretations. Correct key and meaningful conceptual distinctions checked.",
+        "sourceReferences": [
+          "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+          "https://e-history.kz/ru/kazakhstanika/show/10544",
+          "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
+        ],
+        "factualState": "completed_for_recorded_revision",
+        "editorialApproval": false
+      }
     },
     {
       "id": "cf_history_c_kazakh_sources_18_4_v1",
-      "contentDigest": "d5f2663e856aa7e5e2e490af06137892a084b57683ebc7bba62d0797b54fb5cd",
+      "contentDigest": "59085c0eede0df17b3e862a3faeafaa9a6035cea6fb93265dca4fad446b9a949",
       "stage": "APPLY",
       "sourceReferences": [
-        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+        "https://e-history.kz/ru/kazakhstanika/show/10544",
+        "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
       ],
       "editorialState": "structurally_checked_pending_editorial",
       "unresolvedBlockerIds": [
         "visual-coverage",
-        "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "stage-editorial-depth"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "factualReview": {
+        "id": "cf_history_c_kazakh_sources_18_4_v1",
+        "contentDigest": "59085c0eede0df17b3e862a3faeafaa9a6035cea6fb93265dca4fad446b9a949",
+        "reviewedAt": "2026-10-11",
+        "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+        "reviewNote": "Journey1771 precedes edition1772, which precedes current digital copy. No exact scan year invented; N/P Rychkov distinction preserved.",
+        "sourceReferences": [
+          "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+          "https://e-history.kz/ru/kazakhstanika/show/10544",
+          "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
+        ],
+        "factualState": "completed_for_recorded_revision",
+        "editorialApproval": false
+      }
     },
     {
       "id": "cf_history_c_kazakh_sources_18_5_v1",
-      "contentDigest": "375aee9c5e08d56e703207c071fecbdd97709957e6ff8e254aeb0a962bea3a1d",
+      "contentDigest": "12652d9b23936124c53730bdc0be525fbb476c1849577370c073a31b39586607",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
-        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+        "https://e-history.kz/ru/kazakhstanika/show/10544",
+        "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
       ],
       "editorialState": "structurally_checked_pending_editorial",
       "unresolvedBlockerIds": [
         "visual-coverage",
-        "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "stage-editorial-depth"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "factualReview": {
+        "id": "cf_history_c_kazakh_sources_18_5_v1",
+        "contentDigest": "12652d9b23936124c53730bdc0be525fbb476c1849577370c073a31b39586607",
+        "reviewedAt": "2026-10-11",
+        "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+        "reviewNote": "Visible title confirms Nikolay name, journey1771 and publication1772. Foils exchange person and dates; corrected key retains separate fields.",
+        "sourceReferences": [
+          "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+          "https://e-history.kz/ru/kazakhstanika/show/10544",
+          "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
+        ],
+        "factualState": "completed_for_recorded_revision",
+        "editorialApproval": false
+      }
     },
     {
       "id": "cf_history_c_kazakh_sources_18_6_v1",
-      "contentDigest": "f72a93d3d561eff7e481c87fb2b84d600085241ae6a1bf8746a17e9617ea8258",
+      "contentDigest": "9aa20cfedc44801802cc841b328b3f380dbecbc2d91e4041c732d5d2e43e71dd",
       "stage": "TRANSFER",
       "sourceReferences": [
-        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+        "https://e-history.kz/ru/kazakhstanika/show/10544",
+        "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
       ],
       "editorialState": "structurally_checked_pending_editorial",
       "unresolvedBlockerIds": [
         "visual-coverage",
-        "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "stage-editorial-depth"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "factualReview": {
+        "id": "cf_history_c_kazakh_sources_18_6_v1",
+        "contentDigest": "9aa20cfedc44801802cc841b328b3f380dbecbc2d91e4041c732d5d2e43e71dd",
+        "reviewedAt": "2026-10-11",
+        "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+        "reviewNote": "Unfamiliar publication-year index problem requires dual registration: edition1772 and event1771. Research topic cannot alter bibliographic date; later publication still evidences earlier journey.",
+        "sourceReferences": [
+          "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+          "https://e-history.kz/ru/kazakhstanika/show/10544",
+          "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
+        ],
+        "factualState": "completed_for_recorded_revision",
+        "editorialApproval": false
+      }
     },
     {
       "id": "cf_history_c_kazakh_sources_18_7_v1",
-      "contentDigest": "9523ffcbef5b83bb236e36b93ba6bdb7d1c830f8a1033765d479d180e5d5f218",
+      "contentDigest": "fc889970637e29fc86c1b7c1d051e2d36894f8118fd0914919cef9d50c5ef195",
       "stage": "RECALL",
       "sourceReferences": [
-        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+        "https://e-history.kz/ru/kazakhstanika/show/10544",
+        "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
       ],
       "editorialState": "structurally_checked_pending_editorial",
       "unresolvedBlockerIds": [
         "visual-coverage",
-        "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "stage-editorial-depth"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "factualReview": {
+        "id": "cf_history_c_kazakh_sources_18_7_v1",
+        "contentDigest": "fc889970637e29fc86c1b7c1d051e2d36894f8118fd0914919cef9d50c5ef195",
+        "reviewedAt": "2026-10-11",
+        "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+        "reviewNote": "Historical source definition and accepted Kazakh variants checked. Oral and written evidence neither automatically privileged nor dismissed.",
+        "sourceReferences": [
+          "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+          "https://e-history.kz/ru/kazakhstanika/show/10544",
+          "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
+        ],
+        "factualState": "completed_for_recorded_revision",
+        "editorialApproval": false
+      }
     },
     {
       "id": "cf_history_c_kazakh_sources_18_8_v1",
-      "contentDigest": "9a74cd339ff72d51cf00131780de6eb9d2bd03ac011269555afc0f5a5a1bcf0d",
+      "contentDigest": "7b5d7fcb7c6e4beff3145dddd9334821fed9ae74841d51d77be307f657c86104",
       "stage": "CHALLENGE",
       "sourceReferences": [
-        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163"
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+        "https://e-history.kz/ru/kazakhstanika/show/10544",
+        "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
       ],
       "editorialState": "structurally_checked_pending_editorial",
       "unresolvedBlockerIds": [
         "visual-coverage",
-        "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "stage-editorial-depth"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "factualReview": {
+        "id": "cf_history_c_kazakh_sources_18_8_v1",
+        "contentDigest": "7b5d7fcb7c6e4beff3145dddd9334821fed9ae74841d51d77be307f657c86104",
+        "reviewedAt": "2026-10-11",
+        "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+        "reviewNote": "Annotation correction combines author discrimination and two dates using title/e-history. Correct key changes P to N and event1772 to1771 while retaining edition1772. Title alone cannot supply complete route.",
+        "sourceReferences": [
+          "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+          "https://e-history.kz/ru/kazakhstanika/show/10544",
+          "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
+        ],
+        "factualState": "completed_for_recorded_revision",
+        "editorialApproval": false
+      }
     },
     {
       "id": "cf_history_c_kazakh_applied_arts_1_v1",
@@ -4619,12 +5277,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_applied_arts_2_v1",
-      "contentDigest": "7e26b37c55527e242d67b8bdeff3cf297805c41bd522f292f0f6dfa6bca7f2d6",
+      "contentDigest": "84ecc30530d48aac40b526b2c28eff8518dc67eae7d70f62cf341466a19bc759",
       "stage": "LEARN",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=182"
@@ -4633,8 +5293,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_applied_arts_3_v1",
@@ -4647,8 +5309,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_applied_arts_4_v1",
@@ -4661,12 +5325,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_applied_arts_5_v1",
-      "contentDigest": "d0c55a3c3c7f10914f320839ff8362952a4911f594aeb73989c541d29578b1cc",
+      "contentDigest": "3ba8efc47756c6eafda32a07216fcb07a00f2079359a6a33018260684983ce26",
       "stage": "MAP/VISUAL",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=182"
@@ -4675,12 +5341,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_applied_arts_6_v1",
-      "contentDigest": "db3b7b4822632dc122cb005c5fca248980092e22b5062261132931c226dd99bf",
+      "contentDigest": "feaebe7ffbc449618c617d5ea812d908aa2b9130dcfcc5cc06a5bafab950593e",
       "stage": "TRANSFER",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=182"
@@ -4689,8 +5357,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_applied_arts_7_v1",
@@ -4703,12 +5373,14 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     },
     {
       "id": "cf_history_c_kazakh_applied_arts_8_v1",
-      "contentDigest": "238b31fa1b40d0b713e2d788717f23e5981cbe00f85fec74556e506aca125446",
+      "contentDigest": "3d6b2ba98f3f0475f719cd2d4fa10665e47198095228d2adce3089be0c9418dd",
       "stage": "CHALLENGE",
       "sourceReferences": [
         "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=182"
@@ -4717,8 +5389,10 @@
       "unresolvedBlockerIds": [
         "visual-coverage",
         "stage-editorial-depth",
-        "source-specificity"
-      ]
+        "factual-review-completion"
+      ],
+      "factualState": "pending_claim_review",
+      "factualReview": null
     }
   ]
 }

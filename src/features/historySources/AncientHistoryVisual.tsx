@@ -1,10 +1,20 @@
 import { useState } from "react";
 import { batchADiagrams, historySources } from "./batchA";
-import { batchBCDiagrams } from "./batchBC";
+import { batchBCDiagrams, batchBCSources } from "./batchBC";
 import { HistoryEvidenceVisual } from "./HistoryEvidenceVisual";
+import { HistoryLocatorMap } from "./HistoryLocatorMap";
+import { HistoryDynastyTree } from "./HistoryDynastyTree";
+import { HistoryCulturePanel } from "./HistoryCulturePanel";
 import type { HubLanguage, UnitContent } from "../subjectHub/types";
 import { tr } from "../subjectHub/copy";
 import { HistoryMedia } from "./HistorySources";
+import { historyAsset } from "./registry";
+import { batchBCMediaCoverage } from "./batchBCMediaCoverage";
+
+function BatchBCMedia({assetId,language}:{assetId:string;language:HubLanguage}) {
+ const asset=historyAsset(assetId);
+ return <div className="ha-bc-media"><HistoryMedia assetId={assetId} language={language}/>{asset&&<p className="ha-map-note">{asset.title[language]} · {asset.authenticityNote[language]}</p>}</div>;
+}
 
 function EvidenceIcon({id,index,kind}:{id:string;index:number;kind:string}) {
   if (["paleolithic_kazakhstan","first_humans_kazakhstan"].includes(id)) return <><path d="M37 69 L26 47 L49 17 L84 22 L96 48 L77 73 Z M49 17 L57 48 L37 69 M57 48 L84 22 M57 48 L77 73" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M29 46 L48 45 M79 27 L85 39 M76 67 L68 57" stroke="currentColor" opacity=".5"/></>;
@@ -49,7 +59,13 @@ export function AncientHistoryVisual({ content, language, showSources=true }: { 
   const bc = content.ancientVisual && batchBCDiagrams[content.ancientVisual.diagramId];
   return <div className="ha-content">
     {content.ancientVisual?.assetId && <HistoryMedia assetId={content.ancientVisual.assetId} language={language} />}
-    {bc && <div data-history-evidence={content.ancientVisual!.diagramId}><HistoryEvidenceVisual key={content.ancientVisual!.diagramId} diagram={bc} language={language}/></div>}
+    {bc && <div data-history-evidence={content.ancientVisual!.diagramId}>
+      <HistoryLocatorMap key={`map-${content.ancientVisual!.diagramId}`} id={content.ancientVisual!.diagramId} language={language}/>
+      <HistoryDynastyTree key={`dynasty-${content.ancientVisual!.diagramId}`} id={content.ancientVisual!.diagramId} language={language}/>
+      <HistoryCulturePanel key={`culture-${content.ancientVisual!.diagramId}`} id={content.ancientVisual!.diagramId} language={language}/>
+      {(batchBCMediaCoverage[content.ancientVisual!.diagramId]??[]).map(assetId=><BatchBCMedia key={assetId} assetId={assetId} language={language}/>)}
+      <HistoryEvidenceVisual key={content.ancientVisual!.diagramId} diagram={bc} language={language}/>
+    </div>}
     {d && <figure className={`ha-diagram ha-${d.kind}`} data-ancient-diagram={content.ancientVisual!.diagramId}>
       <div className="ha-diagram-top"><span>{tr(language,"SQUAD ОҚУ СЫЗБАСЫ","УЧЕБНАЯ СХЕМА SQUAD")}</span><span>{d.kind === "map" ? tr(language,"ГЕОГРАФИЯ / ШАМАЛЫ АЙМАҚ","ГЕОГРАФИЯ / ПРИБЛИЗИТЕЛЬНАЯ ОБЛАСТЬ") : tr(language,"ДЕРЕК → ТҮСІНУ","ИСТОЧНИК → ПОНИМАНИЕ")}</span></div>
       {d.kind === "map" && <div className="ha-map-note">{tr(language,"Орналасу қатынастарының схемасы. Шекара мен нақты масштаб көрсетілмеген.","Схема пространственных связей. Границы и точный масштаб не показаны.")}</div>}
@@ -64,6 +80,6 @@ export function AncientHistoryVisual({ content, language, showSources=true }: { 
       {active!==null && <p className="ha-focus" role="status">{d.panels[active].label} — {d.panels[active].detail}</p>}
       <figcaption><details><summary>ⓘ {tr(language,"Сызбаның түрі мен шектеуі","Тип и ограничения схемы")}</summary><p>{tr(language,"SQUAD жасаған оқу диаграммасы. Нақты қазба жоспары, ежелгі адамның фотосы немесе шекарасы дәл тарихи карта емес. Белгішелер шартты; мәтінге қоса дереккөздерді оқы.","Учебная диаграмма SQUAD. Условные значки; не план раскопок, фотография древнего человека или карта точных границ. Смотрите источники текста.")}</p></details></figcaption>
     </figure>}
-    {showSources && !!content.sourceReferences?.length && <details className="ha-sources"><summary>ⓘ {tr(language,"Дереккөздер және дәлел шегі","Источники и границы доказательства")}</summary>{content.sourceReferences.map(id => {const s=historySources[id];return s && <p key={id}><a href={s.url} target="_blank" rel="noreferrer">{s.title} ↗</a><small>{tr(language,"Алынған","Получено")}: {s.retrievedAt} · {tr(language,"Мәтіндік дерек; медианы көшіруге рұқсат емес","Текстовый источник; не разрешение на копирование медиа")}</small></p>;})}</details>}
+    {showSources && !!content.sourceReferences?.length && <details className="ha-sources"><summary>ⓘ {tr(language,"Дереккөздер және дәлел шегі","Источники и границы доказательства")}</summary>{content.sourceReferences.map(id => {const s=historySources[id];return s && <div key={id}><p><a href={s.url} target="_blank" rel="noreferrer">{s.title} ↗</a><small>{tr(language,"Алынған","Получено")}: {s.retrievedAt} · {tr(language,"Мәтіндік дерек; медианы көшіруге рұқсат емес","Текстовый источник; не разрешение на копирование медиа")}</small></p>{batchBCSources[id]?.supportingSources?.map(ref=><p key={ref.url}><a href={ref.url} target="_blank" rel="noreferrer">{ref.title} ↗</a><small>{ref.locator}</small></p>)}</div>;})}</details>}
   </div>;
 }

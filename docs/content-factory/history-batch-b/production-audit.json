@@ -2,28 +2,38 @@
   "skills": 40,
   "units": 355,
   "visualBearingUnits": 155,
+  "realVisualUnits": 139,
+  "maps": 106,
+  "figures": 0,
+  "documents": 8,
+  "artifactPhotos": 17,
+  "museumArtifacts": 0,
+  "inscriptionReplicaPhotos": 6,
+  "sitePhotos": 10,
+  "dynastyTrees": 8,
+  "culturePanels": 21,
+  "transferReviewed": 4,
+  "challengeReviewed": 3,
+  "otherDiagramUnits": 16,
+  "individuallyAuthoredTransfer": 41,
+  "individuallyAuthoredChallenge": 40,
+  "completedFactualAudits": 27,
+  "pendingFactualAudits": 328,
+  "completedSourceSpecificStageReviews": 7,
   "digestsRecorded": 355,
-  "completedFactualAudits": 0,
   "approved": 0,
   "published": 0,
   "approvalReady": false,
   "unresolvedBlockers": [
     {
       "id": "visual-coverage",
-      "description": "Relation/sequence/cause diagrams are useful, but do not fulfill requested geographic maps, figures, artifacts, inscriptions, documents, archaeological views or modern site photographs. A diagram must never be counted as a photograph or artifact.",
+      "description": "Original geographic locators, four source-checked dynasty models and seven licensed local source images now render in student units. Remaining categories are enumerated per skill in visual-coverage.json. Modern locators do not fulfill territory-change requirements; non-museum coin photos and replica inscriptions do not fulfill museum/original-document requirements.",
       "resolutionRequired": "Add substantive source-backed representations for every requested visual requirement, with checked provenance and authenticity. Use licensed local files when a photograph or artifact is required.",
       "gaps": [
         {
           "skillId": "history@2026/skill/first_turkic_khaganate",
           "requirements": [
-            "modern_map",
             "reconstruction"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/western_turkic_formation",
-          "requirements": [
-            "modern_map"
           ]
         },
         {
@@ -33,41 +43,15 @@
           ]
         },
         {
-          "skillId": "history@2026/skill/turgesh_khaganate",
-          "requirements": [
-            "modern_map"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/karluk_khaganate",
-          "requirements": [
-            "modern_map"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/atlah_battle",
-          "requirements": [
-            "modern_map"
-          ]
-        },
-        {
           "skillId": "history@2026/skill/oguz_state",
           "requirements": [
-            "modern_map",
             "dynasty_tree"
           ]
         },
         {
           "skillId": "history@2026/skill/kimak_khaganate",
           "requirements": [
-            "modern_map",
             "dynasty_tree"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/karakhan_formation",
-          "requirements": [
-            "modern_map"
           ]
         },
         {
@@ -77,102 +61,9 @@
           ]
         },
         {
-          "skillId": "history@2026/skill/naiman_polity",
-          "requirements": [
-            "modern_map"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/kereit_polity",
-          "requirements": [
-            "modern_map"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/jalayir_polity",
-          "requirements": [
-            "modern_map"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/kipchak_khanate_b1",
-          "requirements": [
-            "modern_map"
-          ]
-        },
-        {
           "skillId": "history@2026/skill/desht_qipchaq_geography",
           "requirements": [
-            "modern_map",
             "territory_change"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/medieval_nomadic_settled_economy",
-          "requirements": [
-            "culture_panel"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/mongol_conquests",
-          "requirements": [
-            "modern_map"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/otrar_defence",
-          "requirements": [
-            "modern_site_photo",
-            "modern_map"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/mongol_empire_formation",
-          "requirements": [
-            "modern_map",
-            "dynasty_tree"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/golden_horde_formation",
-          "requirements": [
-            "modern_map"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/golden_horde_political_development",
-          "requirements": [
-            "dynasty_tree"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/ak_orda",
-          "requirements": [
-            "modern_map"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/moghulistan",
-          "requirements": [
-            "modern_map"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/timur_campaigns",
-          "requirements": [
-            "modern_map"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/nogai_horde",
-          "requirements": [
-            "modern_map"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/abulkhair_khanate",
-          "requirements": [
-            "modern_map"
           ]
         },
         {
@@ -182,22 +73,8 @@
           ]
         },
         {
-          "skillId": "history@2026/skill/medieval_traveller_accounts",
-          "requirements": [
-            "document",
-            "modern_map"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/late_medieval_economy",
-          "requirements": [
-            "culture_panel"
-          ]
-        },
-        {
           "skillId": "history@2026/skill/late_medieval_trade",
           "requirements": [
-            "modern_map",
             "museum_artifact"
           ]
         },
@@ -205,37 +82,25 @@
           "skillId": "history@2026/skill/turkic_material_culture",
           "requirements": [
             "museum_artifact",
-            "archaeology",
-            "culture_panel"
+            "archaeology"
           ]
         },
         {
           "skillId": "history@2026/skill/turkic_spiritual_culture",
           "requirements": [
             "inscription",
-            "document",
-            "culture_panel"
+            "document"
           ]
         },
         {
           "skillId": "history@2026/skill/medieval_market_trade",
           "requirements": [
-            "museum_artifact",
-            "modern_map"
-          ]
-        },
-        {
-          "skillId": "history@2026/skill/medieval_city_culture",
-          "requirements": [
-            "archaeology",
-            "modern_site_photo",
-            "culture_panel"
+            "museum_artifact"
           ]
         },
         {
           "skillId": "history@2026/skill/silk_road_significance",
           "requirements": [
-            "modern_map",
             "museum_artifact"
           ]
         },
@@ -250,40 +115,32 @@
           "skillId": "history@2026/skill/turkic_thinkers",
           "requirements": [
             "document",
-            "figure",
-            "culture_panel"
+            "figure"
           ]
         },
         {
           "skillId": "history@2026/skill/islam_spread",
           "requirements": [
-            "modern_map",
-            "document",
-            "modern_site_photo"
+            "document"
           ]
         },
         {
           "skillId": "history@2026/skill/culture_13_15_comparison",
           "requirements": [
-            "museum_artifact",
-            "document"
+            "museum_artifact"
           ]
         }
       ]
     },
     {
       "id": "stage-editorial-depth",
-      "description": "Materialized TRANSFER tasks use source-limit templates and CHALLENGE tasks repeat order discrimination. Their correct keys are structurally valid, but they need authored unfamiliar sources/cases and genuinely mixed skill-level challenges. No completed factual/editorial audit is claimed for these stages.",
-      "resolutionRequired": "Rewrite and source-review each transfer/challenge task separately; review distractors, language and conceptual near-duplication without relying on ID/title-sensitive fingerprints."
+      "description": "All 78 TRANSFER and 76 CHALLENGE tasks have individually authored replacements. Only the nine source-specific stage tasks have completed editorial source/key review. Other 145 tasks still need full depth, plausible distractor, natural Kazakh and semantic-duplication review; authored presence alone is not editorial approval.",
+      "resolutionRequired": "Complete the remaining 73 TRANSFER and 72 CHALLENGE editorial reviews, improving shallow source-limit cases and distractors where necessary."
     },
     {
-      "id": "source-specificity",
-      "description": "The pinned 2010 textbook has broad chapter coverage and some disputed chronology. Generic source-method packets do not establish full skill-specific coverage for medieval travellers, XIII–XV comparison and XVIII-century source studies. Jalayir geography was corrected to the actual locator on page 67.",
-      "resolutionRequired": "Pin additional verified curriculum sources with precise claim/page locators; replace generic passages with defensible skill-specific evidence. Do not fill gaps by guessing.",
-      "skills": [
-        "medieval_traveller_accounts",
-        "culture_13_15_comparison"
-      ]
+      "id": "factual-review-completion",
+      "description": "35 named units in four source-specific packs have explicit digest-bound factual reviews. The remaining 638 units have no completed claim-by-claim sign-off. Supplemental sources resolve the previously identified missing anchors, but do not certify the whole batch.",
+      "resolutionRequired": "Review remaining factual claims and answer ambiguity against precise source passages. A changed reviewed revision must be reviewed again."
     }
   ]
 }
