@@ -86,5 +86,14 @@ test('3D paired vectors preserve all coordinates with independent labels, and co
  const html=renderToStaticMarkup(React.createElement(GeometryEngineAdapter,{diagram:collapsed}));
  assert.ok(html.includes('second-vector'));assert.ok(html.includes('a=(1;2;2)'));assert.ok(html.includes('b=(2;1;2)'));
  assert.ok(!html.includes('cosφ =')&&!html.includes('NaN'));
+ assert.ok(html.includes('Проекция: бұрышты сызбадан өлшеме.'));
+ const formerlyCollinear={...d,to:[1,0,1] as const,secondTo:[0,1,1] as const};
+ const rendered=renderToStaticMarkup(React.createElement(GeometryEngineAdapter,{diagram:formerlyCollinear}));
+ const segments=[...rendered.matchAll(/class="mv-edge mv-draw[^"]*" d="M([^,]+),([^ ]+) L([^,]+),([^"]+)"/g)].map(m=>[Number(m[3])-Number(m[1]),Number(m[4])-Number(m[2])]);
+ assert.equal(segments.length,2);
+ assert.ok(Math.abs(segments[0][0]*segments[1][1]-segments[0][1]*segments[1][0])>1);
+ const tiny={...d,to:[1e-10,0,0] as const,secondTo:[0,1e-10,0] as const};
+ assert.deepEqual(geometryErrors(tiny),[]);
+ assert.doesNotThrow(()=>renderToStaticMarkup(React.createElement(GeometryEngineAdapter,{diagram:tiny})));
  for(const bad of [{...d,secondTo:[1,2]},{...d,secondTo:[0,0,0]},{...d,secondTo:[1,Infinity,2]},{...d,secondLabel:undefined},{...d,secondTo:undefined},{...d,onclick:'attack'}])assert.ok(geometryErrors(bad).length);
 });

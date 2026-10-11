@@ -7,6 +7,7 @@ import {BATCH_CATALOG} from '../server/contentFactory/batchCatalog.generated';
 import {geometryErrors,assessmentGeometryErrors} from '../src/features/subjectHub/geometry/model';
 import type {FactoryUnit} from '../server/contentFactory/types';
 import type {BatchManifest} from '../server/contentFactory/batchTypes';
+import {batchReport} from '../server/contentFactory/batches';
 const at='2026-10-11T12:00:00Z';
 const read=(file:string)=>JSON.parse(readFileSync(file,'utf8'));
 const write=(file:string,value:unknown)=>writeFileSync(file,JSON.stringify(value,null,2)+'\n');
@@ -17,6 +18,7 @@ const existing=BATCH_CATALOG.filter(b=>!['math-d','math-e'].includes(b.manifest.
 const d:FactoryUnit[]=read('server/contentFactory/data/math-batch-d-drafts.json'),e:FactoryUnit[]=read('server/contentFactory/data/math-batch-e-drafts.json');
 const all=[...existing,...d,...e],index=buildDuplicateIndex(all);
 const summaries:Record<string,any>={};
+const readiness=[];
 for(const [batch,units,codes,count,visualCount] of [['d',d,['14','15'],30,68],['e',e,['16','17','18'],28,69]] as const) {
  const root=`docs/math-course/batch-${batch}-review`;
  const unitsFile=`server/contentFactory/data/math-batch-${batch}-drafts.json`;
@@ -44,10 +46,14 @@ for(const [batch,units,codes,count,visualCount] of [['d',d,['14','15'],30,68],['
  write(`${root}/editorial-audit.json`,{scope:'Assistant editorial review of every unit. Automated checks do not confer founder approval. No approve/publish operations or production Firestore writes.',...summary,mappingSource:MATH_GEOMETRY_SCOPE_SOURCE,mappingReview:mapping,units:ledger});
  const manifest:BatchManifest={schemaVersion:1,key:`math-${batch}`,subjectId:'math',batchId:batch.toUpperCase(),language:'kk',requiredSkillIds,requiredUnitIds,unitsFile,auditFile:`${root}/editorial-audit.json`,auditMapping:{unitsField:'units',blockersField:'unresolvedIssues',dateField:null}};
  write(`server/contentFactory/batch-manifests/math-${batch}.json`,manifest);
+ const current=batchReport({manifest,audit:read(manifest.auditFile),seeds:units},all,at,index);
+ if(!current.approvalReady || current.changedSinceAudit!==0 || current.needsReview!==units.length)throw Error('Generic readiness mismatch '+batch);
+ readiness.push(current);
  writeFileSync(`${root}/review-packet.md`,['# Mathematics '+batch.toUpperCase()+' — founder review','',`${count} skills / ${units.length} KK units / ${summary.visualUnits} visuals. ALL needs_review. Approval and publication require separate explicit founder operations bound to these digests.`,'','Frozen manifest: `server/contentFactory/batch-manifests/math-'+batch+'.json`','',...units.flatMap(u=>['## '+u.id,`${u.learningAction}/${u.recipeAction}/${u.difficulty} — v${u.version} r${u.revision}`,u.payload.title,u.payload.body,...(u.payload.options?.map(o=>`${o.id}. ${o.text}`)??[]),'Answer: '+(u.payload.correctAnswerIds?.join(',')??'LEARN'),u.payload.feedback??'',u.payload.visual?'Visual: '+JSON.stringify(u.payload.visual):'No diagram required.',`Digest: ${contentDigest(u)}`,''])].join('\n'));
 }
 write('docs/math-course/batches-de-scope-review.json',{source:MATH_GEOMETRY_SCOPE_SOURCE,reviewedSkills:58,officialTopicIds:['14','15','16','17','18'].map(c=>`math@2026/topic/${c}`),officialTaxonomyChanged:false,resolvedTextbookItems:Object.entries(MATH_GEOMETRY_SCOPE).filter(([,v])=>v.textbookResolution).map(([slug,v])=>({skillId:mathSkillId(slug),...v})),scope:MATH_GEOMETRY_SCOPE});
 write('docs/math-course/batches-de-summary.json',{...summaries,approved:0,published:0,productionFirestore:'not_accessed',founderActionRequired:true});
+write('docs/math-course/batches-de-readiness.json',readiness);
 // Aggregate reports may change; historical A/B/C payloads, manifests and audits do not.
 const prior=read('src/curriculum/mathProductionStatus.json');
 write('src/curriculum/mathProductionStatus.json',{...prior,batch:"A-E",asOf:at,skills:145,independentArithmeticAudit:"passed; 1160 assessments",generated:1450,validated:1450,editoriallyAudited:1450,approved:0,published:0,remainingSkills:0,remainingUnits:0,batches:{...prior.batches,...summaries},stage:'all_batches_private_needs_review'});

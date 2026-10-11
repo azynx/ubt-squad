@@ -4,7 +4,7 @@
   "errors": [],
   "factoryFileSha256": {
     "d": "bd31af563326329c525ec5b2c60843b49482c118f32de66781ddbf5b3d19f851",
-    "e": "e420b638b59397bc44c9e54e24cadb5f45ddaea006207f9f6a715ffbbcc6a1c9"
+    "e": "764a32279799231439c37117b0cf9e7167203a22e06d1794ce203624e9e5a504"
   },
   "checks": [
     {
@@ -632,36 +632,6 @@
       "preAnswerGivensOnly": true
     },
     {
-      "id": "cf_math_e_pyramid_surface_01_v1",
-      "type": "solid",
-      "schemaIndependentGeometry": "pass",
-      "preAnswerGivensOnly": false
-    },
-    {
-      "id": "cf_math_e_pyramid_surface_02_v1",
-      "type": "solid",
-      "schemaIndependentGeometry": "pass",
-      "preAnswerGivensOnly": false
-    },
-    {
-      "id": "cf_math_e_pyramid_surface_10_v1",
-      "type": "solid",
-      "schemaIndependentGeometry": "pass",
-      "preAnswerGivensOnly": true
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_01_v1",
-      "type": "solid",
-      "schemaIndependentGeometry": "pass",
-      "preAnswerGivensOnly": false
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_02_v1",
-      "type": "solid",
-      "schemaIndependentGeometry": "pass",
-      "preAnswerGivensOnly": false
-    },
-    {
       "id": "cf_math_e_cylinder_surface_volume_01_v1",
       "type": "solid",
       "schemaIndependentGeometry": "pass",
@@ -826,6 +796,36 @@
     {
       "id": "cf_math_e_space_transformations_02_v1",
       "type": "vector3d",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_02_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_10_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_02_v1",
+      "type": "solid",
       "schemaIndependentGeometry": "pass",
       "preAnswerGivensOnly": false
     }

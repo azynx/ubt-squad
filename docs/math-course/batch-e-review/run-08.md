@@ -110,11 +110,11 @@ Warnings: Automatic validation does not establish educational quality or languag
 
 ## cf_math_e_pyramid_surface_06_v1
 
-transfer / transfer / medium · version 1 / revision 2
+transfer / transfer / medium · version 1 / revision 3
 
 Шатырға жабын
 
-Шаршы пирамида шатыр табаны 12×12, апофемасы 10. Табанды жаппайтын жабын ауданы қандай?
+Дұрыс шаршы пирамида пішінді шатыр табаны 12×12, апофемасы 10. Табанды жаппайтын жабын ауданы қандай?
 
 d. 144
 a. 240
@@ -129,7 +129,7 @@ Answer: a
 
 Visual: null
 
-Digest: d5d839cb561f6a30430554a2efdf10576f853f52464174c5d299fada889bb1ad
+Digest: 25999059c58e3cfec7ed966c63842caa50c57bbd159f154d2c614cc8e26f8433
 
 Warnings: Automatic validation does not establish educational quality or language quality
 

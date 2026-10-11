@@ -11942,1788 +11942,6 @@
     "specId": "math@2026",
     "officialTopicId": "math@2026/topic/17",
     "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_surface",
-    "learningAction": "learn",
-    "recipeAction": "concept",
-    "proofType": "understand",
-    "difficulty": "easy",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "explanation",
-    "id": "cf_math_e_pyramid_surface_01_v1",
-    "logicalId": "cf_math_e_pyramid_surface_01",
-    "version": 1,
-    "revision": 2,
-    "payload": {
-      "title": "Апофема бүйір ауданға керек",
-      "body": "Дұрыс пирамида бүйір беті Pтаб·l/2, мұнда l бүйір жақ биіктігі — апофема. Толық бетке Sтаб қосылады. Дене биіктігі h және l жалпы әртүрлі.",
-      "visual": {
-        "kind": "geometry",
-        "diagram": {
-          "version": 1,
-          "title": "Геометриялық модель",
-          "description": "Шаршы табан және орталық вертикаль h; бүйір апофема басқа кесінді. Аксонометриялық сызба: ұзындық пен бұрышты суреттен өлшеме.",
-          "type": "solid",
-          "kind": "pyramid",
-          "dimensions": [
-            6,
-            6,
-            4
-          ],
-          "height": true
-        }
-      }
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_surface_1",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references"
-      ],
-      "fingerprint": "0bc4cf494ee2d49b8e57c47c92242519e4e49585f8ee3e9d621bca123cbc4c00",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "7bc599f2eb7faacf4a4900f67a69fe5d725c846ea23c9806a2c423ceb1779560",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      }
-    ],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_surface",
-    "learningAction": "learn",
-    "recipeAction": "worked_example",
-    "proofType": "understand",
-    "difficulty": "medium",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "example",
-    "id": "cf_math_e_pyramid_surface_02_v1",
-    "logicalId": "cf_math_e_pyramid_surface_02",
-    "version": 1,
-    "revision": 2,
-    "payload": {
-      "title": "Апофеманы табу",
-      "body": "Шаршы табан қабырғасы 6, дене биіктігі 4. Апофема √(4²+3²)=5. Бүйір беті 24·5/2=60, толық беті 96.",
-      "visual": {
-        "kind": "geometry",
-        "diagram": {
-          "version": 1,
-          "title": "Геометриялық модель",
-          "description": "Табан 6×6, h=4; бүйір жақ биіктігі l=5. Аксонометриялық сызба: ұзындық пен бұрышты суреттен өлшеме.",
-          "type": "solid",
-          "kind": "pyramid",
-          "dimensions": [
-            6,
-            6,
-            4
-          ],
-          "height": true
-        }
-      }
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_surface_2",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references"
-      ],
-      "fingerprint": "1fe03f5d99c1c39d4a1161d80c4019addcb92d08d6be85f26da4d27ff5611b31",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "9041bc7e69c47e8290ff01ef0d5eef60953bc7290aac52975869ded09cc31f56",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      }
-    ],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_surface",
-    "learningAction": "apply",
-    "recipeAction": "solve",
-    "proofType": "apply",
-    "difficulty": "easy",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "single_select",
-    "id": "cf_math_e_pyramid_surface_03_v1",
-    "logicalId": "cf_math_e_pyramid_surface_03",
-    "version": 1,
-    "revision": 2,
-    "payload": {
-      "title": "Бүйір бет",
-      "body": "Дұрыс шаршы пирамида табан қабырғасы 8, апофемасы 5. Бүйір бет ауданы қандай?",
-      "prompt": "Дұрыс шаршы пирамида табан қабырғасы 8, апофемасы 5. Бүйір бет ауданы қандай?",
-      "options": [
-        {
-          "id": "a",
-          "text": "80"
-        },
-        {
-          "id": "b",
-          "text": "160"
-        },
-        {
-          "id": "c",
-          "text": "64"
-        },
-        {
-          "id": "d",
-          "text": "40"
-        }
-      ],
-      "correctAnswerIds": [
-        "a"
-      ],
-      "feedback": "Төрт үшбұрыштың әр ауданы 8·5/2.\n\nТексеру өрнегі: 4*8*5/2",
-      "evidenceReference": "4*8*5/2"
-    },
-    "answerModel": {
-      "kind": "numeric",
-      "expression": "4*8*5/2"
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_surface_3",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references",
-        "Numeric answer independently evaluated"
-      ],
-      "fingerprint": "ac2bce319a7644f59d4d9d5c496c4446dcfdff94f514c465e4768325a46e82d7",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "b2ccf68b0443cd1f77f8505fbe761910e591855499bde99f7b223a5b3e64fe94",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      }
-    ],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_surface",
-    "learningAction": "apply",
-    "recipeAction": "error_diagnosis",
-    "proofType": "apply",
-    "difficulty": "medium",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "single_select",
-    "id": "cf_math_e_pyramid_surface_04_v1",
-    "logicalId": "cf_math_e_pyramid_surface_04",
-    "version": 1,
-    "revision": 2,
-    "payload": {
-      "title": "Биіктікті апофема деу",
-      "body": "Дұрыс шаршы пирамида табан қабырғасы 6, дене биіктігі 4. Оқушы апофеманы 4 деді. Дұрыс апофема қандай?",
-      "prompt": "Дұрыс шаршы пирамида табан қабырғасы 6, дене биіктігі 4. Оқушы апофеманы 4 деді. Дұрыс апофема қандай?",
-      "options": [
-        {
-          "id": "b",
-          "text": "4"
-        },
-        {
-          "id": "c",
-          "text": "7"
-        },
-        {
-          "id": "d",
-          "text": "3"
-        },
-        {
-          "id": "a",
-          "text": "5"
-        }
-      ],
-      "correctAnswerIds": [
-        "a"
-      ],
-      "feedback": "Жарты табан 3, дене биіктігі 4 — тік қиманың катеттері.\n\nТексеру өрнегі: sqrt(4^2+(6/2)^2)",
-      "evidenceReference": "sqrt(4^2+(6/2)^2)"
-    },
-    "answerModel": {
-      "kind": "numeric",
-      "expression": "sqrt(4^2+(6/2)^2)"
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_surface_4",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references",
-        "Numeric answer independently evaluated"
-      ],
-      "fingerprint": "847492f5d20518ebcd767683bca0cc1bf4eb94fcd37019cb665ec592fd957cde",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "929fcb1046452ef410d82648073f89364469a2f888c74d18647037e342744b4f",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      }
-    ],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_surface",
-    "learningAction": "apply",
-    "recipeAction": "variation",
-    "proofType": "apply",
-    "difficulty": "medium",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "single_select",
-    "id": "cf_math_e_pyramid_surface_05_v1",
-    "logicalId": "cf_math_e_pyramid_surface_05",
-    "version": 1,
-    "revision": 3,
-    "payload": {
-      "title": "Толық бет вариациясы",
-      "body": "Дұрыс шаршы пирамиданың табан қабырғасы 10, апофемасы 13. Толық бет ауданы қандай?",
-      "prompt": "Дұрыс шаршы пирамиданың табан қабырғасы 10, апофемасы 13. Толық бет ауданы қандай?",
-      "options": [
-        {
-          "id": "c",
-          "text": "620"
-        },
-        {
-          "id": "d",
-          "text": "100"
-        },
-        {
-          "id": "a",
-          "text": "360"
-        },
-        {
-          "id": "b",
-          "text": "260"
-        }
-      ],
-      "correctAnswerIds": [
-        "a"
-      ],
-      "feedback": "Бүйір 260 және табан 100.\n\nТексеру өрнегі: 10^2+4*10*13/2",
-      "evidenceReference": "10^2+4*10*13/2"
-    },
-    "answerModel": {
-      "kind": "numeric",
-      "expression": "10^2+4*10*13/2"
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_surface_5",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references",
-        "Numeric answer independently evaluated"
-      ],
-      "fingerprint": "fa114561bafafa15d979714087ab4eefe81151d2a6202bf30c0903a6abd0338a",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "7681731ede0aa671623741d13fa15cedfd9ca92c7c25ad2aacf0091870e77198",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      },
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "6613f64e5bbf3919396be21b7183a56a84a926d1015b63eb7989f8c7b2ed6aff",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      }
-    ],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_surface",
-    "learningAction": "transfer",
-    "recipeAction": "transfer",
-    "proofType": "transfer",
-    "difficulty": "medium",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "single_select",
-    "id": "cf_math_e_pyramid_surface_06_v1",
-    "logicalId": "cf_math_e_pyramid_surface_06",
-    "version": 1,
-    "revision": 2,
-    "payload": {
-      "title": "Шатырға жабын",
-      "body": "Шаршы пирамида шатыр табаны 12×12, апофемасы 10. Табанды жаппайтын жабын ауданы қандай?",
-      "prompt": "Шаршы пирамида шатыр табаны 12×12, апофемасы 10. Табанды жаппайтын жабын ауданы қандай?",
-      "options": [
-        {
-          "id": "d",
-          "text": "144"
-        },
-        {
-          "id": "a",
-          "text": "240"
-        },
-        {
-          "id": "b",
-          "text": "384"
-        },
-        {
-          "id": "c",
-          "text": "480"
-        }
-      ],
-      "correctAnswerIds": [
-        "a"
-      ],
-      "feedback": "Шатырға тек бүйір үшбұрыштар қажет.\n\nТексеру өрнегі: 4*12*10/2",
-      "evidenceReference": "4*12*10/2"
-    },
-    "answerModel": {
-      "kind": "numeric",
-      "expression": "4*12*10/2"
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_surface_6",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references",
-        "Numeric answer independently evaluated"
-      ],
-      "fingerprint": "7e305e977fe398684ade2aa774de616734955cbfce38149456a7c84f050cc11a",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "d385fa373da5e7837ec1aed4e2d06b6b0a8408c564d8e61894959de41341c279",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      }
-    ],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_surface",
-    "learningAction": "transfer",
-    "recipeAction": "transfer",
-    "proofType": "transfer",
-    "difficulty": "hard",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "single_select",
-    "id": "cf_math_e_pyramid_surface_07_v1",
-    "logicalId": "cf_math_e_pyramid_surface_07",
-    "version": 1,
-    "revision": 2,
-    "payload": {
-      "title": "Жабыннан апофемаға",
-      "body": "Дұрыс шаршы пирамида бүйір беті 120, табан қабырғасы 6. Апофема қандай?",
-      "prompt": "Дұрыс шаршы пирамида бүйір беті 120, табан қабырғасы 6. Апофема қандай?",
-      "options": [
-        {
-          "id": "a",
-          "text": "10"
-        },
-        {
-          "id": "b",
-          "text": "5"
-        },
-        {
-          "id": "c",
-          "text": "20"
-        },
-        {
-          "id": "d",
-          "text": "24"
-        }
-      ],
-      "correctAnswerIds": [
-        "a"
-      ],
-      "feedback": "l=2Sбүйір/Pтаб.\n\nТексеру өрнегі: 2*120/(4*6)",
-      "evidenceReference": "2*120/(4*6)"
-    },
-    "answerModel": {
-      "kind": "numeric",
-      "expression": "2*120/(4*6)"
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_surface_7",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references",
-        "Numeric answer independently evaluated"
-      ],
-      "fingerprint": "cd2d826ed3f57efa9b66e95597d29c5cceca2a64376e8ebac05ad1815bb39098",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "e29097b7936f1382e621472c602ac36e8a8dbf28043688c4b4d8d09e59e6f4b1",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      }
-    ],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_surface",
-    "learningAction": "recall",
-    "recipeAction": "recall",
-    "proofType": "recall",
-    "difficulty": "easy",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "single_select",
-    "id": "cf_math_e_pyramid_surface_08_v1",
-    "logicalId": "cf_math_e_pyramid_surface_08",
-    "version": 1,
-    "revision": 2,
-    "payload": {
-      "title": "Бүйір үшбұрыш ауданы",
-      "body": "Пирамиданың бір бүйір үшбұрышы табаны 8, оған биіктігі 7. Ауданы қандай?",
-      "prompt": "Пирамиданың бір бүйір үшбұрышы табаны 8, оған биіктігі 7. Ауданы қандай?",
-      "options": [
-        {
-          "id": "b",
-          "text": "56"
-        },
-        {
-          "id": "c",
-          "text": "15"
-        },
-        {
-          "id": "d",
-          "text": "14"
-        },
-        {
-          "id": "a",
-          "text": "28"
-        }
-      ],
-      "correctAnswerIds": [
-        "a"
-      ],
-      "feedback": "Үшбұрыш S=al/2.\n\nТексеру өрнегі: 8*7/2",
-      "evidenceReference": "8*7/2"
-    },
-    "answerModel": {
-      "kind": "numeric",
-      "expression": "8*7/2"
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_surface_8",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references",
-        "Numeric answer independently evaluated"
-      ],
-      "fingerprint": "975f41d1c262861a4ee4129f2e130ffa596610898515f5958ca80668849cae17",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "2af476a86e630cb53f974a3b239945c49dc15598da142f621509c07172ddf58c",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      }
-    ],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_surface",
-    "learningAction": "recall",
-    "recipeAction": "recall",
-    "proofType": "recall",
-    "difficulty": "medium",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "single_select",
-    "id": "cf_math_e_pyramid_surface_09_v1",
-    "logicalId": "cf_math_e_pyramid_surface_09",
-    "version": 1,
-    "revision": 2,
-    "payload": {
-      "title": "Толық бетке қосылатын бөлік",
-      "body": "Бүйір беті 90, табан ауданы 36 пирамида толық беті қандай?",
-      "prompt": "Бүйір беті 90, табан ауданы 36 пирамида толық беті қандай?",
-      "options": [
-        {
-          "id": "c",
-          "text": "54"
-        },
-        {
-          "id": "d",
-          "text": "162"
-        },
-        {
-          "id": "a",
-          "text": "126"
-        },
-        {
-          "id": "b",
-          "text": "90"
-        }
-      ],
-      "correctAnswerIds": [
-        "a"
-      ],
-      "feedback": "Бір табан ғана қосылады.\n\nТексеру өрнегі: 90+36",
-      "evidenceReference": "90+36"
-    },
-    "answerModel": {
-      "kind": "numeric",
-      "expression": "90+36"
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_surface_9",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references",
-        "Numeric answer independently evaluated"
-      ],
-      "fingerprint": "33b7a07df113f0e9480055312953c92d89c9c24a52f3d82ef7b0d8db74c6c70b",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "7a78fe99fbd2057390ec44437ceba115e7a00037a8f7a140f4b5c03dacc3b7da",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      }
-    ],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_surface",
-    "learningAction": "challenge",
-    "recipeAction": "exam_mix",
-    "proofType": "challenge",
-    "difficulty": "hard",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "single_select",
-    "id": "cf_math_e_pyramid_surface_10_v1",
-    "logicalId": "cf_math_e_pyramid_surface_10",
-    "version": 1,
-    "revision": 3,
-    "payload": {
-      "title": "Дене биіктігінен толық бетке",
-      "body": "Дұрыс шаршы пирамида a=10, h=12. Толық бет қандай?",
-      "prompt": "Дұрыс шаршы пирамида a=10, h=12. Толық бет қандай?",
-      "options": [
-        {
-          "id": "d",
-          "text": "620"
-        },
-        {
-          "id": "a",
-          "text": "360"
-        },
-        {
-          "id": "b",
-          "text": "340"
-        },
-        {
-          "id": "c",
-          "text": "260"
-        }
-      ],
-      "correctAnswerIds": [
-        "a"
-      ],
-      "feedback": "l=13; бүйір 260, табан 100; толық 360.\n\nТексеру өрнегі: 10^2+4*10*sqrt(12^2+5^2)/2",
-      "evidenceReference": "10^2+4*10*sqrt(12^2+5^2)/2",
-      "visual": {
-        "kind": "geometry",
-        "diagram": {
-          "version": 1,
-          "title": "Геометриялық модель",
-          "description": "Дұрыс шаршы пирамида: a=10, h=12. Бүйір жақ биіктігін дене биіктігімен шатастырма. Аксонометриялық сызба: ұзындық пен бұрышты суреттен өлшеме.",
-          "type": "solid",
-          "kind": "pyramid",
-          "dimensions": [
-            10,
-            10,
-            12
-          ],
-          "height": true
-        }
-      }
-    },
-    "answerModel": {
-      "kind": "numeric",
-      "expression": "10^2+4*10*sqrt(12^2+5^2)/2"
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_surface_10",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references",
-        "Numeric answer independently evaluated"
-      ],
-      "fingerprint": "2321ce4569058b52202091894d642ba9ac8aeb0a9719fff722b16fcc66414666",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "594c3e433fa1de96f3b7e096327b83bad7f4a5ce33ede2c0a8a48dad0c03fa99",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      },
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "e2be7bae18bcb7f89e85610fa693c2f8528166807787107a9db696f256721a0c",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      }
-    ],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_volume",
-    "learningAction": "learn",
-    "recipeAction": "concept",
-    "proofType": "understand",
-    "difficulty": "easy",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "explanation",
-    "id": "cf_math_e_pyramid_volume_01_v1",
-    "logicalId": "cf_math_e_pyramid_volume_01",
-    "version": 1,
-    "revision": 2,
-    "payload": {
-      "title": "Призмадан үш есе аз",
-      "body": "Пирамида көлемі Sтаб·h/3. h төбеден табан жазықтығына перпендикуляр. Бірдей табан мен биіктігі бар призма көлемі одан үш есе үлкен.",
-      "visual": {
-        "kind": "geometry",
-        "diagram": {
-          "version": 1,
-          "title": "Геометриялық модель",
-          "description": "Шаршы табан a=6, вертикаль биіктік h=4. Аксонометриялық сызба: ұзындық пен бұрышты суреттен өлшеме.",
-          "type": "solid",
-          "kind": "pyramid",
-          "dimensions": [
-            6,
-            6,
-            4
-          ],
-          "height": true
-        }
-      }
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_volume_1",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references"
-      ],
-      "fingerprint": "7d1b3ad06be28c250c917228738c87bdaed5b4882712d980764f65b461dcea8a",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "826afc37024efeed76460e320102465eb7e866f92e60e8d161bac211f8477012",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      }
-    ],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_volume",
-    "learningAction": "learn",
-    "recipeAction": "worked_example",
-    "proofType": "understand",
-    "difficulty": "medium",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "example",
-    "id": "cf_math_e_pyramid_volume_02_v1",
-    "logicalId": "cf_math_e_pyramid_volume_02",
-    "version": 1,
-    "revision": 2,
-    "payload": {
-      "title": "Көлем мен бетті бөл",
-      "body": "a=6, h=4 пирамидада Sтаб=36, V=36·4/3=48. Апофема 5 болса да көлем формуласында ол қолданылмайды.",
-      "visual": {
-        "kind": "geometry",
-        "diagram": {
-          "version": 1,
-          "title": "Геометриялық модель",
-          "description": "Берілген 6×6 табан және перпендикуляр h=4; V=48. Аксонометриялық сызба: ұзындық пен бұрышты суреттен өлшеме.",
-          "type": "solid",
-          "kind": "pyramid",
-          "dimensions": [
-            6,
-            6,
-            4
-          ],
-          "height": true
-        }
-      }
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_volume_2",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references"
-      ],
-      "fingerprint": "c9594b7762df77ca3886648c584c1bac3e55faaa6ae9ccc522057f005960ad41",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "f53bf8e171f5bc4428e6fc81dc168174f445581cd8ad0344ca25c561d4155f2d",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      }
-    ],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_volume",
-    "learningAction": "apply",
-    "recipeAction": "solve",
-    "proofType": "apply",
-    "difficulty": "easy",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "single_select",
-    "id": "cf_math_e_pyramid_volume_03_v1",
-    "logicalId": "cf_math_e_pyramid_volume_03",
-    "version": 1,
-    "revision": 2,
-    "payload": {
-      "title": "Көлемді табу",
-      "body": "Пирамида табан ауданы 30, биіктігі 9. Көлем қандай?",
-      "prompt": "Пирамида табан ауданы 30, биіктігі 9. Көлем қандай?",
-      "options": [
-        {
-          "id": "b",
-          "text": "270"
-        },
-        {
-          "id": "c",
-          "text": "30"
-        },
-        {
-          "id": "d",
-          "text": "39"
-        },
-        {
-          "id": "a",
-          "text": "90"
-        }
-      ],
-      "correctAnswerIds": [
-        "a"
-      ],
-      "feedback": "V=Sh/3.\n\nТексеру өрнегі: 30*9/3",
-      "evidenceReference": "30*9/3"
-    },
-    "answerModel": {
-      "kind": "numeric",
-      "expression": "30*9/3"
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_volume_3",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references",
-        "Numeric answer independently evaluated"
-      ],
-      "fingerprint": "967d2ba32a947e0a570f8af28906b457163b68ee901e727fe45c8f345b3b32bf",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "62c7906a17d7cad603d5033d766ec5b5dfb9352f2e0a614f82fb323a374d53e6",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      }
-    ],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_volume",
-    "learningAction": "apply",
-    "recipeAction": "error_diagnosis",
-    "proofType": "apply",
-    "difficulty": "medium",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "single_select",
-    "id": "cf_math_e_pyramid_volume_04_v1",
-    "logicalId": "cf_math_e_pyramid_volume_04",
-    "version": 1,
-    "revision": 2,
-    "payload": {
-      "title": "Үшке бөлуді қайтар",
-      "body": "Шаршы табан қабырғасы 4, биіктік 6. Оқушы V=96 деді. Дұрыс көлем қандай?",
-      "prompt": "Шаршы табан қабырғасы 4, биіктік 6. Оқушы V=96 деді. Дұрыс көлем қандай?",
-      "options": [
-        {
-          "id": "c",
-          "text": "16"
-        },
-        {
-          "id": "d",
-          "text": "24"
-        },
-        {
-          "id": "a",
-          "text": "32"
-        },
-        {
-          "id": "b",
-          "text": "96"
-        }
-      ],
-      "correctAnswerIds": [
-        "a"
-      ],
-      "feedback": "96 — сәйкес призма көлемі; пирамида 32.\n\nТексеру өрнегі: 4^2*6/3",
-      "evidenceReference": "4^2*6/3"
-    },
-    "answerModel": {
-      "kind": "numeric",
-      "expression": "4^2*6/3"
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_volume_4",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references",
-        "Numeric answer independently evaluated"
-      ],
-      "fingerprint": "5760bab47a641e928807ee61fd61a9eb5d559e1fe3381e6d506b0edc3d02c4bf",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "5cb883ceb5ce3454fed98a066e6682fda994a0d692ed22b77bb0c987c0c00bd9",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      }
-    ],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_volume",
-    "learningAction": "apply",
-    "recipeAction": "variation",
-    "proofType": "apply",
-    "difficulty": "medium",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "single_select",
-    "id": "cf_math_e_pyramid_volume_05_v1",
-    "logicalId": "cf_math_e_pyramid_volume_05",
-    "version": 1,
-    "revision": 2,
-    "payload": {
-      "title": "Үшбұрышты табан",
-      "body": "Табандағы тік үшбұрыш катеттері 5 және 12, пирамида биіктігі 7. Көлем қандай?",
-      "prompt": "Табандағы тік үшбұрыш катеттері 5 және 12, пирамида биіктігі 7. Көлем қандай?",
-      "options": [
-        {
-          "id": "d",
-          "text": "30"
-        },
-        {
-          "id": "a",
-          "text": "70"
-        },
-        {
-          "id": "b",
-          "text": "210"
-        },
-        {
-          "id": "c",
-          "text": "140"
-        }
-      ],
-      "correctAnswerIds": [
-        "a"
-      ],
-      "feedback": "Табан ауданы 30, V=30·7/3.\n\nТексеру өрнегі: 5*12/2*7/3",
-      "evidenceReference": "5*12/2*7/3"
-    },
-    "answerModel": {
-      "kind": "numeric",
-      "expression": "5*12/2*7/3"
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_volume_5",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references",
-        "Numeric answer independently evaluated"
-      ],
-      "fingerprint": "cd6e4e5b59bdf3b20dc7f569a3be044210926ccbcd01af0d553a4b397bb451ef",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "53c263a906f6a9b10b753e8afed3fb4fa73cf81802cdc3788ade3ace0bef0016",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      }
-    ],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_volume",
-    "learningAction": "transfer",
-    "recipeAction": "transfer",
-    "proofType": "transfer",
-    "difficulty": "medium",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "single_select",
-    "id": "cf_math_e_pyramid_volume_06_v1",
-    "logicalId": "cf_math_e_pyramid_volume_06",
-    "version": 1,
-    "revision": 2,
-    "payload": {
-      "title": "Үйінді көлемі",
-      "body": "Пирамида пішінді үйіндінің табаны 9×9 м, биіктігі 4 м. Көлемі қандай?",
-      "prompt": "Пирамида пішінді үйіндінің табаны 9×9 м, биіктігі 4 м. Көлемі қандай?",
-      "options": [
-        {
-          "id": "a",
-          "text": "108"
-        },
-        {
-          "id": "b",
-          "text": "324"
-        },
-        {
-          "id": "c",
-          "text": "36"
-        },
-        {
-          "id": "d",
-          "text": "81"
-        }
-      ],
-      "correctAnswerIds": [
-        "a"
-      ],
-      "feedback": "Табан 81 м²; V=108 м³.\n\nТексеру өрнегі: 9^2*4/3",
-      "evidenceReference": "9^2*4/3"
-    },
-    "answerModel": {
-      "kind": "numeric",
-      "expression": "9^2*4/3"
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_volume_6",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references",
-        "Numeric answer independently evaluated"
-      ],
-      "fingerprint": "af3c0770906cd1ac8f3c1cc4123113c93e59a9ebb9649200832f3ffc3e322374",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "fc2960fb5975be7152f37a08f92cab53ad211c30ae5602fc0431544a1d2fe149",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      }
-    ],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_volume",
-    "learningAction": "transfer",
-    "recipeAction": "transfer",
-    "proofType": "transfer",
-    "difficulty": "hard",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "single_select",
-    "id": "cf_math_e_pyramid_volume_07_v1",
-    "logicalId": "cf_math_e_pyramid_volume_07",
-    "version": 1,
-    "revision": 2,
-    "payload": {
-      "title": "Көлемнен биіктік",
-      "body": "Пирамида көлемі 120, табан ауданы 45. Биіктік қандай?",
-      "prompt": "Пирамида көлемі 120, табан ауданы 45. Биіктік қандай?",
-      "options": [
-        {
-          "id": "b",
-          "text": "8/3"
-        },
-        {
-          "id": "c",
-          "text": "24"
-        },
-        {
-          "id": "d",
-          "text": "360"
-        },
-        {
-          "id": "a",
-          "text": "8"
-        }
-      ],
-      "correctAnswerIds": [
-        "a"
-      ],
-      "feedback": "h=3V/Sтаб.\n\nТексеру өрнегі: 3*120/45",
-      "evidenceReference": "3*120/45"
-    },
-    "answerModel": {
-      "kind": "numeric",
-      "expression": "3*120/45"
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_volume_7",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references",
-        "Numeric answer independently evaluated"
-      ],
-      "fingerprint": "a16296aadaca7c5908a8072fe75923814af356e4e807efad4c4d1f4a25c706f4",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "114a13ec852a94b957ab870c69ed4d55d2df24a06dafacbd2cf67092c9f6e543",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      }
-    ],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_volume",
-    "learningAction": "recall",
-    "recipeAction": "recall",
-    "proofType": "recall",
-    "difficulty": "easy",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "single_select",
-    "id": "cf_math_e_pyramid_volume_08_v1",
-    "logicalId": "cf_math_e_pyramid_volume_08",
-    "version": 1,
-    "revision": 1,
-    "payload": {
-      "title": "Көлемдер қатынасы",
-      "body": "Бірдей табан және биіктікті пирамида көлемі призма көлемінің қандай үлесі?",
-      "prompt": "Бірдей табан және биіктікті пирамида көлемі призма көлемінің қандай үлесі?",
-      "options": [
-        {
-          "id": "c",
-          "text": "3"
-        },
-        {
-          "id": "d",
-          "text": "1"
-        },
-        {
-          "id": "a",
-          "text": "1/3"
-        },
-        {
-          "id": "b",
-          "text": "0.5"
-        }
-      ],
-      "correctAnswerIds": [
-        "a"
-      ],
-      "feedback": "Формуладағы коэффициент 1/3.\n\nТексеру өрнегі: 1/3",
-      "evidenceReference": "1/3"
-    },
-    "answerModel": {
-      "kind": "numeric",
-      "expression": "1/3"
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_volume_8",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references",
-        "Numeric answer independently evaluated"
-      ],
-      "fingerprint": "a34e8ae42e8313a66e96ab90d93c699ec0e77bf4008dc19a56c498e85a029f56",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_volume",
-    "learningAction": "recall",
-    "recipeAction": "recall",
-    "proofType": "recall",
-    "difficulty": "medium",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "single_select",
-    "id": "cf_math_e_pyramid_volume_09_v1",
-    "logicalId": "cf_math_e_pyramid_volume_09",
-    "version": 1,
-    "revision": 1,
-    "payload": {
-      "title": "Өлшем масштабы",
-      "body": "Пирамиданың барлық ұзындығы екі есе кеміді. Көлем коэффициенті қандай?",
-      "prompt": "Пирамиданың барлық ұзындығы екі есе кеміді. Көлем коэффициенті қандай?",
-      "options": [
-        {
-          "id": "d",
-          "text": "8"
-        },
-        {
-          "id": "a",
-          "text": "0.125"
-        },
-        {
-          "id": "b",
-          "text": "0.25"
-        },
-        {
-          "id": "c",
-          "text": "0.5"
-        }
-      ],
-      "correctAnswerIds": [
-        "a"
-      ],
-      "feedback": "Көлем k³.\n\nТексеру өрнегі: (1/2)^3",
-      "evidenceReference": "(1/2)^3"
-    },
-    "answerModel": {
-      "kind": "numeric",
-      "expression": "(1/2)^3"
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_volume_9",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references",
-        "Numeric answer independently evaluated"
-      ],
-      "fingerprint": "57233d9c385197871843ad934de2161825171a4609bab6a6843f1c1fd2550675",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
-    "skillId": "math@2026/skill/pyramid_volume",
-    "learningAction": "challenge",
-    "recipeAction": "exam_mix",
-    "proofType": "challenge",
-    "difficulty": "hard",
-    "language": "kk",
-    "questionFormat": "single_choice",
-    "contentType": "single_select",
-    "id": "cf_math_e_pyramid_volume_10_v1",
-    "logicalId": "cf_math_e_pyramid_volume_10",
-    "version": 1,
-    "revision": 2,
-    "payload": {
-      "title": "Параллель қимамен қиып алу",
-      "body": "Пирамида V=216. Төбеден биіктіктің жартысында табанға параллель қима кесіп, кішкентай үстіңгі пирамиданы алды. Төменгі қалдық көлемі қандай?",
-      "prompt": "Пирамида V=216. Төбеден биіктіктің жартысында табанға параллель қима кесіп, кішкентай үстіңгі пирамиданы алды. Төменгі қалдық көлемі қандай?",
-      "options": [
-        {
-          "id": "a",
-          "text": "189"
-        },
-        {
-          "id": "b",
-          "text": "108"
-        },
-        {
-          "id": "c",
-          "text": "27"
-        },
-        {
-          "id": "d",
-          "text": "162"
-        }
-      ],
-      "correctAnswerIds": [
-        "a"
-      ],
-      "feedback": "Үстіңгі ұқсас пирамида көлемі 216/8=27; қалдық 189.\n\nТексеру өрнегі: 216*(1-(1/2)^3)",
-      "evidenceReference": "216*(1-(1/2)^3)"
-    },
-    "answerModel": {
-      "kind": "numeric",
-      "expression": "216*(1-(1/2)^3)"
-    },
-    "sourceType": "ai_generated",
-    "status": "needs_review",
-    "createdAt": "2026-10-11T00:00:00.000Z",
-    "updatedAt": "2026-10-11T00:00:00.000Z",
-    "generationMetadata": {
-      "generator": "codex-controlled-math-production-v1",
-      "requestId": "math_e_run_8_pyramid_volume_10",
-      "generatedAt": "2026-10-11T00:00:00.000Z"
-    },
-    "validationResults": {
-      "checkedAt": "2026-10-11T00:00:00.000Z",
-      "errors": [],
-      "warnings": [
-        "Automatic validation does not establish educational quality or language quality"
-      ],
-      "checks": [
-        "Reviewed current curriculum and recipe references",
-        "Numeric answer independently evaluated"
-      ],
-      "fingerprint": "6d54cb52b2d0bd7036f700627f47481985a31ac3aa3294c722faf7d3b877282b",
-      "duplicateIds": [],
-      "nearDuplicateIds": []
-    },
-    "reviewMetadata": [
-      {
-        "operation": "edit",
-        "actorId": "codex-math-production",
-        "actorKind": "agent_editor",
-        "at": "2026-10-11T00:00:00.000Z",
-        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
-        "contentDigest": "7ebed8171540353f4f8cc61d2e50781ef54594ff21d890b3b75a1b07b0b76f35",
-        "acknowledgedWarnings": [
-          "Automatic validation does not establish educational quality or language quality"
-        ]
-      }
-    ],
-    "provenance": {
-      "origin": "Original SQUAD draft",
-      "sourceReferences": [],
-      "copyright": "Original authored educational content; no copied exam/media source"
-    }
-  },
-  {
-    "subjectId": "math",
-    "specId": "math@2026",
-    "officialTopicId": "math@2026/topic/17",
-    "officialSectionId": "math@2026/section/09",
     "skillId": "math@2026/skill/cylinder_surface_volume",
     "learningAction": "learn",
     "recipeAction": "concept",
@@ -24133,6 +22351,1799 @@
         "at": "2026-10-11T00:00:00.000Z",
         "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
         "contentDigest": "52d9279613e4517803b7722a30dee4bc5950a03f3060ae27b83f8495964b05d6",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_surface",
+    "learningAction": "learn",
+    "recipeAction": "concept",
+    "proofType": "understand",
+    "difficulty": "easy",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "explanation",
+    "id": "cf_math_e_pyramid_surface_01_v1",
+    "logicalId": "cf_math_e_pyramid_surface_01",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Апофема бүйір ауданға керек",
+      "body": "Дұрыс пирамида бүйір беті Pтаб·l/2, мұнда l бүйір жақ биіктігі — апофема. Толық бетке Sтаб қосылады. Дене биіктігі h және l жалпы әртүрлі.",
+      "visual": {
+        "kind": "geometry",
+        "diagram": {
+          "version": 1,
+          "title": "Геометриялық модель",
+          "description": "Шаршы табан және орталық вертикаль h; бүйір апофема басқа кесінді. Аксонометриялық сызба: ұзындық пен бұрышты суреттен өлшеме.",
+          "type": "solid",
+          "kind": "pyramid",
+          "dimensions": [
+            6,
+            6,
+            4
+          ],
+          "height": true
+        }
+      }
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_surface_1",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "0bc4cf494ee2d49b8e57c47c92242519e4e49585f8ee3e9d621bca123cbc4c00",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "7bc599f2eb7faacf4a4900f67a69fe5d725c846ea23c9806a2c423ceb1779560",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_surface",
+    "learningAction": "learn",
+    "recipeAction": "worked_example",
+    "proofType": "understand",
+    "difficulty": "medium",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "example",
+    "id": "cf_math_e_pyramid_surface_02_v1",
+    "logicalId": "cf_math_e_pyramid_surface_02",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Апофеманы табу",
+      "body": "Шаршы табан қабырғасы 6, дене биіктігі 4. Апофема √(4²+3²)=5. Бүйір беті 24·5/2=60, толық беті 96.",
+      "visual": {
+        "kind": "geometry",
+        "diagram": {
+          "version": 1,
+          "title": "Геометриялық модель",
+          "description": "Табан 6×6, h=4; бүйір жақ биіктігі l=5. Аксонометриялық сызба: ұзындық пен бұрышты суреттен өлшеме.",
+          "type": "solid",
+          "kind": "pyramid",
+          "dimensions": [
+            6,
+            6,
+            4
+          ],
+          "height": true
+        }
+      }
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_surface_2",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "1fe03f5d99c1c39d4a1161d80c4019addcb92d08d6be85f26da4d27ff5611b31",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "9041bc7e69c47e8290ff01ef0d5eef60953bc7290aac52975869ded09cc31f56",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_surface",
+    "learningAction": "apply",
+    "recipeAction": "solve",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "single_select",
+    "id": "cf_math_e_pyramid_surface_03_v1",
+    "logicalId": "cf_math_e_pyramid_surface_03",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Бүйір бет",
+      "body": "Дұрыс шаршы пирамида табан қабырғасы 8, апофемасы 5. Бүйір бет ауданы қандай?",
+      "prompt": "Дұрыс шаршы пирамида табан қабырғасы 8, апофемасы 5. Бүйір бет ауданы қандай?",
+      "options": [
+        {
+          "id": "a",
+          "text": "80"
+        },
+        {
+          "id": "b",
+          "text": "160"
+        },
+        {
+          "id": "c",
+          "text": "64"
+        },
+        {
+          "id": "d",
+          "text": "40"
+        }
+      ],
+      "correctAnswerIds": [
+        "a"
+      ],
+      "feedback": "Төрт үшбұрыштың әр ауданы 8·5/2.\n\nТексеру өрнегі: 4*8*5/2",
+      "evidenceReference": "4*8*5/2"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "4*8*5/2"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_surface_3",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "ac2bce319a7644f59d4d9d5c496c4446dcfdff94f514c465e4768325a46e82d7",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "b2ccf68b0443cd1f77f8505fbe761910e591855499bde99f7b223a5b3e64fe94",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_surface",
+    "learningAction": "apply",
+    "recipeAction": "error_diagnosis",
+    "proofType": "apply",
+    "difficulty": "medium",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "single_select",
+    "id": "cf_math_e_pyramid_surface_04_v1",
+    "logicalId": "cf_math_e_pyramid_surface_04",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Биіктікті апофема деу",
+      "body": "Дұрыс шаршы пирамида табан қабырғасы 6, дене биіктігі 4. Оқушы апофеманы 4 деді. Дұрыс апофема қандай?",
+      "prompt": "Дұрыс шаршы пирамида табан қабырғасы 6, дене биіктігі 4. Оқушы апофеманы 4 деді. Дұрыс апофема қандай?",
+      "options": [
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "7"
+        },
+        {
+          "id": "d",
+          "text": "3"
+        },
+        {
+          "id": "a",
+          "text": "5"
+        }
+      ],
+      "correctAnswerIds": [
+        "a"
+      ],
+      "feedback": "Жарты табан 3, дене биіктігі 4 — тік қиманың катеттері.\n\nТексеру өрнегі: sqrt(4^2+(6/2)^2)",
+      "evidenceReference": "sqrt(4^2+(6/2)^2)"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "sqrt(4^2+(6/2)^2)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_surface_4",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "847492f5d20518ebcd767683bca0cc1bf4eb94fcd37019cb665ec592fd957cde",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "929fcb1046452ef410d82648073f89364469a2f888c74d18647037e342744b4f",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_surface",
+    "learningAction": "apply",
+    "recipeAction": "variation",
+    "proofType": "apply",
+    "difficulty": "medium",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "single_select",
+    "id": "cf_math_e_pyramid_surface_05_v1",
+    "logicalId": "cf_math_e_pyramid_surface_05",
+    "version": 1,
+    "revision": 3,
+    "payload": {
+      "title": "Толық бет вариациясы",
+      "body": "Дұрыс шаршы пирамиданың табан қабырғасы 10, апофемасы 13. Толық бет ауданы қандай?",
+      "prompt": "Дұрыс шаршы пирамиданың табан қабырғасы 10, апофемасы 13. Толық бет ауданы қандай?",
+      "options": [
+        {
+          "id": "c",
+          "text": "620"
+        },
+        {
+          "id": "d",
+          "text": "100"
+        },
+        {
+          "id": "a",
+          "text": "360"
+        },
+        {
+          "id": "b",
+          "text": "260"
+        }
+      ],
+      "correctAnswerIds": [
+        "a"
+      ],
+      "feedback": "Бүйір 260 және табан 100.\n\nТексеру өрнегі: 10^2+4*10*13/2",
+      "evidenceReference": "10^2+4*10*13/2"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "10^2+4*10*13/2"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_surface_5",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "fa114561bafafa15d979714087ab4eefe81151d2a6202bf30c0903a6abd0338a",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "7681731ede0aa671623741d13fa15cedfd9ca92c7c25ad2aacf0091870e77198",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      },
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "6613f64e5bbf3919396be21b7183a56a84a926d1015b63eb7989f8c7b2ed6aff",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_surface",
+    "learningAction": "transfer",
+    "recipeAction": "transfer",
+    "proofType": "transfer",
+    "difficulty": "medium",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "single_select",
+    "id": "cf_math_e_pyramid_surface_06_v1",
+    "logicalId": "cf_math_e_pyramid_surface_06",
+    "version": 1,
+    "revision": 3,
+    "payload": {
+      "title": "Шатырға жабын",
+      "body": "Дұрыс шаршы пирамида пішінді шатыр табаны 12×12, апофемасы 10. Табанды жаппайтын жабын ауданы қандай?",
+      "prompt": "Дұрыс шаршы пирамида пішінді шатыр табаны 12×12, апофемасы 10. Табанды жаппайтын жабын ауданы қандай?",
+      "options": [
+        {
+          "id": "d",
+          "text": "144"
+        },
+        {
+          "id": "a",
+          "text": "240"
+        },
+        {
+          "id": "b",
+          "text": "384"
+        },
+        {
+          "id": "c",
+          "text": "480"
+        }
+      ],
+      "correctAnswerIds": [
+        "a"
+      ],
+      "feedback": "Шатырға тек бүйір үшбұрыштар қажет.\n\nТексеру өрнегі: 4*12*10/2",
+      "evidenceReference": "4*12*10/2"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "4*12*10/2"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_surface_6",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "29cf5ad7c5ddc05751640a7bf697bd7be25cd5541377c49d49c4b176655b0f11",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "d385fa373da5e7837ec1aed4e2d06b6b0a8408c564d8e61894959de41341c279",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      },
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "2e2a512075a8b4c5e98d50ca33dc5865593a135ba0c377c313e44d726fad9341",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_surface",
+    "learningAction": "transfer",
+    "recipeAction": "transfer",
+    "proofType": "transfer",
+    "difficulty": "hard",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "single_select",
+    "id": "cf_math_e_pyramid_surface_07_v1",
+    "logicalId": "cf_math_e_pyramid_surface_07",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Жабыннан апофемаға",
+      "body": "Дұрыс шаршы пирамида бүйір беті 120, табан қабырғасы 6. Апофема қандай?",
+      "prompt": "Дұрыс шаршы пирамида бүйір беті 120, табан қабырғасы 6. Апофема қандай?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "20"
+        },
+        {
+          "id": "d",
+          "text": "24"
+        }
+      ],
+      "correctAnswerIds": [
+        "a"
+      ],
+      "feedback": "l=2Sбүйір/Pтаб.\n\nТексеру өрнегі: 2*120/(4*6)",
+      "evidenceReference": "2*120/(4*6)"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "2*120/(4*6)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_surface_7",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "cd2d826ed3f57efa9b66e95597d29c5cceca2a64376e8ebac05ad1815bb39098",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "e29097b7936f1382e621472c602ac36e8a8dbf28043688c4b4d8d09e59e6f4b1",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_surface",
+    "learningAction": "recall",
+    "recipeAction": "recall",
+    "proofType": "recall",
+    "difficulty": "easy",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "single_select",
+    "id": "cf_math_e_pyramid_surface_08_v1",
+    "logicalId": "cf_math_e_pyramid_surface_08",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Бүйір үшбұрыш ауданы",
+      "body": "Пирамиданың бір бүйір үшбұрышы табаны 8, оған биіктігі 7. Ауданы қандай?",
+      "prompt": "Пирамиданың бір бүйір үшбұрышы табаны 8, оған биіктігі 7. Ауданы қандай?",
+      "options": [
+        {
+          "id": "b",
+          "text": "56"
+        },
+        {
+          "id": "c",
+          "text": "15"
+        },
+        {
+          "id": "d",
+          "text": "14"
+        },
+        {
+          "id": "a",
+          "text": "28"
+        }
+      ],
+      "correctAnswerIds": [
+        "a"
+      ],
+      "feedback": "Үшбұрыш S=al/2.\n\nТексеру өрнегі: 8*7/2",
+      "evidenceReference": "8*7/2"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "8*7/2"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_surface_8",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "975f41d1c262861a4ee4129f2e130ffa596610898515f5958ca80668849cae17",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "2af476a86e630cb53f974a3b239945c49dc15598da142f621509c07172ddf58c",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_surface",
+    "learningAction": "recall",
+    "recipeAction": "recall",
+    "proofType": "recall",
+    "difficulty": "medium",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "single_select",
+    "id": "cf_math_e_pyramid_surface_09_v1",
+    "logicalId": "cf_math_e_pyramid_surface_09",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Толық бетке қосылатын бөлік",
+      "body": "Бүйір беті 90, табан ауданы 36 пирамида толық беті қандай?",
+      "prompt": "Бүйір беті 90, табан ауданы 36 пирамида толық беті қандай?",
+      "options": [
+        {
+          "id": "c",
+          "text": "54"
+        },
+        {
+          "id": "d",
+          "text": "162"
+        },
+        {
+          "id": "a",
+          "text": "126"
+        },
+        {
+          "id": "b",
+          "text": "90"
+        }
+      ],
+      "correctAnswerIds": [
+        "a"
+      ],
+      "feedback": "Бір табан ғана қосылады.\n\nТексеру өрнегі: 90+36",
+      "evidenceReference": "90+36"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "90+36"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_surface_9",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "33b7a07df113f0e9480055312953c92d89c9c24a52f3d82ef7b0d8db74c6c70b",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "7a78fe99fbd2057390ec44437ceba115e7a00037a8f7a140f4b5c03dacc3b7da",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_surface",
+    "learningAction": "challenge",
+    "recipeAction": "exam_mix",
+    "proofType": "challenge",
+    "difficulty": "hard",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "single_select",
+    "id": "cf_math_e_pyramid_surface_10_v1",
+    "logicalId": "cf_math_e_pyramid_surface_10",
+    "version": 1,
+    "revision": 3,
+    "payload": {
+      "title": "Дене биіктігінен толық бетке",
+      "body": "Дұрыс шаршы пирамида a=10, h=12. Толық бет қандай?",
+      "prompt": "Дұрыс шаршы пирамида a=10, h=12. Толық бет қандай?",
+      "options": [
+        {
+          "id": "d",
+          "text": "620"
+        },
+        {
+          "id": "a",
+          "text": "360"
+        },
+        {
+          "id": "b",
+          "text": "340"
+        },
+        {
+          "id": "c",
+          "text": "260"
+        }
+      ],
+      "correctAnswerIds": [
+        "a"
+      ],
+      "feedback": "l=13; бүйір 260, табан 100; толық 360.\n\nТексеру өрнегі: 10^2+4*10*sqrt(12^2+5^2)/2",
+      "evidenceReference": "10^2+4*10*sqrt(12^2+5^2)/2",
+      "visual": {
+        "kind": "geometry",
+        "diagram": {
+          "version": 1,
+          "title": "Геометриялық модель",
+          "description": "Дұрыс шаршы пирамида: a=10, h=12. Бүйір жақ биіктігін дене биіктігімен шатастырма. Аксонометриялық сызба: ұзындық пен бұрышты суреттен өлшеме.",
+          "type": "solid",
+          "kind": "pyramid",
+          "dimensions": [
+            10,
+            10,
+            12
+          ],
+          "height": true
+        }
+      }
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "10^2+4*10*sqrt(12^2+5^2)/2"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_surface_10",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "2321ce4569058b52202091894d642ba9ac8aeb0a9719fff722b16fcc66414666",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "594c3e433fa1de96f3b7e096327b83bad7f4a5ce33ede2c0a8a48dad0c03fa99",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      },
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "e2be7bae18bcb7f89e85610fa693c2f8528166807787107a9db696f256721a0c",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_volume",
+    "learningAction": "learn",
+    "recipeAction": "concept",
+    "proofType": "understand",
+    "difficulty": "easy",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "explanation",
+    "id": "cf_math_e_pyramid_volume_01_v1",
+    "logicalId": "cf_math_e_pyramid_volume_01",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Призмадан үш есе аз",
+      "body": "Пирамида көлемі Sтаб·h/3. h төбеден табан жазықтығына перпендикуляр. Бірдей табан мен биіктігі бар призма көлемі одан үш есе үлкен.",
+      "visual": {
+        "kind": "geometry",
+        "diagram": {
+          "version": 1,
+          "title": "Геометриялық модель",
+          "description": "Шаршы табан a=6, вертикаль биіктік h=4. Аксонометриялық сызба: ұзындық пен бұрышты суреттен өлшеме.",
+          "type": "solid",
+          "kind": "pyramid",
+          "dimensions": [
+            6,
+            6,
+            4
+          ],
+          "height": true
+        }
+      }
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_volume_1",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "7d1b3ad06be28c250c917228738c87bdaed5b4882712d980764f65b461dcea8a",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "826afc37024efeed76460e320102465eb7e866f92e60e8d161bac211f8477012",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_volume",
+    "learningAction": "learn",
+    "recipeAction": "worked_example",
+    "proofType": "understand",
+    "difficulty": "medium",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "example",
+    "id": "cf_math_e_pyramid_volume_02_v1",
+    "logicalId": "cf_math_e_pyramid_volume_02",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Көлем мен бетті бөл",
+      "body": "a=6, h=4 пирамидада Sтаб=36, V=36·4/3=48. Апофема 5 болса да көлем формуласында ол қолданылмайды.",
+      "visual": {
+        "kind": "geometry",
+        "diagram": {
+          "version": 1,
+          "title": "Геометриялық модель",
+          "description": "Берілген 6×6 табан және перпендикуляр h=4; V=48. Аксонометриялық сызба: ұзындық пен бұрышты суреттен өлшеме.",
+          "type": "solid",
+          "kind": "pyramid",
+          "dimensions": [
+            6,
+            6,
+            4
+          ],
+          "height": true
+        }
+      }
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_volume_2",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "c9594b7762df77ca3886648c584c1bac3e55faaa6ae9ccc522057f005960ad41",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "f53bf8e171f5bc4428e6fc81dc168174f445581cd8ad0344ca25c561d4155f2d",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_volume",
+    "learningAction": "apply",
+    "recipeAction": "solve",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "single_select",
+    "id": "cf_math_e_pyramid_volume_03_v1",
+    "logicalId": "cf_math_e_pyramid_volume_03",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Көлемді табу",
+      "body": "Пирамида табан ауданы 30, биіктігі 9. Көлем қандай?",
+      "prompt": "Пирамида табан ауданы 30, биіктігі 9. Көлем қандай?",
+      "options": [
+        {
+          "id": "b",
+          "text": "270"
+        },
+        {
+          "id": "c",
+          "text": "30"
+        },
+        {
+          "id": "d",
+          "text": "39"
+        },
+        {
+          "id": "a",
+          "text": "90"
+        }
+      ],
+      "correctAnswerIds": [
+        "a"
+      ],
+      "feedback": "V=Sh/3.\n\nТексеру өрнегі: 30*9/3",
+      "evidenceReference": "30*9/3"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "30*9/3"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_volume_3",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "967d2ba32a947e0a570f8af28906b457163b68ee901e727fe45c8f345b3b32bf",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "62c7906a17d7cad603d5033d766ec5b5dfb9352f2e0a614f82fb323a374d53e6",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_volume",
+    "learningAction": "apply",
+    "recipeAction": "error_diagnosis",
+    "proofType": "apply",
+    "difficulty": "medium",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "single_select",
+    "id": "cf_math_e_pyramid_volume_04_v1",
+    "logicalId": "cf_math_e_pyramid_volume_04",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Үшке бөлуді қайтар",
+      "body": "Шаршы табан қабырғасы 4, биіктік 6. Оқушы V=96 деді. Дұрыс көлем қандай?",
+      "prompt": "Шаршы табан қабырғасы 4, биіктік 6. Оқушы V=96 деді. Дұрыс көлем қандай?",
+      "options": [
+        {
+          "id": "c",
+          "text": "16"
+        },
+        {
+          "id": "d",
+          "text": "24"
+        },
+        {
+          "id": "a",
+          "text": "32"
+        },
+        {
+          "id": "b",
+          "text": "96"
+        }
+      ],
+      "correctAnswerIds": [
+        "a"
+      ],
+      "feedback": "96 — сәйкес призма көлемі; пирамида 32.\n\nТексеру өрнегі: 4^2*6/3",
+      "evidenceReference": "4^2*6/3"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "4^2*6/3"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_volume_4",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "5760bab47a641e928807ee61fd61a9eb5d559e1fe3381e6d506b0edc3d02c4bf",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "5cb883ceb5ce3454fed98a066e6682fda994a0d692ed22b77bb0c987c0c00bd9",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_volume",
+    "learningAction": "apply",
+    "recipeAction": "variation",
+    "proofType": "apply",
+    "difficulty": "medium",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "single_select",
+    "id": "cf_math_e_pyramid_volume_05_v1",
+    "logicalId": "cf_math_e_pyramid_volume_05",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Үшбұрышты табан",
+      "body": "Табандағы тік үшбұрыш катеттері 5 және 12, пирамида биіктігі 7. Көлем қандай?",
+      "prompt": "Табандағы тік үшбұрыш катеттері 5 және 12, пирамида биіктігі 7. Көлем қандай?",
+      "options": [
+        {
+          "id": "d",
+          "text": "30"
+        },
+        {
+          "id": "a",
+          "text": "70"
+        },
+        {
+          "id": "b",
+          "text": "210"
+        },
+        {
+          "id": "c",
+          "text": "140"
+        }
+      ],
+      "correctAnswerIds": [
+        "a"
+      ],
+      "feedback": "Табан ауданы 30, V=30·7/3.\n\nТексеру өрнегі: 5*12/2*7/3",
+      "evidenceReference": "5*12/2*7/3"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "5*12/2*7/3"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_volume_5",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "cd6e4e5b59bdf3b20dc7f569a3be044210926ccbcd01af0d553a4b397bb451ef",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "53c263a906f6a9b10b753e8afed3fb4fa73cf81802cdc3788ade3ace0bef0016",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_volume",
+    "learningAction": "transfer",
+    "recipeAction": "transfer",
+    "proofType": "transfer",
+    "difficulty": "medium",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "single_select",
+    "id": "cf_math_e_pyramid_volume_06_v1",
+    "logicalId": "cf_math_e_pyramid_volume_06",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Үйінді көлемі",
+      "body": "Пирамида пішінді үйіндінің табаны 9×9 м, биіктігі 4 м. Көлемі қандай?",
+      "prompt": "Пирамида пішінді үйіндінің табаны 9×9 м, биіктігі 4 м. Көлемі қандай?",
+      "options": [
+        {
+          "id": "a",
+          "text": "108"
+        },
+        {
+          "id": "b",
+          "text": "324"
+        },
+        {
+          "id": "c",
+          "text": "36"
+        },
+        {
+          "id": "d",
+          "text": "81"
+        }
+      ],
+      "correctAnswerIds": [
+        "a"
+      ],
+      "feedback": "Табан 81 м²; V=108 м³.\n\nТексеру өрнегі: 9^2*4/3",
+      "evidenceReference": "9^2*4/3"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "9^2*4/3"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_volume_6",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "af3c0770906cd1ac8f3c1cc4123113c93e59a9ebb9649200832f3ffc3e322374",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "fc2960fb5975be7152f37a08f92cab53ad211c30ae5602fc0431544a1d2fe149",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_volume",
+    "learningAction": "transfer",
+    "recipeAction": "transfer",
+    "proofType": "transfer",
+    "difficulty": "hard",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "single_select",
+    "id": "cf_math_e_pyramid_volume_07_v1",
+    "logicalId": "cf_math_e_pyramid_volume_07",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Көлемнен биіктік",
+      "body": "Пирамида көлемі 120, табан ауданы 45. Биіктік қандай?",
+      "prompt": "Пирамида көлемі 120, табан ауданы 45. Биіктік қандай?",
+      "options": [
+        {
+          "id": "b",
+          "text": "8/3"
+        },
+        {
+          "id": "c",
+          "text": "24"
+        },
+        {
+          "id": "d",
+          "text": "360"
+        },
+        {
+          "id": "a",
+          "text": "8"
+        }
+      ],
+      "correctAnswerIds": [
+        "a"
+      ],
+      "feedback": "h=3V/Sтаб.\n\nТексеру өрнегі: 3*120/45",
+      "evidenceReference": "3*120/45"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "3*120/45"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_volume_7",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "a16296aadaca7c5908a8072fe75923814af356e4e807efad4c4d1f4a25c706f4",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "114a13ec852a94b957ab870c69ed4d55d2df24a06dafacbd2cf67092c9f6e543",
+        "acknowledgedWarnings": [
+          "Automatic validation does not establish educational quality or language quality"
+        ]
+      }
+    ],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_volume",
+    "learningAction": "recall",
+    "recipeAction": "recall",
+    "proofType": "recall",
+    "difficulty": "easy",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "single_select",
+    "id": "cf_math_e_pyramid_volume_08_v1",
+    "logicalId": "cf_math_e_pyramid_volume_08",
+    "version": 1,
+    "revision": 1,
+    "payload": {
+      "title": "Көлемдер қатынасы",
+      "body": "Бірдей табан және биіктікті пирамида көлемі призма көлемінің қандай үлесі?",
+      "prompt": "Бірдей табан және биіктікті пирамида көлемі призма көлемінің қандай үлесі?",
+      "options": [
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "1"
+        },
+        {
+          "id": "a",
+          "text": "1/3"
+        },
+        {
+          "id": "b",
+          "text": "0.5"
+        }
+      ],
+      "correctAnswerIds": [
+        "a"
+      ],
+      "feedback": "Формуладағы коэффициент 1/3.\n\nТексеру өрнегі: 1/3",
+      "evidenceReference": "1/3"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "1/3"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_volume_8",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "a34e8ae42e8313a66e96ab90d93c699ec0e77bf4008dc19a56c498e85a029f56",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_volume",
+    "learningAction": "recall",
+    "recipeAction": "recall",
+    "proofType": "recall",
+    "difficulty": "medium",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "single_select",
+    "id": "cf_math_e_pyramid_volume_09_v1",
+    "logicalId": "cf_math_e_pyramid_volume_09",
+    "version": 1,
+    "revision": 1,
+    "payload": {
+      "title": "Өлшем масштабы",
+      "body": "Пирамиданың барлық ұзындығы екі есе кеміді. Көлем коэффициенті қандай?",
+      "prompt": "Пирамиданың барлық ұзындығы екі есе кеміді. Көлем коэффициенті қандай?",
+      "options": [
+        {
+          "id": "d",
+          "text": "8"
+        },
+        {
+          "id": "a",
+          "text": "0.125"
+        },
+        {
+          "id": "b",
+          "text": "0.25"
+        },
+        {
+          "id": "c",
+          "text": "0.5"
+        }
+      ],
+      "correctAnswerIds": [
+        "a"
+      ],
+      "feedback": "Көлем k³.\n\nТексеру өрнегі: (1/2)^3",
+      "evidenceReference": "(1/2)^3"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "(1/2)^3"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_volume_9",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "57233d9c385197871843ad934de2161825171a4609bab6a6843f1c1fd2550675",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialTopicId": "math@2026/topic/17",
+    "officialSectionId": "math@2026/section/09",
+    "skillId": "math@2026/skill/pyramid_volume",
+    "learningAction": "challenge",
+    "recipeAction": "exam_mix",
+    "proofType": "challenge",
+    "difficulty": "hard",
+    "language": "kk",
+    "questionFormat": "single_choice",
+    "contentType": "single_select",
+    "id": "cf_math_e_pyramid_volume_10_v1",
+    "logicalId": "cf_math_e_pyramid_volume_10",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Параллель қимамен қиып алу",
+      "body": "Пирамида V=216. Төбеден биіктіктің жартысында табанға параллель қима кесіп, кішкентай үстіңгі пирамиданы алды. Төменгі қалдық көлемі қандай?",
+      "prompt": "Пирамида V=216. Төбеден биіктіктің жартысында табанға параллель қима кесіп, кішкентай үстіңгі пирамиданы алды. Төменгі қалдық көлемі қандай?",
+      "options": [
+        {
+          "id": "a",
+          "text": "189"
+        },
+        {
+          "id": "b",
+          "text": "108"
+        },
+        {
+          "id": "c",
+          "text": "27"
+        },
+        {
+          "id": "d",
+          "text": "162"
+        }
+      ],
+      "correctAnswerIds": [
+        "a"
+      ],
+      "feedback": "Үстіңгі ұқсас пирамида көлемі 216/8=27; қалдық 189.\n\nТексеру өрнегі: 216*(1-(1/2)^3)",
+      "evidenceReference": "216*(1-(1/2)^3)"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "216*(1-(1/2)^3)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-11T00:00:00.000Z",
+    "updatedAt": "2026-10-11T00:00:00.000Z",
+    "generationMetadata": {
+      "generator": "codex-controlled-math-production-v1",
+      "requestId": "math_e_run_8_pyramid_volume_10",
+      "generatedAt": "2026-10-11T00:00:00.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-11T00:00:00.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "6d54cb52b2d0bd7036f700627f47481985a31ac3aa3294c722faf7d3b877282b",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [
+      {
+        "operation": "edit",
+        "actorId": "codex-math-production",
+        "actorKind": "agent_editor",
+        "at": "2026-10-11T00:00:00.000Z",
+        "note": "Batch E editorial audit: correct domain/language/notation, strengthen evidence variation, and align visual reference; see digest-pinned editorial report.",
+        "contentDigest": "7ebed8171540353f4f8cc61d2e50781ef54594ff21d890b3b75a1b07b0b76f35",
         "acknowledgedWarnings": [
           "Automatic validation does not establish educational quality or language quality"
         ]

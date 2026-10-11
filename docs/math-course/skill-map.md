@@ -1,6 +1,6 @@
 # Mathematics granular skill map — production coverage
 
-Base main: `420d9d222b66b4ce0cf4ded1e703a9d00dd37432`. Specification: `math@2026`.
+Base main: `9c92130718a179aaf6d4823f4883176ee1423045`. Specification: `math@2026`.
 
 **145 skills, 1450 planned KK units. Batches A�C: 1450 generated units, 145 staged packs, 0 new approvals/publications.**
 

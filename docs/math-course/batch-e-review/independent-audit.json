@@ -3,7 +3,7 @@
   "records": 280,
   "assessmentsChecked": 224,
   "errors": [],
-  "factoryFileSha256": "e420b638b59397bc44c9e54e24cadb5f45ddaea006207f9f6a715ffbbcc6a1c9",
+  "factoryFileSha256": "764a32279799231439c37117b0cf9e7167203a22e06d1794ce203624e9e5a504",
   "fileDigestEncoding": "UTF-8 with LF line endings",
   "editorialApproval": false,
   "answers": [
@@ -456,70 +456,6 @@
       "answer": 444
     },
     {
-      "id": "cf_math_e_pyramid_surface_03_v1",
-      "answer": 80.0
-    },
-    {
-      "id": "cf_math_e_pyramid_surface_04_v1",
-      "answer": 5.0
-    },
-    {
-      "id": "cf_math_e_pyramid_surface_05_v1",
-      "answer": 360.0
-    },
-    {
-      "id": "cf_math_e_pyramid_surface_06_v1",
-      "answer": 240.0
-    },
-    {
-      "id": "cf_math_e_pyramid_surface_07_v1",
-      "answer": 10.0
-    },
-    {
-      "id": "cf_math_e_pyramid_surface_08_v1",
-      "answer": 28.0
-    },
-    {
-      "id": "cf_math_e_pyramid_surface_09_v1",
-      "answer": 126
-    },
-    {
-      "id": "cf_math_e_pyramid_surface_10_v1",
-      "answer": 360.0
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_03_v1",
-      "answer": 90.0
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_04_v1",
-      "answer": 32.0
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_05_v1",
-      "answer": 70.0
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_06_v1",
-      "answer": 108.0
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_07_v1",
-      "answer": 8.0
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_08_v1",
-      "answer": 0.3333333333333333
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_09_v1",
-      "answer": 0.125
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_10_v1",
-      "answer": 189.0
-    },
-    {
       "id": "cf_math_e_cylinder_surface_volume_03_v1",
       "answer": 80
     },
@@ -902,6 +838,70 @@
     {
       "id": "cf_math_e_space_transformations_10_v1",
       "answer": 1
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_03_v1",
+      "answer": 80.0
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_04_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_05_v1",
+      "answer": 360.0
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_06_v1",
+      "answer": 240.0
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_07_v1",
+      "answer": 10.0
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_08_v1",
+      "answer": 28.0
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_09_v1",
+      "answer": 126
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_10_v1",
+      "answer": 360.0
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_03_v1",
+      "answer": 90.0
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_04_v1",
+      "answer": 32.0
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_05_v1",
+      "answer": 70.0
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_06_v1",
+      "answer": 108.0
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_07_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_08_v1",
+      "answer": 0.3333333333333333
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_09_v1",
+      "answer": 0.125
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_10_v1",
+      "answer": 189.0
     }
   ]
 }

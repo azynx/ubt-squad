@@ -13,7 +13,7 @@
   "published": 0,
   "status": "needs_review",
   "readiness": "READY_FOR_FOUNDER_APPROVAL",
-  "factoryFileSha256": "e420b638b59397bc44c9e54e24cadb5f45ddaea006207f9f6a715ffbbcc6a1c9",
+  "factoryFileSha256": "764a32279799231439c37117b0cf9e7167203a22e06d1794ce203624e9e5a504",
   "mappingSource": {
     "reviewedOn": "2026-10-11",
     "reviewer": "assistant_scope_audit",
@@ -3485,471 +3485,6 @@
       }
     },
     {
-      "id": "cf_math_e_pyramid_surface_01_v1",
-      "version": 1,
-      "revision": 2,
-      "contentDigest": "7bc599f2eb7faacf4a4900f67a69fe5d725c846ea23c9806a2c423ceb1779560",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": null,
-      "geometryReference": {
-        "id": "cf_math_e_pyramid_surface_01_v1",
-        "type": "solid",
-        "schemaIndependentGeometry": "pass",
-        "preAnswerGivensOnly": false
-      }
-    },
-    {
-      "id": "cf_math_e_pyramid_surface_02_v1",
-      "version": 1,
-      "revision": 2,
-      "contentDigest": "9041bc7e69c47e8290ff01ef0d5eef60953bc7290aac52975869ded09cc31f56",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": null,
-      "geometryReference": {
-        "id": "cf_math_e_pyramid_surface_02_v1",
-        "type": "solid",
-        "schemaIndependentGeometry": "pass",
-        "preAnswerGivensOnly": false
-      }
-    },
-    {
-      "id": "cf_math_e_pyramid_surface_03_v1",
-      "version": 1,
-      "revision": 2,
-      "contentDigest": "f921b06312e9da2f3b90a59b28771943d6879447b4da7034702c3e8930a8c14c",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": {
-        "id": "cf_math_e_pyramid_surface_03_v1",
-        "answer": 80,
-        "exactAnswer": "80",
-        "promptSha256": "db4371fa57311a69e279a203ec6ebb6554e19e2875d66e7a6013b54ac4868b42"
-      },
-      "geometryReference": null
-    },
-    {
-      "id": "cf_math_e_pyramid_surface_04_v1",
-      "version": 1,
-      "revision": 2,
-      "contentDigest": "b5a13476d981a78b402163abf56987fb4329a04b35a7fac1e1ccd250d3db05c7",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": {
-        "id": "cf_math_e_pyramid_surface_04_v1",
-        "answer": 5,
-        "exactAnswer": "5",
-        "promptSha256": "f7ce4107797bd2cba1fe49fa020baa2925813f5322e5612d91064e36cf8d3dbe"
-      },
-      "geometryReference": null
-    },
-    {
-      "id": "cf_math_e_pyramid_surface_05_v1",
-      "version": 1,
-      "revision": 3,
-      "contentDigest": "1e33f936e03c3ff911ce6f8d1fe7474f8a8be1c6e64673478ecefa522cda7add",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": {
-        "id": "cf_math_e_pyramid_surface_05_v1",
-        "answer": 360,
-        "exactAnswer": "360",
-        "promptSha256": "9ff33f68953a7c53f274b3ef1bc00e685f020369654f4804878a6b5d67d79ff6"
-      },
-      "geometryReference": null
-    },
-    {
-      "id": "cf_math_e_pyramid_surface_06_v1",
-      "version": 1,
-      "revision": 2,
-      "contentDigest": "d5d839cb561f6a30430554a2efdf10576f853f52464174c5d299fada889bb1ad",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": {
-        "id": "cf_math_e_pyramid_surface_06_v1",
-        "answer": 240,
-        "exactAnswer": "240",
-        "promptSha256": "92cc69962473aef6cfb562f7834a9c3e481c8ac816bb24d1cbe5190c5fb6b146"
-      },
-      "geometryReference": null
-    },
-    {
-      "id": "cf_math_e_pyramid_surface_07_v1",
-      "version": 1,
-      "revision": 2,
-      "contentDigest": "45bb32c1fe27c425bfe0e2a378d336d638bd071753435eccbe48229f67845c43",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": {
-        "id": "cf_math_e_pyramid_surface_07_v1",
-        "answer": 10,
-        "exactAnswer": "10",
-        "promptSha256": "4a1d9835b6e233054e14aeb80c6c682c36fb68526b135126785a93fd21d02a4c"
-      },
-      "geometryReference": null
-    },
-    {
-      "id": "cf_math_e_pyramid_surface_08_v1",
-      "version": 1,
-      "revision": 2,
-      "contentDigest": "38438265d6cd3ea6c7c7e148581090864550401d99054fc7de01eb9a964d00b2",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": {
-        "id": "cf_math_e_pyramid_surface_08_v1",
-        "answer": 28,
-        "exactAnswer": "28",
-        "promptSha256": "c3df486b58869a2a4930711abc543653846b4f0b1c0fa9b10f7793d7fd5c73aa"
-      },
-      "geometryReference": null
-    },
-    {
-      "id": "cf_math_e_pyramid_surface_09_v1",
-      "version": 1,
-      "revision": 2,
-      "contentDigest": "0550e03cad91fd4891300dafcc29dc44d923ddca5593fc814af0ab8421747bc0",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": {
-        "id": "cf_math_e_pyramid_surface_09_v1",
-        "answer": 126,
-        "exactAnswer": "126",
-        "promptSha256": "3b7412af53777520ef66852926eab0780e636a2466d78df3abe8a59faf082751"
-      },
-      "geometryReference": null
-    },
-    {
-      "id": "cf_math_e_pyramid_surface_10_v1",
-      "version": 1,
-      "revision": 3,
-      "contentDigest": "056bfd376a6313caf0e2907b6397db6059cd141f05e6f6623b010d530dadd29f",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": {
-        "id": "cf_math_e_pyramid_surface_10_v1",
-        "answer": 360,
-        "exactAnswer": "360",
-        "promptSha256": "c84278337f1db10c0942d13b22233cea9422971ba87279a80ca1515db1544d0b"
-      },
-      "geometryReference": {
-        "id": "cf_math_e_pyramid_surface_10_v1",
-        "type": "solid",
-        "schemaIndependentGeometry": "pass",
-        "preAnswerGivensOnly": true
-      }
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_01_v1",
-      "version": 1,
-      "revision": 2,
-      "contentDigest": "826afc37024efeed76460e320102465eb7e866f92e60e8d161bac211f8477012",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": null,
-      "geometryReference": {
-        "id": "cf_math_e_pyramid_volume_01_v1",
-        "type": "solid",
-        "schemaIndependentGeometry": "pass",
-        "preAnswerGivensOnly": false
-      }
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_02_v1",
-      "version": 1,
-      "revision": 2,
-      "contentDigest": "f53bf8e171f5bc4428e6fc81dc168174f445581cd8ad0344ca25c561d4155f2d",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": null,
-      "geometryReference": {
-        "id": "cf_math_e_pyramid_volume_02_v1",
-        "type": "solid",
-        "schemaIndependentGeometry": "pass",
-        "preAnswerGivensOnly": false
-      }
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_03_v1",
-      "version": 1,
-      "revision": 2,
-      "contentDigest": "9533bf2047b0cac6fbabfb1e1a07010bd8a41436e29c27fee65399e8751d0f87",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": {
-        "id": "cf_math_e_pyramid_volume_03_v1",
-        "answer": 90,
-        "exactAnswer": "90",
-        "promptSha256": "89282eb4424b73f7f7089a1e9dad3109001bf18db4efe64563e5762828a06295"
-      },
-      "geometryReference": null
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_04_v1",
-      "version": 1,
-      "revision": 2,
-      "contentDigest": "a876bc0e74e7a0c6aab0b41fea5d8530f4469d92a98de90b19bf7b2b2d6e6b1d",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": {
-        "id": "cf_math_e_pyramid_volume_04_v1",
-        "answer": 32,
-        "exactAnswer": "32",
-        "promptSha256": "802786844d534e96f1edd55fe9d0dc3d7902bcfd229dc5b9fb354d12673d10e6"
-      },
-      "geometryReference": null
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_05_v1",
-      "version": 1,
-      "revision": 2,
-      "contentDigest": "34778114eab51564d62ce75990eb40dbd5fd9a8c642cc7cf6fabc70f275d01a4",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": {
-        "id": "cf_math_e_pyramid_volume_05_v1",
-        "answer": 70,
-        "exactAnswer": "70",
-        "promptSha256": "99e06d8423b39f5bc1128ce1a1e094468c1586858b72f738f3b5cd9e713c99b4"
-      },
-      "geometryReference": null
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_06_v1",
-      "version": 1,
-      "revision": 2,
-      "contentDigest": "9ec1f173d225e38e7707666d90f9700460f9442123a8c47a0c1cf7c058405564",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": {
-        "id": "cf_math_e_pyramid_volume_06_v1",
-        "answer": 108,
-        "exactAnswer": "108",
-        "promptSha256": "fc99250023594f8f4d5c006b5ff0efda8678052b65bb295ba8702df5e205f771"
-      },
-      "geometryReference": null
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_07_v1",
-      "version": 1,
-      "revision": 2,
-      "contentDigest": "f2e89c82d80225ae144e0ef5f38c2f7887c84d681e7ccf72ba481da804cd46d0",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": {
-        "id": "cf_math_e_pyramid_volume_07_v1",
-        "answer": 8,
-        "exactAnswer": "8",
-        "promptSha256": "9a5861a6a54456ba531ad355a6c97e81094ffe5a035818f68f992752b98d0dde"
-      },
-      "geometryReference": null
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_08_v1",
-      "version": 1,
-      "revision": 1,
-      "contentDigest": "899a65670979dee05934b083ec01e22a1980ff7b15953ad96a7b12ee29415fb3",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": {
-        "id": "cf_math_e_pyramid_volume_08_v1",
-        "answer": 0.3333333333333333,
-        "exactAnswer": "1/3",
-        "promptSha256": "3ca79c58312867a1d7daf342cdebbb3883a02621905b66c614db659de8a2deda"
-      },
-      "geometryReference": null
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_09_v1",
-      "version": 1,
-      "revision": 1,
-      "contentDigest": "ca81b862f32767bda9be80b35912b188f02e928b5f80af64577a7812d7af846d",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": {
-        "id": "cf_math_e_pyramid_volume_09_v1",
-        "answer": 0.125,
-        "exactAnswer": "1/8",
-        "promptSha256": "d747d962e2b16233b9f5a50a4d8aab3aa0dde1584a84aaef50d56b8a0b69cb37"
-      },
-      "geometryReference": null
-    },
-    {
-      "id": "cf_math_e_pyramid_volume_10_v1",
-      "version": 1,
-      "revision": 2,
-      "contentDigest": "6600e1c19be7ec32615f4f14e5897697c3248ed5cf04b622f778e97e40a9a06c",
-      "outcome": "assistant_editorially_audited",
-      "checks": [
-        "math_and_exact_key",
-        "KK_language_and_feedback",
-        "skill_topic_alignment",
-        "plausible_distractors",
-        "slot_variation_and_difficulty",
-        "geometry_or_no_diagram_needed",
-        "cross_batch_duplicates"
-      ],
-      "problemFactReference": {
-        "id": "cf_math_e_pyramid_volume_10_v1",
-        "answer": 189,
-        "exactAnswer": "189",
-        "promptSha256": "e979085f4bae022a2a640961957a8a279a764c50b4f709b70c15996a007ce26c"
-      },
-      "geometryReference": null
-    },
-    {
       "id": "cf_math_e_cylinder_surface_volume_01_v1",
       "version": 1,
       "revision": 2,
@@ -6726,6 +6261,471 @@
         "answer": 1,
         "exactAnswer": "1",
         "promptSha256": "c483d261c23339d013152d5448fdb43bef8b7a145330de47ed72dd009f8ad64d"
+      },
+      "geometryReference": null
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "7bc599f2eb7faacf4a4900f67a69fe5d725c846ea23c9806a2c423ceb1779560",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": null,
+      "geometryReference": {
+        "id": "cf_math_e_pyramid_surface_01_v1",
+        "type": "solid",
+        "schemaIndependentGeometry": "pass",
+        "preAnswerGivensOnly": false
+      }
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "9041bc7e69c47e8290ff01ef0d5eef60953bc7290aac52975869ded09cc31f56",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": null,
+      "geometryReference": {
+        "id": "cf_math_e_pyramid_surface_02_v1",
+        "type": "solid",
+        "schemaIndependentGeometry": "pass",
+        "preAnswerGivensOnly": false
+      }
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f921b06312e9da2f3b90a59b28771943d6879447b4da7034702c3e8930a8c14c",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": {
+        "id": "cf_math_e_pyramid_surface_03_v1",
+        "answer": 80,
+        "exactAnswer": "80",
+        "promptSha256": "db4371fa57311a69e279a203ec6ebb6554e19e2875d66e7a6013b54ac4868b42"
+      },
+      "geometryReference": null
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "b5a13476d981a78b402163abf56987fb4329a04b35a7fac1e1ccd250d3db05c7",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": {
+        "id": "cf_math_e_pyramid_surface_04_v1",
+        "answer": 5,
+        "exactAnswer": "5",
+        "promptSha256": "f7ce4107797bd2cba1fe49fa020baa2925813f5322e5612d91064e36cf8d3dbe"
+      },
+      "geometryReference": null
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_05_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "1e33f936e03c3ff911ce6f8d1fe7474f8a8be1c6e64673478ecefa522cda7add",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": {
+        "id": "cf_math_e_pyramid_surface_05_v1",
+        "answer": 360,
+        "exactAnswer": "360",
+        "promptSha256": "9ff33f68953a7c53f274b3ef1bc00e685f020369654f4804878a6b5d67d79ff6"
+      },
+      "geometryReference": null
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_06_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "25999059c58e3cfec7ed966c63842caa50c57bbd159f154d2c614cc8e26f8433",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": {
+        "id": "cf_math_e_pyramid_surface_06_v1",
+        "answer": 240,
+        "exactAnswer": "240",
+        "promptSha256": "b049a814a5b35a75f083afe56746d39692756017843b7a1d8e51bc1ed0b715cf"
+      },
+      "geometryReference": null
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "45bb32c1fe27c425bfe0e2a378d336d638bd071753435eccbe48229f67845c43",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": {
+        "id": "cf_math_e_pyramid_surface_07_v1",
+        "answer": 10,
+        "exactAnswer": "10",
+        "promptSha256": "4a1d9835b6e233054e14aeb80c6c682c36fb68526b135126785a93fd21d02a4c"
+      },
+      "geometryReference": null
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_08_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "38438265d6cd3ea6c7c7e148581090864550401d99054fc7de01eb9a964d00b2",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": {
+        "id": "cf_math_e_pyramid_surface_08_v1",
+        "answer": 28,
+        "exactAnswer": "28",
+        "promptSha256": "c3df486b58869a2a4930711abc543653846b4f0b1c0fa9b10f7793d7fd5c73aa"
+      },
+      "geometryReference": null
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "0550e03cad91fd4891300dafcc29dc44d923ddca5593fc814af0ab8421747bc0",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": {
+        "id": "cf_math_e_pyramid_surface_09_v1",
+        "answer": 126,
+        "exactAnswer": "126",
+        "promptSha256": "3b7412af53777520ef66852926eab0780e636a2466d78df3abe8a59faf082751"
+      },
+      "geometryReference": null
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_10_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "056bfd376a6313caf0e2907b6397db6059cd141f05e6f6623b010d530dadd29f",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": {
+        "id": "cf_math_e_pyramid_surface_10_v1",
+        "answer": 360,
+        "exactAnswer": "360",
+        "promptSha256": "c84278337f1db10c0942d13b22233cea9422971ba87279a80ca1515db1544d0b"
+      },
+      "geometryReference": {
+        "id": "cf_math_e_pyramid_surface_10_v1",
+        "type": "solid",
+        "schemaIndependentGeometry": "pass",
+        "preAnswerGivensOnly": true
+      }
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "826afc37024efeed76460e320102465eb7e866f92e60e8d161bac211f8477012",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": null,
+      "geometryReference": {
+        "id": "cf_math_e_pyramid_volume_01_v1",
+        "type": "solid",
+        "schemaIndependentGeometry": "pass",
+        "preAnswerGivensOnly": false
+      }
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f53bf8e171f5bc4428e6fc81dc168174f445581cd8ad0344ca25c561d4155f2d",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": null,
+      "geometryReference": {
+        "id": "cf_math_e_pyramid_volume_02_v1",
+        "type": "solid",
+        "schemaIndependentGeometry": "pass",
+        "preAnswerGivensOnly": false
+      }
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "9533bf2047b0cac6fbabfb1e1a07010bd8a41436e29c27fee65399e8751d0f87",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": {
+        "id": "cf_math_e_pyramid_volume_03_v1",
+        "answer": 90,
+        "exactAnswer": "90",
+        "promptSha256": "89282eb4424b73f7f7089a1e9dad3109001bf18db4efe64563e5762828a06295"
+      },
+      "geometryReference": null
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "a876bc0e74e7a0c6aab0b41fea5d8530f4469d92a98de90b19bf7b2b2d6e6b1d",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": {
+        "id": "cf_math_e_pyramid_volume_04_v1",
+        "answer": 32,
+        "exactAnswer": "32",
+        "promptSha256": "802786844d534e96f1edd55fe9d0dc3d7902bcfd229dc5b9fb354d12673d10e6"
+      },
+      "geometryReference": null
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "34778114eab51564d62ce75990eb40dbd5fd9a8c642cc7cf6fabc70f275d01a4",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": {
+        "id": "cf_math_e_pyramid_volume_05_v1",
+        "answer": 70,
+        "exactAnswer": "70",
+        "promptSha256": "99e06d8423b39f5bc1128ce1a1e094468c1586858b72f738f3b5cd9e713c99b4"
+      },
+      "geometryReference": null
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "9ec1f173d225e38e7707666d90f9700460f9442123a8c47a0c1cf7c058405564",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": {
+        "id": "cf_math_e_pyramid_volume_06_v1",
+        "answer": 108,
+        "exactAnswer": "108",
+        "promptSha256": "fc99250023594f8f4d5c006b5ff0efda8678052b65bb295ba8702df5e205f771"
+      },
+      "geometryReference": null
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f2e89c82d80225ae144e0ef5f38c2f7887c84d681e7ccf72ba481da804cd46d0",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": {
+        "id": "cf_math_e_pyramid_volume_07_v1",
+        "answer": 8,
+        "exactAnswer": "8",
+        "promptSha256": "9a5861a6a54456ba531ad355a6c97e81094ffe5a035818f68f992752b98d0dde"
+      },
+      "geometryReference": null
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "899a65670979dee05934b083ec01e22a1980ff7b15953ad96a7b12ee29415fb3",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": {
+        "id": "cf_math_e_pyramid_volume_08_v1",
+        "answer": 0.3333333333333333,
+        "exactAnswer": "1/3",
+        "promptSha256": "3ca79c58312867a1d7daf342cdebbb3883a02621905b66c614db659de8a2deda"
+      },
+      "geometryReference": null
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ca81b862f32767bda9be80b35912b188f02e928b5f80af64577a7812d7af846d",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": {
+        "id": "cf_math_e_pyramid_volume_09_v1",
+        "answer": 0.125,
+        "exactAnswer": "1/8",
+        "promptSha256": "d747d962e2b16233b9f5a50a4d8aab3aa0dde1584a84aaef50d56b8a0b69cb37"
+      },
+      "geometryReference": null
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "6600e1c19be7ec32615f4f14e5897697c3248ed5cf04b622f778e97e40a9a06c",
+      "outcome": "assistant_editorially_audited",
+      "checks": [
+        "math_and_exact_key",
+        "KK_language_and_feedback",
+        "skill_topic_alignment",
+        "plausible_distractors",
+        "slot_variation_and_difficulty",
+        "geometry_or_no_diagram_needed",
+        "cross_batch_duplicates"
+      ],
+      "problemFactReference": {
+        "id": "cf_math_e_pyramid_volume_10_v1",
+        "answer": 189,
+        "exactAnswer": "189",
+        "promptSha256": "e979085f4bae022a2a640961957a8a279a764c50b4f709b70c15996a007ce26c"
       },
       "geometryReference": null
     }
