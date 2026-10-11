@@ -1,0 +1,184 @@
+{
+  "run": 1,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/points_lines_angles",
+      "name": "Нүкте, түзу, сәуле және бұрыш"
+    },
+    {
+      "skillId": "math@2026/skill/parallel_perpendicular_plane",
+      "name": "Жазықтықтағы параллельдік және перпендикулярлық"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_d_points_lines_angles_09_v1",
+      "revision": 2,
+      "contentDigest": "a079ec8601201c0075a209e07353382d987563ea2348b69e774d820316736628"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_07_v1",
+      "revision": 2,
+      "contentDigest": "6170e0ee4850177a7244d3121d00dd3c20f2ad58583aa08c4424a6cddb07f3c5"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_10_v1",
+      "revision": 2,
+      "contentDigest": "08ce757f3640bab3df4ef0e07af6d30598c29ec570c50c055c2c7e52b54669b6"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_d_points_lines_angles_01_v1",
+      "type": "angle"
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_02_v1",
+      "type": "angle"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_01_v1",
+      "type": "coordinate_plane"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_02_v1",
+      "type": "angle"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_d_points_lines_angles_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0c4db522d70b7f861b0fbb32d31b79a6b1f778eca0ec9ee5217d7a9de9cce0c1"
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "249a3a5f0a491ef00c3df630f2f7d2c7e6a285f4a7c86382d3d3cc8550961677"
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5767eba4b95bd9138bf72b093faf33f0190ebe011097ccd54c8220ae7b5cf65c"
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "53c8c05c3d9680a1fae67abccbacdcd731858987ab5eb909dd3faf2c9014d2d1"
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "144ec1e894cfd644e913220a290869323dc50fb551dcd56a9bc7f321b47edb8e"
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cfc5cbd53e89050ff6f86a703b60b242eaea1fbc13567cce253ef37f9b0822d0"
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6ff0312693c325234076fb46a912b98644199a7b817d71b6eb9fbe7301cd096d"
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "38377b7374bad026de90c09b643a239aac49012c0a898f5abadb156d0bb9a830"
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "a079ec8601201c0075a209e07353382d987563ea2348b69e774d820316736628"
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d65fb7dfe87e9386e52128462cf0eaf525f9a4e65f96bfa243b630daad5e2a94"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "97f8e320396a6ddb7514bbbce64224631dd6051835b9ce34862b0c09fcadd19e"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "47163289f7c958c939c1089ba75007f396e2f506c7626094b613c636955f9e38"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2dae3cff14b2324744742e34bbd7cd609f7c57e0abbbf16e3a1832a2aa6b032b"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "95051feb35ab0e4b9ec82e35def468b11fd2c1a43c67535b5b6fff77deed092d"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5ed1dbf4de36efcf13fccb2015a1e954363a1a6737f2575e149f34db6081a032"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b46034ced9026d7b731bcf8d53c3f8b8430c15f6e8db3519347a1f7de15af9cf"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "6170e0ee4850177a7244d3121d00dd3c20f2ad58583aa08c4424a6cddb07f3c5"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "74333f0ffa9c831ad551148ad5430b0a6457b6201ccf5ecf6356e9639cba9d82"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "de657796fb6f7aca798b55bc83c907b5809d5ba30954f981ab7dd0954707fac2"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "08ce757f3640bab3df4ef0e07af6d30598c29ec570c50c055c2c7e52b54669b6"
+    }
+  ]
+}

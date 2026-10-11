@@ -53,7 +53,17 @@
     "report:math:abc": "tsx scripts/report-math-batches-abc.ts",
     "predev": "tsx scripts/build-batch-catalog.ts",
     "test:audited-batches": "tsx --test tests/audited-batches.test.ts",
-    "test:audited-batches:browser": "tsx tests/audited-batches-browser.test.ts"
+    "test:audited-batches:browser": "tsx tests/audited-batches-browser.test.ts",
+    "produce:math:d": "tsx scripts/produce-math-batches-de.ts --batch=D",
+    "produce:math:e": "tsx scripts/produce-math-batches-de.ts --batch=E",
+    "audit:math:d": "python scripts/audit-math-batches-de.py d",
+    "audit:math:e": "python scripts/audit-math-batches-de.py e",
+    "audit:math:de:semantic": "python scripts/math-de-reference-solutions.py",
+    "audit:math:de:geometry": "python scripts/audit-math-de-geometry.py",
+    "report:math:de": "tsx scripts/report-math-batches-de.ts",
+    "test:math:de": "tsx --test tests/math-de-production.test.ts",
+    "test:math:de:browser": "tsx tests/math-de-production-browser.test.ts",
+    "test:math:visuals": "tsx --test tests/math-visuals.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

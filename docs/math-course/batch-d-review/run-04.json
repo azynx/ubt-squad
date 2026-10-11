@@ -1,0 +1,209 @@
+{
+  "run": 4,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/triangle_special_lines",
+      "name": "Үшбұрыштың медианасы, биссектрисасы, биіктігі"
+    },
+    {
+      "skillId": "math@2026/skill/quadrilateral_properties",
+      "name": "Төртбұрыштар және параллелограмм"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_d_triangle_special_lines_04_v1",
+      "revision": 2,
+      "contentDigest": "49d07b0784853b39ffbbec2eec843009be9ecd80475a263cac46f8231d3022b1"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_09_v1",
+      "revision": 2,
+      "contentDigest": "357c247101d4a26193fbfe5f074d2a9f03cf2d8056ba99f1ca9d97a2a77d190b"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_10_v1",
+      "revision": 2,
+      "contentDigest": "afbbccfcf6ab6b51ce1f8c1dd89611be0590c404b92fd5d7588519c0699c6422"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_01_v1",
+      "revision": 3,
+      "contentDigest": "abbd4427a0da2d28075aba665379f4dd6d12f11ece71c7d9248228a82bc7018d"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_02_v1",
+      "revision": 2,
+      "contentDigest": "8109e3d037a2ff8aa0b9b147f42391942d2afed2ea28620bf57e39ace4a6fd42"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_04_v1",
+      "revision": 2,
+      "contentDigest": "d6c1743bb06d4f3ac12d19178faa44ffaf036fd24bc22d4594b27f7b9c5c92d7"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_07_v1",
+      "revision": 2,
+      "contentDigest": "d23361e4bc8f23a10bd8f944787e17f942e7909c55e78a48930317bf1fe75955"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_10_v1",
+      "revision": 2,
+      "contentDigest": "6be32455ff211f23098da29ff209bd6d234ee232ce65890b38493546a5fcb39c"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_d_triangle_special_lines_01_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_02_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_01_v1",
+      "type": "quadrilateral"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_02_v1",
+      "type": "quadrilateral"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_d_triangle_special_lines_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "405b04bbe0171828d290b7e5f65a50f99ac9422fea3ca378c13a58b5348c49f5"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4cac3edc86762f601f4c5d229eb2e45ea8b1418fb69df641034a53614faba3cf"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5178c44c6c3b6d21680656fa0858cc8fdce37ba104ea807139aa8755b1bd1a8a"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "49d07b0784853b39ffbbec2eec843009be9ecd80475a263cac46f8231d3022b1"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8562e37c355513bb5c172494fb2d958bbfac5ce39d7c93950e5cb57094e7186c"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "bd00488d8830814f855711c9571c78d0bd81429d67b6915777ccec8354dbbffb"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "76aee68138883d41aaf471296d967e62ef27de7e2737841d31af6e3d4f335f73"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "86ff6556b3b2443fa733157db12b9601a2913b0e3bb0146ad3081e2dda0ef067"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "357c247101d4a26193fbfe5f074d2a9f03cf2d8056ba99f1ca9d97a2a77d190b"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "afbbccfcf6ab6b51ce1f8c1dd89611be0590c404b92fd5d7588519c0699c6422"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_01_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "abbd4427a0da2d28075aba665379f4dd6d12f11ece71c7d9248228a82bc7018d"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "8109e3d037a2ff8aa0b9b147f42391942d2afed2ea28620bf57e39ace4a6fd42"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "551cdce139a892ee8795f26c5cb945d4af4b80c50ca26c5f1e05e9f32366f65a"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "d6c1743bb06d4f3ac12d19178faa44ffaf036fd24bc22d4594b27f7b9c5c92d7"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1274035513e401ed9fce83dc179f16377b2891c91298cbff3fde9f85ef70097d"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cc240e7d6ee9d5f37767b07380e73df5d96935d9f5d8c217df1d9282f554bbae"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "d23361e4bc8f23a10bd8f944787e17f942e7909c55e78a48930317bf1fe75955"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2ce84a9164cce516e95c99f6050d7884e9d24805356c76b6a84272f9ca9c4ab3"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ed4eb08309de28ed1c6ee2e322214c4aeba17326803b49d902f2f32a46fe8367"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "6be32455ff211f23098da29ff209bd6d234ee232ce65890b38493546a5fcb39c"
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "run": 9,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/triangle_metric_lines",
+      "name": "Медиана, биссектриса және биіктік ұзындықтары"
+    },
+    {
+      "skillId": "math@2026/skill/triangle_area",
+      "name": "Үшбұрыш ауданы"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_d_triangle_metric_lines_01_v1",
+      "revision": 2,
+      "contentDigest": "313ec8392f11c02e9a77118448bfab1227b5c2d4df53cba8ed711892bed4946c"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_02_v1",
+      "revision": 2,
+      "contentDigest": "f7196d8374f9b6e27bbc05bef7e999e0a45ae27f712e2e5fd72138f21cf0563f"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_04_v1",
+      "revision": 2,
+      "contentDigest": "a46cf6342de7df77f695a2a5276ca90ba95d6001ec543ebac0e142ae9507618b"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_05_v1",
+      "revision": 2,
+      "contentDigest": "21eb832cb759fc3371386d3e9068c70dfee5b14934d654dc3328e5c5f93deed2"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_07_v1",
+      "revision": 2,
+      "contentDigest": "4d3c041ab74073415ec36ba32b34e21143c60a1c31d3a9bf18ccc720c9e93ef8"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_08_v1",
+      "revision": 2,
+      "contentDigest": "f369bec0c62da3939d4ec67f33e6c2a08adb711d28994be1a92c14a408ff6ff8"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_09_v1",
+      "revision": 2,
+      "contentDigest": "54ae54e03a6cc0ce96e6605395c70b1a151786e3a12c676d93380d62ace5c5b2"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_10_v1",
+      "revision": 2,
+      "contentDigest": "0470c1cafb9ec9c77d16ec1ed7d0903abaf74a4e86c35519a722ec56d4494fe5"
+    },
+    {
+      "id": "cf_math_d_triangle_area_01_v1",
+      "revision": 2,
+      "contentDigest": "f19400fa11df3129ad3b65a74de89b79d3de41f0121920b23f11ee842445a7bd"
+    },
+    {
+      "id": "cf_math_d_triangle_area_02_v1",
+      "revision": 2,
+      "contentDigest": "ba6b4c925826c8b52ca1fbfeadc8e3bd323d91b2dd3974441b844dbe467b335b"
+    },
+    {
+      "id": "cf_math_d_triangle_area_03_v1",
+      "revision": 3,
+      "contentDigest": "96edffb54c650a664ac8a49e8dbf3838987b23b6e64632cd2eaf577e5b268468"
+    },
+    {
+      "id": "cf_math_d_triangle_area_04_v1",
+      "revision": 2,
+      "contentDigest": "88dbc4a4a4b3597e6023cb95a9dcf86a62f749c1dec20d4d4dc6a843fa9330e0"
+    },
+    {
+      "id": "cf_math_d_triangle_area_05_v1",
+      "revision": 2,
+      "contentDigest": "e278cc890f9a89d5b10bc4f31ce1e0d4ca5ba2c15ffd37fc66a5436534a8b00d"
+    },
+    {
+      "id": "cf_math_d_triangle_area_06_v1",
+      "revision": 2,
+      "contentDigest": "9d77072f1b95e2b0b126d820ec367630a96171d764e593bb049960acc50b52d8"
+    },
+    {
+      "id": "cf_math_d_triangle_area_07_v1",
+      "revision": 2,
+      "contentDigest": "0163e27a6d66602010182b63b7099a14184af1f94a7ff5924ea8cb4ca04c5f6b"
+    },
+    {
+      "id": "cf_math_d_triangle_area_08_v1",
+      "revision": 2,
+      "contentDigest": "45e7031451bec003126d74b904c13693d101ee577e4b3ceb1773aee957c3ed43"
+    },
+    {
+      "id": "cf_math_d_triangle_area_09_v1",
+      "revision": 2,
+      "contentDigest": "0e6d5e44527d18b4529760d460b9be65666eae430fc9c5affdd5644c34c30098"
+    },
+    {
+      "id": "cf_math_d_triangle_area_10_v1",
+      "revision": 2,
+      "contentDigest": "1ba2980db3f33c9c276485e62aecfb71bf5cb337a51e91e7005f296f8e1b1506"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_d_triangle_metric_lines_01_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_02_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_triangle_area_01_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_triangle_area_02_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_triangle_area_03_v1",
+      "type": "triangle"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_d_triangle_metric_lines_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "313ec8392f11c02e9a77118448bfab1227b5c2d4df53cba8ed711892bed4946c"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f7196d8374f9b6e27bbc05bef7e999e0a45ae27f712e2e5fd72138f21cf0563f"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f3eafc1d15966195b6795447cc715fa360ff35c79853110b115a46e85d6c9663"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "a46cf6342de7df77f695a2a5276ca90ba95d6001ec543ebac0e142ae9507618b"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "21eb832cb759fc3371386d3e9068c70dfee5b14934d654dc3328e5c5f93deed2"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "bfd6af560dc98e240508ac2b14c8dc879c89c5c059187577d786f61e2ff98922"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "4d3c041ab74073415ec36ba32b34e21143c60a1c31d3a9bf18ccc720c9e93ef8"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_08_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f369bec0c62da3939d4ec67f33e6c2a08adb711d28994be1a92c14a408ff6ff8"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "54ae54e03a6cc0ce96e6605395c70b1a151786e3a12c676d93380d62ace5c5b2"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "0470c1cafb9ec9c77d16ec1ed7d0903abaf74a4e86c35519a722ec56d4494fe5"
+    },
+    {
+      "id": "cf_math_d_triangle_area_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f19400fa11df3129ad3b65a74de89b79d3de41f0121920b23f11ee842445a7bd"
+    },
+    {
+      "id": "cf_math_d_triangle_area_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "ba6b4c925826c8b52ca1fbfeadc8e3bd323d91b2dd3974441b844dbe467b335b"
+    },
+    {
+      "id": "cf_math_d_triangle_area_03_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "96edffb54c650a664ac8a49e8dbf3838987b23b6e64632cd2eaf577e5b268468"
+    },
+    {
+      "id": "cf_math_d_triangle_area_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "88dbc4a4a4b3597e6023cb95a9dcf86a62f749c1dec20d4d4dc6a843fa9330e0"
+    },
+    {
+      "id": "cf_math_d_triangle_area_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "e278cc890f9a89d5b10bc4f31ce1e0d4ca5ba2c15ffd37fc66a5436534a8b00d"
+    },
+    {
+      "id": "cf_math_d_triangle_area_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "9d77072f1b95e2b0b126d820ec367630a96171d764e593bb049960acc50b52d8"
+    },
+    {
+      "id": "cf_math_d_triangle_area_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "0163e27a6d66602010182b63b7099a14184af1f94a7ff5924ea8cb4ca04c5f6b"
+    },
+    {
+      "id": "cf_math_d_triangle_area_08_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "45e7031451bec003126d74b904c13693d101ee577e4b3ceb1773aee957c3ed43"
+    },
+    {
+      "id": "cf_math_d_triangle_area_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "0e6d5e44527d18b4529760d460b9be65666eae430fc9c5affdd5644c34c30098"
+    },
+    {
+      "id": "cf_math_d_triangle_area_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "1ba2980db3f33c9c276485e62aecfb71bf5cb337a51e91e7005f296f8e1b1506"
+    }
+  ]
+}

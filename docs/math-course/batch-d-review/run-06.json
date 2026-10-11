@@ -1,0 +1,208 @@
+{
+  "run": 6,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/polygon_angles",
+      "name": "Көпбұрыштардың бұрыштары"
+    },
+    {
+      "skillId": "math@2026/skill/circle_elements",
+      "name": "Шеңбер, радиус, диаметр және хорда"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_d_polygon_angles_02_v1",
+      "revision": 2,
+      "contentDigest": "65f344adf98a4c9f8a79c7c6eb787c9112f3e9a41da89123d9406fde0a41712e"
+    },
+    {
+      "id": "cf_math_d_polygon_angles_04_v1",
+      "revision": 2,
+      "contentDigest": "451c4c7512023284753a7f3f428de505a79717de427fbd34d7fb4dc3b9554876"
+    },
+    {
+      "id": "cf_math_d_circle_elements_01_v1",
+      "revision": 2,
+      "contentDigest": "81dec48002b0e2f739d87efddc925e2ca456e1d90b525971932a89158282f115"
+    },
+    {
+      "id": "cf_math_d_circle_elements_04_v1",
+      "revision": 2,
+      "contentDigest": "64f598262f8ea257caf94b4ba124ea6e1e23f497fab81313ee650d5d55151070"
+    },
+    {
+      "id": "cf_math_d_circle_elements_06_v1",
+      "revision": 2,
+      "contentDigest": "c53c970ae645e00b89f7b2adbf6fc1278b35fe321d7df46959a08ff410067752"
+    },
+    {
+      "id": "cf_math_d_circle_elements_07_v1",
+      "revision": 3,
+      "contentDigest": "13c70eaa7d96d204122a860f5a85f39c655ac751d47e8a59f17665a300fe844e"
+    },
+    {
+      "id": "cf_math_d_circle_elements_10_v1",
+      "revision": 2,
+      "contentDigest": "2598619b30d79ffc18fb56d70b1654a97df565a0d6f5a7f131d8e77eef270179"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_d_polygon_angles_01_v1",
+      "type": "quadrilateral"
+    },
+    {
+      "id": "cf_math_d_polygon_angles_02_v1",
+      "type": "quadrilateral"
+    },
+    {
+      "id": "cf_math_d_circle_elements_01_v1",
+      "type": "circle"
+    },
+    {
+      "id": "cf_math_d_circle_elements_02_v1",
+      "type": "circle"
+    },
+    {
+      "id": "cf_math_d_circle_elements_07_v1",
+      "type": "circle"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_d_polygon_angles_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c7459ce84ae746e4cdb5ea98715a881b9feceb815bccf70838165f5cc925acff"
+    },
+    {
+      "id": "cf_math_d_polygon_angles_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "65f344adf98a4c9f8a79c7c6eb787c9112f3e9a41da89123d9406fde0a41712e"
+    },
+    {
+      "id": "cf_math_d_polygon_angles_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "eb784314fcd2df4e4cfda46c2ab42f969e4adb621231288e3f4b9aac23c2a3a5"
+    },
+    {
+      "id": "cf_math_d_polygon_angles_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "451c4c7512023284753a7f3f428de505a79717de427fbd34d7fb4dc3b9554876"
+    },
+    {
+      "id": "cf_math_d_polygon_angles_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "88e7209e415d44524b4799454d054414e3d0911c889b5c80d3c8a9a94c5b6a3e"
+    },
+    {
+      "id": "cf_math_d_polygon_angles_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5bf860c5d06435ec5f49639991acdfc5729ae324c546c22195fa2bc07c2b303c"
+    },
+    {
+      "id": "cf_math_d_polygon_angles_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "173ca372e936f54d67969b7eb9ec09cfe0de075beee77f76eabbe3a26ef64bb1"
+    },
+    {
+      "id": "cf_math_d_polygon_angles_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8afdbd45142d886eab4c3e28a2befcac9cea9a696b74f32a8f624f74e7183d5a"
+    },
+    {
+      "id": "cf_math_d_polygon_angles_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5fc4d5eb45a99707c25fddd105b59ea49f1a6e28d22fbd94cd1d41b22b09aac1"
+    },
+    {
+      "id": "cf_math_d_polygon_angles_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3c5d9405f1e98dcba2eb7ae594e458a4c03904c881bc6a6ed03a904f0f27d26c"
+    },
+    {
+      "id": "cf_math_d_circle_elements_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "81dec48002b0e2f739d87efddc925e2ca456e1d90b525971932a89158282f115"
+    },
+    {
+      "id": "cf_math_d_circle_elements_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d889ad862e45880813c5d9336650b93a4df767866dd13704c9e0aa5e6e709ea5"
+    },
+    {
+      "id": "cf_math_d_circle_elements_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "96c918416574a520e316546b3bde7038937d590543683da19d08a8530409b415"
+    },
+    {
+      "id": "cf_math_d_circle_elements_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "64f598262f8ea257caf94b4ba124ea6e1e23f497fab81313ee650d5d55151070"
+    },
+    {
+      "id": "cf_math_d_circle_elements_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cab3c6081228e52f3bc22d3c026941133ce897b7cc26b4bd6db27dbe51b369d2"
+    },
+    {
+      "id": "cf_math_d_circle_elements_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "c53c970ae645e00b89f7b2adbf6fc1278b35fe321d7df46959a08ff410067752"
+    },
+    {
+      "id": "cf_math_d_circle_elements_07_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "13c70eaa7d96d204122a860f5a85f39c655ac751d47e8a59f17665a300fe844e"
+    },
+    {
+      "id": "cf_math_d_circle_elements_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4b41f97e38d223671f6ba50139c6eabf753842b333a71bde66ce6da80034f146"
+    },
+    {
+      "id": "cf_math_d_circle_elements_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f659e22940c419d094ae69f15694995cc9db387fe9779c561a57944754321a8d"
+    },
+    {
+      "id": "cf_math_d_circle_elements_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "2598619b30d79ffc18fb56d70b1654a97df565a0d6f5a7f131d8e77eef270179"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 # Mathematics granular skill map — production coverage
 
-Base main: `b62a17e`. Specification: `math@2026`.
+Base main: `420d9d222b66b4ce0cf4ded1e703a9d00dd37432`. Specification: `math@2026`.
 
-**145 skills, 1450 planned KK units. Batches A�C: 870 generated units, 87 staged packs, 0 new approvals/publications.**
+**145 skills, 1450 planned KK units. Batches A�C: 1450 generated units, 145 staged packs, 0 new approvals/publications.**
 
 Official IDs and KK wording below are read from the unchanged pinned specification. KK/RU skill names, prerequisites, pack recipes and proposed scopes are SQUAD pedagogy. Batches A–C use the merged topic/skill mapping authorized for production; D/E retain their review gates. Content approval is separate and all new units remain needs_review. Prerequisites guide teaching, never unlock gates.
 
@@ -28,14 +28,12 @@ The official analysis topic is broad; it does not explicitly enumerate derivativ
 - `math@2026/skill/antiderivative_integral`
 - `math@2026/skill/area_under_graph`
 - `math@2026/skill/applied_equation_models`
-- `math@2026/skill/polyhedron_sections`
-- `math@2026/skill/section_metric_relations`
 
 ## Existing pilot and coverage
 
 20 Mathematics revision-2 pilot units have a prior founder editorial APPROVE decision in the pinned preflight manifest, while the repository Factory records remain needs_review. This report does not infer production Firestore publication. IDs, versions, skillIds and content digests are preserved. Proposed reuse references below are not remappings, duplicated content, or credited complete granular packs. An editor must confirm each fit; changing an approved payload requires a new reviewed revision.
 
-87 granular skills have 10 private directly assigned units each; 58 have no generated pack. There are 0 published complete granular packs. 20 pilot reuse candidates and existing Hub seed slices stay accessible under their original foundation skill IDs. No foundation or legacy ID is removed.
+145 granular skills have 10 private directly assigned units each; 0 have no generated pack. There are 0 published complete granular packs. 20 pilot reuse candidates and existing Hub seed slices stay accessible under their original foundation skill IDs. No foundation or legacy ID is removed.
 
 ## Batches
 
@@ -249,20 +247,20 @@ Official topic: `math@2026/topic/14`
 
 | skillId | KK / RU name | Prerequisites (math@2026/skill/ prefix) | Recipe / count | Visual requirement | Current coverage |
 | --- | --- | --- | --- | --- | --- |
-| math@2026/skill/points_lines_angles | Нүкте, түзу, сәуле және бұрыш<br>Точка, прямая, луч и угол | — | mathematics / 10 | angle | 0 private assigned; no candidates |
-| math@2026/skill/parallel_perpendicular_plane | Жазықтықтағы параллельдік және перпендикулярлық<br>Параллельность и перпендикулярность на плоскости | points_lines_angles | mathematics / 10 | angle | 0 private assigned; no candidates |
-| math@2026/skill/angle_relationships | Сыбайлас, вертикаль және сәйкес бұрыштар<br>Смежные, вертикальные и соответственные углы | parallel_perpendicular_plane | mathematics / 10 | angle | 0 private assigned; no candidates |
-| math@2026/skill/triangle_types_angles | Үшбұрыш түрлері және бұрыштар қосындысы<br>Виды треугольников и сумма углов | angle_relationships | mathematics / 10 | triangle | 0 private assigned; no candidates |
-| math@2026/skill/triangle_congruence | Үшбұрыштар теңдігінің белгілері<br>Признаки равенства треугольников | triangle_types_angles | mathematics / 10 | triangle | 0 private assigned; no candidates |
-| math@2026/skill/triangle_similarity | Үшбұрыштар ұқсастығының белгілері<br>Признаки подобия треугольников | triangle_types_angles | mathematics / 10 | triangle | 0 private assigned; no candidates |
-| math@2026/skill/triangle_special_lines | Үшбұрыштың медианасы, биссектрисасы, биіктігі<br>Медиана, биссектриса и высота треугольника | triangle_types_angles | mathematics / 10 | triangle | 0 private assigned; no candidates |
-| math@2026/skill/quadrilateral_properties | Төртбұрыштар және параллелограмм<br>Четырёхугольники и параллелограмм | parallel_perpendicular_plane | mathematics / 10 | coordinate | 0 private assigned; no candidates |
-| math@2026/skill/rectangle_rhombus_square | Тіктөртбұрыш, ромб және шаршы қасиеттері<br>Свойства прямоугольника, ромба и квадрата | quadrilateral_properties | mathematics / 10 | coordinate | 0 private assigned; no candidates |
-| math@2026/skill/trapezoid_properties | Трапеция және орта сызық<br>Трапеция и средняя линия | quadrilateral_properties | mathematics / 10 | coordinate | 0 private assigned; no candidates |
-| math@2026/skill/polygon_angles | Көпбұрыштардың бұрыштары<br>Углы многоугольников | triangle_types_angles | mathematics / 10 | coordinate | 0 private assigned; no candidates |
-| math@2026/skill/circle_elements | Шеңбер, радиус, диаметр және хорда<br>Окружность, радиус, диаметр и хорда | points_lines_angles | mathematics / 10 | circle | 0 private assigned; no candidates |
-| math@2026/skill/tangent_secant_relations | Жанама, қиюшы және олардың орналасуы<br>Касательная, секущая и их положение | circle_elements, parallel_perpendicular_plane | mathematics / 10 | circle | 0 private assigned; no candidates |
-| math@2026/skill/central_inscribed_angles | Центрлік және іштей сызылған бұрыштар<br>Центральные и вписанные углы | circle_elements, triangle_types_angles | mathematics / 10 | circle | 0 private assigned; no candidates |
+| math@2026/skill/points_lines_angles | Нүкте, түзу, сәуле және бұрыш<br>Точка, прямая, луч и угол | — | mathematics / 10 | angle | 10 private assigned; no candidates |
+| math@2026/skill/parallel_perpendicular_plane | Жазықтықтағы параллельдік және перпендикулярлық<br>Параллельность и перпендикулярность на плоскости | points_lines_angles | mathematics / 10 | angle | 10 private assigned; no candidates |
+| math@2026/skill/angle_relationships | Сыбайлас, вертикаль және сәйкес бұрыштар<br>Смежные, вертикальные и соответственные углы | parallel_perpendicular_plane | mathematics / 10 | angle | 10 private assigned; no candidates |
+| math@2026/skill/triangle_types_angles | Үшбұрыш түрлері және бұрыштар қосындысы<br>Виды треугольников и сумма углов | angle_relationships | mathematics / 10 | triangle | 10 private assigned; no candidates |
+| math@2026/skill/triangle_congruence | Үшбұрыштар теңдігінің белгілері<br>Признаки равенства треугольников | triangle_types_angles | mathematics / 10 | triangle | 10 private assigned; no candidates |
+| math@2026/skill/triangle_similarity | Үшбұрыштар ұқсастығының белгілері<br>Признаки подобия треугольников | triangle_types_angles | mathematics / 10 | triangle | 10 private assigned; no candidates |
+| math@2026/skill/triangle_special_lines | Үшбұрыштың медианасы, биссектрисасы, биіктігі<br>Медиана, биссектриса и высота треугольника | triangle_types_angles | mathematics / 10 | triangle | 10 private assigned; no candidates |
+| math@2026/skill/quadrilateral_properties | Төртбұрыштар және параллелограмм<br>Четырёхугольники и параллелограмм | parallel_perpendicular_plane | mathematics / 10 | coordinate | 10 private assigned; no candidates |
+| math@2026/skill/rectangle_rhombus_square | Тіктөртбұрыш, ромб және шаршы қасиеттері<br>Свойства прямоугольника, ромба и квадрата | quadrilateral_properties | mathematics / 10 | coordinate | 10 private assigned; no candidates |
+| math@2026/skill/trapezoid_properties | Трапеция және орта сызық<br>Трапеция и средняя линия | quadrilateral_properties | mathematics / 10 | coordinate | 10 private assigned; no candidates |
+| math@2026/skill/polygon_angles | Көпбұрыштардың бұрыштары<br>Углы многоугольников | triangle_types_angles | mathematics / 10 | coordinate | 10 private assigned; no candidates |
+| math@2026/skill/circle_elements | Шеңбер, радиус, диаметр және хорда<br>Окружность, радиус, диаметр и хорда | points_lines_angles | mathematics / 10 | circle | 10 private assigned; no candidates |
+| math@2026/skill/tangent_secant_relations | Жанама, қиюшы және олардың орналасуы<br>Касательная, секущая и их положение | circle_elements, parallel_perpendicular_plane | mathematics / 10 | circle | 10 private assigned; no candidates |
+| math@2026/skill/central_inscribed_angles | Центрлік және іштей сызылған бұрыштар<br>Центральные и вписанные углы | circle_elements, triangle_types_angles | mathematics / 10 | circle | 10 private assigned; no candidates |
 
 ### 15 — Метрикалық қатыстар. Векторлар және түрлендірулер.
 
@@ -270,22 +268,22 @@ Official topic: `math@2026/topic/15`
 
 | skillId | KK / RU name | Prerequisites (math@2026/skill/ prefix) | Recipe / count | Visual requirement | Current coverage |
 | --- | --- | --- | --- | --- | --- |
-| math@2026/skill/pythagorean_theorem | Пифагор теоремасы<br>Теорема Пифагора | triangle_types_angles, root_properties | mathematics / 10 | triangle | 0 private assigned; no candidates |
-| math@2026/skill/special_right_triangles | 30°, 45°, 60° тікбұрышты үшбұрыштар<br>Прямоугольные треугольники 30°, 45°, 60° | pythagorean_theorem, trig_ratios | mathematics / 10 | triangle | 0 private assigned; no candidates |
-| math@2026/skill/triangle_metric_lines | Медиана, биссектриса және биіктік ұзындықтары<br>Длины медианы, биссектрисы и высоты | triangle_special_lines, pythagorean_theorem | mathematics / 10 | triangle | 0 private assigned; no candidates |
-| math@2026/skill/triangle_area | Үшбұрыш ауданы<br>Площадь треугольника | triangle_special_lines | mathematics / 10 | triangle | 0 private assigned; no candidates |
-| math@2026/skill/sine_cosine_rules | Синустар және косинустар теоремалары<br>Теоремы синусов и косинусов | trig_ratios, triangle_types_angles | mathematics / 10 | triangle | 0 private assigned; no candidates |
-| math@2026/skill/similarity_metric_ratios | Ұқсастықтағы ұзындық пен аудан қатынастары<br>Отношения длин и площадей при подобии | triangle_similarity, triangle_area | mathematics / 10 | triangle | 0 private assigned; no candidates |
-| math@2026/skill/quadrilateral_areas | Төртбұрыштардың аудандары<br>Площади четырёхугольников | quadrilateral_properties, triangle_area | mathematics / 10 | coordinate | 0 private assigned; no candidates |
-| math@2026/skill/circle_length_arc | Шеңбер ұзындығы және доға<br>Длина окружности и дуга | circle_elements, radians_unit_circle | mathematics / 10 | circle | 0 private assigned; no candidates |
-| math@2026/skill/circle_area_sector | Дөңгелек және сектор ауданы<br>Площадь круга и сектора | circle_length_arc | mathematics / 10 | circle | 0 private assigned; no candidates |
-| math@2026/skill/circle_metric_relations | Хорда, жанама және қиюшының метрлік қатынастары<br>Метрические соотношения хорд, касательных и секущих | tangent_secant_relations, triangle_similarity | mathematics / 10 | circle | 0 private assigned; no candidates |
-| math@2026/skill/inscribed_circumscribed | Іштей және сырттай сызылған шеңберлер<br>Вписанные и описанные окружности | triangle_metric_lines, central_inscribed_angles | mathematics / 10 | triangle, circle | 0 private assigned; no candidates |
-| math@2026/skill/coordinate_distance_midpoint | Жазықтықтағы қашықтық және кесінді ортасы<br>Расстояние и середина отрезка на плоскости | pythagorean_theorem | mathematics / 10 | coordinate | 0 private assigned; no candidates |
-| math@2026/skill/line_circle_equations | Түзу және шеңбер теңдеулері<br>Уравнения прямой и окружности | coordinate_distance_midpoint, linear_equations | mathematics / 10 | coordinate | 0 private assigned; no candidates |
-| math@2026/skill/planar_vector_operations | Жазықтықтағы векторлар және амалдар<br>Векторы на плоскости и операции | coordinate_distance_midpoint | mathematics / 10 | vector | 0 private assigned; no candidates |
-| math@2026/skill/planar_scalar_product | Жазықтықтағы скаляр көбейтінді<br>Скалярное произведение на плоскости | planar_vector_operations, sine_cosine_rules | mathematics / 10 | vector | 0 private assigned; no candidates |
-| math@2026/skill/planar_transformations | Қозғалыс, симметрия және гомотетия<br>Движение, симметрия и гомотетия | coordinate_distance_midpoint, triangle_similarity | mathematics / 10 | coordinate | 0 private assigned; no candidates |
+| math@2026/skill/pythagorean_theorem | Пифагор теоремасы<br>Теорема Пифагора | triangle_types_angles, root_properties | mathematics / 10 | triangle | 10 private assigned; no candidates |
+| math@2026/skill/special_right_triangles | 30°, 45°, 60° тікбұрышты үшбұрыштар<br>Прямоугольные треугольники 30°, 45°, 60° | pythagorean_theorem, trig_ratios | mathematics / 10 | triangle | 10 private assigned; no candidates |
+| math@2026/skill/triangle_metric_lines | Медиана, биссектриса және биіктік ұзындықтары<br>Длины медианы, биссектрисы и высоты | triangle_special_lines, pythagorean_theorem | mathematics / 10 | triangle | 10 private assigned; no candidates |
+| math@2026/skill/triangle_area | Үшбұрыш ауданы<br>Площадь треугольника | triangle_special_lines | mathematics / 10 | triangle | 10 private assigned; no candidates |
+| math@2026/skill/sine_cosine_rules | Синустар және косинустар теоремалары<br>Теоремы синусов и косинусов | trig_ratios, triangle_types_angles | mathematics / 10 | triangle | 10 private assigned; no candidates |
+| math@2026/skill/similarity_metric_ratios | Ұқсастықтағы ұзындық пен аудан қатынастары<br>Отношения длин и площадей при подобии | triangle_similarity, triangle_area | mathematics / 10 | triangle | 10 private assigned; no candidates |
+| math@2026/skill/quadrilateral_areas | Төртбұрыштардың аудандары<br>Площади четырёхугольников | quadrilateral_properties, triangle_area | mathematics / 10 | coordinate | 10 private assigned; no candidates |
+| math@2026/skill/circle_length_arc | Шеңбер ұзындығы және доға<br>Длина окружности и дуга | circle_elements, radians_unit_circle | mathematics / 10 | circle | 10 private assigned; no candidates |
+| math@2026/skill/circle_area_sector | Дөңгелек және сектор ауданы<br>Площадь круга и сектора | circle_length_arc | mathematics / 10 | circle | 10 private assigned; no candidates |
+| math@2026/skill/circle_metric_relations | Хорда, жанама және қиюшының метрлік қатынастары<br>Метрические соотношения хорд, касательных и секущих | tangent_secant_relations, triangle_similarity | mathematics / 10 | circle | 10 private assigned; no candidates |
+| math@2026/skill/inscribed_circumscribed | Іштей және сырттай сызылған шеңберлер<br>Вписанные и описанные окружности | triangle_metric_lines, central_inscribed_angles | mathematics / 10 | triangle, circle | 10 private assigned; no candidates |
+| math@2026/skill/coordinate_distance_midpoint | Жазықтықтағы қашықтық және кесінді ортасы<br>Расстояние и середина отрезка на плоскости | pythagorean_theorem | mathematics / 10 | coordinate | 10 private assigned; no candidates |
+| math@2026/skill/line_circle_equations | Түзу және шеңбер теңдеулері<br>Уравнения прямой и окружности | coordinate_distance_midpoint, linear_equations | mathematics / 10 | coordinate | 10 private assigned; no candidates |
+| math@2026/skill/planar_vector_operations | Жазықтықтағы векторлар және амалдар<br>Векторы на плоскости и операции | coordinate_distance_midpoint | mathematics / 10 | vector | 10 private assigned; no candidates |
+| math@2026/skill/planar_scalar_product | Жазықтықтағы скаляр көбейтінді<br>Скалярное произведение на плоскости | planar_vector_operations, sine_cosine_rules | mathematics / 10 | vector | 10 private assigned; no candidates |
+| math@2026/skill/planar_transformations | Қозғалыс, симметрия және гомотетия<br>Движение, симметрия и гомотетия | coordinate_distance_midpoint, triangle_similarity | mathematics / 10 | coordinate | 10 private assigned; no candidates |
 
 ## 09 Cтереометрия
 
@@ -295,15 +293,15 @@ Official topic: `math@2026/topic/16`
 
 | skillId | KK / RU name | Prerequisites (math@2026/skill/ prefix) | Recipe / count | Visual requirement | Current coverage |
 | --- | --- | --- | --- | --- | --- |
-| math@2026/skill/space_incidence | Кеңістіктегі нүкте, түзу және жазықтық<br>Точка, прямая и плоскость в пространстве | points_lines_angles | mathematics / 10 | solid | 0 private assigned; no candidates |
-| math@2026/skill/space_parallelism | Кеңістіктегі параллельдік<br>Параллельность в пространстве | space_incidence, parallel_perpendicular_plane | mathematics / 10 | solid | 0 private assigned; no candidates |
-| math@2026/skill/space_perpendicularity | Кеңістіктегі перпендикулярлық<br>Перпендикулярность в пространстве | space_incidence, parallel_perpendicular_plane | mathematics / 10 | solid | 0 private assigned; no candidates |
-| math@2026/skill/prisms_structure | Призма және параллелепипед құрылысы<br>Строение призмы и параллелепипеда | space_parallelism, quadrilateral_properties | mathematics / 10 | solid | 0 private assigned; no candidates |
-| math@2026/skill/pyramids_structure | Пирамида және оның элементтері<br>Пирамида и её элементы | space_incidence, triangle_types_angles | mathematics / 10 | solid | 0 private assigned; no candidates |
-| math@2026/skill/cylinder_structure | Цилиндр және оның элементтері<br>Цилиндр и его элементы | space_parallelism, circle_elements | mathematics / 10 | solid | 0 private assigned; no candidates |
-| math@2026/skill/cone_structure | Конус және оның элементтері<br>Конус и его элементы | pyramids_structure, circle_elements | mathematics / 10 | solid | 0 private assigned; no candidates |
-| math@2026/skill/sphere_structure | Сфера және шар<br>Сфера и шар | circle_elements, space_incidence | mathematics / 10 | solid | 0 private assigned; no candidates |
-| math@2026/skill/polyhedron_sections | Көпжақтың жазықтықпен қимасы<br>Сечение многогранника плоскостью | prisms_structure, pyramids_structure, space_incidence | mathematics / 10 | solid | 0 private assigned; no candidates |
+| math@2026/skill/space_incidence | Кеңістіктегі нүкте, түзу және жазықтық<br>Точка, прямая и плоскость в пространстве | points_lines_angles | mathematics / 10 | solid | 10 private assigned; no candidates |
+| math@2026/skill/space_parallelism | Кеңістіктегі параллельдік<br>Параллельность в пространстве | space_incidence, parallel_perpendicular_plane | mathematics / 10 | solid | 10 private assigned; no candidates |
+| math@2026/skill/space_perpendicularity | Кеңістіктегі перпендикулярлық<br>Перпендикулярность в пространстве | space_incidence, parallel_perpendicular_plane | mathematics / 10 | solid | 10 private assigned; no candidates |
+| math@2026/skill/prisms_structure | Призма және параллелепипед құрылысы<br>Строение призмы и параллелепипеда | space_parallelism, quadrilateral_properties | mathematics / 10 | solid | 10 private assigned; no candidates |
+| math@2026/skill/pyramids_structure | Пирамида және оның элементтері<br>Пирамида и её элементы | space_incidence, triangle_types_angles | mathematics / 10 | solid | 10 private assigned; no candidates |
+| math@2026/skill/cylinder_structure | Цилиндр және оның элементтері<br>Цилиндр и его элементы | space_parallelism, circle_elements | mathematics / 10 | solid | 10 private assigned; no candidates |
+| math@2026/skill/cone_structure | Конус және оның элементтері<br>Конус и его элементы | pyramids_structure, circle_elements | mathematics / 10 | solid | 10 private assigned; no candidates |
+| math@2026/skill/sphere_structure | Сфера және шар<br>Сфера и шар | circle_elements, space_incidence | mathematics / 10 | solid | 10 private assigned; no candidates |
+| math@2026/skill/polyhedron_sections | Көпжақтың жазықтықпен қимасы<br>Сечение многогранника плоскостью | prisms_structure, pyramids_structure, space_incidence | mathematics / 10 | solid | 10 private assigned; no candidates |
 
 ### 17 — Кеңістіктегі метрикалық қатыстар.
 
@@ -311,18 +309,18 @@ Official topic: `math@2026/topic/17`
 
 | skillId | KK / RU name | Prerequisites (math@2026/skill/ prefix) | Recipe / count | Visual requirement | Current coverage |
 | --- | --- | --- | --- | --- | --- |
-| math@2026/skill/space_angles | Кеңістіктегі түзулер мен жазықтықтар арасындағы бұрыш<br>Углы между прямыми и плоскостями | space_parallelism, space_perpendicularity, trig_ratios | mathematics / 10 | solid | 0 private assigned; no candidates |
-| math@2026/skill/space_distances | Нүктеден түзуге және жазықтыққа қашықтық<br>Расстояние от точки до прямой и плоскости | space_perpendicularity, pythagorean_theorem | mathematics / 10 | solid | 0 private assigned; no candidates |
-| math@2026/skill/skew_lines_distance | Айқас түзулер арасындағы қашықтық<br>Расстояние между скрещивающимися прямыми | space_distances | mathematics / 10 | solid | 0 private assigned; no candidates |
-| math@2026/skill/prism_surface | Призманың бетінің ауданы<br>Площадь поверхности призмы | prisms_structure, quadrilateral_areas | mathematics / 10 | solid | 0 private assigned; no candidates |
-| math@2026/skill/prism_volume | Призманың көлемі<br>Объём призмы | prisms_structure, triangle_area, quadrilateral_areas | mathematics / 10 | solid | 0 private assigned; no candidates |
-| math@2026/skill/pyramid_surface | Пирамиданың бетінің ауданы<br>Площадь поверхности пирамиды | pyramids_structure, triangle_area, pythagorean_theorem | mathematics / 10 | solid | 0 private assigned; no candidates |
-| math@2026/skill/pyramid_volume | Пирамиданың көлемі<br>Объём пирамиды | pyramids_structure, prism_volume | mathematics / 10 | solid | 0 private assigned; no candidates |
-| math@2026/skill/cylinder_surface_volume | Цилиндрдің бетінің ауданы және көлемі<br>Площадь поверхности и объём цилиндра | cylinder_structure, circle_area_sector, prism_volume | mathematics / 10 | solid | 0 private assigned; no candidates |
-| math@2026/skill/cone_surface_volume | Конустың бетінің ауданы және көлемі<br>Площадь поверхности и объём конуса | cone_structure, pythagorean_theorem, circle_area_sector | mathematics / 10 | solid | 0 private assigned; no candidates |
-| math@2026/skill/sphere_surface_volume | Шардың бетінің ауданы және көлемі<br>Площадь поверхности и объём шара | sphere_structure, circle_area_sector | mathematics / 10 | solid | 0 private assigned; no candidates |
-| math@2026/skill/section_metric_relations | Қимадағы метрлік қатынастар<br>Метрические соотношения в сечениях | polyhedron_sections, space_distances, triangle_area | mathematics / 10 | solid | 0 private assigned; no candidates |
-| math@2026/skill/composite_solids | Құрама денелердің аудан-көлем моделі<br>Модели площади и объёма составных тел | prism_volume, pyramid_volume, cylinder_surface_volume, cone_surface_volume | mathematics / 10 | solid | 0 private assigned; no candidates |
+| math@2026/skill/space_angles | Кеңістіктегі түзулер мен жазықтықтар арасындағы бұрыш<br>Углы между прямыми и плоскостями | space_parallelism, space_perpendicularity, trig_ratios | mathematics / 10 | solid | 10 private assigned; no candidates |
+| math@2026/skill/space_distances | Нүктеден түзуге және жазықтыққа қашықтық<br>Расстояние от точки до прямой и плоскости | space_perpendicularity, pythagorean_theorem | mathematics / 10 | solid | 10 private assigned; no candidates |
+| math@2026/skill/skew_lines_distance | Айқас түзулер арасындағы қашықтық<br>Расстояние между скрещивающимися прямыми | space_distances | mathematics / 10 | solid | 10 private assigned; no candidates |
+| math@2026/skill/prism_surface | Призманың бетінің ауданы<br>Площадь поверхности призмы | prisms_structure, quadrilateral_areas | mathematics / 10 | solid | 10 private assigned; no candidates |
+| math@2026/skill/prism_volume | Призманың көлемі<br>Объём призмы | prisms_structure, triangle_area, quadrilateral_areas | mathematics / 10 | solid | 10 private assigned; no candidates |
+| math@2026/skill/pyramid_surface | Пирамиданың бетінің ауданы<br>Площадь поверхности пирамиды | pyramids_structure, triangle_area, pythagorean_theorem | mathematics / 10 | solid | 10 private assigned; no candidates |
+| math@2026/skill/pyramid_volume | Пирамиданың көлемі<br>Объём пирамиды | pyramids_structure, prism_volume | mathematics / 10 | solid | 10 private assigned; no candidates |
+| math@2026/skill/cylinder_surface_volume | Цилиндрдің бетінің ауданы және көлемі<br>Площадь поверхности и объём цилиндра | cylinder_structure, circle_area_sector, prism_volume | mathematics / 10 | solid | 10 private assigned; no candidates |
+| math@2026/skill/cone_surface_volume | Конустың бетінің ауданы және көлемі<br>Площадь поверхности и объём конуса | cone_structure, pythagorean_theorem, circle_area_sector | mathematics / 10 | solid | 10 private assigned; no candidates |
+| math@2026/skill/sphere_surface_volume | Шардың бетінің ауданы және көлемі<br>Площадь поверхности и объём шара | sphere_structure, circle_area_sector | mathematics / 10 | solid | 10 private assigned; no candidates |
+| math@2026/skill/section_metric_relations | Қимадағы метрлік қатынастар<br>Метрические соотношения в сечениях | polyhedron_sections, space_distances, triangle_area | mathematics / 10 | solid | 10 private assigned; no candidates |
+| math@2026/skill/composite_solids | Құрама денелердің аудан-көлем моделі<br>Модели площади и объёма составных тел | prism_volume, pyramid_volume, cylinder_surface_volume, cone_surface_volume | mathematics / 10 | solid | 10 private assigned; no candidates |
 
 ## 10 Кеңістіктегі векторлар мен түрлендірулер
 
@@ -332,13 +330,13 @@ Official topic: `math@2026/topic/18`
 
 | skillId | KK / RU name | Prerequisites (math@2026/skill/ prefix) | Recipe / count | Visual requirement | Current coverage |
 | --- | --- | --- | --- | --- | --- |
-| math@2026/skill/vector_3d_coordinates | Кеңістіктегі вектор координаталары<br>Координаты вектора в пространстве | planar_vector_operations, space_incidence | mathematics / 10 | vector | 0 private assigned; no candidates |
-| math@2026/skill/vector_3d_operations | Кеңістіктегі векторларға амалдар<br>Операции с векторами в пространстве | vector_3d_coordinates | mathematics / 10 | vector | 0 private assigned; no candidates |
-| math@2026/skill/vector_3d_length | Кеңістіктегі вектор ұзындығы<br>Длина вектора в пространстве | vector_3d_coordinates, pythagorean_theorem | mathematics / 10 | vector | 0 private assigned; no candidates |
-| math@2026/skill/vector_3d_scalar_product | Кеңістіктегі скаляр көбейтінді<br>Скалярное произведение в пространстве | vector_3d_operations, planar_scalar_product | mathematics / 10 | vector | 0 private assigned; no candidates |
-| math@2026/skill/vector_3d_angle | Векторлар арасындағы бұрыш<br>Угол между векторами | vector_3d_scalar_product, vector_3d_length | mathematics / 10 | vector | 0 private assigned; no candidates |
-| math@2026/skill/vector_space_relations | Векторлармен параллельдік пен перпендикулярлық<br>Параллельность и перпендикулярность через векторы | vector_3d_scalar_product, space_parallelism, space_perpendicularity | mathematics / 10 | vector | 0 private assigned; no candidates |
-| math@2026/skill/space_transformations | Кеңістіктегі симметрия және түрлендірулер<br>Симметрия и преобразования в пространстве | vector_3d_coordinates, planar_transformations | mathematics / 10 | vector | 0 private assigned; no candidates |
+| math@2026/skill/vector_3d_coordinates | Кеңістіктегі вектор координаталары<br>Координаты вектора в пространстве | planar_vector_operations, space_incidence | mathematics / 10 | vector | 10 private assigned; no candidates |
+| math@2026/skill/vector_3d_operations | Кеңістіктегі векторларға амалдар<br>Операции с векторами в пространстве | vector_3d_coordinates | mathematics / 10 | vector | 10 private assigned; no candidates |
+| math@2026/skill/vector_3d_length | Кеңістіктегі вектор ұзындығы<br>Длина вектора в пространстве | vector_3d_coordinates, pythagorean_theorem | mathematics / 10 | vector | 10 private assigned; no candidates |
+| math@2026/skill/vector_3d_scalar_product | Кеңістіктегі скаляр көбейтінді<br>Скалярное произведение в пространстве | vector_3d_operations, planar_scalar_product | mathematics / 10 | vector | 10 private assigned; no candidates |
+| math@2026/skill/vector_3d_angle | Векторлар арасындағы бұрыш<br>Угол между векторами | vector_3d_scalar_product, vector_3d_length | mathematics / 10 | vector | 10 private assigned; no candidates |
+| math@2026/skill/vector_space_relations | Векторлармен параллельдік пен перпендикулярлық<br>Параллельность и перпендикулярность через векторы | vector_3d_scalar_product, space_parallelism, space_perpendicularity | mathematics / 10 | vector | 10 private assigned; no candidates |
+| math@2026/skill/space_transformations | Кеңістіктегі симметрия және түрлендірулер<br>Симметрия и преобразования в пространстве | vector_3d_coordinates, planar_transformations | mathematics / 10 | vector | 10 private assigned; no candidates |
 
 ## Validation and source
 

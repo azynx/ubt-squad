@@ -1,0 +1,2796 @@
+{
+  "implementation": "Separate problem-fact geometry, incidence and exact SymPy vector/equation references; no answerModel input",
+  "assessments": 464,
+  "errors": [],
+  "factoryFileSha256": {
+    "d": "bd31af563326329c525ec5b2c60843b49482c118f32de66781ddbf5b3d19f851",
+    "e": "e420b638b59397bc44c9e54e24cadb5f45ddaea006207f9f6a715ffbbcc6a1c9"
+  },
+  "checks": [
+    {
+      "id": "cf_math_d_points_lines_angles_03_v1",
+      "answer": 360.0,
+      "exactAnswer": "360",
+      "promptSha256": "fc858d49708f4c4693ed6bdfad00c88c16034b0444b651f991ffb4842f9bd066"
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_04_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "3c12c28c171c95cf9842830fa1b9431e9172a72fa8cdb24b966da4505208ea10"
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_05_v1",
+      "answer": 115.0,
+      "exactAnswer": "115",
+      "promptSha256": "54b22041e59f28f12b00a792fcdf319ba881dde4cb3ade594d3a6d2f93b11b36"
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_06_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "947d356b0abea1aaa234f9e50d0c55422fe765ff3cb58e02626cb26b625c101d"
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_07_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "88463c9c73b60072cad442e996742179a94406003c02b826a44e368b530b54f1"
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_08_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "49be68d6710ec12086cf798dd74d99cbb99f97c56151be8e0b6e88e7faa81d86"
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_09_v1",
+      "answer": 18.0,
+      "exactAnswer": "18",
+      "promptSha256": "61adb7fbb4380034718f33e31712dcb0a6ea1b0fc1f397b6cba8843e912a214b"
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_10_v1",
+      "answer": 137.0,
+      "exactAnswer": "137",
+      "promptSha256": "909eb32c168e8c348058340c0721f7b643b54463b9c6825122f27a8cef847310"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_03_v1",
+      "answer": 3.0,
+      "exactAnswer": "3",
+      "promptSha256": "01c121073ce9796b4ace0a3358a839d3c009f99a0383ece3fc8359ba1a205e10"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_04_v1",
+      "answer": -0.25,
+      "exactAnswer": "-1/4",
+      "promptSha256": "5efa92b25d67942a2c40181daf0c683a02967933633a53d4c86d84ed2cfd1e31"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_05_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "ed6abf8d96109eefdac1724ffb272f8a3b6b085bdca03ce1852406e69c22f404"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_06_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "755e41af4186e8734003e9c8801e824ec64def54a8cc20d2e0db13fe64841ceb"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_07_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "58cda36ae462b98d088fb03b0f85ef105a78643fd1fe17712a5ec5d782f3a0b5"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_08_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "ab43caf2571bcd4a67a64134601d04e81b915587ca07fb3e55bc7d8c38c2a9a5"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_09_v1",
+      "answer": -1.0,
+      "exactAnswer": "-1",
+      "promptSha256": "5f7664ea6516341930a56dd01e60a2f04fd225cb2ff1caedac62e267c3e41b84"
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_10_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "ea257ad7563038b3569d247728993d316f0e0357b40c352db47b018b0dbae64f"
+    },
+    {
+      "id": "cf_math_d_angle_relationships_03_v1",
+      "answer": 73.0,
+      "exactAnswer": "73",
+      "promptSha256": "7928ccad7c71f2378cd2ba97cf7895f7362c93b4bc9aad5a5dc064e12d151d8e"
+    },
+    {
+      "id": "cf_math_d_angle_relationships_04_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "c0e4315281e2d4d14298b2770eb5884463de05a713a2b7ef9c0a6138b83e2c54"
+    },
+    {
+      "id": "cf_math_d_angle_relationships_05_v1",
+      "answer": 52.0,
+      "exactAnswer": "52",
+      "promptSha256": "184fc4b3853efe7c7ce30893b8e5e2c3f4aad112d47072faab0ff959493e4a89"
+    },
+    {
+      "id": "cf_math_d_angle_relationships_06_v1",
+      "answer": 70.0,
+      "exactAnswer": "70",
+      "promptSha256": "ff8c29e0bc041d18f7c91263981f62ff7e271473b65346db774d2e63f32b70ff"
+    },
+    {
+      "id": "cf_math_d_angle_relationships_07_v1",
+      "answer": 10.0,
+      "exactAnswer": "10",
+      "promptSha256": "d2758b9e7aaf5ddcad10f3a389c77fe11af88138b79c881e39c7f2bf04f73c7c"
+    },
+    {
+      "id": "cf_math_d_angle_relationships_08_v1",
+      "answer": 180.0,
+      "exactAnswer": "180",
+      "promptSha256": "f915863b420ec92b50311d1884161666af8687d194042f0862af939fe15a7258"
+    },
+    {
+      "id": "cf_math_d_angle_relationships_09_v1",
+      "answer": 42.0,
+      "exactAnswer": "42",
+      "promptSha256": "bec69ea35967de792633668c5209b426720035c1c92d84a57806e956f17b0ddc"
+    },
+    {
+      "id": "cf_math_d_angle_relationships_10_v1",
+      "answer": 70.0,
+      "exactAnswer": "70",
+      "promptSha256": "6b0b2da9875d6165bfa1c0cb003a5d453890171c863b4ada66472543fce433dd"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_03_v1",
+      "answer": 70.0,
+      "exactAnswer": "70",
+      "promptSha256": "704141bb339d56ffb57c0f0402c47938d2ddbab1c579d0ab2e5af7cccc305f40"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_04_v1",
+      "answer": 65.0,
+      "exactAnswer": "65",
+      "promptSha256": "192f6b993627594d1525943a72c6ea6a995299abf7ca0677a48c6062197f8e3f"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_05_v1",
+      "answer": 60.0,
+      "exactAnswer": "60",
+      "promptSha256": "6793be39e61e8d60858a9f959520c678edf25d69665c74f1c066bbda433d6065"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_06_v1",
+      "answer": 55.0,
+      "exactAnswer": "55",
+      "promptSha256": "6fdbc6e287f3f2f977f48eac698b0325f167536916faba93b21658128fff6e7d"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_07_v1",
+      "answer": 70.0,
+      "exactAnswer": "70",
+      "promptSha256": "b11e8fbb4c3d03022cb2fdcb5828841cd3043c4131fe46fb34b1d093ba55302b"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_08_v1",
+      "answer": 105.0,
+      "exactAnswer": "105",
+      "promptSha256": "b6e31f4ec6c6ebcaa12c11f8d51ed6555f988613686b8ac0ba2daecc190fe998"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_09_v1",
+      "answer": 36.0,
+      "exactAnswer": "36",
+      "promptSha256": "25131ed3bdffda4a2f4bada8f9fc38cf4cf3acb09369ab3d7c18c1534a7def28"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_10_v1",
+      "answer": 48.0,
+      "exactAnswer": "48",
+      "promptSha256": "75d6acc2071dd245c8095e9bc300a6ef66f4db28878b37bed07aec6fa3443aa6"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_03_v1",
+      "answer": 9.0,
+      "exactAnswer": "9",
+      "promptSha256": "ea86dddb7ec6a747dde904726644eba580c96743d15b88c7efb0a6c751ddb677"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_04_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "62edd6ae1c7a481db42cb492df8b66c2038ea2b6c2db0d413ad75a685f379a55"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_05_v1",
+      "answer": 18.0,
+      "exactAnswer": "18",
+      "promptSha256": "1bbc2927c3ceaa1e2ed8ce3f916c1726e22eb5b8bb3769a318a9cfb0aa2d2e60"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_06_v1",
+      "answer": 24.0,
+      "exactAnswer": "24",
+      "promptSha256": "03f42ade42d1b3d6cb63ad37ed980fd790038a344c2e6f8f9a0d2aaf986e0afa"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_07_v1",
+      "answer": 20.0,
+      "exactAnswer": "20",
+      "promptSha256": "77d87ef7746d729f33c8b4159b641685b9388bc8ef40ef0909b219915321f31e"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_08_v1",
+      "answer": 3.0,
+      "exactAnswer": "3",
+      "promptSha256": "9dde21274eb0551db0e88a237945b2b104a8bc3b2db4233e21e31dfaf0684253"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_09_v1",
+      "answer": 38.0,
+      "exactAnswer": "38",
+      "promptSha256": "a9efe494ba1b32d356e294d190e936920ce9bb5c9eb5f28b03a2a0ebb230edae"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_10_v1",
+      "answer": 31.0,
+      "exactAnswer": "31",
+      "promptSha256": "e3275f7e3364cff1c5e2f80c33afd414b91727c8f76488c2830bdacd521e01b6"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_03_v1",
+      "answer": 3.0,
+      "exactAnswer": "3",
+      "promptSha256": "9fc2c2fae00993362c35a91a88f56cca01f3df98c5cda60dcdc242622f5d63ea"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_04_v1",
+      "answer": 4.0,
+      "exactAnswer": "4",
+      "promptSha256": "f89d4c9ed8bb2a21e6a24dcd8856aa13c2d38e527b437c415489d78beba59de3"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_05_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "21dec019b224631c98f384c596c51c707157122216168d48d08ef3691429ff22"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_06_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "bb557ce4b7fee7ab591ef0773fc5d1b297bad7be0ffbfe709271304a9da333eb"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_07_v1",
+      "answer": 300.0,
+      "exactAnswer": "300",
+      "promptSha256": "cb6eb29e676716f665aaedf3f458cdbe9b3d5b114848607c04cbd359f803bdf5"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_08_v1",
+      "answer": 2.0,
+      "exactAnswer": "2",
+      "promptSha256": "e7b1fd5f6dba6ccc901a4dd1644b27549438eecde92b76d2f2993842f93e2837"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_09_v1",
+      "answer": 14.0,
+      "exactAnswer": "14",
+      "promptSha256": "b0a405d73dde4aab6858ddb14e5dcc0269865ada517f3090812f073d9eb7c0af"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_10_v1",
+      "answer": 15.0,
+      "exactAnswer": "15",
+      "promptSha256": "4157e10d037304e56f05a306908e738eb0a04c63cd7bf99ff856f8bd58225237"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_03_v1",
+      "answer": 9.0,
+      "exactAnswer": "9",
+      "promptSha256": "f016664567edd2ca29b884d674fa657ecbf76482ccb84ea14591aa7eb2b15070"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_04_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "175d2407f1fde8e0677f4bd8ef2ecbb0670b4240bbebbc6363194412a80e6479"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_05_v1",
+      "answer": 38.0,
+      "exactAnswer": "38",
+      "promptSha256": "380717ecfd9b665ba8cb2e1644e225af7a04fe262c6fc327b69f14cffc626647"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_06_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "2103c242f8d84a296aed29861574cef3df654ffab68fbb9d192f961b6143e2a4"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_07_v1",
+      "answer": 10.0,
+      "exactAnswer": "10",
+      "promptSha256": "dbeb7c20dbeccdc3a089f8527ede642846bd6ec3787555df36eb19386da29bf9"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_08_v1",
+      "answer": 2.0,
+      "exactAnswer": "2",
+      "promptSha256": "abff2d1fd884d46ab5f0d40ae98b17cd77015b7e6f5bc4830dce29718d0a9ccf"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_09_v1",
+      "answer": 0.6666666666666666,
+      "exactAnswer": "2/3",
+      "promptSha256": "1e18ad9b438d8ba4442086fe73555beb22470ecf7a29df98d862eb4f232cb650"
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_10_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "fb9ccb986366cf7a6a2973968d34c5aef89252730a426837a0562907c75ae08c"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_03_v1",
+      "answer": 13.0,
+      "exactAnswer": "13",
+      "promptSha256": "f6be867f6edd74c7f8071bddddc3b42067638530ad70e1e62e4145497b5a63b3"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_04_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "fd4c9b6279ab8e4d87ccf29b2d051056dd1184fb81ddd0adc79e534a7d1b691d"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_05_v1",
+      "answer": 112.0,
+      "exactAnswer": "112",
+      "promptSha256": "f06907cce6e5eb824aad0540097f2856de68409a8c66e7f981d394274c0a4017"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_06_v1",
+      "answer": 36.0,
+      "exactAnswer": "36",
+      "promptSha256": "4d5b94c321c143c3c61c36f705592f83b616a61fd72c922e0c78cd81cfcaee48"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_07_v1",
+      "answer": 22.0,
+      "exactAnswer": "22",
+      "promptSha256": "0211f2e2853729a294dc2b19fa894761ed4977a2ddfabf6c0a394aafe5371a9f"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_08_v1",
+      "answer": 360.0,
+      "exactAnswer": "360",
+      "promptSha256": "df8c6c2625a6a71e53c84c8f8809a0464f774aae0298776ae224b47417ac50aa"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_09_v1",
+      "answer": 13.0,
+      "exactAnswer": "13",
+      "promptSha256": "be69cf80e24b82c8442c5ef205bf49626ddd161c2bed5faa894e32950dd0fdde"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_10_v1",
+      "answer": 111.0,
+      "exactAnswer": "111",
+      "promptSha256": "64fde7191fa2ea5bf9b489933f2be0e59a6db4537ef1136428809153bf6800ec"
+    },
+    {
+      "id": "cf_math_d_rectangle_rhombus_square_03_v1",
+      "answer": 28.0,
+      "exactAnswer": "28",
+      "promptSha256": "2f66524191ed519d8876c3a0aa02d269ccf83ddff74bf57ec5223865475028b6"
+    },
+    {
+      "id": "cf_math_d_rectangle_rhombus_square_04_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "641450510d07ab3eff651ad8ad8eeed9d60fd637239ce0ef81a4b7e2bc69089d"
+    },
+    {
+      "id": "cf_math_d_rectangle_rhombus_square_05_v1",
+      "answer": 13.0,
+      "exactAnswer": "13",
+      "promptSha256": "8a37c33e15c44f84a411c3523d076038bc503ff1d320a7a147063ca6a7226c89"
+    },
+    {
+      "id": "cf_math_d_rectangle_rhombus_square_06_v1",
+      "answer": 9.0,
+      "exactAnswer": "9",
+      "promptSha256": "e066083149adc7c8efe6ac70e8b8df211b34223e8f74d8f5f3ca61fe1402d704"
+    },
+    {
+      "id": "cf_math_d_rectangle_rhombus_square_07_v1",
+      "answer": 52.0,
+      "exactAnswer": "52",
+      "promptSha256": "408cd3bc1a8febf609fedefa2d1ef3962d7b0ba73187e1202cf81bd3f724af3b"
+    },
+    {
+      "id": "cf_math_d_rectangle_rhombus_square_08_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "069eedb2f254cabd655f6bfe0d7ce58b2a8d782a06409330c2a62897f2d3c3a7"
+    },
+    {
+      "id": "cf_math_d_rectangle_rhombus_square_09_v1",
+      "answer": 25.0,
+      "exactAnswer": "25",
+      "promptSha256": "e7036f31976e6459f499cea883b1631dd0f63157f94e269c54325fd4f2e35406"
+    },
+    {
+      "id": "cf_math_d_rectangle_rhombus_square_10_v1",
+      "answer": 44.0,
+      "exactAnswer": "44",
+      "promptSha256": "12189162722cf0f6259f1bf571acdc67d9d3e928283a0bff14da68fbf72915fd"
+    },
+    {
+      "id": "cf_math_d_trapezoid_properties_03_v1",
+      "answer": 10.0,
+      "exactAnswer": "10",
+      "promptSha256": "3be830953181ed09a7bcec23d1fbf6b68d77d3e778eaddbef25cd17bacff1b45"
+    },
+    {
+      "id": "cf_math_d_trapezoid_properties_04_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "ad7b55c86597567a246c754b5d578018846749c098fcab9c9650cd394a98fa18"
+    },
+    {
+      "id": "cf_math_d_trapezoid_properties_05_v1",
+      "answer": 62.0,
+      "exactAnswer": "62",
+      "promptSha256": "7884f7f17286e648ae474479e733be6ee03f54ce8e5d968d22731ddb7207431e"
+    },
+    {
+      "id": "cf_math_d_trapezoid_properties_06_v1",
+      "answer": 14.0,
+      "exactAnswer": "14",
+      "promptSha256": "bd7eadae572c287e9977608af319968fb12b348d9e925d6793672c2ae0a5b0c0"
+    },
+    {
+      "id": "cf_math_d_trapezoid_properties_07_v1",
+      "answer": 36.0,
+      "exactAnswer": "36",
+      "promptSha256": "565b52a0e2d222cab2f0dcdfebfdc8edc3b9e5e3d0e22d5f9dc52f24abee5562"
+    },
+    {
+      "id": "cf_math_d_trapezoid_properties_08_v1",
+      "answer": 14.0,
+      "exactAnswer": "14",
+      "promptSha256": "9b1161aba8c0ee1eb663e5c9ea2dacdabb06e6f984b6587ff524d28cc83b3356"
+    },
+    {
+      "id": "cf_math_d_trapezoid_properties_09_v1",
+      "answer": 75.0,
+      "exactAnswer": "75",
+      "promptSha256": "c13fe2dfc0bb462853c7fa1c65b9a053e206b4daa45a09c6412011dcaf031da5"
+    },
+    {
+      "id": "cf_math_d_trapezoid_properties_10_v1",
+      "answer": 6.0,
+      "exactAnswer": "6",
+      "promptSha256": "29910ebeb9a81bdcd1824ae46c7bfbdbe25398eb29c7bcbb01fa66d02207d5b1"
+    },
+    {
+      "id": "cf_math_d_polygon_angles_03_v1",
+      "answer": 540.0,
+      "exactAnswer": "540",
+      "promptSha256": "311c00269c7b6dc2ff89abe161636f3fc1001e5ccb314579a6d7f8dddd28e6e1"
+    },
+    {
+      "id": "cf_math_d_polygon_angles_04_v1",
+      "answer": 1080.0,
+      "exactAnswer": "1080",
+      "promptSha256": "b95c278d1701ccb6e5bf4475f54beca9a2e0062951a4d5d89e5aee25604304a9"
+    },
+    {
+      "id": "cf_math_d_polygon_angles_05_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "41b65030e5d4a672cb3cd039786e805b61a8739747ed4cdbe8b052346fd29a9c"
+    },
+    {
+      "id": "cf_math_d_polygon_angles_06_v1",
+      "answer": 60.0,
+      "exactAnswer": "60",
+      "promptSha256": "1a515000db0f5d9887ef523be7442c56101c5f1ebbd59f68264a8a122f6d0c53"
+    },
+    {
+      "id": "cf_math_d_polygon_angles_07_v1",
+      "answer": 144.0,
+      "exactAnswer": "144",
+      "promptSha256": "f91f50005622240fde1c9c816c90a8bd79d65a1c9ae49aea8894218fb0d5be7e"
+    },
+    {
+      "id": "cf_math_d_polygon_angles_08_v1",
+      "answer": 360.0,
+      "exactAnswer": "360",
+      "promptSha256": "f5771925bc70002044a9ad1e4ca2d9f8bc673a174e04fc9600ab7b8ba56baff3"
+    },
+    {
+      "id": "cf_math_d_polygon_angles_09_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "69943179eebf7cdcade8cb49256e3888a8b56717d8c42a759333eba1694ee652"
+    },
+    {
+      "id": "cf_math_d_polygon_angles_10_v1",
+      "answer": 40.0,
+      "exactAnswer": "40",
+      "promptSha256": "17fd5bd26aef1021089e4f1ed82aef1cc54ad9c593401a70de00713bdba98750"
+    },
+    {
+      "id": "cf_math_d_circle_elements_03_v1",
+      "answer": 9.0,
+      "exactAnswer": "9",
+      "promptSha256": "d325cbef74c62e95adf6c908dbb36bc44a489fa93c3991c83013b358c8daed43"
+    },
+    {
+      "id": "cf_math_d_circle_elements_04_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "bfd3831af468c764b7d5963c5b68fd054cd956aab138e59d369d6e413db9e0a2"
+    },
+    {
+      "id": "cf_math_d_circle_elements_05_v1",
+      "answer": 14.0,
+      "exactAnswer": "14",
+      "promptSha256": "bf6c4ad9093773e1489ae4fd7f350e0452d80cb400eee5de4ded5728ed1c09c0"
+    },
+    {
+      "id": "cf_math_d_circle_elements_06_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "8c43cc064037bd3514e85fdb227aed9ff32e0742777164bd32644ada27f3dc90"
+    },
+    {
+      "id": "cf_math_d_circle_elements_07_v1",
+      "answer": 24.0,
+      "exactAnswer": "24",
+      "promptSha256": "cde71728dcaa629400f4358eb9c0526312db3f9c4df63827dc52b4d65f7c6b8e"
+    },
+    {
+      "id": "cf_math_d_circle_elements_08_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "a55e16201fc7404f2ac3f353a88960c598556388fdbe635dcdd2bae1966752dd"
+    },
+    {
+      "id": "cf_math_d_circle_elements_09_v1",
+      "answer": 11.0,
+      "exactAnswer": "11",
+      "promptSha256": "fab933c05358882185826b6dc0c56d6eb230797ffe450f50199c58cb76f1f851"
+    },
+    {
+      "id": "cf_math_d_circle_elements_10_v1",
+      "answer": 20.0,
+      "exactAnswer": "20",
+      "promptSha256": "36fd273f90a54f362f5b906b8babb49da6b58d58d2dbb6e7ece36555788a0ad9"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_03_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "f286a6c0614674b8d36a25b34152c68300368121ec465bd32cabc7f4a065acca"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_04_v1",
+      "answer": 2.0,
+      "exactAnswer": "2",
+      "promptSha256": "8781260d3f9689c285ab2d8c65abd1461cc14d1a7dc80268808b4b449d4ab2ad"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_05_v1",
+      "answer": 11.0,
+      "exactAnswer": "11",
+      "promptSha256": "7b490e9b9170597c8ab1ef4969419e1ab5ac9ca510af0c3286edab93b270116a"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_06_v1",
+      "answer": 28.0,
+      "exactAnswer": "28",
+      "promptSha256": "e1b1d4227c91f753d9ed02e2b621d564783aaf6de708543e18462532347fb9d1"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_07_v1",
+      "answer": 11.0,
+      "exactAnswer": "11",
+      "promptSha256": "2791855b0d5587c182586527afc0c0614a396d213cf4507313d9237c57f10460"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_08_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "36565ebec41c49a52d6dc7339e65fda7dda08767e8e94ad29197b8a4b134f66c"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_09_v1",
+      "answer": 2.0,
+      "exactAnswer": "2",
+      "promptSha256": "e813487301646e4ea75b5881f476e62557a6fa90ae42dd5e55652d24b078be69"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_10_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "7c7d2cf2136d7799545d3e69f187b1b482df53da9c7410fe34e96ab8053c6e58"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_03_v1",
+      "answer": 50.0,
+      "exactAnswer": "50",
+      "promptSha256": "583a00bcd403ac15510137930ca517a6ddcf9c932da67c27217768904cd284f0"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_04_v1",
+      "answer": 70.0,
+      "exactAnswer": "70",
+      "promptSha256": "152c3050b1fe9313893fa4ff1949a3615aeed3c40cbc0ef4246d7b0303761b2d"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_05_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "bbe74c86845a212b7403dd2ca7390b81f5ebaa1cb6eb9bc328ee2e61dacd55d3"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_06_v1",
+      "answer": 48.0,
+      "exactAnswer": "48",
+      "promptSha256": "8007d6d5421677db5a9b1c079fef27553df691fbc6cdab8519673565fbac928e"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_07_v1",
+      "answer": 140.0,
+      "exactAnswer": "140",
+      "promptSha256": "b0f466e4bd6b0a40941ab5c1a2908e5856db765e3454386efec60995b2332030"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_08_v1",
+      "answer": 54.0,
+      "exactAnswer": "54",
+      "promptSha256": "e05db56f4eb0668d751a12ea9f71bb6614401e06e50459b0ca7debfe0b14186d"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_09_v1",
+      "answer": 68.0,
+      "exactAnswer": "68",
+      "promptSha256": "299c3eb7e8ee2fea9c66d16aed524da49ff3b791a985779c1696cec876d9cd85"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_10_v1",
+      "answer": 36.0,
+      "exactAnswer": "36",
+      "promptSha256": "587a8643da68af3ceaf4ac359e10ddcff34fd6997c489066c7ed72e8661ae2c0"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_03_v1",
+      "answer": 10.0,
+      "exactAnswer": "10",
+      "promptSha256": "a05f848354453448797ab8f3cf6f6239d49d91d8e439eaae0d2119c340f6d618"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_04_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "6a3fd8161a6d2d98d9a6e5a2064af0d529069755158d580bc72e9bcd10d1dcff"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_05_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "e86a33e295de2f3d788f169bc1a2adc90664b36d1ea1946225fd27b09bbde10b"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_06_v1",
+      "answer": 15.0,
+      "exactAnswer": "15",
+      "promptSha256": "d2e0a898a2ea62c70b69d5dc1c457f0b3d56c74573ea533b747c605eca86c55f"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_07_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "a2b033c8affeca8f20120a404f1cf2a77bf9074c4eaec5181fe78397d3604a26"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_08_v1",
+      "answer": 169.0,
+      "exactAnswer": "169",
+      "promptSha256": "aff9974c19c60b2ed0c12d2e744921c5966f4b670f3689c7a36a179b9e2d97bc"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_09_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "61433e44597ec6d6cf2c1cedc4c6927d20a7575c1eea229ff2ab22f8225b80fb"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_10_v1",
+      "answer": 13.0,
+      "exactAnswer": "13",
+      "promptSha256": "3165f6d51b27c968d33bcb2556f45b0f181d11fb61023abba4b9f6bce917d543"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_03_v1",
+      "answer": 9.0,
+      "exactAnswer": "9",
+      "promptSha256": "6671d107fd68abac25115ef0e8717ebbf8ccf5079cceb0fd1e318d554215293a"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_04_v1",
+      "answer": 18.0,
+      "exactAnswer": "18",
+      "promptSha256": "ffb11278bb868375e99247794fad421ca07e96506ddd1d6e96da60444a6861a3"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_05_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "50a0700444c0f0640b69d62906e0753ed21170ae12847594b511764284e59ebe"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_06_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "e12c95dc0b7d269fc37a0451d56f3943940a0d3f5d2921a4c7c9ed827fc972d4"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_07_v1",
+      "answer": 6.0,
+      "exactAnswer": "6",
+      "promptSha256": "32bba4cf5a4a66bc992144e3b284d59e406e8795d4c1bb474eafd7d49bf31eb8"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_08_v1",
+      "answer": 14.0,
+      "exactAnswer": "14",
+      "promptSha256": "7210be6a3f3f3c63a8b397535ba0f4527ece25681284dd378885c5e636e0df89"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_09_v1",
+      "answer": 30.0,
+      "exactAnswer": "30",
+      "promptSha256": "3322e7e428f0d20d5639b31680912c3e11889229794f4b5883f574a37b39c6db"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_10_v1",
+      "answer": 10.0,
+      "exactAnswer": "10",
+      "promptSha256": "8d78d4e0e49cf38f5f8e1bccb5901f906e085821c7cbda11a04e16cd114c8d72"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_03_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "c25382f7c96b20b9772654321601e9a5fac9f8f89f2f95c35f484336aa5c9ef9"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_04_v1",
+      "answer": 4.8,
+      "exactAnswer": "24/5",
+      "promptSha256": "73ab977176d16d6f4f270f2208d37b0522b59412ca0e825781a8ab1e418cfa26"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_05_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "8d36eb178046485fb5f59e0de349e65c8d308327a1ff44add94ac3e7b49aad4e"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_06_v1",
+      "answer": 13.0,
+      "exactAnswer": "13",
+      "promptSha256": "2d170d6a59195bbd8fe9341625fef8cca74996bca2db0f3ef20631d159a546fa"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_07_v1",
+      "answer": 6.0,
+      "exactAnswer": "6",
+      "promptSha256": "eac500000ebf72a1c00d492e158d27cf7ef487ecd464ba7f0781a4b91134822e"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_08_v1",
+      "answer": 6.0,
+      "exactAnswer": "6",
+      "promptSha256": "eb431a5e82b8cc28d319857e4a183fb681990bcbb4136ff599826bcb876174ec"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_09_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "a2e26e44a168def09782f7cc5202875775c904c80fbcd6cadcec4084fa585303"
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_10_v1",
+      "answer": 14.7,
+      "exactAnswer": "147/10",
+      "promptSha256": "f9ce72aa8cf1060870e4bf22fca00015b150509147ff8f593cdb64e66087dd96"
+    },
+    {
+      "id": "cf_math_d_triangle_area_03_v1",
+      "answer": 35.0,
+      "exactAnswer": "35",
+      "promptSha256": "58e03a9af7e4854a3a3c9de9f03b41af382209cce7544b3bffe8fffc74e72ac4"
+    },
+    {
+      "id": "cf_math_d_triangle_area_04_v1",
+      "answer": 18.0,
+      "exactAnswer": "18",
+      "promptSha256": "544ccb0bb781158681670af76680587491f1abaa02b29384519f6db0a30c83f8"
+    },
+    {
+      "id": "cf_math_d_triangle_area_05_v1",
+      "answer": 84.0,
+      "exactAnswer": "84",
+      "promptSha256": "958f7ff1dfcde60c12fbf00dc0b542db7a5ea20cbc8d78de1096667cd223cdbc"
+    },
+    {
+      "id": "cf_math_d_triangle_area_06_v1",
+      "answer": 12000.0,
+      "exactAnswer": "12000",
+      "promptSha256": "386693d2ab326fa9a655cb5fd13736453f99a4a1ba1cf650af211e457db2ca63"
+    },
+    {
+      "id": "cf_math_d_triangle_area_07_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "5269af02f1bb49884ac89a7fc345a7e896a8bfbe280425ad820badd716e34c7a"
+    },
+    {
+      "id": "cf_math_d_triangle_area_08_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "1ecdf2e13dc0efa66a73a138d21a066123b34524ccf2a2c953211c0488a1dfb2"
+    },
+    {
+      "id": "cf_math_d_triangle_area_09_v1",
+      "answer": 0.6666666666666666,
+      "exactAnswer": "2/3",
+      "promptSha256": "4e6063b84bedb4ae6abc1fe9923bbbadb4fa5a843b010baa21e6c24006e540ba"
+    },
+    {
+      "id": "cf_math_d_triangle_area_10_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "350822b6d47560ce29e06be2ef53643186c21e5dc008f29b0dda5135f258b535"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_03_v1",
+      "answer": 19.0,
+      "exactAnswer": "19",
+      "promptSha256": "0b0a1aaba44f799c126987f3d71a69e3acc0e74a27d86d78f162c7c72f54c4d9"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_04_v1",
+      "answer": 37.0,
+      "exactAnswer": "37",
+      "promptSha256": "5e4840f43fd2d013435bff11919114a511aaa6efb71ce495530a9e5816a8e058"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_05_v1",
+      "answer": 37.0,
+      "exactAnswer": "37",
+      "promptSha256": "565150ace530668f3d6e47b09d011125392fcbc660b091fba3c0c09bcf1b118e"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_06_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "f1dcb13463f668c2bd810e46d1c05f6e80f76b926d9bae8d3190680fed6993d5"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_07_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "5b058291d17f6f50e51fd13410193178c373ac03636be6bd32c6d50cfebf4cb8"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_08_v1",
+      "answer": 13.0,
+      "exactAnswer": "13",
+      "promptSha256": "c0827654a3f585ed0760786b65d382e63adf90b11e6f7b86294f94fc48ebb21c"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_09_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "5425164d7a06fe765e2231e356b9d1c15d0be4167760e2a1f6994029ff438a8e"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_10_v1",
+      "answer": 0.5,
+      "exactAnswer": "1/2",
+      "promptSha256": "9216623c0dfcb73366bb0e20521001bf9ba5336cb7f0d16aa7535c9768e78887"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_03_v1",
+      "answer": 9.0,
+      "exactAnswer": "9",
+      "promptSha256": "ac7e3ff1daff473f5da8bfd2202784fee45c9819c62039aa5470bc18b2638a2b"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_04_v1",
+      "answer": 4.0,
+      "exactAnswer": "4",
+      "promptSha256": "f40671c45c325963f7145d3b722330330d73e92ef795901854c60babc118830a"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_05_v1",
+      "answer": 54.0,
+      "exactAnswer": "54",
+      "promptSha256": "67f63f44168a7dcb8e50c8584619e0841f65d36eebd8c3e38c849bf7dd75b9fb"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_06_v1",
+      "answer": 2000.0,
+      "exactAnswer": "2000",
+      "promptSha256": "23cec2bb9b8b05c1aff8b4a2bb93e7e474a6855dd7a9f4fbf485dc319e6709be"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_07_v1",
+      "answer": 30.0,
+      "exactAnswer": "30",
+      "promptSha256": "a358603472805dc9baf5b7c6d707f293c142f9e6a9ffe5d749cc9d52c7dbe263"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_08_v1",
+      "answer": 10.0,
+      "exactAnswer": "10",
+      "promptSha256": "ce2adb4a902fe40791f4978326e058645780b51505ef466993bceb13b04517e7"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_09_v1",
+      "answer": 0.25,
+      "exactAnswer": "1/4",
+      "promptSha256": "72210c490f6137a8d36365acb0d2b0a9914a5365ec945d56ea9b6be21de8b4fd"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_10_v1",
+      "answer": 16.0,
+      "exactAnswer": "16",
+      "promptSha256": "f1e340bb5e7eeaa4b270fee152a5483a983a5895c9e86eb0362f5090706c05bb"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_03_v1",
+      "answer": 45.0,
+      "exactAnswer": "45",
+      "promptSha256": "3ab2f681d27b6ab0b0e207f974ed22bf5994be28904571efa10c0702e904114c"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_04_v1",
+      "answer": 40.0,
+      "exactAnswer": "40",
+      "promptSha256": "e573f07e4b0d1cc2dcae07ca598cabef543c55109c5341878323ed5fb6b5bde0"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_05_v1",
+      "answer": 96.0,
+      "exactAnswer": "96",
+      "promptSha256": "7df87c8eb5a067527275f9e318c4ce93e8090717fd607587abacf5ecbf143549"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_06_v1",
+      "answer": 160.0,
+      "exactAnswer": "160",
+      "promptSha256": "69670468b0cbd6880badf97e996faa96a21009c10ee5c7c0b31b6eb14ae2616c"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_07_v1",
+      "answer": 74.0,
+      "exactAnswer": "74",
+      "promptSha256": "41434a0a16eaf1c819617e2638571429615bc42b022bfaf96da38e95436ceb18"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_08_v1",
+      "answer": 42.0,
+      "exactAnswer": "42",
+      "promptSha256": "6e3a19433233761988925a100ac3cdd591df24584ba0186ea7bb3a2cf79bf88a"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_09_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "fe71b8a6a46903c306c170f6c18cd1e1068425289f82692bf3d1a2541a11330e"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_10_v1",
+      "answer": 50.0,
+      "exactAnswer": "50",
+      "promptSha256": "431568b124042e4cbcb9e4979b275d16c0b14dc815df045797356e7918db07d5"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_03_v1",
+      "answer": 10.0,
+      "exactAnswer": "10",
+      "promptSha256": "6a2ac943f4adc5fe06793300efea5529b9e0778af0c0cd65f10bf67f160288b7"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_04_v1",
+      "answer": 14.0,
+      "exactAnswer": "14",
+      "promptSha256": "7eb2fd82a3908f1ae52f58c20718cc093b6e0071b8c18528e6006b4ede9d4e86"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_05_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "0fc410254e12cc8568ef28bcac6bc30321daf57e28a57578e5def730a4835ae2"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_06_v1",
+      "answer": 6.0,
+      "exactAnswer": "6",
+      "promptSha256": "ff3004c9bbf2949d80cc0f1e8f333adc0eae87a1e38418598ff216ae0fddec8c"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_07_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "1321b3b905fd9ce719dc4cd3127e88fb7b48b7d8e02b3f01ffa5aceed05be5c0"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_08_v1",
+      "answer": 9.0,
+      "exactAnswer": "9",
+      "promptSha256": "2965109ad4a9e7b92c1eed49b4e343498b1ffcd1d4b5b7161ce8bbea3509959d"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_09_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "5c86f99ad78f32808a3b1d316537d7b4f16e09e8958bb8ce846cf827d42a34b5"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_10_v1",
+      "answer": 16.0,
+      "exactAnswer": "16",
+      "promptSha256": "66728d913f7a009f6d8af85bc95a2ca0030fc6b65ac8ffbade169732284f4c54"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_03_v1",
+      "answer": 49.0,
+      "exactAnswer": "49",
+      "promptSha256": "6ee818bb088142943333087e6a16efce6a8aa940feea4dae50d7c6383b1fb22c"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_04_v1",
+      "answer": 25.0,
+      "exactAnswer": "25",
+      "promptSha256": "499968eea940f2338e1c7083e0b69d45c84d3396e9c90238de59bc7917905329"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_05_v1",
+      "answer": 4.0,
+      "exactAnswer": "4",
+      "promptSha256": "fab368a2e7ac36a947ac90fa15533d0a3fbd039c31f712c3674897a2eb80b0ac"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_06_v1",
+      "answer": 27.0,
+      "exactAnswer": "27",
+      "promptSha256": "8a2ef8b1145f6ffb2edfae52c96d6d7211a1c960307c639822bc152c62e021f1"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_07_v1",
+      "answer": 64.0,
+      "exactAnswer": "64",
+      "promptSha256": "9ce215005593a7483987086719ba1c0469b0061d1afc95645375c79817f6cc36"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_08_v1",
+      "answer": 18.0,
+      "exactAnswer": "18",
+      "promptSha256": "8139907d8c919620720b1ed7b0af0a7d53b684a966fb7fb72128ed0d4e98fd03"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_09_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "4e5982335e8ae748207aa260138a5e8c0b20a1a605d3efd9218dd6ab6f8e87ec"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_10_v1",
+      "answer": 6.0,
+      "exactAnswer": "6",
+      "promptSha256": "65ca184dd5ff091fc0129bef3e05a2cfae6db5e11c718e3a9315e0ba2079bb47"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_03_v1",
+      "answer": 6.0,
+      "exactAnswer": "6",
+      "promptSha256": "623952e70f7aacb811bef0390707151577517cd1650cadf49a90c3e9f324518b"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_04_v1",
+      "answer": 100.0,
+      "exactAnswer": "100",
+      "promptSha256": "398344270cab045ba43c55e464654f8b73595e7200076e7eeeb6db506a86b7f5"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_05_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "23be32c52041b7c2fcf537c769c8da89e81cf250a3b995bbcd8a9adadd024617"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_06_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "d122af34343e172964e9cffe620c49e976375e4088dbea8d6662f0d935f6861e"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_07_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "11b1f9ce5182dafb7465d50e4a688c6346e593765d3f237fc214c9be310eb83f"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_08_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "57f6a41f3049f02fc25c73e1b30116f767e323089bb2fb8b9b9d472c30b0ccff"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_09_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "cda081b1e7f845d016f111ecd16267c90a751d7d7682487f8596b13d93ea5be6"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_10_v1",
+      "answer": 10.0,
+      "exactAnswer": "10",
+      "promptSha256": "05f010faafca7d2fd9be094ef3b687b43bbbf63cd4fe44cc4af8d3caa9c17bb3"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_03_v1",
+      "answer": 2.0,
+      "exactAnswer": "2",
+      "promptSha256": "8a9dc808c6b3529167ed044dfc21fa121e8cd8593c374f0bd0008318ae3ebe4d"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_04_v1",
+      "answer": 2.0,
+      "exactAnswer": "2",
+      "promptSha256": "e8bb85ab91cc67735e4d1560599de7edb44f15b1bdac5adadec1cecf152248c5"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_05_v1",
+      "answer": 10.0,
+      "exactAnswer": "10",
+      "promptSha256": "d64422e3a7a093c674147c12b89f1f0733fc4e9abc69d0f199ed0f75ab8caa82"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_06_v1",
+      "answer": 2.0,
+      "exactAnswer": "2",
+      "promptSha256": "5e234b7d880cb48ca2334ba15788834696c6fca597055a7cf99d9b0579562810"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_07_v1",
+      "answer": 6.0,
+      "exactAnswer": "6",
+      "promptSha256": "d6326bb47cb7a84fd155c70649f9facc842fadafab0ee3fc8d0ef6fdeb9e2435"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_08_v1",
+      "answer": 6.0,
+      "exactAnswer": "6",
+      "promptSha256": "9aa982560ff04bd657e36eb9e06ee7174b87f9fd336404f00bd5a671c8d12f14"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_09_v1",
+      "answer": 9.0,
+      "exactAnswer": "9",
+      "promptSha256": "0a6e486e7c4f0133eae5c99524fb8a079e781cafa9f098ef4f7c94cc0aed3e4e"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_10_v1",
+      "answer": 4.0,
+      "exactAnswer": "4",
+      "promptSha256": "d7627b7c50e338fd8e35f1fa4cf6cda5840dd7f820165500cafa69156c46d51f"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_03_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "6a906754964e24a87949426e454aeb32fdab814f52614c012f606256a5913289"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_04_v1",
+      "answer": 2.0,
+      "exactAnswer": "2",
+      "promptSha256": "6f76d1b56fcfe5e42e8b7965479ff8cac325df7bc1c8b52e68c54b95694a3af8"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_05_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "281174fa9d03bc18953840ed616b3aace840db596aa1363ce429f41eb14884d7"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_06_v1",
+      "answer": 1000.0,
+      "exactAnswer": "1000",
+      "promptSha256": "fdfe2113fa50f7ead6e0b0a8c1c7482aefbc61db8242438804d7a7538cd7d9c5"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_07_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "c00f1ff9a58983e7be58b608393ddfed79b8788ff97eaf00560233068be2a92e"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_08_v1",
+      "answer": 2.0,
+      "exactAnswer": "2",
+      "promptSha256": "7376fc3dca78a3fb7a47949e2ab8ce03f3d431c2a7e6ec1f19e37d673700bc8e"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_09_v1",
+      "answer": 25.0,
+      "exactAnswer": "25",
+      "promptSha256": "dea893768c27e15eeec9e847df3b6556d30aa994fbe627bdfd73ffb178bec54a"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_10_v1",
+      "answer": 10.0,
+      "exactAnswer": "10",
+      "promptSha256": "8c5bd80152f539f4d8bd2b66183ada911a19aa489eb8ffc1470b5276cc4dee60"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_03_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "655b3388b6bf9f19fe69f309c8ab782ee065df2d4eeb415dcb40d095907b3a9c"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_04_v1",
+      "answer": -4.0,
+      "exactAnswer": "-4",
+      "promptSha256": "8b5437f92c5c49174d18605eebb8c6ab0a372a35193658966162f54f91b27740"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_05_v1",
+      "answer": 2.0,
+      "exactAnswer": "2",
+      "promptSha256": "5f1f125ea46e79913aa1438efd72b603ecefa4c030c6a03e5f34d68134930edf"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_06_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "b25bcc52c6b967273995fbb8eed97497b68df3f138b6bdd2e7b0ecec573956b4"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_07_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "e67aef6d0dace3661edf2a36e4705aea71470997a73fea94bee55694deaab7dd"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_08_v1",
+      "answer": -3.0,
+      "exactAnswer": "-3",
+      "promptSha256": "3ec866e34645cdb6d4eadc20eaa49b7ac967bd05c50902e9f5a904e74af42b15"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_09_v1",
+      "answer": 6.0,
+      "exactAnswer": "6",
+      "promptSha256": "b8dda1a38511a87a0ca8a49eff31baed7162549425a3d67f4479d24666aece71"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_10_v1",
+      "answer": 9.0,
+      "exactAnswer": "9",
+      "promptSha256": "4fd50091ded88bd075a34363a1e216909f79c63f8888e4d9d96acaf2ce3864a4"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_03_v1",
+      "answer": 6.0,
+      "exactAnswer": "6",
+      "promptSha256": "d2781e264ec9676b34a41438281ee18a2a99428f08403a30440e1b44717b2417"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_04_v1",
+      "answer": -6.0,
+      "exactAnswer": "-6",
+      "promptSha256": "7b339eac49ce4240bf461f86f085a6d21bd356c90f0592ae7413e2f704cc0b40"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_05_v1",
+      "answer": 9.0,
+      "exactAnswer": "9",
+      "promptSha256": "012af16259883e8a5d666e79e7047fd622e8dbbd6f54b40ab4519d34da8ccd12"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_06_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "c30328b3e451f5e9d2f41f6c2a2a241b625cd32b9e9fa5556180f84ca795f10f"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_07_v1",
+      "answer": -5.0,
+      "exactAnswer": "-5",
+      "promptSha256": "0a3c3f6ea8b4940c0b9472d1eab4e8624d5310eced60047cb5bee653282d9d10"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_08_v1",
+      "answer": 3.0,
+      "exactAnswer": "3",
+      "promptSha256": "61d7af4e7fcd41fbe3dc4d256cb1778877e8f86227331588a911143f0632111b"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_09_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "70e562a44fbd0d578d4de8eb9cef3451450ded4f28aa4142d35e68be7af3718b"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_10_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "a0eab3b4dafa34083527b712af007db0dd0820b87791844a77d2b4ed5cddfff2"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_03_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "5a4600888c3b6dbf3cbc835af6dad1e126d855e0e31bf39333e0c992e6879618"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_04_v1",
+      "answer": 11.0,
+      "exactAnswer": "11",
+      "promptSha256": "2f47fad7fe555f28ca62527d742eab845012036b7e35f9c7a0e5d337f82197d4"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_05_v1",
+      "answer": 6.0,
+      "exactAnswer": "6",
+      "promptSha256": "ef7f37ae061ae70e170a4e0c796885c339f81c7d6d3405f343d97f02a9f5a153"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_06_v1",
+      "answer": 14.0,
+      "exactAnswer": "14",
+      "promptSha256": "f6edcf1f2078737628775a8dbea2c21204fbc28b758f9a6a9da58af8f81eb597"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_07_v1",
+      "answer": 0.6,
+      "exactAnswer": "3/5",
+      "promptSha256": "6796d18b85fc20b91a63ca2f881ed42d710dc2ec42ecde163828e44516c07005"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_08_v1",
+      "answer": 100.0,
+      "exactAnswer": "100",
+      "promptSha256": "caa9dbfbf2807ae7f69e7714bb1a187ad6666d28c3b2451da6e92628a316c43f"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_09_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "729810257a594a9be2869c581aefedc637227d8a5e0942a4021e280fc571d101"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_10_v1",
+      "answer": 10.0,
+      "exactAnswer": "10",
+      "promptSha256": "5a239150ccf26ea5fcc90fafe873b470647459ce40fb71faec1314d1f37a50a6"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_03_v1",
+      "answer": 4.0,
+      "exactAnswer": "4",
+      "promptSha256": "48798f5f8b495ac5581a4676add19bcaa1829f7fd3d2b375c0924eb223cbb437"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_04_v1",
+      "answer": -1.0,
+      "exactAnswer": "-1",
+      "promptSha256": "c9d839284104d724d7c042d25e77193f187119a895a7d1d04b7fc7367a4fe320"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_05_v1",
+      "answer": 2.0,
+      "exactAnswer": "2",
+      "promptSha256": "4b13ce92d53a63d29d7bfb3da676755067da8207f62bc8ac41840951546e6247"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_06_v1",
+      "answer": 162.0,
+      "exactAnswer": "162",
+      "promptSha256": "aa43b117d950c2e348c6d6b5210a93f4efc513728e96574de47a32cb3be91396"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_07_v1",
+      "answer": -3.0,
+      "exactAnswer": "-3",
+      "promptSha256": "84f2207de36ceb2f9bda6f0e5110599a870666ffa17e605ef6667264cd364316"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_08_v1",
+      "answer": 11.0,
+      "exactAnswer": "11",
+      "promptSha256": "41afdc442b6bb4f053acab646aa50d306c0987132b92c25aafc9dfd3076e6082"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_09_v1",
+      "answer": 2.0,
+      "exactAnswer": "2",
+      "promptSha256": "47b5f364260b2dee23f786be21932eb8b1dffa7e7938870b72ade8a625978038"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_10_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "ce0c0cfd754c96f6a4d3b49490b192ba9484fc7bb323fe4ce7fa6bd2540b8cee"
+    },
+    {
+      "id": "cf_math_e_space_incidence_03_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "2c2d7b7c2175b1242fd7d5e20ea573e28fb1cd31ac3807c1c505891f080ea36d"
+    },
+    {
+      "id": "cf_math_e_space_incidence_04_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "42a8d56a11135b03645f7a04a4a6ba04ce537f8bb72fa3ef9687b9a12e161e69"
+    },
+    {
+      "id": "cf_math_e_space_incidence_05_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "7d4f0a265c2a645303cfc4ac2d60f1b172fbca6836985062e4e9a634f18c0e82"
+    },
+    {
+      "id": "cf_math_e_space_incidence_06_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "753ae2f3d2cfe1fb7d1b0f9957bdb9203b42848086ace7acef3c7548f1fcbd1b"
+    },
+    {
+      "id": "cf_math_e_space_incidence_07_v1",
+      "answer": 2.0,
+      "exactAnswer": "2",
+      "promptSha256": "b56976b5a136013358d568b22b9331d69c8c50b7d5c63bf42d6c2111abb73ac7"
+    },
+    {
+      "id": "cf_math_e_space_incidence_08_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "fe03e4503b9f82036f08757fd653f9b9b47a7ab2ee986d87f77039a87faabdfb"
+    },
+    {
+      "id": "cf_math_e_space_incidence_09_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "17570fe1d7f100e1438dc6f32513c9536733cc24a7073a43e6fe2476db89a92d"
+    },
+    {
+      "id": "cf_math_e_space_incidence_10_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "5d87146e3644e796b56b9b86151f6d1a6b20050869b7de6deccf0322aae2d91f"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_03_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "efc690afe0c7629f7f008d3333b8a6d5178e823c7fbe4c929bce4a26c0ce4a3d"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_04_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "fff0285465351c39e142f4fdefce8409ea755c1d0390657fb6508486f0591a00"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_05_v1",
+      "answer": 3.0,
+      "exactAnswer": "3",
+      "promptSha256": "f6c55b8617939d72eb695c5dec73d00642c6718420843ee1841ca0440dcf8095"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_06_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "b048a50f0aa3dc0be796da37b9baaa3d96a20daf1fdcb5ebc35642e05661de86"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_07_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "c78d729539c0c483aab71e260906e6f5d326d10060877e6caf0650efb5a9dbe7"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_08_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "343a2d5fc7756ce27c8d63e7eee6e30e7c9a8180827ce1416762bb4a0fef37ce"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_09_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "0fed0a833e9c7e989a87c4056a108d5d4a8013408b2d2f4fa5b6f9cb3e17ca15"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_10_v1",
+      "answer": 11.0,
+      "exactAnswer": "11",
+      "promptSha256": "54ca0f23e6169307672f8268001fb37b156ac2aa60fcacf3a32889388e14594c"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_03_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "0c6a4e7ab58b30be3e20480746e94cf3be0aa6f2aaff3febb0504d93a469dc2f"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_04_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "095e18f68dbecf7a73c26a8230915d9b9d1e092efc8182b76ac51a6d2fca3750"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_05_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "1e3b44aeeb1b23c99cfa44416c83e9b62477272794e2a261b8f05c2a9d28bfda"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_06_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "2ebdec9214cb7fcb487716ea2877cc5a6eadcbe45e77fb0b4a7dbefc45b76777"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_07_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "04c4afe40faa5cf7b97fe1cc926989a0069edbe35957bab13033ec9fa9838ee1"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_08_v1",
+      "answer": 2.0,
+      "exactAnswer": "2",
+      "promptSha256": "cfa0dfe09e7e9953df76a5176d91e4d535cef439cc5c460a8d18ee32389db264"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_09_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "5f038863549e4e1c78310aec1ccb9ec76fcf81ccc4663f84c9735456d69b3bd7"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_10_v1",
+      "answer": 2.0,
+      "exactAnswer": "2",
+      "promptSha256": "0030df0e9aa4127d313b614a69a6cec609d31a86316fb9501bd3403579d684c0"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_03_v1",
+      "answer": 10.0,
+      "exactAnswer": "10",
+      "promptSha256": "2198c50cd48e99366c1716ef3264d431171178392e4ae7330e7fb21c98064ffc"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_04_v1",
+      "answer": 18.0,
+      "exactAnswer": "18",
+      "promptSha256": "b22f4c4b066c5c5694665f77b852b0d0b5a7e5d443efa44543d90c4aba5d528d"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_05_v1",
+      "answer": 6.0,
+      "exactAnswer": "6",
+      "promptSha256": "15b6a3d27507fef2f46786253a843de1aee9baf179c77c2364022ed58257fa48"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_06_v1",
+      "answer": 3.0,
+      "exactAnswer": "3",
+      "promptSha256": "85e1c7d78788b900b49abd63514d48613d035b9b1c20900e60c5fbc5b3d55db0"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_07_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "f15f5488b616518586501eeff889770a30d6238774dfb8f59a97e8748ed69f0b"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_08_v1",
+      "answer": 2.0,
+      "exactAnswer": "2",
+      "promptSha256": "488925a742b7b93da5c01e4980d9d30466da79538c555c21b126a94b723e474a"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_09_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "89681f1759bff8de25d2905c96a3cdc33ce05dd7b6dae4b6cd5e7a757e114ec5"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_10_v1",
+      "answer": 2.0,
+      "exactAnswer": "2",
+      "promptSha256": "8aa6d40a235846d98cabe2db6610b66567b243ad646984b26fe80895d23a7bbf"
+    },
+    {
+      "id": "cf_math_e_pyramids_structure_03_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "f5228d1613c75797e6dde925ecc6e73ec06a6c25fcfcb6908965dc99c0c4a083"
+    },
+    {
+      "id": "cf_math_e_pyramids_structure_04_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "03aefefad7aa5b7240cc6077fe34c0bbf8fe7ea5e7559e533e3e384edd459328"
+    },
+    {
+      "id": "cf_math_e_pyramids_structure_05_v1",
+      "answer": 10.0,
+      "exactAnswer": "10",
+      "promptSha256": "2593768f595eb61e650c8537e52b246758a1069587c47a492f640e6656f4ac73"
+    },
+    {
+      "id": "cf_math_e_pyramids_structure_06_v1",
+      "answer": 4.0,
+      "exactAnswer": "4",
+      "promptSha256": "81491e88de83f82add2fbdf41fef887ca841b2685575185654f6a6b513b04d1a"
+    },
+    {
+      "id": "cf_math_e_pyramids_structure_07_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "946aca24ce38551572b2cf6a7e550987bbe7bbd9e74e499d77d156dd21b93e90"
+    },
+    {
+      "id": "cf_math_e_pyramids_structure_08_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "b666276d43d82b2eb6a7cf392c322a09e5d5737697ae4fc1ff77fb2a6c0812c2"
+    },
+    {
+      "id": "cf_math_e_pyramids_structure_09_v1",
+      "answer": 4.0,
+      "exactAnswer": "4",
+      "promptSha256": "b794af6c977edc807cdc1d098bff1298238c1b170cf1d1e898d60832f099e16d"
+    },
+    {
+      "id": "cf_math_e_pyramids_structure_10_v1",
+      "answer": 16.0,
+      "exactAnswer": "16",
+      "promptSha256": "15a209760bcc662b316812ae466e1fed57f3e6611b6b67e270131960d9bf46be"
+    },
+    {
+      "id": "cf_math_e_cylinder_structure_03_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "62a9103ace5e7901b8a26b6dc24b49891d3f8799c52fedcbfdf12ecf30e88a50"
+    },
+    {
+      "id": "cf_math_e_cylinder_structure_04_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "6fc6f6d2195947404eb42f37fe43fa4f3ca9f8058b390c6c97e7ad2264fb0464"
+    },
+    {
+      "id": "cf_math_e_cylinder_structure_05_v1",
+      "answer": 2.0,
+      "exactAnswer": "2",
+      "promptSha256": "562985039f8d67f2034c5c4b1d236d91c1b73d5ab187ffdf1fcc71d18ad10f2f"
+    },
+    {
+      "id": "cf_math_e_cylinder_structure_06_v1",
+      "answer": 32.0,
+      "exactAnswer": "32",
+      "promptSha256": "0e2e99cc57bb89c16058485a2c63b86bb56c01e2a64984ce9a2abda388523478"
+    },
+    {
+      "id": "cf_math_e_cylinder_structure_07_v1",
+      "answer": 2.5,
+      "exactAnswer": "5/2",
+      "promptSha256": "3b61bbc6199502d758746c34dffff80690061b6654b721c82e020376b36089f0"
+    },
+    {
+      "id": "cf_math_e_cylinder_structure_08_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "bb284e576a3fbe25696a68355b4d593360bde9daf027213adef7a764e46f8857"
+    },
+    {
+      "id": "cf_math_e_cylinder_structure_09_v1",
+      "answer": 9.0,
+      "exactAnswer": "9",
+      "promptSha256": "e9b47a828c38784c28d19140af702a2c052c0fb1064f618b2cb7ab970ec0c4be"
+    },
+    {
+      "id": "cf_math_e_cylinder_structure_10_v1",
+      "answer": 6.0,
+      "exactAnswer": "6",
+      "promptSha256": "169882148d49c69ec49f486402e1252f61e06648ea1fc7f9a110e85db02f5c35"
+    },
+    {
+      "id": "cf_math_e_cone_structure_03_v1",
+      "answer": 13.0,
+      "exactAnswer": "13",
+      "promptSha256": "f4c16058d294ce20c6832ba99b386a1a59965bfe5700622af08af137ceb05486"
+    },
+    {
+      "id": "cf_math_e_cone_structure_04_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "b2ebad637d759f433a1011dff2b1c04d2483ad52a23a7c4f2ed5394fc819adba"
+    },
+    {
+      "id": "cf_math_e_cone_structure_05_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "bda8400d66d70a821a7fe5f45b64aa817f2c9e019dfcf8dc38b5f6c7070200c2"
+    },
+    {
+      "id": "cf_math_e_cone_structure_06_v1",
+      "answer": 16.0,
+      "exactAnswer": "16",
+      "promptSha256": "8e77e5c6c6773fd11ea36d41e1e9efd376dbe36f05eaf39a7340970f804c34da"
+    },
+    {
+      "id": "cf_math_e_cone_structure_07_v1",
+      "answer": 15.0,
+      "exactAnswer": "15",
+      "promptSha256": "28ce449bd2a86e3e8c72905aad92dba52173187b5374be46c3f05bb2e0096da5"
+    },
+    {
+      "id": "cf_math_e_cone_structure_08_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "480799b1ad3da602f14521d1f690903903991148e2e691ff506a8fd4fa172d51"
+    },
+    {
+      "id": "cf_math_e_cone_structure_09_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "d450280658c5d54ebe1caf521b8500553b43d4e77c7e3ef2c3639b23eb71a140"
+    },
+    {
+      "id": "cf_math_e_cone_structure_10_v1",
+      "answer": 13.0,
+      "exactAnswer": "13",
+      "promptSha256": "89f9b7062c456f174a2f2b996dcb59223d26f885d9c85a9abffd132e53ba8706"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_03_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "c7c01080e8993fffeb48df91412c7bf4307d319da8993e9f2f220e26b7fc86fa"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_04_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "f614c6301cfc78bd2c641c7d973a8291b531719fb8f0a97dd645cfd625da6354"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_05_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "560b4f95436c0382cbe3051bb0b765bc8c2443f56aba1fe20ca2024a46fae85b"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_06_v1",
+      "answer": 18.0,
+      "exactAnswer": "18",
+      "promptSha256": "4786d11f3c7e7317b503778b9c36f17521d2adda24e568252bf06aab12ef7aad"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_07_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "4b5f39e4e2cfb156aa9c4e617f57d0be7cf917134e853b76ad4dff6dfafe18c6"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_08_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "e3cd2e13b87ffba9eaaa92628465d77ae77289f429e99ca48f165246ae0f2ff4"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_09_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "b46bfcd1c410ca3153bc0fa4aca1c2a3145c1ec46b248a90e6e1041bd65cf81f"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_10_v1",
+      "answer": 20.0,
+      "exactAnswer": "20",
+      "promptSha256": "4cc51cf6b15649f7321071a1d0b2294af2fb4b59df13da334b31d9b5dcf75c62"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_03_v1",
+      "answer": 4.0,
+      "exactAnswer": "4",
+      "promptSha256": "1493cfe406ae0055d9a9700d94cdaa98605268107dd56e193976f069fa32d84b"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_04_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "b25895cc3835d1aa5597051209938f6380ea7b728ccf681b6e355853f6966846"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_05_v1",
+      "answer": 3.0,
+      "exactAnswer": "3",
+      "promptSha256": "f7c9e5aef30288c02aad6a1cf6f6fbcb4e435635446b7c4a9e7937f0b716ff42"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_06_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "fc00f9b534b9c2282dafb76a01a4ef9c7c29505845c793c0c141b0a5193ff07a"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_07_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "18741ce4520e0ac58abd44c830c6de460b3c2b500c2b95164aca95ac892c408b"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_08_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "9dd3a308dab56fb605ba86812525ab831f566e4061f51a8ca13bc59cabb07427"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_09_v1",
+      "answer": 4.0,
+      "exactAnswer": "4",
+      "promptSha256": "6386780860961f78c7f9a2fca885c073e0f4a41711060e2f78afde9e5dff4c23"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_10_v1",
+      "answer": 13.0,
+      "exactAnswer": "13",
+      "promptSha256": "bb2705afb5c4d0954fe28ed152c175d37f59c0c3b7df6fb438d0c7a8ad0ab073"
+    },
+    {
+      "id": "cf_math_e_space_angles_03_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "6331e3f274f0142a6e10e54b8970df836a89a9f65cbdf06727067a1c47f0d852"
+    },
+    {
+      "id": "cf_math_e_space_angles_04_v1",
+      "answer": 60.0,
+      "exactAnswer": "60",
+      "promptSha256": "fb042c555be45ead2ee111e354eaf1d7058cd2d82e975efaaf3c211cccbfd94c"
+    },
+    {
+      "id": "cf_math_e_space_angles_05_v1",
+      "answer": 60.0,
+      "exactAnswer": "60",
+      "promptSha256": "edf0c5cbf8e78d4f8f23550498da5d83ba81a13b63e152336f4e79b276095b68"
+    },
+    {
+      "id": "cf_math_e_space_angles_06_v1",
+      "answer": 30.0,
+      "exactAnswer": "30",
+      "promptSha256": "38725e512a0d72499a2b75755efb025557b8f9ae8bd9e9f6e2f94f205ddfb321"
+    },
+    {
+      "id": "cf_math_e_space_angles_07_v1",
+      "answer": 45.0,
+      "exactAnswer": "45",
+      "promptSha256": "9458a0513957d36ddef3600e6c1e69d655882bcdd86325c6fd259f5e2c123603"
+    },
+    {
+      "id": "cf_math_e_space_angles_08_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "40082a5248b377bb558af5e33b24ac775a4a1a67d75759051bb7ce1a926b45bf"
+    },
+    {
+      "id": "cf_math_e_space_angles_09_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "b03de843f56f6bea1b6a4bc08f369a7a12810e0553cff806fad285906f6bf222"
+    },
+    {
+      "id": "cf_math_e_space_angles_10_v1",
+      "answer": 0.9230769230769231,
+      "exactAnswer": "12/13",
+      "promptSha256": "90b9de25c9857c6ee2c03ef701640c7440023b32a349c7863580e2ceeb4348f7"
+    },
+    {
+      "id": "cf_math_e_space_distances_03_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "3b7207fdc9bf9960cd16af21826e39f3af481a63775124b3b8f08c7cc6c4295b"
+    },
+    {
+      "id": "cf_math_e_space_distances_04_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "c55041ff065e40f21697487140bae3577a89387f1c816cc419dea7ec41a48d06"
+    },
+    {
+      "id": "cf_math_e_space_distances_05_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "ee5574fb7776ce0065e827038532ed7905f1ee4ea4d8f834e63eabb7dbc1acfa"
+    },
+    {
+      "id": "cf_math_e_space_distances_06_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "e87985c0c92f3458b56402a1985da1fba8cfe56b0a83f9e52bd7e30470a9c8a4"
+    },
+    {
+      "id": "cf_math_e_space_distances_07_v1",
+      "answer": 15.0,
+      "exactAnswer": "15",
+      "promptSha256": "0aff96882a0171a119deaea86fbc1a7b99d59ce054d7657e2fd2af0ae814ff3b"
+    },
+    {
+      "id": "cf_math_e_space_distances_08_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "0a2577bfe640fd0ef43ced6c3e199ad8406da5a611e0df7a6ca939d838c581a1"
+    },
+    {
+      "id": "cf_math_e_space_distances_09_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "6d2f116e65ab4690dfa9460ecc5d68660edf26df23a593d7d7c0cf87ecfbefae"
+    },
+    {
+      "id": "cf_math_e_space_distances_10_v1",
+      "answer": 22.0,
+      "exactAnswer": "22",
+      "promptSha256": "6e4c5ec2a0f9850740006066d23b8fd45607fa1e5d652b501abf82a96c8f4839"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_03_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "c6dc4caf0494bbbdf7372813dc18372e3d0962a85a1bbb9a40bd50f2044fbde3"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_04_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "f28d0034d21f7947e083102e66bae7be33ea32776bcf0da0273305389c9c4c4a"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_05_v1",
+      "answer": 6.0,
+      "exactAnswer": "6",
+      "promptSha256": "0bb1768adc80477512356406de3cf0509f1c9a47e91a7181b572bbb7ba100a17"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_06_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "a79d83ff41b8c04de70b9bbc9b77ebd92da55c5e47b27d562a6a1eaf239c6820"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_07_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "5a6b08e1fdd630c1f449ff29b93e11bb3c8631d3e7862bb3668daf277b693f0a"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_08_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "7144c7459b88c98442fefd21a30fddcc3509198cba4ac3ff03026f3062bfb762"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_09_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "58cc17a6bbfb22bc7d2d85de7fb8a7170d5ae8f0d26c502dbc6fa6ed15e05191"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_10_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "557d02caddf3aa349ce762cf0074a79e5388111ff07ae14defc4b90285c9210a"
+    },
+    {
+      "id": "cf_math_e_prism_surface_03_v1",
+      "answer": 150.0,
+      "exactAnswer": "150",
+      "promptSha256": "0b44b633c48b37daa0b02c1e2bd485f2cdc23eff3976a9b5a7f935d45f5eae97"
+    },
+    {
+      "id": "cf_math_e_prism_surface_04_v1",
+      "answer": 72.0,
+      "exactAnswer": "72",
+      "promptSha256": "dbe1c1755fca0cb00b203fa18aa78d494956b647e399c794bfa8c6b86b37bab7"
+    },
+    {
+      "id": "cf_math_e_prism_surface_05_v1",
+      "answer": 160.0,
+      "exactAnswer": "160",
+      "promptSha256": "910b02921c744045ff9a4f8a2ea70ca1c64e7d304e1afd89c925e7b7c7d610e9"
+    },
+    {
+      "id": "cf_math_e_prism_surface_06_v1",
+      "answer": 52.0,
+      "exactAnswer": "52",
+      "promptSha256": "1e3e475d90d7e60544764163b17d2b4dca77c9262f11edee684f9649430c3fa2"
+    },
+    {
+      "id": "cf_math_e_prism_surface_07_v1",
+      "answer": 74.0,
+      "exactAnswer": "74",
+      "promptSha256": "a6ffe85b50944ff07e7844c83417ae4ae85193bc8c815f1d9fb86422f95a8583"
+    },
+    {
+      "id": "cf_math_e_prism_surface_08_v1",
+      "answer": 54.0,
+      "exactAnswer": "54",
+      "promptSha256": "9c22e844f765b5b91d19a7a5807391aaa3f2fe99b15cbd04df15e564a2e1ed87"
+    },
+    {
+      "id": "cf_math_e_prism_surface_09_v1",
+      "answer": 4.0,
+      "exactAnswer": "4",
+      "promptSha256": "ca5959d8303123fc2438a18ffe691525b6ea8b3a6379fd495f9475cfdda4a3d3"
+    },
+    {
+      "id": "cf_math_e_prism_surface_10_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "30c14a327d2d48c37f294e11649f2656ac629ee80a3ad41ca4eca7c89c7e5d5e"
+    },
+    {
+      "id": "cf_math_e_prism_volume_03_v1",
+      "answer": 126.0,
+      "exactAnswer": "126",
+      "promptSha256": "eebae7540fccb25dff94e03836c2082ca161217d0ec554a8c6ea3c28e681fd48"
+    },
+    {
+      "id": "cf_math_e_prism_volume_04_v1",
+      "answer": 64.0,
+      "exactAnswer": "64",
+      "promptSha256": "0584f96894d6234e5fa8125610e5f2c90515c31221ae30a54f5ed7ebc2c1733e"
+    },
+    {
+      "id": "cf_math_e_prism_volume_05_v1",
+      "answer": 240.0,
+      "exactAnswer": "240",
+      "promptSha256": "7853e0b2a4fede5b35e6d45a81e2f10bcf05644792c5fb6f4e14624f301a982a"
+    },
+    {
+      "id": "cf_math_e_prism_volume_06_v1",
+      "answer": 24.0,
+      "exactAnswer": "24",
+      "promptSha256": "8fd98c988c90759661dd54242174a1511b782c9fa4abb3c57787277cb5e122ca"
+    },
+    {
+      "id": "cf_math_e_prism_volume_07_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "48d2f09c4fe9cf39d0b892eb46a60c3305297b3ecfb6aae0e882be2748f8cf01"
+    },
+    {
+      "id": "cf_math_e_prism_volume_08_v1",
+      "answer": 27.0,
+      "exactAnswer": "27",
+      "promptSha256": "afe0a9d01770e8868bb34ea7f3872c15dcd062c5c6aaa9da5ae3a6f02ffa8c2e"
+    },
+    {
+      "id": "cf_math_e_prism_volume_09_v1",
+      "answer": 27.0,
+      "exactAnswer": "27",
+      "promptSha256": "097f0f8df9f64ddbd31b01c8b31d5327951a6297587de3ad8774fbb3786043da"
+    },
+    {
+      "id": "cf_math_e_prism_volume_10_v1",
+      "answer": 444.0,
+      "exactAnswer": "444",
+      "promptSha256": "cfc05c58e91e61e8a3606dd3539e143e3b500c4b574ea783f936c9a19e8d2384"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_03_v1",
+      "answer": 80.0,
+      "exactAnswer": "80",
+      "promptSha256": "db4371fa57311a69e279a203ec6ebb6554e19e2875d66e7a6013b54ac4868b42"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_04_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "f7ce4107797bd2cba1fe49fa020baa2925813f5322e5612d91064e36cf8d3dbe"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_05_v1",
+      "answer": 360.0,
+      "exactAnswer": "360",
+      "promptSha256": "9ff33f68953a7c53f274b3ef1bc00e685f020369654f4804878a6b5d67d79ff6"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_06_v1",
+      "answer": 240.0,
+      "exactAnswer": "240",
+      "promptSha256": "92cc69962473aef6cfb562f7834a9c3e481c8ac816bb24d1cbe5190c5fb6b146"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_07_v1",
+      "answer": 10.0,
+      "exactAnswer": "10",
+      "promptSha256": "4a1d9835b6e233054e14aeb80c6c682c36fb68526b135126785a93fd21d02a4c"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_08_v1",
+      "answer": 28.0,
+      "exactAnswer": "28",
+      "promptSha256": "c3df486b58869a2a4930711abc543653846b4f0b1c0fa9b10f7793d7fd5c73aa"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_09_v1",
+      "answer": 126.0,
+      "exactAnswer": "126",
+      "promptSha256": "3b7412af53777520ef66852926eab0780e636a2466d78df3abe8a59faf082751"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_10_v1",
+      "answer": 360.0,
+      "exactAnswer": "360",
+      "promptSha256": "c84278337f1db10c0942d13b22233cea9422971ba87279a80ca1515db1544d0b"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_03_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "89282eb4424b73f7f7089a1e9dad3109001bf18db4efe64563e5762828a06295"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_04_v1",
+      "answer": 32.0,
+      "exactAnswer": "32",
+      "promptSha256": "802786844d534e96f1edd55fe9d0dc3d7902bcfd229dc5b9fb354d12673d10e6"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_05_v1",
+      "answer": 70.0,
+      "exactAnswer": "70",
+      "promptSha256": "99e06d8423b39f5bc1128ce1a1e094468c1586858b72f738f3b5cd9e713c99b4"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_06_v1",
+      "answer": 108.0,
+      "exactAnswer": "108",
+      "promptSha256": "fc99250023594f8f4d5c006b5ff0efda8678052b65bb295ba8702df5e205f771"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_07_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "9a5861a6a54456ba531ad355a6c97e81094ffe5a035818f68f992752b98d0dde"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_08_v1",
+      "answer": 0.3333333333333333,
+      "exactAnswer": "1/3",
+      "promptSha256": "3ca79c58312867a1d7daf342cdebbb3883a02621905b66c614db659de8a2deda"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_09_v1",
+      "answer": 0.125,
+      "exactAnswer": "1/8",
+      "promptSha256": "d747d962e2b16233b9f5a50a4d8aab3aa0dde1584a84aaef50d56b8a0b69cb37"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_10_v1",
+      "answer": 189.0,
+      "exactAnswer": "189",
+      "promptSha256": "e979085f4bae022a2a640961957a8a279a764c50b4f709b70c15996a007ce26c"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_03_v1",
+      "answer": 80.0,
+      "exactAnswer": "80",
+      "promptSha256": "6d7d2a4c3dde26cc8560bda955bfd78335e77831a181dac5dc48b4e4d759b3fe"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_04_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "80caff776ed0b841965a089bf80a1cba8730f1f8eec60316bea775acd0313c7a"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_05_v1",
+      "answer": 42.0,
+      "exactAnswer": "42",
+      "promptSha256": "3b423c0fbf4db2f669f3505a253585d36dc99029850ef16eb4d3fb364a7c4159"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_06_v1",
+      "answer": 40.0,
+      "exactAnswer": "40",
+      "promptSha256": "2d0cba2de14482572d22b7821275c83a012097b707f1be960dfa7f23f3b4ffa9"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_07_v1",
+      "answer": 39.0,
+      "exactAnswer": "39",
+      "promptSha256": "9fa9d673473929c0672e1fa6f8f33d0af651655980caa4a3ba0497b88b78b025"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_08_v1",
+      "answer": 25.0,
+      "exactAnswer": "25",
+      "promptSha256": "78ac2c0ac93926fdfa1082613c179a4368358b48cc587ffdb399351584913532"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_09_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "5ff9bb56c784b773f83d96a8349c80c6c870ae3cb29c890c9ddaefc137d67168"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_10_v1",
+      "answer": 96.0,
+      "exactAnswer": "96",
+      "promptSha256": "d678a700faef01a6b85348b874eb61f1d29c1cc03bcdfdccde0e76113583130a"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_03_v1",
+      "answer": 24.0,
+      "exactAnswer": "24",
+      "promptSha256": "e6dcc7125db05e1b642a28bf0110f8a006d6a7143e25460cf1e611f99b488ed6"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_04_v1",
+      "answer": 65.0,
+      "exactAnswer": "65",
+      "promptSha256": "990cc9baf92d8831f6626d67c47edd2436b56fce6fb54ba22a0fafcf27812a4f"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_05_v1",
+      "answer": 36.0,
+      "exactAnswer": "36",
+      "promptSha256": "a5347e72085c635ca4ecc74bf603a56573d308c208f4777812f4c08dc70ac39b"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_06_v1",
+      "answer": 60.0,
+      "exactAnswer": "60",
+      "promptSha256": "d2ca1e505d1308db67b7376e7b156ae59a93a0a207df66c2762db633833a083b"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_07_v1",
+      "answer": 320.0,
+      "exactAnswer": "320",
+      "promptSha256": "a0de606cd92df620c4321a435ffd77cd48ea2a95dca62a6ce516053c606fe80a"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_08_v1",
+      "answer": 49.0,
+      "exactAnswer": "49",
+      "promptSha256": "0c7a8306877a677fa68988718102a003c8d8f7230036052083548b5882bde8f4"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_09_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "de909a58554cd32e671f7edf41c3b86ac4ee7650eda7b4dfeac8630cb2ddd254"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_10_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "8b7281229da7cfe4ace4cae5ee34891d4c933c00b0e9f75cfa49b0bff4ba4306"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_03_v1",
+      "answer": 64.0,
+      "exactAnswer": "64",
+      "promptSha256": "a3eca03e99fdc45cd73f7f18f4d3612a79928b9fa6118806e7ecfdf80f526af1"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_04_v1",
+      "answer": 36.0,
+      "exactAnswer": "36",
+      "promptSha256": "c25a4f1f943198f5152c7112ff5832091b6b31d9e73bd8d0e92aaae6bc0a46c7"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_05_v1",
+      "answer": 288.0,
+      "exactAnswer": "288",
+      "promptSha256": "4d14515f846420be266a7b1c8d0a21df1fefc921cf43e39f6b15e23d9a204c25"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_06_v1",
+      "answer": 18.0,
+      "exactAnswer": "18",
+      "promptSha256": "3a55c7dea434fdb29f6273756f2ad30bea6dfa4e96a4e861829799b7db2eb578"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_07_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "eac731480044f0bd9d00df60235152f07f8790dfa4a90b96465e8a15b9b1cb04"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_08_v1",
+      "answer": 4.0,
+      "exactAnswer": "4",
+      "promptSha256": "7e7d8347ed8334a1a7349f2ed22e87adc10469949d52fddd9666204c86701111"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_09_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "687a4c6af8f2e7a20f41190ccc0ee16f52a00fe81a88f96dbb38cd7588510df4"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_10_v1",
+      "answer": 252.0,
+      "exactAnswer": "252",
+      "promptSha256": "25a3ea1abbbfee9ecc53fca5408051f6511c19abb3c38da73a7685d3d9b273c1"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_03_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "c0bc4e40e63070c82330ab1b82ee0b1ec5b0c3764126dfa2638efec0b4c34765"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_04_v1",
+      "answer": 35.0,
+      "exactAnswer": "35",
+      "promptSha256": "3636db909a2b81b24cc98c947745d2180c8b27d57e4283753bb1260cdeaf2fcb"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_05_v1",
+      "answer": 60.0,
+      "exactAnswer": "60",
+      "promptSha256": "df5012f3e67d2d118e1a7010e83df8279f4b0821ff0446c7b672bfa659db4473"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_06_v1",
+      "answer": 72.0,
+      "exactAnswer": "72",
+      "promptSha256": "d3d57e2d567a5326e4a94045e2251242c9e9cfe6afa8e0837085fd04ddbd666f"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_07_v1",
+      "answer": 144.0,
+      "exactAnswer": "144",
+      "promptSha256": "f88f06cf5298b7190b1648ed331548cb6c8aaacb7c00c2136e9bd97af0954fc7"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_08_v1",
+      "answer": 40.0,
+      "exactAnswer": "40",
+      "promptSha256": "0b5c9929d422367afdac790d0232c249156371512943360766f57c8eabacbdbd"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_09_v1",
+      "answer": 25.0,
+      "exactAnswer": "25",
+      "promptSha256": "9ddaec0d1070bc00b52836516e8b5a890fff0c533e7a2f0468329eb7ac8ff4c9"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_10_v1",
+      "answer": 28.0,
+      "exactAnswer": "28",
+      "promptSha256": "97ed3a0d139d1e2ad56b6b234698654b4b50a64c54af49ca65251a67f310a6be"
+    },
+    {
+      "id": "cf_math_e_composite_solids_03_v1",
+      "answer": 54.0,
+      "exactAnswer": "54",
+      "promptSha256": "52fa474607d80430516436ff8c3fcf1fde38209911d9295b868b8a6dd737d0c1"
+    },
+    {
+      "id": "cf_math_e_composite_solids_04_v1",
+      "answer": 40.0,
+      "exactAnswer": "40",
+      "promptSha256": "82848a4800a4c3de7b43e197a530f3caf7fb39447658442f1306602e7d7babba"
+    },
+    {
+      "id": "cf_math_e_composite_solids_05_v1",
+      "answer": 104.0,
+      "exactAnswer": "104",
+      "promptSha256": "4ea7373453f5635d3bfc2c80fb6e031da46cabe903cd3bba8904ad7ed3214b87"
+    },
+    {
+      "id": "cf_math_e_composite_solids_06_v1",
+      "answer": 54.0,
+      "exactAnswer": "54",
+      "promptSha256": "dd83e371e0d4262ffdd48ad510d66bea4e6b11ea800ab516c1fcc70802840d6f"
+    },
+    {
+      "id": "cf_math_e_composite_solids_07_v1",
+      "answer": 48.0,
+      "exactAnswer": "48",
+      "promptSha256": "d50351dadf7491724932136d107d3ec456def5c77d112713b8b2cd8c89f9ce54"
+    },
+    {
+      "id": "cf_math_e_composite_solids_08_v1",
+      "answer": 30.0,
+      "exactAnswer": "30",
+      "promptSha256": "30d6c88589ec267fe1847e863a1925b21f2fc4a250ae713d258077ca9f82dfcf"
+    },
+    {
+      "id": "cf_math_e_composite_solids_09_v1",
+      "answer": 24.0,
+      "exactAnswer": "24",
+      "promptSha256": "c7acfaa98a26d556881dd2d25118e163f43b3474f27d9850b8d95376ebf501d6"
+    },
+    {
+      "id": "cf_math_e_composite_solids_10_v1",
+      "answer": 1920.0,
+      "exactAnswer": "1920",
+      "promptSha256": "366b7ec6682d8b832ca3ce1cf38965142fa3eba782676c93925c2586d568f409"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_03_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "c8740821c191104229cabd1ce0f8d687a7426aa2cc89588e1fae5d9bde937ed8"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_04_v1",
+      "answer": 3.0,
+      "exactAnswer": "3",
+      "promptSha256": "ea3de68b34720f205b9fa7c4e42e2d10fc3e369c032fb7fed1b79fb0a745c124"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_05_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "b1cf352bde3495a0782b5c382bd82a522c4a280dbfd101c33cb837173d994ee0"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_06_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "9cff2edfb6ad247becea07ce21ea7327af3070840b3f154fb336cba3be2a74da"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_07_v1",
+      "answer": -5.0,
+      "exactAnswer": "-5",
+      "promptSha256": "47a6f8e2579a8fbbec459c5655e464b22dadf471258ed9d155ec6360fc510d24"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_08_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "4533d7f10ec7708caaef246c60adb6af25e4b6c477b19b30f07367c07d5fc717"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_09_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "3e6b0a3f4c9252fa1dbcae43ed449ea10cc4999cd129c9084f38fd2aec3875b2"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_10_v1",
+      "answer": -1.0,
+      "exactAnswer": "-1",
+      "promptSha256": "26ee8e3429aaf42afeac37b91058a0a6fdee7c2facf8f4b4ab4fc4d100af5266"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_03_v1",
+      "answer": 6.0,
+      "exactAnswer": "6",
+      "promptSha256": "1900073d4eb302f87f7c5723a6f07b4271d870d5a31e2bf89f001752f70cd017"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_04_v1",
+      "answer": -9.0,
+      "exactAnswer": "-9",
+      "promptSha256": "13791ecc0df56117c4f675eac6fdb7b2132102f3a167e7819fc69d89e88aa19a"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_05_v1",
+      "answer": -8.0,
+      "exactAnswer": "-8",
+      "promptSha256": "d19a4dd56a6afd412163a7128f6026efa2a05ff9f64876dce40863cc20581f84"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_06_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "692e8e1c928c4a770ad9d82a8885474c68c7ff2dfbdb7bd0615097a8cdf7a081"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_07_v1",
+      "answer": -3.0,
+      "exactAnswer": "-3",
+      "promptSha256": "aaa0c0d68a5c6b7461b5905fa23c4542b0391d1e695d17ec1bc53e51c032ea7d"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_08_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "f9ad4b1d49dc56012b118664cc9ef619caf9e4677386ed9ce01d8b6746cb4bb2"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_09_v1",
+      "answer": 4.0,
+      "exactAnswer": "4",
+      "promptSha256": "6c0bd855b8505b48c6b3387330a70928667d28e8643605ccf69cf4d2d3e5ed6c"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_10_v1",
+      "answer": -4.0,
+      "exactAnswer": "-4",
+      "promptSha256": "94842a5205a62d7ce8e932c0f038b2a782f1fb3cb13c9e83dbc2c77dab52be52"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_03_v1",
+      "answer": 3.0,
+      "exactAnswer": "3",
+      "promptSha256": "ef75a8d01de2da914ce695e467957c558462de2935a3831469618328de86e50c"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_04_v1",
+      "answer": 13.0,
+      "exactAnswer": "13",
+      "promptSha256": "f0094a8bbaea390d98101b7368212b4b18321969ea07aa625eec3dd150898eb7"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_05_v1",
+      "answer": 10.0,
+      "exactAnswer": "10",
+      "promptSha256": "ee1a3dee8200f1cd03c6dbfcb0ac1f798fa15cfe50c5aefe9c522b1830fbe0d2"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_06_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "35e1fc143b1defd7d26bd8846d4ace8d2a22e25d1c44ca5bfe038e25baeeb5f9"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_07_v1",
+      "answer": 6.0,
+      "exactAnswer": "6",
+      "promptSha256": "a6e28ce5551eaea44838263e7020562df14893e7f0abe5b8c122ed00d80912a2"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_08_v1",
+      "answer": 15.0,
+      "exactAnswer": "15",
+      "promptSha256": "0b8d2246bb72f37fb667aa5537b5e5e73210ea347e995083af22ef820fe28a36"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_09_v1",
+      "answer": 9.0,
+      "exactAnswer": "9",
+      "promptSha256": "6b6fb5f4b6a731874281b9793d5830036dc88d1c38231d4a7ad34662253f2e14"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_10_v1",
+      "answer": 28.0,
+      "exactAnswer": "28",
+      "promptSha256": "c345f055b40a92401c576a1f75411faadb692e0dc3786fb7fa3f91dbfb224626"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_03_v1",
+      "answer": 3.0,
+      "exactAnswer": "3",
+      "promptSha256": "9d1065d4d50d4e46747bbe2ce9d29c378cb0e52afc96a239a0d9ab369ec13a45"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_04_v1",
+      "answer": 10.0,
+      "exactAnswer": "10",
+      "promptSha256": "bde4f980be9ba7d173c3b8811b66cdcb5f6aed5eb46f3b1dd44c0e014e21e9c7"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_05_v1",
+      "answer": -1.0,
+      "exactAnswer": "-1",
+      "promptSha256": "62274788a499cf5e405744dfb51c8f39a4cfeee50b748d3cb0fdf17b22091f59"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_06_v1",
+      "answer": 9.0,
+      "exactAnswer": "9",
+      "promptSha256": "2dc53fb9592ef6ad8aa21515564f03ce7aaf151c235d4f571fe2e88277d749ca"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_07_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "38b511b1d361de36910dd5ebcebdeee406d0afa95cf218b37ab327e2db06ccb0"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_08_v1",
+      "answer": -8.0,
+      "exactAnswer": "-8",
+      "promptSha256": "5eeb715d415b651818bdae098e6e8fd9b84837e9537a009f0151d36490d0d549"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_09_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "9f349686b74b45749a937dd9a8042b8078e61d00a7e8daaedd3533004451b070"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_10_v1",
+      "answer": 3.0,
+      "exactAnswer": "3",
+      "promptSha256": "9e47cbd6df3fcfcaaa093c1816927ba75e2ec52b7055cb6bb8a190bf0116a748"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_03_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "4db601f0d7684a049d184493ec1661e12f18f9ff868ac99d66b9601dba677d74"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_04_v1",
+      "answer": 0.5,
+      "exactAnswer": "1/2",
+      "promptSha256": "684e962e5b88f797d8cef905a38e5f8cc1a532fab28e81e99a57286ab3d9932f"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_05_v1",
+      "answer": 180.0,
+      "exactAnswer": "180",
+      "promptSha256": "ef3133b8ff0df6773360401d158ce72be0f99a8da34e606987a2ffc387e5d307"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_06_v1",
+      "answer": 60.0,
+      "exactAnswer": "60",
+      "promptSha256": "4ac968c0f6dee5865aaecea4b63747650092305e216673a1bf358336f997b01b"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_07_v1",
+      "answer": 0.7901234567901234,
+      "exactAnswer": "64/81",
+      "promptSha256": "3d91ea8be63148506e9828d5641feb43c6a5111bc5394d9087aad06af9426be2"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_08_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "035ea93129ad2fec84187eb6910679090405da4bad70bb6077946919adf01762"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_09_v1",
+      "answer": 90.0,
+      "exactAnswer": "90",
+      "promptSha256": "0784da04e453a5c7d17a624b4de026458014f5473cf4c8edc2eb03bc0f15da28"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_10_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "a903dd50b97c8bf401f8d374766906f910c0b2adc6082574216fa89363942a10"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_03_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "a8f117e68107b115fe734d87b014796b88207acf20db53c1d384f2b760e08634"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_04_v1",
+      "answer": 6.0,
+      "exactAnswer": "6",
+      "promptSha256": "cc79fe0042995192081257560274ad344ac7f99c0940af33aefd9378e92d69c9"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_05_v1",
+      "answer": -1.0,
+      "exactAnswer": "-1",
+      "promptSha256": "4bc90de4b2875a6526f3a1a530bc19392c62cd243a92714608c2e123e20b942b"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_06_v1",
+      "answer": -2.0,
+      "exactAnswer": "-2",
+      "promptSha256": "30f92624fc83ebd7ff8b7d9f8c095e2adad3291d4bedaeff34555a0950ce3748"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_07_v1",
+      "answer": 3.0,
+      "exactAnswer": "3",
+      "promptSha256": "6b4656b8be89d5fdd8f9b9557a6a4f60c002cfab282b174e5bc32e95f0f1fac5"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_08_v1",
+      "answer": 3.0,
+      "exactAnswer": "3",
+      "promptSha256": "b1a9f94dc38620ccf3dce329e991c753f58b91b07039125333a27929fdcdea66"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_09_v1",
+      "answer": 0.0,
+      "exactAnswer": "0",
+      "promptSha256": "2e44b7fcf0d2f2c828bfd52eeda17a7b79cc74e67629eedf55172866eecc6a08"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_10_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "716f1d7dae3c08a882a37fee8b8900a08f8aa2ce8c45e9c3ea8bbbdbac40096e"
+    },
+    {
+      "id": "cf_math_e_space_transformations_03_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "ed49de198fdbf53fab1bf451acb41a0fa29dd75b8512c1429203d0dee5b406b9"
+    },
+    {
+      "id": "cf_math_e_space_transformations_04_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "5ad8e723cc424ca9e21676d1099021d485f8d97fef2902c02abbb02582cab071"
+    },
+    {
+      "id": "cf_math_e_space_transformations_05_v1",
+      "answer": 6.0,
+      "exactAnswer": "6",
+      "promptSha256": "52d209087ad89d63ca56ae85811ab21f2e230f00e02963daabb09a0dc624c299"
+    },
+    {
+      "id": "cf_math_e_space_transformations_06_v1",
+      "answer": 7.0,
+      "exactAnswer": "7",
+      "promptSha256": "7878bea66b584d8ddfe9127d8ad3bfebf1cb7bbdccfdda9526f93ace1926e45b"
+    },
+    {
+      "id": "cf_math_e_space_transformations_07_v1",
+      "answer": 8.0,
+      "exactAnswer": "8",
+      "promptSha256": "451cd6f354e46324c4cc84f6042184d12bc381b5b730978d5727ff38a40b173b"
+    },
+    {
+      "id": "cf_math_e_space_transformations_08_v1",
+      "answer": 5.0,
+      "exactAnswer": "5",
+      "promptSha256": "4e2b73eb61ea31d40c4de9ee6b80ec45adae1c240d7cb2a9b296238cfecaa2a5"
+    },
+    {
+      "id": "cf_math_e_space_transformations_09_v1",
+      "answer": 12.0,
+      "exactAnswer": "12",
+      "promptSha256": "c937c1cf0bf9442c33ec3f246eea1b83800c88ce81f7e6cd5b350ba1e09b9d53"
+    },
+    {
+      "id": "cf_math_e_space_transformations_10_v1",
+      "answer": 1.0,
+      "exactAnswer": "1",
+      "promptSha256": "c483d261c23339d013152d5448fdb43bef8b7a145330de47ed72dd009f8ad64d"
+    }
+  ],
+  "founderApproval": false
+}

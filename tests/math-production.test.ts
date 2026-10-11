@@ -8,6 +8,8 @@ import records from "../server/contentFactory/data/math-batch-a-drafts.json";
 import pilot from "../server/contentFactory/data/pilot-drafts.json";
 import batchB from "../server/contentFactory/data/math-batch-b-drafts.json";
 import batchC from "../server/contentFactory/data/math-batch-c-drafts.json";
+import batchD from "../server/contentFactory/data/math-batch-d-drafts.json";
+import batchE from "../server/contentFactory/data/math-batch-e-drafts.json";
 import historyRecords from "../server/contentFactory/data/history-batch-a.json";
 import { FirestoreFactoryStore } from "../server/contentFactory/store";
 import {
@@ -188,10 +190,11 @@ test("production store integrates drafts into founder queue and never substitute
       records.length +
       batchB.length +
       batchC.length +
+      batchD.length + batchE.length +
       historyRecords.length,
   );
   assert.equal(new Set(queue.map((u) => u.id)).size, queue.length);
-  for (const record of [...records, ...batchB, ...batchC, ...historyRecords]) {
+  for (const record of [...records, ...batchB, ...batchC, ...batchD, ...batchE, ...historyRecords]) {
     assert.deepEqual(
       queue.find((u) => u.id === record.id),
       record,

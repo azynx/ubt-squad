@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "batch": "A–C",
-  "asOf": "2026-10-10T00:00:00Z",
-  "generated": 870,
-  "validated": 870,
-  "editoriallyAudited": 870,
+  "batch": "A-E",
+  "asOf": "2026-10-11T12:00:00Z",
+  "generated": 1450,
+  "validated": 1450,
+  "editoriallyAudited": 1450,
   "reviewed": 0,
   "approved": 0,
   "published": 0,
-  "skills": 87,
-  "remainingSkills": 58,
-  "remainingUnits": 580,
+  "skills": 145,
+  "remainingSkills": 0,
+  "remainingUnits": 0,
   "planned": 1450,
   "publicationState": "needs_review",
   "readiness": "READY_FOR_FOUNDER_APPROVAL",
-  "independentArithmeticAudit": "passed; 696 assessments",
+  "independentArithmeticAudit": "passed; 1160 assessments",
   "batches": {
     "A": {
       "batch": "A",
@@ -66,6 +66,39 @@
       "readiness": "READY_FOR_FOUNDER_APPROVAL",
       "independentArithmeticAudit": 256,
       "factoryFileSha256": "91610a2a893e2cb212bcdf469a9436ff5a1e0114e4ab41199f5a9f46c948dfb5"
+    },
+    "D": {
+      "batch": "D",
+      "skills": 30,
+      "generated": 300,
+      "validated": 300,
+      "editoriallyAudited": 300,
+      "visualUnits": 68,
+      "independentArithmeticAudit": 240,
+      "independentProblemFactAudit": 240,
+      "unresolvedIssues": [],
+      "approved": 0,
+      "published": 0,
+      "status": "needs_review",
+      "readiness": "READY_FOR_FOUNDER_APPROVAL",
+      "factoryFileSha256": "bd31af563326329c525ec5b2c60843b49482c118f32de66781ddbf5b3d19f851"
+    },
+    "E": {
+      "batch": "E",
+      "skills": 28,
+      "generated": 280,
+      "validated": 280,
+      "editoriallyAudited": 280,
+      "visualUnits": 69,
+      "independentArithmeticAudit": 224,
+      "independentProblemFactAudit": 224,
+      "unresolvedIssues": [],
+      "approved": 0,
+      "published": 0,
+      "status": "needs_review",
+      "readiness": "READY_FOR_FOUNDER_APPROVAL",
+      "factoryFileSha256": "e420b638b59397bc44c9e54e24cadb5f45ddaea006207f9f6a715ffbbcc6a1c9"
     }
-  }
+  },
+  "stage": "all_batches_private_needs_review"
 }

@@ -1,0 +1,244 @@
+{
+  "run": 14,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/line_circle_equations",
+      "name": "Түзу және шеңбер теңдеулері"
+    },
+    {
+      "skillId": "math@2026/skill/planar_vector_operations",
+      "name": "Жазықтықтағы векторлар және амалдар"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_d_line_circle_equations_01_v1",
+      "revision": 2,
+      "contentDigest": "716e197c692d9a9cfc7d603c8ac95246a54a0cb49a269c5b85d673f6a33083c7"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_02_v1",
+      "revision": 2,
+      "contentDigest": "c52ee9cceaa4995e8a5a80dcd072ad1ce994c7692a916ab21ac3070a980e6fd2"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_04_v1",
+      "revision": 2,
+      "contentDigest": "41d2993ba46d8ab0ee1208ada47efc25abfb2b9d6ed87a50d68c210f7ba69b5e"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_06_v1",
+      "revision": 2,
+      "contentDigest": "a0bcbe8d8edfe70763b0b9254424038825f72819b68d22bb06b6c9750b152e79"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_07_v1",
+      "revision": 2,
+      "contentDigest": "1792126a4e7093dbd4dbbf3ddbd6a2f1ac69ce8132f6a8e68ce02ed4300148a0"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_09_v1",
+      "revision": 2,
+      "contentDigest": "1c773dfc89666d075f729bae9a687e4e2d4b31054d154970550b4826bd1ad9d3"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_10_v1",
+      "revision": 2,
+      "contentDigest": "698cdda0bb035d3ee07f2f9fb348f35543e6fdd489b775ddc45341226c4d4588"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_01_v1",
+      "revision": 2,
+      "contentDigest": "3d91da266904b28406259b076d02489463c87df19b8a3747220229d8c559973c"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_02_v1",
+      "revision": 2,
+      "contentDigest": "dfeae60e4f746f146944fd9bd44d0b44ce1cc01e955b76eeeeeb4556adaaeb5e"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_03_v1",
+      "revision": 2,
+      "contentDigest": "e4a68b89a73ff513600ef5b0b8636b5ae352c19ccfad6bec60ae443cd9c1da0b"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_04_v1",
+      "revision": 2,
+      "contentDigest": "f08c9b5edd2efd82e40f2f12e091e7a0444c0aae4b2011cf5a07014030087758"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_06_v1",
+      "revision": 2,
+      "contentDigest": "ab5190884277db1ca212bce87c9c9dffea27e38191753383522b9f93260fdd3d"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_07_v1",
+      "revision": 2,
+      "contentDigest": "62f79972eec3067735588fb2fe5c448f0dc92e704fb3009d4fd50b8294d46435"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_08_v1",
+      "revision": 2,
+      "contentDigest": "95f1a280bd4f922f408193a0bcc2b30c0ed216219bd6394918e311a7bbdad6be"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_10_v1",
+      "revision": 2,
+      "contentDigest": "92168e5cc88327800a58dcd2b26df14ee8e1cd600ebfe3d20026a9bbe401bebb"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_d_line_circle_equations_01_v1",
+      "type": "circle"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_02_v1",
+      "type": "coordinate_plane"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_01_v1",
+      "type": "vector"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_02_v1",
+      "type": "vector"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_d_line_circle_equations_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "716e197c692d9a9cfc7d603c8ac95246a54a0cb49a269c5b85d673f6a33083c7"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "c52ee9cceaa4995e8a5a80dcd072ad1ce994c7692a916ab21ac3070a980e6fd2"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e8e4da119288343eaf7fdcab585d528a754c48d15766868f39ef4b94e5999ffc"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "41d2993ba46d8ab0ee1208ada47efc25abfb2b9d6ed87a50d68c210f7ba69b5e"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "37d50ad0af044303b9fddae36f1743eedff476bcb50c0e307477501bd1c95846"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "a0bcbe8d8edfe70763b0b9254424038825f72819b68d22bb06b6c9750b152e79"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "1792126a4e7093dbd4dbbf3ddbd6a2f1ac69ce8132f6a8e68ce02ed4300148a0"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "06b0180c10d8c182f33570d17f3b5d77f26e6ee2f990ec053ce7726ce85ae615"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "1c773dfc89666d075f729bae9a687e4e2d4b31054d154970550b4826bd1ad9d3"
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "698cdda0bb035d3ee07f2f9fb348f35543e6fdd489b775ddc45341226c4d4588"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "3d91da266904b28406259b076d02489463c87df19b8a3747220229d8c559973c"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "dfeae60e4f746f146944fd9bd44d0b44ce1cc01e955b76eeeeeb4556adaaeb5e"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "e4a68b89a73ff513600ef5b0b8636b5ae352c19ccfad6bec60ae443cd9c1da0b"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f08c9b5edd2efd82e40f2f12e091e7a0444c0aae4b2011cf5a07014030087758"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "760569a9cfeb1e529721fdb9341421195c2f5619caa460998f452dbc8635aebb"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "ab5190884277db1ca212bce87c9c9dffea27e38191753383522b9f93260fdd3d"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "62f79972eec3067735588fb2fe5c448f0dc92e704fb3009d4fd50b8294d46435"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_08_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "95f1a280bd4f922f408193a0bcc2b30c0ed216219bd6394918e311a7bbdad6be"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d769681ea9654a30676a3d7b4d33bbd184703abfb78ab91ea6719d749ab405bb"
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "92168e5cc88327800a58dcd2b26df14ee8e1cd600ebfe3d20026a9bbe401bebb"
+    }
+  ]
+}
