@@ -389,6 +389,13 @@ export function SubjectLearningHub({
   const [expanded, setExpanded] = useState(
     () => new Set([model.sections[0]?.section.id]),
   );
+  const [openedRoute, setOpenedRoute] = useState<string | null>(null);
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("unit");
+    if (!requested || openedRoute === requested) return;
+    const match = model.topics.flatMap(t => t.units).find(u => u.id === requested && u.status === "published" && u.language === language);
+    if (match) { setSession([match]); setOpenedRoute(requested); }
+  }, [model, language, openedRoute]);
   const topic = model.topics.find((t) => t.topic.id === topicId);
   const selectTopic = (id: string, skillId?: string) => {
     setInitialSkillId(skillId);

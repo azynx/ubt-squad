@@ -58,7 +58,15 @@
     "report:math:abc": "tsx scripts/report-math-batches-abc.ts",
     "predev": "tsx scripts/build-history-bc-resource-pin.ts && tsx scripts/build-batch-catalog.ts",
     "test:audited-batches": "tsx --test tests/audited-batches.test.ts",
-    "test:audited-batches:browser": "tsx tests/audited-batches-browser.test.ts"
+    "test:audited-batches:browser": "tsx tests/audited-batches-browser.test.ts",
+    "course:publish": "tsx scripts/coursePipeline.ts publish",
+    "course:check": "tsx scripts/coursePipeline.ts check",
+    "course:resume": "tsx scripts/coursePipeline.ts resume",
+    "course:verify": "tsx scripts/coursePipeline.ts verify",
+    "test:course-pipeline": "tsx --test tests/course-pipeline.test.ts",
+    "course:import-legacy": "tsx scripts/importLegacyCourse.ts",
+    "test:course-pipeline:browser": "tsx tests/course-pipeline-browser.test.ts",
+    "lint:course-pipeline": "tsc --noEmit -p tsconfig.course-pipeline.json"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

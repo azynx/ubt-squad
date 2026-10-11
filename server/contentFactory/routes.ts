@@ -16,7 +16,8 @@ import {
 import { publishedUnits } from "./provider";
 import { coverageReport } from "./report";
 import { generationPrompt, parseGenerated, planBatch } from "./generation";
-import { FirestoreFactoryStore, type FactoryStore } from "./store";
+import type { FactoryStore } from "./store";
+import { RepositoryFactoryStore } from "./repositoryStore";
 import { SUBJECT_REGISTRY } from "../../src/curriculum/registry";
 import { activeSpecification } from "../../src/curriculum/catalog";
 import { INTERNAL_SKILLS } from "../../src/curriculum/skills";
@@ -25,9 +26,9 @@ import { backendErrorCode } from "./backendErrorCode";
 import { isHistoryBatchASkill } from "../../src/curriculum/historyBatchA";
 import { hubUnit, contentDigest } from "./validation";
 import { historyReviewReceipt } from "./historyReview";
-import { serverDb } from "../firebaseServer";
 import { BATCH_CATALOG } from "./batchCatalog.generated";
 import { batchReport, approveBatchChunk, publishBatchChunk } from "./batches";
+import { releasedUnits } from "../courseRelease";
 import type { BatchCatalogEntry } from "./batchTypes";
 
 export function registerContentFactory(
@@ -41,7 +42,7 @@ export function registerContentFactory(
     batches?: readonly BatchCatalogEntry[];
   } = {},
 ) {
-  const store = options.store ?? new FirestoreFactoryStore(),
+  const store = options.store ?? new RepositoryFactoryStore(),
     now = options.now ?? (() => new Date().toISOString());
   const batches = options.batches ?? BATCH_CATALOG;
   const generate =
@@ -100,6 +101,10 @@ export function registerContentFactory(
         !["kk", "ru"].includes(language as string)
       )
         throw new FactoryError("Invalid student content scope");
+      if (!options.store) {
+        res.set("Cache-Control", "no-store").json({ units: releasedUnits(subjectId, language as string) });
+        return;
+      }
       const units = store.readPublished
         ? await store.readPublished(subjectId, language as "kk" | "ru")
         : await store.read();
@@ -158,7 +163,8 @@ export function registerContentFactory(
   app.post(`${root}/history-batch-a/review-session`, createUserRateLimit(30), wrap(async (req,res)=>{
     const receipt=historyReviewReceipt(req.body,await store.read(),req.firebaseUser!.uid,now());
     if (options.reviewSink) await options.reviewSink(receipt);
-    else await serverDb.collection("contentFactoryReviewSessions").doc(`${receipt.userId}_${receipt.sessionId}`).create(receipt);
+    else if (store instanceof RepositoryFactoryStore) await store.saveReview(receipt);
+    else throw new FactoryError("Editorial review storage is not configured");
     res.set("Cache-Control","no-store").json({reviewSaved:true,learningEventsWritten:0});
   }));
   app.get(

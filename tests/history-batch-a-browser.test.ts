@@ -83,6 +83,7 @@ export const saveHubSession=async(uid,result,units)=>{window.hubWrites=(window.h
 });
 
 const app=express();app.use(express.json());
+app.get('/course-content/release.json',(_,res)=>res.json({units:[]}));
 const reviewReceipts:any[]=[];
 app.use('/api',createRequireFirebaseAuth(async token=>token==='fixture-token'?{uid:'student',email:FOUNDER_EMAIL,email_verified:true} as any:{uid:'ordinary',email:'ordinary@example.test',email_verified:true} as any));
 registerContentFactory(app,{store:{read:async()=>drafts as unknown as FactoryUnit[],mutate:async()=>{throw Error('No approval mutations');}},reviewSink:async receipt=>{reviewReceipts.push(receipt);},now:()=>new Date().toISOString()});

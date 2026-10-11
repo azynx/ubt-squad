@@ -20,6 +20,7 @@ import { mathSkillId } from "../src/curriculum/mathCourse";
 import type { FactoryUnit } from "../server/contentFactory/types";
 import { createRequireFirebaseAuth, FOUNDER_EMAIL } from "../server/apiAuth";
 import { registerContentFactory } from "../server/contentFactory/routes";
+import { publishedUnits } from "../server/contentFactory/provider";
 import { mergeUnits } from "../server/contentFactory/workflow";
 import type { FactoryStore } from "../server/contentFactory/store";
 
@@ -84,6 +85,8 @@ const store: FactoryStore = {
   },
 };
 const app = express();
+// Isolated publication fixture serves the same public static DTO transport as production.
+app.get("/course-content/release.json", (_, res) => res.json({ units: publishedUnits(units, "math", "kk", new Date().toISOString()) }));
 app.use(
   "/api",
   createRequireFirebaseAuth(async (token) => {

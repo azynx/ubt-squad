@@ -37,8 +37,14 @@ for (const [i, name] of readdirSync(directory).filter(n => n.endsWith(".json")).
       if (kind === "seeds") {
         const seeds = JSON.parse(readFileSync(source, "utf8"));
         if (!Array.isArray(seeds) || new Set(seeds.map(u => u.id)).size !== seeds.length ||
-            seeds.some(u => !manifest.requiredUnitIds.includes(u.id)))
-          throw Error("Seed file has duplicate or undeclared identities");
+            seeds.some(u => typeof u.id !== "string" || u.subjectId !== manifest.subjectId || u.language !== manifest.language))
+          throw Error("Seed file has duplicate identities or invalid batch scope");
+        // Units files are canonical inventories; audit identities remain frozen.
+        // A newly authored unit joins the queue automatically, but acquires no old audit approval.
+        for (const u of seeds) if (!manifest.requiredUnitIds.includes(u.id)) {
+          if (unitIds.has(u.id)) throw Error("Cross-batch unit identity collision");
+          unitIds.add(u.id);
+        }
       }
       lines.push(`import ${kind}${i} from ${JSON.stringify(imports(source))};`);
     }
