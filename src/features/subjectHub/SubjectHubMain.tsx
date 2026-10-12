@@ -22,6 +22,8 @@ export function SubjectHubMain({ subjectId }: { subjectId: string }) {
     !!uid && app.isAuthenticated && auth.currentUser?.uid === uid;
   const [language, setLanguage] = useState<HubLanguage>(() => {
     try {
+      const requested = new URLSearchParams(window.location.search).get("language");
+      if (requested === "kk" || requested === "ru") return requested;
       return (
         app.studyProfile?.language ??
         (localStorage.getItem("ubt_landing_language") === "ru" ? "ru" : "kk")
@@ -61,7 +63,7 @@ export function SubjectHubMain({ subjectId }: { subjectId: string }) {
     let disposed = false,
       busy = false;
     setContent({ key: contentKey, status: "loading", units: [] });
-    if (!authorised || !subject) return () => controller.abort();
+    if (!subject) return () => controller.abort();
     const refresh = async () => {
       if (busy) return;
       busy = true;
@@ -71,7 +73,7 @@ export function SubjectHubMain({ subjectId }: { subjectId: string }) {
           language,
           controller.signal,
         );
-        if (!disposed && auth.currentUser?.uid === uid)
+        if (!disposed)
           setContent({ key: contentKey, status: "ready", units });
       } catch {
         if (!disposed)

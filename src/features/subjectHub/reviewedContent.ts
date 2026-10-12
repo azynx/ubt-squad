@@ -1,4 +1,3 @@
-import { apiFetch } from "../../lib/apiFetch";
 import { unitErrors } from "./contentValidation";
 import type { LearningUnit, HubLanguage } from "./types";
 import { safeErrorCode } from "../../lib/safeErrorCode";
@@ -12,7 +11,7 @@ export class ReviewedContentError extends Error {
     this.name = "ReviewedContentError";
   }
 }
-/** Authenticated same-origin provider; never a Firestore draft listener. */
+/** Public static release; authentication remains on user progress mutations. */
 export async function loadReviewedContent(
   subjectId: string,
   language: HubLanguage,
@@ -20,8 +19,8 @@ export async function loadReviewedContent(
 ): Promise<LearningUnit[]> {
   let status: number | null = null;
   try {
-    const response = await apiFetch(
-      `/api/learning-content?subjectId=${encodeURIComponent(subjectId)}&language=${language}`,
+    const response = await fetch(
+      `/course-content/release.json`,
       { signal },
     );
     status = response.status;
@@ -51,13 +50,11 @@ export async function loadReviewedContent(
       !result.units.every(
         (u: LearningUnit) =>
           u?.status === "published" &&
-          u.subjectId === subjectId &&
-          u.language === language &&
           unitErrors(u, at).length === 0,
       )
     )
       throw new ReviewedContentError(status, "malformed-response");
-    return result.units;
+    return result.units.filter((u: LearningUnit) => u.subjectId === subjectId && u.language === language);
   } catch (error) {
     if (signal.aborted) throw error;
     const failure =
