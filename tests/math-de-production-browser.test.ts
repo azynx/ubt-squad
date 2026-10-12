@@ -16,6 +16,7 @@ import { createRequireFirebaseAuth, FOUNDER_EMAIL } from "../server/apiAuth";
 import { registerContentFactory } from "../server/contentFactory/routes";
 import { mergeUnits } from "../server/contentFactory/workflow";
 import type { FactoryStore } from "../server/contentFactory/store";
+import { publishedUnits } from "../server/contentFactory/provider";
 
 const entry = [
   "import React,{useState} from 'react';import {createRoot} from 'react-dom/client';",
@@ -122,6 +123,11 @@ registerContentFactory(app, {
       answerModel: units[2].answerModel,
     }),
 });
+// Current main loads public static releases. This endpoint exposes only the
+// disposable fixture's published DTOs; repository drafts are never released.
+app.get("/course-content/release.json", (_, res) =>
+  res.json({ schemaVersion: 1, units: publishedUnits(units, "math", "kk", new Date().toISOString()) }),
+);
 app.use("/fonts", express.static("public/fonts"));
 app.get("/factory.js", (_, res) =>
   res
@@ -237,6 +243,7 @@ try {
     { headers: { Authorization: "Bearer student" } },
   );
   assert.deepEqual((await approved.json()).units, []);
+  assert.deepEqual((await (await page.request.get(origin + "/course-content/release.json")).json()).units, []);
   // Only this disposable in-memory store receives simulated release receipts.
   for (const id of units.map((u) => u.id)) {
     let u = units.find((u) => u.id === id)!;

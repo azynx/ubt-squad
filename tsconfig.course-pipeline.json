@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src",
+    "scripts/coursePipeline.ts",
+    "scripts/courseReviewer.ts",
+    "scripts/importLegacyCourse.ts",
+    "server/courseRelease.ts",
+    "server/contentFactory/repositoryStore.ts",
+    "tests/course-pipeline.test.ts",
+    "server",
+    "server.ts"
+  ]
+}

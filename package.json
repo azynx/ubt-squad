@@ -68,7 +68,15 @@
     "report:math:de": "tsx scripts/report-math-batches-de.ts",
     "test:math:de": "tsx --test tests/math-de-production.test.ts",
     "test:math:de:browser": "tsx tests/math-de-production-browser.test.ts",
-    "test:math:visuals": "tsx --test tests/math-visuals.test.ts"
+    "test:math:visuals": "tsx --test tests/math-visuals.test.ts",
+    "course:publish": "tsx scripts/coursePipeline.ts publish",
+    "course:check": "tsx scripts/coursePipeline.ts check",
+    "course:resume": "tsx scripts/coursePipeline.ts resume",
+    "course:verify": "tsx scripts/coursePipeline.ts verify",
+    "test:course-pipeline": "tsx --test tests/course-pipeline.test.ts",
+    "course:import-legacy": "tsx scripts/importLegacyCourse.ts",
+    "test:course-pipeline:browser": "tsx tests/course-pipeline-browser.test.ts",
+    "lint:course-pipeline": "tsc --noEmit -p tsconfig.course-pipeline.json"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
