@@ -1,0 +1,243 @@
+{
+  "run": 5,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/polyhedron_sections",
+      "name": "Көпжақтың жазықтықпен қимасы"
+    },
+    {
+      "skillId": "math@2026/skill/space_angles",
+      "name": "Кеңістіктегі түзулер мен жазықтықтар арасындағы бұрыш"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_e_polyhedron_sections_01_v1",
+      "revision": 2,
+      "contentDigest": "3b7c80d686c05cc83f8e9e178c470c6890dc33ea6182b9ff7a67dacb4b4a6fbe"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_02_v1",
+      "revision": 2,
+      "contentDigest": "188e14a5dd423cd0f52437fe3ee524cb910f0629a75b382cce477649b52684d9"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_04_v1",
+      "revision": 2,
+      "contentDigest": "5528c61cc2229452501c8274d411cd9c7092d49994c0a7e702f00cdf2a4e8ee3"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_06_v1",
+      "revision": 2,
+      "contentDigest": "371db7150e69130a8c2eb8e45b0ee7e5deb2a5f4722aea095bcd2584595f4429"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_07_v1",
+      "revision": 2,
+      "contentDigest": "a47ef57a3e98cd71dac312a470853c6d30bf4644148122e807792ab26311fc26"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_08_v1",
+      "revision": 2,
+      "contentDigest": "15677d53d51951a3de5a805071b1f6ae9cb75cb56fc8e89b3d1df9e247d47246"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_10_v1",
+      "revision": 2,
+      "contentDigest": "c9e24628ea883342f924f469cb0bf97a546e1664845128c2050ef7d4057d8550"
+    },
+    {
+      "id": "cf_math_e_space_angles_01_v1",
+      "revision": 2,
+      "contentDigest": "7be306cb9bc61a4d5e8b8b446ec6927f6b165b56c24dda44a7dbfeaa2fbc1c31"
+    },
+    {
+      "id": "cf_math_e_space_angles_02_v1",
+      "revision": 2,
+      "contentDigest": "44e178047bb7964db5a7aff0a709432e165bf5058045febee010678215f58055"
+    },
+    {
+      "id": "cf_math_e_space_angles_04_v1",
+      "revision": 2,
+      "contentDigest": "31ae68eecb399740880de9d24d62d19c4274495c1255c77eb2afc66df7d7d6f6"
+    },
+    {
+      "id": "cf_math_e_space_angles_05_v1",
+      "revision": 2,
+      "contentDigest": "4ee6290b03b10ed2c293190454aac715004279e82cd5ce0b4cee4aa52e9d39f9"
+    },
+    {
+      "id": "cf_math_e_space_angles_06_v1",
+      "revision": 2,
+      "contentDigest": "fd28ec8da6ff17b98ad9f10a9e4058f072abd2ffbfe8cca919ef037010ac4d01"
+    },
+    {
+      "id": "cf_math_e_space_angles_07_v1",
+      "revision": 3,
+      "contentDigest": "285cf4b5607016b5632c5ee5b42a32337cdaf14ec21398b2a212ca31912a679d"
+    },
+    {
+      "id": "cf_math_e_space_angles_10_v1",
+      "revision": 2,
+      "contentDigest": "70386e71f676923f594414f2d12dfd592ac8d9daceb30f1eeec0db954c2e7055"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_e_polyhedron_sections_01_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_02_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_space_angles_01_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_e_space_angles_02_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_e_space_angles_07_v1",
+      "type": "solid"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_e_polyhedron_sections_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "3b7c80d686c05cc83f8e9e178c470c6890dc33ea6182b9ff7a67dacb4b4a6fbe"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "188e14a5dd423cd0f52437fe3ee524cb910f0629a75b382cce477649b52684d9"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8dfe7e1028dc1ada870967d0bc9b92e8b528bfaf60c1532ad377732bcb59e02b"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "5528c61cc2229452501c8274d411cd9c7092d49994c0a7e702f00cdf2a4e8ee3"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b21d297277b29537987c9e7899838fb73bdd9993355bd99c31c6df9f75179ba4"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "371db7150e69130a8c2eb8e45b0ee7e5deb2a5f4722aea095bcd2584595f4429"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "a47ef57a3e98cd71dac312a470853c6d30bf4644148122e807792ab26311fc26"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_08_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "15677d53d51951a3de5a805071b1f6ae9cb75cb56fc8e89b3d1df9e247d47246"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ee97f2e00a9293a8fbc5d847ba2f8a078e91278c26068e7f1eb6a8fd799d861f"
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "c9e24628ea883342f924f469cb0bf97a546e1664845128c2050ef7d4057d8550"
+    },
+    {
+      "id": "cf_math_e_space_angles_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "7be306cb9bc61a4d5e8b8b446ec6927f6b165b56c24dda44a7dbfeaa2fbc1c31"
+    },
+    {
+      "id": "cf_math_e_space_angles_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "44e178047bb7964db5a7aff0a709432e165bf5058045febee010678215f58055"
+    },
+    {
+      "id": "cf_math_e_space_angles_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "fd8d144f2636bc2b9d518073ba7c6c250ad8f8cf3175e2e7c6aff170f23bdaf8"
+    },
+    {
+      "id": "cf_math_e_space_angles_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "31ae68eecb399740880de9d24d62d19c4274495c1255c77eb2afc66df7d7d6f6"
+    },
+    {
+      "id": "cf_math_e_space_angles_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "4ee6290b03b10ed2c293190454aac715004279e82cd5ce0b4cee4aa52e9d39f9"
+    },
+    {
+      "id": "cf_math_e_space_angles_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "fd28ec8da6ff17b98ad9f10a9e4058f072abd2ffbfe8cca919ef037010ac4d01"
+    },
+    {
+      "id": "cf_math_e_space_angles_07_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "285cf4b5607016b5632c5ee5b42a32337cdaf14ec21398b2a212ca31912a679d"
+    },
+    {
+      "id": "cf_math_e_space_angles_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3d148cb95d442939d10a226372af005592c5769c0e520966c540293535fde9dd"
+    },
+    {
+      "id": "cf_math_e_space_angles_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e23a040997876b3a92f26584793f8a0f10b95198fbf333a5b049a713d20fdb0f"
+    },
+    {
+      "id": "cf_math_e_space_angles_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "70386e71f676923f594414f2d12dfd592ac8d9daceb30f1eeec0db954c2e7055"
+    }
+  ]
+}

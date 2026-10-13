@@ -10,6 +10,7 @@ import {
   validateMathCourse,
   mathSkillId,
 } from "../src/curriculum/mathCourse";
+import { reviewedGeometryScope } from "../src/curriculum/mathGeometryScope";
 import { internalSkill } from "../src/curriculum/skills";
 import {
   curriculumDataset,
@@ -60,7 +61,7 @@ test("all 18 official topics have granular bilingual skills with valid acyclic s
     assert.ok(skill.name.kk && skill.name.ru);
     assert.equal(
       skill.mappingReview,
-      Number(skill.officialTopicIds[0].split("/").at(-1)!) <= 13
+      Number(skill.officialTopicIds[0].split("/").at(-1)!) <= 13 || reviewedGeometryScope(skill.skillId.split("/").at(-1)!,skill.officialTopicIds[0].split("/").at(-1)!)
         ? "reviewed"
         : "needs_review",
     );
@@ -108,12 +109,13 @@ test("invalid taxonomy rejects orphan IDs, duplicate IDs, prerequisite cycles an
 });
 
 test("unreviewed granular skills cannot generate content or inherit coarse skill proof", () => {
-  const skill = MATH_COURSE_SKILLS.find(
-      (s) => s.mappingReview === "needs_review",
-    )!,
+  const skill = MATH_COURSE_SKILLS[0],
     topic = specification("math@2026")!
       .sections.flatMap((s) => s.topics)
       .find((t) => t.id === skill.officialTopicIds[0])!;
+  const priorReview=skill.mappingReview;
+  skill.mappingReview="needs_review";
+  try {
   assert.throws(
     () =>
       validateGenerationRequest(
@@ -133,6 +135,7 @@ test("unreviewed granular skills cannot generate content or inherit coarse skill
       ),
     /unreviewed internal skill/,
   );
+  } finally { skill.mappingReview=priorReview; }
   assert.equal(
     skillProofPassport(skill, undefined).origin,
     "no_skill_evidence",
@@ -174,9 +177,9 @@ test("coverage artifact counts repository records separately from production and
     coverage.plannedUnitsKK,
     MATH_COURSE_SKILLS.length * MATH_PACK_SLOTS.length,
   );
-  assert.equal(coverage.inventory.factoryRepositoryMathUnits, 890);
+  assert.equal(coverage.inventory.factoryRepositoryMathUnits, 1470);
   assert.equal(coverage.inventory.factoryRepositoryStatuses.published, 0);
-  assert.equal(coverage.inventory.newUnitsGenerated, 870);
+  assert.equal(coverage.inventory.newUnitsGenerated, 1450);
   assert.equal(coverage.inventory.granularPacksReady, 0);
   assert.equal(
     coverage.inventory.missingGranularPacks.length,
@@ -186,7 +189,7 @@ test("coverage artifact counts repository records separately from production and
   for (const s of coverage.skills) {
     assert.equal(
       s.currentContentCoverage.directlyAssignedUnits.length,
-      Number(s.officialTopic.officialCode) <= 13 ? 10 : 0,
+      10,
     );
     assert.equal(s.currentContentCoverage.packReady, false);
     if (["planimetry", "stereometry", "vectors_3d"].includes(s.track))

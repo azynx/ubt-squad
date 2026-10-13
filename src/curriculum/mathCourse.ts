@@ -1,6 +1,7 @@
 import definitions from "./mathSkillDefinitions.json";
 import type { InternalSkill } from "./types";
 import { specification } from "./catalog";
+import { reviewedGeometryScope } from "./mathGeometryScope";
 
 export type MathVisualRequirement = "root_tiles" | "angle" | "triangle" | "circle" | "coordinate" | "vector" | "solid";
 export interface MathSkillDefinition {
@@ -29,8 +30,9 @@ export const MATH_COURSE_SKILLS: readonly InternalSkill[] = MATH_SKILL_DEFINITIO
   supportedProofTypes: ["understand", "apply", "transfer", "recall", "challenge"],
   estimatedLearningMinutes: null,
   // The user's production directive accepts the merged map as source of truth for
-  // unambiguous Batches A–C scope. Content approval remains separate in Factory.
-  mappingReview: Number(d.topic) <= 13 ? "reviewed" : "needs_review",
+  // unambiguous Batches A–C scope. D/E additionally require the pinned, per-skill
+  // geometry/textbook review ledger. Content approval remains separate in Factory.
+  mappingReview: Number(d.topic) <= 13 || reviewedGeometryScope(d.id,d.topic) ? "reviewed" : "needs_review",
 }));
 
 /** A quality budget per language, not generated material or a promise of mastery.

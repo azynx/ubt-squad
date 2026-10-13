@@ -15,7 +15,9 @@ import pilot from "../server/contentFactory/data/pilot-drafts.json";
 import batchA from "../server/contentFactory/data/math-batch-a-drafts.json";
 import batchB from "../server/contentFactory/data/math-batch-b-drafts.json";
 import batchC from "../server/contentFactory/data/math-batch-c-drafts.json";
-const production = [...batchA, ...batchB, ...batchC];
+import { BATCH_CATALOG } from "../server/contentFactory/batchCatalog.generated";
+import { MATH_GEOMETRY_SCOPE } from "../src/curriculum/mathGeometryScope";
+const production = BATCH_CATALOG.filter(b=>b.manifest.subjectId==="math").flatMap(b=>b.seeds);
 import preflight from "../docs/content-factory/pilot-release-preflight.json";
 import { contentDigest } from "../server/contentFactory/validation";
 import type { FactoryUnit } from "../server/contentFactory/types";
@@ -85,7 +87,7 @@ const batches = MATH_BATCHES.map((b) => {
     skills: relevant.map((s) => s.skillId),
     skillCount: relevant.length,
     plannedUnitsKK: relevant.length * MATH_PACK_SLOTS.length,
-    state: ["A", "B", "C"].includes(b.id)
+    state: ["A", "B", "C", "D", "E"].includes(b.id)
       ? "ready_for_founder_approval"
       : "plan_only",
     maxSkillsPerProductionRun: 2,
@@ -95,15 +97,15 @@ const batches = MATH_BATCHES.map((b) => {
   };
 });
 const scopePending = skills
-  .filter((s) => s.scopeReview === "textbook_alignment_required")
+  .filter((s) => s.scopeReview === "textbook_alignment_required" && !MATH_GEOMETRY_SCOPE[s.skillId.split("/").at(-1)!]?.textbookResolution)
   .map((s) => s.skillId);
 const report = {
   schemaVersion: 1,
-  baseMainCommit: "b62a17e",
+  baseMainCommit: "9c92130718a179aaf6d4823f4883176ee1423045",
   specId: spec.id,
   sourceUrl: spec.sourceUrl,
   sourceSha256: spec.sourceSha256,
-  stage: "batches_abc_content_production; private_needs_review",
+  stage: "batches_abcde_content_production; private_needs_review",
   officialSections: spec.sections.length,
   officialTopics: spec.sections.flatMap((s) => s.topics).length,
   granularSkills: skills.length,
@@ -149,8 +151,7 @@ const report = {
       (u) => u.payload.visual?.kind === "geometry",
     ).length,
     visualLearningUnits: produced.filter((u) => u.payload.visual).length,
-    geometryVisuals:
-      "Validated real A�C root, angle, triangle, unit-circle, number-line and function-graph configurations. Geometry-track batches D/E remain ungenerated.",
+    geometryVisuals: "Real A-E Math Visual Engine configurations; D/E per-unit geometric checks and explicit textbook scope resolutions are pinned in batches-de-scope-review.json.",
     pilotUnits: inventory,
   },
   batches,

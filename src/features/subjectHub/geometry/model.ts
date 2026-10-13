@@ -7,6 +7,8 @@ export interface Vector3DSpec extends VisualBase {
   from: Point3;
   to: Point3;
   label: string;
+  secondTo?: Point3;
+  secondLabel?: string;
 }
 export type GeometryDiagram = MathVisualSpec | Vector3DSpec;
 const fields: Record<string, string[]> = {
@@ -19,7 +21,7 @@ const fields: Record<string, string[]> = {
   number_line: ["range","intervals"],
   unit_circle: ["degrees","tangent","standardAngles"],
   vector: ["a","b","operation","scalar","showAngle"],
-  vector3d: ["from","to","label"],
+  vector3d: ["from","to","label","secondTo","secondLabel"],
   solid: ["kind","dimensions","vertices","height","diagonal","radius","section"],
 };
 const baseFields = ["version","type","title","description","highlights","annotations"];
@@ -42,12 +44,14 @@ export function geometryErrors(input: unknown): string[] {
   if(input.type === "unit_circle" && input.tangent !== undefined && typeof input.tangent !== "boolean") return ["Invalid geometry flags"];
   if(input.type === "solid" && input.radius !== undefined && typeof input.radius !== "boolean") return ["Invalid geometry flags"];
   if(input.type === "vector3d") {
-    const coords = [input.from,input.to];
+    const coords = [input.from,input.to,...(input.secondTo===undefined?[]:[input.secondTo])];
     return isMathVisualSpec({version:input.version,title:input.title,description:input.description,highlights:input.highlights,annotations:input.annotations,type:"angle",degrees:45}) &&
       input.version===1 && typeof input.title==="string" && !!input.title.trim() &&
       typeof input.description==="string" && !!input.description.trim() && typeof input.label==="string" &&
+      (input.secondTo===undefined ? input.secondLabel===undefined : typeof input.secondLabel==="string" && !!input.secondLabel.trim()) &&
       coords.every(a => Array.isArray(a) && a.length===3 && a.every(n => typeof n==="number" && Number.isFinite(n))) &&
-      (input.from as number[]).some((n,i)=>n!==(input.to as number[])[i])
+      (input.from as number[]).some((n,i)=>n!==(input.to as number[])[i]) &&
+      (input.secondTo===undefined || (input.from as number[]).some((n,i)=>n!==(input.secondTo as number[])[i]))
       ? [] : ["Invalid 3D vector diagram"];
   }
   try { return isMathVisualSpec(input) ? [] : ["Invalid or unsupported geometry diagram"]; }

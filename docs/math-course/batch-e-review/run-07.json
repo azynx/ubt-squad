@@ -1,0 +1,257 @@
+{
+  "run": 7,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/prism_surface",
+      "name": "Призманың бетінің ауданы"
+    },
+    {
+      "skillId": "math@2026/skill/prism_volume",
+      "name": "Призманың көлемі"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_e_prism_surface_01_v1",
+      "revision": 2,
+      "contentDigest": "4b4b63fc340e36e60ccf044666eee2c142d1612a5c6d964100711824c547316a"
+    },
+    {
+      "id": "cf_math_e_prism_surface_02_v1",
+      "revision": 2,
+      "contentDigest": "cfb48a44cbd3a6e572696ec7c3d4b0c34df5e13bcb93c6b1b4140be9cd0d2151"
+    },
+    {
+      "id": "cf_math_e_prism_surface_04_v1",
+      "revision": 2,
+      "contentDigest": "af05d00e8a89f906c94f2df13959fb1355ef89b2294f626f0dc212403f22d428"
+    },
+    {
+      "id": "cf_math_e_prism_surface_05_v1",
+      "revision": 2,
+      "contentDigest": "6a78db091fc087128cdde8d6152cda27ca2ab8a409516aae5090b4ebb6f068fa"
+    },
+    {
+      "id": "cf_math_e_prism_surface_06_v1",
+      "revision": 2,
+      "contentDigest": "ebe667acfadb8633cb3df550fc2f2168ff4b61a31f2b0600f214c4e9f59bb9b2"
+    },
+    {
+      "id": "cf_math_e_prism_surface_07_v1",
+      "revision": 2,
+      "contentDigest": "0d050f989ae14b1c90a6a53e18ee4f2b2cb5ed52d6c8a3d8514a77969edfb588"
+    },
+    {
+      "id": "cf_math_e_prism_surface_08_v1",
+      "revision": 2,
+      "contentDigest": "2fd0ad5696e912d353670ee26bf48f34b377151410d2c0417cbfc48eccd00a72"
+    },
+    {
+      "id": "cf_math_e_prism_surface_09_v1",
+      "revision": 2,
+      "contentDigest": "6ce9996283255b459677bcbc36c022b6181586d5c028f20f4fb0330df0780cfe"
+    },
+    {
+      "id": "cf_math_e_prism_volume_01_v1",
+      "revision": 2,
+      "contentDigest": "d2ed71a2f2e0925a44f2adf35c59d003446f25a6131c3308d065f10642f2284e"
+    },
+    {
+      "id": "cf_math_e_prism_volume_02_v1",
+      "revision": 2,
+      "contentDigest": "49041a273f04e936a66ff3e05b7a68504c4a8a81422dd80c2ebcba6aa8b633d1"
+    },
+    {
+      "id": "cf_math_e_prism_volume_03_v1",
+      "revision": 2,
+      "contentDigest": "5a8aaa0bad8e65e424f86ffe63762718c841c3d0fa4c2c8d05e4c51509e39e9c"
+    },
+    {
+      "id": "cf_math_e_prism_volume_05_v1",
+      "revision": 2,
+      "contentDigest": "2308c7c970afb14079144bdc8bf8c5bb3b7b3aca9aaaa861e24fc8e9bc56704f"
+    },
+    {
+      "id": "cf_math_e_prism_volume_06_v1",
+      "revision": 2,
+      "contentDigest": "f10f17c1f57377d2d77cb0aa4cc61f74d4cecfba547344903470b67f32f13546"
+    },
+    {
+      "id": "cf_math_e_prism_volume_08_v1",
+      "revision": 2,
+      "contentDigest": "3f85fd000315109ce37a58f383ebd236d2c1738e7996bf6ffae2f744c277f86d"
+    },
+    {
+      "id": "cf_math_e_prism_volume_09_v1",
+      "revision": 2,
+      "contentDigest": "4fc12e5438e952b1f75f1487d0840da74c4725c50d17549f2a71a6f08d3b562f"
+    },
+    {
+      "id": "cf_math_e_prism_volume_10_v1",
+      "revision": 3,
+      "contentDigest": "c9a2287006211f6f9eabac334df8f02cc8e595822a474f22961fd1a8037e850c"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_e_prism_surface_01_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_prism_surface_02_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_prism_surface_06_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_prism_volume_01_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_prism_volume_02_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_prism_volume_10_v1",
+      "type": "solid"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_e_prism_surface_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "4b4b63fc340e36e60ccf044666eee2c142d1612a5c6d964100711824c547316a"
+    },
+    {
+      "id": "cf_math_e_prism_surface_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "cfb48a44cbd3a6e572696ec7c3d4b0c34df5e13bcb93c6b1b4140be9cd0d2151"
+    },
+    {
+      "id": "cf_math_e_prism_surface_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "43d075e611b50495fc1c1f6d7f0b744494bf2739c0f0cf1ae5e445ab98ecc3bc"
+    },
+    {
+      "id": "cf_math_e_prism_surface_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "af05d00e8a89f906c94f2df13959fb1355ef89b2294f626f0dc212403f22d428"
+    },
+    {
+      "id": "cf_math_e_prism_surface_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "6a78db091fc087128cdde8d6152cda27ca2ab8a409516aae5090b4ebb6f068fa"
+    },
+    {
+      "id": "cf_math_e_prism_surface_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "ebe667acfadb8633cb3df550fc2f2168ff4b61a31f2b0600f214c4e9f59bb9b2"
+    },
+    {
+      "id": "cf_math_e_prism_surface_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "0d050f989ae14b1c90a6a53e18ee4f2b2cb5ed52d6c8a3d8514a77969edfb588"
+    },
+    {
+      "id": "cf_math_e_prism_surface_08_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "2fd0ad5696e912d353670ee26bf48f34b377151410d2c0417cbfc48eccd00a72"
+    },
+    {
+      "id": "cf_math_e_prism_surface_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "6ce9996283255b459677bcbc36c022b6181586d5c028f20f4fb0330df0780cfe"
+    },
+    {
+      "id": "cf_math_e_prism_surface_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c433c3e0ac0c0a3b30dc14347fa206e52116aa5e4ba1794afa737534e6b61fe5"
+    },
+    {
+      "id": "cf_math_e_prism_volume_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "d2ed71a2f2e0925a44f2adf35c59d003446f25a6131c3308d065f10642f2284e"
+    },
+    {
+      "id": "cf_math_e_prism_volume_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "49041a273f04e936a66ff3e05b7a68504c4a8a81422dd80c2ebcba6aa8b633d1"
+    },
+    {
+      "id": "cf_math_e_prism_volume_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "5a8aaa0bad8e65e424f86ffe63762718c841c3d0fa4c2c8d05e4c51509e39e9c"
+    },
+    {
+      "id": "cf_math_e_prism_volume_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4e3e139a3b5470c76ad8819a5d615c5afd56bbe5cb64a83161694d6d9c20df19"
+    },
+    {
+      "id": "cf_math_e_prism_volume_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "2308c7c970afb14079144bdc8bf8c5bb3b7b3aca9aaaa861e24fc8e9bc56704f"
+    },
+    {
+      "id": "cf_math_e_prism_volume_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f10f17c1f57377d2d77cb0aa4cc61f74d4cecfba547344903470b67f32f13546"
+    },
+    {
+      "id": "cf_math_e_prism_volume_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b81e20bbad47b183b701d1c16cd198c9cc2d07abd2eac8d3e94ae83f094e77b6"
+    },
+    {
+      "id": "cf_math_e_prism_volume_08_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "3f85fd000315109ce37a58f383ebd236d2c1738e7996bf6ffae2f744c277f86d"
+    },
+    {
+      "id": "cf_math_e_prism_volume_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "4fc12e5438e952b1f75f1487d0840da74c4725c50d17549f2a71a6f08d3b562f"
+    },
+    {
+      "id": "cf_math_e_prism_volume_10_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "c9a2287006211f6f9eabac334df8f02cc8e595822a474f22961fd1a8037e850c"
+    }
+  ]
+}

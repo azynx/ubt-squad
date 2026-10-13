@@ -1,0 +1,263 @@
+{
+  "run": 8,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/pyramid_surface",
+      "name": "Пирамиданың бетінің ауданы"
+    },
+    {
+      "skillId": "math@2026/skill/pyramid_volume",
+      "name": "Пирамиданың көлемі"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_e_pyramid_surface_01_v1",
+      "revision": 2,
+      "contentDigest": "7bc599f2eb7faacf4a4900f67a69fe5d725c846ea23c9806a2c423ceb1779560"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_02_v1",
+      "revision": 2,
+      "contentDigest": "9041bc7e69c47e8290ff01ef0d5eef60953bc7290aac52975869ded09cc31f56"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_03_v1",
+      "revision": 2,
+      "contentDigest": "f921b06312e9da2f3b90a59b28771943d6879447b4da7034702c3e8930a8c14c"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_04_v1",
+      "revision": 2,
+      "contentDigest": "b5a13476d981a78b402163abf56987fb4329a04b35a7fac1e1ccd250d3db05c7"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_05_v1",
+      "revision": 3,
+      "contentDigest": "1e33f936e03c3ff911ce6f8d1fe7474f8a8be1c6e64673478ecefa522cda7add"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_06_v1",
+      "revision": 3,
+      "contentDigest": "25999059c58e3cfec7ed966c63842caa50c57bbd159f154d2c614cc8e26f8433"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_07_v1",
+      "revision": 2,
+      "contentDigest": "45bb32c1fe27c425bfe0e2a378d336d638bd071753435eccbe48229f67845c43"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_08_v1",
+      "revision": 2,
+      "contentDigest": "38438265d6cd3ea6c7c7e148581090864550401d99054fc7de01eb9a964d00b2"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_09_v1",
+      "revision": 2,
+      "contentDigest": "0550e03cad91fd4891300dafcc29dc44d923ddca5593fc814af0ab8421747bc0"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_10_v1",
+      "revision": 3,
+      "contentDigest": "056bfd376a6313caf0e2907b6397db6059cd141f05e6f6623b010d530dadd29f"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_01_v1",
+      "revision": 2,
+      "contentDigest": "826afc37024efeed76460e320102465eb7e866f92e60e8d161bac211f8477012"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_02_v1",
+      "revision": 2,
+      "contentDigest": "f53bf8e171f5bc4428e6fc81dc168174f445581cd8ad0344ca25c561d4155f2d"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_03_v1",
+      "revision": 2,
+      "contentDigest": "9533bf2047b0cac6fbabfb1e1a07010bd8a41436e29c27fee65399e8751d0f87"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_04_v1",
+      "revision": 2,
+      "contentDigest": "a876bc0e74e7a0c6aab0b41fea5d8530f4469d92a98de90b19bf7b2b2d6e6b1d"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_05_v1",
+      "revision": 2,
+      "contentDigest": "34778114eab51564d62ce75990eb40dbd5fd9a8c642cc7cf6fabc70f275d01a4"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_06_v1",
+      "revision": 2,
+      "contentDigest": "9ec1f173d225e38e7707666d90f9700460f9442123a8c47a0c1cf7c058405564"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_07_v1",
+      "revision": 2,
+      "contentDigest": "f2e89c82d80225ae144e0ef5f38c2f7887c84d681e7ccf72ba481da804cd46d0"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_10_v1",
+      "revision": 2,
+      "contentDigest": "6600e1c19be7ec32615f4f14e5897697c3248ed5cf04b622f778e97e40a9a06c"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_e_pyramid_surface_01_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_02_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_10_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_01_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_02_v1",
+      "type": "solid"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_e_pyramid_surface_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "7bc599f2eb7faacf4a4900f67a69fe5d725c846ea23c9806a2c423ceb1779560"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "9041bc7e69c47e8290ff01ef0d5eef60953bc7290aac52975869ded09cc31f56"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f921b06312e9da2f3b90a59b28771943d6879447b4da7034702c3e8930a8c14c"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "b5a13476d981a78b402163abf56987fb4329a04b35a7fac1e1ccd250d3db05c7"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_05_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "1e33f936e03c3ff911ce6f8d1fe7474f8a8be1c6e64673478ecefa522cda7add"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_06_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "25999059c58e3cfec7ed966c63842caa50c57bbd159f154d2c614cc8e26f8433"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "45bb32c1fe27c425bfe0e2a378d336d638bd071753435eccbe48229f67845c43"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_08_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "38438265d6cd3ea6c7c7e148581090864550401d99054fc7de01eb9a964d00b2"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "0550e03cad91fd4891300dafcc29dc44d923ddca5593fc814af0ab8421747bc0"
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_10_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "056bfd376a6313caf0e2907b6397db6059cd141f05e6f6623b010d530dadd29f"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "826afc37024efeed76460e320102465eb7e866f92e60e8d161bac211f8477012"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f53bf8e171f5bc4428e6fc81dc168174f445581cd8ad0344ca25c561d4155f2d"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "9533bf2047b0cac6fbabfb1e1a07010bd8a41436e29c27fee65399e8751d0f87"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "a876bc0e74e7a0c6aab0b41fea5d8530f4469d92a98de90b19bf7b2b2d6e6b1d"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "34778114eab51564d62ce75990eb40dbd5fd9a8c642cc7cf6fabc70f275d01a4"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "9ec1f173d225e38e7707666d90f9700460f9442123a8c47a0c1cf7c058405564"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f2e89c82d80225ae144e0ef5f38c2f7887c84d681e7ccf72ba481da804cd46d0"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "899a65670979dee05934b083ec01e22a1980ff7b15953ad96a7b12ee29415fb3"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ca81b862f32767bda9be80b35912b188f02e928b5f80af64577a7812d7af846d"
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "6600e1c19be7ec32615f4f14e5897697c3248ed5cf04b622f778e97e40a9a06c"
+    }
+  ]
+}

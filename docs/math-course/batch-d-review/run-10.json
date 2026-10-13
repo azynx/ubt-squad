@@ -1,0 +1,259 @@
+{
+  "run": 10,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/sine_cosine_rules",
+      "name": "Синустар және косинустар теоремалары"
+    },
+    {
+      "skillId": "math@2026/skill/similarity_metric_ratios",
+      "name": "Ұқсастықтағы ұзындық пен аудан қатынастары"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_d_sine_cosine_rules_01_v1",
+      "revision": 2,
+      "contentDigest": "2b854c18ba276610bad24782f30744cca15f58cd186df302fbd8825f0a4bd5aa"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_02_v1",
+      "revision": 2,
+      "contentDigest": "c7515aed2609388edabba0797dc117286da7243ebc57d4d25b1ced6ee968c566"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_03_v1",
+      "revision": 2,
+      "contentDigest": "23f16fac69a9b6a36679744ef57e57c99ae766ea58522891b062fa03d1fadb8d"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_04_v1",
+      "revision": 2,
+      "contentDigest": "5bc5c7f73faf1d5b6a4df9a5fd3de623d3a91a1c5e39447a718471e3e311545e"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_05_v1",
+      "revision": 2,
+      "contentDigest": "a69166eadebee054bf2654784aaa402e1ad4d53b5a7406e7884e71299e9cd9c6"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_06_v1",
+      "revision": 2,
+      "contentDigest": "b4e02221a71ca9ab8ed6de603958df020fe1892db348b0481be68c22a355b2ca"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_08_v1",
+      "revision": 2,
+      "contentDigest": "41e527da74baba4766038257fce94c1cf3313a061d27a781d032613bcdc42cc2"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_09_v1",
+      "revision": 2,
+      "contentDigest": "fb5267cbd620476b0decc48bfb2fd806c85386e58d808f523c3916216e98f885"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_10_v1",
+      "revision": 2,
+      "contentDigest": "8fdd1abcce6cd45a1ce7bfd0569ffcfdc918bfa848b8f652a1ff375082a7ffa9"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_01_v1",
+      "revision": 2,
+      "contentDigest": "fd4cf79418cb48ab3ab1637168f6f7d07348632b8117db72abadc8b6f54de328"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_02_v1",
+      "revision": 2,
+      "contentDigest": "4cacc3ec857ef9b006004de1d65e828aeb0a4af8a674a6593d3d23cb2f009714"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_03_v1",
+      "revision": 2,
+      "contentDigest": "64c267107fb45a35d917539118dd52c9683dfacf59f4cc5a68bb452d64f791cf"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_04_v1",
+      "revision": 2,
+      "contentDigest": "ec7b994b7bab08a9249868481beabdfa527f6f767e3b8cb8507ed16860cb2929"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_05_v1",
+      "revision": 2,
+      "contentDigest": "6871a696c06f6fbd6c6d82f415524cce0dbde20dd8eb97ecdf624be92e19413e"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_06_v1",
+      "revision": 2,
+      "contentDigest": "bf522d4d3307bc9e3578d140a6f5556f625dd4974f6306dd77d5e47f2af2a743"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_07_v1",
+      "revision": 2,
+      "contentDigest": "868571a85545e216ba84d6ed4b6b02dd88df571bf37c288824ee8b33d1ca23b9"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_08_v1",
+      "revision": 2,
+      "contentDigest": "8be682d158f894d3e79a3235791704416cdbe711ebbee2decfd76e18b96cf327"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_10_v1",
+      "revision": 2,
+      "contentDigest": "2dae850e457c6591bfedcbe07b2532fea70cf42831ea7d9febbdbc7ba35ca187"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_d_sine_cosine_rules_01_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_02_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_01_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_02_v1",
+      "type": "triangle"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_d_sine_cosine_rules_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "2b854c18ba276610bad24782f30744cca15f58cd186df302fbd8825f0a4bd5aa"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "c7515aed2609388edabba0797dc117286da7243ebc57d4d25b1ced6ee968c566"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "23f16fac69a9b6a36679744ef57e57c99ae766ea58522891b062fa03d1fadb8d"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "5bc5c7f73faf1d5b6a4df9a5fd3de623d3a91a1c5e39447a718471e3e311545e"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "a69166eadebee054bf2654784aaa402e1ad4d53b5a7406e7884e71299e9cd9c6"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "b4e02221a71ca9ab8ed6de603958df020fe1892db348b0481be68c22a355b2ca"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "08e7b5643ad2efd766dd4741171d7d0cbe78b2b5ff2537d5e401b662cf8ae57e"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_08_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "41e527da74baba4766038257fce94c1cf3313a061d27a781d032613bcdc42cc2"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "fb5267cbd620476b0decc48bfb2fd806c85386e58d808f523c3916216e98f885"
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "8fdd1abcce6cd45a1ce7bfd0569ffcfdc918bfa848b8f652a1ff375082a7ffa9"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "fd4cf79418cb48ab3ab1637168f6f7d07348632b8117db72abadc8b6f54de328"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "4cacc3ec857ef9b006004de1d65e828aeb0a4af8a674a6593d3d23cb2f009714"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "64c267107fb45a35d917539118dd52c9683dfacf59f4cc5a68bb452d64f791cf"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "ec7b994b7bab08a9249868481beabdfa527f6f767e3b8cb8507ed16860cb2929"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "6871a696c06f6fbd6c6d82f415524cce0dbde20dd8eb97ecdf624be92e19413e"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "bf522d4d3307bc9e3578d140a6f5556f625dd4974f6306dd77d5e47f2af2a743"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "868571a85545e216ba84d6ed4b6b02dd88df571bf37c288824ee8b33d1ca23b9"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_08_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "8be682d158f894d3e79a3235791704416cdbe711ebbee2decfd76e18b96cf327"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f9d6498c52cda365667c1361dd7f7b6d52e7363b14b8aced8554998ecee0c07b"
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "2dae850e457c6591bfedcbe07b2532fea70cf42831ea7d9febbdbc7ba35ca187"
+    }
+  ]
+}

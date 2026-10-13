@@ -1,0 +1,834 @@
+{
+  "visualUnits": 137,
+  "checked": 137,
+  "errors": [],
+  "factoryFileSha256": {
+    "d": "bd31af563326329c525ec5b2c60843b49482c118f32de66781ddbf5b3d19f851",
+    "e": "764a32279799231439c37117b0cf9e7167203a22e06d1794ce203624e9e5a504"
+  },
+  "checks": [
+    {
+      "id": "cf_math_d_points_lines_angles_01_v1",
+      "type": "angle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_02_v1",
+      "type": "angle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_01_v1",
+      "type": "coordinate_plane",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_02_v1",
+      "type": "angle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_01_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_02_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_07_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_01_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_02_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_rectangle_rhombus_square_01_v1",
+      "type": "quadrilateral",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_rectangle_rhombus_square_02_v1",
+      "type": "quadrilateral",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_trapezoid_properties_01_v1",
+      "type": "quadrilateral",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_trapezoid_properties_02_v1",
+      "type": "quadrilateral",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_polygon_angles_01_v1",
+      "type": "quadrilateral",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_polygon_angles_02_v1",
+      "type": "quadrilateral",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_circle_elements_01_v1",
+      "type": "circle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_circle_elements_02_v1",
+      "type": "circle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_circle_elements_07_v1",
+      "type": "circle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_01_v1",
+      "type": "circle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_02_v1",
+      "type": "circle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_01_v1",
+      "type": "circle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_02_v1",
+      "type": "circle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_01_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_02_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_03_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_01_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_02_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_01_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_02_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_triangle_area_01_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_triangle_area_02_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_triangle_area_03_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_01_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_02_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_01_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_02_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_01_v1",
+      "type": "quadrilateral",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_02_v1",
+      "type": "quadrilateral",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_04_v1",
+      "type": "quadrilateral",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_01_v1",
+      "type": "circle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_02_v1",
+      "type": "circle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_01_v1",
+      "type": "circle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_02_v1",
+      "type": "circle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_05_v1",
+      "type": "circle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_01_v1",
+      "type": "circle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_02_v1",
+      "type": "circle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_01_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_02_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_01_v1",
+      "type": "coordinate_plane",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_02_v1",
+      "type": "coordinate_plane",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_03_v1",
+      "type": "coordinate_plane",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_01_v1",
+      "type": "circle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_02_v1",
+      "type": "coordinate_plane",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_01_v1",
+      "type": "vector",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_02_v1",
+      "type": "vector",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_01_v1",
+      "type": "vector",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_02_v1",
+      "type": "vector",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_07_v1",
+      "type": "vector",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_d_planar_transformations_01_v1",
+      "type": "coordinate_plane",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_planar_transformations_02_v1",
+      "type": "coordinate_plane",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_angle_relationships_01_v1",
+      "type": "angle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_angle_relationships_02_v1",
+      "type": "angle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_01_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_02_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_01_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_02_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_01_v1",
+      "type": "quadrilateral",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_02_v1",
+      "type": "quadrilateral",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_space_incidence_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_space_incidence_02_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_space_incidence_10_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_e_space_parallelism_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_space_parallelism_02_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_space_parallelism_05_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_02_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_03_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_e_prisms_structure_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_prisms_structure_02_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_pyramids_structure_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_pyramids_structure_02_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_cylinder_structure_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_cylinder_structure_02_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_cone_structure_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_cone_structure_02_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_sphere_structure_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_sphere_structure_02_v1",
+      "type": "circle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_sphere_structure_07_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_02_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_space_angles_01_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_space_angles_02_v1",
+      "type": "triangle",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_space_angles_07_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_e_space_distances_01_v1",
+      "type": "vector3d",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_space_distances_02_v1",
+      "type": "vector3d",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_02_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_03_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_e_prism_surface_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_prism_surface_02_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_prism_surface_06_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_e_prism_volume_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_prism_volume_02_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_prism_volume_10_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_02_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_02_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_07_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_02_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_02_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_10_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_e_composite_solids_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_composite_solids_02_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_01_v1",
+      "type": "vector3d",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_02_v1",
+      "type": "vector3d",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_03_v1",
+      "type": "vector3d",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_01_v1",
+      "type": "vector3d",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_02_v1",
+      "type": "vector3d",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_01_v1",
+      "type": "vector3d",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_02_v1",
+      "type": "vector3d",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_01_v1",
+      "type": "vector3d",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_02_v1",
+      "type": "vector3d",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_01_v1",
+      "type": "vector3d",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_02_v1",
+      "type": "vector3d",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_07_v1",
+      "type": "vector3d",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_01_v1",
+      "type": "vector3d",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_02_v1",
+      "type": "vector3d",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_space_transformations_01_v1",
+      "type": "vector3d",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_space_transformations_02_v1",
+      "type": "vector3d",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_02_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_10_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": true
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_01_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_02_v1",
+      "type": "solid",
+      "schemaIndependentGeometry": "pass",
+      "preAnswerGivensOnly": false
+    }
+  ],
+  "limitations": "Solid views are explicitly schematic. No metric conclusions are taken from perspective projections. Prose/labels inspected in assistant editorial review; browser smoke renders actual engine."
+}

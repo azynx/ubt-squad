@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "baseMainCommit": "b62a17e",
+  "baseMainCommit": "9c92130718a179aaf6d4823f4883176ee1423045",
   "specId": "math@2026",
   "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/09_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
   "sourceSha256": "820241f58f448ab1519396e21150c57bf776f6d24b62735ce1d7042523c58074",
-  "stage": "batches_abc_content_production; private_needs_review",
+  "stage": "batches_abcde_content_production; private_needs_review",
   "officialSections": 10,
   "officialTopics": 18,
   "granularSkills": 145,
@@ -23,17 +23,15 @@
     "math@2026/skill/optimization_modeling",
     "math@2026/skill/antiderivative_integral",
     "math@2026/skill/area_under_graph",
-    "math@2026/skill/applied_equation_models",
-    "math@2026/skill/polyhedron_sections",
-    "math@2026/skill/section_metric_relations"
+    "math@2026/skill/applied_equation_models"
   ],
   "difficultyPolicy": "Pedagogical pack mix; official 50/30/20 applies to exam assembly, not every teaching pack.",
   "inventory": {
     "productionFirestore": "not_queried; publication status unknown",
-    "factoryRepositoryMathUnits": 890,
+    "factoryRepositoryMathUnits": 1470,
     "factoryRepositoryStatuses": {
       "draft": 0,
-      "needs_review": 890,
+      "needs_review": 1470,
       "approved": 0,
       "published": 0,
       "archived": 0
@@ -114,13 +112,13 @@
         "skillId": "math@2026/skill/topic_01_reasoning"
       }
     ],
-    "newUnitsGenerated": 870,
-    "newUnitsValidated": 870,
+    "newUnitsGenerated": 1450,
+    "newUnitsValidated": 1450,
     "newUnitsReviewed": 0,
     "newUnitsApproved": 0,
     "newUnitsPublished": 0,
     "granularPacksReady": 0,
-    "generatedPacksAwaitingReview": 87,
+    "generatedPacksAwaitingReview": 145,
     "missingGranularPacks": [
       "math@2026/skill/principal_square_root",
       "math@2026/skill/root_properties",
@@ -268,69 +266,10 @@
       "math@2026/skill/vector_space_relations",
       "math@2026/skill/space_transformations"
     ],
-    "skillsAwaitingGeneration": [
-      "math@2026/skill/points_lines_angles",
-      "math@2026/skill/parallel_perpendicular_plane",
-      "math@2026/skill/angle_relationships",
-      "math@2026/skill/triangle_types_angles",
-      "math@2026/skill/triangle_congruence",
-      "math@2026/skill/triangle_similarity",
-      "math@2026/skill/triangle_special_lines",
-      "math@2026/skill/quadrilateral_properties",
-      "math@2026/skill/rectangle_rhombus_square",
-      "math@2026/skill/trapezoid_properties",
-      "math@2026/skill/polygon_angles",
-      "math@2026/skill/circle_elements",
-      "math@2026/skill/tangent_secant_relations",
-      "math@2026/skill/central_inscribed_angles",
-      "math@2026/skill/pythagorean_theorem",
-      "math@2026/skill/special_right_triangles",
-      "math@2026/skill/triangle_metric_lines",
-      "math@2026/skill/triangle_area",
-      "math@2026/skill/sine_cosine_rules",
-      "math@2026/skill/similarity_metric_ratios",
-      "math@2026/skill/quadrilateral_areas",
-      "math@2026/skill/circle_length_arc",
-      "math@2026/skill/circle_area_sector",
-      "math@2026/skill/circle_metric_relations",
-      "math@2026/skill/inscribed_circumscribed",
-      "math@2026/skill/coordinate_distance_midpoint",
-      "math@2026/skill/line_circle_equations",
-      "math@2026/skill/planar_vector_operations",
-      "math@2026/skill/planar_scalar_product",
-      "math@2026/skill/planar_transformations",
-      "math@2026/skill/space_incidence",
-      "math@2026/skill/space_parallelism",
-      "math@2026/skill/space_perpendicularity",
-      "math@2026/skill/prisms_structure",
-      "math@2026/skill/pyramids_structure",
-      "math@2026/skill/cylinder_structure",
-      "math@2026/skill/cone_structure",
-      "math@2026/skill/sphere_structure",
-      "math@2026/skill/polyhedron_sections",
-      "math@2026/skill/space_angles",
-      "math@2026/skill/space_distances",
-      "math@2026/skill/skew_lines_distance",
-      "math@2026/skill/prism_surface",
-      "math@2026/skill/prism_volume",
-      "math@2026/skill/pyramid_surface",
-      "math@2026/skill/pyramid_volume",
-      "math@2026/skill/cylinder_surface_volume",
-      "math@2026/skill/cone_surface_volume",
-      "math@2026/skill/sphere_surface_volume",
-      "math@2026/skill/section_metric_relations",
-      "math@2026/skill/composite_solids",
-      "math@2026/skill/vector_3d_coordinates",
-      "math@2026/skill/vector_3d_operations",
-      "math@2026/skill/vector_3d_length",
-      "math@2026/skill/vector_3d_scalar_product",
-      "math@2026/skill/vector_3d_angle",
-      "math@2026/skill/vector_space_relations",
-      "math@2026/skill/space_transformations"
-    ],
-    "geometryLearningUnits": 42,
-    "visualLearningUnits": 45,
-    "geometryVisuals": "Validated real A�C root, angle, triangle, unit-circle, number-line and function-graph configurations. Geometry-track batches D/E remain ungenerated.",
+    "skillsAwaitingGeneration": [],
+    "geometryLearningUnits": 179,
+    "visualLearningUnits": 182,
+    "geometryVisuals": "Real A-E Math Visual Engine configurations; D/E per-unit geometric checks and explicit textbook scope resolutions are pinned in batches-de-scope-review.json.",
     "pilotUnits": [
       {
         "unitId": "cf_pilot_1_1_v1",
@@ -777,7 +716,7 @@
       ],
       "skillCount": 30,
       "plannedUnitsKK": 300,
-      "state": "plan_only",
+      "state": "ready_for_founder_approval",
       "maxSkillsPerProductionRun": 2,
       "maxUnitsPerProductionRun": 20,
       "stopAfterEachReviewPacket": false,
@@ -822,7 +761,7 @@
       ],
       "skillCount": 28,
       "plannedUnitsKK": 280,
-      "state": "plan_only",
+      "state": "ready_for_founder_approval",
       "maxSkillsPerProductionRun": 2,
       "maxUnitsPerProductionRun": 20,
       "stopAfterEachReviewPacket": false,
@@ -12971,7 +12910,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -13067,11 +13006,22 @@
         "angle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_points_lines_angles_01_v1",
+          "cf_math_d_points_lines_angles_02_v1",
+          "cf_math_d_points_lines_angles_03_v1",
+          "cf_math_d_points_lines_angles_04_v1",
+          "cf_math_d_points_lines_angles_05_v1",
+          "cf_math_d_points_lines_angles_06_v1",
+          "cf_math_d_points_lines_angles_07_v1",
+          "cf_math_d_points_lines_angles_08_v1",
+          "cf_math_d_points_lines_angles_09_v1",
+          "cf_math_d_points_lines_angles_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -13100,7 +13050,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -13196,11 +13146,22 @@
         "angle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_parallel_perpendicular_plane_01_v1",
+          "cf_math_d_parallel_perpendicular_plane_02_v1",
+          "cf_math_d_parallel_perpendicular_plane_03_v1",
+          "cf_math_d_parallel_perpendicular_plane_04_v1",
+          "cf_math_d_parallel_perpendicular_plane_05_v1",
+          "cf_math_d_parallel_perpendicular_plane_06_v1",
+          "cf_math_d_parallel_perpendicular_plane_07_v1",
+          "cf_math_d_parallel_perpendicular_plane_08_v1",
+          "cf_math_d_parallel_perpendicular_plane_09_v1",
+          "cf_math_d_parallel_perpendicular_plane_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -13229,7 +13190,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -13325,11 +13286,22 @@
         "angle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_angle_relationships_01_v1",
+          "cf_math_d_angle_relationships_02_v1",
+          "cf_math_d_angle_relationships_03_v1",
+          "cf_math_d_angle_relationships_04_v1",
+          "cf_math_d_angle_relationships_05_v1",
+          "cf_math_d_angle_relationships_06_v1",
+          "cf_math_d_angle_relationships_07_v1",
+          "cf_math_d_angle_relationships_08_v1",
+          "cf_math_d_angle_relationships_09_v1",
+          "cf_math_d_angle_relationships_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -13358,7 +13330,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -13454,11 +13426,22 @@
         "triangle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_triangle_types_angles_01_v1",
+          "cf_math_d_triangle_types_angles_02_v1",
+          "cf_math_d_triangle_types_angles_03_v1",
+          "cf_math_d_triangle_types_angles_04_v1",
+          "cf_math_d_triangle_types_angles_05_v1",
+          "cf_math_d_triangle_types_angles_06_v1",
+          "cf_math_d_triangle_types_angles_07_v1",
+          "cf_math_d_triangle_types_angles_08_v1",
+          "cf_math_d_triangle_types_angles_09_v1",
+          "cf_math_d_triangle_types_angles_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -13487,7 +13470,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -13583,11 +13566,22 @@
         "triangle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_triangle_congruence_01_v1",
+          "cf_math_d_triangle_congruence_02_v1",
+          "cf_math_d_triangle_congruence_03_v1",
+          "cf_math_d_triangle_congruence_04_v1",
+          "cf_math_d_triangle_congruence_05_v1",
+          "cf_math_d_triangle_congruence_06_v1",
+          "cf_math_d_triangle_congruence_07_v1",
+          "cf_math_d_triangle_congruence_08_v1",
+          "cf_math_d_triangle_congruence_09_v1",
+          "cf_math_d_triangle_congruence_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -13616,7 +13610,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -13712,11 +13706,22 @@
         "triangle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_triangle_similarity_01_v1",
+          "cf_math_d_triangle_similarity_02_v1",
+          "cf_math_d_triangle_similarity_03_v1",
+          "cf_math_d_triangle_similarity_04_v1",
+          "cf_math_d_triangle_similarity_05_v1",
+          "cf_math_d_triangle_similarity_06_v1",
+          "cf_math_d_triangle_similarity_07_v1",
+          "cf_math_d_triangle_similarity_08_v1",
+          "cf_math_d_triangle_similarity_09_v1",
+          "cf_math_d_triangle_similarity_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -13745,7 +13750,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -13841,11 +13846,22 @@
         "triangle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_triangle_special_lines_01_v1",
+          "cf_math_d_triangle_special_lines_02_v1",
+          "cf_math_d_triangle_special_lines_03_v1",
+          "cf_math_d_triangle_special_lines_04_v1",
+          "cf_math_d_triangle_special_lines_05_v1",
+          "cf_math_d_triangle_special_lines_06_v1",
+          "cf_math_d_triangle_special_lines_07_v1",
+          "cf_math_d_triangle_special_lines_08_v1",
+          "cf_math_d_triangle_special_lines_09_v1",
+          "cf_math_d_triangle_special_lines_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -13874,7 +13890,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -13970,11 +13986,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_quadrilateral_properties_01_v1",
+          "cf_math_d_quadrilateral_properties_02_v1",
+          "cf_math_d_quadrilateral_properties_03_v1",
+          "cf_math_d_quadrilateral_properties_04_v1",
+          "cf_math_d_quadrilateral_properties_05_v1",
+          "cf_math_d_quadrilateral_properties_06_v1",
+          "cf_math_d_quadrilateral_properties_07_v1",
+          "cf_math_d_quadrilateral_properties_08_v1",
+          "cf_math_d_quadrilateral_properties_09_v1",
+          "cf_math_d_quadrilateral_properties_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -14003,7 +14030,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -14099,11 +14126,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_rectangle_rhombus_square_01_v1",
+          "cf_math_d_rectangle_rhombus_square_02_v1",
+          "cf_math_d_rectangle_rhombus_square_03_v1",
+          "cf_math_d_rectangle_rhombus_square_04_v1",
+          "cf_math_d_rectangle_rhombus_square_05_v1",
+          "cf_math_d_rectangle_rhombus_square_06_v1",
+          "cf_math_d_rectangle_rhombus_square_07_v1",
+          "cf_math_d_rectangle_rhombus_square_08_v1",
+          "cf_math_d_rectangle_rhombus_square_09_v1",
+          "cf_math_d_rectangle_rhombus_square_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -14132,7 +14170,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -14228,11 +14266,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_trapezoid_properties_01_v1",
+          "cf_math_d_trapezoid_properties_02_v1",
+          "cf_math_d_trapezoid_properties_03_v1",
+          "cf_math_d_trapezoid_properties_04_v1",
+          "cf_math_d_trapezoid_properties_05_v1",
+          "cf_math_d_trapezoid_properties_06_v1",
+          "cf_math_d_trapezoid_properties_07_v1",
+          "cf_math_d_trapezoid_properties_08_v1",
+          "cf_math_d_trapezoid_properties_09_v1",
+          "cf_math_d_trapezoid_properties_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -14261,7 +14310,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -14357,11 +14406,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_polygon_angles_01_v1",
+          "cf_math_d_polygon_angles_02_v1",
+          "cf_math_d_polygon_angles_03_v1",
+          "cf_math_d_polygon_angles_04_v1",
+          "cf_math_d_polygon_angles_05_v1",
+          "cf_math_d_polygon_angles_06_v1",
+          "cf_math_d_polygon_angles_07_v1",
+          "cf_math_d_polygon_angles_08_v1",
+          "cf_math_d_polygon_angles_09_v1",
+          "cf_math_d_polygon_angles_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -14390,7 +14450,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -14486,11 +14546,22 @@
         "circle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_circle_elements_01_v1",
+          "cf_math_d_circle_elements_02_v1",
+          "cf_math_d_circle_elements_03_v1",
+          "cf_math_d_circle_elements_04_v1",
+          "cf_math_d_circle_elements_05_v1",
+          "cf_math_d_circle_elements_06_v1",
+          "cf_math_d_circle_elements_07_v1",
+          "cf_math_d_circle_elements_08_v1",
+          "cf_math_d_circle_elements_09_v1",
+          "cf_math_d_circle_elements_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -14520,7 +14591,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -14616,11 +14687,22 @@
         "circle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_tangent_secant_relations_01_v1",
+          "cf_math_d_tangent_secant_relations_02_v1",
+          "cf_math_d_tangent_secant_relations_03_v1",
+          "cf_math_d_tangent_secant_relations_04_v1",
+          "cf_math_d_tangent_secant_relations_05_v1",
+          "cf_math_d_tangent_secant_relations_06_v1",
+          "cf_math_d_tangent_secant_relations_07_v1",
+          "cf_math_d_tangent_secant_relations_08_v1",
+          "cf_math_d_tangent_secant_relations_09_v1",
+          "cf_math_d_tangent_secant_relations_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -14650,7 +14732,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -14746,11 +14828,22 @@
         "circle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_central_inscribed_angles_01_v1",
+          "cf_math_d_central_inscribed_angles_02_v1",
+          "cf_math_d_central_inscribed_angles_03_v1",
+          "cf_math_d_central_inscribed_angles_04_v1",
+          "cf_math_d_central_inscribed_angles_05_v1",
+          "cf_math_d_central_inscribed_angles_06_v1",
+          "cf_math_d_central_inscribed_angles_07_v1",
+          "cf_math_d_central_inscribed_angles_08_v1",
+          "cf_math_d_central_inscribed_angles_09_v1",
+          "cf_math_d_central_inscribed_angles_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -14780,7 +14873,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -14876,11 +14969,22 @@
         "triangle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_pythagorean_theorem_01_v1",
+          "cf_math_d_pythagorean_theorem_02_v1",
+          "cf_math_d_pythagorean_theorem_03_v1",
+          "cf_math_d_pythagorean_theorem_04_v1",
+          "cf_math_d_pythagorean_theorem_05_v1",
+          "cf_math_d_pythagorean_theorem_06_v1",
+          "cf_math_d_pythagorean_theorem_07_v1",
+          "cf_math_d_pythagorean_theorem_08_v1",
+          "cf_math_d_pythagorean_theorem_09_v1",
+          "cf_math_d_pythagorean_theorem_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -14910,7 +15014,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -15006,11 +15110,22 @@
         "triangle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_special_right_triangles_01_v1",
+          "cf_math_d_special_right_triangles_02_v1",
+          "cf_math_d_special_right_triangles_03_v1",
+          "cf_math_d_special_right_triangles_04_v1",
+          "cf_math_d_special_right_triangles_05_v1",
+          "cf_math_d_special_right_triangles_06_v1",
+          "cf_math_d_special_right_triangles_07_v1",
+          "cf_math_d_special_right_triangles_08_v1",
+          "cf_math_d_special_right_triangles_09_v1",
+          "cf_math_d_special_right_triangles_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -15040,7 +15155,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -15136,11 +15251,22 @@
         "triangle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_triangle_metric_lines_01_v1",
+          "cf_math_d_triangle_metric_lines_02_v1",
+          "cf_math_d_triangle_metric_lines_03_v1",
+          "cf_math_d_triangle_metric_lines_04_v1",
+          "cf_math_d_triangle_metric_lines_05_v1",
+          "cf_math_d_triangle_metric_lines_06_v1",
+          "cf_math_d_triangle_metric_lines_07_v1",
+          "cf_math_d_triangle_metric_lines_08_v1",
+          "cf_math_d_triangle_metric_lines_09_v1",
+          "cf_math_d_triangle_metric_lines_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -15169,7 +15295,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -15265,11 +15391,22 @@
         "triangle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_triangle_area_01_v1",
+          "cf_math_d_triangle_area_02_v1",
+          "cf_math_d_triangle_area_03_v1",
+          "cf_math_d_triangle_area_04_v1",
+          "cf_math_d_triangle_area_05_v1",
+          "cf_math_d_triangle_area_06_v1",
+          "cf_math_d_triangle_area_07_v1",
+          "cf_math_d_triangle_area_08_v1",
+          "cf_math_d_triangle_area_09_v1",
+          "cf_math_d_triangle_area_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -15299,7 +15436,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -15395,11 +15532,22 @@
         "triangle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_sine_cosine_rules_01_v1",
+          "cf_math_d_sine_cosine_rules_02_v1",
+          "cf_math_d_sine_cosine_rules_03_v1",
+          "cf_math_d_sine_cosine_rules_04_v1",
+          "cf_math_d_sine_cosine_rules_05_v1",
+          "cf_math_d_sine_cosine_rules_06_v1",
+          "cf_math_d_sine_cosine_rules_07_v1",
+          "cf_math_d_sine_cosine_rules_08_v1",
+          "cf_math_d_sine_cosine_rules_09_v1",
+          "cf_math_d_sine_cosine_rules_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -15429,7 +15577,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -15525,11 +15673,22 @@
         "triangle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_similarity_metric_ratios_01_v1",
+          "cf_math_d_similarity_metric_ratios_02_v1",
+          "cf_math_d_similarity_metric_ratios_03_v1",
+          "cf_math_d_similarity_metric_ratios_04_v1",
+          "cf_math_d_similarity_metric_ratios_05_v1",
+          "cf_math_d_similarity_metric_ratios_06_v1",
+          "cf_math_d_similarity_metric_ratios_07_v1",
+          "cf_math_d_similarity_metric_ratios_08_v1",
+          "cf_math_d_similarity_metric_ratios_09_v1",
+          "cf_math_d_similarity_metric_ratios_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -15559,7 +15718,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -15655,11 +15814,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_quadrilateral_areas_01_v1",
+          "cf_math_d_quadrilateral_areas_02_v1",
+          "cf_math_d_quadrilateral_areas_03_v1",
+          "cf_math_d_quadrilateral_areas_04_v1",
+          "cf_math_d_quadrilateral_areas_05_v1",
+          "cf_math_d_quadrilateral_areas_06_v1",
+          "cf_math_d_quadrilateral_areas_07_v1",
+          "cf_math_d_quadrilateral_areas_08_v1",
+          "cf_math_d_quadrilateral_areas_09_v1",
+          "cf_math_d_quadrilateral_areas_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -15689,7 +15859,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -15785,11 +15955,22 @@
         "circle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_circle_length_arc_01_v1",
+          "cf_math_d_circle_length_arc_02_v1",
+          "cf_math_d_circle_length_arc_03_v1",
+          "cf_math_d_circle_length_arc_04_v1",
+          "cf_math_d_circle_length_arc_05_v1",
+          "cf_math_d_circle_length_arc_06_v1",
+          "cf_math_d_circle_length_arc_07_v1",
+          "cf_math_d_circle_length_arc_08_v1",
+          "cf_math_d_circle_length_arc_09_v1",
+          "cf_math_d_circle_length_arc_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -15818,7 +15999,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -15914,11 +16095,22 @@
         "circle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_circle_area_sector_01_v1",
+          "cf_math_d_circle_area_sector_02_v1",
+          "cf_math_d_circle_area_sector_03_v1",
+          "cf_math_d_circle_area_sector_04_v1",
+          "cf_math_d_circle_area_sector_05_v1",
+          "cf_math_d_circle_area_sector_06_v1",
+          "cf_math_d_circle_area_sector_07_v1",
+          "cf_math_d_circle_area_sector_08_v1",
+          "cf_math_d_circle_area_sector_09_v1",
+          "cf_math_d_circle_area_sector_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -15948,7 +16140,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -16044,11 +16236,22 @@
         "circle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_circle_metric_relations_01_v1",
+          "cf_math_d_circle_metric_relations_02_v1",
+          "cf_math_d_circle_metric_relations_03_v1",
+          "cf_math_d_circle_metric_relations_04_v1",
+          "cf_math_d_circle_metric_relations_05_v1",
+          "cf_math_d_circle_metric_relations_06_v1",
+          "cf_math_d_circle_metric_relations_07_v1",
+          "cf_math_d_circle_metric_relations_08_v1",
+          "cf_math_d_circle_metric_relations_09_v1",
+          "cf_math_d_circle_metric_relations_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -16078,7 +16281,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -16175,11 +16378,22 @@
         "circle"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_inscribed_circumscribed_01_v1",
+          "cf_math_d_inscribed_circumscribed_02_v1",
+          "cf_math_d_inscribed_circumscribed_03_v1",
+          "cf_math_d_inscribed_circumscribed_04_v1",
+          "cf_math_d_inscribed_circumscribed_05_v1",
+          "cf_math_d_inscribed_circumscribed_06_v1",
+          "cf_math_d_inscribed_circumscribed_07_v1",
+          "cf_math_d_inscribed_circumscribed_08_v1",
+          "cf_math_d_inscribed_circumscribed_09_v1",
+          "cf_math_d_inscribed_circumscribed_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -16208,7 +16422,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -16304,11 +16518,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_coordinate_distance_midpoint_01_v1",
+          "cf_math_d_coordinate_distance_midpoint_02_v1",
+          "cf_math_d_coordinate_distance_midpoint_03_v1",
+          "cf_math_d_coordinate_distance_midpoint_04_v1",
+          "cf_math_d_coordinate_distance_midpoint_05_v1",
+          "cf_math_d_coordinate_distance_midpoint_06_v1",
+          "cf_math_d_coordinate_distance_midpoint_07_v1",
+          "cf_math_d_coordinate_distance_midpoint_08_v1",
+          "cf_math_d_coordinate_distance_midpoint_09_v1",
+          "cf_math_d_coordinate_distance_midpoint_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -16338,7 +16563,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -16434,11 +16659,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_line_circle_equations_01_v1",
+          "cf_math_d_line_circle_equations_02_v1",
+          "cf_math_d_line_circle_equations_03_v1",
+          "cf_math_d_line_circle_equations_04_v1",
+          "cf_math_d_line_circle_equations_05_v1",
+          "cf_math_d_line_circle_equations_06_v1",
+          "cf_math_d_line_circle_equations_07_v1",
+          "cf_math_d_line_circle_equations_08_v1",
+          "cf_math_d_line_circle_equations_09_v1",
+          "cf_math_d_line_circle_equations_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -16467,7 +16703,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -16563,11 +16799,22 @@
         "vector"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_planar_vector_operations_01_v1",
+          "cf_math_d_planar_vector_operations_02_v1",
+          "cf_math_d_planar_vector_operations_03_v1",
+          "cf_math_d_planar_vector_operations_04_v1",
+          "cf_math_d_planar_vector_operations_05_v1",
+          "cf_math_d_planar_vector_operations_06_v1",
+          "cf_math_d_planar_vector_operations_07_v1",
+          "cf_math_d_planar_vector_operations_08_v1",
+          "cf_math_d_planar_vector_operations_09_v1",
+          "cf_math_d_planar_vector_operations_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -16597,7 +16844,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -16693,11 +16940,22 @@
         "vector"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_planar_scalar_product_01_v1",
+          "cf_math_d_planar_scalar_product_02_v1",
+          "cf_math_d_planar_scalar_product_03_v1",
+          "cf_math_d_planar_scalar_product_04_v1",
+          "cf_math_d_planar_scalar_product_05_v1",
+          "cf_math_d_planar_scalar_product_06_v1",
+          "cf_math_d_planar_scalar_product_07_v1",
+          "cf_math_d_planar_scalar_product_08_v1",
+          "cf_math_d_planar_scalar_product_09_v1",
+          "cf_math_d_planar_scalar_product_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -16727,7 +16985,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "planimetry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -16823,11 +17081,22 @@
         "coordinate"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_d_planar_transformations_01_v1",
+          "cf_math_d_planar_transformations_02_v1",
+          "cf_math_d_planar_transformations_03_v1",
+          "cf_math_d_planar_transformations_04_v1",
+          "cf_math_d_planar_transformations_05_v1",
+          "cf_math_d_planar_transformations_06_v1",
+          "cf_math_d_planar_transformations_07_v1",
+          "cf_math_d_planar_transformations_08_v1",
+          "cf_math_d_planar_transformations_09_v1",
+          "cf_math_d_planar_transformations_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -16856,7 +17125,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -16952,11 +17221,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_space_incidence_01_v1",
+          "cf_math_e_space_incidence_02_v1",
+          "cf_math_e_space_incidence_03_v1",
+          "cf_math_e_space_incidence_04_v1",
+          "cf_math_e_space_incidence_05_v1",
+          "cf_math_e_space_incidence_06_v1",
+          "cf_math_e_space_incidence_07_v1",
+          "cf_math_e_space_incidence_08_v1",
+          "cf_math_e_space_incidence_09_v1",
+          "cf_math_e_space_incidence_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -16986,7 +17266,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -17082,11 +17362,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_space_parallelism_01_v1",
+          "cf_math_e_space_parallelism_02_v1",
+          "cf_math_e_space_parallelism_03_v1",
+          "cf_math_e_space_parallelism_04_v1",
+          "cf_math_e_space_parallelism_05_v1",
+          "cf_math_e_space_parallelism_06_v1",
+          "cf_math_e_space_parallelism_07_v1",
+          "cf_math_e_space_parallelism_08_v1",
+          "cf_math_e_space_parallelism_09_v1",
+          "cf_math_e_space_parallelism_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -17116,7 +17407,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -17212,11 +17503,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_space_perpendicularity_01_v1",
+          "cf_math_e_space_perpendicularity_02_v1",
+          "cf_math_e_space_perpendicularity_03_v1",
+          "cf_math_e_space_perpendicularity_04_v1",
+          "cf_math_e_space_perpendicularity_05_v1",
+          "cf_math_e_space_perpendicularity_06_v1",
+          "cf_math_e_space_perpendicularity_07_v1",
+          "cf_math_e_space_perpendicularity_08_v1",
+          "cf_math_e_space_perpendicularity_09_v1",
+          "cf_math_e_space_perpendicularity_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -17246,7 +17548,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -17342,11 +17644,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_prisms_structure_01_v1",
+          "cf_math_e_prisms_structure_02_v1",
+          "cf_math_e_prisms_structure_03_v1",
+          "cf_math_e_prisms_structure_04_v1",
+          "cf_math_e_prisms_structure_05_v1",
+          "cf_math_e_prisms_structure_06_v1",
+          "cf_math_e_prisms_structure_07_v1",
+          "cf_math_e_prisms_structure_08_v1",
+          "cf_math_e_prisms_structure_09_v1",
+          "cf_math_e_prisms_structure_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -17376,7 +17689,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -17472,11 +17785,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_pyramids_structure_01_v1",
+          "cf_math_e_pyramids_structure_02_v1",
+          "cf_math_e_pyramids_structure_03_v1",
+          "cf_math_e_pyramids_structure_04_v1",
+          "cf_math_e_pyramids_structure_05_v1",
+          "cf_math_e_pyramids_structure_06_v1",
+          "cf_math_e_pyramids_structure_07_v1",
+          "cf_math_e_pyramids_structure_08_v1",
+          "cf_math_e_pyramids_structure_09_v1",
+          "cf_math_e_pyramids_structure_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -17506,7 +17830,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -17602,11 +17926,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_cylinder_structure_01_v1",
+          "cf_math_e_cylinder_structure_02_v1",
+          "cf_math_e_cylinder_structure_03_v1",
+          "cf_math_e_cylinder_structure_04_v1",
+          "cf_math_e_cylinder_structure_05_v1",
+          "cf_math_e_cylinder_structure_06_v1",
+          "cf_math_e_cylinder_structure_07_v1",
+          "cf_math_e_cylinder_structure_08_v1",
+          "cf_math_e_cylinder_structure_09_v1",
+          "cf_math_e_cylinder_structure_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -17636,7 +17971,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -17732,11 +18067,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_cone_structure_01_v1",
+          "cf_math_e_cone_structure_02_v1",
+          "cf_math_e_cone_structure_03_v1",
+          "cf_math_e_cone_structure_04_v1",
+          "cf_math_e_cone_structure_05_v1",
+          "cf_math_e_cone_structure_06_v1",
+          "cf_math_e_cone_structure_07_v1",
+          "cf_math_e_cone_structure_08_v1",
+          "cf_math_e_cone_structure_09_v1",
+          "cf_math_e_cone_structure_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -17766,7 +18112,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -17862,11 +18208,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_sphere_structure_01_v1",
+          "cf_math_e_sphere_structure_02_v1",
+          "cf_math_e_sphere_structure_03_v1",
+          "cf_math_e_sphere_structure_04_v1",
+          "cf_math_e_sphere_structure_05_v1",
+          "cf_math_e_sphere_structure_06_v1",
+          "cf_math_e_sphere_structure_07_v1",
+          "cf_math_e_sphere_structure_08_v1",
+          "cf_math_e_sphere_structure_09_v1",
+          "cf_math_e_sphere_structure_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -17897,7 +18254,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "textbook_alignment_required",
       "officialTopic": {
@@ -17993,11 +18350,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_polyhedron_sections_01_v1",
+          "cf_math_e_polyhedron_sections_02_v1",
+          "cf_math_e_polyhedron_sections_03_v1",
+          "cf_math_e_polyhedron_sections_04_v1",
+          "cf_math_e_polyhedron_sections_05_v1",
+          "cf_math_e_polyhedron_sections_06_v1",
+          "cf_math_e_polyhedron_sections_07_v1",
+          "cf_math_e_polyhedron_sections_08_v1",
+          "cf_math_e_polyhedron_sections_09_v1",
+          "cf_math_e_polyhedron_sections_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -18028,7 +18396,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -18124,11 +18492,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_space_angles_01_v1",
+          "cf_math_e_space_angles_02_v1",
+          "cf_math_e_space_angles_03_v1",
+          "cf_math_e_space_angles_04_v1",
+          "cf_math_e_space_angles_05_v1",
+          "cf_math_e_space_angles_06_v1",
+          "cf_math_e_space_angles_07_v1",
+          "cf_math_e_space_angles_08_v1",
+          "cf_math_e_space_angles_09_v1",
+          "cf_math_e_space_angles_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -18158,7 +18537,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -18254,11 +18633,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_space_distances_01_v1",
+          "cf_math_e_space_distances_02_v1",
+          "cf_math_e_space_distances_03_v1",
+          "cf_math_e_space_distances_04_v1",
+          "cf_math_e_space_distances_05_v1",
+          "cf_math_e_space_distances_06_v1",
+          "cf_math_e_space_distances_07_v1",
+          "cf_math_e_space_distances_08_v1",
+          "cf_math_e_space_distances_09_v1",
+          "cf_math_e_space_distances_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -18287,7 +18677,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -18383,11 +18773,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_skew_lines_distance_01_v1",
+          "cf_math_e_skew_lines_distance_02_v1",
+          "cf_math_e_skew_lines_distance_03_v1",
+          "cf_math_e_skew_lines_distance_04_v1",
+          "cf_math_e_skew_lines_distance_05_v1",
+          "cf_math_e_skew_lines_distance_06_v1",
+          "cf_math_e_skew_lines_distance_07_v1",
+          "cf_math_e_skew_lines_distance_08_v1",
+          "cf_math_e_skew_lines_distance_09_v1",
+          "cf_math_e_skew_lines_distance_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -18417,7 +18818,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -18513,11 +18914,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_prism_surface_01_v1",
+          "cf_math_e_prism_surface_02_v1",
+          "cf_math_e_prism_surface_03_v1",
+          "cf_math_e_prism_surface_04_v1",
+          "cf_math_e_prism_surface_05_v1",
+          "cf_math_e_prism_surface_06_v1",
+          "cf_math_e_prism_surface_07_v1",
+          "cf_math_e_prism_surface_08_v1",
+          "cf_math_e_prism_surface_09_v1",
+          "cf_math_e_prism_surface_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -18548,7 +18960,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -18644,11 +19056,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_prism_volume_01_v1",
+          "cf_math_e_prism_volume_02_v1",
+          "cf_math_e_prism_volume_03_v1",
+          "cf_math_e_prism_volume_04_v1",
+          "cf_math_e_prism_volume_05_v1",
+          "cf_math_e_prism_volume_06_v1",
+          "cf_math_e_prism_volume_07_v1",
+          "cf_math_e_prism_volume_08_v1",
+          "cf_math_e_prism_volume_09_v1",
+          "cf_math_e_prism_volume_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -18679,7 +19102,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -18775,11 +19198,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_pyramid_surface_01_v1",
+          "cf_math_e_pyramid_surface_02_v1",
+          "cf_math_e_pyramid_surface_03_v1",
+          "cf_math_e_pyramid_surface_04_v1",
+          "cf_math_e_pyramid_surface_05_v1",
+          "cf_math_e_pyramid_surface_06_v1",
+          "cf_math_e_pyramid_surface_07_v1",
+          "cf_math_e_pyramid_surface_08_v1",
+          "cf_math_e_pyramid_surface_09_v1",
+          "cf_math_e_pyramid_surface_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -18809,7 +19243,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -18905,11 +19339,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_pyramid_volume_01_v1",
+          "cf_math_e_pyramid_volume_02_v1",
+          "cf_math_e_pyramid_volume_03_v1",
+          "cf_math_e_pyramid_volume_04_v1",
+          "cf_math_e_pyramid_volume_05_v1",
+          "cf_math_e_pyramid_volume_06_v1",
+          "cf_math_e_pyramid_volume_07_v1",
+          "cf_math_e_pyramid_volume_08_v1",
+          "cf_math_e_pyramid_volume_09_v1",
+          "cf_math_e_pyramid_volume_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -18940,7 +19385,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -19036,11 +19481,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_cylinder_surface_volume_01_v1",
+          "cf_math_e_cylinder_surface_volume_02_v1",
+          "cf_math_e_cylinder_surface_volume_03_v1",
+          "cf_math_e_cylinder_surface_volume_04_v1",
+          "cf_math_e_cylinder_surface_volume_05_v1",
+          "cf_math_e_cylinder_surface_volume_06_v1",
+          "cf_math_e_cylinder_surface_volume_07_v1",
+          "cf_math_e_cylinder_surface_volume_08_v1",
+          "cf_math_e_cylinder_surface_volume_09_v1",
+          "cf_math_e_cylinder_surface_volume_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -19071,7 +19527,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -19167,11 +19623,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_cone_surface_volume_01_v1",
+          "cf_math_e_cone_surface_volume_02_v1",
+          "cf_math_e_cone_surface_volume_03_v1",
+          "cf_math_e_cone_surface_volume_04_v1",
+          "cf_math_e_cone_surface_volume_05_v1",
+          "cf_math_e_cone_surface_volume_06_v1",
+          "cf_math_e_cone_surface_volume_07_v1",
+          "cf_math_e_cone_surface_volume_08_v1",
+          "cf_math_e_cone_surface_volume_09_v1",
+          "cf_math_e_cone_surface_volume_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -19201,7 +19668,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -19297,11 +19764,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_sphere_surface_volume_01_v1",
+          "cf_math_e_sphere_surface_volume_02_v1",
+          "cf_math_e_sphere_surface_volume_03_v1",
+          "cf_math_e_sphere_surface_volume_04_v1",
+          "cf_math_e_sphere_surface_volume_05_v1",
+          "cf_math_e_sphere_surface_volume_06_v1",
+          "cf_math_e_sphere_surface_volume_07_v1",
+          "cf_math_e_sphere_surface_volume_08_v1",
+          "cf_math_e_sphere_surface_volume_09_v1",
+          "cf_math_e_sphere_surface_volume_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -19332,7 +19810,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "textbook_alignment_required",
       "officialTopic": {
@@ -19428,11 +19906,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_section_metric_relations_01_v1",
+          "cf_math_e_section_metric_relations_02_v1",
+          "cf_math_e_section_metric_relations_03_v1",
+          "cf_math_e_section_metric_relations_04_v1",
+          "cf_math_e_section_metric_relations_05_v1",
+          "cf_math_e_section_metric_relations_06_v1",
+          "cf_math_e_section_metric_relations_07_v1",
+          "cf_math_e_section_metric_relations_08_v1",
+          "cf_math_e_section_metric_relations_09_v1",
+          "cf_math_e_section_metric_relations_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -19464,7 +19953,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "stereometry",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -19560,11 +20049,22 @@
         "solid"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_composite_solids_01_v1",
+          "cf_math_e_composite_solids_02_v1",
+          "cf_math_e_composite_solids_03_v1",
+          "cf_math_e_composite_solids_04_v1",
+          "cf_math_e_composite_solids_05_v1",
+          "cf_math_e_composite_solids_06_v1",
+          "cf_math_e_composite_solids_07_v1",
+          "cf_math_e_composite_solids_08_v1",
+          "cf_math_e_composite_solids_09_v1",
+          "cf_math_e_composite_solids_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -19594,7 +20094,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "vectors_3d",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -19690,11 +20190,22 @@
         "vector"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_vector_3d_coordinates_01_v1",
+          "cf_math_e_vector_3d_coordinates_02_v1",
+          "cf_math_e_vector_3d_coordinates_03_v1",
+          "cf_math_e_vector_3d_coordinates_04_v1",
+          "cf_math_e_vector_3d_coordinates_05_v1",
+          "cf_math_e_vector_3d_coordinates_06_v1",
+          "cf_math_e_vector_3d_coordinates_07_v1",
+          "cf_math_e_vector_3d_coordinates_08_v1",
+          "cf_math_e_vector_3d_coordinates_09_v1",
+          "cf_math_e_vector_3d_coordinates_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -19723,7 +20234,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "vectors_3d",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -19819,11 +20330,22 @@
         "vector"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_vector_3d_operations_01_v1",
+          "cf_math_e_vector_3d_operations_02_v1",
+          "cf_math_e_vector_3d_operations_03_v1",
+          "cf_math_e_vector_3d_operations_04_v1",
+          "cf_math_e_vector_3d_operations_05_v1",
+          "cf_math_e_vector_3d_operations_06_v1",
+          "cf_math_e_vector_3d_operations_07_v1",
+          "cf_math_e_vector_3d_operations_08_v1",
+          "cf_math_e_vector_3d_operations_09_v1",
+          "cf_math_e_vector_3d_operations_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -19853,7 +20375,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "vectors_3d",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -19949,11 +20471,22 @@
         "vector"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_vector_3d_length_01_v1",
+          "cf_math_e_vector_3d_length_02_v1",
+          "cf_math_e_vector_3d_length_03_v1",
+          "cf_math_e_vector_3d_length_04_v1",
+          "cf_math_e_vector_3d_length_05_v1",
+          "cf_math_e_vector_3d_length_06_v1",
+          "cf_math_e_vector_3d_length_07_v1",
+          "cf_math_e_vector_3d_length_08_v1",
+          "cf_math_e_vector_3d_length_09_v1",
+          "cf_math_e_vector_3d_length_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -19983,7 +20516,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "vectors_3d",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -20079,11 +20612,22 @@
         "vector"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_vector_3d_scalar_product_01_v1",
+          "cf_math_e_vector_3d_scalar_product_02_v1",
+          "cf_math_e_vector_3d_scalar_product_03_v1",
+          "cf_math_e_vector_3d_scalar_product_04_v1",
+          "cf_math_e_vector_3d_scalar_product_05_v1",
+          "cf_math_e_vector_3d_scalar_product_06_v1",
+          "cf_math_e_vector_3d_scalar_product_07_v1",
+          "cf_math_e_vector_3d_scalar_product_08_v1",
+          "cf_math_e_vector_3d_scalar_product_09_v1",
+          "cf_math_e_vector_3d_scalar_product_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -20113,7 +20657,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "vectors_3d",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -20209,11 +20753,22 @@
         "vector"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_vector_3d_angle_01_v1",
+          "cf_math_e_vector_3d_angle_02_v1",
+          "cf_math_e_vector_3d_angle_03_v1",
+          "cf_math_e_vector_3d_angle_04_v1",
+          "cf_math_e_vector_3d_angle_05_v1",
+          "cf_math_e_vector_3d_angle_06_v1",
+          "cf_math_e_vector_3d_angle_07_v1",
+          "cf_math_e_vector_3d_angle_08_v1",
+          "cf_math_e_vector_3d_angle_09_v1",
+          "cf_math_e_vector_3d_angle_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -20244,7 +20799,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "vectors_3d",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -20340,11 +20895,22 @@
         "vector"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_vector_space_relations_01_v1",
+          "cf_math_e_vector_space_relations_02_v1",
+          "cf_math_e_vector_space_relations_03_v1",
+          "cf_math_e_vector_space_relations_04_v1",
+          "cf_math_e_vector_space_relations_05_v1",
+          "cf_math_e_vector_space_relations_06_v1",
+          "cf_math_e_vector_space_relations_07_v1",
+          "cf_math_e_vector_space_relations_08_v1",
+          "cf_math_e_vector_space_relations_09_v1",
+          "cf_math_e_vector_space_relations_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     },
     {
@@ -20374,7 +20940,7 @@
         "challenge"
       ],
       "estimatedLearningMinutes": null,
-      "mappingReview": "needs_review",
+      "mappingReview": "reviewed",
       "track": "vectors_3d",
       "scopeReview": "topic_alignment_proposed",
       "officialTopic": {
@@ -20470,11 +21036,22 @@
         "vector"
       ],
       "currentContentCoverage": {
-        "directlyAssignedUnits": [],
+        "directlyAssignedUnits": [
+          "cf_math_e_space_transformations_01_v1",
+          "cf_math_e_space_transformations_02_v1",
+          "cf_math_e_space_transformations_03_v1",
+          "cf_math_e_space_transformations_04_v1",
+          "cf_math_e_space_transformations_05_v1",
+          "cf_math_e_space_transformations_06_v1",
+          "cf_math_e_space_transformations_07_v1",
+          "cf_math_e_space_transformations_08_v1",
+          "cf_math_e_space_transformations_09_v1",
+          "cf_math_e_space_transformations_10_v1"
+        ],
         "seedUnits": [],
         "reuseCandidates": [],
         "packReady": false,
-        "generatedPackComplete": false
+        "generatedPackComplete": true
       }
     }
   ]
