@@ -1,44 +1,34 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from 'react';
 
-/** Lightweight route adapter for the app's existing tab navigation; no router replacement. */
-export function learnSubjectFromPath(path: string): string | null {
-  const match = path.match(/^\/learn\/([^/]+)\/?$/);
-  if (!match) return null;
-  try {
-    return decodeURIComponent(match[1]);
-  } catch {
-    return "__invalid_subject__";
+export function learnSubjectFromPath(pathname: string): string | null {
+  const match = pathname.match(/^\/learn\/([a-zA-Z0-9_-]+)/);
+  return match ? match[1] : null;
+}
+
+export function navigateToSubject(subjectId: string, setActiveTab?: (tab: string) => void) {
+  window.history.pushState({}, '', `/learn/${subjectId}`);
+  if (setActiveTab) {
+    setActiveTab(`learn:${subjectId}`);
   }
 }
-export function navigateToSubject(
-  subjectId: string,
-  setActiveTab: (tab: string) => void,
-) {
-  window.history.pushState({}, "", `/learn/${encodeURIComponent(subjectId)}`);
-  setActiveTab(`learn:${subjectId}`);
-}
+
 export function useSubjectHubRouting(
-  activeTab: string,
-  setActiveTab: (tab: string) => void,
+  _activeTab: string,
+  setActiveTab: (tab: string) => void
 ) {
-  const previousTab = useRef(activeTab);
   useEffect(() => {
-    const route = () => {
-      const subjectId = learnSubjectFromPath(window.location.pathname);
-      if (subjectId !== null) setActiveTab(`learn:${subjectId}`);
-      else if (window.location.pathname === "/") setActiveTab("dashboard");
+    const handlePopState = () => {
+      const subject = learnSubjectFromPath(window.location.pathname);
+      if (subject) {
+        setActiveTab(`learn:${subject}`);
+      }
     };
-    if (learnSubjectFromPath(window.location.pathname) !== null) route();
-    window.addEventListener("popstate", route);
-    return () => window.removeEventListener("popstate", route);
+
+    window.addEventListener('popstate', handlePopState);
+    const initialSubject = learnSubjectFromPath(window.location.pathname);
+    if (initialSubject) {
+      setActiveTab(`learn:${initialSubject}`);
+    }
+    return () => window.removeEventListener('popstate', handlePopState);
   }, [setActiveTab]);
-  useEffect(() => {
-    if (
-      previousTab.current.startsWith("learn:") &&
-      !activeTab.startsWith("learn:") &&
-      learnSubjectFromPath(window.location.pathname) !== null
-    )
-      window.history.replaceState({}, "", "/");
-    previousTab.current = activeTab;
-  }, [activeTab]);
 }

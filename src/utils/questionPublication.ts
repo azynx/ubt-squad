@@ -1,3 +1,4 @@
-export function isPublicPublishedQuestion(question: { status?: unknown; visibility?: unknown }): boolean {
-  return question.status === 'published' && question.visibility === 'public';
+export function isPublicPublishedQuestion(q: any): boolean {
+  if (!q) return false;
+  return q.status === 'published' && (!q.visibility || q.visibility === 'public');
 }

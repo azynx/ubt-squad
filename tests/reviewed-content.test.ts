@@ -68,16 +68,15 @@ async function harness() {
     setReply: (r: typeof reply) => (reply = r),
   };
 }
-test("static content loader uses no Firebase token and accepts an empty catalog", async () => {
+test("real apiFetch sends Firebase token, encodes scope, and accepts an empty catalog", async () => {
   const h = await harness();
   const result = await h.load("math", "kk", new AbortController().signal);
   assert.equal(result.length, 0);
   assert.equal(
     h.calls[0].input,
-    "/course-content/release.json",
+    "/api/learning-content?subjectId=math&language=kk",
   );
-  assert.equal(h.calls[0].token, null);
-  assert.equal(h.refreshes.length, 0);
+  assert.equal(h.calls[0].token, "Bearer fixture-token");
   assert.equal(h.warnings.length, 0);
 });
 test("valid published DTOs survive, malformed or private DTOs are not silently empty", async () => {
@@ -105,7 +104,7 @@ test("valid published DTOs survive, malformed or private DTOs are not silently e
     });
   }
 });
-test("static HTTP failures retain status and never refresh auth", async () => {
+test("401 refreshes once; HTTP failures retain status and bounded backend code", async () => {
   const h = await harness();
   for (const [status, code] of [
     [401, "auth/id-token-expired"],
@@ -126,14 +125,14 @@ test("static HTTP failures retain status and never refresh auth", async () => {
       status,
       code,
     });
-    assert.equal(h.calls.length - before, 1);
+    assert.equal(h.calls.length - before, status === 401 ? 2 : 1);
     assert.deepEqual(h.warnings.at(-1), {
       operation: "loadReviewedContent",
       status,
       code,
     });
   }
-  assert.equal(h.refreshes.length, 0);
+  assert.ok(h.refreshes.includes(true));
   assert.doesNotMatch(
     JSON.stringify(h.warnings),
     /credential|private-data|fixture-token/,

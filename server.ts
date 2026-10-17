@@ -1,4 +1,5 @@
 import express from 'express';
+import crypto from 'crypto';
 import { requireFirebaseAuth, requireFounder, requireTelegramWebhookSecret, createUserRateLimit } from './server/apiAuth';
 import { registerTrustedMutations } from './server/trustedMutations';
 import { registerContentFactory } from './server/contentFactory/routes';
@@ -35,11 +36,12 @@ import {
 dotenv.config();
 
 const app = express();
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = process.env.PORT && process.env.PORT !== '8080' ? Number(process.env.PORT) : 3000;
 
 // Authenticate before parsing large uploads or invoking resource-consuming handlers.
 app.use('/api', (req, res, next) => {
   if (req.method === 'GET' && req.path === '/health') return next();
+  if (req.method === 'GET' && req.path === '/webrtc/ice-servers') return next();
   if (req.method === 'POST' && req.path === '/telegram-webhook') return requireTelegramWebhookSecret(req, res, next);
   return requireFirebaseAuth(req, res, next);
 });
@@ -57,6 +59,59 @@ registerContentFactory(app);
 // 1. Health check
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
+// WebRTC ICE & Temporary TURN Credentials (RFC 5766 / REST API)
+app.get('/api/webrtc/ice-servers', (req, res) => {
+  const stunUrl = process.env.STUN_SERVER_URL || process.env.VITE_STUN_SERVER_URL || 'stun:stun.l.google.com:19302';
+  const turnServerUrl = process.env.TURN_SERVER_URL;
+  const turnSharedSecret = process.env.TURN_SHARED_SECRET;
+
+  const defaultIceServers = [
+    { urls: [stunUrl, 'stun:stun1.l.google.com:19302'] }
+  ];
+
+  if (!turnServerUrl || !turnSharedSecret) {
+    // Development fallback: STUN-only mode with development warning
+    return res.json({
+      mode: 'stun-only',
+      iceServers: defaultIceServers,
+      warning:
+        '[WebRTC DEV WARNING] TURN server is not configured in environment (TURN_SERVER_URL / TURN_SHARED_SECRET missing). Operating in STUN-only mode. Direct peer-to-peer connections will work on standard Wi-Fi/networks, but symmetric NAT/strict mobile firewalls require temporary TURN credentials in production.'
+    });
+  }
+
+  try {
+    const ttl = 3600 * 12; // 12 hours
+    const expiryTimestamp = Math.floor(Date.now() / 1000) + ttl;
+    const userId = `u_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    const username = `${expiryTimestamp}:${userId}`;
+    const hmac = crypto.createHmac('sha1', turnSharedSecret);
+    hmac.update(username);
+    const credential = hmac.digest('base64');
+
+    const urls = turnServerUrl.split(',').map((u) => u.trim());
+    const iceServers = [
+      ...defaultIceServers,
+      {
+        urls,
+        username,
+        credential
+      }
+    ];
+
+    return res.json({
+      mode: 'turn-enabled',
+      iceServers,
+      ttl
+    });
+  } catch (err: any) {
+    return res.json({
+      mode: 'stun-only',
+      iceServers: defaultIceServers,
+      warning: `[WebRTC DEV WARNING] Failed to generate TURN credentials: ${err.message}. Using STUN-only mode.`
+    });
+  }
 });
 
 // YouTube Public oEmbed metadata endpoint
