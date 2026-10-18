@@ -54,7 +54,9 @@ import { WebRTCCallSession, RemoteParticipantStream } from '../../utils/webrtcSi
 import { StudyRoomQuizEngine } from './StudyRoomQuizEngine';
 import { StudyRoomActivities } from './StudyRoomActivities';
 import { StudyRoomGameSuite } from './StudyRoomGameSuite';
-import { soundFx } from '../../utils/mediaUtils';
+import { safePlaySound, unlockSound } from '../../utils/soundFx';
+import { SoundSettingsControl, RoomParticipant, RoomPrejoin } from './StudyRoomChrome';
+import './studyRoom.css';
 
 interface StudyRoomViewProps {
   roomId: string;
@@ -110,6 +112,12 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
   const [joinSquadError, setJoinSquadError] = useState<string>('');
 
   // Local WebRTC Media State
+  const [sidebar, setSidebar] = useState<'chat' | 'people' | 'activities' | null>(null);
+  const [stage, setStage] = useState<'call' | 'activity'>('call');
+  const [joining, setJoining] = useState(false);
+  const [callError, setCallError] = useState('');
+  const [pinned, setPinned] = useState<string | null>(null);
+  const [sharedStream, setSharedStream] = useState<MediaStream | null>(null);
   const [isCallJoined, setIsCallJoined] = useState<boolean>(false);
   const [isMicOn, setIsMicOn] = useState<boolean>(true);
   const [isVideoOn, setIsVideoOn] = useState<boolean>(true);
@@ -136,6 +144,29 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
 
   // Session Summary state on room end
   const [sessionSummary, setSessionSummary] = useState<StudySessionSummary | null>(null);
+
+  useEffect(() => {
+    if (!sidebar) return;
+    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setSidebar(null); };
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [sidebar]);
+  const callMounted = useRef(true);
+  const previousPeers = useRef<Set<string> | null>(null);
+  const previousMode = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    const peers = new Set(Array.from(remoteStreams.keys()));
+    if (previousPeers.current && Array.from(peers).some(id => !previousPeers.current!.has(id))) safePlaySound('playParticipantJoin');
+    previousPeers.current = peers;
+  }, [remoteStreams]);
+  useEffect(() => {
+    if (previousMode.current && room?.activeMode && previousMode.current !== room.activeMode) {
+      setStage('activity');
+      safePlaySound(room.activeMode === 'battle' ? 'playBattleStart' : 'playNotification');
+    }
+    previousMode.current = room?.activeMode;
+  }, [room?.activeMode]);
+  useEffect(() => { callMounted.current = true; return () => { callMounted.current = false; webrtcSessionRef.current?.destroy(); }; }, []);
 
   const isCreator = room?.creatorUid === currentUser.id || room?.hostId === currentUser.id;
   const isGroupRoom = room?.roomType !== 'solo_dating';
@@ -353,7 +384,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
 
       if (diffSeconds === 0) {
         clearInterval(interval);
-        soundFx.playSuccess();
+        safePlaySound('playFocusComplete');
         confetti({ particleCount: 50, spread: 80, origin: { y: 0.6 } });
         addXpNotification(40, 'Оқу сессиясы сәтті аяқталды! +40 XP 🎉');
       }
@@ -384,8 +415,10 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
 
   // 5. Start/Join Real WebRTC Call (Section 5)
   const handleStartOrJoinCall = async () => {
+    if (joining || isCallJoined) return;
+    setJoining(true); setCallError(''); unlockSound();
     try {
-      soundFx.playChime();
+      safePlaySound('playChime');
       const session = new WebRTCCallSession(
         roomId,
         currentUser.id,
@@ -397,8 +430,14 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
 
       // Acquire real local media
       const stream = await session.initLocalMedia(isVideoOn, isMicOn);
+      if (!callMounted.current) { session.destroy(); return; }
       setLocalStream(stream);
+      const mic = stream.getAudioTracks().some(t => t.enabled);
+      const camera = stream.getVideoTracks().some(t => t.enabled);
+      setIsMicOn(mic); setIsVideoOn(camera);
+      if (!mic && !camera) setCallError('Камера мен микрофон қолжетімсіз. Тыңдаушы ретінде қосылдыңыз.');
       setIsCallJoined(true);
+      safePlaySound('playCallJoin');
 
       // Other peer UIDs in room
       const otherPeers = onlineParticipants
@@ -410,24 +449,27 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
       // Update room call state
       await updateDoc(doc(db, 'studyRooms', roomId), {
         'callState.isCallActive': true,
-        [`presence.${currentUser.id}.cameraEnabled`]: isVideoOn,
-        [`presence.${currentUser.id}.micEnabled`]: isMicOn
+        [`presence.${currentUser.id}.cameraEnabled`]: camera,
+        [`presence.${currentUser.id}.micEnabled`]: mic
       });
 
       addXpNotification(15, 'Бейнеқоңырау қосылды! 🎥');
     } catch (err) {
       console.warn('Call start error:', err);
-    }
+      webrtcSessionRef.current?.destroy(); webrtcSessionRef.current = null;
+      setLocalStream(null); setIsCallJoined(false);
+      setCallError('Қоңырауға қосылу мүмкін болмады. Қайта қосылып көріңіз.');
+    } finally { setJoining(false); }
   };
 
   // Leave Call
   const handleLeaveCall = () => {
-    soundFx.playBip();
+    safePlaySound('playBip');
     if (webrtcSessionRef.current) {
       webrtcSessionRef.current.destroy();
       webrtcSessionRef.current = null;
     }
-    setLocalStream(null);
+    setLocalStream(null); setSharedStream(null); setIsScreenSharing(false);
     setRemoteStreams(new Map());
     setIsCallJoined(false);
 
@@ -461,12 +503,13 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     if (!isScreenSharing) {
       const displayStream = await webrtcSessionRef.current?.startScreenShare();
       if (displayStream) {
-        setIsScreenSharing(true);
+        setIsScreenSharing(true); setSharedStream(displayStream);
+        displayStream.getVideoTracks()[0]?.addEventListener('ended', () => { setIsScreenSharing(false); setSharedStream(null); }, { once: true });
         addXpNotification(10, 'Материалды ортаға көрсету қосылды! 🖥️');
       }
     } else {
       webrtcSessionRef.current?.stopScreenShare();
-      setIsScreenSharing(false);
+      setIsScreenSharing(false); setSharedStream(null);
     }
   };
 
@@ -474,7 +517,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
   const handleToggleHandRaise = async () => {
     const next = !isHandRaised;
     setIsHandRaised(next);
-    soundFx.playChime();
+    safePlaySound('playChime');
 
     await updateDoc(doc(db, 'studyRooms', roomId), {
       [`presence.${currentUser.id}.handRaised`]: next
@@ -496,7 +539,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
   // Lightweight Reactions (Section 22)
   const handleTriggerReaction = (emoji: string) => {
     setFloatingReaction(emoji);
-    soundFx.playBip();
+    safePlaySound('playBip');
     setTimeout(() => setFloatingReaction(null), 2500);
 
     // Write reaction message to room chat
@@ -580,7 +623,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
         endsAt
       }
     });
-    soundFx.playSuccess();
+    safePlaySound('playSuccess');
     addXpNotification(10, `Синхронды ${minutes} мин таймер басталды! ⏱️`);
   };
 
@@ -605,12 +648,14 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
   // Activity Switcher (Section 23: "Не істейміз?")
   const handleSwitchActivity = async (mode: any) => {
     try {
+      setCallError('');
       await updateDoc(doc(db, 'studyRooms', roomId), {
         activeMode: mode
       });
-      soundFx.playChime();
+      safePlaySound('playChime');
     } catch (e) {
       console.warn('Switch activity updateDoc error:', e);
+      setCallError('Режимді ауыстыру мүмкін болмады. Қайта көріңіз.');
     }
   };
 
@@ -631,7 +676,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     } catch (err) {
       console.warn('Error closing call:', err);
     } finally {
-      soundFx.playChime();
+      safePlaySound('playChime');
       onLeave();
     }
   };
@@ -780,7 +825,11 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
   const activeMode = room.activeMode || 'study';
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-300 relative">
+    <div className="squad-room" data-stage={stage} data-panel={sidebar || 'none'} onPointerDownCapture={unlockSound} onKeyDownCapture={unlockSound}>
+      <div className="sr-brand"><span className="sr-mark">S</span><strong>SQUAD <span>STUDY ROOM</span></strong><span className="sr-live">LIVE · {onlineParticipants.length} қатысушы</span><SoundSettingsControl /></div>
+      {callError && <div className="sr-notice" role="alert">{callError}</div>}
+      {!isCallJoined && <RoomPrejoin name={currentUser.name} avatar={currentUser.avatar} joining={joining} mic={isMicOn} camera={isVideoOn} onMic={() => setIsMicOn(v => !v)} onCamera={() => setIsVideoOn(v => !v)} onJoin={handleStartOrJoinCall} />}
+
       {/* Floating Reaction Animation (Section 22) */}
       {floatingReaction && (
         <div className="fixed bottom-28 right-8 z-50 pointer-events-none text-5xl animate-bounce">
@@ -789,10 +838,10 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
       )}
 
       {/* Top Bar: Room Title, Back, Sync Timer, Status */}
-      <div className="p-4 sm:p-5 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl flex flex-wrap items-center justify-between gap-4">
+      <div className="sr-topbar">
         <div className="flex items-center gap-3">
           <button
-            onClick={onLeave}
+            onClick={handleLeaveRoom}
             className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-all"
             title="Шығу"
           >
@@ -869,7 +918,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
       </div>
 
       {/* Section 3: INVITING FRIENDS BANNER */}
-      <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-amber-950/30 via-slate-900 to-slate-900 border border-amber-500/20 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="sr-invite">
         <div className="flex items-center gap-3">
           <span className="text-3xl">🎓</span>
           <div>
@@ -912,110 +961,31 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
         </div>
       </div>
 
-      {/* MAIN STUDY ROOM 3-COLUMN LAYOUT (Section 7) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* LEFT COLUMN: Participants & Video Streams (3 Cols) */}
-        <div className="lg:col-span-3 space-y-4">
-          <div className="p-4 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-              <div className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-amber-400" />
-                <h4 className="text-xs font-black text-white uppercase tracking-wider">
-                  🟢 Онлайн ({onlineParticipants.length})
-                </h4>
-              </div>
-            </div>
-
-            {/* Video Streams / Avatar Grid (Section 5) */}
-            <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5">
-              {/* Local User Tile */}
-              <div className="relative aspect-video rounded-2xl bg-slate-800 border-2 border-slate-700 overflow-hidden group shadow-md">
-                {isCallJoined && localStream && isVideoOn ? (
-                  <MediaStreamTile stream={localStream} isLocal muted />
-                ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center gap-1 text-center p-2 bg-slate-850">
-                    <span className="text-3xl">{currentUser.avatar}</span>
-                    <span className="text-xs font-bold text-white truncate max-w-[120px]">
-                      {currentUser.name} (Сіз)
-                    </span>
-                    <span className="text-[10px] text-slate-400 font-medium">
-                      {isCallJoined ? 'Камера өшірулі' : 'Қоңырауға қосылмаған'}
-                    </span>
-                  </div>
-                )}
-
-                {/* Status Badges */}
-                <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[10px] bg-slate-950/80 px-2 py-1 rounded-lg backdrop-blur-sm">
-                  <span className="font-bold text-white truncate max-w-[80px]">
-                    {currentUser.name}
-                  </span>
-                  <div className="flex items-center gap-1">
-                    {isHandRaised && <span>🙋</span>}
-                    {isMicOn ? (
-                      <Mic className="w-3 h-3 text-emerald-400" />
-                    ) : (
-                      <MicOff className="w-3 h-3 text-rose-400" />
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Remote Participants Video / Avatar Tiles */}
-              {onlineParticipants
-                .filter((p) => p.uid !== currentUser.id)
-                .map((peer) => {
-                  const remoteData = remoteStreams.get(peer.uid);
-                  const hasVideoTrack = remoteData?.videoTrack && remoteData.videoTrack.readyState === 'live';
-
-                  return (
-                    <div
-                      key={peer.uid}
-                      className="relative aspect-video rounded-2xl bg-slate-800 border border-slate-700 overflow-hidden shadow-md"
-                    >
-                      {remoteData?.stream && peer.cameraEnabled !== false ? (
-                        <MediaStreamTile stream={remoteData.stream} />
-                      ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center gap-1 text-center p-2 bg-slate-850">
-                          <span className="text-3xl">{peer.avatar}</span>
-                          <span className="text-xs font-bold text-white truncate max-w-[120px]">
-                            {peer.name}
-                          </span>
-                          <span className="text-[10px] text-emerald-400 font-medium">
-                            🟢 Онлайн
-                          </span>
-                        </div>
-                      )}
-
-                      <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[10px] bg-slate-950/80 px-2 py-1 rounded-lg backdrop-blur-sm">
-                        <span className="font-bold text-white truncate max-w-[80px]">
-                          {peer.name}
-                        </span>
-                        <div className="flex items-center gap-1">
-                          {peer.handRaised && <span>🙋</span>}
-                          {peer.micEnabled !== false ? (
-                            <Mic className="w-3 h-3 text-emerald-400" />
-                          ) : (
-                            <MicOff className="w-3 h-3 text-rose-400" />
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-            </div>
+      <nav className="sr-navigation" aria-label="Бөлме көрінісі">
+        <button aria-pressed={stage === 'call'} onClick={() => setStage('call')}><Video size={17}/> Қоңырау</button>
+        <button aria-pressed={stage === 'activity'} onClick={() => setStage('activity')}><Zap size={17}/> Бірге оқу</button>
+        <span />
+        {(['chat','people','activities'] as const).map((tab,i) => <button key={tab} aria-expanded={sidebar === tab} aria-controls="sr-panel" onClick={() => setSidebar(sidebar === tab ? null : tab)}>{['Чат','Қатысушылар','Режимдер'][i]}</button>)}
+      </nav>
+      <div className="sr-workspace">
+        <section className="sr-videos" aria-label="Қатысушылар бейнесі">
+          {sharedStream && <div className="sr-share"><MediaStreamTile stream={sharedStream} muted/><span>Сіздің экраныңыз</span></div>}
+          <div className="sr-video-grid">
+            <RoomParticipant name={currentUser.name + ' · Сіз'} avatar={currentUser.avatar} stream={localStream || undefined} local camera={isVideoOn && isCallJoined} mic={isMicOn && isCallJoined} hand={isHandRaised} active={pinned === currentUser.id} onPin={() => setPinned(pinned === currentUser.id ? null : currentUser.id)} />
+            {onlineParticipants.filter(p => p.uid !== currentUser.id).sort((a,b) => Number(b.uid === pinned) - Number(a.uid === pinned)).map(peer => <RoomParticipant key={peer.uid} name={peer.name} avatar={peer.avatar} stream={remoteStreams.get(peer.uid)?.stream} camera={peer.cameraEnabled !== false} mic={peer.micEnabled !== false} hand={peer.handRaised} active={pinned === peer.uid || (room.activeQuiz?.gameMode === 'teacher' ? room.activeQuiz?.teacherPlayerId : room.activeQuiz?.currentActivePlayerId) === peer.uid} connecting={isCallJoined && !remoteStreams.has(peer.uid)} onPin={() => setPinned(pinned === peer.uid ? null : peer.uid)} />)}
           </div>
-        </div>
-
+        </section>
         {/* CENTER COLUMN: Current Study Activity (Hero Area - 6 Cols) */}
-        <div className="lg:col-span-6 space-y-4">
+        <div className="sr-activity" hidden={stage !== 'activity'}>
           {/* Section 23: "Не істейміз?" Activity Switcher */}
-          <div className="p-3.5 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl overflow-x-auto custom-scrollbar">
+          <div className="sr-modebar">
             <div className="flex items-center gap-1.5 min-w-max">
               <span className="text-xs font-black text-slate-400 uppercase tracking-wider px-2">
                 Не істейміз?
               </span>
               {[
-                { id: 'hotseat', label: '🔥 Горячая стулья', icon: Flame },
+                { id: 'focus', label: 'Focus Sprint', icon: Clock },
+                { id: 'hotseat', label: 'Hot Seat', icon: Flame },
                 { id: 'whoknows', label: '⚡ Кто бірінші?', icon: Zap },
                 { id: 'teacher', label: '👨‍🏫 Мен мұғаліммін', icon: GraduationCap },
                 { id: 'quiz', label: '🏆 Квиз-сайыс', icon: Trophy },
@@ -1029,7 +999,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
                 return (
                   <button
                     key={act.id}
-                    onClick={() => handleSwitchActivity(act.id)}
+                    onClick={() => { handleSwitchActivity(act.id); setStage('activity'); }}
                     className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
                       isCurrent
                         ? 'bg-amber-500 text-slate-950 font-black shadow-md shadow-amber-500/20 scale-100'
@@ -1045,7 +1015,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
           </div>
 
           {/* Active Activity Rendering */}
-          {['quiz', 'hotseat', 'whoknows', 'teacher', 'battle'].includes(activeMode) ? (
+          {activeMode === 'focus' ? <div className="sr-focus"><span className="sr-eyebrow">FOCUS SPRINT</span><h2>Бірге зейін қояйық.</h2><p>Микрофонды өшіріп, бір мақсатқа көңіл бөліңіз.</p><strong>{Math.floor(timerSecondsLeft / 60).toString().padStart(2,'0')}:{(timerSecondsLeft % 60).toString().padStart(2,'0')}</strong>{isCreator && <button onClick={() => { handleStartTimer(25); safePlaySound('playFocusStart'); }}>25 минут бастау</button>}</div> : ['quiz', 'hotseat', 'whoknows', 'teacher', 'battle'].includes(activeMode) ? (
             <StudyRoomGameSuite
               room={room}
               activeMode={activeMode}
@@ -1067,8 +1037,11 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
         </div>
 
         {/* RIGHT COLUMN: Squad Chat & Reactions (3 Cols - Section 20, 22) */}
-        <div className="lg:col-span-3 space-y-4">
-          <div className="p-4 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl flex flex-col h-[560px] justify-between">
+        <div className="sr-sidebar" id="sr-panel" hidden={!sidebar}>
+          <div className="sr-panel-heading"><strong>{sidebar === 'people' ? 'Қатысушылар' : sidebar === 'activities' ? 'Бірге не істейміз?' : 'Бөлме чаты'}</strong><button onClick={() => setSidebar(null)} aria-label="Панельді жабу">×</button></div>
+          {sidebar === 'people' && <div className="sr-people">{onlineParticipants.map(p => <button key={p.uid} onClick={() => { setPinned(p.uid); setStage('call'); setSidebar(null); }}><span>{p.avatar}</span><strong>{p.name}</strong>{p.handRaised ? <Hand size={16}/> : p.micEnabled === false ? <MicOff size={16}/> : <Mic size={16}/>}</button>)}</div>}
+          {sidebar === 'activities' && <div className="sr-modes">{[['quiz','Quiz Arena','Барлығы бірге жауап береді'],['hotseat','Hot Seat','Кезекпен түсіндіріп жауап беру'],['teacher','Teacher Mode','Үйрет, талқыла, бағала'],['battle','Battle','Білім сайысы'],['focus','Focus Sprint','25 минут ортақ зейін'],['study','Материал оқу','Бір тақырыпты бірге талдау'],['whoknows','Кім бірінші?','Жылдам жауап'],['feynman','Feynman','60 секундта түсіндір'],['friend_q','Досыңа сұрақ','Сұрақпен бөлісу']].map(([id,title,desc]) => <button key={id} onClick={() => { handleSwitchActivity(id); setStage('activity'); setSidebar(null); }}><strong>{title}</strong><span>{desc}</span><Zap size={18}/></button>)}</div>}
+          <div className="sr-chat" hidden={sidebar !== 'chat'}>
             {/* Chat Header */}
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
               <h4 className="text-xs font-black text-white uppercase tracking-wider">
@@ -1155,10 +1128,10 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 placeholder="Хабарлама жазу..."
-                className="flex-1 px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-500"
+                aria-label="Хабарлама" className="min-w-0 flex-1 px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-500"
               />
               <button
-                type="submit"
+                type="submit" aria-label="Хабарламаны жіберу"
                 className="p-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 transition-all"
               >
                 <Send className="w-3.5 h-3.5" />
@@ -1169,19 +1142,21 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
       </div>
 
       {/* BOTTOM CONTROLS BAR: Video / Mic / Hand / Screen (Section 6) */}
-      <div className="p-3.5 sm:p-4 rounded-3xl bg-slate-900/95 border border-slate-800 shadow-2xl backdrop-blur-md flex flex-wrap items-center justify-between gap-3 sticky bottom-4 z-40">
+      <div className="sr-controls">
         <div className="flex items-center gap-2">
           {!isCallJoined ? (
             <button
               onClick={handleStartOrJoinCall}
+              disabled={joining}
               className="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition-all transform active:scale-95"
             >
               <Video className="w-4 h-4" />
-              <span>🎥 Видеоқоңырауды бастау</span>
+              <span>{joining ? 'Қосылуда…' : 'Қоңырауға қосылу'}</span>
             </button>
           ) : (
             <button
               onClick={handleLeaveCall}
+              title="Қоңыраудан шығу"
               className="px-4 py-2.5 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 font-bold text-xs flex items-center gap-1.5 transition-all"
             >
               <PhoneOff className="w-4 h-4" />
@@ -1194,6 +1169,8 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
               {/* Mic Toggle */}
               <button
                 onClick={handleToggleMic}
+                aria-pressed={isMicOn}
+                disabled={!localStream?.getAudioTracks().length}
                 className={`p-2.5 rounded-xl border transition-all ${
                   isMicOn
                     ? 'bg-slate-800 border-slate-700 text-emerald-400 hover:bg-slate-700'
@@ -1207,6 +1184,8 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
               {/* Camera Toggle */}
               <button
                 onClick={handleToggleCamera}
+                aria-pressed={isVideoOn}
+                disabled={!localStream?.getVideoTracks().length}
                 className={`p-2.5 rounded-xl border transition-all ${
                   isVideoOn
                     ? 'bg-slate-800 border-slate-700 text-emerald-400 hover:bg-slate-700'
@@ -1220,6 +1199,8 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
               {/* Screen Share ("Материалды көрсету") */}
               <button
                 onClick={handleToggleScreenShare}
+                aria-pressed={isScreenSharing}
+                title="Экранмен бөлісу"
                 className={`px-3.5 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all ${
                   isScreenSharing
                     ? 'bg-amber-500 text-slate-950 font-black'
@@ -1237,6 +1218,8 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
         <div className="flex items-center gap-2">
           <button
             onClick={handleToggleHandRaise}
+            aria-pressed={isHandRaised}
+            title="Қол көтеру"
             className={`px-4 py-2.5 rounded-2xl border text-xs font-bold flex items-center gap-2 transition-all ${
               isHandRaised
                 ? 'bg-amber-500 text-slate-950 font-black shadow-lg shadow-amber-500/20 animate-pulse'

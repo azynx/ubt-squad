@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useApp } from '../../context/AppContext';
-import { soundFx } from '../../utils/mediaUtils';
+import { safePlaySound } from '../../utils/mediaUtils';
 
 export const SquadMissionsView: React.FC = () => {
   const { currentUser, friends, allMembers, currentGroup, addXpNotification } = useApp();
@@ -62,7 +62,7 @@ export const SquadMissionsView: React.FC = () => {
 
   const handleAlertFriend = (memberId: string, memberName: string) => {
     setAlertSentTo((prev) => [...prev, memberId]);
-    soundFx.playBuzzerPress();
+    safePlaySound('playBuzzerPress');
     addXpNotification(10, `${memberName} досыңызға оятқыш дабыл жіберілді! ⏰`);
   };
 

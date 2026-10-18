@@ -17,7 +17,7 @@ import {
 import confetti from 'canvas-confetti';
 import { useApp } from '../../context/AppContext';
 import { Question } from '../../types';
-import { soundFx } from '../../utils/mediaUtils';
+import { safePlaySound } from '../../utils/mediaUtils';
 
 export const YouAreTeacherView: React.FC = () => {
   const { currentUser, addQuestion, addXpNotification } = useApp();
@@ -106,9 +106,9 @@ export const YouAreTeacherView: React.FC = () => {
       setEvaluationResult(evalData);
 
       if (evalData.isSpam) {
-        soundFx.playWrongBuzzer();
+        safePlaySound('playWrongBuzzer');
       } else {
-        soundFx.playCorrectChime();
+        safePlaySound('playCorrectChime');
         confetti({ particleCount: 70, spread: 60 });
         const earnedXp = evalData.suggestedXp || 25;
         addXpNotification(earnedXp, `👨‍🏫 Мұғалім ретінде жаңа сұрақ құрастырдыңыз! (+${earnedXp} XP)`);

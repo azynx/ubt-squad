@@ -422,7 +422,7 @@ export interface StudyRoom {
   status: 'waiting' | 'active' | 'ended' | 'closed';
   roomType?: 'group' | 'solo_dating'; // group = only group members can join; solo_dating = open to solo users for chat & study
   groupName?: string;
-  activeMode: 'study' | 'hotseat' | 'teacher' | 'whoknows' | 'feynman' | 'debate' | 'quiz' | 'friend_q';
+  activeMode: 'focus' | 'battle' | 'study' | 'hotseat' | 'teacher' | 'whoknows' | 'feynman' | 'debate' | 'quiz' | 'friend_q';
   studyState?: {
     currentActivity: string;
     materialTitle?: string;

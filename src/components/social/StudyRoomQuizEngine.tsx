@@ -27,7 +27,7 @@ import confetti from 'canvas-confetti';
 import { db } from '../../lib/firebase';
 import { useApp } from '../../context/AppContext';
 import { Question, StudyRoom, StudyRoomQuizState, SubjectId } from '../../types';
-import { soundFx } from '../../utils/mediaUtils';
+import { safePlaySound } from '../../utils/mediaUtils';
 
 interface StudyRoomQuizEngineProps {
   room: StudyRoom;
@@ -142,7 +142,7 @@ export const StudyRoomQuizEngine: React.FC<StudyRoomQuizEngineProps> = ({
         activeQuiz: newQuizState,
         activeMode: 'quiz'
       });
-      soundFx.playSuccess();
+      safePlaySound('playSuccess');
       addXpNotification(20, 'Тест жарысы сәтті басталды! 🚀');
     } catch (err) {
       console.error('Launch quiz error:', err);
@@ -158,10 +158,10 @@ export const StudyRoomQuizEngine: React.FC<StudyRoomQuizEngineProps> = ({
 
     const isCorrect = optionId === currentQuestion.correctAnswerId;
     if (isCorrect) {
-      soundFx.playSuccess();
+      safePlaySound('playSuccess');
       confetti({ particleCount: 20, spread: 50, origin: { y: 0.7 } });
     } else {
-      soundFx.playWrong();
+      safePlaySound('playWrong');
     }
 
     const currentScore = activeQuiz.scores?.[currentUser.id] || 0;
@@ -198,7 +198,7 @@ export const StudyRoomQuizEngine: React.FC<StudyRoomQuizEngineProps> = ({
       await updateDoc(doc(db, 'studyRooms', room.id), {
         'activeQuiz.currentQuestionIndex': nextIndex
       });
-      soundFx.playChime();
+      safePlaySound('playChime');
     }
   };
 
@@ -230,7 +230,7 @@ export const StudyRoomQuizEngine: React.FC<StudyRoomQuizEngineProps> = ({
   const isAlone = onlineParticipants.length < 2;
 
   return (
-    <div className="space-y-6">
+    <div className="sr-game space-y-6">
       {/* 1. QUIZ CREATION / SETUP VIEW */}
       {(!activeQuiz || activeQuiz.status === 'idle') && (
         <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-6 shadow-xl">

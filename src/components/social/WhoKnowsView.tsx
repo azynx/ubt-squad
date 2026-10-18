@@ -14,7 +14,7 @@ import {
 import confetti from 'canvas-confetti';
 import { useApp } from '../../context/AppContext';
 import { Question } from '../../types';
-import { soundFx } from '../../utils/mediaUtils';
+import { safePlaySound } from '../../utils/mediaUtils';
 
 export const WhoKnowsView: React.FC = () => {
   const { currentUser, friends, questions, addXpNotification } = useApp();
@@ -59,7 +59,7 @@ export const WhoKnowsView: React.FC = () => {
     if (isAnswering && timeLeft > 0 && selectedOption === null) {
       timer = setInterval(() => {
         setTimeLeft((prev) => {
-          if (prev <= 4) soundFx.playCountdownTick();
+          if (prev <= 4) safePlaySound('playCountdownTick');
           return prev - 1;
         });
       }, 1000);
@@ -72,7 +72,7 @@ export const WhoKnowsView: React.FC = () => {
   const handleBuzzIn = () => {
     if (buzzerWinner !== null || lockedPlayers.includes(currentUser.id)) return;
 
-    soundFx.playBuzzerPress();
+    safePlaySound('playBuzzerPress');
     setBuzzerWinner({
       id: currentUser.id,
       name: `${currentUser.name} (Сіз)`,
@@ -89,7 +89,7 @@ export const WhoKnowsView: React.FC = () => {
     const randomFriend = friends[Math.floor(Math.random() * friends.length)];
     if (lockedPlayers.includes(randomFriend.id)) return;
 
-    soundFx.playBuzzerPress();
+    safePlaySound('playBuzzerPress');
     setBuzzerWinner({
       id: randomFriend.id,
       name: randomFriend.name,
@@ -108,7 +108,7 @@ export const WhoKnowsView: React.FC = () => {
   };
 
   const handleTimeout = () => {
-    soundFx.playWrongBuzzer();
+    safePlaySound('playWrongBuzzer');
     setSelectedOption('TIMEOUT');
     if (buzzerWinner) {
       setLockedPlayers((prev) => [...prev, buzzerWinner.id]);
@@ -124,7 +124,7 @@ export const WhoKnowsView: React.FC = () => {
 
     const isCorrect = optId === activeQ.correctAnswerId;
     if (isCorrect) {
-      soundFx.playCorrectChime();
+      safePlaySound('playCorrectChime');
       confetti({ particleCount: 80, spread: 70 });
 
       if (userId === currentUser.id) {
@@ -147,7 +147,7 @@ export const WhoKnowsView: React.FC = () => {
           .sort((a, b) => b.score - a.score)
       );
     } else {
-      soundFx.playWrongBuzzer();
+      safePlaySound('playWrongBuzzer');
       setLockedPlayers((prev) => [...prev, userId]);
       // Reset streak
       setLeaderboard((prev) =>

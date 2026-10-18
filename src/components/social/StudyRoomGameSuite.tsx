@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Flame,
   Zap,
@@ -36,7 +36,7 @@ import confetti from 'canvas-confetti';
 import { db } from '../../lib/firebase';
 import { useApp } from '../../context/AppContext';
 import { Question, StudyRoom, StudyRoomQuizState, EducationalGameMode } from '../../types';
-import { soundFx } from '../../utils/mediaUtils';
+import { safePlaySound } from '../../utils/mediaUtils';
 import { getAvailableParagraphs, getCourseQuestions, ParagraphOption } from '../../utils/courseQuestionExtractor';
 import { AliCuratorReaction, getRandomAliMessage, AliReactionType } from './AliCuratorReaction';
 import { checkAliCourseAccess } from '../../utils/courseAccess';
@@ -99,6 +99,10 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
       isMounted = false;
     };
   }, [currentUser?.id, currentUser?.email]);
+
+  const [saveError, setSaveError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const submissionPending = useRef(false);
 
   // In-Game State (Local Player)
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
@@ -168,7 +172,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
       setTeacherTimerSec((prev) => {
         if (prev <= 1) {
           setIsTeacherTimerRunning(false);
-          soundFx.playChime();
+          safePlaySound('playChime');
           return 0;
         }
         return prev - 1;
@@ -196,7 +200,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
   // Launch Game Lobby or Direct Start
   const handleCreateGameLobby = async (directStart: boolean = false) => {
     if (questionSource === 'ali_courses' && !hasCourseAccess) {
-      soundFx.playWrong();
+      safePlaySound('playWrong');
       setShowCoursePaywall(true);
       return;
     }
@@ -265,7 +269,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
         activeMode: selectedMode
       });
 
-      soundFx.playSuccess();
+      safePlaySound('playSuccess');
       if (directStart) {
         confetti({ particleCount: 40, spread: 60, origin: { y: 0.6 } });
         addXpNotification(25, `${modeTitles[selectedMode]} басталды! 🎮`);
@@ -291,7 +295,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
           timestamp: Date.now()
         }
       });
-      soundFx.playSuccess();
+      safePlaySound(activeQuiz.gameMode === 'battle' ? 'playBattleStart' : 'playCountdownGo');
       confetti({ particleCount: 40, spread: 60, origin: { y: 0.6 } });
     } catch (e) {
       console.error('Start game error:', e);
@@ -300,7 +304,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
 
   // Submit Answer
   const handleSubmitAnswer = async (optionId: string) => {
-    if (!activeQuiz || !currentQuestion || hasSubmitted) return;
+    if (!activeQuiz || !currentQuestion || hasSubmitted || submissionPending.current) return;
 
     // Hot Seat Rule: ONLY active player can answer!
     if (activeQuiz.gameMode === 'hotseat' && !isCurrentActivePlayer) {
@@ -312,19 +316,19 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
       return;
     }
 
+    submissionPending.current = true; setSubmitting(true); setSaveError('');
     setSelectedOptionId(optionId);
-    setHasSubmitted(true);
 
     const isCorrect = optionId === currentQuestion.correctAnswerId;
     if (isCorrect) {
-      soundFx.playSuccess();
+      safePlaySound('playSuccess');
       confetti({ particleCount: 25, spread: 50, origin: { y: 0.7 } });
       // If teacher mode and not teacher, reward teacher as well!
       if (activeQuiz.gameMode === 'teacher' && !isCurrentTeacher) {
         addXpNotification(15, 'Дұрыс жауап! (+15 XP)');
       }
     } else {
-      soundFx.playWrong();
+      safePlaySound('playWrong');
       setLocalMistakes((prev) => [...prev, { q: currentQuestion, selectedOptId: optionId }]);
     }
 
@@ -359,7 +363,9 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
       });
     } catch (e) {
       console.error('Submit answer error:', e);
-    }
+      setSelectedOptionId(null); setHasSubmitted(false);
+      setSaveError('Жауап сақталмады. Байланысты тексеріп, қайта жауап беріңіз.');
+    } finally { submissionPending.current = false; setSubmitting(false); }
   };
 
   // Next Question or Next Player
@@ -379,7 +385,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
           timestamp: Date.now()
         }
       });
-      soundFx.playLevelUpFanfare();
+      safePlaySound('playLevelUpFanfare');
       triggerCelebration();
       addXpNotification(60, 'Ойын сәтті аяқталды! +60 XP 🏆');
     } else {
@@ -403,7 +409,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
         'activeQuiz.buzzerWinnerId': null,
         'activeQuiz.buzzerWinnerName': null
       });
-      soundFx.playChime();
+      safePlaySound('playChime');
     }
   };
 
@@ -416,7 +422,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
       'activeQuiz.teacherPlayerId': nextP.uid,
       'activeQuiz.teacherPlayerName': nextP.name
     });
-    soundFx.playChime();
+    safePlaySound('playChime');
     addXpNotification(10, `Жаңа мұғалім: ${nextP.name} 👨‍🏫`);
   };
 
@@ -424,7 +430,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
   const handleRateTeacher = async (type: 'good' | 'example' | 'great') => {
     if (teacherRated) return;
     setTeacherRated(true);
-    soundFx.playSuccess();
+    safePlaySound('playSuccess');
     confetti({ particleCount: 30, spread: 60, origin: { y: 0.6 } });
 
     const xpAmount = type === 'great' ? 10 : 5;
@@ -446,7 +452,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
   const handleHitBuzzer = async () => {
     if (!activeQuiz || activeQuiz.buzzerWinnerId) return;
     try {
-      soundFx.playChime();
+      safePlaySound('playChime');
       await updateDoc(doc(db, 'studyRooms', room.id), {
         'activeQuiz.buzzerWinnerId': currentUser.id,
         'activeQuiz.buzzerWinnerName': currentUser.name
@@ -462,13 +468,13 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
       'activeQuiz.buzzerWinnerId': null,
       'activeQuiz.buzzerWinnerName': null
     });
-    soundFx.playChime();
+    safePlaySound('playChime');
   };
 
   // Save Progress & Mistakes
   const handleSaveProgress = () => {
     if (hasSavedProgress) return;
-    soundFx.playSuccess();
+    safePlaySound('playSuccess');
     addXpNotification(75, 'Прогресс пен нәтижелер сақталды! +75 XP 💾');
     setHasSavedProgress(true);
     triggerCelebration();
@@ -476,7 +482,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
 
   // Save Mistakes to Bank
   const handleSaveMistakesToBank = () => {
-    soundFx.playSuccess();
+    safePlaySound('playSuccess');
     setSavedMistakesCount(localMistakes.length);
     addXpNotification(25, `${localMistakes.length} қате «Қателер банкіне» сақталды! 📚`);
   };
@@ -506,7 +512,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
   // ========================================================
   if (!activeQuiz || activeQuiz.status === 'idle') {
     return (
-      <div className="p-4 sm:p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-6 shadow-2xl animate-in fade-in duration-200">
+      <div className="sr-game sr-game-setup p-4 sm:p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-6">
         {/* Ali Curator Greeting */}
         <AliCuratorReaction
           reactionType="starting"
@@ -609,7 +615,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
                 type="button"
                 onClick={() => {
                   if (s.isLocked) {
-                    soundFx.playWrong();
+                    safePlaySound('playWrong');
                     setShowCoursePaywall(true);
                   } else {
                     setQuestionSource(s.id as any);
@@ -740,7 +746,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
   // ========================================================
   if (activeQuiz.status === 'lobby') {
     return (
-      <div className="p-4 sm:p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-6 shadow-2xl animate-in fade-in duration-200">
+      <div className="sr-game sr-game-setup p-4 sm:p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-6">
         <AliCuratorReaction
           reactionType="starting"
           customMessage="Окей, бүгін кім мықты екенін көреміз 😎 Барлық ойыншылар дайын болса, бастаймыз!"
@@ -806,7 +812,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
     const accuracy = Math.round((myScore / Math.max(1, totalQuestions)) * 100);
 
     return (
-      <div className="p-4 sm:p-6 rounded-3xl bg-slate-900 border border-amber-500/30 space-y-6 shadow-2xl animate-in zoom-in-95 duration-200">
+      <div className="sr-game sr-game-result p-4 sm:p-6 rounded-3xl bg-slate-900 border border-amber-500/30 space-y-6">
         <AliCuratorReaction
           reactionType="victory"
           customMessage="Мәәә, мынаны жақсы ойнадыңдар 🔥 Сендер нағыз грант иегерісіңдер!"
@@ -937,7 +943,8 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
   const canAnswer = !isHotSeat || isCurrentActivePlayer;
 
   return (
-    <div className="space-y-4 animate-in fade-in duration-150">
+    <div className="sr-game space-y-4" data-mode={activeQuiz.gameMode}>
+      <header className="sr-game-header"><div><span>SQUAD LIVE / {hasSubmitted ? 'ТАЛҚЫЛАУ' : 'ЖАУАП БЕРУ'}</span><h2>{{hotseat:'Hot Seat',teacher:'Teacher Mode',battle:'Battle',whoknows:'Кім бірінші?',quiz:'Quiz Arena'}[activeQuiz.gameMode || 'quiz'] || 'Quiz Arena'}</h2></div><span>{currentQIndex + 1} / {activeQuiz.questions.length}</span></header>
       {/* Dynamic Ali Curator Reaction Widget */}
       <AliCuratorReaction
         reactionType={curatorReaction.type}
@@ -1132,8 +1139,10 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
         </div>
       )}
 
+      {saveError && <div className="sr-notice" role="alert">{saveError}</div>}
+      {submitting && <p role="status" className="text-sm text-slate-400">Жауап сақталуда…</p>}
       {/* Main Question Card (High Contrast, Large Typography) */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl space-y-4">
+      <div className="sr-question space-y-4">
         {/* Question Header & Counter */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-800">
           <div className="flex items-center gap-2">
@@ -1158,7 +1167,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
         </p>
 
         {/* Options List (Mobile First, large tap targets min-h-[52px]) */}
-        <div className="space-y-2.5 pt-2">
+        <div className="sr-answers pt-2">
           {currentQuestion.options.map((opt, idx) => {
             const isSelected = selectedOptionId === opt.id;
             const isCorrect = opt.id === currentQuestion.correctAnswerId;
@@ -1181,9 +1190,11 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
             return (
               <button
                 key={opt.id}
+                data-state={hasSubmitted ? (isCorrect ? 'correct' : isSelected ? 'wrong' : 'idle') : isSelected ? 'selected' : 'idle'}
+                aria-pressed={isSelected}
                 type="button"
                 onClick={() => canAnswer && handleSubmitAnswer(opt.id)}
-                disabled={hasSubmitted || !canAnswer}
+                disabled={submitting || hasSubmitted || !canAnswer}
                 className={`w-full min-h-[52px] p-3.5 sm:p-4 rounded-2xl border text-left flex items-center gap-3 transition-all duration-150 active:scale-[0.98] ${buttonStyle} ${
                   !canAnswer ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'
                 }`}
@@ -1206,6 +1217,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
                   {opt.text}
                 </span>
 
+                {hasSubmitted && <small className="sr-votes">{Object.values(activeQuiz.answers || {}).filter(answer => answer[currentQIndex]?.optionId === opt.id).length} жауап</small>}
                 {hasSubmitted && isCorrect && (
                   <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
                 )}
@@ -1226,7 +1238,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
 
         {/* Explanation card after submit */}
         {hasSubmitted && currentQuestion.explanation && (
-          <div className="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs text-slate-300 leading-relaxed animate-in fade-in">
+          <div className="sr-discussion p-4 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs text-slate-300 leading-relaxed">
             <span className="font-bold text-amber-400 block mb-1">💡 Түсіндірме:</span>
             {currentQuestion.explanation}
           </div>
