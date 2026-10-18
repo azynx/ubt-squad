@@ -16,7 +16,7 @@ import {
 import confetti from 'canvas-confetti';
 import { useApp } from '../../context/AppContext';
 import { DebateAnalysis } from '../../types';
-import { soundFx } from '../../utils/mediaUtils';
+import { safePlaySound } from '../../utils/mediaUtils';
 
 export const DebateView: React.FC = () => {
   const { currentUser, friends, addXpNotification } = useApp();
@@ -93,7 +93,7 @@ export const DebateView: React.FC = () => {
       }
     ]);
     setCurrentInput('');
-    soundFx.playCorrectChime();
+    safePlaySound('playCorrectChime');
   };
 
   const handleFinishAndAnalyze = async () => {
@@ -120,7 +120,7 @@ export const DebateView: React.FC = () => {
       const data = await response.json();
       setAnalysis(data);
 
-      soundFx.playLevelUpFanfare();
+      safePlaySound('playLevelUpFanfare');
       confetti({ particleCount: 90, spread: 70 });
       addXpNotification(40, '⚖️ Академиялық пікірталас талданды! (+40 XP)');
     } catch (err) {

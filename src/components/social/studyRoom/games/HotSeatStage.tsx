@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Question, StudyRoomPresence } from '../../../../types';
-import { soundFx } from '../../../../utils/mediaUtils';
+import { safePlaySound } from '../../../../utils/mediaUtils';
 
 interface HotSeatStageProps {
   hotSeatUid?: string;
@@ -53,12 +53,12 @@ export const HotSeatStage: React.FC<HotSeatStageProps> = ({
   const isMeOnHotSeat = currentUserId === hotSeatPlayer?.uid;
 
   const handleReactionClick = (key: string) => {
-    soundFx.playPop();
+    safePlaySound('playPop');
     onSendReaction(key);
   };
 
   const handleMarkComplete = () => {
-    soundFx.playSuccess();
+    safePlaySound('playSuccess');
     confetti({ particleCount: 60, spread: 70, origin: { y: 0.6 } });
     onCompleteExplanation(50);
     setShowCheckQuestion(true);

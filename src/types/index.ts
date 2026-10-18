@@ -145,6 +145,8 @@ export type SubjectId = 'history' | 'math_literacy' | 'reading_literacy' | 'math
 
 export type EducationalGameMode = 'hotseat' | 'whoknows' | 'teacher' | 'quiz' | 'battle' | 'sprint';
 
+export type StudyRoomMode = EducationalGameMode | 'study' | 'focus' | 'feynman' | 'debate' | 'friend_q';
+
 export type GamePhase = 'lobby' | 'countdown' | 'question' | 'answering' | 'reveal' | 'discussion' | 'finished';
 
 export type PeerConnectionStatus = 'new' | 'connecting' | 'connected' | 'disconnected' | 'failed' | 'closed';
@@ -271,7 +273,7 @@ export interface StudyRoom {
   status: 'active' | 'closed';
   joinCode: string;
   createdAt: string;
-  activeMode?: EducationalGameMode | 'study' | string;
+  activeMode?: StudyRoomMode;
   presence?: Record<string, StudyRoomPresence>;
   participants?: Record<string, StudyRoomParticipant>;
   callState?: StudyRoomCallState;

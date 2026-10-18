@@ -17,7 +17,7 @@ import { HotSeatStage } from './games/HotSeatStage';
 import { QuizArenaStage } from './games/QuizArenaStage';
 import { WhoKnowsStage } from './games/WhoKnowsStage';
 import { TeacherModeStage } from './games/TeacherModeStage';
-import { soundFx } from '../../../utils/mediaUtils';
+import { safePlaySound } from '../../../utils/mediaUtils';
 
 interface GameStageProps {
   room: StudyRoom;
@@ -91,7 +91,7 @@ export const GameStage: React.FC<GameStageProps> = ({
   // 1. Next question handler
   const handleNextQuestion = async () => {
     const nextIdx = (questionIndex + 1) % questions.length;
-    soundFx.playChime();
+    safePlaySound('playChime');
 
     // Rotate spotlight to next participant if Hot Seat
     if (activeMode === 'hotseat' && onlineParticipants.length > 0) {
@@ -183,7 +183,7 @@ export const GameStage: React.FC<GameStageProps> = ({
   };
 
   const handleCallOnStudent = (studentUid: string) => {
-    soundFx.playChime();
+    safePlaySound('playChime');
     onSpotlightUidChange(studentUid);
     onAddXp?.(5, 'Студентке сөз берілді 🎙️');
   };

@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Question, StudyRoomPresence } from '../../../../types';
-import { soundFx } from '../../../../utils/mediaUtils';
+import { safePlaySound } from '../../../../utils/mediaUtils';
 
 interface QuizArenaStageProps {
   question: Question;
@@ -75,11 +75,11 @@ export const QuizArenaStage: React.FC<QuizArenaStageProps> = ({
         if (prev <= 1) {
           clearInterval(interval);
           setIsTimeUp(true);
-          soundFx.playCountdownTick();
+          safePlaySound('playCountdownTick');
           return 0;
         }
         if (prev <= 5) {
-          soundFx.playCountdownTick();
+          safePlaySound('playCountdownTick');
         }
         return prev - 1;
       });
@@ -95,9 +95,9 @@ export const QuizArenaStage: React.FC<QuizArenaStageProps> = ({
     const isCorrect = optionId === question.correctAnswer || (question.options?.find((o) => o.id === optionId)?.isCorrect ?? false);
 
     if (isCorrect) {
-      soundFx.playPop();
+      safePlaySound('playPop');
     } else {
-      soundFx.playBip();
+      safePlaySound('playBip');
     }
 
     onSelectAnswer(optionId, isCorrect);
@@ -108,7 +108,7 @@ export const QuizArenaStage: React.FC<QuizArenaStageProps> = ({
     if (isRevealed) {
       const isCorrect = myAnswer?.isCorrect || (selectedOptionId && (selectedOptionId === question.correctAnswer || question.options?.find((o) => o.id === selectedOptionId)?.isCorrect));
       if (isCorrect) {
-        soundFx.playSuccess();
+        safePlaySound('playSuccess');
         confetti({ particleCount: 40, spread: 60, origin: { y: 0.6 } });
       }
     }

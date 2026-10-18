@@ -16,7 +16,7 @@ import {
   Users
 } from 'lucide-react';
 import { useMediaDevices } from './useMediaDevices';
-import { soundFx } from '../../../utils/mediaUtils';
+import { safePlaySound } from '../../../utils/mediaUtils';
 
 interface PreJoinScreenProps {
   userName: string;
@@ -159,7 +159,7 @@ export const PreJoinScreen: React.FC<PreJoinScreenProps> = ({
   };
 
   const handleConfirmJoin = () => {
-    soundFx.playChime();
+    safePlaySound('playChime');
     // Stop local preview tracks so real WebRTCCallSession can acquire clean tracks
     if (previewStream) {
       previewStream.getTracks().forEach((t) => t.stop());

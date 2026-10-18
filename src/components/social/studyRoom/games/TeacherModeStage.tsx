@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Question, StudyRoomPresence } from '../../../../types';
-import { soundFx } from '../../../../utils/mediaUtils';
+import { safePlaySound } from '../../../../utils/mediaUtils';
 
 interface TeacherModeStageProps {
   teacherUid?: string;
@@ -68,10 +68,10 @@ export const TeacherModeStage: React.FC<TeacherModeStageProps> = ({
       timer = setInterval(() => {
         setTimerSec((prev) => {
           if (prev <= 1) {
-            soundFx.playCountdownTick();
+            safePlaySound('playCountdownTick');
             return 0;
           }
-          if (prev <= 5) soundFx.playCountdownTick();
+          if (prev <= 5) safePlaySound('playCountdownTick');
           return prev - 1;
         });
       }, 1000);
@@ -82,7 +82,7 @@ export const TeacherModeStage: React.FC<TeacherModeStageProps> = ({
   const handleRate = (type: 'good' | 'example' | 'great') => {
     if (hasRated) return;
     setHasRated(true);
-    soundFx.playPop();
+    safePlaySound('playPop');
     onRateTeacher(type);
   };
 

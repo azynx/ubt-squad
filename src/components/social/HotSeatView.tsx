@@ -16,7 +16,7 @@ import {
 import confetti from 'canvas-confetti';
 import { useApp } from '../../context/AppContext';
 import { Question } from '../../types';
-import { soundFx } from '../../utils/mediaUtils';
+import { safePlaySound } from '../../utils/mediaUtils';
 import { getCourseQuestions, getAvailableParagraphs } from '../../utils/courseQuestionExtractor';
 import { AliCuratorReaction, getRandomAliMessage, AliReactionType } from './AliCuratorReaction';
 
@@ -84,7 +84,7 @@ export const HotSeatView: React.FC = () => {
       timer = setInterval(() => {
         setTimeLeft((prev) => {
           if (prev <= 4) {
-            soundFx.playCountdownTick();
+            safePlaySound('playCountdownTick');
           }
           return prev - 1;
         });
@@ -103,7 +103,7 @@ export const HotSeatView: React.FC = () => {
   };
 
   const handleTimeout = () => {
-    soundFx.playWrongBuzzer();
+    safePlaySound('playWrongBuzzer');
     setSelectedOption('TIMEOUT');
     setStreak(0);
   };
@@ -114,7 +114,7 @@ export const HotSeatView: React.FC = () => {
 
     const isCorrect = optId === activeQ.correctAnswerId;
     if (isCorrect) {
-      soundFx.playCorrectChime();
+      safePlaySound('playCorrectChime');
       const newStreak = streak + 1;
       setStreak(newStreak);
 
@@ -123,7 +123,7 @@ export const HotSeatView: React.FC = () => {
 
       if (newStreak === 5 || newStreak === 10) {
         confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-        soundFx.playLevelUpFanfare();
+        safePlaySound('playLevelUpFanfare');
       }
 
       setPlayerScores((prev) => {
@@ -138,7 +138,7 @@ export const HotSeatView: React.FC = () => {
         };
       });
     } else {
-      soundFx.playWrongBuzzer();
+      safePlaySound('playWrongBuzzer');
       setStreak(0);
     }
   };
@@ -152,7 +152,7 @@ export const HotSeatView: React.FC = () => {
 
   const handlePassToFriend = () => {
     setIsPassed(true);
-    soundFx.playBuzzerPress();
+    safePlaySound('playBuzzerPress');
     const nextIdx = (activePlayerIndex + 1) % candidatePlayers.length;
     setActivePlayerIndex(nextIdx);
     setSelectedOption(null);

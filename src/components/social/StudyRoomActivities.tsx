@@ -29,7 +29,7 @@ import confetti from 'canvas-confetti';
 import { db } from '../../lib/firebase';
 import { useApp } from '../../context/AppContext';
 import { Question, Material, StudyRoom } from '../../types';
-import { soundFx, SpeechRecognizer } from '../../utils/mediaUtils';
+import { safePlaySound, SpeechRecognizer } from '../../utils/mediaUtils';
 
 interface StudyRoomActivitiesProps {
   room: StudyRoom;
@@ -97,7 +97,7 @@ export const StudyRoomActivities: React.FC<StudyRoomActivitiesProps> = ({
         '❓ Сұрақ бар': 0,
         '🔥 Керемет түсіндірдің': 0
       });
-      soundFx.playChime();
+      safePlaySound('playChime');
     }
   };
 
@@ -106,7 +106,7 @@ export const StudyRoomActivities: React.FC<StudyRoomActivitiesProps> = ({
       ...prev,
       [type]: (prev[type] || 0) + 1
     }));
-    soundFx.playBip();
+    safePlaySound('playBip');
     confetti({ particleCount: 15, spread: 45, origin: { y: 0.7 } });
   };
 
@@ -119,7 +119,7 @@ export const StudyRoomActivities: React.FC<StudyRoomActivitiesProps> = ({
       }, 1000);
     } else if (feynmanSeconds === 0 && isFeynmanRunning) {
       setIsFeynmanRunning(false);
-      soundFx.playSuccess();
+      safePlaySound('playSuccess');
       if (isVoiceRecording) {
         recognizerRef.current?.stop();
         setIsVoiceRecording(false);
@@ -175,7 +175,7 @@ export const StudyRoomActivities: React.FC<StudyRoomActivitiesProps> = ({
 
   // Buzzer Click
   const handlePressBuzzer = () => {
-    soundFx.playChime();
+    safePlaySound('playChime');
     setBuzzerWinner({
       name: currentUser.name,
       avatar: currentUser.avatar,
@@ -188,7 +188,7 @@ export const StudyRoomActivities: React.FC<StudyRoomActivitiesProps> = ({
   const handleSendFriendQuestion = () => {
     if (!friendQuestionText.trim() || !targetFriendId) return;
     setFriendQStatus('sent');
-    soundFx.playChime();
+    safePlaySound('playChime');
     addXpNotification(15, 'Сұрақ досыңызға жіберілді! ❓');
   };
 

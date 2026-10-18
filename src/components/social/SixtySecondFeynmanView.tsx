@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useApp } from '../../context/AppContext';
-import { SpeechRecognizer, soundFx } from '../../utils/mediaUtils';
+import { SpeechRecognizer, safePlaySound } from '../../utils/mediaUtils';
 
 export const SixtySecondFeynmanView: React.FC = () => {
   const { currentUser, addXpNotification, saveFeynmanSession } = useApp();
@@ -69,7 +69,7 @@ export const SixtySecondFeynmanView: React.FC = () => {
     if (isRecording && timeLeft > 0) {
       timer = setInterval(() => {
         setTimeLeft((prev) => {
-          if (prev <= 5) soundFx.playCountdownTick();
+          if (prev <= 5) safePlaySound('playCountdownTick');
           return prev - 1;
         });
       }, 1000);
@@ -122,7 +122,7 @@ export const SixtySecondFeynmanView: React.FC = () => {
       const data = await response.json();
       setEvaluation(data);
 
-      soundFx.playCorrectChime();
+      safePlaySound('playCorrectChime');
       confetti({ particleCount: 75, spread: 60 });
       const earnedXp = Math.round((data.score / 100) * 40) + 10;
       addXpNotification(earnedXp, `⏱️ 60с Фейнман сессиясы бағаланды! (+${earnedXp} XP)`);

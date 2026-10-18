@@ -18,7 +18,7 @@ import {
 import confetti from 'canvas-confetti';
 import { useApp } from '../../context/AppContext';
 import { FriendQuestion, Question } from '../../types';
-import { soundFx } from '../../utils/mediaUtils';
+import { safePlaySound } from '../../utils/mediaUtils';
 
 export const FriendQuestionsView: React.FC = () => {
   const { currentUser, friends, materials, addXpNotification, addQuestion } = useApp();
@@ -94,7 +94,7 @@ export const FriendQuestionsView: React.FC = () => {
 
     setFriendQuestionsList((prev) => [newQ, ...prev]);
     setQuestionText('');
-    soundFx.playCorrectChime();
+    safePlaySound('playCorrectChime');
     addXpNotification(15, 'Сұрақ досыңызға жіберілді! (+15 XP)');
   };
 
@@ -117,7 +117,7 @@ export const FriendQuestionsView: React.FC = () => {
       if (!response.ok) throw new Error('AI жауап бере алмады');
       const data = await response.json();
       setAiAnswer(data.answer);
-      soundFx.playCorrectChime();
+      safePlaySound('playCorrectChime');
     } catch (e) {
       setAiAnswer('Бұл сұрақ бойынша нақты академиялық түсініктеме: тақырыптың негізгі терминдері мен оқиғалар желісін оқулықтан қарап шығу ұсынылады.');
     } finally {
@@ -224,7 +224,7 @@ export const FriendQuestionsView: React.FC = () => {
         })
       );
 
-      soundFx.playCorrectChime();
+      safePlaySound('playCorrectChime');
       addXpNotification(20, 'Досыңыздың сұрағына жауап бердіңіз! (+20 XP)');
       setAnswerInputText('');
       setActiveAnsweringId(null);
@@ -248,7 +248,7 @@ export const FriendQuestionsView: React.FC = () => {
         return q;
       })
     );
-    soundFx.playCorrectChime();
+    safePlaySound('playCorrectChime');
   };
 
   return (

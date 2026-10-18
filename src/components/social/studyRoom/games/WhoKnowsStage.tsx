@@ -18,7 +18,7 @@ import confetti from 'canvas-confetti';
 import { runTransaction, doc } from 'firebase/firestore';
 import { db } from '../../../../lib/firebase';
 import { Question, StudyRoomPresence } from '../../../../types';
-import { soundFx } from '../../../../utils/mediaUtils';
+import { safePlaySound } from '../../../../utils/mediaUtils';
 
 interface WhoKnowsStageProps {
   roomId: string;
@@ -82,11 +82,11 @@ export const WhoKnowsStage: React.FC<WhoKnowsStageProps> = ({
       setOralSecondsLeft((prev) => {
         if (prev <= 1) {
           clearInterval(interval);
-          soundFx.playCountdownTick();
+          safePlaySound('playCountdownTick');
           return 0;
         }
         if (prev <= 5) {
-          soundFx.playCountdownTick();
+          safePlaySound('playCountdownTick');
         }
         return prev - 1;
       });
@@ -102,7 +102,7 @@ export const WhoKnowsStage: React.FC<WhoKnowsStageProps> = ({
     setBuzzerError('');
 
     try {
-      soundFx.playBuzzerPress();
+      safePlaySound('playBuzzerPress');
 
       const roomRef = doc(db, 'studyRooms', roomId);
       await runTransaction(db, async (transaction) => {
@@ -128,7 +128,7 @@ export const WhoKnowsStage: React.FC<WhoKnowsStageProps> = ({
         });
       });
 
-      soundFx.playPop();
+      safePlaySound('playPop');
     } catch (err: any) {
       console.warn('Buzzer atomic collision:', err.message);
       setBuzzerError(err.message || 'Үлгермедіңіз');
@@ -141,10 +141,10 @@ export const WhoKnowsStage: React.FC<WhoKnowsStageProps> = ({
   const handleHostJudge = (isCorrect: boolean) => {
     if (!buzzerWinnerId) return;
     if (isCorrect) {
-      soundFx.playSuccess();
+      safePlaySound('playSuccess');
       confetti({ particleCount: 50, spread: 70, origin: { y: 0.6 } });
     } else {
-      soundFx.playBip();
+      safePlaySound('playBip');
     }
     onHostEvaluate(isCorrect, buzzerWinnerId);
   };
