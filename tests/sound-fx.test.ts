@@ -26,3 +26,17 @@ test('AudioContext constructor and rejected resume never leak exceptions', async
   await new Promise(resolve=>setTimeout(resolve,0));
  } finally { (globalThis as any).window=original; }
 });
+
+test('mediaUtils re-exports the single sound service and supports both legacy vocabularies', async () => {
+ const compatibility = await import('../src/utils/mediaUtils');
+ assert.equal(compatibility.soundFx, soundFx);
+ assert.equal(compatibility.safePlaySound, safePlaySound);
+ for (const method of ['playChime','playSuccess','playBip','playWrong','playPop','correct','wrong','win','click','countdown','fanfare'] as const) {
+  assert.equal(typeof soundFx[method], 'function'); assert.doesNotThrow(() => soundFx[method]());
+ }
+});
+test('a rejected optional sound promise is swallowed by the guard', async () => {
+ const old = soundFx.playChime;
+ try { soundFx.playChime = () => Promise.reject(Error('blocked')); safePlaySound('playChime'); await new Promise(resolve => setTimeout(resolve,0)); }
+ finally { soundFx.playChime = old; }
+});

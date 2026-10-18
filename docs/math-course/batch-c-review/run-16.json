@@ -1,0 +1,160 @@
+{
+  "run": 16,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/area_under_graph",
+      "name": "График астындағы аудан"
+    },
+    {
+      "skillId": "math@2026/skill/applied_equation_models",
+      "name": "Мәтіндік есептің математикалық моделі"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_c_area_under_graph_01_v1",
+      "type": "function"
+    },
+    {
+      "id": "cf_math_c_area_under_graph_02_v1",
+      "type": "function"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_c_area_under_graph_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cf5d6f46c5410d0c9bb5ed30238c7b32142bdcc3327c0d6a91041c68ed25232e"
+    },
+    {
+      "id": "cf_math_c_area_under_graph_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "fd2158cc70cba9132a1dbbbd6861756034f7a8ed572b288bd1384a4159796d74"
+    },
+    {
+      "id": "cf_math_c_area_under_graph_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "927333cc98986b0bba6e964fc0c05e807ca36558efc37ab705112967c994e155"
+    },
+    {
+      "id": "cf_math_c_area_under_graph_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "50a5afe98f98dc760b630a15bb584c90653ede535f3929486bb643c9629c9828"
+    },
+    {
+      "id": "cf_math_c_area_under_graph_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5779a8f4256871aaadc5a85da2224e71ff38a2861787d7d51e20d96e65b61841"
+    },
+    {
+      "id": "cf_math_c_area_under_graph_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3a2c773edb537f6b49e12dd9a489e314ada167a9b85a4e6518edd09c86175abc"
+    },
+    {
+      "id": "cf_math_c_area_under_graph_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c9d953c9bad5e35349c705b49e5e601b0eb017d83eac0007827f9538f4e8b7f5"
+    },
+    {
+      "id": "cf_math_c_area_under_graph_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "57ab947f12ab939c9d22ba15ec538fb4d06a83dc97bfb622c3e8b481498129ea"
+    },
+    {
+      "id": "cf_math_c_area_under_graph_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "64ca8f4b4d72ed8df76d2403e9024d329701436322cc7a89f973890fe6401926"
+    },
+    {
+      "id": "cf_math_c_area_under_graph_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b1bfc46b12a5145bad8c7f8ef541c23b08b8f6acdac06b41d31ad48c1448d1b0"
+    },
+    {
+      "id": "cf_math_c_applied_equation_models_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "25da99b8ce284346f676b7b1e0dcd9a052a502ca86d94757ebf045cf823f0354"
+    },
+    {
+      "id": "cf_math_c_applied_equation_models_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "537cb7e50e92440619e7f231395d884184ccb41d6a821f57a6869ad6663656ab"
+    },
+    {
+      "id": "cf_math_c_applied_equation_models_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "28fe3a731201f01f3c637bddd6a1fba6349a635ad9c1fd5d08fcbf3264d40889"
+    },
+    {
+      "id": "cf_math_c_applied_equation_models_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "38bb1a96878d28680a944c3b8f269d0603a5815fa14e2d22554f417795133d61"
+    },
+    {
+      "id": "cf_math_c_applied_equation_models_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5c56ad855c9d48880db8b8166d5cd15871f561784c337dc5c94126ad770485e6"
+    },
+    {
+      "id": "cf_math_c_applied_equation_models_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3cef600a7a08b7a17c29a6c9ba34249b65193b95d844eaa6d987d738c3b8e4af"
+    },
+    {
+      "id": "cf_math_c_applied_equation_models_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "adcb325c991e82b197bba10fa0ce3e78d7a7f77080b4b4f63a47c3018d45d383"
+    },
+    {
+      "id": "cf_math_c_applied_equation_models_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a6e13d58c0cf5dce05a4c3bd5fbe4b3ae05c24d31eab6ac261bbea4492407200"
+    },
+    {
+      "id": "cf_math_c_applied_equation_models_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "91486baf73db0a0b85e858a37b9182a32a9f155fc14f51d5ed0b76aedec4f4d6"
+    },
+    {
+      "id": "cf_math_c_applied_equation_models_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8caddd12a905b22d7e581c6c8b8c42ac6871b67d31ef602b0ba9ed28530fc82a"
+    }
+  ]
+}

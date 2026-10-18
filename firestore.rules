@@ -93,7 +93,7 @@ service cloud.firestore {
         'correctQuestions', 'accuracy', 'studyMinutes'
       ])) &&
         d.get('id', userId) == userId &&
-        d.get('email', '') == request.auth.token.get('email', '') &&
+        d.get('email', '').lower() == request.auth.token.get('email', '').lower() &&
         d.get('role', 'member') == 'member' &&
         d.get('xp', 0) in [0, 150, 200] &&
         d.get('weeklyXp', 0) == d.get('xp', 0) &&
@@ -160,6 +160,24 @@ service cloud.firestore {
         request.resource.data.diff(resource.data).affectedKeys().hasOnly(profileFields()));
       // Recreating a profile must not reset trusted reward/entitlement state.
       allow delete: if isFounderAdmin();
+
+      // Private preparation settings; never copied into publicly readable user/group profiles.
+      match /studyProfiles/{profileId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && profileId == 'current' &&
+          request.resource.data.keys().hasOnly(['version','userId','language','configurationId','targetScore','examDate','studyDaysPerWeek','availableMinutesPerDay','profileSubjectIds','selfAssessedLevels','updatedAt']) &&
+          request.resource.data.keys().hasAll(['version','userId','language','configurationId','targetScore','examDate','studyDaysPerWeek','availableMinutesPerDay','profileSubjectIds','selfAssessedLevels','updatedAt']) &&
+          request.resource.data.version == 1 && request.resource.data.userId == userId &&
+          request.resource.data.language in ['kk','ru'] &&
+          request.resource.data.configurationId in ['standard','creative','shortened','shortened_creative'] &&
+          request.resource.data.targetScore is int && request.resource.data.targetScore >= 1 && request.resource.data.targetScore <= 140 &&
+          request.resource.data.examDate is string && request.resource.data.examDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+          request.resource.data.studyDaysPerWeek is int && request.resource.data.studyDaysPerWeek >= 1 && request.resource.data.studyDaysPerWeek <= 7 &&
+          request.resource.data.availableMinutesPerDay is int && request.resource.data.availableMinutesPerDay >= 5 && request.resource.data.availableMinutesPerDay <= 240 &&
+          request.resource.data.profileSubjectIds is list && request.resource.data.profileSubjectIds.size() == 2 &&
+          request.resource.data.selfAssessedLevels is map && request.resource.data.updatedAt is string;
+        allow delete: if isOwner(userId);
+      }
 
       // User mistakes subcollection
       match /mistakes/{mistakeId} {
@@ -286,13 +304,19 @@ service cloud.firestore {
     }
 
     // Study Materials
+    function safeMaterialSharing(d) {
+      return d.visibility == 'private' ||
+        (d.visibility == 'group' && d.get('groupId', null) is string && isGroupMember(d.groupId));
+    }
     match /materials/{materialId} {
       allow read: if isSignedIn() && (
-        resource.data.visibility == 'group' ||
-        resource.data.createdBy == request.auth.uid
+        resource.data.createdBy == request.auth.uid ||
+        (resource.data.visibility == 'group' && resource.data.get('groupId', null) is string &&
+          isGroupMember(resource.data.groupId))
       );
-      allow create: if isSignedIn() && request.resource.data.createdBy == request.auth.uid;
-      allow update: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.createdBy == request.auth.uid && safeMaterialSharing(request.resource.data);
+      allow update: if isSignedIn() && resource.data.createdBy == request.auth.uid &&
+        request.resource.data.createdBy == resource.data.createdBy && safeMaterialSharing(request.resource.data);
       allow delete: if isSignedIn() && resource.data.createdBy == request.auth.uid;
     }
 
@@ -521,7 +545,7 @@ service cloud.firestore {
 
     // Bookmarks can add a missing legacy chapter, but cannot change server fields.
     function storyChapterIds(course) {
-      return course == 'physics_project_zero' ? ['ch_00_prologue', 'ch_01_motion', 'ch_02_velocity', 'ch_03_acceleration', 'ch_04_newton', 'ch_05_forces', 'ch_06_energy', 'ch_07_momentum', 'ch_08_ghost_trial', 'ch_09_final_boss'] : ['chr_01_origin', 'chr_02_map'];
+      return course == 'squad_english' ? ['en_ep00_no_words'] : course == 'physics_project_zero' ? ['ch_00_prologue', 'ch_01_motion', 'ch_02_velocity', 'ch_03_acceleration', 'ch_04_newton', 'ch_05_forces', 'ch_06_energy', 'ch_07_momentum', 'ch_08_ghost_trial', 'ch_09_final_boss'] : ['chr_01_origin', 'chr_02_map'];
     }
     function storyBookmarkOnly(key) {
       let before = resource.data.get('chapterStates', {}).get(key, {});
@@ -530,15 +554,15 @@ service cloud.firestore {
     }
     function initialStoryChapter(key) {
       let state = request.resource.data.chapterStates.get(key, {});
-      let first = request.resource.data.courseId == 'physics_project_zero' ? 'ch_00_prologue' : 'chr_01_origin';
+      let first = request.resource.data.courseId == 'squad_english' ? 'en_ep00_no_words' : request.resource.data.courseId == 'physics_project_zero' ? 'ch_00_prologue' : 'chr_01_origin';
       return state is map && state.keys().hasOnly(['status', 'lastSceneId', 'sceneStates', 'choiceMemory', 'lastCheckpointId']) &&
         state.get('status', key == first ? 'available' : 'locked') == (key == first ? 'available' : 'locked');
     }
     match /storyProgress/{progressId} {
       allow read: if isFounderAdmin() || (isSignedIn() &&
-        (progressId == request.auth.uid + '_physics_project_zero' || progressId == request.auth.uid + '_history_chronicle'));
+        (progressId == request.auth.uid + '_physics_project_zero' || progressId == request.auth.uid + '_history_chronicle' || progressId == request.auth.uid + '_squad_english'));
       allow create: if isOwner(request.resource.data.userId) &&
-        request.resource.data.courseId in ['physics_project_zero', 'history_chronicle'] &&
+        request.resource.data.courseId in ['physics_project_zero', 'history_chronicle', 'squad_english'] &&
         progressId == request.auth.uid + '_' + request.resource.data.courseId &&
         request.resource.data.totalXpEarned == 0 && request.resource.data.completedChapterIds == [] &&
         request.resource.data.chapterStates.keys().hasOnly(storyChapterIds(request.resource.data.courseId)) &&
@@ -553,7 +577,7 @@ service cloud.firestore {
         initialStoryChapter('ch_08_ghost_trial') &&
         initialStoryChapter('ch_09_final_boss') &&
         initialStoryChapter('chr_01_origin') &&
-        initialStoryChapter('chr_02_map');
+        initialStoryChapter('chr_02_map') && initialStoryChapter('en_ep00_no_words');
       allow update: if isFounderAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid &&
         progressId == request.auth.uid + '_' + resource.data.courseId &&
         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['currentChapterId', 'lastPlayedAt', 'chapterStates', 'soundEnabled']) &&
@@ -569,11 +593,14 @@ service cloud.firestore {
         storyBookmarkOnly('ch_08_ghost_trial') &&
         storyBookmarkOnly('ch_09_final_boss') &&
         storyBookmarkOnly('chr_01_origin') &&
-        storyBookmarkOnly('chr_02_map'));
+        storyBookmarkOnly('chr_02_map') && storyBookmarkOnly('en_ep00_no_words'));
       allow delete: if isFounderAdmin();
     }
 
     // Idempotency records used by trusted reward and FLOW mutations.
+    // Factory controls are accessible only through verified server routes.
+    match /contentFactoryUnits/{unitId} { allow read, write: if false; }
+    match /contentFactoryControl/{controlId} { allow read, write: if false; }
     match /learningRewards/{rewardId} { allow read, write: if false; }
     match /flowEngagements/{engagementId} { allow read, write: if false; }
   }

@@ -1,0 +1,242 @@
+{
+  "run": 1,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/space_incidence",
+      "name": "Кеңістіктегі нүкте, түзу және жазықтық"
+    },
+    {
+      "skillId": "math@2026/skill/space_parallelism",
+      "name": "Кеңістіктегі параллельдік"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_e_space_incidence_01_v1",
+      "revision": 2,
+      "contentDigest": "cde9aa4776d4403790f4c6520bd867eb9dc514b2fe14d69160cf9ebd919abae7"
+    },
+    {
+      "id": "cf_math_e_space_incidence_02_v1",
+      "revision": 3,
+      "contentDigest": "ae2d92f51fcf838f1de9fbc0d629a52ef14bb6d93542e0854c9405403ad88daf"
+    },
+    {
+      "id": "cf_math_e_space_incidence_04_v1",
+      "revision": 2,
+      "contentDigest": "1338d828fb73dcc1c1af7899ad823acb63eb9240102f7d7d967ca62f9c76adad"
+    },
+    {
+      "id": "cf_math_e_space_incidence_07_v1",
+      "revision": 3,
+      "contentDigest": "6246501881bed420955fe726fc77dd205b27b6e6d7babb607ba29ea85706ae57"
+    },
+    {
+      "id": "cf_math_e_space_incidence_09_v1",
+      "revision": 2,
+      "contentDigest": "8f8465497ee6e84114cabdbe753fc9d6cd1f56ca7da714454e2190e85a26adc3"
+    },
+    {
+      "id": "cf_math_e_space_incidence_10_v1",
+      "revision": 3,
+      "contentDigest": "ab77b8b3da412f97f1f3509079bb44b59c2ff75f1d3dbd273bfb57b5781ecefc"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_01_v1",
+      "revision": 2,
+      "contentDigest": "4d025e738873bd873e55c39fefade02224cd494472cf07de8ae074f317cccc90"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_02_v1",
+      "revision": 2,
+      "contentDigest": "703869966ff8adba29edc3444317a8138016d790418e6d25e4191b1b7139ac37"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_04_v1",
+      "revision": 2,
+      "contentDigest": "d825d196a20515059f2a10fb03779be40bfadd1b3087f6d35f7c79545686dc72"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_05_v1",
+      "revision": 3,
+      "contentDigest": "78740f352cb65c2fa675e71424725c17551b3c61086959cc2c9b46a07d51b79d"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_07_v1",
+      "revision": 2,
+      "contentDigest": "7fd85a732be900f91011859212324c6213051740007d73a408b057b5009357ab"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_09_v1",
+      "revision": 2,
+      "contentDigest": "04b17268b38a8882054fe9b8b4efcd6a31f047c369760df648913e19057a531a"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_10_v1",
+      "revision": 2,
+      "contentDigest": "8dbb5c47e154ef7644f1904f5a2763f783c17c51a9269ddd10ba770b6189917e"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_e_space_incidence_01_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_space_incidence_02_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_space_incidence_10_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_01_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_02_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_05_v1",
+      "type": "solid"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_e_space_incidence_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "cde9aa4776d4403790f4c6520bd867eb9dc514b2fe14d69160cf9ebd919abae7"
+    },
+    {
+      "id": "cf_math_e_space_incidence_02_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "ae2d92f51fcf838f1de9fbc0d629a52ef14bb6d93542e0854c9405403ad88daf"
+    },
+    {
+      "id": "cf_math_e_space_incidence_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e528868c97e44b629e67cea1e7f14eb36f85d6d527d4acda31928a083fab949d"
+    },
+    {
+      "id": "cf_math_e_space_incidence_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "1338d828fb73dcc1c1af7899ad823acb63eb9240102f7d7d967ca62f9c76adad"
+    },
+    {
+      "id": "cf_math_e_space_incidence_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "02f9f8cd66c443395b474153189fb6638d200a830460b1a4126d948d13768d6c"
+    },
+    {
+      "id": "cf_math_e_space_incidence_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "721e2f3ca6521865a78033bf01412cce19322702f6a5de79520f17fdfd9e189a"
+    },
+    {
+      "id": "cf_math_e_space_incidence_07_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "6246501881bed420955fe726fc77dd205b27b6e6d7babb607ba29ea85706ae57"
+    },
+    {
+      "id": "cf_math_e_space_incidence_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2d51e40d2eec7f3ff9143a2e22d3edca986fa50b1231017d197f84172f1fa3af"
+    },
+    {
+      "id": "cf_math_e_space_incidence_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "8f8465497ee6e84114cabdbe753fc9d6cd1f56ca7da714454e2190e85a26adc3"
+    },
+    {
+      "id": "cf_math_e_space_incidence_10_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "ab77b8b3da412f97f1f3509079bb44b59c2ff75f1d3dbd273bfb57b5781ecefc"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "4d025e738873bd873e55c39fefade02224cd494472cf07de8ae074f317cccc90"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "703869966ff8adba29edc3444317a8138016d790418e6d25e4191b1b7139ac37"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "299bc56321376c54f752b285e84c98ee7b5cf2e86afee70fb4ee4d67a5dbb980"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "d825d196a20515059f2a10fb03779be40bfadd1b3087f6d35f7c79545686dc72"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_05_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "78740f352cb65c2fa675e71424725c17551b3c61086959cc2c9b46a07d51b79d"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f273ca70e27e0dbf20cc6401f43ba72960da2821c504919a06d0699197522273"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "7fd85a732be900f91011859212324c6213051740007d73a408b057b5009357ab"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7c2d02876d7cae5a100f30cdf11615f2ab8dda946309037dd830d2fe16cf3b76"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "04b17268b38a8882054fe9b8b4efcd6a31f047c369760df648913e19057a531a"
+    },
+    {
+      "id": "cf_math_e_space_parallelism_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "8dbb5c47e154ef7644f1904f5a2763f783c17c51a9269ddd10ba770b6189917e"
+    }
+  ]
+}

@@ -55,6 +55,14 @@ export const soundFx = {
   playFocusStart: () => notes([523.25], .4),
   playFocusComplete: () => notes([440, 554.37, 659.25], .35, .12),
   playNotification: () => notes([740], .12),
+  // Main's short names and live-stage pop call share this implementation.
+  correct: () => safePlaySound('playQuizCorrect'),
+  wrong: () => safePlaySound('playQuizWrong'),
+  win: () => safePlaySound('playFocusComplete'),
+  click: () => safePlaySound('playNotification'),
+  countdown: () => safePlaySound('playCountdownTick'),
+  fanfare: () => safePlaySound('playFocusComplete'),
+  playPop: () => safePlaySound('playNotification'),
   // Compatibility aliases keep existing consumers safe during incremental adoption.
   playChime: () => safePlaySound('playNotification'),
   playSuccess: () => safePlaySound('playQuizCorrect'),

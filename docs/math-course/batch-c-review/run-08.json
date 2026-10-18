@@ -1,0 +1,151 @@
+{
+  "run": 8,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/arithmetic_nth_term",
+      "name": "Арифметикалық прогрессияның n-ші мүшесі"
+    },
+    {
+      "skillId": "math@2026/skill/arithmetic_sum",
+      "name": "Арифметикалық прогрессияның қосындысы"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_c_arithmetic_nth_term_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3aacd1236e70b3e2164f4548d1e2324c50f11107f9eedd3db1d79c4948892caf"
+    },
+    {
+      "id": "cf_math_c_arithmetic_nth_term_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f83798ff319e164c3bcf3c92d23778299154aa0a5825d50e12e5e332d63f2410"
+    },
+    {
+      "id": "cf_math_c_arithmetic_nth_term_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "36ef33c419a5eaf7ca3df62ffbb4a1d53777325afa674e6a0c5f0981a190f93c"
+    },
+    {
+      "id": "cf_math_c_arithmetic_nth_term_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cec41415f4a2478be24590c39294852f407bb1aa32c8a084df5720a534b64e10"
+    },
+    {
+      "id": "cf_math_c_arithmetic_nth_term_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b29859b9cbfdb64cb8f48a2eb6cfdbc44b7160795a1d377a0c1d09f0fd782ebe"
+    },
+    {
+      "id": "cf_math_c_arithmetic_nth_term_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cdb4720f1a89cb0ecc02dfcbc443724289070914e54f8d93f0f25e6a0df8b2e0"
+    },
+    {
+      "id": "cf_math_c_arithmetic_nth_term_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a7a3f43c2867a91c4fa379a44eb62de5c86ed28ac826bdef8755d6598a0f97e9"
+    },
+    {
+      "id": "cf_math_c_arithmetic_nth_term_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d682c408f58a931465a0c5f759ee9a58ba95c7702ad8cea4409850aeb8106f50"
+    },
+    {
+      "id": "cf_math_c_arithmetic_nth_term_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "37b49896a22fad85e0bf3c083a20b19e4dcb3ec473322c63b774c4f7ba139516"
+    },
+    {
+      "id": "cf_math_c_arithmetic_nth_term_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4207147f9128ce1af3870d92f75f90bd16540d8646e610c4c4f04f88e4ed753c"
+    },
+    {
+      "id": "cf_math_c_arithmetic_sum_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "adaf6e5986adc499f079ec1bb9dd699cd46fc6df4086a0e536d634d71603eb5d"
+    },
+    {
+      "id": "cf_math_c_arithmetic_sum_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "18cf5df3cc07ca10817845d01a6dfe4558ab1bab2b504c1f06be887dd8b30901"
+    },
+    {
+      "id": "cf_math_c_arithmetic_sum_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "42dd43699cc113a7aab3c5812181cf4d1bfa1167d5af6d77a3e7eae654accdbc"
+    },
+    {
+      "id": "cf_math_c_arithmetic_sum_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "76a703123c1804e42d5989046272a563a268adf7ab36cd8fd3e04cfdeeb051d3"
+    },
+    {
+      "id": "cf_math_c_arithmetic_sum_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9f286ae9149bf83a4a5fca0a67f16e2792c71cc1fbb2a55221f07e02e2b5d86d"
+    },
+    {
+      "id": "cf_math_c_arithmetic_sum_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cd76bf8fec465a1b8334de0f276b6248e04df31779cd29ac3ecff5c9048a932e"
+    },
+    {
+      "id": "cf_math_c_arithmetic_sum_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ff218f15e2a28a1f4cd1d2ccaf99d4828ac5c5da26e490409ec1b7ac644c77cf"
+    },
+    {
+      "id": "cf_math_c_arithmetic_sum_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a352a9233bcce319deb05133490e3b8a15ff90920a6a209953ecccfb7a73f0a9"
+    },
+    {
+      "id": "cf_math_c_arithmetic_sum_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5c198f17ffa16004d5bc9b9bf589701ae28428a0cf9fc90cd5d46b88c13f0fa4"
+    },
+    {
+      "id": "cf_math_c_arithmetic_sum_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b6aaf836ec9c474f8661bfc7174b75d5ea0218fef74663fb40835b4c4d83513f"
+    }
+  ]
+}

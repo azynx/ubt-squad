@@ -1,0 +1,505 @@
+{
+  "scope": "35 named existing units only. Other 638 units are not factually signed off. This does not close visual or remaining pedagogical blockers.",
+  "records": [
+    {
+      "id": "cf_history_b_karakhan_governance_1_v1",
+      "contentDigest": "49dacbdced8972196a1ab4cd4e0a7085c5148573294404ed70b35e20dc9550b2",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Book123–125: dynastic and appanage governance. Book131: conditional iqta. e-history9092 definition/restrictions: revenue rights and military/service forms. No absolute modern private ownership inferred; adjacent disputed fall date explicitly excluded.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=123",
+        "https://e-history.kz/ru/history-of-kazakhstan/show/9092",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=131"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_karakhan_governance_2_v1",
+      "contentDigest": "b5a080e9f660e3f72e56ff9e29439cda167a8297e8c301259deabcb0dd40b13c",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Governance/revenue/service distinctions are interpretive schematic roles, not a real dynasty tree or medieval document. Source range corrected to include131 and explicit revenue source9092; ownership qualification checked.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=123",
+        "https://e-history.kz/ru/history-of-kazakhstan/show/9092",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=131"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_karakhan_governance_3_v1",
+      "contentDigest": "441eba90c06f2c2e8b38bf8af5cd50f9033380ed97e7dd907aab996a266e9567",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Iqta is correct revenue-right concept. Ulus and kurultai refer to distinct political/institutional concepts; neither is the specified fiscal grant. Key and feedback verified against9092.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=123",
+        "https://e-history.kz/ru/history-of-kazakhstan/show/9092",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=131"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_karakhan_governance_4_v1",
+      "contentDigest": "ede7af3e21ad785b7ad39e0afa3fcf98b515e39be44b620312388a9602da80be",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Karakhanid formation precedes later eastern/western partition. Book123 supports formation and1041–1042 partition. Intermediate appanage development is a schematic phase, not a falsely dated new event.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=123",
+        "https://e-history.kz/ru/history-of-kazakhstan/show/9092",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=131"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_karakhan_governance_5_v1",
+      "contentDigest": "67e0e63ae305983956861e9a0c8b3493928dd9f1d09f8234ab6334752948fdc0",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Schematic distinguishes ruling dynasty, regional administration and conditional revenue/service grant. No portrait, exact boundary, original document or exclusive genealogy is asserted.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=123",
+        "https://e-history.kz/ru/history-of-kazakhstan/show/9092",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=131"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_karakhan_governance_6_v1",
+      "contentDigest": "e528b20564a1c53e1c6245412723f549a8e3bb21fb0163e6af2f54ab3987314d",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Revenue grant/service relationship reflects military iqta mechanism described in9092; simplified educational causal model, not a claim that every landholding everywhere had identical rights or chronology.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=123",
+        "https://e-history.kz/ru/history-of-kazakhstan/show/9092",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=131"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_karakhan_governance_7_v1",
+      "contentDigest": "afe4b586b973aec84422183224f8ca4f279dbb5a35820ce3dc364cb17fbb9ba2",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Explicit hypothetical agreement specifies limited regional tax revenue, not full sale or transfer of supreme power. Correct interpretation and both plausible overreach distractors reviewed. No invented real charter quoted.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=123",
+        "https://e-history.kz/ru/history-of-kazakhstan/show/9092",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=131"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_karakhan_governance_8_v1",
+      "contentDigest": "ee7951b31aa38d53253a8e5849e8958ab9120d0634cfcd77bcfd0e089beed995",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Recall iqta and qualified revenue-right feedback checked with explicit source9092 and textbook131. No modern absolute property claim remains.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=123",
+        "https://e-history.kz/ru/history-of-kazakhstan/show/9092",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=131"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_karakhan_governance_9_v1",
+      "contentDigest": "bb2252edb019ff6b96e22cc3938c16980ebff3f1cd0bd391644ac2b568115227",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Mixed chronology/property reasoning now positively asks for supported conclusion. Formation-before-partition and conditional revenue/service rights correct. Former false-statement-as-feedback bug removed; both alternatives contain identifiable chronological or legal overreach.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=123",
+        "https://e-history.kz/ru/history-of-kazakhstan/show/9092",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=131"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_medieval_traveller_accounts_1_v1",
+      "contentDigest": "fd3014bd06a25f0426bde7a1a3a22c93e52efddf37e2b1987114fdf5b2401d86",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "UNESCO PDF p144/printed135: Rubruck, Kayalyk, journey to Mongke, trade centre. Observation and subsequent archaeology distinguished; no population or army inference.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=152",
+        "https://whc.unesco.org/document/180694#page=144",
+        "https://commons.wikimedia.org/wiki/File:CCCC_MS_66A_f_67r_crop_showing_whole_first_sentence.jpg"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_medieval_traveller_accounts_2_v1",
+      "contentDigest": "983d75bbad659c3812f3943612306cd1afe49cde4f20a8fae4876d0b6628490f",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Same verified Rubruck/Kayalyk claims; modern geographic locator is not a historical route. MS66A f67r is a XIV-century copy, not a contemporary portrait. Exact action in illumination remains explicitly disputed.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=152",
+        "https://whc.unesco.org/document/180694#page=144",
+        "https://commons.wikimedia.org/wiki/File:CCCC_MS_66A_f_67r_crop_showing_whole_first_sentence.jpg"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_medieval_traveller_accounts_3_v1",
+      "contentDigest": "01a9649d6d34386e864e498bc06d5bf9c07dc20bf8e1ec033383bbfac84db8c4",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Hypothetical catalogue classifies a travel account by text structure, not an author's exclusive occupation. Envoy/traveller overlap no longer creates two correct answers.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=152",
+        "https://whc.unesco.org/document/180694#page=144",
+        "https://commons.wikimedia.org/wiki/File:CCCC_MS_66A_f_67r_crop_showing_whole_first_sentence.jpg"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_medieval_traveller_accounts_4_v1",
+      "contentDigest": "97f7be0e40a552f5af556f98b46cee16f4b941890e334ec180b5dcaffbd11a1f",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "XIII-century journey precedes first-third-XIV-century MS66A copy; both precede UNESCO 2020 report. Source dates and correct chronological key checked.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=152",
+        "https://whc.unesco.org/document/180694#page=144",
+        "https://commons.wikimedia.org/wiki/File:CCCC_MS_66A_f_67r_crop_showing_whole_first_sentence.jpg"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_medieval_traveller_accounts_5_v1",
+      "contentDigest": "94fe70d2e85cd8a89a37779954b73969b9fcce92f39196df776589996ea3f442",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Copy date is not event date. Source-description dates verified; no translation of unread Latin or assertion of portrait likeness. Two foils conflate dates or deny content.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=152",
+        "https://whc.unesco.org/document/180694#page=144",
+        "https://commons.wikimedia.org/wiki/File:CCCC_MS_66A_f_67r_crop_showing_whole_first_sentence.jpg"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_medieval_traveller_accounts_6_v1",
+      "contentDigest": "93d0d7bf619c4a024cf43bc34dacd1523d04f104c908c186bc2072bdf41975b5",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Unfamiliar manuscript representation compared with UNESCO report. Later copy can transmit earlier account; it cannot be treated as photographic Kayalyk evidence. Source types and both distractors checked.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=152",
+        "https://whc.unesco.org/document/180694#page=144",
+        "https://commons.wikimedia.org/wiki/File:CCCC_MS_66A_f_67r_crop_showing_whole_first_sentence.jpg"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_medieval_traveller_accounts_7_v1",
+      "contentDigest": "290c66b40e0ea9ddb667e213cadc30d7280b4a31cd1438f4890848ece54b504c",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "UNESCO passage attributes Kayalyk account to Rubruck. Accepted Kazakh name variants identify the same traveller, not Carpini or Marco Polo.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=152",
+        "https://whc.unesco.org/document/180694#page=144",
+        "https://commons.wikimedia.org/wiki/File:CCCC_MS_66A_f_67r_crop_showing_whole_first_sentence.jpg"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_medieval_traveller_accounts_8_v1",
+      "contentDigest": "5710279f99efafb3466b26e14a0f0cdcc28b200b3e66a61cf793a60bae831ced",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Three-layer chronology and evidence-type interpretation: journey, transmission, modern archaeology. No false equivalence between a XIV-century copy and journey date; archaeology does not annul texts wholesale.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=152",
+        "https://whc.unesco.org/document/180694#page=144",
+        "https://commons.wikimedia.org/wiki/File:CCCC_MS_66A_f_67r_crop_showing_whole_first_sentence.jpg"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_culture_13_15_comparison_1_v1",
+      "contentDigest": "65714a5d0ffbcb212fe9d8d53f3dbb849bc64cf6c7ac34dd6c8f17f9d9dbf64e",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "e-history XIV–XV culture sections support written/oral channels and Kipchak dictionary context. Coin date only attributed to file description, not certified museum provenance. No total cultural uniformity claimed.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=126",
+        "https://e-history.kz/media/scorm/88/text/text.htm",
+        "https://commons.wikimedia.org/wiki/File:Mongol_Empire%2C_copper_dirham%2C_Otrar%2C_1258%E2%80%931259.jpg",
+        "https://commons.wikimedia.org/wiki/File:Codex_cumanicus,_Bibliothecae_ad_templum_divi_Marci_Venetiarum_primum_ex_integro_editit_prolegomenis_notis_et_compluribus_glossariis_instruxit_comes_G%C3%A9za_Kuun_(IA_codexcumanicusbi00kuunuoft).pdf"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_culture_13_15_comparison_2_v1",
+      "contentDigest": "1a2643c0a283e001ffede47fe87fdf5b825bf33e0b0700dabbba28e78bdc3738",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Same cultural claims plus actual source visuals: 1880 Kuun edition title is not XIV-century original; modern coin photo is not verified museum property. Authored comparison panel remains a schematic, not a photograph.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=126",
+        "https://e-history.kz/media/scorm/88/text/text.htm",
+        "https://commons.wikimedia.org/wiki/File:Mongol_Empire%2C_copper_dirham%2C_Otrar%2C_1258%E2%80%931259.jpg",
+        "https://commons.wikimedia.org/wiki/File:Codex_cumanicus,_Bibliothecae_ad_templum_divi_Marci_Venetiarum_primum_ex_integro_editit_prolegomenis_notis_et_compluribus_glossariis_instruxit_comes_G%C3%A9za_Kuun_(IA_codexcumanicusbi00kuunuoft).pdf"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_culture_13_15_comparison_3_v1",
+      "contentDigest": "cf845daf58619b215acb7f3b269378492cfde55f18615925d5b8a36e5bb9a92c",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Continuity is continuation of earlier tradition, not ethnogenesis or ethnonym. Generic definition checked; feedback does not claim conquest caused no damage or every tradition persisted unchanged.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=126",
+        "https://e-history.kz/media/scorm/88/text/text.htm",
+        "https://commons.wikimedia.org/wiki/File:Mongol_Empire%2C_copper_dirham%2C_Otrar%2C_1258%E2%80%931259.jpg",
+        "https://commons.wikimedia.org/wiki/File:Codex_cumanicus,_Bibliothecae_ad_templum_divi_Marci_Venetiarum_primum_ex_integro_editit_prolegomenis_notis_et_compluribus_glossariis_instruxit_comes_G%C3%A9za_Kuun_(IA_codexcumanicusbi00kuunuoft).pdf"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_culture_13_15_comparison_4_v1",
+      "contentDigest": "a86c7424db6651259215a37d164e7d02ae6e85b9003f3eb37a67c37187be6154",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Chronology uses explicitly supplied dates: coin attribution1258–1259, edition1880, photograph2023. Unspecified dictionary creation date is deliberately excluded from ordering.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=126",
+        "https://e-history.kz/media/scorm/88/text/text.htm",
+        "https://commons.wikimedia.org/wiki/File:Mongol_Empire%2C_copper_dirham%2C_Otrar%2C_1258%E2%80%931259.jpg",
+        "https://commons.wikimedia.org/wiki/File:Codex_cumanicus,_Bibliothecae_ad_templum_divi_Marci_Venetiarum_primum_ex_integro_editit_prolegomenis_notis_et_compluribus_glossariis_instruxit_comes_G%C3%A9za_Kuun_(IA_codexcumanicusbi00kuunuoft).pdf"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_culture_13_15_comparison_5_v1",
+      "contentDigest": "ee13c21f5185777c69da77f8520ae7c7c509dc602d28407c1e51f6df3b194936",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Actual title MDCCCLXXX=1880 verified visually. Coin metadata1258–1259. Object date, edition date and photo date separated; no independent numismatic certification claimed.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=126",
+        "https://e-history.kz/media/scorm/88/text/text.htm",
+        "https://commons.wikimedia.org/wiki/File:Mongol_Empire%2C_copper_dirham%2C_Otrar%2C_1258%E2%80%931259.jpg",
+        "https://commons.wikimedia.org/wiki/File:Codex_cumanicus,_Bibliothecae_ad_templum_divi_Marci_Venetiarum_primum_ex_integro_editit_prolegomenis_notis_et_compluribus_glossariis_instruxit_comes_G%C3%A9za_Kuun_(IA_codexcumanicusbi00kuunuoft).pdf"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_culture_13_15_comparison_6_v1",
+      "contentDigest": "e03c2e385da5548ce221c2541a76fb5855120cb027a37a16a64258ca97549c81",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Political change may restructure cultural connections; diagram is a simplified interpretation, not exclusive or universal causation. Correct forward interpretation of the supplied schema checked, not a claim that every tradition changed identically.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=126",
+        "https://e-history.kz/media/scorm/88/text/text.htm",
+        "https://commons.wikimedia.org/wiki/File:Mongol_Empire%2C_copper_dirham%2C_Otrar%2C_1258%E2%80%931259.jpg",
+        "https://commons.wikimedia.org/wiki/File:Codex_cumanicus,_Bibliothecae_ad_templum_divi_Marci_Venetiarum_primum_ex_integro_editit_prolegomenis_notis_et_compluribus_glossariis_instruxit_comes_G%C3%A9za_Kuun_(IA_codexcumanicusbi00kuunuoft).pdf"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_culture_13_15_comparison_7_v1",
+      "contentDigest": "7f6ebc401ca44b5eeb688327043abe2bb6a8d42b2544ce1536158847bed2fd1a",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Unfamiliar exhibit catalogue distinguishes later edition from earlier text and current photo from old object. No date reassignment. Both alternative catalogue methods contradict supplied source dates.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=126",
+        "https://e-history.kz/media/scorm/88/text/text.htm",
+        "https://commons.wikimedia.org/wiki/File:Mongol_Empire%2C_copper_dirham%2C_Otrar%2C_1258%E2%80%931259.jpg",
+        "https://commons.wikimedia.org/wiki/File:Codex_cumanicus,_Bibliothecae_ad_templum_divi_Marci_Venetiarum_primum_ex_integro_editit_prolegomenis_notis_et_compluribus_glossariis_instruxit_comes_G%C3%A9za_Kuun_(IA_codexcumanicusbi00kuunuoft).pdf"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_culture_13_15_comparison_8_v1",
+      "contentDigest": "b73f6c8f336b94151b69213bf02276cae96939b841be48557b2419bcc210d45c",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Explicitly hypothetical exhibit compares dictionary and material evidence. Correct reasoning tests channels independently; continuity does not mean no change. No invented excavation, quote or primary object is asserted.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=126",
+        "https://e-history.kz/media/scorm/88/text/text.htm",
+        "https://commons.wikimedia.org/wiki/File:Mongol_Empire%2C_copper_dirham%2C_Otrar%2C_1258%E2%80%931259.jpg",
+        "https://commons.wikimedia.org/wiki/File:Codex_cumanicus,_Bibliothecae_ad_templum_divi_Marci_Venetiarum_primum_ex_integro_editit_prolegomenis_notis_et_compluribus_glossariis_instruxit_comes_G%C3%A9za_Kuun_(IA_codexcumanicusbi00kuunuoft).pdf"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_culture_13_15_comparison_9_v1",
+      "contentDigest": "e1aadac1789faee2accaa7a82d127acb73e5a35774b383ae11423a83a019cbde",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Accepted recall answers mean cultural continuity. Feedback qualifies change and impact instead of denying political or material disruption.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=126",
+        "https://e-history.kz/media/scorm/88/text/text.htm",
+        "https://commons.wikimedia.org/wiki/File:Mongol_Empire%2C_copper_dirham%2C_Otrar%2C_1258%E2%80%931259.jpg",
+        "https://commons.wikimedia.org/wiki/File:Codex_cumanicus,_Bibliothecae_ad_templum_divi_Marci_Venetiarum_primum_ex_integro_editit_prolegomenis_notis_et_compluribus_glossariis_instruxit_comes_G%C3%A9za_Kuun_(IA_codexcumanicusbi00kuunuoft).pdf"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_b_culture_13_15_comparison_10_v1",
+      "contentDigest": "3f06f5215d8ebbb5774916e6af1215a880b17b9c1354c905710e3335e2ef5395",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Three explicitly educational source cards: material, written and later-recorded oral. Correct method separates production and recording times. No fabricated attributed poem or historical quotation.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=126",
+        "https://e-history.kz/media/scorm/88/text/text.htm",
+        "https://commons.wikimedia.org/wiki/File:Mongol_Empire%2C_copper_dirham%2C_Otrar%2C_1258%E2%80%931259.jpg",
+        "https://commons.wikimedia.org/wiki/File:Codex_cumanicus,_Bibliothecae_ad_templum_divi_Marci_Venetiarum_primum_ex_integro_editit_prolegomenis_notis_et_compluribus_glossariis_instruxit_comes_G%C3%A9za_Kuun_(IA_codexcumanicusbi00kuunuoft).pdf"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_c_kazakh_sources_18_1_v1",
+      "contentDigest": "bd8e617f66f0e2bb2d20554bb394794b80e900a7a0dd6df5bb72734db910ed43",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "e-history XVIII introductory paragraphs and Rychkov1772 title: N.Rychkov journey1771, publication1772. Pal las expedition context only. P.Rychkov is not substituted; XIX article sections excluded.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+        "https://e-history.kz/ru/kazakhstanika/show/10544",
+        "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_c_kazakh_sources_18_2_v1",
+      "contentDigest": "6ceedecc611f4816f52c40daea01c17c7f2678dd3c66319203206bcffcbef36f",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Same verified dates with visible primary title scan. Contemporary digitization is not event date. Source panel is explicitly a reading aid, not an original document.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+        "https://e-history.kz/ru/kazakhstanika/show/10544",
+        "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_c_kazakh_sources_18_3_v1",
+      "contentDigest": "580ccb4f52037890e3a365c66c9a11bacba19eaef782683452ef481c011e08d5",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Source is evidence about past; hypothesis and conclusion are interpretations. Correct key and meaningful conceptual distinctions checked.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+        "https://e-history.kz/ru/kazakhstanika/show/10544",
+        "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_c_kazakh_sources_18_4_v1",
+      "contentDigest": "59085c0eede0df17b3e862a3faeafaa9a6035cea6fb93265dca4fad446b9a949",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Journey1771 precedes edition1772, which precedes current digital copy. No exact scan year invented; N/P Rychkov distinction preserved.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+        "https://e-history.kz/ru/kazakhstanika/show/10544",
+        "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_c_kazakh_sources_18_5_v1",
+      "contentDigest": "12652d9b23936124c53730bdc0be525fbb476c1849577370c073a31b39586607",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Visible title confirms Nikolay name, journey1771 and publication1772. Foils exchange person and dates; corrected key retains separate fields.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+        "https://e-history.kz/ru/kazakhstanika/show/10544",
+        "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_c_kazakh_sources_18_6_v1",
+      "contentDigest": "9aa20cfedc44801802cc841b328b3f380dbecbc2d91e4041c732d5d2e43e71dd",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Unfamiliar publication-year index problem requires dual registration: edition1772 and event1771. Research topic cannot alter bibliographic date; later publication still evidences earlier journey.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+        "https://e-history.kz/ru/kazakhstanika/show/10544",
+        "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_c_kazakh_sources_18_7_v1",
+      "contentDigest": "fc889970637e29fc86c1b7c1d051e2d36894f8118fd0914919cef9d50c5ef195",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Historical source definition and accepted Kazakh variants checked. Oral and written evidence neither automatically privileged nor dismissed.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+        "https://e-history.kz/ru/kazakhstanika/show/10544",
+        "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    },
+    {
+      "id": "cf_history_c_kazakh_sources_18_8_v1",
+      "contentDigest": "7b5d7fcb7c6e4beff3145dddd9334821fed9ae74841d51d77be307f657c86104",
+      "reviewedAt": "2026-10-11",
+      "reviewer": "Codex explicit source-passage, key and representation review; not founder approval",
+      "reviewNote": "Annotation correction combines author discrimination and two dates using title/e-history. Correct key changes P to N and event1772 to1771 while retaining edition1772. Title alone cannot supply complete route.",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf#page=163",
+        "https://e-history.kz/ru/kazakhstanika/show/10544",
+        "https://commons.wikimedia.org/wiki/File:1772-RychkovPP.jpg"
+      ],
+      "factualState": "completed_for_recorded_revision",
+      "editorialApproval": false
+    }
+  ]
+}

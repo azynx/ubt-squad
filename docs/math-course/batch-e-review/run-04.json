@@ -1,0 +1,243 @@
+{
+  "run": 4,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/cone_structure",
+      "name": "Конус және оның элементтері"
+    },
+    {
+      "skillId": "math@2026/skill/sphere_structure",
+      "name": "Сфера және шар"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_e_cone_structure_01_v1",
+      "revision": 2,
+      "contentDigest": "63f86e650dd29fb8ec1d5ce5b1c399cb69c8554e3128eab1bf3a39435b4b27d7"
+    },
+    {
+      "id": "cf_math_e_cone_structure_02_v1",
+      "revision": 2,
+      "contentDigest": "a58a1b79271c149ec9c5b148f9fc2279212e437af0e68f033f6171f2e7f680b4"
+    },
+    {
+      "id": "cf_math_e_cone_structure_03_v1",
+      "revision": 2,
+      "contentDigest": "3c2389957d2023d438b083f08c0e9b1f5f855ce9662c938f16a3e5c8885b8365"
+    },
+    {
+      "id": "cf_math_e_cone_structure_05_v1",
+      "revision": 2,
+      "contentDigest": "db9c9f2c51886cc8400a7f465413c10ea930f2112699319633e759a7fb49e61c"
+    },
+    {
+      "id": "cf_math_e_cone_structure_06_v1",
+      "revision": 2,
+      "contentDigest": "00725f21108be7d607adaafcfe1ee101164fde6021bebd9f4948eb1d0d1e8109"
+    },
+    {
+      "id": "cf_math_e_cone_structure_07_v1",
+      "revision": 2,
+      "contentDigest": "2ffd4b937fea886c484fdde10e473c2f31a0790a8c51119e92ab2b59964d6e18"
+    },
+    {
+      "id": "cf_math_e_cone_structure_09_v1",
+      "revision": 2,
+      "contentDigest": "9c4505bde96358aa1e025f0dbe0befc9a41fc5a6139724f5491e4e90607841d2"
+    },
+    {
+      "id": "cf_math_e_cone_structure_10_v1",
+      "revision": 2,
+      "contentDigest": "244d7508f203c4bcf3526750636229908b49c94c76e0a47359fa54180a0bfaef"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_01_v1",
+      "revision": 2,
+      "contentDigest": "97982e5f6697a82a3e007c40f5f13904ff9fcb0fa94b03115510f19100bf55e3"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_02_v1",
+      "revision": 2,
+      "contentDigest": "b727926a8f905e6a54d614ae6d64777c3eac62d894a70e564d99e6e71ff7e59c"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_04_v1",
+      "revision": 2,
+      "contentDigest": "5efd8719d46bce3f9ee332f5b8b1707dc2383e53627596ede85e0d025615f579"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_05_v1",
+      "revision": 2,
+      "contentDigest": "445a7455b8f54e231a0212b634cadcb441f49bc6baf9e7a3768aed09f9b3594d"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_07_v1",
+      "revision": 3,
+      "contentDigest": "32787ab92fa4ea3768c498cd85ea7c610b31c110d948626520f31dca3aaa8591"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_10_v1",
+      "revision": 2,
+      "contentDigest": "b29c0b11dc98620bf46953886eaad924b84b81827161c09a1f39f49f7e5d3f38"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_e_cone_structure_01_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_cone_structure_02_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_01_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_02_v1",
+      "type": "circle"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_07_v1",
+      "type": "solid"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_e_cone_structure_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "63f86e650dd29fb8ec1d5ce5b1c399cb69c8554e3128eab1bf3a39435b4b27d7"
+    },
+    {
+      "id": "cf_math_e_cone_structure_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "a58a1b79271c149ec9c5b148f9fc2279212e437af0e68f033f6171f2e7f680b4"
+    },
+    {
+      "id": "cf_math_e_cone_structure_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "3c2389957d2023d438b083f08c0e9b1f5f855ce9662c938f16a3e5c8885b8365"
+    },
+    {
+      "id": "cf_math_e_cone_structure_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "84de02090ab16371afbee8e6cce9d924d51e4e7ea7f75146bf9b5d7c0f5bbd21"
+    },
+    {
+      "id": "cf_math_e_cone_structure_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "db9c9f2c51886cc8400a7f465413c10ea930f2112699319633e759a7fb49e61c"
+    },
+    {
+      "id": "cf_math_e_cone_structure_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "00725f21108be7d607adaafcfe1ee101164fde6021bebd9f4948eb1d0d1e8109"
+    },
+    {
+      "id": "cf_math_e_cone_structure_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "2ffd4b937fea886c484fdde10e473c2f31a0790a8c51119e92ab2b59964d6e18"
+    },
+    {
+      "id": "cf_math_e_cone_structure_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "24632a205b456c99c52e3d5cd3663a396ada2ef4be4bd0b7fd02a9db2da14f46"
+    },
+    {
+      "id": "cf_math_e_cone_structure_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "9c4505bde96358aa1e025f0dbe0befc9a41fc5a6139724f5491e4e90607841d2"
+    },
+    {
+      "id": "cf_math_e_cone_structure_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "244d7508f203c4bcf3526750636229908b49c94c76e0a47359fa54180a0bfaef"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "97982e5f6697a82a3e007c40f5f13904ff9fcb0fa94b03115510f19100bf55e3"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "b727926a8f905e6a54d614ae6d64777c3eac62d894a70e564d99e6e71ff7e59c"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "befbb825b77b8ed04b8a303f93a9c0957d640f3343ecb5cbb6b6ebd229e0c232"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "5efd8719d46bce3f9ee332f5b8b1707dc2383e53627596ede85e0d025615f579"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "445a7455b8f54e231a0212b634cadcb441f49bc6baf9e7a3768aed09f9b3594d"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f4662670aaa2f0aaf8c0832dfbc82b93a8dfd57769fd1f7f81e6db1c83de87be"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_07_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "32787ab92fa4ea3768c498cd85ea7c610b31c110d948626520f31dca3aaa8591"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "30fc349149ce1947fed100c5209f626cdbf89d62e0686b618b098f7ebc449bce"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8a3ffaedf9a5c02d46ae5728fccb09ff06b911bb7ec090cd4959eeaa7374e0c3"
+    },
+    {
+      "id": "cf_math_e_sphere_structure_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "b29c0b11dc98620bf46953886eaad924b84b81827161c09a1f39f49f7e5d3f38"
+    }
+  ]
+}

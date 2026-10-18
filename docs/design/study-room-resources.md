@@ -59,4 +59,4 @@ Bundle measurement against the existing CH02 build: approximately +8.0 kB JS / +
 - tests/sound-fx.test.ts, tests/study-room-browser.mjs (new)
 - docs/design/study-room-resources.md (this file)
 
-Story chapters, shared Story save, Firebase rules, API auth and deployment files are unchanged. Work remains local on codex/study-room-experience.
+Story chapters, shared Story save, Firebase rules, API auth and deployment files are unchanged. Work is on codex/study-room-experience (Draft PR #46). See study-room-merge-validation.md for the latest main integration and current validation limitations.

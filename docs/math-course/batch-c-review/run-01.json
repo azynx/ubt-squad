@@ -1,0 +1,166 @@
+{
+  "run": 1,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/linear_inequalities",
+      "name": "Сызықтық теңсіздіктер"
+    },
+    {
+      "skillId": "math@2026/skill/quadratic_inequalities",
+      "name": "Квадрат теңсіздіктер"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_c_quadratic_inequalities_07_v1",
+      "revision": 2,
+      "contentDigest": "d088931a945ed020e72da8c24c18a61c4fcdc9199b19abeecc162f1b5b92b883"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_c_linear_inequalities_01_v1",
+      "type": "number_line"
+    },
+    {
+      "id": "cf_math_c_linear_inequalities_02_v1",
+      "type": "number_line"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_c_linear_inequalities_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "eac22ccaa130d646d943f457e49add2018ca6590c6873273669f163b255c6e82"
+    },
+    {
+      "id": "cf_math_c_linear_inequalities_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "dd73e4e5a2fabcece057c306b54d27ed0082eaecd403de06fc3f295ccdd3c27f"
+    },
+    {
+      "id": "cf_math_c_linear_inequalities_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "586d30cba50c2b3e4997ad4ac1334fa48a6f79e7ddc0294d1eac68c928d7847d"
+    },
+    {
+      "id": "cf_math_c_linear_inequalities_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6e85adeac85e5b7038ef4668a9b6e55c2c4b9497c5e7d229b4f340c010f34a3f"
+    },
+    {
+      "id": "cf_math_c_linear_inequalities_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b74979ecd56b20efffda471b1c017f335f964a723b5151cc40ae9fc0ecb3f761"
+    },
+    {
+      "id": "cf_math_c_linear_inequalities_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "21a1a917aa0698dc6ea60a63e62558cab5de2f08c7a268ecc5df2a217983d849"
+    },
+    {
+      "id": "cf_math_c_linear_inequalities_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e1bae396f14b569b491a30181185ac71d72e6c138e1262a98240448d2c9841a3"
+    },
+    {
+      "id": "cf_math_c_linear_inequalities_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "73077da8a242b43f94c3f05e0d374d48a79eba9ababc5d238c1258783307af86"
+    },
+    {
+      "id": "cf_math_c_linear_inequalities_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "02ed5c3033a1f6e50ddfde5fe46e78b7dbaa5e84de6157445c3c874d24d6435c"
+    },
+    {
+      "id": "cf_math_c_linear_inequalities_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4410030c1429bbbefabc9787cbb69009b3b03fbfb30b052b42d18291f39f6d75"
+    },
+    {
+      "id": "cf_math_c_quadratic_inequalities_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a6f5e3531114962b8b754f1a330709d665bff744dbc70ebba614cef151761186"
+    },
+    {
+      "id": "cf_math_c_quadratic_inequalities_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d68a9296bf4db9a40f2b2f9c12eeb3760772c3edef4d62342521d29aeb99b957"
+    },
+    {
+      "id": "cf_math_c_quadratic_inequalities_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5701a864fa91a7d3a4ac6d5894c202fbad5b3d99afce4138ac2412400684d8d8"
+    },
+    {
+      "id": "cf_math_c_quadratic_inequalities_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a98d0c5ac2cb27a11a00d2645837a1698430fedf4ba9ee9f58a48d33133e06e7"
+    },
+    {
+      "id": "cf_math_c_quadratic_inequalities_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "78ff53a7e5717a2bbecfec06ac7ebf97ab246695bf1dd73f47b3c58bf77d91b7"
+    },
+    {
+      "id": "cf_math_c_quadratic_inequalities_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "449078d9278966652a1a385cc5af69effb6db9a3ed11386481e86958d522c480"
+    },
+    {
+      "id": "cf_math_c_quadratic_inequalities_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "d088931a945ed020e72da8c24c18a61c4fcdc9199b19abeecc162f1b5b92b883"
+    },
+    {
+      "id": "cf_math_c_quadratic_inequalities_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "31a20faac6668102df0aedeb68ab5b7ffea9654070c52c1d366cd41ec733b954"
+    },
+    {
+      "id": "cf_math_c_quadratic_inequalities_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "79c7e542213bbbf17ddd64e7ae8adaf1ee7694b51e1265fe024a0b0eddcc895f"
+    },
+    {
+      "id": "cf_math_c_quadratic_inequalities_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ec6021eee4ca51d755c3ef5b5739ab60a77af171096af074bb7d5bd300ddd291"
+    }
+  ]
+}

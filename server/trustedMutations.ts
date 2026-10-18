@@ -1,6 +1,13 @@
 import type { UserStoryProgress } from '../src/types/story';
+import {buildStudyWeek,validateStudyProfile} from '../src/services/studyPlanEngine';
+import {adaptStudyEvidence,isoTimestamp} from '../src/services/studyEvidenceAdapter';
 import { CHRONICLE_COURSE, CHRONICLE_ID } from '../src/data/story/chronicle/courseDefinition';
+import { ENGLISH_COURSE, ENGLISH_ID } from '../src/data/story/english/courseDefinition';
+import { englishEvidence } from '../src/utils/englishStory';
 import { evaluateChronicle } from '../src/utils/chronicle';
+import { bridgeSolved } from '../src/utils/fallingBridge';
+import { momentumSolved } from '../src/utils/momentum';
+import { energySolved } from '../src/utils/energyCore';
 import type { Express, RequestHandler } from 'express';
 import { createHash } from 'node:crypto';
 import { FieldValue } from 'firebase-admin/firestore';
@@ -107,7 +114,32 @@ async function reward(uid: string, body: any): Promise<any> {
     const user = userSnap.data()!;
     if (paid.exists) return { xpAwarded: 0, stats: user };
     const daily = { history: 0, math: 0, questions: 0, minutes: 0, feynman: 0, ...dailySnap.data() };
-    if (kind === 'daily' && (daily.history < 20 || daily.math < 15 || daily.minutes < 30)) throw new Error('Daily mission is not complete');
+    if (kind === 'daily') {
+      const profileSnap = await tx.get(serverDb.doc(`users/${uid}/studyProfiles/current`));
+      if (profileSnap.exists) {
+        const profile = validateStudyProfile(profileSnap.data(), uid);
+        const events = await tx.get(serverDb.collection('learningEvents').where('userId', '==', uid).limit(2000));
+        const exams = await tx.get(serverDb.collection('examAttempts').where('userId', '==', uid).limit(2000));
+        const sessions = await tx.get(serverDb.collection('studySessions').where('userId', '==', uid).limit(2000));
+        const evidence = adaptStudyEvidence(uid,
+          events.docs.map(d => ({ ...d.data(), id: d.id })),
+          exams.docs.map(d => ({ ...d.data(), id: d.id }))
+        );
+        const subjectSessions = sessions.docs.map(d => ({
+          id: d.id, userId: uid, subjectId: d.data().subjectId,
+          durationMinutes: d.data().durationMinutes,
+          timestamp: isoTimestamp(d.data().timestamp || d.data().createdAt)
+        }));
+        const partial = events.size === 2000 || exams.size === 2000 || sessions.size === 2000;
+        const plan = buildStudyWeek(profile, evidence.events, subjectSessions, new Date(), partial)[0];
+        if (!plan.tasks.length || plan.tasks.some(t =>
+          t.questionsCompleted < t.questionTarget || t.studyMinutesCompleted < t.studyMinutesTarget
+        )) throw new Error('Daily mission is not complete');
+      } else if (daily.history < 20 || daily.math < 15 || daily.minutes < 30) {
+        // Compatibility for existing accounts until they opt into personal planning.
+        throw new Error('Daily mission is not complete');
+      }
+    }
     // Bound self-reported practice rewards; no client-controlled numeric grant.
     if ((kind === 'question' && daily.questions >= 100) || (kind === 'study' && daily.minutes + minutes > 240) || (kind === 'feynman' && daily.feynman >= 10)) throw new Error('Daily reward limit reached');
     const stats: any = { xp: number(user.xp) + xp, weeklyXp: number(user.weeklyXp) + xp };
@@ -191,9 +223,10 @@ async function flowEngagement(uid: string, body: any): Promise<any> {
 }
 
 export async function completeStoryChapter(uid: string, body: any): Promise<any> {
-  if (!['physics_project_zero', CHRONICLE_ID].includes(body.courseId)) throw new Error('Unknown story course');
+  if (!['physics_project_zero', CHRONICLE_ID, ENGLISH_ID].includes(body.courseId)) throw new Error('Unknown story course');
   const history = body.courseId === CHRONICLE_ID;
-  const chapters = history ? CHRONICLE_COURSE.seasons[0].chapters : SEASON_1_MECHANICS.chapters;
+  const season = body.courseId === ENGLISH_ID ? ENGLISH_COURSE.seasons[0] : history ? CHRONICLE_COURSE.seasons[0] : SEASON_1_MECHANICS;
+  const chapters = season.chapters;
   const index = chapters.findIndex(ch => ch.id === body.chapterId && ch.isPlayable);
   if (index < 0) throw new Error('Chapter is not playable');
   const chapter = chapters[index], next = chapters[index + 1];
@@ -219,7 +252,7 @@ export async function completeStoryChapter(uid: string, body: any): Promise<any>
     if (raw?.userId && raw.userId !== uid) throw Object.assign(new Error('Story progress owner mismatch'), { code: 'permission-denied' });
     // First-time progress remains supported; derive defaults from the server catalog.
     const defaultProgress: UserStoryProgress = {
-      userId: uid, courseId: body.courseId, seasonId: history ? CHRONICLE_COURSE.seasons[0].id : SEASON_1_MECHANICS.id,
+      userId: uid, courseId: body.courseId, seasonId: season.id,
       currentChapterId: chapters[0].id, completedChapterIds: [], totalXpEarned: 0, startedAt: now, lastPlayedAt: now, soundEnabled: false,
       chapterStates: Object.fromEntries(chapters.map((ch, i) => [ch.id, { status: i ? 'locked' : 'available' }])),
     };
@@ -230,7 +263,11 @@ export async function completeStoryChapter(uid: string, body: any): Promise<any>
       tx.set(ref, removeUndefined(progress)); return { progress, xpAwarded: 0 };
     }
     if (index > 0 && !progress.completedChapterIds.includes(chapters[index - 1].id)) throw new Error('Previous chapter is incomplete');
+    if (body.courseId === ENGLISH_ID && !englishEvidence(progress.chapterStates[chapter.id]?.sceneStates || {})) throw new Error('English episode evidence is incomplete');
     if (history && chapter.scenes.some(scene => scene.chronicle && !evaluateChronicle(scene.chronicle, progress.chapterStates[chapter.id]?.sceneStates?.[scene.id] || {}))) throw new Error('Chronicle evidence is incomplete');
+    if (chapter.scenes.some(scene => scene.fallingBridge && !bridgeSolved(scene.fallingBridge, progress.chapterStates[chapter.id]?.sceneStates?.[scene.id] || {}))) throw new Error('Bridge evidence is incomplete');
+    if (chapter.scenes.some(scene => scene.momentum && !momentumSolved(scene.momentum, progress.chapterStates[chapter.id]?.sceneStates?.[scene.id] || {}, progress.chapterStates))) throw new Error('Momentum echo evidence is incomplete');
+    if (chapter.scenes.some(scene => scene.energyCore && !energySolved(scene.energyCore, progress.chapterStates[chapter.id]?.sceneStates?.[scene.id] || {}))) throw new Error('Energy ecosystem evidence is incomplete');
     const states: UserStoryProgress['chapterStates'] = { ...progress.chapterStates, [chapter.id]: { ...progress.chapterStates[chapter.id], status: 'completed', score: Math.max(0, Math.min(100, number(body.score))), completedAt: now } };
     if (next && (!states[next.id] || states[next.id].status === 'locked')) states[next.id] = { ...states[next.id], status: 'available' };
     const updated = { ...progress, currentChapterId: next?.id || chapter.id, completedChapterIds: [...progress.completedChapterIds, chapter.id], chapterStates: states, totalXpEarned: number(progress.totalXpEarned) + chapter.xpReward, lastPlayedAt: now };

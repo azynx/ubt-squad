@@ -11,19 +11,22 @@ import {
   ShieldCheck,
   RefreshCw
 } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import { useApp, normalizeEmail } from '../context/AppContext';
+import { getFriendlyAuthErrorMessage, AuthStage, AuthStageError } from '../lib/firebase';
 
-export const AuthModal: React.FC = () => {
+export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialMode='login'}) => {
   const {
     currentGroup,
     loginWithEmail,
     registerWithEmail,
     loginWithGoogle,
     resetPassword,
+    retryProfileSetup,
+    profileSetupError,
     isAuthenticated
   } = useApp();
 
-  const [mode, setMode] = useState<'login' | 'register' | 'forgot'>('login');
+  const [mode, setMode] = useState<'login' | 'register' | 'forgot'>(initialMode);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
@@ -33,6 +36,11 @@ export const AuthModal: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
+  const [stageError, setStageError] = useState<{
+    stage: AuthStage;
+    isAuthAccountCreated: boolean;
+    message: string;
+  } | null>(null);
 
   const avatars = ['🐺', '🦅', '🦁', '🐆', '🐎', '⚡', '🚀', '🎯', '👑', '🎓'];
 
@@ -50,7 +58,9 @@ export const AuthModal: React.FC = () => {
     }
   }, []);
 
-  if (isAuthenticated) {
+  const hasPendingProfileError = !!(stageError?.isAuthAccountCreated || profileSetupError);
+
+  if (isAuthenticated && !hasPendingProfileError) {
     return null;
   }
 
@@ -58,45 +68,69 @@ export const AuthModal: React.FC = () => {
     e.preventDefault();
     setErrorMessage('');
     setSuccessMessage('');
+    setStageError(null);
     setLoading(true);
+
+    const cleanEmail = normalizeEmail(email);
 
     try {
       if (mode === 'login') {
-        if (!email.trim() || !password.trim()) {
-          throw new Error('Email мен құпиясөзді толық енгізіңіз');
+        // Never trim or mutate password
+        if (!cleanEmail || !password) {
+          throw new AuthStageError('firebase', 'Email мен құпиясөзді толық енгізіңіз', {
+            code: 'auth/invalid-credential',
+            isAuthAccountCreated: false
+          });
         }
-        await loginWithEmail(email, password);
+        await loginWithEmail(cleanEmail, password);
       } else if (mode === 'register') {
         if (!displayName.trim()) {
           throw new Error('Есіміңізді жазыңыз');
         }
-        if (!email.trim() || !password.trim()) {
-          throw new Error('Email мен құпиясөзді толық енгізіңіз');
+        // Never trim or mutate password
+        if (!cleanEmail || !password) {
+          throw new AuthStageError('firebase', 'Email мен құпиясөзді толық енгізіңіз', {
+            code: 'auth/invalid-credential',
+            isAuthAccountCreated: false
+          });
         }
         if (password.length < 6) {
-          throw new Error('Құпиясөз кемінде 6 таңбадан тұруы керек');
+          throw new AuthStageError('firebase', 'Құпиясөз кемінде 6 таңбадан тұруы керек', {
+            code: 'auth/weak-password',
+            isAuthAccountCreated: false
+          });
         }
-        await registerWithEmail(email, password, displayName, selectedAvatar, inviteCode.trim());
+        await registerWithEmail(cleanEmail, password, displayName.trim(), selectedAvatar, inviteCode.trim());
       } else if (mode === 'forgot') {
-        if (!email.trim()) {
-          throw new Error('Email поштаңызды жазыңыз');
+        if (!cleanEmail) {
+          throw new AuthStageError('firebase', 'Email поштаңызды жазыңыз', {
+            code: 'auth/invalid-email',
+            isAuthAccountCreated: false
+          });
         }
-        await resetPassword(email);
+        await resetPassword(cleanEmail);
         setSuccessMessage('Құпиясөзді қалпына келтіру сілтемесі email-ге жіберілді!');
       }
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : String(err);
-      if (msg.includes('user-not-found') || msg.includes('wrong-password') || msg.includes('invalid-credential')) {
-        setErrorMessage('Email немесе құпиясөз қате. Қайта тексеріп көріңіз.');
-      } else if (msg.includes('email-already-in-use')) {
-        setErrorMessage('Бұл email бұрыннан тіркелген. Кіру бөлімін пайдаланыңыз.');
-      } else if (msg.includes('weak-password')) {
-        setErrorMessage('Құпиясөз тым қарапайым (кем дегенде 6 таңба қажет).');
-      } else if (msg.includes('invalid-email')) {
-        setErrorMessage('Email форматы қате.');
-      } else {
-        setErrorMessage(msg);
-      }
+      const friendly = getFriendlyAuthErrorMessage(err);
+      setStageError(friendly);
+      setErrorMessage(friendly.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleRetryProfileSetup = async () => {
+    setLoading(true);
+    setErrorMessage('');
+    try {
+      await retryProfileSetup();
+      setStageError(null);
+      setSuccessMessage('Профиль сәтті бапталды! Штабқа қош келдіңіз.');
+    } catch (err: unknown) {
+      const friendly = getFriendlyAuthErrorMessage(err);
+      setStageError(friendly);
+      setErrorMessage(friendly.message);
     } finally {
       setLoading(false);
     }
@@ -104,12 +138,14 @@ export const AuthModal: React.FC = () => {
 
   const handleGoogleSignIn = async () => {
     setErrorMessage('');
+    setStageError(null);
     setLoading(true);
     try {
       await loginWithGoogle();
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : String(err);
-      setErrorMessage(msg.includes('popup-closed-by-user') ? 'Кіру терезесі жабылды' : msg);
+      const friendly = getFriendlyAuthErrorMessage(err);
+      setStageError(friendly);
+      setErrorMessage(friendly.message.includes('popup-closed-by-user') ? 'Кіру терезесі жабылды' : friendly.message);
     } finally {
       setLoading(false);
     }
@@ -147,6 +183,7 @@ export const AuthModal: React.FC = () => {
               setMode('login');
               setErrorMessage('');
               setSuccessMessage('');
+              setStageError(null);
             }}
             className={`py-2 text-xs font-bold rounded-xl transition-all ${
               mode === 'login' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-white'
@@ -160,6 +197,7 @@ export const AuthModal: React.FC = () => {
               setMode('register');
               setErrorMessage('');
               setSuccessMessage('');
+              setStageError(null);
             }}
             className={`py-2 text-xs font-bold rounded-xl transition-all ${
               mode === 'register' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-white'
@@ -169,8 +207,39 @@ export const AuthModal: React.FC = () => {
           </button>
         </div>
 
+        {/* Distinct Status: AUTH ACCOUNT CREATED vs PROFILE SETUP FAILED */}
+        {hasPendingProfileError && (
+          <div className="p-4 bg-amber-500/10 border border-amber-500/40 rounded-2xl space-y-3">
+            <div className="flex items-center gap-2 text-amber-300 font-bold text-xs uppercase tracking-wide">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <span>AUTH ACCOUNT CREATED</span>
+            </div>
+            <p className="text-xs text-amber-200/90 leading-relaxed">
+              {stageError?.message || profileSetupError || 'Аккаунт Firebase жүйесінде ашылды, бірақ оқушы профилін сақтау кезінде кідіріс болды [auth:profile].'}
+            </p>
+            <button
+              type="button"
+              onClick={handleRetryProfileSetup}
+              disabled={loading}
+              className="w-full py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-md active:scale-95 disabled:opacity-50"
+            >
+              {loading ? (
+                <>
+                  <RefreshCw className="w-4 h-4 animate-spin" />
+                  Бапталуда...
+                </>
+              ) : (
+                <>
+                  <RefreshCw className="w-4 h-4" />
+                  Профильді қайта баптау (Retry)
+                </>
+              )}
+            </button>
+          </div>
+        )}
+
         {/* Error / Success alert */}
-        {errorMessage && (
+        {errorMessage && !hasPendingProfileError && (
           <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl flex items-start gap-2.5 text-xs text-rose-400">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{errorMessage}</span>
@@ -198,6 +267,9 @@ export const AuthModal: React.FC = () => {
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
                     placeholder="Мысалы: Батырхан, Айсұлу"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    autoComplete="name"
                     className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
                   />
                 </div>
@@ -234,6 +306,10 @@ export const AuthModal: React.FC = () => {
                     value={inviteCode}
                     onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
                     placeholder="KOKTUMA-26"
+                    autoCapitalize="characters"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    autoComplete="off"
                     className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 font-mono text-xs font-bold text-amber-400 uppercase placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
                   />
                 </div>
@@ -256,6 +332,10 @@ export const AuthModal: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="ubt-squad@example.kz"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                autoComplete="email"
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
               />
             </div>
@@ -273,6 +353,7 @@ export const AuthModal: React.FC = () => {
                     onClick={() => {
                       setMode('forgot');
                       setErrorMessage('');
+                      setStageError(null);
                     }}
                     className="text-[11px] text-amber-400 hover:underline"
                   >
@@ -288,6 +369,10 @@ export const AuthModal: React.FC = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
                 />
               </div>
@@ -365,6 +450,7 @@ export const AuthModal: React.FC = () => {
                 setMode('login');
                 setErrorMessage('');
                 setSuccessMessage('');
+                setStageError(null);
               }}
               className="text-xs text-slate-400 hover:text-white"
             >

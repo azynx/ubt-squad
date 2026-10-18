@@ -1,0 +1,654 @@
+{
+  "id": "russian_lang@2026",
+  "subjectId": "russian_lang",
+  "program": "full_unt",
+  "specVersion": "2026",
+  "effectiveFrom": "2026",
+  "effectiveDatePrecision": "year",
+  "status": "active",
+  "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+  "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+  "sourceLanguage": "ru",
+  "variant": "native_language",
+  "checkedOn": "2026-10-08",
+  "sections": [
+    {
+      "kind": "official_section",
+      "id": "russian_lang@2026/section/01",
+      "officialCode": "01",
+      "officialName": "Фонетика и орфография",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+        "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/01",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/01",
+          "officialCode": "01",
+          "officialName": "Гласные и согласные в корне слова, НЕ с именами существительными, прилагательными, отрицательными местоимениями, глаголами, а также окончания в разных частях речи",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/02",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/01",
+          "officialCode": "02",
+          "officialName": "Разделительные Ъ и Ь знаки, сложные имена существительные, прилага- тельные, имена числительные, неопределенные местоимения, а также при- ставки и суффиксы в разных частях речи",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/03",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/01",
+          "officialCode": "03",
+          "officialName": "Гласные после шипящих и Ц, НЕ с разными частями речи, окончания гла- голов, суффиксы в разных частях речи",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/04",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/01",
+          "officialCode": "04",
+          "officialName": "Омонимичные самостоятельные и служебные части речи",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "russian_lang@2026/section/02",
+      "officialCode": "02",
+      "officialName": "Лексика",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+        "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/05",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/02",
+          "officialCode": "05",
+          "officialName": "Слова с прямым и переносным значением, синонимы, антонимы, омонимы и многозначные слова, заимствованные слова, эмоционально-окрашенные слова; гиперболы, эпитеты, сравнения",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/06",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/02",
+          "officialCode": "06",
+          "officialName": "Фразеологические обороты; метафоры, олицетворения, риторические фи- гуры, антитеза, перифраз",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/07",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/02",
+          "officialCode": "07",
+          "officialName": "Паронимы, термины; аллегория, инверсия, анафора",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/08",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/02",
+          "officialCode": "08",
+          "officialName": "Профессиональные слова, термины, неологизмы, инверсия, градация",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/09",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/02",
+          "officialCode": "09",
+          "officialName": "Повторы и штампы",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/10",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/02",
+          "officialCode": "10",
+          "officialName": "Стилистически окрашенные слова, аббревиатура, парцелляция",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "russian_lang@2026/section/03",
+      "officialCode": "03",
+      "officialName": "Стилистика",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+        "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/11",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/03",
+          "officialCode": "11",
+          "officialName": "Лексика официально-делового стиля, публицистического и научного сти- лей, стилистические фигуры в соответствии с целью и ситуацией общения",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/12",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/03",
+          "officialCode": "12",
+          "officialName": "Различные изобразительно-выразительные средства языка, стилистиче- ские фигуры в соответствии с целью и ситуацией общения",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "russian_lang@2026/section/04",
+      "officialCode": "04",
+      "officialName": "Морфология",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+        "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/13",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/04",
+          "officialCode": "13",
+          "officialName": "Именные части речи, согласованные в роде, числе и падеже",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/14",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/04",
+          "officialCode": "14",
+          "officialName": "Падежные формы имен числительных, имен прилагательных, местоиме- ний",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/15",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/04",
+          "officialCode": "15",
+          "officialName": "Глагол и его формы, служебные части речи",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/16",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/04",
+          "officialCode": "16",
+          "officialName": "Морфологические средства связи (союзы и союзные слова) в сложных предложениях",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "russian_lang@2026/section/05",
+      "officialCode": "05",
+      "officialName": "Синтаксис простого предложения",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+        "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/17",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/05",
+          "officialCode": "17",
+          "officialName": "Знаки препинания при прямой речи и обращении, тире в простом предло- жении, однородными членами, а также с обобщающим словом при одно- родных членах предложения",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/18",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/05",
+          "officialCode": "18",
+          "officialName": "Знаки препинания в предложениях с вводными конструкциями, при пря- мой и косвенной речи",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/19",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/05",
+          "officialCode": "19",
+          "officialName": "Знаки препинания в простых, осложненных обособленным определением и обстоятельством в предложениях",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/20",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/05",
+          "officialCode": "20",
+          "officialName": "Знаки препинания при уточняющих, а также членах предложения, цитиро- вании в неполных предложениях",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/21",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/05",
+          "officialCode": "21",
+          "officialName": "Знаки препинания в простых, простых осложненных предложениях",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/22",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/05",
+          "officialCode": "22",
+          "officialName": "Знаки препинания в простых, простых осложненных и сложных предло- жениях с разными видами связи",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "russian_lang@2026/section/06",
+      "officialCode": "06",
+      "officialName": "Синтаксис сложного предложения",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+        "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/23",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/06",
+          "officialCode": "23",
+          "officialName": "Морфологические средства связи (союзы и союзные слова) в сложных предложениях",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/24",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/06",
+          "officialCode": "24",
+          "officialName": "Знаки препинания в сложных предложениях",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/25",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/06",
+          "officialCode": "25",
+          "officialName": "Знаки препинания в сложных предложениях с разными видами связи",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "russian_lang@2026/section/07",
+      "officialCode": "07",
+      "officialName": "Работа с текстом",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+        "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/26",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/07",
+          "officialCode": "26",
+          "officialName": "Открытая и скрытая (подтекст), основная и детальная информация сплошных и несплошных текстов, соотнесение заключённой в тексте ин- формации с информацией других источников/ личным опытом",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/27",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/07",
+          "officialCode": "27",
+          "officialName": "Особенности структуры текста, раскрывающие основную мысль. Интер- претация содержания предложения, абзаца, соотнесение его с темой, ос- новной идеей, авторской позицией. Роль примечаний, иллюстраций, под- заголовков в передаче основной мысли текста. Специальная лексика, аб- бревиация, перифраз, аллюзия, эвфемизмы и другие средства выразитель- ности в тексте. Изобразительно-выразительные средства, стилистические фигуры и другие приемы в тексте",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/28",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/07",
+          "officialCode": "28",
+          "officialName": "Особенности и роль структуры текста в передаче основной мысли.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/29",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/07",
+          "officialCode": "29",
+          "officialName": "Типы, признаки и языковые особенности текстов разных жанров научно- популярного подстиля (статья, очерк, эссе), публицистического стиля (пу- тевой очерк, заметка, пресс-релиз, репортаж, публичное выступление). Стилистические особенности текстов научного (аннотация, научная ста- тья) и публицистического стилей (композиционные, языковые и жанро- вые)",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "russian_lang@2026/topic/30",
+          "subjectId": "russian_lang",
+          "specId": "russian_lang@2026",
+          "sectionId": "russian_lang@2026/section/07",
+          "officialCode": "30",
+          "officialName": "Извлечение и синтезирование информации из различных источников, определение ее актуальности, противоречивости, достоверности, целевой аудитории. Стилистические особенности текстов (композиционные, язы- ковые и жанровые) на основании темы, основной мысли, проблемы, цели, целевой аудитории, позиции автора",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+            "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    }
+  ],
+  "questionCount": 40,
+  "questionFormats": [
+    {
+      "format": "single_choice",
+      "count": 25,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+        "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "context_single_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+        "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "matching",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+        "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "multiple_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+        "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    }
+  ],
+  "difficultyDistribution": {
+    "easy": 50,
+    "medium": 30,
+    "hard": 20,
+    "unit": "percent",
+    "provenance": {
+      "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+      "sourceSha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+      "page": 2,
+      "checkedOn": "2026-10-08"
+    }
+  },
+  "notes": [
+    "Official wording transcribed from the pinned NTC PDF; whitespace and legacy font glyphs normalized.",
+    "Internal skills, prerequisites and learning estimates are SQUAD pedagogy, not NTC claims.",
+    "Native-language specification variant. Non-native-language specification is a distinct source and has not been imported into this version."
+  ]
+}

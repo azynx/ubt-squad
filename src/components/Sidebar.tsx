@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   Home,
+  CalendarDays,
   BookOpen,
   Calculator,
   Swords,
@@ -75,6 +76,7 @@ export const Sidebar: React.FC = () => {
   // Desktop navigation items (all 20 modules preserved)
   const navItems = [
     { id: 'dashboard', label: 'Басты бет', icon: Home },
+    { id: 'squad_planner', label: 'SQUAD PLANNER', icon: CalendarDays },
     { id: 'courses', label: '🎓 Барлық курстар', icon: GraduationCap, hot: true, badge: 'КУРСТАР' },
     { id: 'flow', label: '⚡ SQUAD FLOW', icon: Zap, hot: true, badge: 'ЖАҢА' },
     { id: 'mock_unt', label: '📝 Пробный ҰБТ', icon: GraduationCap, hot: true, badge: 'ЖАҢА' },
@@ -113,7 +115,7 @@ export const Sidebar: React.FC = () => {
   return (
     <>
       {/* Desktop Left Sidebar (Preserved & Full-Featured) */}
-      <aside className="hidden lg:flex flex-col w-64 bg-slate-900/60 border-r border-slate-800/80 p-4 shrink-0 min-h-[calc(100vh-4rem)]">
+      <aside className="squad-app-sidebar hidden lg:flex flex-col w-64 bg-slate-900/60 border-r border-slate-800/80 p-4 shrink-0 min-h-[calc(100vh-4rem)]">
         <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 px-3 mb-2">
           Штаб бөлімдері
         </div>
@@ -191,7 +193,7 @@ export const Sidebar: React.FC = () => {
 
       {/* NEW MOBILE BOTTOM NAVIGATION: Exactly 5 items:
           [ Басты бет ] [ FLOW ] [ + ] [ Курстар ] [ Мәзір ] */}
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800/90 px-2 sm:px-4 py-1.5 flex items-center justify-around shadow-2xl safe-area-bottom">
+      <nav className="squad-app-chrome lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800/90 px-2 sm:px-4 py-1.5 flex items-center justify-around shadow-2xl safe-area-bottom">
         {/* 1. Басты бет */}
         <button
           id="mobile-nav-dashboard"
@@ -535,6 +537,7 @@ export const Sidebar: React.FC = () => {
                 </div>
               </div>
 
+              <button onClick={()=>handleMobileNavClick('squad_planner')} className="w-full flex items-center gap-3 p-3 rounded-xl border border-slate-700 text-sm text-slate-200"><CalendarDays className="w-5 h-5 text-amber-300"/>SQUAD PLANNER</button>
               {/* SECTION: ТЕСТ ЖӘНЕ ДАЙЫНДЫҚ */}
               <div className="space-y-1.5">
                 <div className="flex items-center gap-1.5 px-1 text-[11px] font-black uppercase tracking-wider text-slate-400">

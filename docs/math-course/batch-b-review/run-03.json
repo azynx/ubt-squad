@@ -1,0 +1,151 @@
+{
+  "run": 3,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/vieta",
+      "name": "Виет теоремасы"
+    },
+    {
+      "skillId": "math@2026/skill/quadratic_factorization",
+      "name": "Түбірлер арқылы квадрат үшмүшені жіктеу"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_b_vieta_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7d29b5556ebeabe574f6156720221a180981c718e9c7de2c31581e49299359d4"
+    },
+    {
+      "id": "cf_math_b_vieta_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "89a074ecfe975999aa5a32ed4d655d6bd0a6fff1f974cf9912f91afd06aa81c2"
+    },
+    {
+      "id": "cf_math_b_vieta_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a8bf8cf371aca98a585e6bf50cd3b496132654b7fefd03562ca1055b884a70a8"
+    },
+    {
+      "id": "cf_math_b_vieta_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a174878dc84e03f60ebcf58b226915b43753ca2e0c5875cf7011844e15565c34"
+    },
+    {
+      "id": "cf_math_b_vieta_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a1c954cc036071eb719633aaca435f0d08cf0fb73dcfaf0966261d176c0e1b1a"
+    },
+    {
+      "id": "cf_math_b_vieta_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0f0d8e5390a8e5344f6009ec5ef08e33cf8047df13edf7817c4f140107aafd65"
+    },
+    {
+      "id": "cf_math_b_vieta_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6b1455b2c14ea9029e992608d082a101dfb7fceb3339877240ac240687060fc6"
+    },
+    {
+      "id": "cf_math_b_vieta_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "69973c5b2d510a2a4dcedce82d15f8cb0fb4553e23409ed9c957cf0359ed63e7"
+    },
+    {
+      "id": "cf_math_b_vieta_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5f5f84f03fee2c4a7173622c9afa10528f53b50e10145c2d6f2e5e4e79c5cc0e"
+    },
+    {
+      "id": "cf_math_b_vieta_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "fbc2a49d22005651da725293fefb08b013b8e8264a08872ee822f6c5b204b403"
+    },
+    {
+      "id": "cf_math_b_quadratic_factorization_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cef769cc99b0a8001a20d709576adc41e992e121416f06cec9e247c4af91a7b9"
+    },
+    {
+      "id": "cf_math_b_quadratic_factorization_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c409428f90e06792c1d51e69aac57358047c2da51b5459397c301729591bdfa0"
+    },
+    {
+      "id": "cf_math_b_quadratic_factorization_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "950398eddf8f4ba7c94dcb58b360a9a899d5b674821b1407f1550f642ac2ed9b"
+    },
+    {
+      "id": "cf_math_b_quadratic_factorization_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "01a49b034d619931b56f1b5e76017c615099d7cf1450a1d58d2c6e29a656751a"
+    },
+    {
+      "id": "cf_math_b_quadratic_factorization_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1ad33b3bd247faf937f2de72b07dff8c8ff87514885d55ad86c98f8f7bed4c8b"
+    },
+    {
+      "id": "cf_math_b_quadratic_factorization_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d345ad8b455dbab4eaeb99914f4662db63f5ac87e4ea9121243cfb138e5d1747"
+    },
+    {
+      "id": "cf_math_b_quadratic_factorization_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5d7f87cf8fbc873e71ec6e2c183923245cc16af22ce344303c21b3c682dccdd5"
+    },
+    {
+      "id": "cf_math_b_quadratic_factorization_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4e2fcde2f6f1739fe349f6b129fabb0e959a5cee8b086f9a26f4465a294ac015"
+    },
+    {
+      "id": "cf_math_b_quadratic_factorization_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5fe8674335cb5f635454f882eb364e7519dd0ea62470ca938560a329947084c2"
+    },
+    {
+      "id": "cf_math_b_quadratic_factorization_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d2dfa80ef5596be1871053d42dc832587c04047a9127223b5b9ef00e143b6356"
+    }
+  ]
+}

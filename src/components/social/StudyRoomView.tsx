@@ -3,9 +3,9 @@ import {
   Mic,
   MicOff,
   Video,
+  Monitor,
   VideoOff,
   PhoneOff,
-  Monitor,
   Share2,
   Copy,
   Check,
@@ -20,17 +20,18 @@ import {
   Zap,
   CheckCircle2,
   ArrowLeft,
-  Volume2,
-  VolumeX,
-  Radio,
   Loader2,
   Hand,
   GraduationCap,
   Swords,
   Lock,
   Heart,
-  KeyRound,
-  ShieldAlert
+  MessageSquare,
+  X,
+  Radio,
+  Settings,
+  ShieldCheck,
+  ChevronUp
 } from 'lucide-react';
 import {
   doc,
@@ -40,8 +41,7 @@ import {
   deleteDoc,
   addDoc,
   setDoc,
-  serverTimestamp,
-  getDoc,
+  getDocs,
   query,
   orderBy,
   limit
@@ -49,14 +49,16 @@ import {
 import confetti from 'canvas-confetti';
 import { db, isFirestoreQuotaExceeded, isQuotaExceededError, setFirestoreQuotaExceeded } from '../../lib/firebase';
 import { useApp } from '../../context/AppContext';
-import { StudyRoom, StudyRoomMessage, StudySessionSummary } from '../../types';
-import { WebRTCCallSession, RemoteParticipantStream } from '../../utils/webrtcSignaling';
-import { StudyRoomQuizEngine } from './StudyRoomQuizEngine';
-import { StudyRoomActivities } from './StudyRoomActivities';
-import { StudyRoomGameSuite } from './StudyRoomGameSuite';
+import { StudyRoom, StudyRoomMessage, StudySessionSummary, StudyRoomPresence } from '../../types';
+import { WebRTCCallSession, RemoteParticipantStream, getCachedIceMode } from '../../utils/webrtcSignaling';
 import { safePlaySound, unlockSound } from '../../utils/soundFx';
-import { SoundSettingsControl, RoomParticipant, RoomPrejoin } from './StudyRoomChrome';
+import { RoomPrejoin, RoomParticipant, SoundSettingsControl, RoomJoinOptions } from './StudyRoomChrome';
+import { StudyRoomGameSuite } from './StudyRoomGameSuite';
 import './studyRoom.css';
+
+// Integrated Call & Game Components
+import { GameStage } from './studyRoom/GameStage';
+import { StudyRoomActivities } from './StudyRoomActivities';
 
 interface StudyRoomViewProps {
   roomId: string;
@@ -111,19 +113,21 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
   const [isJoiningSquad, setIsJoiningSquad] = useState<boolean>(false);
   const [joinSquadError, setJoinSquadError] = useState<string>('');
 
-  // Local WebRTC Media State
   const [sidebar, setSidebar] = useState<'chat' | 'people' | 'activities' | null>(null);
   const [stage, setStage] = useState<'call' | 'activity'>('call');
   const [joining, setJoining] = useState(false);
   const [callError, setCallError] = useState('');
   const [pinned, setPinned] = useState<string | null>(null);
   const [sharedStream, setSharedStream] = useState<MediaStream | null>(null);
+  // Local WebRTC Media & Call Join State
   const [isCallJoined, setIsCallJoined] = useState<boolean>(false);
   const [isMicOn, setIsMicOn] = useState<boolean>(true);
   const [isVideoOn, setIsVideoOn] = useState<boolean>(true);
   const [isScreenSharing, setIsScreenSharing] = useState<boolean>(false);
   const [localStream, setLocalStream] = useState<MediaStream | null>(null);
   const [remoteStreams, setRemoteStreams] = useState<Map<string, RemoteParticipantStream>>(new Map());
+  const setSpotlightUid = setPinned;
+  const [connectionStatusText, setConnectionStatusText] = useState<string>('Дайын');
   const webrtcSessionRef = useRef<WebRTCCallSession | null>(null);
 
   // Invite & Share banner states
@@ -133,6 +137,10 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
 
   // Synchronized Timer State
   const [timerSecondsLeft, setTimerSecondsLeft] = useState<number>(25 * 60);
+
+  // Sidebar & Bottom Sheet State (CHAT, PEOPLE, ACTIVITY)
+  const isSidebarOpen = sidebar === 'chat';
+  const [unreadChatCount, setUnreadChatCount] = useState<number>(0);
 
   // Real-time Chat & Reactions inside Room
   const [messages, setMessages] = useState<StudyRoomMessage[]>([]);
@@ -168,6 +176,8 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
   }, [room?.activeMode]);
   useEffect(() => { callMounted.current = true; return () => { callMounted.current = false; webrtcSessionRef.current?.destroy(); }; }, []);
 
+  const joinInFlight = useRef(false);
+  const [mediaBusy, setMediaBusy] = useState(false);
   const isCreator = room?.creatorUid === currentUser.id || room?.hostId === currentUser.id;
   const isGroupRoom = room?.roomType !== 'solo_dating';
   const isMemberOfGroup =
@@ -177,6 +187,16 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     currentGroup?.id === room.groupId ||
     myGroups?.some((g) => g.id === room.groupId);
 
+  // Filter online participants with unified 60-second stale detection
+  const allPresence = Object.values(room?.presence || {});
+  const onlineParticipants: StudyRoomPresence[] = allPresence.filter((p: any) => {
+    if (p.isOnline === false) return false;
+    if (!p.lastSeen) return true;
+    const diffMs = Date.now() - new Date(p.lastSeen).getTime();
+    return diffMs < 60000; // Consistent 60-second window
+  });
+
+  // Group join handler
   const handleJoinSquadInRoom = async () => {
     const clean = joinSquadCode.trim().toUpperCase();
     if (!clean) return;
@@ -197,14 +217,6 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     }
   };
 
-  const allPresence = Object.values(room?.presence || {});
-  const onlineParticipants = allPresence.filter((p: any) => {
-    if (p.isOnline === false) return false;
-    if (!p.lastSeen) return true;
-    const diffMs = Date.now() - new Date(p.lastSeen).getTime();
-    return diffMs < 35000;
-  });
-
   // 1. Subscribe to Room document in Firestore
   useEffect(() => {
     if (!roomId) return;
@@ -214,9 +226,8 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
       roomRef,
       (docSnap) => {
         if (docSnap.exists()) {
-          const data = { id: docSnap.id, ...(docSnap.data() as Omit<StudyRoom, 'id'>) };
+          const data = { ...docSnap.data(), id: docSnap.id } as StudyRoom;
           if (data.status === 'closed' || (data as any).status === 'deleted') {
-            // Room was closed/ended without saving
             if (localStream) {
               localStream.getTracks().forEach((t) => t.stop());
             }
@@ -229,7 +240,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
           setRoom(data);
           setLoading(false);
         } else {
-          // Document was removed/deleted: exit room cleanly without error
+          // Document was removed/deleted: clean exit
           if (localStream) {
             localStream.getTracks().forEach((t) => t.stop());
           }
@@ -249,9 +260,9 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     return () => unsubscribe();
   }, [roomId, onLeave, localStream]);
 
-  // 2. Presence tracking: join room, heartbeat & disconnect handling (Only for group members)
+  // 2. Presence Tracking & Heartbeat (Consistent 15-second heartbeat)
   useEffect(() => {
-    if (!roomId || !currentUser || !isMemberOfGroup) return;
+    if (!roomId || !currentUser || !isMemberOfGroup || !isCallJoined) return;
     const nowIso = new Date().toISOString();
 
     const joinPresence = async () => {
@@ -286,7 +297,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
 
     joinPresence();
 
-    // Heartbeat throttled to 90 seconds and guarded by quota state
+    // Heartbeat sent every 15 seconds (matching 60s stale threshold)
     const heartbeatTimer = setInterval(() => {
       if (isFirestoreQuotaExceeded()) return;
       updateDoc(doc(db, 'studyRooms', roomId), {
@@ -295,18 +306,14 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
       }).catch((e) => {
         if (isQuotaExceededError(e)) setFirestoreQuotaExceeded(true);
       });
-    }, 90000);
+    }, 15000);
 
-    // Disconnect cleanup on tab close / reload
     const handleBeforeUnload = () => {
       if (isFirestoreQuotaExceeded()) return;
-      // Mark user as offline
       updateDoc(doc(db, 'studyRooms', roomId), {
         [`presence.${currentUser.id}.isOnline`]: false,
         [`presence.${currentUser.id}.lastSeen`]: new Date().toISOString()
-      }).catch((e) => {
-        if (isQuotaExceededError(e)) setFirestoreQuotaExceeded(true);
-      });
+      }).catch(() => {});
     };
 
     window.addEventListener('beforeunload', handleBeforeUnload);
@@ -316,19 +323,26 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
       clearInterval(heartbeatTimer);
       window.removeEventListener('beforeunload', handleBeforeUnload);
       window.removeEventListener('pagehide', handleBeforeUnload);
-      // Mark offline on unmount
       if (!isFirestoreQuotaExceeded()) {
         updateDoc(doc(db, 'studyRooms', roomId), {
           [`presence.${currentUser.id}.isOnline`]: false,
           [`presence.${currentUser.id}.lastSeen`]: new Date().toISOString()
-        }).catch((e) => {
-          if (isQuotaExceededError(e)) setFirestoreQuotaExceeded(true);
-        });
+        }).catch(() => {});
       }
     };
-  }, [roomId, currentUser.id, isCreator]);
+  }, [roomId, currentUser.id, isCreator, isMemberOfGroup, isCallJoined, isMicOn, isVideoOn, isHandRaised]);
 
-  // Host Disconnect Failover: transfer host automatically to connected participant without freezing game
+  // 3. Dynamic Peer Discovery: Sync peers whenever online participants change
+  useEffect(() => {
+    if (!isCallJoined || !webrtcSessionRef.current) return;
+    const onlineUids = onlineParticipants.map((p) => p.uid);
+    void webrtcSessionRef.current.syncPeers(onlineUids).catch(error => {
+      console.warn('Peer synchronization failed:', error);
+      setCallError('Қатысушылармен байланысу мүмкін болмады. Қайта қосылып көріңіз.');
+    });
+  }, [onlineParticipants.map((p) => p.uid).join(','), isCallJoined]);
+
+  // 4. Host Disconnect Failover: Triggered only when host is offline > 60s
   useEffect(() => {
     if (!room || !onlineParticipants || onlineParticipants.length === 0) return;
 
@@ -337,9 +351,9 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     const isHostActive =
       hostPresence &&
       hostPresence.isOnline !== false &&
-      Date.now() - new Date(hostPresence.lastSeen || 0).getTime() < 25000;
+      Date.now() - new Date(hostPresence.lastSeen || 0).getTime() < 60000;
 
-    // If host has disconnected, pick candidate
+    // If host has disconnected, pick deterministic candidate
     if (!isHostActive) {
       const candidates = onlineParticipants
         .filter((p) => p.uid !== hostUid && p.isOnline !== false)
@@ -357,7 +371,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
           senderId: 'system',
           senderName: 'Жүйе',
           senderAvatar: '👑',
-          text: `👑 Хост байланыстан шықты. Бөлме басқаруы жаңа хостқа (${currentUser.name}) берілді! Ойын мен эфир тоқтаусыз жалғасуда.`,
+          text: `👑 Хост байланыстан шықты. Бөлме басқаруы жаңа хостқа (${currentUser.name}) берілді!`,
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           type: 'system'
         }).catch(() => {});
@@ -365,7 +379,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     }
   }, [room?.hostId, room?.creatorUid, room?.presence, onlineParticipants, currentUser.id, currentUser.name, roomId]);
 
-  // 3. Synchronized Live Timer (Section 8)
+  // 5. Synchronized Live Timer
   useEffect(() => {
     if (!room?.activeTimer) return;
     const { isRunning, durationMinutes, startedAt, endsAt } = room.activeTimer;
@@ -377,7 +391,9 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
 
     const interval = setInterval(() => {
       const nowMs = Date.now();
-      const endMs = endsAt ? new Date(endsAt).getTime() : new Date(startedAt).getTime() + (durationMinutes || 25) * 60 * 1000;
+      const endMs = endsAt
+        ? new Date(endsAt).getTime()
+        : new Date(startedAt).getTime() + (durationMinutes || 25) * 60 * 1000;
       const diffSeconds = Math.max(0, Math.floor((endMs - nowMs) / 1000));
 
       setTimerSecondsLeft(diffSeconds);
@@ -393,7 +409,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     return () => clearInterval(interval);
   }, [room?.activeTimer]);
 
-  // 4. Subscribe to Real-time Room Messages
+  // 6. Subscribe to Real-time Room Messages
   useEffect(() => {
     if (!roomId) return;
     const messagesCol = collection(db, 'studyRooms', roomId, 'messages');
@@ -405,61 +421,85 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
         list.push({ id: d.id, ...(d.data() as Omit<StudyRoomMessage, 'id'>) });
       });
       setMessages(list);
+
+      // Increment unread count if sidebar is closed
+      if (!isSidebarOpen) {
+        setUnreadChatCount((prev) => prev + 1);
+      }
+
       setTimeout(() => {
         chatBottomRef.current?.scrollIntoView({ behavior: 'smooth' });
       }, 100);
     });
 
     return () => unsubscribe();
-  }, [roomId]);
+  }, [roomId, isSidebarOpen]);
 
-  // 5. Start/Join Real WebRTC Call (Section 5)
-  const handleStartOrJoinCall = async () => {
-    if (joining || isCallJoined) return;
-    setJoining(true); setCallError(''); unlockSound();
+  // 7. Join Call via PreJoinScreen
+  const handleStartOrJoinCall = async (options: RoomJoinOptions = { videoEnabled: isVideoOn, audioEnabled: isMicOn }) => {
+    if (joinInFlight.current || isCallJoined) return;
+    joinInFlight.current = true; setJoining(true); setCallError(''); unlockSound();
     try {
       safePlaySound('playChime');
+      setIsVideoOn(options.videoEnabled);
+      setIsMicOn(options.audioEnabled);
+
       const session = new WebRTCCallSession(
         roomId,
         currentUser.id,
         (updatedStreams) => {
           setRemoteStreams(new Map(updatedStreams));
+        },
+        (_peerId, state) => {
+          const mode = getCachedIceMode();
+          setConnectionStatusText(
+            state === 'connected'
+              ? (mode === 'turn-enabled' ? 'Қосылған (TURN)' : 'Қосылған (STUN)')
+              : state === 'connecting'
+              ? 'Жалғануда...'
+              : 'Дайын'
+          );
         }
       );
       webrtcSessionRef.current = session;
 
-      // Acquire real local media
-      const stream = await session.initLocalMedia(isVideoOn, isMicOn);
-      if (!callMounted.current) { session.destroy(); return; }
-      setLocalStream(stream);
-      const mic = stream.getAudioTracks().some(t => t.enabled);
-      const camera = stream.getVideoTracks().some(t => t.enabled);
-      setIsMicOn(mic); setIsVideoOn(camera);
-      if (!mic && !camera) setCallError('Камера мен микрофон қолжетімсіз. Тыңдаушы ретінде қосылдыңыз.');
-      setIsCallJoined(true);
-      safePlaySound('playCallJoin');
+      const stream = await session.initLocalMedia(
+        options.videoEnabled,
+        options.audioEnabled,
+        options.videoDeviceId,
+        options.audioDeviceId
+      );
+      if (!callMounted.current || webrtcSessionRef.current !== session) { stream.getTracks().forEach(track => track.stop()); session.destroy(); return; }
+      const camera = stream.getVideoTracks().some(track => track.enabled && track.readyState === 'live');
+      const mic = stream.getAudioTracks().some(track => track.enabled && track.readyState === 'live');
+      setLocalStream(stream); setIsVideoOn(camera); setIsMicOn(mic);
+      if (!camera && !mic) setCallError('Камера мен микрофон қолжетімсіз. Тыңдаушы ретінде қосылдыңыз.');
 
-      // Other peer UIDs in room
+      // Initialize peer connections
       const otherPeers = onlineParticipants
         .map((p) => p.uid)
         .filter((uid) => uid !== currentUser.id);
+      await session.syncPeers(otherPeers);
 
-      session.startSignaling(otherPeers);
-
-      // Update room call state
+      if (!callMounted.current || webrtcSessionRef.current !== session) { session.destroy(); return; }
+      // Update Firestore room status
       await updateDoc(doc(db, 'studyRooms', roomId), {
         'callState.isCallActive': true,
         [`presence.${currentUser.id}.cameraEnabled`]: camera,
-        [`presence.${currentUser.id}.micEnabled`]: mic
+        [`presence.${currentUser.id}.micEnabled`]: mic,
+        [`presence.${currentUser.id}.isOnline`]: true,
+        [`presence.${currentUser.id}.lastSeen`]: new Date().toISOString()
       });
 
-      addXpNotification(15, 'Бейнеқоңырау қосылды! 🎥');
+      if (!callMounted.current || webrtcSessionRef.current !== session) { session.destroy(); return; }
+      setIsCallJoined(true); safePlaySound('playCallJoin');
+      addXpNotification(15, 'Бейнеқоңырауға қосылдыңыз! 🎥');
     } catch (err) {
-      console.warn('Call start error:', err);
+      console.warn('Join call error:', err);
       webrtcSessionRef.current?.destroy(); webrtcSessionRef.current = null;
-      setLocalStream(null); setIsCallJoined(false);
+      setLocalStream(null); setRemoteStreams(new Map()); setIsCallJoined(false);
       setCallError('Қоңырауға қосылу мүмкін болмады. Қайта қосылып көріңіз.');
-    } finally { setJoining(false); }
+    } finally { joinInFlight.current = false; if (callMounted.current) setJoining(false); }
   };
 
   // Leave Call
@@ -469,7 +509,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
       webrtcSessionRef.current.destroy();
       webrtcSessionRef.current = null;
     }
-    setLocalStream(null); setSharedStream(null); setIsScreenSharing(false);
+    setLocalStream(null); setSharedStream(null); setIsScreenSharing(false); setPinned(null); setConnectionStatusText('Дайын');
     setRemoteStreams(new Map());
     setIsCallJoined(false);
 
@@ -479,41 +519,40 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     }).catch(() => {});
   };
 
-  // Media Controls (Section 6)
-  const handleToggleMic = () => {
-    const nextState = !isMicOn;
-    setIsMicOn(nextState);
-    webrtcSessionRef.current?.setMicrophoneEnabled(nextState);
-    updateDoc(doc(db, 'studyRooms', roomId), {
-      [`presence.${currentUser.id}.micEnabled`]: nextState
-    }).catch(() => {});
+  // Main's async track lifecycle supports enabling devices after audio-only/listen-only join.
+  const toggleMedia = async (kind: 'mic' | 'camera') => {
+    const session = webrtcSessionRef.current;
+    if (!session || mediaBusy) return;
+    setMediaBusy(true); setCallError('');
+    try {
+      const next = kind === 'mic' ? !isMicOn : !isVideoOn;
+      const success = await (kind === 'mic' ? session.setMicrophoneEnabled(next) : session.setCameraEnabled(next));
+      if (!callMounted.current || webrtcSessionRef.current !== session) return;
+      if (!success) { setCallError('Құрылғыны қосу мүмкін болмады. Браузер рұқсаттарын тексеріңіз.'); return; }
+      if (kind === 'mic') setIsMicOn(next); else setIsVideoOn(next);
+      await updateDoc(doc(db, 'studyRooms', roomId), { [`presence.${currentUser.id}.${kind === 'mic' ? 'micEnabled' : 'cameraEnabled'}`]: next });
+    } catch (error) { console.warn('Media control failed:', error); setCallError('Медиа күйін жаңарту мүмкін болмады.'); }
+    finally { if (callMounted.current) setMediaBusy(false); }
   };
+  const handleToggleMic = () => toggleMedia('mic');
+  const handleToggleCamera = () => toggleMedia('camera');
 
-  const handleToggleCamera = () => {
-    const nextState = !isVideoOn;
-    setIsVideoOn(nextState);
-    webrtcSessionRef.current?.setCameraEnabled(nextState);
-    updateDoc(doc(db, 'studyRooms', roomId), {
-      [`presence.${currentUser.id}.cameraEnabled`]: nextState
-    }).catch(() => {});
-  };
-
-  // Screen Sharing: "Материалды көрсету" (Section 6)
   const handleToggleScreenShare = async () => {
     if (!isScreenSharing) {
       const displayStream = await webrtcSessionRef.current?.startScreenShare();
       if (displayStream) {
         setIsScreenSharing(true); setSharedStream(displayStream);
-        displayStream.getVideoTracks()[0]?.addEventListener('ended', () => { setIsScreenSharing(false); setSharedStream(null); }, { once: true });
-        addXpNotification(10, 'Материалды ортаға көрсету қосылды! 🖥️');
+        displayStream.getVideoTracks()[0]?.addEventListener('ended', () => { setIsScreenSharing(false); setSharedStream(null); setPinned(null); }, { once: true });
+        setSpotlightUid(currentUser.id);
+        addXpNotification(10, 'Экран көрсету қосылды! 🖥️');
       }
     } else {
-      webrtcSessionRef.current?.stopScreenShare();
+      await webrtcSessionRef.current?.stopScreenShare();
       setIsScreenSharing(false); setSharedStream(null);
+      setSpotlightUid(null);
     }
   };
 
-  // Hand Raise (Section 21)
   const handleToggleHandRaise = async () => {
     const next = !isHandRaised;
     setIsHandRaised(next);
@@ -524,11 +563,10 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     });
 
     if (next) {
-      // Send quick system message to room chat
       await addDoc(collection(db, 'studyRooms', roomId, 'messages'), {
         senderId: currentUser.id,
         senderName: currentUser.name,
-        senderAvatar: currentUser.avatar,
+        senderAvatar: currentUser.avatar || '👤',
         text: `🙋 ${currentUser.name} қол көтерді!`,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         type: 'system'
@@ -536,24 +574,21 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     }
   };
 
-  // Lightweight Reactions (Section 22)
   const handleTriggerReaction = (emoji: string) => {
     setFloatingReaction(emoji);
     safePlaySound('playBip');
     setTimeout(() => setFloatingReaction(null), 2500);
 
-    // Write reaction message to room chat
     addDoc(collection(db, 'studyRooms', roomId, 'messages'), {
       senderId: currentUser.id,
       senderName: currentUser.name,
-      senderAvatar: currentUser.avatar,
+      senderAvatar: currentUser.avatar || '👤',
       text: emoji,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       type: 'reaction'
     }).catch(() => {});
   };
 
-  // Chat message send (Section 20)
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!inputText.trim()) return;
@@ -565,21 +600,21 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
       await addDoc(collection(db, 'studyRooms', roomId, 'messages'), {
         senderId: currentUser.id,
         senderName: currentUser.name,
-        senderAvatar: currentUser.avatar,
+        senderAvatar: currentUser.avatar || '👤',
         text,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        type: 'text'
+        type: 'chat'
       });
     } catch (e) {
       console.warn('Send message error:', e);
     }
   };
 
-  // Inviting Friends: Copy Code / Link / Send to Squad Chat (Section 3)
   const handleCopyCode = async () => {
-    if (!room?.code) return;
+    if (!room?.joinCode && !room?.code) return;
+    const code = room.joinCode || room.code;
     try {
-      await navigator.clipboard.writeText(room.code);
+      await navigator.clipboard.writeText(code);
       setCopiedCode(true);
       addXpNotification(5, 'Бөлме коды көшірілді! 📋');
       setTimeout(() => setCopiedCode(false), 2000);
@@ -587,7 +622,8 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
   };
 
   const handleCopyLink = async () => {
-    const url = `${window.location.origin}/?room=${room?.code || roomId}`;
+    const code = room?.joinCode || room?.code || roomId;
+    const url = `${window.location.origin}/?room=${code}`;
     try {
       await navigator.clipboard.writeText(url);
       setCopiedLink(true);
@@ -597,10 +633,10 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
   };
 
   const handleSendToGroupChat = async () => {
-    if (!currentGroup?.id || !room?.code) return;
+    if (!currentGroup?.id || !(room?.joinCode || room?.code)) return;
     try {
       await sendChatMessage(
-        `🎓 ${currentUser.name} Study Room ашты!\n«Бірге оқуға қосыл: ${room.name}»\nRoom code: ${room.code}\n👥 ${onlineParticipants.length} адам оқуда\n[Қосылу: ${room.code}]`
+        `🎓 ${currentUser.name} Study Room ашты!\n«Бірге оқуға қосыл: ${room.name}»\nRoom code: ${room.joinCode || room.code}\n👥 ${onlineParticipants.length} адам оқуда\n[Қосылу: ${room.joinCode || room.code}]`
       );
       setHasSentGroupInvite(true);
       addXpNotification(15, 'Сквад чатына шақыру жіберілді! 💬');
@@ -608,7 +644,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     } catch (e) {}
   };
 
-  // Start / Switch Study Session Timer (Section 8)
+
   const handleStartTimer = async (minutes: number) => {
     if (!isCreator) return;
     const now = new Date();
@@ -617,7 +653,6 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     await updateDoc(doc(db, 'studyRooms', roomId), {
       activeTimer: {
         durationMinutes: minutes,
-        remainingSeconds: minutes * 60,
         isRunning: true,
         startedAt: now.toISOString(),
         endsAt
@@ -627,39 +662,18 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     addXpNotification(10, `Синхронды ${minutes} мин таймер басталды! ⏱️`);
   };
 
-  // Auto-close empty room: if no online participants remain, delete room without saving ("не сохроняется")
-  useEffect(() => {
-    if (loading || !room) return;
-    const currentOnline = Object.values(room.presence || {}).filter(
-      (p: any) => p.isOnline !== false && (!p.lastSeen || Date.now() - new Date(p.lastSeen).getTime() < 35000)
-    );
-    if (currentOnline.length === 0) {
-      deleteDoc(doc(db, 'studyRooms', roomId)).catch(() => {});
-      if (localStream) {
-        localStream.getTracks().forEach((t) => t.stop());
-      }
-      if (webrtcSessionRef.current) {
-        webrtcSessionRef.current.destroy();
-      }
-      onLeave();
-    }
-  }, [room?.presence, loading, roomId, localStream, onLeave]);
-
-  // Activity Switcher (Section 23: "Не істейміз?")
   const handleSwitchActivity = async (mode: any) => {
     try {
-      setCallError('');
       await updateDoc(doc(db, 'studyRooms', roomId), {
         activeMode: mode
       });
       safePlaySound('playChime');
     } catch (e) {
-      console.warn('Switch activity updateDoc error:', e);
       setCallError('Режимді ауыстыру мүмкін болмады. Қайта көріңіз.');
+      console.warn('Switch activity updateDoc error:', e);
     }
   };
 
-  // Close and Discard Call completely (do not save - "не сохроняется")
   const handleCloseAndDiscardCall = async () => {
     try {
       if (localStream) {
@@ -671,7 +685,6 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
         webrtcSessionRef.current = null;
       }
       setShowCloseModal(false);
-      // Delete document completely without saving session
       await deleteDoc(doc(db, 'studyRooms', roomId)).catch(() => {});
     } catch (err) {
       console.warn('Error closing call:', err);
@@ -681,7 +694,6 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     }
   };
 
-  // Leave room for current user (if last person, delete without saving)
   const handleLeaveRoom = async () => {
     try {
       if (localStream) {
@@ -696,7 +708,6 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
 
       const remainingOnline = onlineParticipants.filter((p) => p.uid !== currentUser.id);
       if (remainingOnline.length === 0) {
-        // Last user leaving: completely delete room without saving
         await deleteDoc(doc(db, 'studyRooms', roomId)).catch(() => {});
       } else {
         await updateDoc(doc(db, 'studyRooms', roomId), {
@@ -711,9 +722,9 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     }
   };
 
-  // End Room Session & Save Memory (Section 24)
   const handleEndRoomSession = async () => {
-    const durationMin = Math.round((Date.now() - new Date(room?.createdAt || Date.now()).getTime()) / 60000) || 25;
+    const durationMin =
+      Math.round((Date.now() - new Date(room?.createdAt || Date.now()).getTime()) / 60000) || 25;
     const summary: StudySessionSummary = {
       id: `summary-${Date.now()}`,
       roomId,
@@ -738,24 +749,26 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     });
   };
 
+  // Loading state
   if (loading) {
     return (
-      <div className="p-16 rounded-3xl bg-slate-900 border border-slate-800 text-center flex flex-col items-center justify-center gap-3">
+      <div className="min-h-[500px] rounded-3xl bg-slate-950 border border-slate-800 text-center flex flex-col items-center justify-center gap-3">
         <Loader2 className="w-8 h-8 animate-spin text-amber-500" />
         <span className="text-sm font-bold text-slate-300">Study Room жүктелуде...</span>
       </div>
     );
   }
 
+  // Error state
   if (roomError || !room) {
     return (
-      <div className="p-12 rounded-3xl bg-slate-900 border border-slate-800 text-center space-y-4">
+      <div className="p-12 rounded-3xl bg-slate-950 border border-slate-800 text-center space-y-4 max-w-lg mx-auto mt-10">
         <span className="text-4xl">⚠️</span>
         <h3 className="text-lg font-bold text-white">Study Room қолжетімді емес</h3>
         <p className="text-xs text-slate-400 max-w-md mx-auto">{roomError}</p>
         <button
           onClick={onLeave}
-          className="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs inline-flex items-center gap-2"
+          className="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs inline-flex items-center gap-2 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Бөлмелер тізіміне қайту</span>
@@ -764,30 +777,26 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     );
   }
 
-  // Group Membership Security Guard: Only group members can join group video calls
+  // Security guard for group calls
   if (isGroupRoom && !isMemberOfGroup) {
     return (
-      <div className="p-8 sm:p-12 rounded-3xl bg-slate-900 border border-amber-500/30 text-center max-w-lg mx-auto space-y-6 shadow-2xl animate-in zoom-in-95 duration-200">
+      <div className="p-8 sm:p-12 rounded-3xl bg-slate-950 border border-amber-500/30 text-center max-w-lg mx-auto space-y-6 shadow-2xl mt-10">
         <div className="w-16 h-16 rounded-3xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mx-auto">
           <Lock className="w-8 h-8" />
         </div>
-
         <div className="space-y-2">
           <span className="px-3 py-1 rounded-full bg-rose-500/20 text-rose-400 text-xs font-bold uppercase tracking-wider">
             Тек топ мүшелеріне арналған
           </span>
-          <h2 className="text-xl sm:text-2xl font-black text-white">
-            Бұл топтық бейнеқоңырау
-          </h2>
+          <h2 className="text-xl sm:text-2xl font-black text-white">Бұл топтық бейнеқоңырау</h2>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Бұл видеоқоңырау тек <strong>«{room.groupName || 'топ'}»</strong> сквадының мүшелері арасында ғана өтеді. Топта жоқ бөтен оқушылар бұл бөлмеге кіре алмайды.
+            Бұл видеоқоңырау тек <strong>«{room.groupName || 'топ'}»</strong> сквадының мүшелері арасында ғана
+            өтеді.
           </p>
         </div>
-
-        {/* Join by squad code inline */}
-        <div className="p-5 rounded-2xl bg-slate-800/80 border border-slate-700 space-y-3 text-left">
+        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3 text-left">
           <label className="block text-xs font-bold text-slate-300">
-            Осы топтың шақыру кодын енгізіп топқа қосылыңыз:
+            Осы топтың шақыру кодын енгізіп қосылыңыз:
           </label>
           <div className="flex gap-2">
             <input
@@ -795,29 +804,24 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
               value={joinSquadCode}
               onChange={(e) => setJoinSquadCode(e.target.value.toUpperCase())}
               placeholder="Мысалы: KOKTUMA-26"
-              className="flex-1 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono text-sm uppercase focus:outline-none focus:border-amber-500"
+              className="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-sm uppercase focus:outline-none focus:border-amber-500"
             />
             <button
               onClick={handleJoinSquadInRoom}
               disabled={isJoiningSquad || !joinSquadCode.trim()}
-              className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs disabled:opacity-50 flex items-center gap-1.5"
+              className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
             >
               {isJoiningSquad ? <Loader2 className="w-4 h-4 animate-spin" /> : <span>Топқа кіру</span>}
             </button>
           </div>
-          {joinSquadError && (
-            <p className="text-xs text-rose-400 font-semibold">{joinSquadError}</p>
-          )}
+          {joinSquadError && <p className="text-xs text-rose-400 font-semibold">{joinSquadError}</p>}
         </div>
-
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <button
-            onClick={onLeave}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs"
-          >
-            ← Артқа шығу
-          </button>
-        </div>
+        <button
+          onClick={onLeave}
+          className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs cursor-pointer"
+        >
+          ← Артқа шығу
+        </button>
       </div>
     );
   }
@@ -826,9 +830,9 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
 
   return (
     <div className="squad-room" data-stage={stage} data-panel={sidebar || 'none'} onPointerDownCapture={unlockSound} onKeyDownCapture={unlockSound}>
-      <div className="sr-brand"><span className="sr-mark">S</span><strong>SQUAD <span>STUDY ROOM</span></strong><span className="sr-live">LIVE · {onlineParticipants.length} қатысушы</span><SoundSettingsControl /></div>
+      <div className="sr-brand"><span className="sr-mark">S</span><strong>SQUAD <span>STUDY ROOM</span></strong><span className="sr-live">{connectionStatusText} · {onlineParticipants.length} қатысушы</span><SoundSettingsControl /></div>
       {callError && <div className="sr-notice" role="alert">{callError}</div>}
-      {!isCallJoined && <RoomPrejoin name={currentUser.name} avatar={currentUser.avatar} joining={joining} mic={isMicOn} camera={isVideoOn} onMic={() => setIsMicOn(v => !v)} onCamera={() => setIsVideoOn(v => !v)} onJoin={handleStartOrJoinCall} />}
+      {!isCallJoined && <RoomPrejoin name={currentUser.name || 'Оқушы'} avatar={currentUser.avatar} joining={joining} mic={isMicOn} camera={isVideoOn} onMic={() => setIsMicOn(v => !v)} onCamera={() => setIsVideoOn(v => !v)} onJoin={handleStartOrJoinCall} />}
 
       {/* Floating Reaction Animation (Section 22) */}
       {floatingReaction && (
@@ -862,7 +866,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
                 </span>
               )}
               <span className="text-[10px] font-mono font-black uppercase px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
-                {room.code}
+                {room.joinCode || room.code}
               </span>
             </div>
             <h2 className="text-base sm:text-lg font-black text-white line-clamp-1">
@@ -926,7 +930,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
               Study Room: Достарыңды шақыр!
             </h3>
             <p className="text-xs text-slate-300">
-              Код: <strong className="text-amber-400 font-mono tracking-wider">{room.code}</strong> — достарың код арқылы бірден қосыла алады.
+              Код: <strong className="text-amber-400 font-mono tracking-wider">{room.joinCode || room.code}</strong> — достарың код арқылы бірден қосыла алады.
             </p>
           </div>
         </div>
@@ -965,14 +969,14 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
         <button aria-pressed={stage === 'call'} onClick={() => setStage('call')}><Video size={17}/> Қоңырау</button>
         <button aria-pressed={stage === 'activity'} onClick={() => setStage('activity')}><Zap size={17}/> Бірге оқу</button>
         <span />
-        {(['chat','people','activities'] as const).map((tab,i) => <button key={tab} aria-expanded={sidebar === tab} aria-controls="sr-panel" onClick={() => setSidebar(sidebar === tab ? null : tab)}>{['Чат','Қатысушылар','Режимдер'][i]}</button>)}
+        {(['chat','people','activities'] as const).map((tab,i) => <button key={tab} aria-label={['Чат','Қатысушылар','Режимдер'][i]} aria-expanded={sidebar === tab} aria-controls="sr-panel" onClick={() => { setSidebar(sidebar === tab ? null : tab); if (tab === 'chat') setUnreadChatCount(0); }}>{['Чат','Қатысушылар','Режимдер'][i]}{tab === 'chat' && unreadChatCount > 0 && <span aria-label="Оқылмаған"> {unreadChatCount}</span>}</button>)}
       </nav>
       <div className="sr-workspace">
         <section className="sr-videos" aria-label="Қатысушылар бейнесі">
           {sharedStream && <div className="sr-share"><MediaStreamTile stream={sharedStream} muted/><span>Сіздің экраныңыз</span></div>}
           <div className="sr-video-grid">
             <RoomParticipant name={currentUser.name + ' · Сіз'} avatar={currentUser.avatar} stream={localStream || undefined} local camera={isVideoOn && isCallJoined} mic={isMicOn && isCallJoined} hand={isHandRaised} active={pinned === currentUser.id} onPin={() => setPinned(pinned === currentUser.id ? null : currentUser.id)} />
-            {onlineParticipants.filter(p => p.uid !== currentUser.id).sort((a,b) => Number(b.uid === pinned) - Number(a.uid === pinned)).map(peer => <RoomParticipant key={peer.uid} name={peer.name} avatar={peer.avatar} stream={remoteStreams.get(peer.uid)?.stream} camera={peer.cameraEnabled !== false} mic={peer.micEnabled !== false} hand={peer.handRaised} active={pinned === peer.uid || (room.activeQuiz?.gameMode === 'teacher' ? room.activeQuiz?.teacherPlayerId : room.activeQuiz?.currentActivePlayerId) === peer.uid} connecting={isCallJoined && !remoteStreams.has(peer.uid)} onPin={() => setPinned(pinned === peer.uid ? null : peer.uid)} />)}
+            {onlineParticipants.filter(p => p.uid !== currentUser.id).sort((a,b) => Number(b.uid === pinned) - Number(a.uid === pinned)).map(peer => <RoomParticipant key={peer.uid} name={peer.name} avatar={peer.avatar} stream={remoteStreams.get(peer.uid)?.stream} camera={peer.cameraEnabled !== false} mic={peer.micEnabled !== false} hand={peer.handRaised} active={pinned === peer.uid || (room.activeQuiz?.gameMode === 'teacher' ? (room.activeQuiz?.teacherPlayerId || room.activeQuiz?.teacherStudentId) : (room.activeQuiz?.currentActivePlayerId || room.activeQuiz?.hotSeatStudentId)) === peer.uid} connecting={isCallJoined && !remoteStreams.has(peer.uid)} onPin={() => setPinned(pinned === peer.uid ? null : peer.uid)} />)}
           </div>
         </section>
         {/* CENTER COLUMN: Current Study Activity (Hero Area - 6 Cols) */}
@@ -1015,7 +1019,9 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
           </div>
 
           {/* Active Activity Rendering */}
-          {activeMode === 'focus' ? <div className="sr-focus"><span className="sr-eyebrow">FOCUS SPRINT</span><h2>Бірге зейін қояйық.</h2><p>Микрофонды өшіріп, бір мақсатқа көңіл бөліңіз.</p><strong>{Math.floor(timerSecondsLeft / 60).toString().padStart(2,'0')}:{(timerSecondsLeft % 60).toString().padStart(2,'0')}</strong>{isCreator && <button onClick={() => { handleStartTimer(25); safePlaySound('playFocusStart'); }}>25 минут бастау</button>}</div> : ['quiz', 'hotseat', 'whoknows', 'teacher', 'battle'].includes(activeMode) ? (
+          {['focus', 'sprint'].includes(activeMode) ? <div className="sr-focus"><span className="sr-eyebrow">FOCUS SPRINT</span><h2>Бірге зейін қояйық.</h2><p>Микрофонды өшіріп, бір мақсатқа көңіл бөліңіз.</p><strong>{Math.floor(timerSecondsLeft / 60).toString().padStart(2,'0')}:{(timerSecondsLeft % 60).toString().padStart(2,'0')}</strong>{isCreator && <button onClick={() => { handleStartTimer(25); safePlaySound('playFocusStart'); }}>25 минут бастау</button>}</div> : room.activeQuiz && (!room.activeQuiz.gameMode || !room.activeQuiz.status) && ['quiz','hotseat','whoknows','teacher'].includes(activeMode) ? (
+            <GameStage room={room} activeMode={activeMode} onlineParticipants={onlineParticipants} currentUserId={currentUser.id} currentUserName={currentUser.name || 'Оқушы'} currentUserAvatar={currentUser.avatar} isHost={isCreator} onCloseGame={() => handleSwitchActivity('study')} onSpotlightUidChange={setPinned} onSwitchMode={handleSwitchActivity} onAddXp={addXpNotification}/>
+          ) : ['quiz', 'hotseat', 'whoknows', 'teacher', 'battle'].includes(activeMode) ? (
             <StudyRoomGameSuite
               room={room}
               activeMode={activeMode}
@@ -1146,7 +1152,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
         <div className="flex items-center gap-2">
           {!isCallJoined ? (
             <button
-              onClick={handleStartOrJoinCall}
+              onClick={() => void handleStartOrJoinCall()}
               disabled={joining}
               className="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition-all transform active:scale-95"
             >
@@ -1170,7 +1176,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
               <button
                 onClick={handleToggleMic}
                 aria-pressed={isMicOn}
-                disabled={!localStream?.getAudioTracks().length}
+                disabled={mediaBusy}
                 className={`p-2.5 rounded-xl border transition-all ${
                   isMicOn
                     ? 'bg-slate-800 border-slate-700 text-emerald-400 hover:bg-slate-700'
@@ -1185,7 +1191,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
               <button
                 onClick={handleToggleCamera}
                 aria-pressed={isVideoOn}
-                disabled={!localStream?.getVideoTracks().length}
+                disabled={mediaBusy}
                 className={`p-2.5 rounded-xl border transition-all ${
                   isVideoOn
                     ? 'bg-slate-800 border-slate-700 text-emerald-400 hover:bg-slate-700'

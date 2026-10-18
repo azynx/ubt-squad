@@ -28,7 +28,9 @@ export const AdminPanel: React.FC = () => {
     createGroup,
     joinGroupByCode,
     allMembers,
-    currentUser
+    currentUser,
+    firebaseUser,
+    setActiveTab
   } = useApp();
 
   // Group settings state
@@ -97,6 +99,7 @@ export const AdminPanel: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-12 animate-in fade-in duration-300">
+      {firebaseUser?.email === 'dalelhanali517@gmail.com' && firebaseUser.emailVerified && <button className="px-5 py-3 rounded-xl border border-amber-500/40 text-amber-200" onClick={()=>setActiveTab('content_factory')}>Content Factory →</button>}
       {/* Header */}
       <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-slate-900 to-amber-950/30 border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
@@ -316,25 +319,30 @@ export const AdminPanel: React.FC = () => {
           <span>Сквад мүшелері ({allMembers.length > 0 ? allMembers.length : 1})</span>
         </h3>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
           {(allMembers.length > 0 ? allMembers : [currentUser]).map((m) => (
             <div
               key={m.id}
-              className="p-3.5 rounded-2xl bg-slate-800/60 border border-slate-700/60 flex items-center justify-between"
+              className="p-3.5 rounded-2xl bg-slate-800/60 border border-slate-700/60 flex items-start gap-3 min-w-0"
             >
-              <div className="flex items-center gap-3 overflow-hidden">
-                <div className="w-10 h-10 rounded-xl bg-slate-700 flex items-center justify-center text-xl shrink-0">
-                  {m.avatar}
+              <div className="w-10 h-10 rounded-xl bg-slate-700 flex items-center justify-center text-xl shrink-0">
+                {m.avatar}
+              </div>
+              <div className="flex-1 min-w-0 space-y-1">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 min-w-0">
+                  <p className="text-xs font-bold text-white truncate" title={m.name}>
+                    {m.name}
+                  </p>
+                  <span className="self-start sm:self-auto text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/50 shrink-0 whitespace-nowrap">
+                    {m.role === 'owner' ? '👑 Жетекші' : 'Мүше'}
+                  </span>
                 </div>
-                <div className="overflow-hidden">
-                  <p className="text-xs font-bold text-white truncate">{m.name}</p>
-                  <p className="text-[11px] text-amber-400 font-mono font-semibold">{m.xp} XP</p>
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] text-amber-400 font-mono font-semibold">
+                    {m.xp.toLocaleString()} XP
+                  </span>
                 </div>
               </div>
-
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-400 shrink-0">
-                {m.role === 'owner' ? '👑 Жетекші' : 'Мүше'}
-              </span>
             </div>
           ))}
         </div>

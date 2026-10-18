@@ -1,7 +1,12 @@
+import { FORCE_COLLISION_CHAPTER } from './chapters/forceCollision';
 import { StorySeason, StoryChapter } from '../../../types/story';
 import { PROLOGUE_CHAPTER } from './chapters/prologue';
 import { LOST_DRONE_CHAPTER } from './chapters/lostDrone';
 import { RUNAWAY_TRAIN_CHAPTER } from './chapters/runawayTrain';
+import { THE_CHASE_CHAPTER } from './chapters/theChase';
+import { FALLING_BRIDGE_CHAPTER } from './chapters/fallingBridge';
+import { MOMENTUM_LAST_IMPACT_CHAPTER } from './chapters/momentumLastImpact';
+import { HEART_OF_NEXUS_CHAPTER } from './chapters/heartOfNexus';
 import { MECHANICS_PLAYABLE_CHAPTERS } from './mechanicsMissions';
 
 // Ghost Trial and Final Boss remain reserved map nodes; no playable scenes.
@@ -49,7 +54,18 @@ export const SEASON_1_MECHANICS: StorySeason = {
   subjectName: 'Физика',
   chapters: [
     PROLOGUE_CHAPTER,
-    ...MECHANICS_PLAYABLE_CHAPTERS.map(chapter => chapter.id === 'ch_01_motion' ? LOST_DRONE_CHAPTER : chapter.id === 'ch_02_velocity' ? RUNAWAY_TRAIN_CHAPTER : chapter),
+    ...MECHANICS_PLAYABLE_CHAPTERS.map(chapter => {
+      switch (chapter.id) {
+        case 'ch_01_motion': return LOST_DRONE_CHAPTER;
+        case 'ch_02_velocity': return RUNAWAY_TRAIN_CHAPTER;
+        case 'ch_03_acceleration': return THE_CHASE_CHAPTER;
+        case 'ch_04_newton': return FORCE_COLLISION_CHAPTER;
+        case 'ch_05_forces': return FALLING_BRIDGE_CHAPTER;
+        case 'ch_06_energy': return HEART_OF_NEXUS_CHAPTER;
+        case 'ch_07_momentum': return MOMENTUM_LAST_IMPACT_CHAPTER;
+        default: return chapter;
+      }
+    }),
     ...UPCOMING_CHAPTERS
   ]
 };

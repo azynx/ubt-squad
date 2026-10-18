@@ -1,0 +1,258 @@
+{
+  "run": 13,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/vector_3d_scalar_product",
+      "name": "Кеңістіктегі скаляр көбейтінді"
+    },
+    {
+      "skillId": "math@2026/skill/vector_3d_angle",
+      "name": "Векторлар арасындағы бұрыш"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_02_v1",
+      "revision": 2,
+      "contentDigest": "58cc3eb220ab6f0916295d5e6566dbaaa8d266ab88d029e33a94516e66af4275"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_03_v1",
+      "revision": 2,
+      "contentDigest": "fd452d20fd33690e073a117b2a72e03a63bf236e2919e2bb8371e797847117bd"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_04_v1",
+      "revision": 2,
+      "contentDigest": "9e0770e0e05fc7712283e6e9bedf9f0355bbd2c06537c49d733f8e7b093aa73a"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_05_v1",
+      "revision": 2,
+      "contentDigest": "f2956b3a2b9676100bf0a334169e8805598f95ddf4724f46351e96e6853c36e0"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_07_v1",
+      "revision": 2,
+      "contentDigest": "87b8afdb7c1111dccf33428aa1d5e73baf9f3d91a131914a0c9032eab6cd436b"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_08_v1",
+      "revision": 2,
+      "contentDigest": "75092d80c0ad4f96922ed0625801bd86cf19ec34775f2521defaa5fd0c71a59f"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_09_v1",
+      "revision": 2,
+      "contentDigest": "6d82c76877d5a13e1bdf589f829e0dff47498621921f93fe862aba172efd959d"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_10_v1",
+      "revision": 2,
+      "contentDigest": "aeb2469ead34dbba9cad526781431312a6734e167af3b8721477ef372c092ee2"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_01_v1",
+      "revision": 2,
+      "contentDigest": "f298a238feabe39ec8d8381742abd473f2ad0fd83bec1e1666014daf0497b836"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_02_v1",
+      "revision": 2,
+      "contentDigest": "a2799f7fa40e59a42a2808cc14ee6485d0ecec439f32d06fa1b1f6101e597d47"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_03_v1",
+      "revision": 2,
+      "contentDigest": "c6941049221c6e154f47c58ad735e4d310bb0c9e854b3701126e79a17d154078"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_04_v1",
+      "revision": 2,
+      "contentDigest": "8f73169ce9a6c9e1b63fb78003fdfcdc944a78b4495ae49f03fc53258dcfd187"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_05_v1",
+      "revision": 2,
+      "contentDigest": "543e71c2863c9a71537e9e2478f7e58f6e177528a00472bd37188ec82507938b"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_06_v1",
+      "revision": 2,
+      "contentDigest": "4cc541baef8eb001f949003c89ab239550eefac875b515d691371eaee706c42a"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_07_v1",
+      "revision": 3,
+      "contentDigest": "814c4ce44181a3ef817adc1dda36c4b6991fb335aceab18b6d6b02d5515b5ca1"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_09_v1",
+      "revision": 2,
+      "contentDigest": "4e145159d296ba9218761c5f07a720c4e1619ca665a4894265afa85755ac237a"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_10_v1",
+      "revision": 2,
+      "contentDigest": "61c7940522ba3f560adfcbbc36f89e32bd837b9f2c0427e6bf568e1ee099e8e3"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_01_v1",
+      "type": "vector3d"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_02_v1",
+      "type": "vector3d"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_01_v1",
+      "type": "vector3d"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_02_v1",
+      "type": "vector3d"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_07_v1",
+      "type": "vector3d"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "50bb70c70c0f0e765ffe3d7fb3d2f51e3699787760912d34f694ac18be40c398"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "58cc3eb220ab6f0916295d5e6566dbaaa8d266ab88d029e33a94516e66af4275"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "fd452d20fd33690e073a117b2a72e03a63bf236e2919e2bb8371e797847117bd"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "9e0770e0e05fc7712283e6e9bedf9f0355bbd2c06537c49d733f8e7b093aa73a"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f2956b3a2b9676100bf0a334169e8805598f95ddf4724f46351e96e6853c36e0"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c0c0054098346186cbf86c5dcd6f6644a14d17cc3f4ada7d438ab17e4fa4c6b6"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "87b8afdb7c1111dccf33428aa1d5e73baf9f3d91a131914a0c9032eab6cd436b"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_08_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "75092d80c0ad4f96922ed0625801bd86cf19ec34775f2521defaa5fd0c71a59f"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "6d82c76877d5a13e1bdf589f829e0dff47498621921f93fe862aba172efd959d"
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "aeb2469ead34dbba9cad526781431312a6734e167af3b8721477ef372c092ee2"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f298a238feabe39ec8d8381742abd473f2ad0fd83bec1e1666014daf0497b836"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "a2799f7fa40e59a42a2808cc14ee6485d0ecec439f32d06fa1b1f6101e597d47"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "c6941049221c6e154f47c58ad735e4d310bb0c9e854b3701126e79a17d154078"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "8f73169ce9a6c9e1b63fb78003fdfcdc944a78b4495ae49f03fc53258dcfd187"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "543e71c2863c9a71537e9e2478f7e58f6e177528a00472bd37188ec82507938b"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "4cc541baef8eb001f949003c89ab239550eefac875b515d691371eaee706c42a"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_07_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "814c4ce44181a3ef817adc1dda36c4b6991fb335aceab18b6d6b02d5515b5ca1"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "fdd1b3dfb8d7f42d727b41f4c68fa5056df076d41d1c0d905e86b464229a3adb"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "4e145159d296ba9218761c5f07a720c4e1619ca665a4894265afa85755ac237a"
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "61c7940522ba3f560adfcbbc36f89e32bd837b9f2c0427e6bf568e1ee099e8e3"
+    }
+  ]
+}

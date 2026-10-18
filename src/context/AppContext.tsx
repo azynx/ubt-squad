@@ -1,3 +1,7 @@
+import {selectedStudySubjects} from '../services/studyPlanEngine';
+import {studySubject} from '../data/study/subjectCatalog';
+import { usePersonalStudy } from '../hooks/usePersonalStudy';
+import {recordSubjectStudySession} from '../services/personalStudyService';
 import { apiFetch } from '../lib/apiFetch';
 import { removeUndefined } from '../utils/firestorePayload';
 const memberProfile = (user: SquadMember) => Object.fromEntries(Object.entries(user).filter(([key]) => ['id', 'email', 'name', 'displayName', 'avatar', 'username', 'bio', 'selectedSubjects', 'status', 'statusText', 'lastSeen', 'targetToday', 'strongestSubject', 'weakestSubject', 'isCurrentUser', 'xp', 'weeklyXp', 'streak', 'questionsToday', 'totalQuestions', 'correctQuestions', 'accuracy', 'studyMinutes'].includes(key)));
@@ -34,8 +38,15 @@ import {
   OperationType,
   isQuotaExceededError,
   isFirestoreQuotaExceeded,
-  setFirestoreQuotaExceeded
+  setFirestoreQuotaExceeded,
+  AuthStage,
+  AuthStageError,
+  getFriendlyAuthErrorMessage
 } from '../lib/firebase';
+
+export function normalizeEmail(email: string): string {
+  return email ? email.trim().toLowerCase() : '';
+}
 import {
   Question,
   SquadGroup,
@@ -53,7 +64,7 @@ import {
 import { historyQuestions } from '../data/historyQuestions';
 import { mathQuestions } from '../data/mathQuestions';
 import { initialAchievements } from '../data/initialState';
-import { initialMaterials } from '../data/initialMaterials';
+import { watchAccessibleMaterials } from '../services/materialsService';
 import {
   getAllQuestionsAsQuizFormat,
   saveCanonicalQuestion,
@@ -69,12 +80,15 @@ interface XpNotification {
   message: string;
 }
 
-interface AppContextType {
+interface AppContextType extends Omit<ReturnType<typeof usePersonalStudy>, 'dailyMission'> {
+  recordPersonalStudySession: (subjectId:string,minutes:number)=>Promise<{rewardError?:string}>;
   // Auth state
   firebaseUser: FirebaseUser | null;
   authLoading: boolean;
   currentUser: SquadMember;
   isAuthenticated: boolean;
+  profileSetupError: string | null;
+  isProfileSetupFailed: boolean;
 
   // Group state
   currentGroup: SquadGroup;
@@ -86,6 +100,8 @@ interface AppContextType {
   // Data collections
   questions: Question[];
   materials: Material[];
+  materialsError: string | null;
+  reloadMaterials: () => void;
   mistakes: MistakeRecord[];
   achievements: Achievement[];
   dailyMission: DailyMission;
@@ -107,6 +123,7 @@ interface AppContextType {
   loginWithGoogle: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   logout: () => Promise<void>;
+  retryProfileSetup: () => Promise<void>;
   updateMyProfile: (data: Partial<SquadMember>) => Promise<void>;
   updateMyStatus: (status: FriendStatus, statusText?: string) => Promise<void>;
 
@@ -187,23 +204,11 @@ const DEFAULT_USER: SquadMember = {
   role: 'member'
 };
 
-const DEFAULT_MISSION: DailyMission = {
-  id: 'mission-today',
-  date: new Date().toISOString().split('T')[0],
-  title: 'Бүгінгі ҰБТ мақсаты',
-  historyTarget: 20,
-  historyCompleted: 0,
-  mathTarget: 15,
-  mathCompleted: 0,
-  studyMinutesTarget: 30,
-  studyMinutesCompleted: 0,
-  rewardXp: 300,
-  completed: false
-};
-
 export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
+  const [profileSetupError, setProfileSetupError] = useState<string | null>(null);
+  const inFlightProfileSyncRef = React.useRef<Map<string, Promise<SquadMember & { currentGroupId?: string }>>>(new Map());
 
   // User and Group state
   const [currentUser, setCurrentUser] = useState<SquadMember>(DEFAULT_USER);
@@ -213,10 +218,14 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   // Core Data
   const [questions, setQuestions] = useState<Question[]>([...historyQuestions, ...mathQuestions]);
-  const [materials, setMaterials] = useState<Material[]>(initialMaterials);
+  const [materials, setMaterials] = useState<Material[]>([]);
+  const [materialsScope,setMaterialsScope]=useState('');
+  const [materialsError,setMaterialsError]=useState<string|null>(null);
+  const [materialsRevision,setMaterialsRevision]=useState(0);
   const [mistakes, setMistakes] = useState<MistakeRecord[]>([]);
   const [achievements, setAchievements] = useState<Achievement[]>(initialAchievements);
-  const [dailyMission, setDailyMission] = useState<DailyMission>(DEFAULT_MISSION);
+  const study = usePersonalStudy(firebaseUser?.uid, currentUser.id === firebaseUser?.uid ? currentUser.selectedSubjects || [] : []);
+  const { dailyMission } = study;
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [challenges, setChallenges] = useState<FriendChallenge[]>([]);
   const [studyLogs, setStudyLogs] = useState<StudySessionLog[]>([]);
@@ -247,129 +256,214 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     }
   }, []);
 
+  // Idempotent user profile synchronization & restoration
+  const executeProfileSync = async (
+    user: FirebaseUser,
+    initialRegistrationData?: {
+      name?: string;
+      avatar?: string;
+      preferredInviteCode?: string;
+    }
+  ): Promise<SquadMember & { currentGroupId?: string }> => {
+    const userDocRef = doc(db, 'users', user.uid);
+    const userEmail = normalizeEmail(user.email || '');
+    const isFounder = userEmail === 'dalelhanali517@gmail.com' && !!user.emailVerified;
+
+    let userDocSnap = null;
+    try {
+      userDocSnap = await getDoc(userDocRef);
+    } catch (getErr) {
+      console.warn('[auth:profile] Fetch profile note, will attempt init if needed:', getErr);
+    }
+
+    if (userDocSnap && userDocSnap.exists()) {
+      const data = userDocSnap.data();
+      const userProfile: SquadMember & { currentGroupId?: string } = {
+        id: user.uid,
+        name: data.displayName || data.name || user.displayName || 'Сквад мүшесі',
+        avatar: data.avatar || '🐺',
+        email: userEmail,
+        username: data.username || (isFounder ? 'ali' : (data.displayName || user.displayName || 'user').toLowerCase().replace(/[^a-z0-9_]/g, '')),
+        bio: data.bio || data.statusText || (isFounder ? 'ҰБТ SQUAD негізін қалаушы 👑' : 'ҰБТ-ға бірге дайындалайық ⚡'),
+        createdAt: data.createdAt,
+        selectedSubjects: data.selectedSubjects || ['Математикалық сауаттылық', 'Қазақстан тарихы'],
+        isVerified: isFounder ? true : (data.isVerified || false),
+        verificationType: isFounder ? 'founder' : (data.verificationType || undefined),
+        verifiedAt: isFounder ? (data.verifiedAt || '2026-01-01T00:00:00Z') : data.verifiedAt,
+        verifiedBy: isFounder ? 'System' : data.verifiedBy,
+        creatorReputation: data.creatorReputation || 0,
+        status: 'online',
+        statusText: data.statusText || 'Оқуға дайын',
+        xp: data.xp || 0,
+        weeklyXp: data.weeklyXp || 0,
+        streak: data.streak || 1,
+        questionsToday: data.questionsToday || 0,
+        targetToday: data.targetToday || 30,
+        totalQuestions: data.totalQuestions || 0,
+        correctQuestions: data.correctQuestions || 0,
+        accuracy: data.accuracy || 0,
+        studyMinutes: data.studyMinutes || 0,
+        strongestSubject: data.strongestSubject || 'Қазақстан тарихы',
+        weakestSubject: data.weakestSubject || 'Математикалық сауаттылық',
+        isCurrentUser: true,
+        role: data.role || (isFounder ? 'owner' : 'member'),
+        isAdmin: isFounder || data.isAdmin || false,
+        currentGroupId: data.currentGroupId
+      };
+
+      const updates: Record<string, any> = {};
+      if (initialRegistrationData?.name && initialRegistrationData.name.trim() && data.name !== initialRegistrationData.name.trim()) {
+        const cleanName = initialRegistrationData.name.trim();
+        updates.name = cleanName;
+        updates.displayName = cleanName;
+        userProfile.name = cleanName;
+      }
+      if (initialRegistrationData?.avatar && data.avatar !== initialRegistrationData.avatar) {
+        updates.avatar = initialRegistrationData.avatar;
+        userProfile.avatar = initialRegistrationData.avatar;
+      }
+      if (isFounder && (!data.isVerified || data.verificationType !== 'founder' || !data.username)) {
+        updates.isVerified = true;
+        updates.verificationType = 'founder';
+        updates.username = data.username || 'ali';
+        updates.verifiedAt = data.verifiedAt || new Date().toISOString();
+        updates.verifiedBy = 'System';
+      }
+      updates.status = 'online';
+      updates.lastSeen = new Date().toISOString();
+
+      if (Object.keys(updates).length > 0) {
+        await updateDoc(userDocRef, updates).catch((e) => {
+          console.warn('[auth:profile] Update profile note:', e);
+        });
+      }
+
+      setProfileSetupError(null);
+      return userProfile;
+    }
+
+    // Initialize document adhering strictly to firestore.rules
+    const preferredName = initialRegistrationData?.name?.trim() || user.displayName?.trim() || (userEmail ? userEmail.split('@')[0] : 'Сквад мүшесі');
+    const preferredAvatar = initialRegistrationData?.avatar || '🐺';
+
+    const initialProfile: SquadMember = {
+      id: user.uid,
+      createdAt: new Date().toISOString(),
+      name: preferredName,
+      avatar: preferredAvatar,
+      email: userEmail,
+      status: 'online',
+      statusText: 'Жаңа сквад мүшесі',
+      xp: 200,
+      weeklyXp: 200,
+      streak: 1,
+      questionsToday: 0,
+      targetToday: 30,
+      totalQuestions: 0,
+      correctQuestions: 0,
+      accuracy: 0,
+      studyMinutes: 0,
+      strongestSubject: 'Қазақстан тарихы',
+      weakestSubject: 'Математикалық сауаттылық',
+      isCurrentUser: true,
+      role: 'member'
+    };
+
+    const initialPayload = {
+      ...initialProfile,
+      displayName: preferredName,
+      createdAt: new Date().toISOString()
+    };
+
+    try {
+      await setDoc(userDocRef, initialPayload);
+    } catch (setErr) {
+      // If concurrent write created it, verify
+      const recheck = await getDoc(userDocRef).catch(() => null);
+      if (recheck && recheck.exists()) {
+        const d = recheck.data();
+        setProfileSetupError(null);
+        return {
+          ...initialProfile,
+          name: d.displayName || d.name || initialProfile.name,
+          avatar: d.avatar || initialProfile.avatar,
+          xp: d.xp ?? initialProfile.xp,
+          weeklyXp: d.weeklyXp ?? initialProfile.weeklyXp
+        };
+      }
+      throw setErr;
+    }
+
+    setProfileSetupError(null);
+    return initialProfile;
+  };
+
+  const syncUserProfile = async (
+    user: FirebaseUser,
+    initialRegistrationData?: {
+      name?: string;
+      avatar?: string;
+      preferredInviteCode?: string;
+    }
+  ): Promise<SquadMember & { currentGroupId?: string }> => {
+    const existingPromise = inFlightProfileSyncRef.current.get(user.uid);
+    if (existingPromise && !initialRegistrationData) {
+      return existingPromise;
+    }
+    const syncPromise = executeProfileSync(user, initialRegistrationData).finally(() => {
+      inFlightProfileSyncRef.current.delete(user.uid);
+    });
+    inFlightProfileSyncRef.current.set(user.uid, syncPromise);
+    return syncPromise;
+  };
+
   // 1. Firebase Auth listener & initial profile
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setFirebaseUser(user);
       if (user) {
         try {
-          const userDocRef = doc(db, 'users', user.uid);
-          const userDocSnap = await getDoc(userDocRef);
+          // [auth:profile] Idempotent profile setup & restoration
+          const userProfile = await syncUserProfile(user);
+          setCurrentUser(userProfile);
+          setProfileSetupError(null);
 
-          let userProfile: SquadMember;
+          // [auth:group] Ensure membership in default squad safely
+          try {
+            await writeMembership(DEFAULT_GROUP.id, user.uid, 'member', DEFAULT_GROUP.inviteCode);
+          } catch (groupErr) {
+            console.warn('[auth:group] Default squad membership note:', groupErr);
+          }
 
-          if (userDocSnap.exists()) {
-            const data = userDocSnap.data();
-            const isFounder = user.email === 'dalelhanali517@gmail.com' && user.emailVerified;
-
-            userProfile = {
-              id: user.uid,
-              name: data.displayName || data.name || user.displayName || 'Сквад мүшесі',
-              avatar: data.avatar || '🐺',
-              email: user.email || '',
-              username: data.username || (isFounder ? 'ali' : (data.displayName || user.displayName || 'user').toLowerCase().replace(/[^a-z0-9_]/g, '')),
-              bio: data.bio || data.statusText || (isFounder ? 'ҰБТ SQUAD негізін қалаушы 👑' : 'ҰБТ-ға бірге дайындалайық ⚡'),
-              selectedSubjects: data.selectedSubjects || ['Математикалық сауаттылық', 'Қазақстан тарихы'],
-              isVerified: isFounder ? true : (data.isVerified || false),
-              verificationType: isFounder ? 'founder' : (data.verificationType || undefined),
-              verifiedAt: isFounder ? (data.verifiedAt || '2026-01-01T00:00:00Z') : data.verifiedAt,
-              verifiedBy: isFounder ? 'System' : data.verifiedBy,
-              creatorReputation: data.creatorReputation || 0,
-              status: 'online',
-              statusText: data.statusText || 'Оқуға дайын',
-              xp: data.xp || 0,
-              weeklyXp: data.weeklyXp || 0,
-              streak: data.streak || 1,
-              questionsToday: data.questionsToday || 0,
-              targetToday: data.targetToday || 30,
-              totalQuestions: data.totalQuestions || 0,
-              correctQuestions: data.correctQuestions || 0,
-              accuracy: data.accuracy || 0,
-              studyMinutes: data.studyMinutes || 0,
-              strongestSubject: data.strongestSubject || 'Қазақстан тарихы',
-              weakestSubject: data.weakestSubject || 'Математикалық сауаттылық',
-              isCurrentUser: true,
-              role: data.role || (isFounder ? 'owner' : 'member'),
-              isAdmin: isFounder || data.isAdmin || false
-            };
-            setCurrentUser(userProfile);
-
-            // Ensure founder verification is stored in DB for founder account
-            if (isFounder && (!data.isVerified || data.verificationType !== 'founder' || !data.username)) {
-              await updateDoc(userDocRef, {
-                isVerified: true,
-                verificationType: 'founder',
-                username: data.username || 'ali',
-                verifiedAt: data.verifiedAt || new Date().toISOString(),
-                verifiedBy: 'System'
-              }).catch(() => {});
-            }
-
-            // Update presence to online
-            await updateDoc(userDocRef, {
-              status: 'online',
-              lastSeen: new Date().toISOString()
-            }).catch(() => {});
-
-            // Check if user has a stored currentGroupId in Firestore
-            if (data.currentGroupId) {
-              const grpDoc = await getDoc(doc(db, 'groups', data.currentGroupId)).catch(() => null);
-              if (grpDoc && grpDoc.exists()) {
-                const grpData = { id: grpDoc.id, ...(grpDoc.data() as Omit<SquadGroup, 'id'>) };
-                setCurrentGroup(grpData);
+          // Check if user has a stored currentGroupId in Firestore
+          if (userProfile.currentGroupId) {
+            const grpDoc = await getDoc(doc(db, 'groups', userProfile.currentGroupId)).catch(() => null);
+            if (grpDoc && grpDoc.exists()) {
+              const grpData = { id: grpDoc.id, ...(grpDoc.data() as Omit<SquadGroup, 'id'>) };
+              setCurrentGroup(grpData);
+              if (typeof localStorage !== 'undefined') {
                 localStorage.setItem('ubt_current_group_id', grpData.id);
               }
             }
-          } else {
-            // Create user profile doc
-            userProfile = {
-              id: user.uid,
-              name: user.displayName || user.email?.split('@')[0] || 'Сквад мүшесі',
-              avatar: '🐺',
-              email: user.email || '',
-              status: 'online',
-              statusText: 'Жаңа сквад мүшесі',
-              xp: 150,
-              weeklyXp: 150,
-              streak: 1,
-              questionsToday: 0,
-              targetToday: 30,
-              totalQuestions: 0,
-              correctQuestions: 0,
-              accuracy: 0,
-              studyMinutes: 0,
-              strongestSubject: 'Қазақстан тарихы',
-              weakestSubject: 'Математикалық сауаттылық',
-              isCurrentUser: true,
-              role: 'member'
-            };
-            await setDoc(userDocRef, {
-              ...userProfile,
-              createdAt: new Date().toISOString()
-            });
-            setCurrentUser(userProfile);
           }
 
-          // Ensure the public default-squad membership for signed-in users.
-          await writeMembership(DEFAULT_GROUP.id, user.uid, 'member', DEFAULT_GROUP.inviteCode);
-
           // Check for pending invite code in URL or localStorage
-          const urlParams = new URLSearchParams(window.location.search);
-          const urlCode = urlParams.get('join') || urlParams.get('code');
-          const pendingCode = urlCode || localStorage.getItem('ubt_pending_invite_code');
+          const urlParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+          const urlCode = urlParams?.get('join') || urlParams?.get('code');
+          const pendingCode = urlCode || (typeof localStorage !== 'undefined' ? localStorage.getItem('ubt_pending_invite_code') : null);
 
           if (pendingCode) {
             const cleanCode = pendingCode.trim().toUpperCase();
-            localStorage.removeItem('ubt_pending_invite_code');
-            if (urlCode) {
+            if (typeof localStorage !== 'undefined') localStorage.removeItem('ubt_pending_invite_code');
+            if (urlCode && typeof window !== 'undefined') {
               window.history.replaceState({}, document.title, window.location.pathname);
             }
             setTimeout(() => {
-              joinGroupByCode(cleanCode);
+              joinGroupByCode(cleanCode).catch((e) => console.warn('[auth:group] Pending join note:', e));
             }, 300);
-          } else if (!userDocSnap.data()?.currentGroupId) {
+          } else if (!userProfile.currentGroupId) {
             // Check localStorage for saved current group
-            const savedGroupId = localStorage.getItem('ubt_current_group_id');
+            const savedGroupId = typeof localStorage !== 'undefined' ? localStorage.getItem('ubt_current_group_id') : null;
             if (savedGroupId && savedGroupId !== DEFAULT_GROUP.id) {
               const grpDoc = await getDoc(doc(db, 'groups', savedGroupId)).catch(() => null);
               if (grpDoc && grpDoc.exists()) {
@@ -398,14 +492,25 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
             }
           } catch (e) {}
 
-        } catch (err) {
-          console.error('Error fetching user profile:', err);
+        } catch (err: any) {
+          console.error('[auth:profile] Error fetching/syncing user profile:', err);
+          const friendly = getFriendlyAuthErrorMessage(
+            err instanceof AuthStageError
+              ? err
+              : new AuthStageError('profile', err?.message || 'Profile sync error', {
+                  code: err?.code || 'profile/setup-failed',
+                  originalError: err,
+                  isAuthAccountCreated: true
+                })
+          );
+          setProfileSetupError(friendly.message);
         }
       } else {
         try {
-          localStorage.removeItem('ubt_telegram_user');
+          if (typeof localStorage !== 'undefined') localStorage.removeItem('ubt_telegram_user');
         } catch {}
         setCurrentUser(DEFAULT_USER);
+        setProfileSetupError(null);
       }
       setAuthLoading(false);
     });
@@ -638,32 +743,17 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     return () => unsubscribe();
   }, [firebaseUser]);
 
-  // 7. Materials listener
+  // 7. Materials are independent of preparation evidence and Planner.
   useEffect(() => {
-    const materialsRef = collection(db, 'materials');
-    const unsubscribe = onSnapshot(
-      materialsRef,
-      (snapshot) => {
-        if (!snapshot.empty) {
-          const list: Material[] = [];
-          snapshot.forEach((docSnap) => {
-            list.push({
-              id: docSnap.id,
-              ...(docSnap.data() as Omit<Material, 'id'>)
-            });
-          });
-          setMaterials(list);
-        } else {
-          setMaterials(initialMaterials);
-        }
-      },
-      (error) => {
-        console.warn('Materials listener note:', error.message);
-      }
-    );
-
-    return () => unsubscribe();
-  }, []);
+    setMaterials([]);setMaterialsError(null);
+    const uid=firebaseUser?.uid;
+    setMaterialsScope(`${uid || ''}:${currentGroup?.id || ''}`);
+    if(!uid||auth.currentUser?.uid!==uid)return;
+    return watchAccessibleMaterials(uid,currentGroup?.id,feed=>{
+      setMaterials(feed.materials);
+      setMaterialsError(Object.values(feed.errors).join(' / ')||null);
+    });
+  }, [firebaseUser?.uid,currentGroup?.id,materialsRevision]);
 
   // 8. Feynman Sessions listener
   useEffect(() => {
@@ -695,7 +785,26 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   // Auth Functions
   const loginWithEmail = async (email: string, pass: string) => {
-    await signInWithEmailAndPassword(auth, email.trim(), pass);
+    const cleanEmail = normalizeEmail(email);
+    // Never trim or mutate password
+    if (!cleanEmail || !pass) {
+      throw new AuthStageError('firebase', 'Email мен құпиясөзді толық енгізіңіз', {
+        code: 'auth/invalid-credential',
+        isAuthAccountCreated: false
+      });
+    }
+
+    try {
+      await signInWithEmailAndPassword(auth, cleanEmail, pass);
+    } catch (firebaseErr: any) {
+      const code = firebaseErr?.code || 'auth/unknown';
+      console.error('[auth:firebase] Login failed:', code, firebaseErr);
+      throw new AuthStageError('firebase', firebaseErr.message || 'Login failed', {
+        code,
+        originalError: firebaseErr,
+        isAuthAccountCreated: false
+      });
+    }
     addXpNotification(20, 'Штабқа қош келдіңіз! 🔥');
   };
 
@@ -706,86 +815,163 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     avatar: string,
     inviteCode?: string
   ) => {
-    const cred = await createUserWithEmailAndPassword(auth, email.trim(), pass);
-    const uid = cred.user.uid;
+    const cleanEmail = normalizeEmail(email);
+    // Never trim or mutate password
+    if (!cleanEmail || !pass) {
+      throw new AuthStageError('firebase', 'Email мен құпиясөзді толық енгізіңіз', {
+        code: 'auth/invalid-credential',
+        isAuthAccountCreated: false
+      });
+    }
+    if (pass.length < 6) {
+      throw new AuthStageError('firebase', 'Құпиясөз кемінде 6 таңбадан тұруы керек', {
+        code: 'auth/weak-password',
+        isAuthAccountCreated: false
+      });
+    }
 
-    const newProfile: SquadMember = {
-      id: uid,
-      name: name.trim() || 'Сквад мүшесі',
-      avatar: avatar || '🐺',
-      email: email.trim(),
-      status: 'online',
-      statusText: 'ҰБТ-ға дайындыққа кірісті',
-      xp: 200,
-      weeklyXp: 200,
-      streak: 1,
-      questionsToday: 0,
-      targetToday: 30,
-      totalQuestions: 0,
-      correctQuestions: 0,
-      accuracy: 0,
-      studyMinutes: 0,
-      strongestSubject: 'Қазақстан тарихы',
-      weakestSubject: 'Математикалық сауаттылық',
-      isCurrentUser: true,
-      role: 'member'
-    };
+    let cred: any;
 
-    const registered = await getDoc(doc(db, 'users', uid));
-    if (registered.exists()) await updateDoc(doc(db, 'users', uid), { name: newProfile.name, avatar: newProfile.avatar });
-    else await setDoc(doc(db, 'users', uid), { ...newProfile, createdAt: new Date().toISOString() });
+    // Stage 1: [auth:firebase]
+    try {
+      cred = await createUserWithEmailAndPassword(auth, cleanEmail, pass);
+    } catch (firebaseErr: any) {
+      const code = firebaseErr?.code || 'auth/unknown';
+      console.error('[auth:firebase] Registration failed:', code, firebaseErr);
+      throw new AuthStageError('firebase', firebaseErr.message || 'Registration failed', {
+        code,
+        originalError: firebaseErr,
+        isAuthAccountCreated: false
+      });
+    }
 
-    setCurrentUser(newProfile);
+    const user = cred.user;
 
-    // If invite code provided, join that group
-    if (inviteCode) {
-      await joinGroupByCode(inviteCode);
-    } else {
-      // Add to default squad
-      await writeMembership(DEFAULT_GROUP.id, uid, 'member', DEFAULT_GROUP.inviteCode);
+    // Stage 2: [auth:profile]
+    // Registration must distinguish AUTH ACCOUNT CREATED vs PROFILE SETUP FAILED
+    let userProfile: SquadMember;
+    try {
+      userProfile = await syncUserProfile(user, {
+        name: name.trim(),
+        avatar: avatar,
+        preferredInviteCode: inviteCode?.trim()
+      });
+      setCurrentUser(userProfile);
+      setProfileSetupError(null);
+    } catch (profileErr: any) {
+      console.error('[auth:profile] Profile setup failed after auth account creation:', profileErr);
+      const friendly = getFriendlyAuthErrorMessage(
+        new AuthStageError('profile', profileErr?.message || 'Profile setup failed', {
+          code: profileErr?.code || 'profile/setup-failed',
+          originalError: profileErr,
+          isAuthAccountCreated: true
+        })
+      );
+      setProfileSetupError(friendly.message);
+      throw new AuthStageError(
+        'profile',
+        'AUTH ACCOUNT CREATED: Аккаунт сәтті жасалды! Бірақ профильді дерекқорға баптау сәтсіз аяқталды [auth:profile]. Төмендегі «Қайта баптау» түймесін басыңыз.',
+        {
+          code: profileErr?.code || 'profile/setup-failed',
+          originalError: profileErr,
+          isAuthAccountCreated: true
+        }
+      );
+    }
+
+    // Stage 3: [auth:group]
+    // Group join failure must NOT make account registration fail!
+    try {
+      const cleanInviteCode = inviteCode?.trim();
+      if (cleanInviteCode) {
+        await joinGroupByCode(cleanInviteCode);
+      } else {
+        await writeMembership(DEFAULT_GROUP.id, user.uid, 'member', DEFAULT_GROUP.inviteCode);
+      }
+    } catch (groupErr) {
+      console.warn('[auth:group] Group join warning during registration (non-fatal):', groupErr);
     }
 
     addXpNotification(200, 'Тіркелу құтты болсын! +200 XP сыйлық!');
     triggerCelebration();
   };
 
-  const loginWithGoogle = async () => {
-    const cred = await signInWithPopup(auth, googleProvider);
-    const user = cred.user;
-    const userDoc = await getDoc(doc(db, 'users', user.uid));
-    if (!userDoc.exists()) {
-      const newProfile: SquadMember = {
-        id: user.uid,
-        name: user.displayName || 'Сквад мүшесі',
-        avatar: '⚡',
-        email: user.email || '',
-        status: 'online',
-        statusText: 'ҰБТ-ға дайындыққа кірісті',
-        xp: 200,
-        weeklyXp: 200,
-        streak: 1,
-        questionsToday: 0,
-        targetToday: 30,
-        totalQuestions: 0,
-        correctQuestions: 0,
-        accuracy: 0,
-        studyMinutes: 0,
-        strongestSubject: 'Қазақстан тарихы',
-        weakestSubject: 'Математикалық сауаттылық',
-        isCurrentUser: true,
-        role: 'member'
-      };
-      await setDoc(doc(db, 'users', user.uid), {
-        ...newProfile,
-        createdAt: new Date().toISOString()
+  const retryProfileSetup = async () => {
+    const user = auth.currentUser;
+    if (!user) {
+      throw new AuthStageError('firebase', 'Жүйеде белсенді қолданушы сессиясы жоқ. Қайта кіріңіз.', {
+        code: 'auth/no-current-user',
+        isAuthAccountCreated: false
       });
-      setCurrentUser(newProfile);
+    }
+    try {
+      const userProfile = await syncUserProfile(user);
+      setCurrentUser(userProfile);
+      setProfileSetupError(null);
+      try {
+        await writeMembership(DEFAULT_GROUP.id, user.uid, 'member', DEFAULT_GROUP.inviteCode);
+      } catch (groupErr) {
+        console.warn('[auth:group] Retry group membership note:', groupErr);
+      }
+      addXpNotification(50, 'Профиль сәтті бапталды!');
+    } catch (profileErr: any) {
+      console.error('[auth:profile] Retry profile setup failed:', profileErr);
+      const friendly = getFriendlyAuthErrorMessage(
+        new AuthStageError('profile', profileErr?.message || 'Retry failed', {
+          code: profileErr?.code || 'profile/setup-failed',
+          originalError: profileErr,
+          isAuthAccountCreated: true
+        })
+      );
+      setProfileSetupError(friendly.message);
+      throw new AuthStageError(
+        'profile',
+        friendly.message,
+        {
+          code: profileErr?.code || 'profile/setup-failed',
+          originalError: profileErr,
+          isAuthAccountCreated: true
+        }
+      );
+    }
+  };
+
+  const loginWithGoogle = async () => {
+    let cred: any;
+    try {
+      cred = await signInWithPopup(auth, googleProvider);
+    } catch (firebaseErr: any) {
+      const code = firebaseErr?.code || 'auth/unknown';
+      console.error('[auth:firebase] Google login failed:', code, firebaseErr);
+      throw new AuthStageError('firebase', firebaseErr.message || 'Google login failed', {
+        code,
+        originalError: firebaseErr,
+        isAuthAccountCreated: false
+      });
+    }
+
+    try {
+      const userProfile = await syncUserProfile(cred.user);
+      setCurrentUser(userProfile);
+    } catch (profileErr) {
+      console.warn('[auth:profile] Google sign-in profile sync note:', profileErr);
     }
     addXpNotification(50, 'Google арқылы сәтті кірдіңіз!');
   };
 
   const resetPassword = async (email: string) => {
-    await sendPasswordResetEmail(auth, email.trim());
+    const cleanEmail = normalizeEmail(email);
+    try {
+      await sendPasswordResetEmail(auth, cleanEmail);
+    } catch (firebaseErr: any) {
+      const code = firebaseErr?.code || 'auth/unknown';
+      console.error('[auth:firebase] Password reset failed:', code, firebaseErr);
+      throw new AuthStageError('firebase', firebaseErr.message || 'Password reset failed', {
+        code,
+        originalError: firebaseErr,
+        isAuthAccountCreated: false
+      });
+    }
   };
 
   const logout = async () => {
@@ -1151,19 +1337,22 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   // Material Actions
   const addMaterial = async (mat: Omit<Material, 'id' | 'createdAt' | 'createdBy' | 'creatorName'>) => {
+    const uid=auth.currentUser?.uid;
+    if(!uid||uid!==firebaseUser?.uid)throw new Error('Authentication required');
     const matId = `mat-${Date.now()}`;
     const newMat: Material = {
       ...mat,
       id: matId,
-      createdBy: firebaseUser?.uid || 'user',
+      createdBy: uid,
       creatorName: currentUser.name,
       groupId: currentGroup?.id,
       createdAt: new Date().toISOString()
     };
 
     try {
-      await setDoc(doc(db, 'materials', matId), newMat);
-      setMaterials((prev) => [newMat, ...prev]);
+      await setDoc(doc(db, 'materials', matId), removeUndefined(newMat));
+      if(auth.currentUser?.uid!==uid)throw new Error('Materials account changed');
+      setMaterials((prev) => [newMat, ...prev.filter(m=>m.id!==newMat.id)]);
       addXpNotification(50, 'Жаңа оқу материалы сәтті жүктелді! +50 XP 📚');
       triggerCelebration();
     } catch (err) {
@@ -1299,12 +1488,12 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   };
 
   const completeDailyMission = async () => {
-    let awarded = 300;
+    if (!firebaseUser || !dailyMission.completed || study.studyError || study.studyLoading) return;
+    let awarded = 0;
     if (firebaseUser) {
       try { awarded = await requestReward({ kind: 'daily' }); }
       catch (err) { addXpNotification(0, err instanceof Error ? err.message : 'XP сақталмады'); return; }
     }
-    setDailyMission((prev) => ({ ...prev, completed: true }));
     if (awarded > 0) addXpNotification(awarded, `Күнделікті миссия толық аяқталды! +${awarded} XP 🏆`);
     triggerCelebration();
 
@@ -1316,17 +1505,37 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   return (
     <AppContext.Provider
       value={{
+        ...study,
+        recordPersonalStudySession: async (subjectId,minutes) => {
+          const uid=auth.currentUser?.uid;
+          if(!uid||uid!==firebaseUser?.uid)throw new Error('Study account changed');
+          const result=await recordSubjectStudySession(subjectId,minutes);
+          if(uid&&auth.currentUser?.uid===uid&&result.stats){
+            setCurrentUser(previous=>previous.id===uid?{...previous,...result.stats}:previous);
+            if(typeof result.xpAwarded === 'number' && result.xpAwarded > 0)addXpNotification(result.xpAwarded,'Оқу уақыты сақталды');
+          }
+          return result;
+        },
+        saveStudyProfile: async profile => {
+          const saved = await study.saveStudyProfile(profile);
+          setCurrentUser(previous => previous.id === saved.userId ? {...previous, selectedSubjects: selectedStudySubjects(saved).map(id => studySubject(id)!.name.kk)} : previous);
+          return saved;
+        },
         firebaseUser,
         authLoading,
         currentUser,
-        isAuthenticated: !!firebaseUser,
+        isAuthenticated: !!firebaseUser && !profileSetupError && currentUser.id === firebaseUser.uid && currentUser.id !== 'u1',
+        profileSetupError,
+        isProfileSetupFailed: !!profileSetupError,
         currentGroup,
         group: currentGroup,
         myGroups,
         friends,
         allMembers,
         questions,
-        materials,
+        materials: auth.currentUser?.uid===firebaseUser?.uid&&materialsScope===`${firebaseUser?.uid || ''}:${currentGroup?.id || ''}`?materials:[],
+        materialsError: auth.currentUser?.uid===firebaseUser?.uid&&materialsScope===`${firebaseUser?.uid || ''}:${currentGroup?.id || ''}`?materialsError:null,
+        reloadMaterials: ()=>setMaterialsRevision(n=>n+1),
         mistakes,
         achievements,
         dailyMission,
@@ -1344,6 +1553,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         loginWithGoogle,
         resetPassword,
         logout,
+        retryProfileSetup,
         updateMyProfile,
         updateMyStatus,
         createGroup,

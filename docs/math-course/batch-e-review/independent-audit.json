@@ -1,0 +1,907 @@
+{
+  "implementation": "independent Python AST interpreter; no eval",
+  "records": 280,
+  "assessmentsChecked": 224,
+  "errors": [],
+  "factoryFileSha256": "764a32279799231439c37117b0cf9e7167203a22e06d1794ce203624e9e5a504",
+  "fileDigestEncoding": "UTF-8 with LF line endings",
+  "editorialApproval": false,
+  "answers": [
+    {
+      "id": "cf_math_e_space_incidence_03_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_e_space_incidence_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_e_space_incidence_05_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_e_space_incidence_06_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_e_space_incidence_07_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_e_space_incidence_08_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_e_space_incidence_09_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_e_space_incidence_10_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_e_space_parallelism_03_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_e_space_parallelism_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_e_space_parallelism_05_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_e_space_parallelism_06_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_e_space_parallelism_07_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_e_space_parallelism_08_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_e_space_parallelism_09_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_e_space_parallelism_10_v1",
+      "answer": 11.0
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_03_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_05_v1",
+      "answer": 90
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_06_v1",
+      "answer": 90
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_07_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_08_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_09_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_10_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_e_prisms_structure_03_v1",
+      "answer": 10
+    },
+    {
+      "id": "cf_math_e_prisms_structure_04_v1",
+      "answer": 18
+    },
+    {
+      "id": "cf_math_e_prisms_structure_05_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_e_prisms_structure_06_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_e_prisms_structure_07_v1",
+      "answer": 7.0
+    },
+    {
+      "id": "cf_math_e_prisms_structure_08_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_e_prisms_structure_09_v1",
+      "answer": 90
+    },
+    {
+      "id": "cf_math_e_prisms_structure_10_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_e_pyramids_structure_03_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_e_pyramids_structure_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_e_pyramids_structure_05_v1",
+      "answer": 10
+    },
+    {
+      "id": "cf_math_e_pyramids_structure_06_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_e_pyramids_structure_07_v1",
+      "answer": 8
+    },
+    {
+      "id": "cf_math_e_pyramids_structure_08_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_e_pyramids_structure_09_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_e_pyramids_structure_10_v1",
+      "answer": 16.0
+    },
+    {
+      "id": "cf_math_e_cylinder_structure_03_v1",
+      "answer": 8
+    },
+    {
+      "id": "cf_math_e_cylinder_structure_04_v1",
+      "answer": 12
+    },
+    {
+      "id": "cf_math_e_cylinder_structure_05_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_e_cylinder_structure_06_v1",
+      "answer": 32
+    },
+    {
+      "id": "cf_math_e_cylinder_structure_07_v1",
+      "answer": 2.5
+    },
+    {
+      "id": "cf_math_e_cylinder_structure_08_v1",
+      "answer": 90
+    },
+    {
+      "id": "cf_math_e_cylinder_structure_09_v1",
+      "answer": 9.0
+    },
+    {
+      "id": "cf_math_e_cylinder_structure_10_v1",
+      "answer": 6.0
+    },
+    {
+      "id": "cf_math_e_cone_structure_03_v1",
+      "answer": 13.0
+    },
+    {
+      "id": "cf_math_e_cone_structure_04_v1",
+      "answer": 8
+    },
+    {
+      "id": "cf_math_e_cone_structure_05_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_e_cone_structure_06_v1",
+      "answer": 16
+    },
+    {
+      "id": "cf_math_e_cone_structure_07_v1",
+      "answer": 15.0
+    },
+    {
+      "id": "cf_math_e_cone_structure_08_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_e_cone_structure_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_e_cone_structure_10_v1",
+      "answer": 13.0
+    },
+    {
+      "id": "cf_math_e_sphere_structure_03_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_e_sphere_structure_04_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_e_sphere_structure_05_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_e_sphere_structure_06_v1",
+      "answer": 18
+    },
+    {
+      "id": "cf_math_e_sphere_structure_07_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_e_sphere_structure_08_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_e_sphere_structure_09_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_e_sphere_structure_10_v1",
+      "answer": 20.0
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_03_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_05_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_06_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_07_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_08_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_09_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_e_polyhedron_sections_10_v1",
+      "answer": 13
+    },
+    {
+      "id": "cf_math_e_space_angles_03_v1",
+      "answer": 90
+    },
+    {
+      "id": "cf_math_e_space_angles_04_v1",
+      "answer": 60
+    },
+    {
+      "id": "cf_math_e_space_angles_05_v1",
+      "answer": 60
+    },
+    {
+      "id": "cf_math_e_space_angles_06_v1",
+      "answer": 30
+    },
+    {
+      "id": "cf_math_e_space_angles_07_v1",
+      "answer": 45
+    },
+    {
+      "id": "cf_math_e_space_angles_08_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_e_space_angles_09_v1",
+      "answer": 90
+    },
+    {
+      "id": "cf_math_e_space_angles_10_v1",
+      "answer": 0.9230769230769231
+    },
+    {
+      "id": "cf_math_e_space_distances_03_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_e_space_distances_04_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_e_space_distances_05_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_e_space_distances_06_v1",
+      "answer": 12
+    },
+    {
+      "id": "cf_math_e_space_distances_07_v1",
+      "answer": 15.0
+    },
+    {
+      "id": "cf_math_e_space_distances_08_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_e_space_distances_09_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_e_space_distances_10_v1",
+      "answer": 22.0
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_03_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_05_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_06_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_07_v1",
+      "answer": 12
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_08_v1",
+      "answer": 90
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_09_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_10_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_e_prism_surface_03_v1",
+      "answer": 150
+    },
+    {
+      "id": "cf_math_e_prism_surface_04_v1",
+      "answer": 72
+    },
+    {
+      "id": "cf_math_e_prism_surface_05_v1",
+      "answer": 160
+    },
+    {
+      "id": "cf_math_e_prism_surface_06_v1",
+      "answer": 52
+    },
+    {
+      "id": "cf_math_e_prism_surface_07_v1",
+      "answer": 74
+    },
+    {
+      "id": "cf_math_e_prism_surface_08_v1",
+      "answer": 54
+    },
+    {
+      "id": "cf_math_e_prism_surface_09_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_e_prism_surface_10_v1",
+      "answer": 90
+    },
+    {
+      "id": "cf_math_e_prism_volume_03_v1",
+      "answer": 126
+    },
+    {
+      "id": "cf_math_e_prism_volume_04_v1",
+      "answer": 64
+    },
+    {
+      "id": "cf_math_e_prism_volume_05_v1",
+      "answer": 240.0
+    },
+    {
+      "id": "cf_math_e_prism_volume_06_v1",
+      "answer": 24.0
+    },
+    {
+      "id": "cf_math_e_prism_volume_07_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_e_prism_volume_08_v1",
+      "answer": 27
+    },
+    {
+      "id": "cf_math_e_prism_volume_09_v1",
+      "answer": 27
+    },
+    {
+      "id": "cf_math_e_prism_volume_10_v1",
+      "answer": 444
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_03_v1",
+      "answer": 80
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_04_v1",
+      "answer": 90.0
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_05_v1",
+      "answer": 42
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_06_v1",
+      "answer": 40
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_07_v1",
+      "answer": 39
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_08_v1",
+      "answer": 25
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_09_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_10_v1",
+      "answer": 96.0
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_03_v1",
+      "answer": 24.0
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_04_v1",
+      "answer": 65
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_05_v1",
+      "answer": 36
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_06_v1",
+      "answer": 60
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_07_v1",
+      "answer": 320.0
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_08_v1",
+      "answer": 49
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_09_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_10_v1",
+      "answer": 90.0
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_03_v1",
+      "answer": 64
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_04_v1",
+      "answer": 36.0
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_05_v1",
+      "answer": 288.0
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_06_v1",
+      "answer": 18.0
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_07_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_08_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_09_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_10_v1",
+      "answer": 252.0
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_03_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_04_v1",
+      "answer": 35.0
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_05_v1",
+      "answer": 60.0
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_06_v1",
+      "answer": 72
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_07_v1",
+      "answer": 144
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_08_v1",
+      "answer": 40
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_09_v1",
+      "answer": 25.0
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_10_v1",
+      "answer": 28
+    },
+    {
+      "id": "cf_math_e_composite_solids_03_v1",
+      "answer": 54
+    },
+    {
+      "id": "cf_math_e_composite_solids_04_v1",
+      "answer": 40
+    },
+    {
+      "id": "cf_math_e_composite_solids_05_v1",
+      "answer": 104
+    },
+    {
+      "id": "cf_math_e_composite_solids_06_v1",
+      "answer": 54.0
+    },
+    {
+      "id": "cf_math_e_composite_solids_07_v1",
+      "answer": 48
+    },
+    {
+      "id": "cf_math_e_composite_solids_08_v1",
+      "answer": 30
+    },
+    {
+      "id": "cf_math_e_composite_solids_09_v1",
+      "answer": 24
+    },
+    {
+      "id": "cf_math_e_composite_solids_10_v1",
+      "answer": 1920
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_03_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_04_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_05_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_06_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_07_v1",
+      "answer": -5
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_08_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_10_v1",
+      "answer": -1
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_03_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_04_v1",
+      "answer": -9
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_05_v1",
+      "answer": -8
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_06_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_07_v1",
+      "answer": -3
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_08_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_09_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_10_v1",
+      "answer": -4
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_03_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_04_v1",
+      "answer": 13.0
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_05_v1",
+      "answer": 10.0
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_06_v1",
+      "answer": 7.0
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_07_v1",
+      "answer": 6.0
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_08_v1",
+      "answer": 15
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_09_v1",
+      "answer": 9.0
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_10_v1",
+      "answer": 28
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_03_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_04_v1",
+      "answer": 10
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_05_v1",
+      "answer": -1
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_06_v1",
+      "answer": 9
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_07_v1",
+      "answer": 12
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_08_v1",
+      "answer": -8
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_09_v1",
+      "answer": 90
+    },
+    {
+      "id": "cf_math_e_vector_3d_scalar_product_10_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_03_v1",
+      "answer": 90
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_04_v1",
+      "answer": 0.5
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_05_v1",
+      "answer": 180
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_06_v1",
+      "answer": 60
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_07_v1",
+      "answer": 0.7901234567901234
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_08_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_09_v1",
+      "answer": 90
+    },
+    {
+      "id": "cf_math_e_vector_3d_angle_10_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_03_v1",
+      "answer": 12
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_04_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_05_v1",
+      "answer": -1
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_06_v1",
+      "answer": -2.0
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_07_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_08_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_10_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_e_space_transformations_03_v1",
+      "answer": 8
+    },
+    {
+      "id": "cf_math_e_space_transformations_04_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_e_space_transformations_05_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_e_space_transformations_06_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_e_space_transformations_07_v1",
+      "answer": 8
+    },
+    {
+      "id": "cf_math_e_space_transformations_08_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_e_space_transformations_09_v1",
+      "answer": 12
+    },
+    {
+      "id": "cf_math_e_space_transformations_10_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_03_v1",
+      "answer": 80.0
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_04_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_05_v1",
+      "answer": 360.0
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_06_v1",
+      "answer": 240.0
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_07_v1",
+      "answer": 10.0
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_08_v1",
+      "answer": 28.0
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_09_v1",
+      "answer": 126
+    },
+    {
+      "id": "cf_math_e_pyramid_surface_10_v1",
+      "answer": 360.0
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_03_v1",
+      "answer": 90.0
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_04_v1",
+      "answer": 32.0
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_05_v1",
+      "answer": 70.0
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_06_v1",
+      "answer": 108.0
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_07_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_08_v1",
+      "answer": 0.3333333333333333
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_09_v1",
+      "answer": 0.125
+    },
+    {
+      "id": "cf_math_e_pyramid_volume_10_v1",
+      "answer": 189.0
+    }
+  ]
+}

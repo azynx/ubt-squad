@@ -1,0 +1,151 @@
+{
+  "run": 8,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/exponential_substitution",
+      "name": "Көрсеткіштік теңдеудегі алмастыру"
+    },
+    {
+      "skillId": "math@2026/skill/logarithm_definition",
+      "name": "Логарифмнің анықтамасы"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_b_exponential_substitution_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6c7ada58b6402bb326674b0e8a82c8d5f92c8c8fa3cb1b73d4654a7d3c9ba441"
+    },
+    {
+      "id": "cf_math_b_exponential_substitution_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f0552b09bc234d8dd21e36c50afbbd09df6eec6d7c9223fe85b33e0505e128f0"
+    },
+    {
+      "id": "cf_math_b_exponential_substitution_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f6b029505cfe179654feb842a3a0d004ea8c909edd8a6edbc993aa2ccf146886"
+    },
+    {
+      "id": "cf_math_b_exponential_substitution_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3da31c6b01d37811db70fa743ae5761ef535de7fd894f24a0c1bf5b4a2d4306b"
+    },
+    {
+      "id": "cf_math_b_exponential_substitution_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "83d7fde4009f104bc493281ded1ecd0db17c6db79caac186069fa8e19a0555c6"
+    },
+    {
+      "id": "cf_math_b_exponential_substitution_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f1a12495f47034ac0ae0417bdcd22677d94e4fd5cc8e72caed67127be9ee2f11"
+    },
+    {
+      "id": "cf_math_b_exponential_substitution_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4cc09a7ce359572ab8820e2d7ed110dc55a8f0cff0d8b8e8c041ce681be67166"
+    },
+    {
+      "id": "cf_math_b_exponential_substitution_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0a368e1ef8be9e5c297c8eecfe6bc07d2e7892e5a0b29a4f74fa9d284e2d59ad"
+    },
+    {
+      "id": "cf_math_b_exponential_substitution_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "884fce03f4ac2fc57ef65f78cb6d139f401b0fc33070386cf117c702ff94aa24"
+    },
+    {
+      "id": "cf_math_b_exponential_substitution_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e1d03f405dde72da1e0e6857fdd2ba389004a75142a0351bebbf6f565e8cadf4"
+    },
+    {
+      "id": "cf_math_b_logarithm_definition_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "19a961a9a28f987c43d021a9c27fefd24d9fec03310963172a117a4959a9374e"
+    },
+    {
+      "id": "cf_math_b_logarithm_definition_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "10704785990e4bc424a55c521e085fcb5f16600db587162a1e82f17dc6b4ab3a"
+    },
+    {
+      "id": "cf_math_b_logarithm_definition_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c26e137d946e9b7c661de56da08842a4ca96fff261f49adc8747786e3e026888"
+    },
+    {
+      "id": "cf_math_b_logarithm_definition_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a148fb79a944f74c28ae1c9565574743609470330997d5df01df8b617c707d3e"
+    },
+    {
+      "id": "cf_math_b_logarithm_definition_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "619be12f6c61c283ed23eb5d4df99f8a20ed82346695a042223476dfae4d2982"
+    },
+    {
+      "id": "cf_math_b_logarithm_definition_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ba04029e7ef67a3f7ab1ee88460f65f9a2b278d41703980a614fcbb7fab7b159"
+    },
+    {
+      "id": "cf_math_b_logarithm_definition_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "43372f9c6513fed50d2ca3ab8da965eb58521db5d68036ced11c10d3175074e4"
+    },
+    {
+      "id": "cf_math_b_logarithm_definition_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b5bc7bff5aa9c3f2516400b680e104d3e508e3c8685b326411294323c9b973a0"
+    },
+    {
+      "id": "cf_math_b_logarithm_definition_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "df794e9a3fe4839cc1eec45e555d8a525a6c6d4bfd02b3fba4dbd52802779bda"
+    },
+    {
+      "id": "cf_math_b_logarithm_definition_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "84c250d818d5d750d903d2d6f591bf9533f8de118b09518de9fdd5b1d31db8ff"
+    }
+  ]
+}

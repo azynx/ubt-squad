@@ -1,0 +1,219 @@
+{
+  "run": 12,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/vector_3d_operations",
+      "name": "Кеңістіктегі векторларға амалдар"
+    },
+    {
+      "skillId": "math@2026/skill/vector_3d_length",
+      "name": "Кеңістіктегі вектор ұзындығы"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_e_vector_3d_operations_02_v1",
+      "revision": 2,
+      "contentDigest": "fd82295f6e79bd6facdfe4d6897ddd1f71c1c84b99181746bd9a17b9b12dbbae"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_03_v1",
+      "revision": 2,
+      "contentDigest": "52a514b41c53d32cd9fbb7f16ad4f8c4fea1715f889e5b6326264e553b4d67ca"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_05_v1",
+      "revision": 2,
+      "contentDigest": "e33f27525ef375bc27936ee4b0c2a130e0404a8316d4b7886d489228a55476b9"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_07_v1",
+      "revision": 2,
+      "contentDigest": "27bb232fb925469b7bf53c436d8af859d016f898040a0e8104c76ded717b44de"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_10_v1",
+      "revision": 2,
+      "contentDigest": "82f1c581d4f215005d1aeb4a96eeb8bb7e380038ca6d40fa080b6cde916a7414"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_01_v1",
+      "revision": 2,
+      "contentDigest": "e012ff845448f806142faac40000b2136422135d6739d8d1bd434b0639faaa7b"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_03_v1",
+      "revision": 2,
+      "contentDigest": "50c4e5a3a6cdc8318a517ef10813e6e9a0bbee2272bf8e3a4f8151682484afdf"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_06_v1",
+      "revision": 2,
+      "contentDigest": "d7ebf5731ff594ef8fafb2f1684786740a27c626f434e76b5d7e66f4398432ef"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_07_v1",
+      "revision": 2,
+      "contentDigest": "873eb58c39f5eb869fc2fe8fb67e7ceb40fa49ecff15fb3c2f309f695c6221d6"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_10_v1",
+      "revision": 2,
+      "contentDigest": "9d7734d1c5587972c11e003e88c5379b63a93188092bf789f87ffd4a19058c95"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_e_vector_3d_operations_01_v1",
+      "type": "vector3d"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_02_v1",
+      "type": "vector3d"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_01_v1",
+      "type": "vector3d"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_02_v1",
+      "type": "vector3d"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_e_vector_3d_operations_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1977049a7be8975c6f5673627ca4302247eb7547c4f5deaa658bde3bffb63f96"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "fd82295f6e79bd6facdfe4d6897ddd1f71c1c84b99181746bd9a17b9b12dbbae"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "52a514b41c53d32cd9fbb7f16ad4f8c4fea1715f889e5b6326264e553b4d67ca"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "bf6da8b7b8025a29b4c813f67d5213d4702921d1564ace429f84cd87d3a7a97e"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "e33f27525ef375bc27936ee4b0c2a130e0404a8316d4b7886d489228a55476b9"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "fed673c65260ee9af04541028ae57aa302ff95cabd88bd5a921e33fbe2945e86"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "27bb232fb925469b7bf53c436d8af859d016f898040a0e8104c76ded717b44de"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0e98ee3e1fa5f59e583657110348db7b6cc01891360d601521f81451e049dba7"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4df14d99d97015dd3ea5e5615243c5c651370ab41990e68e52dd8e8b0a5186f6"
+    },
+    {
+      "id": "cf_math_e_vector_3d_operations_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "82f1c581d4f215005d1aeb4a96eeb8bb7e380038ca6d40fa080b6cde916a7414"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "e012ff845448f806142faac40000b2136422135d6739d8d1bd434b0639faaa7b"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d6c18e3d1a20a7c2253fdc0e87eb01d2cd1b6ccdd6c162f3502049f466c70cee"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "50c4e5a3a6cdc8318a517ef10813e6e9a0bbee2272bf8e3a4f8151682484afdf"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "bb7082d65fa1590566d54083fee3cbb377ee6007472d8ee1accecc23405f795a"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cebb197470b4c2c12ab4eb2fd76ee2369fa63b8021f077da89d551a1dcc0a520"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "d7ebf5731ff594ef8fafb2f1684786740a27c626f434e76b5d7e66f4398432ef"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "873eb58c39f5eb869fc2fe8fb67e7ceb40fa49ecff15fb3c2f309f695c6221d6"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4e7daa6a6688c088163ad391be1439c70b57eb09a7e9921930bbd68f9bfdf122"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b1f800a7da2727566b58611ad32ee8c71bed138cd0f5d01b67866bbf377b325d"
+    },
+    {
+      "id": "cf_math_e_vector_3d_length_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "9d7734d1c5587972c11e003e88c5379b63a93188092bf789f87ffd4a19058c95"
+    }
+  ]
+}

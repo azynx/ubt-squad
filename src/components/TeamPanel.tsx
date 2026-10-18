@@ -86,45 +86,47 @@ export const TeamPanel: React.FC = () => {
       </div>
 
       {/* Member Profile Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
         {allMembers.map((member) => (
           <div
             key={member.id}
-            className="p-6 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl space-y-4 flex flex-col justify-between"
+            className="p-5 sm:p-6 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl space-y-4 flex flex-col justify-between min-w-0"
           >
             <div>
-              {/* Top Row: Avatar & Status */}
-              <div className="flex items-start justify-between gap-3 mb-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-14 h-14 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-3xl shrink-0">
-                    {member.avatar}
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-white">{member.name}</h3>
-                    <p className="text-xs text-slate-400 flex items-center gap-1.5 mt-0.5">
-                      <span
-                        className={`w-2 h-2 rounded-full ${
-                          member.status === 'studying'
-                            ? 'bg-emerald-500'
-                            : member.status === 'resting'
-                            ? 'bg-amber-400'
-                            : 'bg-slate-500'
-                        }`}
-                      />
-                      <span>
-                        {member.status === 'studying'
-                          ? 'Оқып жатыр'
-                          : member.status === 'resting'
-                          ? 'Демалыста'
-                          : 'Offline'}
-                      </span>
-                    </p>
-                  </div>
+              {/* Top Row: Avatar, Name & XP */}
+              <div className="flex items-start gap-3.5 mb-3 min-w-0">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-2xl sm:text-3xl shrink-0">
+                  {member.avatar}
                 </div>
+                <div className="flex-1 min-w-0 space-y-1">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 min-w-0">
+                    <h3 className="text-sm sm:text-base font-bold text-white truncate" title={member.name}>
+                      {member.name}
+                    </h3>
+                    <span className="self-start sm:self-auto text-xs font-mono font-black text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-xl border border-amber-500/20 shrink-0 whitespace-nowrap">
+                      {member.xp.toLocaleString()} XP
+                    </span>
+                  </div>
 
-                <span className="text-xs font-mono font-black text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-xl border border-amber-500/20">
-                  {member.xp.toLocaleString()} XP
-                </span>
+                  <p className="text-xs text-slate-400 flex items-center gap-1.5">
+                    <span
+                      className={`w-2 h-2 rounded-full shrink-0 ${
+                        member.status === 'studying'
+                          ? 'bg-emerald-500'
+                          : member.status === 'resting'
+                          ? 'bg-amber-400'
+                          : 'bg-slate-500'
+                      }`}
+                    />
+                    <span className="truncate">
+                      {member.status === 'studying'
+                        ? 'Оқып жатыр'
+                        : member.status === 'resting'
+                        ? 'Демалыста'
+                        : 'Offline'}
+                    </span>
+                  </p>
+                </div>
               </div>
 
               {/* Stats badges */}
@@ -145,13 +147,17 @@ export const TeamPanel: React.FC = () => {
 
               {/* Strongest & Weakest info */}
               <div className="mt-3 space-y-1.5 text-xs">
-                <div className="flex items-center justify-between text-slate-300">
-                  <span className="text-slate-400 text-[11px]">Күшті жағы:</span>
-                  <span className="font-semibold text-emerald-300">{member.strongestSubject}</span>
+                <div className="flex items-center justify-between gap-2 text-slate-300 min-w-0">
+                  <span className="text-slate-400 text-[11px] shrink-0">Күшті жағы:</span>
+                  <span className="font-semibold text-emerald-300 truncate text-right" title={member.strongestSubject}>
+                    {member.strongestSubject}
+                  </span>
                 </div>
-                <div className="flex items-center justify-between text-slate-300">
-                  <span className="text-slate-400 text-[11px]">Әлсіз тақырыбы:</span>
-                  <span className="font-semibold text-rose-300">{member.weakestSubject}</span>
+                <div className="flex items-center justify-between gap-2 text-slate-300 min-w-0">
+                  <span className="text-slate-400 text-[11px] shrink-0">Әлсіз тақырыбы:</span>
+                  <span className="font-semibold text-rose-300 truncate text-right" title={member.weakestSubject}>
+                    {member.weakestSubject}
+                  </span>
                 </div>
               </div>
             </div>

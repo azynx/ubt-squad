@@ -1,0 +1,172 @@
+{
+  "run": 12,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/function_graphs",
+      "name": "Функция графигін оқу"
+    },
+    {
+      "skillId": "math@2026/skill/function_transformations",
+      "name": "Функция графигін түрлендіру"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_c_function_graphs_01_v1",
+      "type": "function"
+    },
+    {
+      "id": "cf_math_c_function_graphs_02_v1",
+      "type": "function"
+    },
+    {
+      "id": "cf_math_c_function_graphs_03_v1",
+      "type": "function"
+    },
+    {
+      "id": "cf_math_c_function_transformations_01_v1",
+      "type": "function"
+    },
+    {
+      "id": "cf_math_c_function_transformations_02_v1",
+      "type": "function"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_c_function_graphs_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c543b9c7f92d6906fc400168ef4b2d6c95c9c642f5b42c64932ff670f13a4d82"
+    },
+    {
+      "id": "cf_math_c_function_graphs_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c69b4b35e5237147288be279a464718dff0a63b367e045d41082b63fe729db4a"
+    },
+    {
+      "id": "cf_math_c_function_graphs_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "951fb222780e65f86f8070edf93efb66f3cc4dd778abdb43dfad533e7d4b99f4"
+    },
+    {
+      "id": "cf_math_c_function_graphs_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "399a3f97a9871fa746e3472467c9cb3c5afa087fbf078f90b346083dc0692d92"
+    },
+    {
+      "id": "cf_math_c_function_graphs_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e6d16ba0fb1ec9fe8e06a8c32564dc2d6ff5835af2d18a12eab9ee6e0e4fa11c"
+    },
+    {
+      "id": "cf_math_c_function_graphs_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e28793292dbf14b9a1160e62e367f132450bb765cadf607a69f88f2b58109d3a"
+    },
+    {
+      "id": "cf_math_c_function_graphs_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5cc8608e001828ebf6f3d656ca190ec0738fd62305033f28012a75cc00f3d166"
+    },
+    {
+      "id": "cf_math_c_function_graphs_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "54663f11e9510c14955c55530a2e604fbc061db5e36bcf88b23f56cf514d514a"
+    },
+    {
+      "id": "cf_math_c_function_graphs_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e1f8853184bb049c670d55b9967e28d1d315e9702466cbdf91e0cc44a62ccacc"
+    },
+    {
+      "id": "cf_math_c_function_graphs_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "98c417e6917981060ca690cb77e52b4ea13c6d2b18988ace6655518c300062d3"
+    },
+    {
+      "id": "cf_math_c_function_transformations_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "74a355b4bc6b634c01b8304d3ab91069e896938d0bcf5935eb24a4af18c81dc9"
+    },
+    {
+      "id": "cf_math_c_function_transformations_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "93316ce10969499d25280516f771524853e47ebf7f5904cc161e30cf662a7fcb"
+    },
+    {
+      "id": "cf_math_c_function_transformations_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f7c9989b02ee86f1fe7b27bbf4c5d00a9becee4813ccb0488dabbf0b902f2c5d"
+    },
+    {
+      "id": "cf_math_c_function_transformations_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9619dd5f64f61c6ed0370ee68330fb84052867802af40ce12a15acfe8351d633"
+    },
+    {
+      "id": "cf_math_c_function_transformations_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d66d38c8c85d5b9fb6e680015ae7369d3845636937a09fc3ae3b7dfd21a6a529"
+    },
+    {
+      "id": "cf_math_c_function_transformations_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1a9d0880a1c56c036d71108865d3a988db763bb3fcd7c1b73337d6ebc0e1c6a4"
+    },
+    {
+      "id": "cf_math_c_function_transformations_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0b673fec8a3026b24038ce23f9f75ee7cda160b487d33fd64fcc1d0415933cbc"
+    },
+    {
+      "id": "cf_math_c_function_transformations_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0becbb5e5d6b9098f5c0239cb0201b020b36055c2cb5808fd763ffaf1e3fce29"
+    },
+    {
+      "id": "cf_math_c_function_transformations_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9487ca5a7e232721e7d75e9fbc4602719c2d874cc157f38cd333d8d319cacc19"
+    },
+    {
+      "id": "cf_math_c_function_transformations_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9e4372f6d2790ad5260fa3cde2e54951b75f1c6630e442821813bac0db1d5bf5"
+    }
+  ]
+}

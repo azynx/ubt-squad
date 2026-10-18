@@ -1,3 +1,4 @@
+import {StudyOnboardingGate} from './components/study/StudyOnboarding';
 import React from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { Navbar } from './components/Navbar';
@@ -29,13 +30,21 @@ import { SquadFlowMain } from './components/flow/SquadFlowMain';
 import { CreatorProfileModal } from './components/flow/CreatorProfileModal';
 import { CoursesHub } from './components/courses/CoursesHub';
 import { FirestoreQuotaBanner } from './components/common/FirestoreQuotaBanner';
+import { shouldShowPublicLanding } from './components/landing/landingRoute';
+import { learnSubjectFromPath, useSubjectHubRouting } from './features/subjectHub/routing';
+const PublicLanding = React.lazy(() => import('./components/landing/PublicLanding').then(module => ({ default: module.PublicLanding })));
 const SquadStoryMain = React.lazy(() => import('./components/story/SquadStoryMain').then(module => ({ default: module.SquadStoryMain })));
+const SquadPlannerMain = React.lazy(() => import('./features/planner/SquadPlannerMain').then(module => ({default:module.SquadPlannerMain})));
+const KnowledgeMapMain = React.lazy(() => import('./features/knowledgeMap/KnowledgeMapMain').then(module => ({default:module.KnowledgeMapMain})));
+const SubjectHubMain = React.lazy(() => import('./features/subjectHub/SubjectHubMain').then(module => ({default:module.SubjectHubMain})));
+const ContentFactoryAdmin = React.lazy(() => import('./features/contentFactory/ContentFactoryAdmin').then(module => ({default:module.ContentFactoryAdmin})));
 
 const AppContent: React.FC = () => {
-  const { activeTab, setActiveTab, isAuthenticated } = useApp();
+  const { activeTab, setActiveTab, isAuthenticated, profileSetupError } = useApp();
   const [isQuestionManagerOpen, setIsQuestionManagerOpen] = React.useState(false);
   const [questionManagerSubject, setQuestionManagerSubject] = React.useState<'history' | 'math_literacy'>('math_literacy');
   const [urlCreatorId, setUrlCreatorId] = React.useState<string | null>(null);
+  useSubjectHubRouting(activeTab, setActiveTab);
 
   React.useEffect(() => {
     (window as any).__openAdminQuestionManager = (
@@ -70,8 +79,10 @@ const AppContent: React.FC = () => {
     if (typeof window !== 'undefined') {
       const searchParams = new URLSearchParams(window.location.search);
       const tabParam = searchParams.get('tab');
-      if (tabParam) {
-        if (tabParam === 'flow' || tabParam === 'squad-flow' || tabParam === 'squad_flow') {
+      if (tabParam && learnSubjectFromPath(window.location.pathname) === null) {
+        if (tabParam === 'squad-planner' || tabParam === 'squad_planner' || tabParam === 'planner') {
+          setActiveTab('squad_planner');
+        } else if (tabParam === 'flow' || tabParam === 'squad-flow' || tabParam === 'squad_flow') {
           setActiveTab('flow');
         } else if (tabParam === 'courses' || tabParam === 'kurs' || tabParam === 'kurslar') {
           setActiveTab('courses');
@@ -83,6 +94,8 @@ const AppContent: React.FC = () => {
           setActiveTab('squad_story');
         } else if (tabParam === 'mock-unt' || tabParam === 'mock_unt') {
           setActiveTab('mock_unt');
+        } else if (tabParam === 'squad_english') {
+          setActiveTab('squad_english');
         } else if (tabParam === 'history_chronicle') {
           setActiveTab('history_chronicle');
         } else if (tabParam === 'history' || tabParam === 'math') {
@@ -102,7 +115,12 @@ const AppContent: React.FC = () => {
   }, [setActiveTab]);
 
   const renderActiveTab = () => {
+    if (activeTab.startsWith('learn:')) return <React.Suspense fallback={<div className="p-8 text-slate-300" role="status">SQUAD LEARNING…</div>}><SubjectHubMain key={activeTab} subjectId={activeTab.slice(6)}/></React.Suspense>;
     switch (activeTab) {
+      case 'knowledge_map':
+        return <React.Suspense fallback={<div className="p-8 text-slate-300">SQUAD TWIN…</div>}><KnowledgeMapMain/></React.Suspense>;
+      case 'squad_planner':
+        return <React.Suspense fallback={<div className="p-8 text-stone-200">SQUAD PLANNER…</div>}><SquadPlannerMain/></React.Suspense>;
       case 'dashboard':
         return <Dashboard />;
       case 'courses':
@@ -119,6 +137,8 @@ const AppContent: React.FC = () => {
         return <AlinurDjtCourseMain />;
       case 'history_chronicle':
         return <React.Suspense fallback={<div className="p-8 text-slate-300">Мұрағат жүктелуде…</div>}><SquadStoryMain key="history_chronicle" courseId="history_chronicle" /></React.Suspense>;
+      case 'squad_english':
+        return <React.Suspense fallback={<div className="p-8 text-stone-200">История загружается…</div>}><SquadStoryMain key="squad_english" courseId="squad_english" /></React.Suspense>;
       case 'squad_story':
       case 'story':
         return <React.Suspense fallback={<div className="p-8 text-slate-300">SQUAD STORY жүктелуде…</div>}><SquadStoryMain /></React.Suspense>;
@@ -150,6 +170,8 @@ const AppContent: React.FC = () => {
         return <SquadChat />;
       case 'admin':
         return <AdminPanel />;
+      case 'content_factory':
+        return <React.Suspense fallback={<p>Editorial workspace…</p>}><ContentFactoryAdmin/></React.Suspense>;
       default:
         return <Dashboard />;
     }
@@ -184,13 +206,16 @@ const AppContent: React.FC = () => {
     );
   }
 
+  if (shouldShowPublicLanding({authenticated:isAuthenticated,profileError:profileSetupError,activeTab,pathname:window.location.pathname,search:window.location.search,telegramData:(window as any).Telegram?.WebApp?.initData || ''})) {
+    return <React.Suspense fallback={<div className="min-h-screen bg-[#0B1220]" aria-busy="true"/>}><PublicLanding/></React.Suspense>;
+  }
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950">
       {/* Floating XP Toast Notifications */}
       <XPToasts />
 
       {/* Floating Live AI Curator: Али */}
-      <AliCuratorWidget />
+      <div className="squad-study-widget"><AliCuratorWidget /></div>
 
       {/* Private Group Authentication / Onboarding */}
       {!isAuthenticated && <AuthModal />}
@@ -246,6 +271,7 @@ export default function App() {
   return (
     <AppProvider>
       <AppContent />
+      <StudyOnboardingGate />
     </AppProvider>
   );
 }

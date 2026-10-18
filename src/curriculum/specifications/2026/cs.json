@@ -1,0 +1,367 @@
+{
+  "id": "cs@2026",
+  "subjectId": "cs",
+  "program": "full_unt",
+  "specVersion": "2026",
+  "effectiveFrom": "2026",
+  "effectiveDatePrecision": "year",
+  "status": "active",
+  "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+  "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+  "sourceLanguage": "kk",
+  "variant": "standard",
+  "checkedOn": "2026-10-08",
+  "sections": [
+    {
+      "kind": "official_section",
+      "id": "cs@2026/section/01",
+      "officialCode": "01",
+      "officialName": "Компьютерлік жүйелер",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "cs@2026/topic/01",
+          "subjectId": "cs",
+          "specId": "cs@2026",
+          "sectionId": "cs@2026/section/01",
+          "officialCode": "01",
+          "officialName": "Компьютердің құрылғылары",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "cs@2026/topic/02",
+          "subjectId": "cs",
+          "specId": "cs@2026",
+          "sectionId": "cs@2026/section/01",
+          "officialCode": "02",
+          "officialName": "Компьютерлік желілер. Компьютерлік желілерді ұйымдастыру. Ақпараттық қауіпсіздік",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "cs@2026/section/02",
+      "officialCode": "02",
+      "officialName": "Ақпараттық процестер",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "cs@2026/topic/03",
+          "subjectId": "cs",
+          "specId": "cs@2026",
+          "sectionId": "cs@2026/section/02",
+          "officialCode": "03",
+          "officialName": "Ақпаратты ұсыну және өлшеу. Ақпаратты кодтау",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "cs@2026/topic/04",
+          "subjectId": "cs",
+          "specId": "cs@2026",
+          "sectionId": "cs@2026/section/02",
+          "officialCode": "04",
+          "officialName": "Есептеу жүйелері",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "cs@2026/topic/05",
+          "subjectId": "cs",
+          "specId": "cs@2026",
+          "sectionId": "cs@2026/section/02",
+          "officialCode": "05",
+          "officialName": "Компьютердің логикалық негіздері",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "cs@2026/section/03",
+      "officialCode": "03",
+      "officialName": "Компьютерлік ойлау",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "cs@2026/topic/06",
+          "subjectId": "cs",
+          "specId": "cs@2026",
+          "sectionId": "cs@2026/section/03",
+          "officialCode": "06",
+          "officialName": "Python программалау тілінде алгоритмдерді программалау",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "cs@2026/topic/07",
+          "subjectId": "cs",
+          "specId": "cs@2026",
+          "sectionId": "cs@2026/section/03",
+          "officialCode": "07",
+          "officialName": "Алгоритмдер және программалау (Функция, Рекурсия, жолдармен жұмыс, файлдармен жұмыс, сұрыптау, граф)",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "cs@2026/section/04",
+      "officialCode": "04",
+      "officialName": "Аппараттық және программалық қамтамасыз ету",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "cs@2026/topic/08",
+          "subjectId": "cs",
+          "specId": "cs@2026",
+          "sectionId": "cs@2026/section/04",
+          "officialCode": "08",
+          "officialName": "Аппараттық қамтамасыз ету. Программалық қамтамасыз ету",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "cs@2026/section/05",
+      "officialCode": "05",
+      "officialName": "Ақпараттық процестер мен жүйелер",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "cs@2026/topic/09",
+          "subjectId": "cs",
+          "specId": "cs@2026",
+          "sectionId": "cs@2026/section/05",
+          "officialCode": "09",
+          "officialName": "Реляциондық деректер қоры",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "cs@2026/topic/10",
+          "subjectId": "cs",
+          "specId": "cs@2026",
+          "sectionId": "cs@2026/section/05",
+          "officialCode": "10",
+          "officialName": "Мәліметтер қорын жасау. Құрылымдалған сұраныстар",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "cs@2026/topic/11",
+          "subjectId": "cs",
+          "specId": "cs@2026",
+          "sectionId": "cs@2026/section/05",
+          "officialCode": "11",
+          "officialName": "Ақпараттық технологияларды дамытудағы қазіргі заманғы үрдістер. IT Startup (ай-ти стартап) 3D жобалау",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "cs@2026/section/06",
+      "officialCode": "06",
+      "officialName": "Ақпараттық объектілерді құру және түрлендіру",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "cs@2026/topic/12",
+          "subjectId": "cs",
+          "specId": "cs@2026",
+          "sectionId": "cs@2026/section/06",
+          "officialCode": "12",
+          "officialName": "Ақпараттық объектілерді құру және түрлендіру",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "cs@2026/topic/13",
+          "subjectId": "cs",
+          "specId": "cs@2026",
+          "sectionId": "cs@2026/section/06",
+          "officialCode": "13",
+          "officialName": "Web-жобалау",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    }
+  ],
+  "questionCount": 40,
+  "questionFormats": [
+    {
+      "format": "single_choice",
+      "count": 25,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "context_single_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "matching",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "multiple_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    }
+  ],
+  "difficultyDistribution": {
+    "easy": 50,
+    "medium": 30,
+    "hard": 20,
+    "unit": "percent",
+    "provenance": {
+      "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+      "sourceSha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+      "page": 1,
+      "checkedOn": "2026-10-08"
+    }
+  },
+  "notes": [
+    "Official wording transcribed from the pinned NTC PDF; whitespace and legacy font glyphs normalized.",
+    "Internal skills, prerequisites and learning estimates are SQUAD pedagogy, not NTC claims."
+  ]
+}

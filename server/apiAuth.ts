@@ -2,6 +2,7 @@ import type { RequestHandler, Request } from 'express';
 import type { DecodedIdToken } from 'firebase-admin/auth';
 import { serverAuth } from './firebaseServer';
 import { timingSafeEqual } from 'node:crypto';
+import { safeErrorCode } from '../src/lib/safeErrorCode';
 
 export const FOUNDER_EMAIL = 'dalelhanali517@gmail.com';
 export type AuthenticatedRequest = Request & { firebaseUser?: DecodedIdToken };
@@ -16,15 +17,17 @@ export function createRequireFirebaseAuth(
   return async (req: AuthenticatedRequest, res, next) => {
     const match = req.get('authorization')?.match(/^Bearer ([^\s]+)$/i);
     if (!match) {
-      res.status(401).json({ error: 'Firebase ID token required.' });
+      console.warn({ operation: 'verifyFirebaseIdToken', status: 401, code: 'auth/missing-token' });
+      res.status(401).json({ error: 'Firebase ID token required.', code: 'auth/missing-token' });
       return;
     }
     try {
       req.firebaseUser = await verify(match[1]);
       next();
     } catch (err: any) {
-      console.warn('[apiAuth] Token verification failed:', err?.message || err);
-      res.status(401).json({ error: 'Invalid or expired Firebase ID token.' });
+      const code = safeErrorCode(err?.code, 'auth/invalid-token');
+      console.warn({ operation: 'verifyFirebaseIdToken', status: 401, code });
+      res.status(401).json({ error: 'Invalid or expired Firebase ID token.', code });
     }
   };
 }
@@ -32,7 +35,8 @@ export function createRequireFirebaseAuth(
 export const requireFirebaseAuth = createRequireFirebaseAuth();
 export const requireFounder: RequestHandler = (req: AuthenticatedRequest, res, next) => {
   if (!req.firebaseUser || !isFounder(req.firebaseUser)) {
-    res.status(403).json({ error: 'Administrator access required.' });
+    console.warn({ operation: 'requireFounder', status: 403, code: 'permission-denied' });
+    res.status(403).json({ error: 'Administrator access required.', code: 'permission-denied' });
     return;
   }
   next();

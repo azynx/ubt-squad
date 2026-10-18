@@ -1,0 +1,908 @@
+[
+  {
+    "skillId": "history@2026/skill/medieval_periodization",
+    "requirements": [
+      "timeline"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect"
+    ],
+    "fulfilled": [
+      "timeline"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/first_turkic_khaganate",
+    "requirements": [
+      "modern_map",
+      "timeline",
+      "reconstruction"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "timeline"
+    ],
+    "missing": [
+      "reconstruction"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/western_turkic_formation",
+    "requirements": [
+      "modern_map",
+      "timeline"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "timeline"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/western_turkic_governance",
+    "requirements": [
+      "dynasty_tree",
+      "comparison"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect"
+    ],
+    "fulfilled": [
+      "comparison"
+    ],
+    "missing": [
+      "dynasty_tree"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/turgesh_khaganate",
+    "requirements": [
+      "modern_map",
+      "timeline"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "timeline"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/karluk_khaganate",
+    "requirements": [
+      "modern_map",
+      "timeline"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "timeline"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/atlah_battle",
+    "requirements": [
+      "modern_map",
+      "cause_effect"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "cause_effect"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/oguz_state",
+    "requirements": [
+      "modern_map",
+      "dynasty_tree"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map"
+    ],
+    "missing": [
+      "dynasty_tree"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/kimak_khaganate",
+    "requirements": [
+      "modern_map",
+      "dynasty_tree"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map"
+    ],
+    "missing": [
+      "dynasty_tree"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/karakhan_formation",
+    "requirements": [
+      "modern_map",
+      "timeline"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "timeline"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/karakhan_governance",
+    "requirements": [
+      "dynasty_tree",
+      "comparison"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect"
+    ],
+    "fulfilled": [
+      "comparison"
+    ],
+    "missing": [
+      "dynasty_tree"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/naiman_polity",
+    "requirements": [
+      "modern_map",
+      "timeline"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "timeline"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/kereit_polity",
+    "requirements": [
+      "modern_map",
+      "timeline"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "timeline"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/jalayir_polity",
+    "requirements": [
+      "modern_map",
+      "timeline"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "timeline"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/kipchak_khanate_b1",
+    "requirements": [
+      "modern_map",
+      "timeline"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "timeline"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/desht_qipchaq_geography",
+    "requirements": [
+      "modern_map",
+      "territory_change"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map"
+    ],
+    "missing": [
+      "territory_change"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/medieval_nomadic_settled_economy",
+    "requirements": [
+      "comparison",
+      "culture_panel"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "culture_panel"
+    ],
+    "fulfilled": [
+      "comparison",
+      "culture_panel"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/mongol_conquests",
+    "requirements": [
+      "modern_map",
+      "timeline",
+      "cause_effect"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "timeline",
+      "cause_effect"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/otrar_defence",
+    "requirements": [
+      "modern_site_photo",
+      "modern_map",
+      "cause_effect"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map",
+      "modern_site_photo",
+      "archaeology"
+    ],
+    "fulfilled": [
+      "modern_site_photo",
+      "modern_map",
+      "cause_effect"
+    ],
+    "missing": [],
+    "mediaIds": [
+      "bc_otrar_site"
+    ],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/mongol_empire_formation",
+    "requirements": [
+      "modern_map",
+      "dynasty_tree"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map",
+      "dynasty_tree"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "dynasty_tree"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/golden_horde_formation",
+    "requirements": [
+      "modern_map",
+      "timeline"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "timeline"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/golden_horde_political_development",
+    "requirements": [
+      "timeline",
+      "dynasty_tree"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "dynasty_tree"
+    ],
+    "fulfilled": [
+      "timeline",
+      "dynasty_tree"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/ak_orda",
+    "requirements": [
+      "modern_map",
+      "timeline"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "timeline"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/moghulistan",
+    "requirements": [
+      "modern_map",
+      "timeline"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "timeline"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/timur_campaigns",
+    "requirements": [
+      "modern_map",
+      "timeline",
+      "cause_effect"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "timeline",
+      "cause_effect"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/nogai_horde",
+    "requirements": [
+      "modern_map",
+      "timeline"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "timeline"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/abulkhair_khanate",
+    "requirements": [
+      "modern_map",
+      "timeline"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "timeline"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/late_medieval_political_structure",
+    "requirements": [
+      "comparison",
+      "dynasty_tree"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect"
+    ],
+    "fulfilled": [
+      "comparison"
+    ],
+    "missing": [
+      "dynasty_tree"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/medieval_traveller_accounts",
+    "requirements": [
+      "document",
+      "modern_map"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map",
+      "document"
+    ],
+    "fulfilled": [
+      "document",
+      "modern_map"
+    ],
+    "missing": [],
+    "mediaIds": [
+      "bc_rubruck_manuscript"
+    ],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/late_medieval_economy",
+    "requirements": [
+      "comparison",
+      "culture_panel"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "culture_panel"
+    ],
+    "fulfilled": [
+      "comparison",
+      "culture_panel"
+    ],
+    "missing": [],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/late_medieval_trade",
+    "requirements": [
+      "modern_map",
+      "museum_artifact"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map",
+      "artifact_photo"
+    ],
+    "fulfilled": [
+      "modern_map"
+    ],
+    "missing": [
+      "museum_artifact"
+    ],
+    "mediaIds": [
+      "bc_otrar_coin"
+    ],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/turkic_material_culture",
+    "requirements": [
+      "museum_artifact",
+      "archaeology",
+      "culture_panel"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "culture_panel"
+    ],
+    "fulfilled": [
+      "culture_panel"
+    ],
+    "missing": [
+      "museum_artifact",
+      "archaeology"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/turkic_spiritual_culture",
+    "requirements": [
+      "inscription",
+      "document",
+      "culture_panel"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "culture_panel",
+      "inscription_replica"
+    ],
+    "fulfilled": [
+      "culture_panel"
+    ],
+    "missing": [
+      "inscription",
+      "document"
+    ],
+    "mediaIds": [
+      "bc_kultegin_copy"
+    ],
+    "waivers": [],
+    "notes": [
+      "A labelled modern replica photo is present; original inscription/document requirement remains blocked."
+    ]
+  },
+  {
+    "skillId": "history@2026/skill/medieval_market_trade",
+    "requirements": [
+      "museum_artifact",
+      "modern_map"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map",
+      "artifact_photo"
+    ],
+    "fulfilled": [
+      "modern_map"
+    ],
+    "missing": [
+      "museum_artifact"
+    ],
+    "mediaIds": [
+      "bc_otrar_coin"
+    ],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/medieval_city_culture",
+    "requirements": [
+      "archaeology",
+      "modern_site_photo",
+      "culture_panel"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "culture_panel",
+      "modern_site_photo",
+      "archaeology"
+    ],
+    "fulfilled": [
+      "archaeology",
+      "modern_site_photo",
+      "culture_panel"
+    ],
+    "missing": [],
+    "mediaIds": [
+      "bc_otrar_site"
+    ],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/silk_road_significance",
+    "requirements": [
+      "modern_map",
+      "museum_artifact"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map",
+      "artifact_photo"
+    ],
+    "fulfilled": [
+      "modern_map"
+    ],
+    "missing": [
+      "museum_artifact"
+    ],
+    "mediaIds": [
+      "bc_otrar_coin"
+    ],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/ancient_turkic_writing",
+    "requirements": [
+      "inscription",
+      "document"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "inscription_replica"
+    ],
+    "fulfilled": [],
+    "missing": [
+      "inscription",
+      "document"
+    ],
+    "mediaIds": [
+      "bc_kultegin_copy"
+    ],
+    "waivers": [],
+    "notes": [
+      "A labelled modern replica photo is present; original inscription/document requirement remains blocked."
+    ]
+  },
+  {
+    "skillId": "history@2026/skill/turkic_thinkers",
+    "requirements": [
+      "document",
+      "figure",
+      "culture_panel"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "culture_panel"
+    ],
+    "fulfilled": [
+      "culture_panel"
+    ],
+    "missing": [
+      "document",
+      "figure"
+    ],
+    "mediaIds": [],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/islam_spread",
+    "requirements": [
+      "modern_map",
+      "document",
+      "modern_site_photo"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "modern_map",
+      "modern_site_photo"
+    ],
+    "fulfilled": [
+      "modern_map",
+      "modern_site_photo"
+    ],
+    "missing": [
+      "document"
+    ],
+    "mediaIds": [
+      "bc_yasawi_site"
+    ],
+    "waivers": [],
+    "notes": []
+  },
+  {
+    "skillId": "history@2026/skill/culture_13_15_comparison",
+    "requirements": [
+      "museum_artifact",
+      "document",
+      "comparison"
+    ],
+    "available": [
+      "timeline",
+      "comparison",
+      "cause_effect",
+      "artifact_photo",
+      "document"
+    ],
+    "fulfilled": [
+      "document",
+      "comparison"
+    ],
+    "missing": [
+      "museum_artifact"
+    ],
+    "mediaIds": [
+      "bc_otrar_coin",
+      "bc_codex_1880"
+    ],
+    "waivers": [],
+    "notes": []
+  }
+]

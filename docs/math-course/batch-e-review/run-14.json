@@ -1,0 +1,249 @@
+{
+  "run": 14,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/vector_space_relations",
+      "name": "Векторлармен параллельдік пен перпендикулярлық"
+    },
+    {
+      "skillId": "math@2026/skill/space_transformations",
+      "name": "Кеңістіктегі симметрия және түрлендірулер"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_e_vector_space_relations_02_v1",
+      "revision": 2,
+      "contentDigest": "4b54737e5c143a654814003fe6780f7ce88af1e11bb89e697d77f287227b4201"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_03_v1",
+      "revision": 2,
+      "contentDigest": "61bc5424e077783c0c5a88f7376ca56925c3877ca490ccfbcd9b4ee3c0fb948a"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_04_v1",
+      "revision": 2,
+      "contentDigest": "7c11c7aeacf1faf046b7b3e2f1498afb52d12594a1527911a13c0b9052769b36"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_05_v1",
+      "revision": 2,
+      "contentDigest": "849d20ee89462e92c856076504479b2a658a80af44c909a9259db3b9fe334e43"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_06_v1",
+      "revision": 2,
+      "contentDigest": "274a0f7163daa1167ffc4245405cd78d12be032c4e36e87dda784a24ce227119"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_07_v1",
+      "revision": 2,
+      "contentDigest": "3e18da74f30d0916ad10ce6741f0e6aae75d6be47cb7627ac0fcf297584acf15"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_08_v1",
+      "revision": 2,
+      "contentDigest": "8c05756ee7687395bbbbda5a068b02bdbb70b3b92a5af15a10cee82bbeee97d4"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_09_v1",
+      "revision": 2,
+      "contentDigest": "60c42b4d7731beededba6a4c027192e8b371fa455bec28e8950ddf4ced33cf0e"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_10_v1",
+      "revision": 2,
+      "contentDigest": "dcec33ef3eebc468a445a347cdaa503f6365431ce65d26298505640818f0389d"
+    },
+    {
+      "id": "cf_math_e_space_transformations_02_v1",
+      "revision": 2,
+      "contentDigest": "faf1d52d831a6c0e7d4036f225768f366b94d66c54afebdb1bdac07e66642b9d"
+    },
+    {
+      "id": "cf_math_e_space_transformations_03_v1",
+      "revision": 2,
+      "contentDigest": "2527ee03c933e4cc4700f57a423b7cb36160b67f0d54ddef588ff2136916c1ed"
+    },
+    {
+      "id": "cf_math_e_space_transformations_04_v1",
+      "revision": 2,
+      "contentDigest": "58a1e425b163b25c1ae7ac9cd40ada5eb3704ac9dfef9e79c1243cd7b4dcb476"
+    },
+    {
+      "id": "cf_math_e_space_transformations_05_v1",
+      "revision": 2,
+      "contentDigest": "966a4a915d96b20c1e19276d350f63f24a215f2f08d1fc6471b73b637c2d7cba"
+    },
+    {
+      "id": "cf_math_e_space_transformations_07_v1",
+      "revision": 2,
+      "contentDigest": "54842462b6a5afb5c1fdaa5c0104dff71f9a0e01a14ad1593770ed98a342cbcc"
+    },
+    {
+      "id": "cf_math_e_space_transformations_09_v1",
+      "revision": 2,
+      "contentDigest": "d45894091dab9157a340fd84032cf7f29e51a7f584fce39fab72be878621eac9"
+    },
+    {
+      "id": "cf_math_e_space_transformations_10_v1",
+      "revision": 2,
+      "contentDigest": "165452f4a115235b4d5454055f7207d2f29d31dac352797ea57729b922c5c615"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_e_vector_space_relations_01_v1",
+      "type": "vector3d"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_02_v1",
+      "type": "vector3d"
+    },
+    {
+      "id": "cf_math_e_space_transformations_01_v1",
+      "type": "vector3d"
+    },
+    {
+      "id": "cf_math_e_space_transformations_02_v1",
+      "type": "vector3d"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_e_vector_space_relations_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "76db62596129c64d26570d656cde150795c1740e44d9b0c6810d4d1164bb132b"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "4b54737e5c143a654814003fe6780f7ce88af1e11bb89e697d77f287227b4201"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "61bc5424e077783c0c5a88f7376ca56925c3877ca490ccfbcd9b4ee3c0fb948a"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "7c11c7aeacf1faf046b7b3e2f1498afb52d12594a1527911a13c0b9052769b36"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "849d20ee89462e92c856076504479b2a658a80af44c909a9259db3b9fe334e43"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "274a0f7163daa1167ffc4245405cd78d12be032c4e36e87dda784a24ce227119"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "3e18da74f30d0916ad10ce6741f0e6aae75d6be47cb7627ac0fcf297584acf15"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_08_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "8c05756ee7687395bbbbda5a068b02bdbb70b3b92a5af15a10cee82bbeee97d4"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "60c42b4d7731beededba6a4c027192e8b371fa455bec28e8950ddf4ced33cf0e"
+    },
+    {
+      "id": "cf_math_e_vector_space_relations_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "dcec33ef3eebc468a445a347cdaa503f6365431ce65d26298505640818f0389d"
+    },
+    {
+      "id": "cf_math_e_space_transformations_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "69a3e53880365897d87431b4b47c908ed62e152f5c9221f2f0275fb25fad8a52"
+    },
+    {
+      "id": "cf_math_e_space_transformations_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "faf1d52d831a6c0e7d4036f225768f366b94d66c54afebdb1bdac07e66642b9d"
+    },
+    {
+      "id": "cf_math_e_space_transformations_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "2527ee03c933e4cc4700f57a423b7cb36160b67f0d54ddef588ff2136916c1ed"
+    },
+    {
+      "id": "cf_math_e_space_transformations_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "58a1e425b163b25c1ae7ac9cd40ada5eb3704ac9dfef9e79c1243cd7b4dcb476"
+    },
+    {
+      "id": "cf_math_e_space_transformations_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "966a4a915d96b20c1e19276d350f63f24a215f2f08d1fc6471b73b637c2d7cba"
+    },
+    {
+      "id": "cf_math_e_space_transformations_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "bd548e60fc80ec17b0b5f19229f1b7560769da2c869d03907829a76559d30009"
+    },
+    {
+      "id": "cf_math_e_space_transformations_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "54842462b6a5afb5c1fdaa5c0104dff71f9a0e01a14ad1593770ed98a342cbcc"
+    },
+    {
+      "id": "cf_math_e_space_transformations_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "37f1501c6db405122f540992d4273d9f25079a2f1daf6ab48aefd70fcf6b2925"
+    },
+    {
+      "id": "cf_math_e_space_transformations_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "d45894091dab9157a340fd84032cf7f29e51a7f584fce39fab72be878621eac9"
+    },
+    {
+      "id": "cf_math_e_space_transformations_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "165452f4a115235b4d5454055f7207d2f29d31dac352797ea57729b922c5c615"
+    }
+  ]
+}

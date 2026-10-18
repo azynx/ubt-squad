@@ -229,7 +229,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
         initialScores[p.uid] = 0;
       });
 
-      const modeTitles: Record<EducationalGameMode, string> = {
+      const modeTitles: Partial<Record<EducationalGameMode, string>> = {
         hotseat: '🔥 Горячая стулья',
         whoknows: '⚡ Кто бірінші?',
         teacher: '👨‍🏫 Мен мұғаліммін',
@@ -944,7 +944,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
 
   return (
     <div className="sr-game space-y-4" data-mode={activeQuiz.gameMode}>
-      <header className="sr-game-header"><div><span>SQUAD LIVE / {hasSubmitted ? 'ТАЛҚЫЛАУ' : 'ЖАУАП БЕРУ'}</span><h2>{{hotseat:'Hot Seat',teacher:'Teacher Mode',battle:'Battle',whoknows:'Кім бірінші?',quiz:'Quiz Arena'}[activeQuiz.gameMode || 'quiz'] || 'Quiz Arena'}</h2></div><span>{currentQIndex + 1} / {activeQuiz.questions.length}</span></header>
+      <header className="sr-game-header"><div><span>SQUAD LIVE / {hasSubmitted ? 'ТАЛҚЫЛАУ' : 'ЖАУАП БЕРУ'}</span><h2>{{hotseat:'Hot Seat',teacher:'Teacher Mode',battle:'Battle',whoknows:'Кім бірінші?',quiz:'Quiz Arena'}[activeQuiz.gameMode === 'sprint' ? 'quiz' : activeQuiz.gameMode || 'quiz'] || 'Quiz Arena'}</h2></div><span>{currentQIndex + 1} / {activeQuiz.questions.length}</span></header>
       {/* Dynamic Ali Curator Reaction Widget */}
       <AliCuratorReaction
         reactionType={curatorReaction.type}

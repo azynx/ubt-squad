@@ -1,0 +1,160 @@
+{
+  "run": 6,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/trig_equations_interval",
+      "name": "Берілген аралықтағы тригонометриялық түбірлер"
+    },
+    {
+      "skillId": "math@2026/skill/irrational_equation_domain",
+      "name": "Иррационал теңдеудегі шектеулер"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_b_trig_equations_interval_01_v1",
+      "type": "unit_circle"
+    },
+    {
+      "id": "cf_math_b_trig_equations_interval_02_v1",
+      "type": "unit_circle"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_b_trig_equations_interval_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2bdd9b8463aee29b142a8924eb201c5b89c00a9d0c459b11b292f8f20a469cb2"
+    },
+    {
+      "id": "cf_math_b_trig_equations_interval_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "79a7e317b62b14fc2a9be6b2f64aabb0ac37b70b23fd795e678f406d1e7b310d"
+    },
+    {
+      "id": "cf_math_b_trig_equations_interval_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2190dea394138926386ace681062df99664846662b0b65f2b431833ceafd399d"
+    },
+    {
+      "id": "cf_math_b_trig_equations_interval_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0f8d80a07354f65d21a1fc0849b75f1688d9d9c968f7f4e8b4f4da252bee5dcd"
+    },
+    {
+      "id": "cf_math_b_trig_equations_interval_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "aa65f0b7593771117ad5856c6e2856063eaec628c18a4f63c2d8070dc2078efc"
+    },
+    {
+      "id": "cf_math_b_trig_equations_interval_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ef86af3ab6aabf7874431a91f4a4d29dc010a0cb820caa6b4588b314d8a34753"
+    },
+    {
+      "id": "cf_math_b_trig_equations_interval_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "061a490d946b4c05ed34e7741bb0dac6b5589ad11c8a8c10562c84cad02343c1"
+    },
+    {
+      "id": "cf_math_b_trig_equations_interval_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4e700d00dba2bd0fef8d0ba03eb5abce80e8e1f098e6d636ac4aee48ae3922da"
+    },
+    {
+      "id": "cf_math_b_trig_equations_interval_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e396f2554fc4ea689732a80f022bc98170451f0f8aa3f4c1e758a8e39272befc"
+    },
+    {
+      "id": "cf_math_b_trig_equations_interval_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "143ae4d2e53ef374c4e73fc3a3f76abf339cf46aa029b9e3aec72fc4c89043cd"
+    },
+    {
+      "id": "cf_math_b_irrational_equation_domain_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "dcbcf1708129a06fadfa790c06b4e0de30f44aa468015f261f92aff1876a8d04"
+    },
+    {
+      "id": "cf_math_b_irrational_equation_domain_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "034ec230ae2b874268b2401c185f60c6cb9ef80b005b4d36551c64df6473f49c"
+    },
+    {
+      "id": "cf_math_b_irrational_equation_domain_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "58ec6e33758462ecc119a874354e480918a8d636d53f554dd6747683f6b5884f"
+    },
+    {
+      "id": "cf_math_b_irrational_equation_domain_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "270d718e6a406122a6717a8285e2d626e93e940fa0a10eb4a3b90bb3be8012cd"
+    },
+    {
+      "id": "cf_math_b_irrational_equation_domain_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7b483705f480591f46916a392a0efe8889269d4a9e79d62e0a0cf2194de7c342"
+    },
+    {
+      "id": "cf_math_b_irrational_equation_domain_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9ad41cc8cd43abfefaecbf6529646c11b0d562d17fa0ea3e43922945ac3e1661"
+    },
+    {
+      "id": "cf_math_b_irrational_equation_domain_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "89b91fd9214e9e304ef18d73ffc2e5a60561cb217bfc349799393f4b024d3818"
+    },
+    {
+      "id": "cf_math_b_irrational_equation_domain_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "78e8bfe9d548d988420dd76b204f17da1d5329d55a19d79ac2a324c4ea56bec3"
+    },
+    {
+      "id": "cf_math_b_irrational_equation_domain_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3680bcd738fa714b72bf917d3bd38539c7efb112e87854969793c15906c76443"
+    },
+    {
+      "id": "cf_math_b_irrational_equation_domain_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "17c8efbfb280d6051c3063377d7cc7e687e4cc0cbdc812444c1344110f89659e"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "run": 14,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/tangent_line",
+      "name": "Графикке жанаманың теңдеуі"
+    },
+    {
+      "skillId": "math@2026/skill/monotonicity_extrema",
+      "name": "Функцияның өсуі, кемуі және экстремумдары"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_c_tangent_line_02_v1",
+      "type": "function"
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_01_v1",
+      "type": "function"
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_02_v1",
+      "type": "function"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_c_tangent_line_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ad8ea07326c3135de51bc5d3ed8fe3221383155bc378990fe098585da987c970"
+    },
+    {
+      "id": "cf_math_c_tangent_line_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0aedea709fdda80fdc6efbcd1a71a48354b10705328c0a1d1b1146579510ff7c"
+    },
+    {
+      "id": "cf_math_c_tangent_line_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e8e33ef93e73b8b8bf5a4ac6cf93f769899bc060eda65bf9cbc31c43e47703a0"
+    },
+    {
+      "id": "cf_math_c_tangent_line_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6f4f3d9316ff390abe42e4e237371af6d7061c492be29bcc0b160bdd35b57178"
+    },
+    {
+      "id": "cf_math_c_tangent_line_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6d03e17d7418d4c764fa05e505e199ce14e10225a2e89a1f89d18628cef02b01"
+    },
+    {
+      "id": "cf_math_c_tangent_line_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e0aef66299f7387959276fab9badab08c2fd8e9a6e4b27c74656671ac97ef3fc"
+    },
+    {
+      "id": "cf_math_c_tangent_line_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "29e6ed00e75f40e54f85928c256dc3964650c0d7f9244244c140f82cf799a4ff"
+    },
+    {
+      "id": "cf_math_c_tangent_line_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "075225d8cc66b7a05b6b69c1f0c0539948b042243bea9ec1a30a10a5d234210c"
+    },
+    {
+      "id": "cf_math_c_tangent_line_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b42c4f449d7c924bbc89071adb57036969a31f7bc8abdc28aa5d7435d7f1d714"
+    },
+    {
+      "id": "cf_math_c_tangent_line_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ac861065d96ca6cce89fe7692e14e044a9e6e7d6b3348bef1d9107131a2bb690"
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "11d3f1e7329b785206988ae7a15133e41647ea1a0f09ffdd4279064408f4f400"
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "563dc028b0317040f996224ffbafbd7830d1534737dd582dcdf8a2eac13105e1"
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "af38ca06078c742242255688d8e136474b86deef2e2fee730b0387a87d9170aa"
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a59f51960b1cb1a6b6b63697685cc892ef6f40a32bf8d9cb55950c41e42605f7"
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c8b707b5c08b0816ddbf43cfe6799a53495e3527fe84faa2fd0836f43ce49a6b"
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "435d5be7e484b57ab105502e4c67d83ce5987037a50f1b3a420193d135e984b6"
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b9339e96718ebc209901266dbeeb32cf5aabe95e2a1925a502bce77f15fa7971"
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "19a88bdaf10f31cc0a1de51ec413ea55b0876c56f4e344c616df504401651706"
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b90294d3cdc84a2663e64cf12578f708bf77113505b48bdc5166af5f835f4211"
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b40500cae72c10be6301529d0efcdc5170788e8518d5d55dd96063568adc0228"
+    }
+  ]
+}

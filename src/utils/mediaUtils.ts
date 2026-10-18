@@ -5,9 +5,12 @@
  */
 export class SpeechRecognizer {
   private recognition: any = null;
+  public onResult: ((text: string) => void) | null = null;
+  public onError: ((error: any) => void) | null = null;
   public isSupported: boolean = false;
 
   constructor(lang: string = 'kk-KZ') {
+    if (typeof window === 'undefined') return;
     const SpeechRecognition =
       (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (SpeechRecognition) {
@@ -20,7 +23,7 @@ export class SpeechRecognizer {
   }
 
   start(
-    onResult: (transcript: string, isFinal: boolean) => void,
+    onResult?: (transcript: string, isFinal: boolean) => void,
     onError?: (error: any) => void
   ) {
     if (!this.recognition) return;
@@ -34,12 +37,11 @@ export class SpeechRecognizer {
           interimTranscript += event.results[i][0].transcript;
         }
       }
-      onResult(finalTranscript || interimTranscript, !!finalTranscript);
+      if (onResult) onResult(finalTranscript || interimTranscript, !!finalTranscript);
+      else this.onResult?.(finalTranscript || interimTranscript);
     };
 
-    if (onError) {
-      this.recognition.onerror = onError;
-    }
+    this.recognition.onerror = (error: any) => (onError || this.onError)?.(error);
 
     try {
       this.recognition.start();

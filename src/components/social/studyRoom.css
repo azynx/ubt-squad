@@ -723,3 +723,6 @@ to {
 .sr-tile[data-active=true] .sr-pin {
   color:var(--sr-accent)}
 }
+
+.sr-device-selectors { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;color:var(--sr-muted);font-size:12px; }
+.sr-device-selectors select { display:block;width:100%;min-width:0;margin-top:6px;padding:10px;border:1px solid var(--sr-line);border-radius:10px;background:var(--sr-panel);color:var(--sr-text); }

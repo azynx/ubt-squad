@@ -1,0 +1,166 @@
+{
+  "run": 4,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/logarithmic_inequalities",
+      "name": "Логарифмдік теңсіздіктер"
+    },
+    {
+      "skillId": "math@2026/skill/trig_inequalities",
+      "name": "Қарапайым тригонометриялық теңсіздіктер"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_c_trig_inequalities_06_v1",
+      "revision": 2,
+      "contentDigest": "b672bf70324fe8e75a38b4e09c4af9a30c6dc38cb3389f2720b02f3ff1c87045"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_c_trig_inequalities_01_v1",
+      "type": "unit_circle"
+    },
+    {
+      "id": "cf_math_c_trig_inequalities_02_v1",
+      "type": "unit_circle"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_c_logarithmic_inequalities_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "600379f30e5e3972735e11254040ea6a2ff255f933d77b90edd7199c6863c1cb"
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequalities_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a9b20222c922a4778a803d6dc0e0bf824bac4a8fee70b25e030b08ba7da097ec"
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequalities_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c4a0b27ac7b0870089060dcdb517534fdd9c8ce6e8d958d1227d137c6e814bfc"
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequalities_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ec9d83e4fe10ee1eec897ef6c4c66bdbba60419ee72e2fb638e59e9ebb43ff7e"
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequalities_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8fae6b69e8b0d26a08b2a7338f0bcd9c5d5ab3359de6028dd99d6b20c2d540db"
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequalities_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a27e8758f047307db0aa3cd1bd18a90f56fa019379394be3a90bef538ea97c61"
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequalities_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0a5bdc93cd4a455c39ec925763565943ccd21741a811edd79e138a85d6b27954"
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequalities_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cee3abfdd35495673cde3eb8d55636db350248bb37f30d886e297d36cf4065b3"
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequalities_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a089c24a3fbc4cf4d2667b45503b2c9d6bd147088d324a658161aa704f4ac5df"
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequalities_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "75fcc16f84a7d813580563ff691fb53540b34d9c4a3020665e8e08e64e075e4b"
+    },
+    {
+      "id": "cf_math_c_trig_inequalities_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "639f3709d572d610eaa04ca9e00cf8fc97030c3e45612c28fb4b0fa70c2c3ddd"
+    },
+    {
+      "id": "cf_math_c_trig_inequalities_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2ad80a8958532d21c8d520c64aa394bd309fa003b7c2a9373160795bf5b8ebae"
+    },
+    {
+      "id": "cf_math_c_trig_inequalities_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cefdd1cee012d83f19176fd7bd8f89b5d23342e341ab7b8bdea769039547ec64"
+    },
+    {
+      "id": "cf_math_c_trig_inequalities_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ae8708047cdb6d2f6fb254cee11f483eaf1d0bf95a3dfbf64c2c9915212ac3f6"
+    },
+    {
+      "id": "cf_math_c_trig_inequalities_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ae0a15161dd16adc9abd5f9fc482c022bac31c349c2eaa12b71afd0ef7ad9323"
+    },
+    {
+      "id": "cf_math_c_trig_inequalities_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "b672bf70324fe8e75a38b4e09c4af9a30c6dc38cb3389f2720b02f3ff1c87045"
+    },
+    {
+      "id": "cf_math_c_trig_inequalities_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c830e5eb0cae28aec320ff3a76b074f74fa0e2513498e850da3f23898269896b"
+    },
+    {
+      "id": "cf_math_c_trig_inequalities_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5133021b3252f259696f5e884b5c136cdb80642051ded7149656d5086a6fe3bc"
+    },
+    {
+      "id": "cf_math_c_trig_inequalities_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "bb96a306233fb91eaa03d76a2eb6e58bbd3ddc237e0cd23c37e01e24d168e901"
+    },
+    {
+      "id": "cf_math_c_trig_inequalities_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "10d4d15b058f72e79e8215c6b5272d1f357bb061ee4705dceff984255960b2a0"
+    }
+  ]
+}
