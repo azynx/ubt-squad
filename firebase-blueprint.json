@@ -565,9 +565,28 @@
         "metadata": { "type": "object" }
       },
       "required": ["id", "userId", "subjectId", "eventType", "source"]
+    },
+    "KnowledgeWorldLesson": {
+      "title": "KnowledgeWorldLesson",
+      "description": "Schema-driven lesson document for Knowledge Worlds",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "subjectId": { "type": "string", "maxLength": 64 },
+        "unitId": { "type": "string", "maxLength": 64 },
+        "topicId": { "type": "string", "maxLength": 128 },
+        "difficulty": { "type": "string", "maxLength": 32 },
+        "estimatedMinutes": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "subjectId", "unitId", "topicId", "difficulty"]
     }
   },
   "firestore": {
+    "/knowledgeWorldLessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/KnowledgeWorldLesson" },
+      "description": "Universal lesson documents for Knowledge Worlds"
+    },
     "/learningEvents/{eventId}": {
       "schema": { "$ref": "#/entities/LearningEvent" },
       "description": "Append-only individual learning history events for students"

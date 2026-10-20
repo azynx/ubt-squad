@@ -73,9 +73,10 @@ export const Sidebar: React.FC = () => {
   const pendingChallengesCount = challenges.filter((c) => c.status === 'pending').length;
   const unreadChatCount = chatMessages.length > 0 ? chatMessages.length : 0;
 
-  // Desktop navigation items (all 20 modules preserved)
+  // Desktop navigation items (all modules preserved)
   const navItems = [
     { id: 'dashboard', label: 'Басты бет', icon: Home },
+    { id: 'worlds', label: '🌌 Knowledge Worlds', icon: Sparkles, hot: true, badge: 'ҒАЛАМДАР' },
     { id: 'squad_planner', label: 'SQUAD PLANNER', icon: CalendarDays },
     { id: 'courses', label: '🎓 Барлық курстар', icon: GraduationCap, hot: true, badge: 'КУРСТАР' },
     { id: 'flow', label: '⚡ SQUAD FLOW', icon: Zap, hot: true, badge: 'ЖАҢА' },
@@ -114,10 +115,11 @@ export const Sidebar: React.FC = () => {
 
   return (
     <>
-      {/* Desktop Left Sidebar (Preserved & Full-Featured) */}
-      <aside className="squad-app-sidebar hidden lg:flex flex-col w-64 bg-slate-900/60 border-r border-slate-800/80 p-4 shrink-0 min-h-[calc(100vh-4rem)]">
-        <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 px-3 mb-2">
-          Штаб бөлімдері
+      {/* Desktop Left Sidebar (Linear / Raycast Elegance) */}
+      <aside className="squad-app-sidebar hidden lg:flex flex-col w-64 bg-[#070A14]/60 backdrop-blur-xl border-r border-white/[0.08] p-4 shrink-0 min-h-[calc(100vh-4rem)]">
+        <div className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-400 px-3 mb-2 flex items-center justify-between">
+          <span>Штаб бөлімдері</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
         </div>
         <nav className="space-y-1 flex-1 overflow-y-auto pr-1 custom-scrollbar">
           {navItems.map((item) => {
@@ -128,16 +130,16 @@ export const Sidebar: React.FC = () => {
                 key={item.id}
                 id={`nav-item-${item.id}`}
                 onClick={() => setActiveTab(item.id)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all group ${
+                className={`relative w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all duration-200 group cursor-pointer ${
                   isActive
-                    ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20 font-bold'
-                    : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                    ? 'bg-gradient-to-r from-indigo-500/15 via-white/[0.06] to-transparent text-white font-bold border-l-2 border-indigo-400 shadow-sm'
+                    : 'text-slate-400 hover:bg-white/[0.04] hover:text-white'
                 }`}
               >
                 <div className="flex items-center gap-3 truncate">
                   <Icon
                     className={`w-4 h-4 shrink-0 transition-transform group-hover:scale-110 ${
-                      isActive ? 'text-slate-950' : 'text-slate-400 group-hover:text-amber-400'
+                      isActive ? 'text-indigo-400' : 'text-slate-400 group-hover:text-slate-200'
                     }`}
                   />
                   <span className="truncate">{item.label}</span>
@@ -146,9 +148,9 @@ export const Sidebar: React.FC = () => {
                 {/* Badges */}
                 {item.count !== undefined && item.count > 0 && (
                   <span
-                    className={`text-[11px] font-bold px-1.5 py-0.5 rounded-full shrink-0 ${
+                    className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full shrink-0 ${
                       isActive
-                        ? 'bg-slate-950 text-amber-400'
+                        ? 'bg-indigo-500/30 text-indigo-200 border border-indigo-400/40'
                         : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
                     }`}
                   >
@@ -157,8 +159,8 @@ export const Sidebar: React.FC = () => {
                 )}
                 {item.hot && (
                   <span
-                    className={`text-[10px] uppercase tracking-wider font-extrabold px-1.5 py-0.5 rounded shrink-0 ${
-                      isActive ? 'bg-slate-950 text-amber-300' : 'bg-amber-500/20 text-amber-300'
+                    className={`text-[9px] uppercase font-mono font-black tracking-wider px-2 py-0.5 rounded-full shrink-0 ${
+                      isActive ? 'bg-amber-500/25 text-amber-300 border border-amber-500/40' : 'bg-amber-500/15 text-amber-300 border border-amber-500/25'
                     }`}
                   >
                     HOT
@@ -166,8 +168,8 @@ export const Sidebar: React.FC = () => {
                 )}
                 {!item.hot && item.badge && (
                   <span
-                    className={`text-[10px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
-                      isActive ? 'bg-slate-950 text-amber-300' : 'bg-slate-800 text-slate-300'
+                    className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full shrink-0 ${
+                      isActive ? 'bg-white/10 text-white' : 'bg-[#090D1C] text-slate-400 border border-white/5'
                     }`}
                   >
                     {item.badge}
@@ -191,73 +193,81 @@ export const Sidebar: React.FC = () => {
         </div>
       </aside>
 
-      {/* NEW MOBILE BOTTOM NAVIGATION: Exactly 5 items:
-          [ Басты бет ] [ FLOW ] [ + ] [ Курстар ] [ Мәзір ] */}
-      <nav className="squad-app-chrome lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800/90 px-2 sm:px-4 py-1.5 flex items-center justify-around shadow-2xl safe-area-bottom">
-        {/* 1. Басты бет */}
+      {/* RESPONSIVE MOBILE BOTTOM NAVIGATION: Apple-dock floating feel */}
+      <nav className="squad-app-chrome lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#070A14]/90 backdrop-blur-2xl border-t border-white/[0.08] px-2 py-2 flex items-center justify-around shadow-2xl safe-area-bottom">
+        {/* 1. Басты бет (Home) */}
         <button
           id="mobile-nav-dashboard"
           onClick={() => handleMobileNavClick('dashboard')}
-          className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl transition-all relative ${
-            activeTab === 'dashboard' ? 'text-amber-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+          className={`flex-1 flex flex-col items-center justify-center gap-1 py-1 rounded-2xl transition-all duration-200 relative cursor-pointer ${
+            activeTab === 'dashboard' ? 'text-amber-400 font-bold scale-105' : 'text-slate-400 hover:text-slate-200'
           }`}
         >
           <Home className="w-5 h-5" />
-          <span className="text-[10px] sm:text-[11px] font-semibold">Басты бет</span>
+          <span className="text-[10px] font-semibold tracking-tight">Басты бет</span>
         </button>
 
-        {/* 2. FLOW */}
+        {/* 2. Knowledge Worlds (Ғаламдар) */}
         <button
-          id="mobile-nav-flow"
-          onClick={() => handleMobileNavClick('flow')}
-          className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl transition-all relative ${
-            activeTab === 'flow' || activeTab === 'squad_flow'
-              ? 'text-amber-400 font-bold'
+          id="mobile-nav-worlds"
+          onClick={() => handleMobileNavClick('worlds')}
+          className={`flex-1 flex flex-col items-center justify-center gap-1 py-1 rounded-2xl transition-all duration-200 relative cursor-pointer ${
+            activeTab === 'worlds' || activeTab === 'knowledge_worlds'
+              ? 'text-indigo-400 font-bold scale-105'
               : 'text-slate-400 hover:text-slate-200'
           }`}
         >
-          <div className="relative">
-            <Zap className="w-5 h-5 text-amber-400 fill-amber-400/20" />
-            <span className="absolute -top-1 -right-1 px-1 py-0.2 text-[8px] font-black bg-amber-500 text-slate-950 rounded-full leading-none">
-              ЖАҢА
-            </span>
-          </div>
-          <span className="text-[10px] sm:text-[11px] font-semibold">FLOW</span>
+          <Sparkles className="w-5 h-5" />
+          <span className="text-[10px] font-semibold tracking-tight">Ғаламдар</span>
         </button>
 
-        {/* 3. + (Create Flow Post) - Visually emphasized central button */}
+        {/* 3. Study Room (Бірге оқу) */}
         <button
-          id="mobile-nav-create"
-          onClick={() => setIsCreateFlowOpen(true)}
-          className="w-11 h-11 -my-1 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-400 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/30 hover:scale-105 active:scale-95 transition-all cursor-pointer font-black shrink-0"
-          title="Жариялау"
-        >
-          <Plus className="w-6 h-6 stroke-[3]" />
-        </button>
-
-        {/* 4. Курстар */}
-        <button
-          id="mobile-nav-courses"
-          onClick={() => handleMobileNavClick('courses')}
-          className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl transition-all relative ${
-            isCoursesActive ? 'text-amber-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+          id="mobile-nav-study"
+          onClick={() => handleMobileNavClick('study')}
+          className={`flex-1 flex flex-col items-center justify-center gap-1 py-1 rounded-2xl transition-all duration-200 relative cursor-pointer ${
+            activeTab === 'study' ? 'text-amber-400 font-bold scale-105' : 'text-slate-400 hover:text-slate-200'
           }`}
         >
-          <GraduationCap className="w-5 h-5" />
-          <span className="text-[10px] sm:text-[11px] font-semibold">Курстар</span>
+          <Users className="w-5 h-5" />
+          <span className="text-[10px] font-semibold tracking-tight">Бірге оқу</span>
         </button>
 
-        {/* 5. Мәзір */}
+        {/* 4. Біздің сквад (My Squad) */}
+        <button
+          id="mobile-nav-team"
+          onClick={() => handleMobileNavClick('team')}
+          className={`flex-1 flex flex-col items-center justify-center gap-1 py-1 rounded-2xl transition-all duration-200 relative cursor-pointer ${
+            activeTab === 'team' ? 'text-amber-400 font-bold scale-105' : 'text-slate-400 hover:text-slate-200'
+          }`}
+        >
+          <ShieldCheck className="w-5 h-5" />
+          <span className="text-[10px] font-semibold tracking-tight">Сквад</span>
+        </button>
+
+        {/* 5. Прогресс */}
+        <button
+          id="mobile-nav-progress"
+          onClick={() => handleMobileNavClick('progress')}
+          className={`flex-1 flex flex-col items-center justify-center gap-1 py-1 rounded-2xl transition-all duration-200 relative cursor-pointer ${
+            activeTab === 'progress' ? 'text-amber-400 font-bold scale-105' : 'text-slate-400 hover:text-slate-200'
+          }`}
+        >
+          <BarChart3 className="w-5 h-5" />
+          <span className="text-[10px] font-semibold tracking-tight">Прогресс</span>
+        </button>
+
+        {/* 6. Мәзір */}
         <button
           id="mobile-nav-menu"
           onClick={() => setIsMoreOpen(true)}
-          className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl transition-all relative ${
-            isMoreOpen ? 'text-amber-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+          className={`flex-1 flex flex-col items-center justify-center gap-1 py-1 rounded-2xl transition-all duration-200 relative cursor-pointer ${
+            isMoreOpen ? 'text-amber-400 font-bold scale-105' : 'text-slate-400 hover:text-slate-200'
           }`}
           title="Мәзір"
         >
           <Menu className="w-5 h-5" />
-          <span className="text-[10px] sm:text-[11px] font-semibold">Мәзір</span>
+          <span className="text-[10px] font-semibold tracking-tight">Мәзір</span>
         </button>
       </nav>
 

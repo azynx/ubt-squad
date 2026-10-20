@@ -38,6 +38,7 @@ const SquadPlannerMain = React.lazy(() => import('./features/planner/SquadPlanne
 const KnowledgeMapMain = React.lazy(() => import('./features/knowledgeMap/KnowledgeMapMain').then(module => ({default:module.KnowledgeMapMain})));
 const SubjectHubMain = React.lazy(() => import('./features/subjectHub/SubjectHubMain').then(module => ({default:module.SubjectHubMain})));
 const ContentFactoryAdmin = React.lazy(() => import('./features/contentFactory/ContentFactoryAdmin').then(module => ({default:module.ContentFactoryAdmin})));
+const KnowledgeWorldsMain = React.lazy(() => import('./features/knowledgeWorlds/KnowledgeWorldsMain').then(module => ({default:module.KnowledgeWorldsMain})));
 
 const AppContent: React.FC = () => {
   const { activeTab, setActiveTab, isAuthenticated, profileSetupError } = useApp();
@@ -80,7 +81,9 @@ const AppContent: React.FC = () => {
       const searchParams = new URLSearchParams(window.location.search);
       const tabParam = searchParams.get('tab');
       if (tabParam && learnSubjectFromPath(window.location.pathname) === null) {
-        if (tabParam === 'squad-planner' || tabParam === 'squad_planner' || tabParam === 'planner') {
+        if (tabParam === 'worlds' || tabParam === 'knowledge-worlds' || tabParam === 'knowledge_worlds' || tabParam === 'galamdar') {
+          setActiveTab('worlds');
+        } else if (tabParam === 'squad-planner' || tabParam === 'squad_planner' || tabParam === 'planner') {
           setActiveTab('squad_planner');
         } else if (tabParam === 'flow' || tabParam === 'squad-flow' || tabParam === 'squad_flow') {
           setActiveTab('flow');
@@ -121,6 +124,13 @@ const AppContent: React.FC = () => {
         return <React.Suspense fallback={<div className="p-8 text-slate-300">SQUAD TWIN…</div>}><KnowledgeMapMain/></React.Suspense>;
       case 'squad_planner':
         return <React.Suspense fallback={<div className="p-8 text-stone-200">SQUAD PLANNER…</div>}><SquadPlannerMain/></React.Suspense>;
+      case 'worlds':
+      case 'knowledge_worlds':
+        return (
+          <React.Suspense fallback={<div className="p-8 text-slate-300" role="status">KNOWLEDGE WORLDS жүктелуде…</div>}>
+            <KnowledgeWorldsMain />
+          </React.Suspense>
+        );
       case 'dashboard':
         return <Dashboard />;
       case 'courses':
@@ -210,7 +220,7 @@ const AppContent: React.FC = () => {
     return <React.Suspense fallback={<div className="min-h-screen bg-[#0B1220]" aria-busy="true"/>}><PublicLanding/></React.Suspense>;
   }
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950">
+    <div className="min-h-screen bg-[#070A12] kw-cosmos-bg text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
       {/* Floating XP Toast Notifications */}
       <XPToasts />
 

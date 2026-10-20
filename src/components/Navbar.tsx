@@ -56,7 +56,7 @@ export const Navbar: React.FC = () => {
 
   return (
     <>
-      <header className="squad-app-chrome sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+      <header className="squad-app-chrome sticky top-0 z-40 bg-[#070A14]/85 backdrop-blur-xl border-b border-white/[0.08] shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           {/* Logo & Group */}
           <div className="flex items-center gap-3">
@@ -64,16 +64,16 @@ export const Navbar: React.FC = () => {
               onClick={() => setActiveTab('dashboard')}
               className="flex items-center gap-2.5 text-left group cursor-pointer"
             >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center font-black text-slate-950 text-xl shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+              <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-amber-400 via-amber-500 to-yellow-300 flex items-center justify-center font-black text-slate-950 text-lg shadow-lg shadow-amber-500/25 group-hover:scale-105 transition-transform">
                 Ұ
               </div>
               <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="font-extrabold text-lg tracking-tight text-white group-hover:text-amber-400 transition-colors">
+                <div className="flex items-center gap-2">
+                  <span className="font-black text-base sm:text-lg tracking-tight text-white group-hover:text-amber-400 transition-colors">
                     {currentGroup.name}
                   </span>
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                    Жабық сквад
+                  <span className="text-[10px] uppercase font-mono font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                    Сквад
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-400 hidden sm:block">
@@ -83,19 +83,19 @@ export const Navbar: React.FC = () => {
             </button>
           </div>
 
-          {/* Center Indicators (Desktop & Tablet) */}
-          <div className="hidden md:flex items-center gap-3">
+          {/* Center Indicators (Responsive: simplified on tablet, full on desktop) */}
+          <div className="hidden lg:flex items-center gap-2 xl:gap-3">
             {/* Days until UBT */}
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/60 text-xs font-semibold text-slate-200">
-              <Clock className="w-4 h-4 text-sky-400" />
+            <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/60 text-xs font-semibold text-slate-200">
+              <Clock className="w-3.5 h-3.5 text-sky-400" />
               <span>
-                ҰБТ-ға: <strong className="text-sky-400 font-bold">{currentGroup.daysUntilUbt} күн</strong>
+                ҰБТ: <strong className="text-sky-400 font-bold">{currentGroup.daysUntilUbt}к</strong>
               </span>
             </div>
 
-            {/* Today's Target */}
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/60 text-xs font-semibold text-slate-200">
-              <Target className="w-4 h-4 text-emerald-400" />
+            {/* Today's Target (hidden on lg, visible on xl) */}
+            <div className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/60 text-xs font-semibold text-slate-200">
+              <Target className="w-3.5 h-3.5 text-emerald-400" />
               <span>
                 Бүгін:{' '}
                 <strong className="text-emerald-400 font-bold">
@@ -105,10 +105,19 @@ export const Navbar: React.FC = () => {
             </div>
 
             {/* Streak */}
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs font-semibold text-amber-300">
-              <Flame className="w-4 h-4 text-amber-500 fill-amber-500 animate-pulse" />
-              <span>{currentUser.streak} күндік серия 🔥</span>
+            <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs font-semibold text-amber-300">
+              <Flame className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+              <span>{currentUser.streak}к серия</span>
             </div>
+
+            {/* Knowledge Worlds Fast Access */}
+            <button
+              onClick={() => setActiveTab('worlds')}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-xs font-bold text-indigo-300 transition-colors cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+              <span>Ғаламдар</span>
+            </button>
           </div>
 
           {/* Right Section: Mobile Streak + Compact XP + Profile */}

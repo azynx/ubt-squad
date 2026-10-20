@@ -237,6 +237,42 @@ export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } 
 
   return (
     <section className="study-home" aria-label={t('UBT SQUAD басты беті', 'Главная UBT SQUAD')}>
+      {/* 0. KNOWLEDGE WORLDS FEATURED SPOTLIGHT */}
+      <div className="kw-glass-card p-6 sm:p-7 relative overflow-hidden mb-6 border border-indigo-500/30">
+        <div className="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-indigo-600/20 blur-3xl pointer-events-none" />
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="space-y-2 max-w-2xl">
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-black uppercase tracking-widest text-indigo-400">
+                UBT SQUAD · KNOWLEDGE WORLDS
+              </span>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+                ЖАҢА ЭКОЖҮЙЕ
+              </span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+              {t('Ғаламдар жүйесі: Шынайы дағдылар әлемі', 'Система Миров: Вселенная реальных навыков')}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              {t(
+                'Информатика, Математика, Қазақстан тарихы және Физика ғаламдары. Түсіну → Қолдану → Дәлелдеу → Есте сақтау циклдік оқу форматы.',
+                'Миры Информатики, Математики, Истории Казахстана и Физики. Циклический формат: Понимание → Применение → Доказательство → Память.'
+              )}
+            </p>
+          </div>
+
+          <div className="shrink-0">
+            <button
+              onClick={() => app.setActiveTab('worlds')}
+              className="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm shadow-xl shadow-indigo-600/30 flex items-center gap-2 transition-all hover:scale-[1.02] cursor-pointer"
+            >
+              <Sparkles className="w-4 h-4 text-indigo-200" />
+              <span>{t('Ғаламдарға өту →', 'В Миры Знаний →')}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
       {/* 1. CONTINUE LEARNING SECTION (SUBJECTS) */}
       <div className="study-section-header">
         <div className="study-section-title-wrap">

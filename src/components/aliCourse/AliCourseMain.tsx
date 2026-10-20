@@ -20,6 +20,7 @@ import {
 import { useApp } from '../../context/AppContext';
 import { allGrade10Lessons } from '../../data/aliCourse/grade10Data';
 import { allGrade6Lessons } from '../../data/aliCourse/grade6Data';
+import { allGrade78Lessons } from '../../data/aliCourse/grade78Data';
 import { AliLesson } from '../../data/aliCourse/types';
 import { AliPaywall } from './AliPaywall';
 import { AliLessonPlayer } from './AliLessonPlayer';
@@ -35,7 +36,7 @@ export const AliCourseMain: React.FC = () => {
   const { currentUser, setActiveTab: setMainTab } = useApp();
 
   const [activeTab, setActiveTab] = useState<'path' | 'methods' | 'mistakes' | 'videos' | 'admin'>('path');
-  const [selectedGrade, setSelectedGrade] = useState<number>(6);
+  const [selectedGrade, setSelectedGrade] = useState<number | string>(6);
   const [activeLesson, setActiveLesson] = useState<AliLesson | null>(null);
   const [initialLessonStage, setInitialLessonStage] = useState<'konspekt' | 'video'>('konspekt');
 
@@ -44,7 +45,14 @@ export const AliCourseMain: React.FC = () => {
   const [isCheckingAccess, setIsCheckingAccess] = useState<boolean>(true);
 
   // Current grade lessons
-  const currentGradeLessons = selectedGrade === 6 ? allGrade6Lessons : selectedGrade === 10 ? allGrade10Lessons : [];
+  const currentGradeLessons =
+    selectedGrade === 6
+      ? allGrade6Lessons
+      : selectedGrade === '7(8)' || selectedGrade === 78
+      ? allGrade78Lessons
+      : selectedGrade === 10
+      ? allGrade10Lessons
+      : [];
 
   // Completed lessons map: lessonId -> stars/score
   const [completedLessons, setCompletedLessons] = useState<Record<string, { completed: boolean; score: number }>>({});
@@ -301,6 +309,18 @@ export const AliCourseMain: React.FC = () => {
               </button>
 
               <button
+                onClick={() => setSelectedGrade('7(8)')}
+                className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+                  selectedGrade === '7(8)' || selectedGrade === 78
+                    ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
+                    : 'bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700'
+                }`}
+              >
+                <span>7(8)-сынып</span>
+                <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-slate-950/30 font-extrabold">{allGrade78Lessons.length} тақырып</span>
+              </button>
+
+              <button
                 onClick={() => setSelectedGrade(10)}
                 className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
                   selectedGrade === 10
@@ -313,11 +333,22 @@ export const AliCourseMain: React.FC = () => {
               </button>
 
               <button
+                onClick={() => setSelectedGrade(9)}
+                className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
+                  selectedGrade === 9
+                    ? 'bg-amber-500 text-slate-950'
+                    : 'bg-slate-900 border border-slate-800 text-slate-500 hover:text-slate-400'
+                }`}
+              >
+                9-сынып (Жақында)
+              </button>
+
+              <button
                 onClick={() => setSelectedGrade(11)}
                 className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                   selectedGrade === 11
                     ? 'bg-amber-500 text-slate-950'
-                    : 'bg-slate-900 border border-slate-800 text-slate-500'
+                    : 'bg-slate-900 border border-slate-800 text-slate-500 hover:text-slate-400'
                 }`}
               >
                 11-сынып (Жақында)
@@ -329,12 +360,14 @@ export const AliCourseMain: React.FC = () => {
             </div>
           </div>
 
-          {selectedGrade === 11 ? (
+          {selectedGrade === 9 || selectedGrade === 11 ? (
             <div className="text-center py-16 bg-slate-900/50 border border-slate-800 rounded-3xl p-8">
               <div className="text-4xl mb-3">⏳</div>
-              <h3 className="text-lg font-bold text-white mb-1">11-сынып материалдары дайындалуда</h3>
+              <h3 className="text-lg font-bold text-white mb-1">
+                {selectedGrade === 9 ? '9-сынып' : '11-сынып'} материалдары дайындалуда
+              </h3>
               <p className="text-xs text-slate-400 max-w-sm mx-auto">
-                Қазір 6-сыныптың 10 ауқымды параграфы мен 10-сыныптың 8 параграфы (400+ сұрақ) толық қолжетімді. Оларды меңгеруге кірісіңіз!
+                Қазір 6-сыныптың {allGrade6Lessons.length} тақырыбы, 7(8)-сыныптың {allGrade78Lessons.length} тақырыбы және 10-сыныптың {allGrade10Lessons.length} тақырыбы толық қолжетімді. Оларды меңгеруге кірісіңіз!
               </p>
             </div>
           ) : (

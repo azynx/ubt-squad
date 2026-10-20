@@ -323,7 +323,7 @@ export const CoursesHub: React.FC = () => {
             ҰБТ 2026-ға арналған кинематографиялық интерактивті оқиғалар, Duolingo форматындағы жаттығулар және толық тегін тренажерлар базасы.
           </p>
 
-          <div className="flex items-center gap-4 pt-1 text-xs text-slate-400">
+          <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-slate-400">
             <span className="flex items-center gap-1.5 font-semibold text-slate-300">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
               7 Тегін курс & құрал
@@ -332,6 +332,19 @@ export const CoursesHub: React.FC = () => {
             <span>Бірыңғай жүйе</span>
             <span className="text-slate-600">·</span>
             <span>Прогресс сақталады</span>
+          </div>
+
+          <div className="pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="text-xs text-indigo-300">
+              🌌 <strong>Жаңа тәсіл:</strong> Барлық пәндерді <em>Knowledge Worlds</em> шеберлік картасымен оқу.
+            </div>
+            <button
+              onClick={() => setActiveTab('worlds')}
+              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-1.5 transition-all self-start sm:self-auto cursor-pointer shadow-md shadow-indigo-600/30"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Ғаламдарға өту →</span>
+            </button>
           </div>
         </div>
       </header>

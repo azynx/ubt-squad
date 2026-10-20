@@ -597,6 +597,12 @@ service cloud.firestore {
       allow delete: if isFounderAdmin();
     }
 
+    match /knowledgeWorldLessons/{lessonId} {
+      allow get: if isSignedIn() && isValidId(lessonId);
+      allow list: if isSignedIn();
+      allow write: if isFounderAdmin() && isValidId(lessonId);
+    }
+
     // Idempotency records used by trusted reward and FLOW mutations.
     // Factory controls are accessible only through verified server routes.
     match /contentFactoryUnits/{unitId} { allow read, write: if false; }

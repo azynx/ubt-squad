@@ -39,7 +39,7 @@ export const VideoLessonsLibrary: React.FC<VideoLessonsLibraryProps> = ({ onSele
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCourse, setSelectedCourse] = useState<string>('all');
-  const [selectedGrade, setSelectedGrade] = useState<number | 'all'>('all');
+  const [selectedGrade, setSelectedGrade] = useState<number | string | 'all'>('all');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   // Modal
@@ -84,6 +84,7 @@ export const VideoLessonsLibrary: React.FC<VideoLessonsLibraryProps> = ({ onSele
     const matchesGrade =
       selectedGrade === 'all' ||
       v.grade === selectedGrade ||
+      (selectedGrade === '7(8)' && (v.grade === 7 || v.grade === 8 || v.grade === 78 || v.topicTitle.includes('7') || v.topicTitle.includes('8'))) ||
       v.topicTitle.includes(`${selectedGrade}-сынып`);
 
     return matchesSearch && matchesCourse && matchesCategory && matchesGrade;
@@ -146,6 +147,16 @@ export const VideoLessonsLibrary: React.FC<VideoLessonsLibraryProps> = ({ onSele
             }`}
           >
             <span>📘 6-сынып</span>
+          </button>
+          <button
+            onClick={() => setSelectedGrade('7(8)')}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 ${
+              selectedGrade === '7(8)' || selectedGrade === 78
+                ? 'bg-amber-500 text-slate-950 shadow-md'
+                : 'bg-slate-950 text-slate-300 hover:bg-slate-850 border border-slate-800'
+            }`}
+          >
+            <span>📗 7(8)-сынып</span>
           </button>
           <button
             onClick={() => setSelectedGrade(10)}

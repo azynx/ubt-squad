@@ -1,0 +1,201 @@
+/**
+ * UBT SQUAD: Knowledge Worlds Design System (v2.0 Premium Startup Edition)
+ * Aesthetic: Apple-level cleanliness × Stripe-grade polish × Linear/Raycast dark elegance
+ *
+ * Design Tokens & Surface Architecture:
+ * - Canvas: Deep obsidian space (#070A12, #0B1020)
+ * - Surface 1 (Cards): rgba(17, 24, 48, 0.75) with 1px top-rim lighting
+ * - Surface 2 (Interactive): rgba(13, 19, 38, 0.85)
+ * - Surface 3 (Elevated): rgba(25, 35, 68, 0.9)
+ * - Accents: Cosmic Violet (#8577FF), Quantum Mint (#10B981 / #8CDEBD), Warm Solar Gold (#F59E0B / #F4D39C)
+ */
+
+:root {
+  /* Canvas & Obsidian Backgrounds */
+  --kw-obsidian-deep: #070A12;
+  --kw-deep-navy: #0B1020;
+  --kw-surface-ground: #0D1326;
+  
+  /* Layered Card Surfaces (Stripe / Linear Glass) */
+  --kw-surface-card: rgba(18, 25, 51, 0.72);
+  --kw-surface-card-hover: rgba(23, 32, 64, 0.85);
+  --kw-surface-card-active: rgba(28, 39, 78, 0.95);
+  --kw-surface-interactive: rgba(13, 18, 38, 0.8);
+  --kw-surface-elevated: #16203D;
+
+  /* Borders & Rim Lights */
+  --kw-card-border: rgba(255, 255, 255, 0.08);
+  --kw-card-border-hover: rgba(133, 119, 255, 0.35);
+  --kw-card-border-active: rgba(133, 119, 255, 0.65);
+  --kw-rim-light: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+  --kw-rim-light-subtle: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+
+  /* Primary Accent: Cosmic Violet */
+  --kw-cosmic-violet: #8577FF;
+  --kw-cosmic-violet-light: #A59BFF;
+  --kw-cosmic-violet-dark: #6455E8;
+  --kw-cosmic-violet-glow: rgba(133, 119, 255, 0.25);
+  --kw-cosmic-violet-subtle: rgba(133, 119, 255, 0.12);
+
+  /* Secondary Accent: Quantum Mint */
+  --kw-learning-mint: #8CDEBD;
+  --kw-learning-mint-vibrant: #10B981;
+  --kw-learning-mint-glow: rgba(140, 222, 189, 0.25);
+  --kw-learning-mint-subtle: rgba(16, 185, 129, 0.12);
+
+  /* Tertiary Accent: Solar Warm Gold */
+  --kw-warm-gold: #F4D39C;
+  --kw-warm-gold-vibrant: #F59E0B;
+  --kw-warm-gold-glow: rgba(245, 158, 11, 0.25);
+  --kw-warm-gold-subtle: rgba(245, 158, 11, 0.12);
+
+  /* High-Contrast Typography Tokens */
+  --kw-text-heading: #FFFFFF;
+  --kw-text-body: #E2E8F0;
+  --kw-text-muted: #94A3B8;
+  --kw-text-faint: #64748B;
+
+  /* Status Colors */
+  --kw-status-not-started: #64748B;
+  --kw-status-in-progress: #8577FF;
+  --kw-status-practiced: #38BDF8;
+  --kw-status-mastered: #10B981;
+  --kw-status-needs-revision: #F59E0B;
+
+  /* Radii */
+  --kw-radius-card: 1.25rem;
+  --kw-radius-inner: 0.875rem;
+  --kw-radius-pill: 9999px;
+
+  /* Shadows */
+  --kw-shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 2px 8px -2px rgba(0, 0, 0, 0.3);
+  --kw-shadow-glow-violet: 0 0 35px -8px rgba(133, 119, 255, 0.35);
+  --kw-shadow-glow-emerald: 0 0 35px -8px rgba(16, 185, 129, 0.35);
+  --kw-shadow-glow-amber: 0 0 35px -8px rgba(245, 158, 11, 0.35);
+}
+
+/* Base Viewport & Overflow Protection */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+  background-color: var(--kw-obsidian-deep);
+  color: var(--kw-text-body);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* High-End Cosmic Mesh Background */
+.kw-cosmos-bg {
+  background-color: var(--kw-obsidian-deep);
+  background-image: 
+    radial-gradient(circle at 20% 10%, rgba(133, 119, 255, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 80% 25%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.06) 0%, transparent 55%);
+  background-attachment: fixed;
+}
+
+/* Linear/Stripe Grade Glass Surfaces */
+.kw-glass-card {
+  background-color: var(--kw-surface-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--kw-card-border);
+  box-shadow: var(--kw-rim-light), var(--kw-shadow-card);
+  border-radius: var(--kw-radius-card);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease,
+              box-shadow 0.25s ease,
+              background-color 0.25s ease;
+}
+
+.kw-glass-card:hover {
+  border-color: var(--kw-card-border-hover);
+  background-color: var(--kw-surface-card-hover);
+}
+
+/* Elevated Surface Container */
+.kw-surface-panel {
+  background: linear-gradient(180deg, rgba(22, 31, 62, 0.8) 0%, rgba(14, 20, 42, 0.9) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: var(--kw-rim-light), 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+  border-radius: var(--kw-radius-card);
+}
+
+/* Interactive Tile Component */
+.kw-interactive-tile {
+  background-color: var(--kw-surface-interactive);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: var(--kw-rim-light-subtle);
+  border-radius: var(--kw-radius-inner);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kw-interactive-tile:hover {
+  border-color: var(--kw-cosmic-violet);
+  background-color: rgba(22, 31, 62, 0.85);
+  transform: translateY(-1px);
+}
+
+.kw-interactive-tile:active {
+  transform: scale(0.99);
+}
+
+/* Premium Button System */
+.kw-btn-primary {
+  background: linear-gradient(135deg, #8577FF 0%, #6366F1 100%);
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.25), 0 4px 15px -3px rgba(133, 119, 255, 0.4);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kw-btn-primary:hover {
+  background: linear-gradient(135deg, #9588FF 0%, #7073F8 100%);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.35), 0 6px 20px -3px rgba(133, 119, 255, 0.55);
+  transform: translateY(-1px);
+}
+
+.kw-btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Glow Utilities */
+.kw-glow-violet {
+  box-shadow: var(--kw-shadow-glow-violet);
+}
+
+.kw-glow-emerald {
+  box-shadow: var(--kw-shadow-glow-emerald);
+}
+
+.kw-glow-amber {
+  box-shadow: var(--kw-shadow-glow-amber);
+}
+
+/* Mathematical formula text */
+.kw-math-font {
+  font-family: 'KaTeX_Math', 'Cambria Math', 'Times New Roman', serif;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+/* Linear Timeline Connecting Beam */
+.kw-step-beam {
+  height: 2px;
+  background: linear-gradient(90deg, rgba(133, 119, 255, 0.2) 0%, rgba(133, 119, 255, 0.8) 50%, rgba(133, 119, 255, 0.2) 100%);
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .kw-glass-card,
+  .kw-interactive-tile,
+  .kw-btn-primary,
+  .kw-pulse {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
