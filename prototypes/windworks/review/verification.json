@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-24",
+  "baseMain": "a2603243c3222af78becf196854a8c1e86d02aa5",
+  "scope": "isolated prototype; production application unchanged",
+  "build": "PASS; Vite raw renderer chunk warning retained",
+  "unitTests": { "passed": 4, "failed": 0, "command": "npm --prefix prototypes/windworks test" },
+  "syntax": "node --check main.js; node --check world.js: PASS",
+  "browser": {
+    "method": "CUA browser automation and rendered screenshots, not production user telemetry",
+    "builtPreview": "http://127.0.0.1:4178/",
+    "desktop": "1280x720",
+    "mobileViewports": ["390x844", "360x780"],
+    "realMobileHardware": "not tested",
+    "checks": {
+      "threeDSceneRendered": true,
+      "nativeScrollCameraMoved": true,
+      "threeDHitTargetNavigatesToTask": true,
+      "shortRopeFeedback": true,
+      "sumOfLegsFeedback": true,
+      "hint": true,
+      "correctAnswerUnfurlsSailAndWarmsWorld": true,
+      "resetRestoresControls": true,
+      "keyboardMovementToggle": true,
+      "reducedCameraFixedAcrossScroll": true,
+      "labelledFallbackMathAndReset": true,
+      "horizontalOverflowAbsent": true,
+      "courseHandoffHrefChecked": true
+    },
+    "courseHandoff": "Existing supplied application /learn/math href; no login or deployed learning completion tested",
+    "osReducedMotion": "preference wiring reviewed; equivalent visible toggle exercised; OS preference not emulated",
+    "consoleErrorsAndWarningsOnBuiltDesktop": [],
+    "observedHighMode": { "drawCalls": 161, "triangles": 18784 },
+    "observedLowMode": { "drawCalls": 109, "triangles": 13548 },
+    "fieldCWV": "not measured",
+    "gpuAndThermalBenchmarks": "not measured"
+  },
+  "dataPolicy": {
+    "firebaseImported": false,
+    "authAccessed": false,
+    "learningEventsWritten": false,
+    "xpGranted": false,
+    "masteryGranted": false,
+    "contentPublished": false,
+    "thirdPartyReferenceAssetsCopied": false
+  },
+  "deployment": "not performed",
+  "merge": "not performed"
+}

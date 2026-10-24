@@ -1,0 +1,13 @@
+{
+  "name": "ubt-windworks-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../node_modules/vite/bin/vite.js --host 127.0.0.1 --port 4177 --strictPort",
+    "preview": "node ../../node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4178 --strictPort",
+    "build": "node ../../node_modules/vite/bin/vite.js build",
+    "test": "node --test tests/lesson.test.mjs"
+  },
+  "dependencies": { "three": "0.180.0" }
+}

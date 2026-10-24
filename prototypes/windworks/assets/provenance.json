@@ -1,0 +1,66 @@
+{
+  "generatedArtwork": {
+    "tool": "built-in image_gen",
+    "originalFiles": [
+      "assets/concept-world.png",
+      "assets/syz.png"
+    ],
+    "prompts": "assets/generation-prompts.json",
+    "runtimeDerivatives": "WebP resizes, alpha retained; originals preserved",
+    "referenceAssetsCopied": false
+  },
+  "fonts": "Copied from repository public/fonts with manrope-OFL.txt; existing provenance at public/fonts/provenance.json",
+  "three": "three@0.180.0, MIT, assets/THREE-LICENSE.txt",
+  "assets": [
+    {
+      "file": "assets/concept-world.png",
+      "sha256": "3227f7f835324fa0c911054ff01711a6096fdf4521fb914ae2e69beac99a0744",
+      "bytes": 2852430
+    },
+    {
+      "file": "assets/concept-world.webp",
+      "sha256": "d06fb08c5a0ab88931bcde0efea87657905111e6ae91b09dcd120e6563419e16",
+      "bytes": 196884
+    },
+    {
+      "file": "assets/fonts/manrope-cyrillic-ext.woff2",
+      "sha256": "de37de877dc17e4577341fa68bb5cb526b53d54cb29721e674208546a3c7849d",
+      "bytes": 2552
+    },
+    {
+      "file": "assets/fonts/manrope-cyrillic.woff2",
+      "sha256": "c268b459a9329e59fecf39a17618efd44c71735532048d60b12aab76a8c14914",
+      "bytes": 14500
+    },
+    {
+      "file": "assets/fonts/manrope-latin.woff2",
+      "sha256": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972",
+      "bytes": 24836
+    },
+    {
+      "file": "assets/fonts/manrope-OFL.txt",
+      "sha256": "4b8929f05a122b7abb9059501dc7dc4df86f8c97d5a1769d60d82cf2d2795dde",
+      "bytes": 4480
+    },
+    {
+      "file": "assets/generation-prompts.json",
+      "sha256": "e34507167d7d729a437b6f9b36f3003d49be0e4efc57ededfe512ab61192d765",
+      "bytes": 3429
+    },
+    {
+      "file": "assets/syz.png",
+      "sha256": "e16a53b3dbb3cada93bbad086898508034468747ff349318f11ef710a48e5d21",
+      "bytes": 2063226
+    },
+    {
+      "file": "assets/syz.webp",
+      "sha256": "a48203e0e6ad6ca4f377e6004de3c441dba30400dd657a1259a54ba7eaa2ce1e",
+      "bytes": 93914
+    },
+    {
+      "file": "assets/THREE-LICENSE.txt",
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+      "bytes": 1081
+    }
+  ]
+}
