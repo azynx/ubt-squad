@@ -125,6 +125,15 @@ body {
   display: none;
 }
 
+/* iOS zooms the page when a focused field is under 16px. */
+@media (max-width: 767px) {
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
 .font-mono {
   font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Menlo, monospace;
   font-variant-numeric: tabular-nums;

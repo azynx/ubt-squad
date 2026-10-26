@@ -194,6 +194,11 @@ const AppContent: React.FC = () => {
   const isFlow = activeTab === 'flow' || activeTab === 'squad_flow';
   // Dev-only visual QA: render the signed-out shell without the auth overlay.
   const shellPreview = import.meta.env.DEV && new URLSearchParams(window.location.search).has('shell-preview');
+  React.useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    const previewTab = new URLSearchParams(window.location.search).get('shell-preview');
+    if (previewTab && previewTab !== '1') setActiveTab(previewTab);
+  }, [setActiveTab]);
   const creatorModal = urlCreatorId && (
     <CreatorProfileModal
       isOpen={!!urlCreatorId}
@@ -249,8 +254,10 @@ const AppContent: React.FC = () => {
       </div>
 
       <React.Suspense fallback={null}>
-        {/* Floating curator widget (Ali) */}
-        <div className="squad-study-widget"><AliCuratorWidget /></div>
+        {/* Floating curator widget (Ali); hidden where it would cover a composer or call controls */}
+        {activeTab !== 'chat' && activeTab !== 'study' && (
+          <div className="squad-study-widget"><AliCuratorWidget /></div>
+        )}
 
         {isQuestionManagerOpen && (
           <AdminQuestionManager
