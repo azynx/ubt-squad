@@ -1,36 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  BookOpen,
-  Layers,
-  Sparkles,
-  Menu,
-  X,
-} from "lucide-react";
-import { landingCopy, type LandingLanguage } from "./landingCopy";
-import {
-  Button,
-  NavLink,
-  MarkerStroke,
-  SectionHeading,
-  ProductCard,
-  Reveal,
-  SquadLogo,
-} from "./LandingPrimitives";
-import {
-  PlanPreview,
-  DiagnosticPreview,
-  ProgressPreview,
-  FlowPreview,
-} from "./ProductPreviews";
+import { ArrowDown, ArrowUpRight, Menu, Plus, X } from "lucide-react";
+import { landingCopy, type LandingCopy, type LandingLanguage } from "./landingCopy";
 import { AuthModal } from "../AuthModal";
-import { ExperiencePreview, StorySpotlight } from "./ExperiencePreview";
-import { CourseShowcase } from "./CourseShowcase";
+import { AnswerSheetDemo, PercentLab } from "./AnswerSheetDemo";
+import { BrandMark } from "../shell/BrandMark";
 import "./landing.css";
-import "./landing-experience.css";
+
 const LANG_KEY = "ubt_landing_language";
+
 export function LandingAuthDialog({
   mode,
   onClose,
@@ -38,7 +15,7 @@ export function LandingAuthDialog({
 }: {
   mode: "login" | "register";
   onClose: () => void;
-  t: typeof landingCopy.kk | typeof landingCopy.ru;
+  t: LandingCopy;
 }) {
   const ref = useRef<HTMLDialogElement>(null),
     close = useRef(onClose);
@@ -65,17 +42,65 @@ export function LandingAuthDialog({
       }}
     >
       <AuthModal initialMode={mode} />
-      <button
-        className="lp-auth-close"
-        type="button"
-        onClick={onClose}
-        aria-label={t.authClose}
-      >
+      <button className="lp-auth-close" type="button" onClick={onClose} aria-label={t.authClose}>
         <X size={22} />
       </button>
     </dialog>
   );
 }
+
+/** Three friends' marks on one sheet. Purely illustrative, labelled as such. */
+function SquadSheetArt({ label }: { label: string }) {
+  const rows = 6;
+  const cols = 5;
+  // Deterministic pattern: [row, col, colour]
+  const marks: Array<[number, number, string]> = [
+    [0, 2, "var(--b-signal)"],
+    [1, 0, "var(--b-pink)"],
+    [1, 3, "var(--b-signal)"],
+    [2, 1, "var(--b-cyan)"],
+    [3, 4, "var(--b-pink)"],
+    [3, 2, "var(--b-signal)"],
+    [4, 0, "var(--b-cyan)"],
+    [5, 3, "var(--b-signal)"],
+    [5, 1, "var(--b-pink)"],
+  ];
+  return (
+    <figure className="lp-squad-art">
+      <svg viewBox="0 0 260 300" role="img" aria-label={label}>
+        {Array.from({ length: rows }, (_, r) => (
+          <g key={r}>
+            <text x="14" y={46 + r * 44} className="lp-squad-art-num">
+              {String(r + 1).padStart(2, "0")}
+            </text>
+            {Array.from({ length: cols }, (_, c) => {
+              const mark = marks.find(([mr, mc]) => mr === r && mc === c);
+              return (
+                <circle
+                  key={c}
+                  cx={68 + c * 40}
+                  cy={41 + r * 44}
+                  r="13"
+                  fill={mark ? mark[2] : "none"}
+                  stroke={mark ? mark[2] : "currentColor"}
+                  strokeWidth="2.5"
+                  style={{ "--i": r * cols + c } as React.CSSProperties}
+                  className={mark ? "lp-squad-art-mark" : undefined}
+                />
+              );
+            })}
+          </g>
+        ))}
+      </svg>
+      <figcaption>
+        <span style={{ "--c": "var(--b-signal)" } as React.CSSProperties}>A</span>
+        <span style={{ "--c": "var(--b-pink)" } as React.CSSProperties}>B</span>
+        <span style={{ "--c": "var(--b-cyan)" } as React.CSSProperties}>C</span>
+      </figcaption>
+    </figure>
+  );
+}
+
 export function PublicLanding() {
   const [language, setLanguage] = useState<LandingLanguage>(() => {
       try {
@@ -87,87 +112,85 @@ export function PublicLanding() {
     [menu, setMenu] = useState(false),
     [auth, setAuth] = useState<"login" | "register" | null>(null);
   const t = landingCopy[language],
-    root = useRef<HTMLDivElement>(null),
     menuTrigger = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     const previous = document.documentElement.lang;
     document.documentElement.lang = language;
     try {
       localStorage.setItem(LANG_KEY, language);
     } catch {}
+    window.dispatchEvent(new Event("ubt-language-change"));
     return () => {
       document.documentElement.lang = previous;
     };
   }, [language]);
+
   useEffect(() => {
     const previous = document.title;
-    document.title = "UBT SQUAD — " + t.headline;
+    document.title = `ҰБТ SQUAD — ${t.headline.join(" ")}`;
     return () => {
       document.title = previous;
     };
   }, [t.headline]);
+
   const go = (id: string) => {
     setMenu(false);
     const node = document.getElementById(id);
     node?.scrollIntoView({
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       block: "start",
     });
     node?.focus({ preventScroll: true });
   };
-  const navTargets = [
-    "how-it-works",
-    "landing-progress",
-    "landing-squad",
-    "landing-explore",
-  ];
   const start = () => setAuth("register");
+
+  const navLinks = (onClick?: () => void) =>
+    t.nav.map(([id, label]) => (
+      <a
+        key={id}
+        href={`#${id}`}
+        onClick={(e) => {
+          e.preventDefault();
+          onClick?.();
+          go(id);
+        }}
+      >
+        {label}
+      </a>
+    ));
+
   return (
-    <div className="lp-root" lang={language} ref={root} id="landing-top">
-      <a className="lp-skip" href="#landing-main">
+    <div className="lp" lang={language} id="landing-top">
+      <a className="b-skip" href="#landing-main">
         {t.skip}
       </a>
+
       <header className="lp-nav">
-        <div className="lp-container lp-nav-inner">
-          <a href="#landing-top" className="lp-brand" aria-label="UBT SQUAD">
-            <SquadLogo />
+        <div className="lp-wrap lp-nav-inner">
+          <a href="#landing-top" className="lp-nav-brand" aria-label="ҰБТ SQUAD">
+            <BrandMark />
           </a>
-          <nav aria-label={t.menu} className="lp-desktop-nav">
-            {t.nav.map((label, i) => (
-              <NavLink key={navTargets[i]} href={"#" + navTargets[i]}>
-                {label}
-              </NavLink>
-            ))}
+          <nav aria-label={t.menu} className="lp-nav-links">
+            {navLinks()}
           </nav>
           <div className="lp-nav-actions">
-            <div className="lp-language" role="group" aria-label={t.lang}>
+            <div className="lp-lang" role="group" aria-label={t.lang}>
               {(["kk", "ru"] as const).map((lang) => (
-                <button
-                  key={lang}
-                  type="button"
-                  aria-pressed={lang === language}
-                  onClick={() => setLanguage(lang)}
-                  lang={lang}
-                >
+                <button key={lang} type="button" aria-pressed={lang === language} onClick={() => setLanguage(lang)} lang={lang}>
                   {lang === "kk" ? "KAZ" : "RU"}
                 </button>
               ))}
             </div>
-            <button
-              className="lp-login"
-              type="button"
-              onClick={() => setAuth("login")}
-            >
+            <button className="lp-login" type="button" onClick={() => setAuth("login")}>
               {t.login}
-              <ArrowUpRight size={15} />
             </button>
-            <Button className="lp-nav-cta" onClick={start}>
+            <button className="b-btn b-btn--sm lp-nav-cta" type="button" onClick={start}>
               {t.start}
-            </Button>
+            </button>
             <button
               ref={menuTrigger}
+              type="button"
               className="lp-menu-toggle"
               aria-expanded={menu}
               aria-controls="landing-mobile-nav"
@@ -190,198 +213,210 @@ export function PublicLanding() {
               }
             }}
           >
-            {t.nav.map((label, i) => (
-              <NavLink
-                key={navTargets[i]}
-                href={"#" + navTargets[i]}
-                onClick={() => setMenu(false)}
-              >
-                {label}
-              </NavLink>
-            ))}
-            <Button
+            {navLinks(() => setMenu(false))}
+            <button
+              type="button"
+              className="b-btn"
               onClick={() => {
                 setMenu(false);
                 start();
               }}
             >
               {t.start}
-            </Button>
+            </button>
           </nav>
         )}
       </header>
+
       <main id="landing-main" tabIndex={-1}>
-        <section className="lp-hero">
-          <div className="lp-container lp-hero-grid">
+        {/* 1 — Hero: the sheet */}
+        <section className="lp-hero" aria-labelledby="lp-hero-title">
+          <div className="lp-wrap lp-hero-grid">
             <div className="lp-hero-copy">
-              <span className="lp-eyebrow">
-                <span className="lp-tiny-dot" />
-                {t.eyebrow}
-              </span>
-              <h1>
-                {t.headline}
-                <br />
-                <span className="lp-hero-accent">
-                  {t.accent}
-                  <MarkerStroke />
-                </span>
+              <p className="b-kicker lp-hero-kicker">
+                <span className="b-bubble" data-state="filled" aria-hidden="true" /> {t.kicker}
+              </p>
+              <h1 id="lp-hero-title" className="b-display lp-hero-title">
+                {t.headline.map((word, i) => (
+                  <span key={word} className={i === 2 ? "lp-hero-word lp-hero-word--hl" : "lp-hero-word"}>
+                    {i === 2 ? <span className="b-hl b-hl--sweep">{word}</span> : word}
+                  </span>
+                ))}
               </h1>
               <p className="lp-hero-sub">{t.sub}</p>
               <div className="lp-hero-actions">
-                <Button onClick={start}>
-                  {t.start}
-                  <ArrowUpRight size={19} />
-                </Button>
-                <Button variant="secondary" onClick={() => go("landing-demo")}>
-                  {t.view}
-                  <ArrowRight size={18} />
-                </Button>
+                <button type="button" className="b-btn" onClick={start}>
+                  {t.start} <ArrowUpRight size={18} aria-hidden="true" />
+                </button>
+                <button type="button" className="b-btn b-btn--ghost lp-hero-try" onClick={() => go("landing-sheet")}>
+                  {t.tryIt} <ArrowDown size={18} aria-hidden="true" />
+                </button>
               </div>
-              <p className="lp-hero-note">
-                <Check size={14} />
-                {t.heroNote}
-              </p>
+              <p className="lp-hero-note">{t.heroNote}</p>
             </div>
-            <div className="lp-product-scene">
-              <CourseShowcase t={t} onExplore={() => go("landing-demo")} />
+            <div className="lp-hero-sheet">
+              <AnswerSheetDemo t={t} />
             </div>
-          </div>
-          <div className="lp-container lp-hero-benefits">
-            {t.experience.benefits.map((benefit, i) => (
-              <span key={benefit}>
-                <span className="lp-benefit-index">0{i + 1}</span>
-                {benefit}
-              </span>
-            ))}
           </div>
         </section>
-        <section className="lp-demo-section">
-          <div className="lp-container lp-demo-section-grid">
-            <div className="lp-demo-section-copy">
-              <span className="lp-eyebrow">{t.experience.powerLabel}</span>
-              <h2>{t.experience.powerTitle}</h2>
-              <p>{t.journeySub}</p>
-              <span className="lp-demo-note">
-                <MarkerStroke kind="arrow" color="coral" />
-                {t.experience.freeTry}
-              </span>
+
+        {/* 2 — Index of what exists */}
+        <section className="lp-index" id="landing-index" tabIndex={-1} aria-labelledby="lp-index-title">
+          <div className="lp-wrap">
+            <div className="lp-section-head">
+              <p className="b-kicker">{t.indexKicker}</p>
+              <h2 id="lp-index-title" className="b-display lp-h2">
+                {t.indexTitle}
+              </h2>
             </div>
-            <ExperiencePreview t={t} />
-          </div>
-        </section>
-        <StorySpotlight t={t} onStart={() => setAuth("login")} />
-        <section className="lp-journey" id="how-it-works" tabIndex={-1}>
-          <div className="lp-container">
-            <Reveal>
-              <SectionHeading
-                eyebrow={t.journeyEyebrow}
-                title={t.journeyTitle}
-                description={t.journeySub}
-              />
-            </Reveal>
-            {t.steps.map((step, i) => (
-              <section
-                className={"lp-step lp-step-" + i}
-                key={i}
-                id={
-                  i === 2
-                    ? "landing-progress"
-                    : i === 3
-                      ? "landing-squad"
-                      : undefined
-                }
-                tabIndex={-1}
-                aria-labelledby={"lp-step-heading-" + i}
-              >
-                <Reveal className="lp-step-copy">
-                  <span className="lp-step-number">
-                    0{i + 1}
-                    <span />
+            <ol className="lp-index-list">
+              {t.index.map(([title, body, tag], i) => (
+                <li key={title} className="lp-index-row b-rise">
+                  <span className="lp-index-num b-num" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="lp-eyebrow">{step.tag}</span>
-                  <h2 id={"lp-step-heading-" + i}>{step.title}</h2>
-                  <p>{step.body}</p>
-                  <div className="lp-step-detail">
-                    <span className="lp-detail-line" />
-                    {step.detail}
-                  </div>
-                </Reveal>
-                <Reveal className="lp-step-preview">
-                  {i === 0 ? (
-                    <DiagnosticPreview t={t} />
-                  ) : i === 1 ? (
-                    <PlanPreview t={t} />
-                  ) : i === 2 ? (
-                    <ProgressPreview t={t} />
-                  ) : (
-                    <FlowPreview t={t} />
-                  )}
-                </Reveal>
-              </section>
-            ))}
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                  <span className="b-chip" data-tag={tag === "SQUAD" ? "squad" : "free"}>
+                    {tag}
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
-        <section className="lp-explore" id="landing-explore" tabIndex={-1}>
-          <div className="lp-container">
-            <Reveal>
-              <SectionHeading
-                eyebrow={t.exploreEyebrow}
-                title={t.exploreTitle}
-              />
-            </Reveal>
-            <div className="lp-feature-grid">
-              {t.features.map((feature, i) => (
-                <Reveal key={feature.title}>
-                  <ProductCard className="lp-feature">
-                    <span className="lp-feature-icon">
-                      {i === 0 ? (
-                        <BookOpen size={24} />
-                      ) : i === 1 ? (
-                        <Layers size={24} />
-                      ) : (
-                        <Sparkles size={24} />
-                      )}
-                    </span>
-                    <h3>{feature.title}</h3>
-                    <p>{feature.body}</p>
-                    <button
-                      className="lp-feature-link"
-                      onClick={() => setAuth("login")}
-                    >
-                      {feature.action}
-                      <ArrowUpRight size={17} />
-                    </button>
-                  </ProductCard>
-                </Reveal>
+
+        {/* 3 — Percent lab */}
+        <section className="lp-lab" aria-labelledby="lp-lab-title">
+          <div className="lp-wrap lp-lab-inner">
+            <div className="lp-lab-copy">
+              <p className="b-kicker">{t.labKicker}</p>
+              <h2 id="lp-lab-title" className="b-display lp-h2">
+                {t.labTitle}
+              </h2>
+              <p>{t.labBody}</p>
+            </div>
+            <PercentLab t={t} />
+          </div>
+        </section>
+
+        {/* 4 — Story */}
+        <section className="lp-story" aria-labelledby="lp-story-title">
+          <div className="lp-wrap lp-story-inner">
+            <figure className="lp-story-poster b-rise">
+              <img src="/story/project-zero/ch07/art/transport-ring.webp" alt="" loading="lazy" decoding="async" width="1536" height="1024" />
+              <figcaption>{t.storyCaption}</figcaption>
+            </figure>
+            <div className="lp-story-copy">
+              <p className="b-kicker">{t.storyKicker}</p>
+              <h2 id="lp-story-title" className="b-display lp-h2">
+                {t.storyTitle}
+              </h2>
+              <p>{t.storyBody}</p>
+              <button type="button" className="b-btn b-btn--ghost" onClick={() => setAuth("login")}>
+                {t.storyCta} <ArrowUpRight size={18} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* 5 — SQUAD */}
+        <section className="lp-squad" id="landing-squad" tabIndex={-1} aria-labelledby="lp-squad-title">
+          <div className="lp-wrap lp-squad-inner">
+            <div className="lp-squad-copy">
+              <p className="b-kicker">{t.squadKicker}</p>
+              <h2 id="lp-squad-title" className="b-display lp-h2">
+                {t.squadTitle}
+              </h2>
+              <p className="lp-squad-lead">{t.squadBody}</p>
+              <ol className="lp-squad-steps">
+                {t.squadSteps.map(([title, body], i) => (
+                  <li key={title}>
+                    <span className="b-num">{i + 1}</span>
+                    <div>
+                      <h3>{title}</h3>
+                      <p>{body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <SquadSheetArt label={t.squadArt} />
+          </div>
+        </section>
+
+        {/* 6 — Authored courses */}
+        <section className="lp-authors" id="landing-authors" tabIndex={-1} aria-labelledby="lp-authors-title">
+          <div className="lp-wrap">
+            <div className="lp-section-head">
+              <p className="b-kicker">{t.authorsKicker}</p>
+              <h2 id="lp-authors-title" className="b-display lp-h2">
+                {t.authorsTitle}
+              </h2>
+            </div>
+            <div className="lp-authors-grid">
+              {t.authors.map((course) => (
+                <article key={course.title} className="lp-author b-rise">
+                  <span className="lp-author-mark" aria-hidden="true">
+                    {course.mark}
+                  </span>
+                  <p className="b-kicker">{course.subject}</p>
+                  <h3>{course.title}</h3>
+                  <p>{course.body}</p>
+                </article>
               ))}
             </div>
-            <p className="lp-access-note">{t.accessNote}</p>
+            <p className="lp-authors-note">{t.authorsNote}</p>
           </div>
         </section>
-        <section className="lp-final">
-          <div className="lp-container">
-            <span className="lp-eyebrow">{t.finalEyebrow}</span>
-            <h2>{t.finalTitle}</h2>
+
+        {/* 7 — FAQ */}
+        <section className="lp-faq" id="landing-faq" tabIndex={-1} aria-labelledby="lp-faq-title">
+          <div className="lp-wrap lp-faq-inner">
+            <div className="lp-section-head">
+              <p className="b-kicker">{t.faqKicker}</p>
+              <h2 id="lp-faq-title" className="b-display lp-h2">
+                {t.faqTitle}
+              </h2>
+            </div>
+            <div className="lp-faq-list">
+              {t.faq.map(([q, a]) => (
+                <details key={q}>
+                  <summary>
+                    {q}
+                    <Plus aria-hidden="true" />
+                  </summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 8 — Final */}
+        <section className="lp-final" aria-labelledby="lp-final-title">
+          <div className="lp-wrap">
+            <h2 id="lp-final-title" className="b-display lp-final-title">
+              <span>{t.finalTitle[0]}</span>
+              <span>{t.finalTitle[1]}</span>
+            </h2>
             <p>{t.finalSub}</p>
-            <Button onClick={start}>
-              {t.start}
-              <ArrowUpRight size={19} />
-            </Button>
+            <button type="button" className="b-btn" onClick={start}>
+              {t.start} <ArrowUpRight size={18} aria-hidden="true" />
+            </button>
           </div>
         </section>
       </main>
+
       <footer className="lp-footer">
-        <div className="lp-container">
-          <a className="lp-brand" href="#landing-top" aria-label="UBT SQUAD">
-            <SquadLogo />
-          </a>
+        <div className="lp-wrap lp-footer-inner">
+          <BrandMark />
           <span>{t.footer}</span>
-          <NavLink href="#landing-top">{t.top} ↑</NavLink>
+          <a href="#landing-top">{t.top} ↑</a>
         </div>
       </footer>
-      {auth && (
-        <LandingAuthDialog mode={auth} onClose={() => setAuth(null)} t={t} />
-      )}
+
+      {auth && <LandingAuthDialog mode={auth} onClose={() => setAuth(null)} t={t} />}
     </div>
   );
 }

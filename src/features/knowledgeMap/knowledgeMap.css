@@ -1,4 +1,3 @@
-@import '../../components/landing/landing-fonts.css';
 .km-page{--gold:#e5bd70;--cyan:#83d9e8;color:#e7edf6;font-family:Manrope,Inter,system-ui,sans-serif;max-width:1400px;margin:auto;padding:28px 20px 64px;line-height:1.6}
 .km-page *,.km-panel *{box-sizing:border-box}
 .km-page button,.km-panel button{font:inherit;cursor:pointer;border:1px solid #ffffff21;border-radius:12px;background:#151e2c;color:inherit;padding:10px 15px;transition:background .2s,border-color .2s}

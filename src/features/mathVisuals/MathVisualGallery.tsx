@@ -4,7 +4,6 @@ import { MathVisual } from "./MathVisual";
 import { FormulaDiagram } from "./FormulaDiagram";
 import { demoSpecs } from "./demoSpecs";
 import type { Theme, TriangleSpec } from "./types";
-import "../../components/landing/landing-fonts.css";
 export function MathVisualGallery() {
   const [theme, setTheme] = useState<Theme>("paper"),
     [angle, setAngle] = useState(45),

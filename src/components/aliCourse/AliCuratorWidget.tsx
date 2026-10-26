@@ -191,7 +191,7 @@ export const AliCuratorWidget: React.FC = () => {
       {/* ================= COMPACT FLOATING LAUNCHER ================= */}
       {/* Positioned clearly above mobile bottom bar (bottom-[84px]) so Мәзір and other tabs remain 100% visible and unblocked */}
       {!isOpen && (
-        <div className="fixed bottom-[84px] right-3 sm:bottom-6 sm:right-6 z-40">
+        <div className="fixed bottom-[84px] right-3 lg:bottom-6 lg:right-6 z-40">
           <button
             onClick={() => {
               setIsOpen(true);
@@ -232,7 +232,7 @@ export const AliCuratorWidget: React.FC = () => {
       {/* ================= COMPACT EXPANDED CURATOR PANEL ================= */}
       {/* Positioned safely above mobile bottom bar (bottom-[80px]) so mobile menu stays accessible */}
       {isOpen && (
-        <div className="fixed bottom-[80px] right-2 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-16px)] sm:w-[350px] max-w-[360px] bg-slate-950/95 backdrop-blur-xl border border-amber-500/40 rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200 max-h-[68vh] sm:max-h-[78vh]">
+        <div className="fixed bottom-[80px] right-2 lg:bottom-6 lg:right-6 z-50 w-[calc(100vw-16px)] sm:w-[350px] max-w-[360px] bg-slate-950/95 backdrop-blur-xl border border-amber-500/40 rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200 max-h-[68vh] sm:max-h-[78vh]">
           {/* Header */}
           <div className="bg-gradient-to-r from-slate-900 via-amber-950/30 to-slate-900 px-3 py-2 border-b border-slate-800 flex items-center justify-between">
             <div className="flex items-center gap-2">

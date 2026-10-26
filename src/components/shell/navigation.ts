@@ -1,0 +1,153 @@
+import {
+  BarChart3,
+  BookOpen,
+  BookX,
+  Brain,
+  Calculator,
+  CalendarDays,
+  Crown,
+  FileText,
+  Globe2,
+  GraduationCap,
+  Home,
+  Layers,
+  MessageSquare,
+  NotebookPen,
+  Send,
+  Settings2,
+  Sparkles,
+  Swords,
+  Trophy,
+  Users,
+  Video,
+  Zap,
+  type LucideIcon,
+} from 'lucide-react';
+import { useEffect, useState } from 'react';
+
+export type ShellLanguage = 'kk' | 'ru';
+
+export interface NavItem {
+  id: string;
+  kk: string;
+  ru: string;
+  icon: LucideIcon;
+  /** Other activeTab values that should highlight this item. */
+  aliases?: string[];
+  counter?: 'mistakes' | 'challenges';
+}
+
+export interface NavGroup {
+  id: string;
+  kk: string;
+  ru: string;
+  items: NavItem[];
+}
+
+// Every existing destination stays reachable; only grouping and labels changed.
+export const NAV_GROUPS: NavGroup[] = [
+  {
+    id: 'home',
+    kk: '',
+    ru: '',
+    items: [{ id: 'dashboard', kk: 'Басты бет', ru: 'Главная', icon: Home }],
+  },
+  {
+    id: 'learn',
+    kk: 'Оқу',
+    ru: 'Учёба',
+    items: [
+      { id: 'courses', kk: 'Курстар', ru: 'Курсы', icon: GraduationCap, aliases: ['squad_story', 'story', 'history_chronicle', 'squad_english'] },
+      { id: 'history', kk: 'Қазақстан тарихы', ru: 'История Казахстана', icon: BookOpen },
+      { id: 'math', kk: 'Матсауаттылық', ru: 'Матграмотность', icon: Calculator },
+      { id: 'worlds', kk: 'Ғаламдар', ru: 'Миры знаний', icon: Sparkles, aliases: ['knowledge_worlds'] },
+      { id: 'microlessons', kk: 'Микро-сабақтар', ru: 'Микроуроки', icon: Layers },
+      { id: 'feynman', kk: 'Фейнман әдісі', ru: 'Метод Фейнмана', icon: Brain },
+      { id: 'content', kk: 'Материалдар', ru: 'Материалы', icon: FileText },
+    ],
+  },
+  {
+    id: 'prep',
+    kk: 'Дайындық',
+    ru: 'Подготовка',
+    items: [
+      { id: 'mock_unt', kk: 'Пробный ҰБТ', ru: 'Пробный ЕНТ', icon: NotebookPen },
+      { id: 'mistakes', kk: 'Қателер банкі', ru: 'Банк ошибок', icon: BookX, counter: 'mistakes' },
+      { id: 'progress', kk: 'Прогресс', ru: 'Прогресс', icon: BarChart3, aliases: ['knowledge_map'] },
+      { id: 'squad_planner', kk: 'Жоспар', ru: 'План', icon: CalendarDays },
+    ],
+  },
+  {
+    id: 'authors',
+    kk: 'Авторлық курстар',
+    ru: 'Авторские курсы',
+    items: [
+      { id: 'ali_course', kk: 'Әли курсы · тарих', ru: 'Курс Али · история', icon: Crown },
+      { id: 'djt_course', kk: 'Алинұр · ДЖТ', ru: 'Алинур · ВИ', icon: Globe2, aliases: ['alinur_djt'] },
+    ],
+  },
+  {
+    id: 'squad',
+    kk: 'SQUAD',
+    ru: 'SQUAD',
+    items: [
+      { id: 'team', kk: 'Біздің сквад', ru: 'Наш сквад', icon: Users },
+      { id: 'study', kk: 'Бірге оқу', ru: 'Учиться вместе', icon: Video },
+      { id: 'chat', kk: 'Сквад чаты', ru: 'Чат сквада', icon: MessageSquare },
+      { id: 'battle', kk: 'Достар шайқасы', ru: 'Битва друзей', icon: Swords },
+      { id: 'challenges', kk: 'Досқа тапсырма', ru: 'Задание другу', icon: Send, counter: 'challenges' },
+      { id: 'championship', kk: 'Апталық чемпион', ru: 'Чемпион недели', icon: Trophy },
+      { id: 'flow', kk: 'SQUAD FLOW', ru: 'SQUAD FLOW', icon: Zap, aliases: ['squad_flow'] },
+    ],
+  },
+  {
+    id: 'manage',
+    kk: 'Басқару',
+    ru: 'Управление',
+    items: [{ id: 'admin', kk: 'Сквадты басқару', ru: 'Управление сквадом', icon: Settings2 }],
+  },
+];
+
+/** Mobile tab bar: four destinations plus the full menu. */
+export const TAB_BAR: NavItem[] = [
+  NAV_GROUPS[0].items[0],
+  { id: 'courses', kk: 'Оқу', ru: 'Учёба', icon: GraduationCap, aliases: NAV_GROUPS[1].items.flatMap(item => [item.id, ...(item.aliases || [])]) },
+  { id: 'study', kk: 'Бірге', ru: 'Вместе', icon: Video },
+  { id: 'team', kk: 'Сквад', ru: 'Сквад', icon: Users, aliases: ['chat', 'battle', 'challenges', 'championship'] },
+];
+
+export function isNavItemActive(item: NavItem, activeTab: string) {
+  return activeTab === item.id || !!item.aliases?.includes(activeTab) || (item.id === 'courses' && activeTab.startsWith('learn:'));
+}
+
+const LANGUAGE_KEY = 'ubt_landing_language';
+const LANGUAGE_EVENT = 'ubt-language-change';
+
+function readLanguage(): ShellLanguage {
+  try {
+    return localStorage.getItem(LANGUAGE_KEY) === 'ru' ? 'ru' : 'kk';
+  } catch {
+    return 'kk';
+  }
+}
+
+/** Interface language for the shell, shared with the public landing preference. */
+export function useShellLanguage(): [ShellLanguage, (next: ShellLanguage) => void] {
+  const [language, setLanguageState] = useState<ShellLanguage>(readLanguage);
+  useEffect(() => {
+    const sync = () => setLanguageState(readLanguage());
+    window.addEventListener(LANGUAGE_EVENT, sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener(LANGUAGE_EVENT, sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, []);
+  const setLanguage = (next: ShellLanguage) => {
+    try {
+      localStorage.setItem(LANGUAGE_KEY, next);
+    } catch {}
+    window.dispatchEvent(new Event(LANGUAGE_EVENT));
+  };
+  return [language, setLanguage];
+}

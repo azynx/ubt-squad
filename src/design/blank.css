@@ -1,0 +1,408 @@
+/*
+ * BLANK — the UBT SQUAD design language.
+ *
+ * The product is built around the one object every UNT candidate knows: the
+ * answer sheet. Ink-black night paper, a faint graph grid, highlighter colours,
+ * bubble marks that are filled only when there is real data behind them, and
+ * the scanner registration squares printed in the corners of an exam sheet.
+ *
+ * Tokens here are presentation only. Nothing in this file decides progress,
+ * access or ownership. See docs/redesign/DESIGN_SYSTEM.md.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Ink (surfaces) */
+  --b-ink: #0b0d0a;
+  --b-ink-2: #11140f;
+  --b-ink-3: #171b14;
+  --b-ink-4: #20251c;
+  --b-ink-5: #2b3126;
+  --b-line: rgb(231 235 226 / 0.11);
+  --b-line-strong: rgb(231 235 226 / 0.22);
+
+  /* Paper (reading surfaces, inverse blocks) */
+  --b-paper: #eef0e7;
+  --b-paper-2: #e2e5d9;
+  --b-on-paper: #11140f;
+  --b-on-paper-2: #4a5244;
+
+  /* Text on ink — all ≥ 4.5:1 on --b-ink-3 */
+  --b-text: #eceee6;
+  --b-text-2: #b9c0b1;
+  --b-text-3: #949d8c;
+
+  /* Highlighters */
+  --b-signal: #d6f53b;
+  --b-signal-dim: #a9c22a;
+  --b-pink: #ff74b1;
+  --b-cyan: #63d8ea;
+  --b-orange: #ff9b50;
+  --b-mint: #55dca3;
+  --b-coral: #ff6a7d;
+
+  /* Semantics */
+  --b-ok: var(--b-mint);
+  --b-err: var(--b-coral);
+  --b-warn: var(--b-orange);
+  --b-focus: var(--b-signal);
+
+  /* Type */
+  --b-font-text: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --b-font-display: "Unbounded", "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  /* Space (4px base) */
+  --b-s1: 4px;
+  --b-s2: 8px;
+  --b-s3: 12px;
+  --b-s4: 16px;
+  --b-s5: 24px;
+  --b-s6: 32px;
+  --b-s7: 48px;
+  --b-s8: 72px;
+  --b-s9: 112px;
+
+  --b-r-sm: 8px;
+  --b-r: 12px;
+  --b-r-lg: 18px;
+
+  /* Motion */
+  --b-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --b-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --b-t-fast: 140ms;
+  --b-t: 220ms;
+  --b-t-slow: 520ms;
+
+  --b-grid: radial-gradient(circle at 1px 1px, rgb(236 239 230 / 0.075) 1px, transparent 1.6px);
+}
+
+html {
+  background: var(--b-ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--b-ink);
+  background-image: var(--b-grid);
+  background-size: 24px 24px;
+  color: var(--b-text);
+  font-family: var(--b-font-text);
+  font-feature-settings: "ss01" off;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--b-signal);
+  color: var(--b-on-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--b-focus);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Legacy normalisation: the app has ~100 feature components written   */
+/* against dark Tailwind utilities. Instead of rewriting each one, the */
+/* palette is re-pointed in index.css and the expensive/generic        */
+/* effects are neutralised here. Unlayered rules beat utilities.       */
+/* ------------------------------------------------------------------ */
+
+/* Frosted glass costs a full-screen blur per frame on cheap GPUs. */
+[class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Decorative glow orbs ("AI gradient blobs") are not part of BLANK. */
+.blur-3xl,
+.blur-2xl {
+  display: none;
+}
+
+.font-mono {
+  font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Motifs                                                              */
+/* ------------------------------------------------------------------ */
+
+.b-display {
+  font-family: var(--b-font-display);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.b-kicker {
+  font-family: var(--b-font-text);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--b-text-3);
+}
+
+.b-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Highlighter stroke behind a word. One sweep on first paint. */
+.b-hl {
+  --b-hl-color: var(--b-signal);
+  background-image: linear-gradient(
+    100deg,
+    transparent 0.3em,
+    var(--b-hl-color) 0.3em calc(100% - 0.15em),
+    transparent calc(100% - 0.15em)
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 0.44em;
+  background-position: 0 86%;
+  color: inherit;
+  padding: 0 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.b-hl--pink { --b-hl-color: var(--b-pink); }
+.b-hl--cyan { --b-hl-color: var(--b-cyan); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .b-hl--sweep {
+    animation: b-hl-sweep 700ms var(--b-ease-out) 200ms both;
+  }
+}
+
+@keyframes b-hl-sweep {
+  from { background-size: 0% 0.44em; }
+  to { background-size: 100% 0.44em; }
+}
+
+/* Answer-sheet bubble. data-state: empty | half | filled | wrong */
+.b-bubble {
+  --b-bubble-size: 1.15em;
+  display: inline-grid;
+  place-items: center;
+  width: var(--b-bubble-size);
+  height: var(--b-bubble-size);
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  font: 700 0.62em/1 var(--b-font-text);
+  color: inherit;
+  transition: background-color var(--b-t-fast) var(--b-ease), color var(--b-t-fast) var(--b-ease);
+}
+
+.b-bubble[data-state="filled"] {
+  background: currentColor;
+}
+
+.b-bubble[data-state="filled"] > * {
+  color: var(--b-ink);
+}
+
+.b-bubble[data-state="half"] {
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
+.b-bubble[data-state="wrong"] {
+  color: var(--b-coral);
+  background:
+    linear-gradient(45deg, transparent 44%, currentColor 44% 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, currentColor 44% 56%, transparent 56%);
+}
+
+/* Scanner registration squares in the four corners of a sheet. */
+.b-reg {
+  position: relative;
+  --b-reg-size: 10px;
+  --b-reg-color: var(--b-text);
+  --b-reg-inset: 12px;
+}
+
+.b-reg::before,
+.b-reg::after {
+  content: "";
+  position: absolute;
+  width: var(--b-reg-size);
+  height: var(--b-reg-size);
+  background: var(--b-reg-color);
+  pointer-events: none;
+}
+
+.b-reg::before {
+  top: var(--b-reg-inset);
+  left: var(--b-reg-inset);
+  box-shadow: 0 0 0 0 transparent;
+}
+
+.b-reg::after {
+  right: var(--b-reg-inset);
+  bottom: var(--b-reg-inset);
+}
+
+/* Ruled notebook margin (Kazakh school дәптер). */
+.b-margin {
+  position: relative;
+}
+
+.b-margin::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -18px;
+  width: 1px;
+  background: var(--b-pink);
+  opacity: 0.55;
+}
+
+/* Generic surfaces */
+.b-sheet {
+  background: var(--b-ink-2);
+  border: 1px solid var(--b-line);
+  border-radius: var(--b-r-lg);
+}
+
+.b-paper {
+  background: var(--b-paper);
+  color: var(--b-on-paper);
+}
+
+/* Buttons */
+.b-btn {
+  --b-btn-bg: var(--b-signal);
+  --b-btn-fg: var(--b-on-paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--b-btn-bg);
+  color: var(--b-btn-fg);
+  font: 800 15px/1 var(--b-font-text);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 3px 0 0 rgb(0 0 0 / 0.55);
+  transition: transform var(--b-t-fast) var(--b-ease), box-shadow var(--b-t-fast) var(--b-ease), background-color var(--b-t-fast);
+}
+
+.b-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 0 rgb(0 0 0 / 0.55);
+}
+
+.b-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 rgb(0 0 0 / 0.55);
+}
+
+.b-btn--ghost {
+  --b-btn-bg: transparent;
+  --b-btn-fg: var(--b-text);
+  box-shadow: inset 0 0 0 1.5px var(--b-line-strong);
+}
+
+.b-btn--ghost:hover {
+  box-shadow: inset 0 0 0 1.5px var(--b-text-2);
+}
+
+.b-btn--ghost:active {
+  box-shadow: inset 0 0 0 1.5px var(--b-text-2);
+}
+
+.b-btn--paper {
+  --b-btn-bg: var(--b-paper);
+  --b-btn-fg: var(--b-on-paper);
+}
+
+.b-btn--sm {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+.b-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--b-line-strong);
+  font: 700 12px/1 var(--b-font-text);
+  color: var(--b-text-2);
+  white-space: nowrap;
+}
+
+.b-skip {
+  position: fixed;
+  left: 12px;
+  top: -80px;
+  z-index: 100;
+  padding: 12px 16px;
+  border-radius: var(--b-r);
+  background: var(--b-signal);
+  color: var(--b-on-paper);
+  font-weight: 800;
+}
+
+.b-skip:focus {
+  top: 12px;
+}
+
+.b-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Scroll-driven entrance, progressive enhancement only: content is fully */
+/* visible without support, without JS and under reduced motion.          */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .b-rise {
+      animation: b-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes b-rise {
+  from {
+    opacity: 0.3;
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

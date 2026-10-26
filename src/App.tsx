@@ -6,32 +6,39 @@ import { Sidebar } from './components/Sidebar';
 import { XPToasts } from './components/XPToasts';
 import { AuthModal } from './components/AuthModal';
 
-import { Dashboard } from './components/Dashboard';
-import { HistorySection } from './components/HistorySection';
-import { MathSection } from './components/MathSection';
-import { FriendBattle } from './components/FriendBattle';
-import { MistakeBank } from './components/MistakeBank';
-import { StudyTogether } from './components/StudyTogether';
-import { FriendChallenges } from './components/FriendChallenges';
-import { ProgressPage } from './components/ProgressPage';
-import { TeamPanel } from './components/TeamPanel';
-import { WeeklyChampionship } from './components/WeeklyChampionship';
-import { SquadChat } from './components/SquadChat';
-import { AdminPanel } from './components/AdminPanel';
-import { MicroLessonsSection } from './components/MicroLessonsSection';
-import { FeynmanLab } from './components/FeynmanLab';
-import { ContentCenter } from './components/ContentCenter';
-import { AliCourseMain } from './components/aliCourse/AliCourseMain';
-import { AliCuratorWidget } from './components/aliCourse/AliCuratorWidget';
-import { MockUntMain } from './components/mockUnt/MockUntMain';
-import { AlinurDjtCourseMain } from './components/alinurDjtCourse/AlinurDjtCourseMain';
-import { AdminQuestionManager } from './components/questionBank/AdminQuestionManager';
-import { SquadFlowMain } from './components/flow/SquadFlowMain';
-import { CreatorProfileModal } from './components/flow/CreatorProfileModal';
-import { CoursesHub } from './components/courses/CoursesHub';
 import { FirestoreQuotaBanner } from './components/common/FirestoreQuotaBanner';
+import './components/shell/shell.css';
+import { RouteFallback } from './components/shell/RouteFallback';
 import { shouldShowPublicLanding } from './components/landing/landingRoute';
 import { learnSubjectFromPath, useSubjectHubRouting } from './features/subjectHub/routing';
+
+// Every tab is its own chunk: guests on the landing page and students opening
+// one section no longer download every course bank up front.
+const named = <K extends string>(load: () => Promise<Record<K, React.ComponentType<any>>>, key: K) =>
+  React.lazy(() => load().then(module => ({ default: module[key] })));
+const Dashboard = named(() => import('./components/Dashboard'), 'Dashboard');
+const HistorySection = named(() => import('./components/HistorySection'), 'HistorySection');
+const MathSection = named(() => import('./components/MathSection'), 'MathSection');
+const FriendBattle = named(() => import('./components/FriendBattle'), 'FriendBattle');
+const MistakeBank = named(() => import('./components/MistakeBank'), 'MistakeBank');
+const StudyTogether = named(() => import('./components/StudyTogether'), 'StudyTogether');
+const FriendChallenges = named(() => import('./components/FriendChallenges'), 'FriendChallenges');
+const ProgressPage = named(() => import('./components/ProgressPage'), 'ProgressPage');
+const TeamPanel = named(() => import('./components/TeamPanel'), 'TeamPanel');
+const WeeklyChampionship = named(() => import('./components/WeeklyChampionship'), 'WeeklyChampionship');
+const SquadChat = named(() => import('./components/SquadChat'), 'SquadChat');
+const AdminPanel = named(() => import('./components/AdminPanel'), 'AdminPanel');
+const MicroLessonsSection = named(() => import('./components/MicroLessonsSection'), 'MicroLessonsSection');
+const FeynmanLab = named(() => import('./components/FeynmanLab'), 'FeynmanLab');
+const ContentCenter = named(() => import('./components/ContentCenter'), 'ContentCenter');
+const AliCourseMain = named(() => import('./components/aliCourse/AliCourseMain'), 'AliCourseMain');
+const AliCuratorWidget = named(() => import('./components/aliCourse/AliCuratorWidget'), 'AliCuratorWidget');
+const MockUntMain = named(() => import('./components/mockUnt/MockUntMain'), 'MockUntMain');
+const AlinurDjtCourseMain = named(() => import('./components/alinurDjtCourse/AlinurDjtCourseMain'), 'AlinurDjtCourseMain');
+const AdminQuestionManager = named(() => import('./components/questionBank/AdminQuestionManager'), 'AdminQuestionManager');
+const SquadFlowMain = named(() => import('./components/flow/SquadFlowMain'), 'SquadFlowMain');
+const CreatorProfileModal = named(() => import('./components/flow/CreatorProfileModal'), 'CreatorProfileModal');
+const CoursesHub = named(() => import('./components/courses/CoursesHub'), 'CoursesHub');
 const PublicLanding = React.lazy(() => import('./components/landing/PublicLanding').then(module => ({ default: module.PublicLanding })));
 const SquadStoryMain = React.lazy(() => import('./components/story/SquadStoryMain').then(module => ({ default: module.SquadStoryMain })));
 const SquadPlannerMain = React.lazy(() => import('./features/planner/SquadPlannerMain').then(module => ({default:module.SquadPlannerMain})));
@@ -118,19 +125,15 @@ const AppContent: React.FC = () => {
   }, [setActiveTab]);
 
   const renderActiveTab = () => {
-    if (activeTab.startsWith('learn:')) return <React.Suspense fallback={<div className="p-8 text-slate-300" role="status">SQUAD LEARNING…</div>}><SubjectHubMain key={activeTab} subjectId={activeTab.slice(6)}/></React.Suspense>;
+    if (activeTab.startsWith('learn:')) return <SubjectHubMain key={activeTab} subjectId={activeTab.slice(6)}/>;
     switch (activeTab) {
       case 'knowledge_map':
-        return <React.Suspense fallback={<div className="p-8 text-slate-300">SQUAD TWIN…</div>}><KnowledgeMapMain/></React.Suspense>;
+        return <KnowledgeMapMain/>;
       case 'squad_planner':
-        return <React.Suspense fallback={<div className="p-8 text-stone-200">SQUAD PLANNER…</div>}><SquadPlannerMain/></React.Suspense>;
+        return <SquadPlannerMain/>;
       case 'worlds':
       case 'knowledge_worlds':
-        return (
-          <React.Suspense fallback={<div className="p-8 text-slate-300" role="status">KNOWLEDGE WORLDS жүктелуде…</div>}>
-            <KnowledgeWorldsMain />
-          </React.Suspense>
-        );
+        return <KnowledgeWorldsMain />;
       case 'dashboard':
         return <Dashboard />;
       case 'courses':
@@ -146,12 +149,12 @@ const AppContent: React.FC = () => {
       case 'alinur_djt':
         return <AlinurDjtCourseMain />;
       case 'history_chronicle':
-        return <React.Suspense fallback={<div className="p-8 text-slate-300">Мұрағат жүктелуде…</div>}><SquadStoryMain key="history_chronicle" courseId="history_chronicle" /></React.Suspense>;
+        return <SquadStoryMain key="history_chronicle" courseId="history_chronicle" />;
       case 'squad_english':
-        return <React.Suspense fallback={<div className="p-8 text-stone-200">История загружается…</div>}><SquadStoryMain key="squad_english" courseId="squad_english" /></React.Suspense>;
+        return <SquadStoryMain key="squad_english" courseId="squad_english" />;
       case 'squad_story':
       case 'story':
-        return <React.Suspense fallback={<div className="p-8 text-slate-300">SQUAD STORY жүктелуде…</div>}><SquadStoryMain /></React.Suspense>;
+        return <SquadStoryMain />;
       case 'history':
         return <HistorySection />;
       case 'math':
@@ -181,102 +184,87 @@ const AppContent: React.FC = () => {
       case 'admin':
         return <AdminPanel />;
       case 'content_factory':
-        return <React.Suspense fallback={<p>Editorial workspace…</p>}><ContentFactoryAdmin/></React.Suspense>;
+        return <ContentFactoryAdmin/>;
       default:
         return <Dashboard />;
     }
   };
 
+
   const isFlow = activeTab === 'flow' || activeTab === 'squad_flow';
+  // Dev-only visual QA: render the signed-out shell without the auth overlay.
+  const shellPreview = import.meta.env.DEV && new URLSearchParams(window.location.search).has('shell-preview');
+  const creatorModal = urlCreatorId && (
+    <CreatorProfileModal
+      isOpen={!!urlCreatorId}
+      onClose={() => {
+        setUrlCreatorId(null);
+        if (window.location.pathname.startsWith('/u/')) {
+          window.history.pushState({}, '', '/');
+        }
+      }}
+      creatorId={urlCreatorId}
+      onSelectCreator={(nextId: string) => setUrlCreatorId(nextId)}
+      onSelectPost={() => {
+        setUrlCreatorId(null);
+        setActiveTab('flow');
+      }}
+    />
+  );
 
   if (isFlow) {
     return (
-      <div className="fixed inset-0 h-[100dvh] w-full bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950 overflow-hidden z-30">
+      <div className="sq-flow-frame">
         <XPToasts />
-        {!isAuthenticated && <AuthModal />}
-        <SquadFlowMain />
-        {urlCreatorId && (
-          <CreatorProfileModal
-            isOpen={!!urlCreatorId}
-            onClose={() => {
-              setUrlCreatorId(null);
-              if (window.location.pathname.startsWith('/u/')) {
-                window.history.pushState({}, '', '/');
-              }
-            }}
-            creatorId={urlCreatorId}
-            onSelectCreator={(nextId) => setUrlCreatorId(nextId)}
-            onSelectPost={() => {
-              setUrlCreatorId(null);
-              setActiveTab('flow');
-            }}
-          />
-        )}
+        {!isAuthenticated && !shellPreview && <AuthModal />}
+        <React.Suspense fallback={<RouteFallback />}>
+          <SquadFlowMain />
+          {creatorModal}
+        </React.Suspense>
       </div>
     );
   }
 
-  if (shouldShowPublicLanding({authenticated:isAuthenticated,profileError:profileSetupError,activeTab,pathname:window.location.pathname,search:window.location.search,telegramData:(window as any).Telegram?.WebApp?.initData || ''})) {
-    return <React.Suspense fallback={<div className="min-h-screen bg-[#0B1220]" aria-busy="true"/>}><PublicLanding/></React.Suspense>;
+  if (!shellPreview && shouldShowPublicLanding({authenticated:isAuthenticated,profileError:profileSetupError,activeTab,pathname:window.location.pathname,search:window.location.search,telegramData:(window as any).Telegram?.WebApp?.initData || ''})) {
+    return <React.Suspense fallback={<div className="min-h-screen" aria-busy="true"/>}><PublicLanding/></React.Suspense>;
   }
   return (
-    <div className="min-h-screen bg-[#070A12] kw-cosmos-bg text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
-      {/* Floating XP Toast Notifications */}
+    <div className="sq-app">
+      <a className="b-skip" href="#sq-main">Негізгі мазмұнға өту</a>
       <XPToasts />
 
-      {/* Floating Live AI Curator: Али */}
-      <div className="squad-study-widget"><AliCuratorWidget /></div>
-
       {/* Private Group Authentication / Onboarding */}
-      {!isAuthenticated && <AuthModal />}
+      {!isAuthenticated && !shellPreview && <AuthModal />}
 
-      {/* Top Quota Notification Banner if limit exceeded */}
-      <FirestoreQuotaBanner />
+      <Sidebar />
 
-      {/* Top Navbar */}
-      <Navbar />
-
-      {/* Body: Sidebar + Main Content */}
-      <div className="flex-1 flex max-w-7xl w-full mx-auto">
-        <Sidebar />
-
-        {/* Main Content Area */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 min-w-0 pb-24 lg:pb-8">
-          {renderActiveTab()}
+      <div className="sq-stage">
+        <FirestoreQuotaBanner />
+        <Navbar />
+        <main id="sq-main" tabIndex={-1} className="sq-main">
+          <React.Suspense fallback={<RouteFallback />}>
+            {renderActiveTab()}
+          </React.Suspense>
         </main>
       </div>
 
-      {/* Question Bank Manager Modal */}
-      {isQuestionManagerOpen && (
-        <AdminQuestionManager
-          isOpen={isQuestionManagerOpen}
-          onClose={() => setIsQuestionManagerOpen(false)}
-          initialSubject={questionManagerSubject}
-        />
-      )}
+      <React.Suspense fallback={null}>
+        {/* Floating curator widget (Ali) */}
+        <div className="squad-study-widget"><AliCuratorWidget /></div>
 
-      {/* URL Creator Profile Deep-link Modal */}
-      {urlCreatorId && (
-        <CreatorProfileModal
-          isOpen={!!urlCreatorId}
-          onClose={() => {
-            setUrlCreatorId(null);
-            if (window.location.pathname.startsWith('/u/')) {
-              window.history.pushState({}, '', '/');
-            }
-          }}
-          creatorId={urlCreatorId}
-          onSelectCreator={(nextId) => setUrlCreatorId(nextId)}
-          onSelectPost={() => {
-            setUrlCreatorId(null);
-            setActiveTab('flow');
-          }}
-        />
-      )}
+        {isQuestionManagerOpen && (
+          <AdminQuestionManager
+            isOpen={isQuestionManagerOpen}
+            onClose={() => setIsQuestionManagerOpen(false)}
+            initialSubject={questionManagerSubject}
+          />
+        )}
+
+        {creatorModal}
+      </React.Suspense>
     </div>
   );
 };
-
 export default function App() {
   return (
     <AppProvider>
