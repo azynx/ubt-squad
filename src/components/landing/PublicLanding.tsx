@@ -168,7 +168,7 @@ export function PublicLanding() {
 
       <header className="lp-nav">
         <div className="lp-wrap lp-nav-inner">
-          <a href="#landing-top" className="lp-nav-brand" aria-label="ҰБТ SQUAD">
+          <a href="#landing-top" className="lp-nav-brand">
             <BrandMark />
           </a>
           <nav aria-label={t.menu} className="lp-nav-links">

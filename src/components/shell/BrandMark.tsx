@@ -17,7 +17,7 @@ export function BrandMark({ compact = false }: { compact?: boolean }) {
       <BrandGlyph />
       {!compact && (
         <span className="sq-brand-word">
-          ҰБТ<span>SQUAD</span>
+          ҰБТ{' '}<span>SQUAD</span>
         </span>
       )}
     </span>

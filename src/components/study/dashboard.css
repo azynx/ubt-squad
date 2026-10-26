@@ -358,7 +358,7 @@
 }
 
 .db-boss .b-kicker {
-  color: rgb(17 20 15 / 0.7);
+  color: var(--b-on-paper);
 }
 
 .db-boss-title {
@@ -448,7 +448,7 @@
 }
 
 .db-squad .b-kicker {
-  color: rgb(17 20 15 / 0.7);
+  color: var(--b-on-paper);
 }
 
 .db-squad-meta {

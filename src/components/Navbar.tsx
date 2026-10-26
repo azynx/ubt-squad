@@ -70,7 +70,7 @@ export const Navbar: React.FC = () => {
   return (
     <>
       <header className="sq-topbar">
-        <button type="button" className="sq-topbar-brand" onClick={() => setActiveTab('dashboard')} aria-label="ҰБТ SQUAD — басты бет">
+        <button type="button" className="sq-topbar-brand" onClick={() => setActiveTab('dashboard')}>
           <BrandMark />
         </button>
 

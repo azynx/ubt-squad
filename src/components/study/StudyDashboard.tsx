@@ -43,7 +43,7 @@ export function StudyDashboard({ analyticsOnly = false }: { analyticsOnly?: bool
   };
   const names = (id: string) => studySubject(id)?.name[language] || id;
   // AppContext does not currently provide these handlers (pre-existing gap, see
-  // docs/redesign/DEFECTS.md). Controls are only rendered when they can act.
+  // docs/redesign/README.md). Controls are only rendered when they can act.
   const context = app as typeof app & { openStudyOnboarding?: () => void; reloadStudy?: () => void };
   const openPlan = typeof context.openStudyOnboarding === "function" ? context.openStudyOnboarding : undefined;
   const reloadStudy = typeof context.reloadStudy === "function" ? context.reloadStudy : undefined;

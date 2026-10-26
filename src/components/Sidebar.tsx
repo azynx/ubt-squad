@@ -85,7 +85,7 @@ export const Sidebar: React.FC = () => {
     <>
       {/* Desktop rail */}
       <aside className="sq-rail" aria-label={t('Негізгі навигация', 'Основная навигация')}>
-        <button type="button" className="sq-rail-brand" onClick={() => go('dashboard')} aria-label="ҰБТ SQUAD — басты бет">
+        <button type="button" className="sq-rail-brand" onClick={() => go('dashboard')}>
           <BrandMark />
         </button>
         <nav className="sq-rail-nav">{groups('rail')}</nav>
