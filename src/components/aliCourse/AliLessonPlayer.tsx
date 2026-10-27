@@ -24,11 +24,20 @@ import { doc, setDoc } from 'firebase/firestore';
 import { db } from '../../lib/firebase';
 import { AliVideoLessonPlayer } from './AliVideoLessonPlayer';
 import { LETTERS, QzOption } from '../../design/quiz/QuizKit';
+import { AnimatePresence, Burst, CountUp, FloatUp, MotionRoot, item, list, m, spring } from '../../design/motion/Motion';
+import { apiFetch } from '../../lib/apiFetch';
+import './ali.css';
 import {
   recordQuestionAttempt,
   recordRecallAttempt,
   recordExplanationAttempt
 } from '../../services/learningEventService';
+
+/** The konspekt text marks key words with **…**; show them bold instead of raw asterisks. */
+const renderBold = (text: string) =>
+  (text || '').split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith('**') && part.endsWith('**') && part.length > 4 ? <strong key={i} className="text-white">{part.slice(2, -2)}</strong> : part,
+  );
 
 interface AliLessonPlayerProps {
   lesson: AliLesson;
@@ -66,7 +75,7 @@ export const AliLessonPlayer: React.FC<AliLessonPlayerProps> = ({
 
   // Feynman state
   const [feynmanText, setFeynmanText] = useState('');
-  const [feynmanFeedback, setFeynmanFeedback] = useState<{ score: number; review: string } | null>(null);
+  const [feynmanFeedback, setFeynmanFeedback] = useState<{ score: number; review: string; source: 'ai' | 'quick'; missing?: string; advice?: string; question?: string } | null>(null);
   const [isEvaluatingFeynman, setIsEvaluatingFeynman] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [speechLang, setSpeechLang] = useState<'kk-KZ' | 'ru-RU'>('kk-KZ');
@@ -74,6 +83,11 @@ export const AliLessonPlayer: React.FC<AliLessonPlayerProps> = ({
 
   const recognitionRef = useRef<any>(null);
   const initialTextRef = useRef<string>('');
+
+  // A lesson opens at its top, not where the course map was scrolled; same for each new stage.
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [stage]);
 
   // Clean up recognition on unmount
   useEffect(() => {
@@ -269,13 +283,31 @@ export const AliLessonPlayer: React.FC<AliLessonPlayerProps> = ({
     }
   };
 
-  // Evaluate Feynman task
-  const handleEvaluateFeynman = () => {
+  // Evaluate Feynman task: the real AI review first; if it is unavailable, an
+  // honest quick check of key terms and length (labelled as such, not as AI).
+  const handleEvaluateFeynman = async () => {
     if (!feynmanText.trim()) return;
     setIsEvaluatingFeynman(true);
 
-    // Smart semantic rubric evaluation based on required key terms and word count
-    setTimeout(() => {
+    try {
+      const res = await apiFetch('/api/ai/evaluate-feynman', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ topic: lesson.title, materialSnippet: lesson.konspekt || '', userExplanation: feynmanText.trim() }),
+      });
+      const data = await res.json();
+      if (res.ok && typeof data?.score === 'number') {
+        setFeynmanFeedback({ score: data.score, review: data.strengths, missing: data.missingConcepts, advice: data.reviewAdvice, question: data.suggestedSection, source: 'ai' });
+        setIsEvaluatingFeynman(false);
+        awardXp(50, 'Фейнман тапсырмасы орындалды! +50 XP');
+        triggerCelebration();
+        return;
+      }
+    } catch {
+      /* fall through to the quick check */
+    }
+
+    {
       const lower = feynmanText.toLowerCase();
       let matchedTerms = 0;
       const criteriaList = lesson.feynmanTask.rubricCriteria || lesson.feynmanTask.requiredKeywords || [];
@@ -286,10 +318,9 @@ export const AliLessonPlayer: React.FC<AliLessonPlayerProps> = ({
       });
 
       const wordCount = feynmanText.trim().split(/\s+/).length;
-      let evaluatedScore = 70;
-      if (wordCount > 30) evaluatedScore += 15;
-      if (matchedTerms >= 2) evaluatedScore += 15;
-      evaluatedScore = Math.min(100, Math.max(60, evaluatedScore));
+      // Quick check: length and key terms only, scored from zero (no free points).
+      const termShare = criteriaList.length ? matchedTerms / criteriaList.length : 0;
+      const evaluatedScore = Math.round(Math.min(100, Math.min(wordCount, 60) / 60 * 40 + termShare * 60));
 
       let reviewText = 'Жақсы түсіндірме! Негізгі тарихи фактілерді балаға түсінікті тілмен жеткізе білдіңіз.';
       if (wordCount < 20) {
@@ -298,7 +329,7 @@ export const AliLessonPlayer: React.FC<AliLessonPlayerProps> = ({
         reviewText = 'Өте мықты! Тарихи фактілер мен күрделі ұғымдарды жеңіл әрі қызықты етіп түсіндірдіңіз!';
       }
 
-      setFeynmanFeedback({ score: evaluatedScore, review: reviewText });
+      setFeynmanFeedback({ score: evaluatedScore, review: `${reviewText} (Тірек ұғымдар: ${matchedTerms}/${criteriaList.length}, сөз саны: ${wordCount}.)`, source: 'quick' });
       setIsEvaluatingFeynman(false);
       awardXp(50, 'Фейнман тапсырмасы орындалды! +50 XP');
       triggerCelebration();
@@ -311,7 +342,7 @@ export const AliLessonPlayer: React.FC<AliLessonPlayerProps> = ({
       }).catch((err) => {
         console.debug('[LearningEventEngine] Lesson Feynman event note:', err);
       });
-    }, 600);
+    }
   };
 
   const handleFinishLesson = () => {
@@ -322,55 +353,61 @@ export const AliLessonPlayer: React.FC<AliLessonPlayerProps> = ({
     onComplete(lesson.id, score);
   };
 
+  const steps = [
+    { id: 'konspekt', label: 'Конспект', icon: BookOpen },
+    { id: 'flashcards', label: `Карталар · ${lesson.flashcards.length}`, icon: Brain },
+    { id: 'quiz', label: `Тест · ${lesson.questions.length}`, icon: HelpCircle },
+    { id: 'feynman', label: 'Фейнман', icon: Sparkles },
+    { id: 'video', label: 'Видео', icon: Video }
+  ];
+  const stepIndex = stage === 'completed' ? steps.length : steps.findIndex((s) => s.id === stage);
+
   return (
-    <div className="max-w-4xl mx-auto py-4 sm:py-6 px-3 sm:px-4">
+    <MotionRoot>
+    <div className="al al-lesson max-w-4xl mx-auto py-4 sm:py-6 px-3 sm:px-4">
       {/* Top Navigation Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-5 border-b border-slate-800 pb-4">
-        <button
-          onClick={onBack}
-          className="min-h-[42px] px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 transition-colors touch-manipulation w-full sm:w-auto shadow-sm"
-        >
+      <m.header className="al-lesson-head" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={spring.soft}>
+        <button onClick={onBack} className="al-back" aria-label="Курс картасына қайту">
           <ArrowLeft className="w-4 h-4 shrink-0" />
-          <span>Курс картасына қайту</span>
+          <span>Картаға</span>
         </button>
-
-        <div className="text-left sm:text-right px-1">
-          <div className="text-[11px] font-bold text-amber-400 uppercase tracking-wider">
-            {lesson.paragraphNumber} • {lesson.grade}-СЫНЫП
-          </div>
-          <div className="text-sm sm:text-base font-bold text-white truncate max-w-full sm:max-w-md">
-            {lesson.title}
-          </div>
+        <div className="al-lesson-title">
+          <span>{lesson.paragraphNumber} · {lesson.grade}-сынып</span>
+          <strong>{lesson.title}</strong>
         </div>
-      </div>
+      </m.header>
 
-      {/* Lesson Progress Step Tabs - Responsive 5 columns on desktop */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 mb-6">
-        {[
-          { id: 'konspekt', label: '1. Конспект', icon: BookOpen },
-          { id: 'flashcards', label: `2. Карталар (${lesson.flashcards.length})`, icon: Brain },
-          { id: 'quiz', label: `3. Тест (${lesson.questions.length})`, icon: HelpCircle },
-          { id: 'feynman', label: '4. Фейнман AI', icon: Sparkles },
-          { id: 'video', label: '5. Видеоурок', icon: Video }
-        ].map((tab) => {
+      {/* Lesson steps: a road with five stops */}
+      <nav className="al-steps" aria-label="Сабақ кезеңдері">
+        <div className="al-steps-line" aria-hidden="true">
+          <m.i initial={false} animate={{ scaleX: Math.max(0, Math.min(1, stepIndex / (steps.length - 1))) }} transition={spring.soft} />
+        </div>
+        {steps.map((tab, i) => {
           const Icon = tab.icon;
           const isActive = stage === tab.id;
           return (
             <button
               key={tab.id}
               onClick={() => setStage(tab.id as any)}
-              className={`min-h-[48px] p-2.5 sm:p-3 rounded-2xl border text-left transition-all flex items-center gap-2.5 touch-manipulation ${
-                isActive
-                  ? 'bg-amber-500/15 border-amber-500/50 text-amber-300 shadow-md shadow-amber-500/10'
-                  : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-slate-200'
-              }`}
+              className="al-step"
+              data-state={isActive ? 'now' : i < stepIndex ? 'done' : 'todo'}
+              aria-current={isActive ? 'step' : undefined}
             >
-              <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-amber-400' : 'text-slate-500'}`} />
-              <span className="text-xs font-bold truncate">{tab.label}</span>
+              <span className="al-step-dot">{i < stepIndex ? <CheckCircle2 className="w-4 h-4" /> : <Icon className="w-4 h-4" />}</span>
+              <span className="al-step-label">{tab.label}</span>
             </button>
           );
         })}
-      </div>
+      </nav>
+
+      <AnimatePresence mode="wait" initial={false}>
+      <m.div
+        key={stage}
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -10, transition: { duration: 0.15 } }}
+        transition={spring.soft}
+      >
 
       {/* ================= STAGE 1: KONSPEKT ================= */}
       {stage === 'konspekt' && (
@@ -413,7 +450,7 @@ export const AliLessonPlayer: React.FC<AliLessonPlayerProps> = ({
           {/* Full Text Konspekt */}
           <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-8">
             <div className="prose prose-invert max-w-none text-slate-200 text-sm leading-relaxed whitespace-pre-line">
-              {lesson.konspekt}
+              {renderBold(lesson.konspekt)}
             </div>
 
             {/* Bottom button - full width on mobile, prominent */}
@@ -443,10 +480,16 @@ export const AliLessonPlayer: React.FC<AliLessonPlayerProps> = ({
             </span>
           </div>
 
-          {/* 3D Flip Card Container with responsive height */}
-          <div
+          {/* 3D Flip Card Container with responsive height; each new card deals in from the right */}
+          <AnimatePresence mode="wait" initial={false}>
+          <m.div
+            key={currentFlashcardIndex}
+            initial={{ opacity: 0, x: 60, rotate: 3 }}
+            animate={{ opacity: 1, x: 0, rotate: 0 }}
+            exit={{ opacity: 0, x: -60, rotate: -3, transition: { duration: 0.15 } }}
+            transition={spring.soft}
             onClick={() => setIsFlipped(!isFlipped)}
-            className="w-full min-h-[260px] sm:min-h-[300px] cursor-pointer [perspective:1000px] touch-manipulation"
+            className="al-flash w-full min-h-[260px] sm:min-h-[300px] cursor-pointer [perspective:1000px] touch-manipulation"
           >
             <div
               className={`relative w-full min-h-[260px] sm:min-h-[300px] duration-500 [transform-style:preserve-3d] rounded-3xl border ${
@@ -490,7 +533,8 @@ export const AliLessonPlayer: React.FC<AliLessonPlayerProps> = ({
                 </div>
               </div>
             </div>
-          </div>
+          </m.div>
+          </AnimatePresence>
 
           {/* Flashcard Response Buttons - Full width and stacked nicely on mobile */}
           <div className="flex flex-col sm:flex-row gap-3 pt-1">
@@ -561,37 +605,47 @@ export const AliLessonPlayer: React.FC<AliLessonPlayerProps> = ({
             </div>
 
             {/* Progress Bar */}
-            <div className="w-full h-2 bg-slate-800 rounded-full mb-5 overflow-hidden">
-              <div
-                className="h-full bg-amber-400 transition-all duration-300"
-                style={{ width: `${((currentQuestionIndex + 1) / randomizedQuestions.length) * 100}%` }}
-              />
+            <div className="al-bar mb-5" aria-hidden="true">
+              <m.i initial={false} animate={{ scaleX: (currentQuestionIndex + (isAnswerSubmitted ? 1 : 0)) / randomizedQuestions.length }} transition={spring.soft} />
             </div>
 
+            <AnimatePresence mode="wait" initial={false}>
+            <m.div
+              key={currentQuestionIndex}
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -40, transition: { duration: 0.15 } }}
+              transition={spring.soft}
+            >
             {/* Question Text */}
             <h2 className="text-base sm:text-xl font-bold text-white mb-5 leading-relaxed">
               {activeQuestion.q}
             </h2>
 
             {/* Options */}
-            <div className="qz qz-options mb-5" role="radiogroup">
+            <m.div className="qz qz-options mb-5" role="radiogroup" variants={list} initial="hidden" animate="show">
               {activeQuestion.options.map((option, i) => {
                 const isSelected = selectedOption === i;
                 const isCorrect = i === activeQuestion.correct;
                 const state = isAnswerSubmitted ? (isCorrect ? 'right' : isSelected ? 'wrong' : 'dim') : 'idle';
                 return (
-                  <QzOption
-                    key={i}
-                    letter={LETTERS[i] ?? String(i + 1)}
-                    text={option}
-                    state={state}
-                    fresh={isAnswerSubmitted}
-                    disabled={isAnswerSubmitted}
-                    onSelect={() => handleSelectAnswer(i)}
-                  />
+                  <m.div key={i} className="qz-option-slot" variants={item}>
+                    <QzOption
+                      letter={LETTERS[i] ?? String(i + 1)}
+                      text={option}
+                      state={state}
+                      fresh={isAnswerSubmitted}
+                      disabled={isAnswerSubmitted}
+                      onSelect={() => handleSelectAnswer(i)}
+                    />
+                    {state === 'right' && <Burst fire={isAnswerSubmitted && selectedOption === i ? `q${currentQuestionIndex}` : false} />}
+                    {state === 'right' && selectedOption === i && <FloatUp fire={isAnswerSubmitted ? `x${currentQuestionIndex}` : false} className="al-xp">+10 XP</FloatUp>}
+                  </m.div>
                 );
               })}
-            </div>
+            </m.div>
+            </m.div>
+            </AnimatePresence>
 
             {/* Explanation & Next */}
             {isAnswerSubmitted && (
@@ -743,17 +797,34 @@ export const AliLessonPlayer: React.FC<AliLessonPlayerProps> = ({
                 </button>
               </div>
             ) : (
-              <div className="bg-slate-950/80 border border-emerald-500/40 rounded-2xl p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between">
+              <m.div
+                className="bg-slate-950/80 border border-emerald-500/40 rounded-2xl p-5 sm:p-6 space-y-4"
+                initial={{ opacity: 0, y: 16, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={spring.soft}
+              >
+                <div className="flex items-center justify-between gap-3 flex-wrap">
                   <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
                     <CheckCircle2 className="w-5 h-5" />
-                    <span>Фейнман бағасы: {feynmanFeedback.score} / 100</span>
+                    <span>Фейнман бағасы: <CountUp value={feynmanFeedback.score} /> / 100</span>
                   </div>
-                  <span className="text-xs text-amber-300 font-bold">+50 XP алынды!</span>
+                  <span className="al-source" data-source={feynmanFeedback.source}>
+                    {feynmanFeedback.source === 'ai' ? 'AI талдауы' : 'Жылдам тексеру · AI қазір қолжетімсіз'}
+                  </span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  {feynmanFeedback.source === 'ai' && <strong className="text-emerald-300">✅ Күшті тұсы: </strong>}
                   {feynmanFeedback.review}
                 </p>
+                {feynmanFeedback.missing && (
+                  <p className="text-xs sm:text-sm text-amber-200 leading-relaxed"><strong>⚠️ Қалып кетті: </strong>{feynmanFeedback.missing}</p>
+                )}
+                {feynmanFeedback.advice && (
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed"><strong>💡 Кеңес: </strong>{feynmanFeedback.advice}</p>
+                )}
+                {feynmanFeedback.question && (
+                  <p className="text-xs sm:text-sm text-sky-200 leading-relaxed"><strong>❓ Ойлан: </strong>{feynmanFeedback.question}</p>
+                )}
                 <div className="flex flex-col sm:flex-row justify-end pt-2">
                   <button
                     onClick={handleFinishLesson}
@@ -763,7 +834,7 @@ export const AliLessonPlayer: React.FC<AliLessonPlayerProps> = ({
                     <Trophy className="w-4 h-4" />
                   </button>
                 </div>
-              </div>
+              </m.div>
             )}
           </div>
         </div>
@@ -781,33 +852,35 @@ export const AliLessonPlayer: React.FC<AliLessonPlayerProps> = ({
 
       {/* ================= STAGE: COMPLETED REWARD ================= */}
       {stage === 'completed' && (
-        <div className="bg-slate-900 border border-amber-500/50 rounded-3xl p-6 sm:p-12 text-center shadow-2xl">
-          <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-5 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
-            <Trophy className="w-8 h-8 sm:w-10 sm:h-10" />
-          </div>
+        <div className="al-finish">
+          <m.div
+            className="al-trophy"
+            initial={{ scale: 0, rotate: -40 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ ...spring.bouncy, delay: 0.1 }}
+          >
+            <Trophy className="w-10 h-10" />
+            <Burst fire="finish" count={16} />
+          </m.div>
 
-          <h2 className="text-xl sm:text-3xl font-black text-white mb-2">
-            Құттықтаймыз! Деңгей аяқталды!
-          </h2>
+          <m.h2 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring.soft, delay: 0.3 }}>
+            Деңгей аяқталды!
+          </m.h2>
 
-          <p className="text-slate-300 text-xs sm:text-sm max-w-md mx-auto mb-6 leading-relaxed">
-            Сіз {lesson.paragraphNumber} {lesson.title} тақырыбының конспектісін, флэш-карталарын, 20+ сұрағын және Фейнман тапсырмасын ойдағыдай орындадыңыз.
+          <p>
+            {lesson.paragraphNumber} «{lesson.title}» деңгейі белгіленді. Тесттен {score}/{randomizedQuestions.length} дұрыс жауап{score < randomizedQuestions.length ? ' — қателерді «Қателер банкінен» қайталап ал.' : ' — тамаша!'}
           </p>
 
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 max-w-sm mx-auto mb-6">
-            <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-3 sm:p-4">
-              <div className="text-[11px] text-slate-400 mb-1">Сұрақ нәтижесі</div>
-              <div className="text-xl sm:text-2xl font-black text-emerald-400">
-                {score} / {randomizedQuestions.length}
-              </div>
-            </div>
-            <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-3 sm:p-4">
-              <div className="text-[11px] text-slate-400 mb-1">Алынған XP</div>
-              <div className="text-xl sm:text-2xl font-black text-amber-400">
-                +{lesson.xp ? (lesson.xp.read + lesson.xp.test + lesson.xp.feynman) : (lesson.xpReward || 100)} XP
-              </div>
-            </div>
-          </div>
+          <m.div className="al-finish-stats" variants={list} initial="hidden" animate="show">
+            <m.div variants={item}>
+              <span>Тест</span>
+              <b><CountUp value={score} />/{randomizedQuestions.length}</b>
+            </m.div>
+            <m.div variants={item}>
+              <span>XP</span>
+              <b>+<CountUp value={lesson.xp ? (lesson.xp.read + lesson.xp.test + lesson.xp.feynman) : (lesson.xpReward || 100)} duration={1.2} /></b>
+            </m.div>
+          </m.div>
 
           <button
             onClick={onBack}
@@ -817,6 +890,9 @@ export const AliLessonPlayer: React.FC<AliLessonPlayerProps> = ({
           </button>
         </div>
       )}
+      </m.div>
+      </AnimatePresence>
     </div>
+    </MotionRoot>
   );
 };
