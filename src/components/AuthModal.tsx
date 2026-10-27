@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useApp, normalizeEmail } from '../context/AppContext';
 import { getFriendlyAuthErrorMessage, AuthStage, AuthStageError } from '../lib/firebase';
+import { BrandGlyph } from './shell/BrandMark';
 
 export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialMode='login'}) => {
   const {
@@ -159,16 +160,14 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
         <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="text-center space-y-2 relative">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center font-black text-slate-950 text-2xl mx-auto shadow-xl shadow-amber-500/25">
-            Ұ
-          </div>
-          <h2 className="text-2xl font-black text-white tracking-tight">ҰБТ SQUAD</h2>
-          <p className="text-xs text-slate-400 max-w-xs mx-auto">
+          <BrandGlyph size={48} className="mx-auto text-slate-100" />
+          <h2 className="b-display text-2xl text-white">ҰБТ SQUAD</h2>
+          <p className="text-sm text-slate-400 max-w-xs mx-auto">
             Достардың жеке ҰБТ дайындық штабы. Әр оқушының өз қауіпсіз аккаунты мен прогресі сақталады.
           </p>
 
           {invitedFromCode && (
-            <div className="mt-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold flex items-center justify-center gap-2">
+            <div className="mt-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-sm font-bold flex items-center justify-center gap-2">
               <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
               <span>Досыңыз сізді «{invitedFromCode}» сквадына шақырды! Тіркеліп, бірге оқуды бастаңыз.</span>
             </div>
@@ -185,7 +184,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
               setSuccessMessage('');
               setStageError(null);
             }}
-            className={`py-2 text-xs font-bold rounded-xl transition-all ${
+            className={`py-2.5 text-sm font-bold rounded-xl transition-all ${
               mode === 'login' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -199,7 +198,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
               setSuccessMessage('');
               setStageError(null);
             }}
-            className={`py-2 text-xs font-bold rounded-xl transition-all ${
+            className={`py-2.5 text-sm font-bold rounded-xl transition-all ${
               mode === 'register' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -210,18 +209,18 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
         {/* Distinct Status: AUTH ACCOUNT CREATED vs PROFILE SETUP FAILED */}
         {hasPendingProfileError && (
           <div className="p-4 bg-amber-500/10 border border-amber-500/40 rounded-2xl space-y-3">
-            <div className="flex items-center gap-2 text-amber-300 font-bold text-xs uppercase tracking-wide">
+            <div className="flex items-center gap-2 text-amber-300 font-bold text-sm uppercase tracking-wide">
               <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
               <span>AUTH ACCOUNT CREATED</span>
             </div>
-            <p className="text-xs text-amber-200/90 leading-relaxed">
+            <p className="text-sm text-amber-200/90 leading-relaxed">
               {stageError?.message || profileSetupError || 'Аккаунт Firebase жүйесінде ашылды, бірақ оқушы профилін сақтау кезінде кідіріс болды [auth:profile].'}
             </p>
             <button
               type="button"
               onClick={handleRetryProfileSetup}
               disabled={loading}
-              className="w-full py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-md active:scale-95 disabled:opacity-50"
+              className="w-full py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold rounded-xl text-sm flex items-center justify-center gap-2 transition-all shadow-md active:scale-95 disabled:opacity-50"
             >
               {loading ? (
                 <>
@@ -240,13 +239,13 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
 
         {/* Error / Success alert */}
         {errorMessage && !hasPendingProfileError && (
-          <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl flex items-start gap-2.5 text-xs text-rose-400">
+          <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl flex items-start gap-2.5 text-sm text-rose-400">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{errorMessage}</span>
           </div>
         )}
         {successMessage && (
-          <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl flex items-start gap-2.5 text-xs text-emerald-400">
+          <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl flex items-start gap-2.5 text-sm text-emerald-400">
             <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{successMessage}</span>
           </div>
@@ -256,7 +255,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
           {mode === 'register' && (
             <>
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-sm font-semibold text-slate-300 mb-1">
                   Сіздің есіміңіз (Лақап атыңыз)
                 </label>
                 <div className="relative">
@@ -270,13 +269,13 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
                     autoCorrect="off"
                     spellCheck={false}
                     autoComplete="name"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label className="block text-sm font-semibold text-slate-300 mb-1.5">
                   Аватар таңдаңыз
                 </label>
                 <div className="grid grid-cols-5 gap-2 p-2 bg-slate-800/50 rounded-xl border border-slate-700/60">
@@ -296,7 +295,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-sm font-semibold text-slate-300 mb-1">
                   Сквад шақыру коды (Қосылу үшін)
                 </label>
                 <div className="relative">
@@ -310,10 +309,10 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
                     autoCorrect="off"
                     spellCheck={false}
                     autoComplete="off"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 font-mono text-xs font-bold text-amber-400 uppercase placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 font-mono text-sm font-bold text-amber-400 uppercase placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
                   />
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1">
+                <p className="text-xs text-slate-500 mt-1">
                   Достарыңыздың тобына автоматты қосыласыз (мысалы: {currentGroup?.inviteCode || 'KOKTUMA-26'})
                 </p>
               </div>
@@ -321,7 +320,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-sm font-semibold text-slate-300 mb-1">
               Email пошта
             </label>
             <div className="relative">
@@ -336,7 +335,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
                 autoCorrect="off"
                 spellCheck={false}
                 autoComplete="email"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
               />
             </div>
           </div>
@@ -344,7 +343,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
           {mode !== 'forgot' && (
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-semibold text-slate-300">
+                <label className="text-sm font-semibold text-slate-300">
                   Құпиясөз
                 </label>
                 {mode === 'login' && (
@@ -355,7 +354,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
                       setErrorMessage('');
                       setStageError(null);
                     }}
-                    className="text-[11px] text-amber-400 hover:underline"
+                    className="text-xs text-amber-400 hover:underline"
                   >
                     Құпиясөзді ұмыттыңыз ба?
                   </button>
@@ -373,7 +372,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
                   autoCorrect="off"
                   spellCheck={false}
                   autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
                 />
               </div>
             </div>
@@ -382,7 +381,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20 active:scale-95 disabled:opacity-50"
+            className="w-full py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold rounded-xl text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20 active:scale-95 disabled:opacity-50"
           >
             {loading ? (
               <>
@@ -407,7 +406,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
           <div className="space-y-3 pt-2">
             <div className="relative flex items-center justify-center">
               <div className="border-t border-slate-800 w-full" />
-              <span className="bg-slate-900 px-3 text-[11px] text-slate-500 shrink-0">
+              <span className="bg-slate-900 px-3 text-xs text-slate-500 shrink-0">
                 немесе
               </span>
             </div>
@@ -417,7 +416,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
               type="button"
               disabled={loading}
               onClick={handleGoogleSignIn}
-              className="w-full py-2.5 bg-slate-800 hover:bg-slate-750 border border-slate-700 hover:border-slate-600 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-3 transition-colors active:scale-95 disabled:opacity-50"
+              className="w-full py-2.5 bg-slate-800 hover:bg-slate-750 border border-slate-700 hover:border-slate-600 text-white rounded-xl text-sm font-semibold flex items-center justify-center gap-3 transition-colors active:scale-95 disabled:opacity-50"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24">
                 <path
@@ -452,14 +451,14 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
                 setSuccessMessage('');
                 setStageError(null);
               }}
-              className="text-xs text-slate-400 hover:text-white"
+              className="text-sm text-slate-400 hover:text-white"
             >
               ← Кіру бөліміне қайту
             </button>
           </div>
         )}
 
-        <div className="p-3 bg-slate-950/60 rounded-xl border border-slate-800/80 flex items-center gap-2.5 text-[11px] text-slate-400">
+        <div className="p-3 bg-slate-950/60 rounded-xl border border-slate-800/80 flex items-center gap-2.5 text-xs text-slate-400">
           <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>Firebase Authentication арқылы әрбір оқушының мәліметтері шифрланып, қауіпсіз сақталады.</span>
         </div>

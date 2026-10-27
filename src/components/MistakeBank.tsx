@@ -85,7 +85,8 @@ export const MistakeBank: React.FC = () => {
         </div>
       </div>
 
-      {/* TEAM WEAK TOPICS SECTION (⚠️ Команданың әлсіз тақырыптары) */}
+      {/* Suggested review topics. This list is static content (data/initialState.ts),
+          not an analysis of squad mistakes, so it carries no head-counts. */}
       <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
@@ -93,12 +94,9 @@ export const MistakeBank: React.FC = () => {
               <TrendingDown className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white">⚠️ Команданың әлсіз тақырыптары</h2>
-              <p className="text-xs text-slate-400">Сквад мүшелерінің қателерін талдау нәтижесі</p>
+              <h2 className="text-base font-bold text-white">Пысықтауға ұсынылатын тақырыптар</h2>
+              <p className="text-xs text-slate-400">Тұрақты жинақ: жеке нәтижеңе негізделмеген</p>
             </div>
-          </div>
-          <div className="px-3 py-1 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold">
-            Бүгін ең қажет: Пайыз бен пропорция
           </div>
         </div>
 
@@ -111,9 +109,6 @@ export const MistakeBank: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-[11px] font-semibold text-slate-400">{wt.subject}</span>
-                  <span className="text-xs font-bold text-rose-400 flex items-center gap-1">
-                    <span>🔴</span> {wt.mistakeCount} адам
-                  </span>
                 </div>
                 <h4 className="text-xs font-bold text-white leading-snug">{wt.topic}</h4>
                 <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">{wt.advice}</p>
