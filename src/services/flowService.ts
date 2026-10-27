@@ -22,7 +22,9 @@ export async function getUserFlowStats(_userId?: string): Promise<FlowSessionSta
 }
 
 export async function persistUserFlowAnswer(_options?: any): Promise<void> {}
-export async function findEligibleBossQuestions(): Promise<any[]> { return []; }
+// Synchronous, as SquadFlowMain uses it during render (an async stub returned a
+// Promise there and crashed FLOW with "bossCandidates.map is not a function").
+export function findEligibleBossQuestions(_posts: FlowPost[] = []): FlowPost[] { return []; }
 export function getBossAccuracyPercent(): number { return 0; }
 
 export async function searchFlowContent(_query: string): Promise<FlowPost[]> { return []; }
