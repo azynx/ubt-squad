@@ -1,0 +1,755 @@
+/*
+ * Ali's course — «Тарих жолы». ДӘПТЕР tokens (src/design/system.css):
+ * a paper hero card with a taped photo, a self-drawing steppe road, lesson
+ * seals and a lesson player with animated stages.
+ */
+.al {
+  color: var(--b-text);
+  font-family: var(--b-font-text);
+}
+
+/* ── Hero ─────────────────────────────────────────────── */
+.al-hero {
+  position: relative;
+  margin-bottom: 28px;
+  padding: 22px;
+  border-radius: 28px;
+  border: var(--b-stroke) solid var(--b-on-paper);
+  background:
+    repeating-linear-gradient(transparent 0 31px, rgb(18 18 18 / 0.06) 31px 32px),
+    var(--b-paper);
+  color: var(--b-on-paper);
+  box-shadow: 8px 8px 0 0 var(--b-yellow);
+}
+
+@media (min-width: 768px) {
+  .al-hero {
+    padding: 30px 32px;
+  }
+}
+
+.al-hero-top {
+  display: grid;
+  gap: 18px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .al-hero-top {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.al-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--b-on-paper);
+  background: var(--b-pink);
+  font: 800 11px/1 var(--b-font-text);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  rotate: -1.5deg;
+}
+
+.al-hero h1 {
+  margin: 12px 0 8px;
+  font: 800 clamp(38px, 7vw, 72px) / 0.95 var(--b-font-display);
+  letter-spacing: -0.045em;
+}
+
+.al-hero h1 > span {
+  display: inline-block;
+}
+
+.al-mark {
+  padding: 0 8px;
+  background: linear-gradient(transparent 52%, var(--b-yellow) 52%);
+}
+
+.al-hero-copy p {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--b-on-paper-2);
+}
+
+.al-hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.al-hero-stats .mo-ring {
+  margin: 0;
+  flex: none;
+}
+
+.al-hero-nums {
+  display: grid;
+  gap: 8px;
+}
+
+.al-hero-nums > div {
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 2px solid var(--b-on-paper);
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--b-on-paper);
+}
+
+.al-hero-nums b {
+  display: block;
+  font: 800 22px/1 var(--b-font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.al-hero-nums span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--b-on-paper-2);
+}
+
+.al-curator {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  border: 2px dashed rgb(18 18 18 / 0.35);
+  background: rgb(255 255 255 / 0.55);
+}
+
+.al-curator-photo {
+  position: relative;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  padding: 3px;
+  background: #fff;
+  border: 2px solid var(--b-on-paper);
+  rotate: -5deg;
+  box-shadow: 3px 3px 0 var(--b-on-paper);
+}
+
+.al-curator-photo::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 34px;
+  height: 12px;
+  translate: -50% 0;
+  rotate: 4deg;
+  background: rgb(255 225 77 / 0.85);
+}
+
+.al-curator-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.al-curator p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.al-curator b {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--b-on-paper-2);
+}
+
+/* Tabs and grade switcher */
+.al-tab,
+.al-grade {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 2px solid var(--b-on-paper);
+  background: #fff;
+  color: var(--b-on-paper);
+  font: 800 13px/1 var(--b-font-text);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--b-t-fast) var(--b-ease), box-shadow var(--b-t-fast) var(--b-ease), background-color var(--b-t-fast) var(--b-ease);
+}
+
+.al-tab:hover,
+.al-grade:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 var(--b-on-paper);
+}
+
+.al-tab[data-on="true"],
+.al-grade[data-on="true"] {
+  background: var(--b-yellow);
+  box-shadow: 3px 3px 0 var(--b-on-paper);
+}
+
+.al-tab--exam {
+  background: var(--b-green);
+}
+
+.al-grade {
+  background: var(--b-ink-2);
+  color: var(--b-text);
+  border-color: var(--b-line-strong);
+}
+
+.al-grade[data-on="true"] {
+  color: var(--b-on-paper);
+  border-color: var(--b-on-paper);
+}
+
+.al-grade span + span {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.18);
+  font-size: 10px;
+}
+
+/* ── Road map ─────────────────────────────────────────── */
+.al-path {
+  position: relative;
+  max-width: 620px;
+  margin: 8px auto 40px;
+}
+
+.al-road {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.al-road path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.al-road-base {
+  stroke: var(--b-ink-3);
+  stroke-width: 26px;
+}
+
+.al-road-dash {
+  stroke: var(--b-line-strong);
+  stroke-width: 3px;
+  stroke-dasharray: 2 12;
+}
+
+.al-road-done {
+  stroke: var(--b-yellow);
+  stroke-width: 10px;
+  filter: drop-shadow(0 0 8px rgb(255 225 77 / 0.45));
+}
+
+.al-stop {
+  position: absolute;
+  width: 0;
+  height: 164px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.al-seal {
+  position: relative;
+  flex: none;
+  width: 78px;
+  height: 78px;
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid var(--b-on-paper);
+  background: var(--b-ink-2);
+  color: var(--b-text);
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--b-on-paper);
+}
+
+.al-seal-face {
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.al-seal-face b {
+  font: 800 12px/1 var(--b-font-display);
+}
+
+.al-seal[data-state="done"] {
+  background: var(--b-yellow);
+  color: var(--b-on-paper);
+}
+
+.al-seal[data-state="current"],
+.al-seal[data-state="open"] {
+  background: var(--b-paper);
+  color: var(--b-on-paper);
+}
+
+.al-seal[data-state="current"] {
+  box-shadow: 0 6px 0 var(--b-on-paper), 0 0 0 8px rgb(94 227 143 / 0.35);
+}
+
+.al-seal[data-state="locked"] {
+  background: var(--b-ink-3);
+  color: var(--b-text-3);
+  border-color: var(--b-line-strong);
+  box-shadow: 0 6px 0 var(--b-ink);
+  cursor: not-allowed;
+}
+
+.al-play {
+  margin-left: 4px;
+  fill: currentColor;
+}
+
+.al-stars {
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 1px;
+  padding: 3px 6px;
+  border-radius: 999px;
+  border: 2px solid var(--b-on-paper);
+  background: var(--b-paper);
+}
+
+.al-stars svg {
+  color: var(--b-line-strong);
+}
+
+.al-stars svg[data-on="true"] {
+  color: #e8a200;
+  fill: #ffc93b;
+}
+
+.al-stop-label {
+  position: absolute;
+  top: calc(50% + 50px);
+  width: 180px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: rgb(18 18 18 / 0.88);
+  text-align: center;
+}
+
+.al-stop-label strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.al-stop-label small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--b-text-3);
+}
+
+.al-guide {
+  position: absolute;
+  top: calc(50% - 30px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.al-stop[data-side="left"] .al-guide {
+  left: 52px;
+}
+
+.al-stop[data-side="right"] .al-guide {
+  right: 52px;
+  flex-direction: row-reverse;
+}
+
+.al-guide img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--b-on-paper);
+  box-shadow: 2px 2px 0 var(--b-on-paper);
+}
+
+.al-guide span {
+  padding: 7px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--b-on-paper);
+  background: var(--b-green);
+  color: var(--b-on-paper);
+  font: 800 12px/1 var(--b-font-display);
+}
+
+.al-milestone {
+  position: absolute;
+  top: -6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--b-on-paper);
+  background: var(--b-pink);
+  color: var(--b-on-paper);
+  font: 800 12px/1 var(--b-font-display);
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 var(--b-on-paper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .al-seal[data-state="current"] {
+    animation: al-beat 1.6s ease-in-out infinite;
+  }
+
+  .al-guide span {
+    animation: al-bob 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes al-beat {
+  0%,
+  100% {
+    box-shadow: 0 6px 0 var(--b-on-paper), 0 0 0 6px rgb(94 227 143 / 0.35);
+  }
+  50% {
+    box-shadow: 0 6px 0 var(--b-on-paper), 0 0 0 14px rgb(94 227 143 / 0.08);
+  }
+}
+
+@keyframes al-bob {
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+@media (max-width: 520px) {
+  .al-seal {
+    width: 64px;
+    height: 64px;
+  }
+
+  .al-stop-label {
+    width: 128px;
+    top: calc(50% + 42px);
+  }
+
+  .al-guide img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .al-guide span {
+    font-size: 11px;
+    padding: 6px 9px;
+  }
+
+  .al-stop[data-side="left"] .al-guide {
+    left: 40px;
+  }
+
+  .al-stop[data-side="right"] .al-guide {
+    right: 40px;
+  }
+}
+
+/* ── Lesson player ────────────────────────────────────── */
+.al-lesson-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  border: 2px solid var(--b-on-paper);
+  background: var(--b-paper);
+  color: var(--b-on-paper);
+  box-shadow: 5px 5px 0 var(--b-yellow);
+}
+
+.al-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 2px solid var(--b-on-paper);
+  background: #fff;
+  color: var(--b-on-paper);
+  font: 800 13px/1 var(--b-font-text);
+  cursor: pointer;
+  transition: transform var(--b-t-fast) var(--b-ease);
+}
+
+.al-back:hover {
+  transform: translateX(-3px);
+}
+
+.al-lesson-title {
+  min-width: 0;
+}
+
+.al-lesson-title span {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--b-on-paper-2);
+}
+
+.al-lesson-title strong {
+  display: block;
+  margin-top: 2px;
+  font: 700 clamp(16px, 2.4vw, 22px) / 1.2 var(--b-font-display);
+  letter-spacing: -0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.al-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 22px;
+}
+
+.al-steps-line {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 21px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--b-ink-4);
+  overflow: hidden;
+}
+
+.al-steps-line i {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: var(--b-yellow);
+}
+
+.al-step {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--b-text-3);
+  cursor: pointer;
+}
+
+.al-step-dot {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--b-line-strong);
+  background: var(--b-ink-2);
+  transition: transform var(--b-t) var(--b-spring), background-color var(--b-t) var(--b-ease);
+}
+
+.al-step-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.al-step:hover .al-step-dot {
+  transform: translateY(-3px);
+}
+
+.al-step[data-state="done"] {
+  color: var(--b-text-2);
+}
+
+.al-step[data-state="done"] .al-step-dot {
+  background: var(--b-green);
+  border-color: var(--b-on-paper);
+  color: var(--b-on-paper);
+}
+
+.al-step[data-state="now"] {
+  color: var(--b-yellow);
+}
+
+.al-step[data-state="now"] .al-step-dot {
+  background: var(--b-yellow);
+  border-color: var(--b-on-paper);
+  color: var(--b-on-paper);
+  transform: scale(1.12);
+  box-shadow: 0 0 0 6px rgb(255 225 77 / 0.2);
+}
+
+.al-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--b-ink-4);
+  overflow: hidden;
+}
+
+.al-bar i {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--b-green), var(--b-yellow));
+}
+
+.al-xp {
+  right: 14px;
+  top: -14px;
+  rotate: 5deg;
+}
+
+.al-source {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: rgb(94 227 143 / 0.15);
+  color: var(--b-green);
+}
+
+.al-source[data-source="quick"] {
+  background: rgb(255 225 77 / 0.12);
+  color: var(--b-yellow);
+}
+
+.al-finish {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 34px 22px;
+  text-align: center;
+  border-radius: 28px;
+  border: var(--b-stroke) solid var(--b-on-paper);
+  background:
+    radial-gradient(circle at 50% 0%, rgb(255 225 77 / 0.35), transparent 60%),
+    var(--b-paper);
+  color: var(--b-on-paper);
+  box-shadow: 8px 8px 0 var(--b-green);
+}
+
+.al-trophy {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid var(--b-on-paper);
+  background: var(--b-yellow);
+  box-shadow: 4px 4px 0 var(--b-on-paper);
+}
+
+.al-finish h2 {
+  margin: 0;
+  font: 800 clamp(26px, 5vw, 40px) / 1 var(--b-font-display);
+  letter-spacing: -0.03em;
+}
+
+.al-finish p {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--b-on-paper-2);
+}
+
+.al-finish-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 140px));
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.al-finish-stats > div {
+  padding: 12px;
+  border-radius: 16px;
+  border: 2px solid var(--b-on-paper);
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--b-on-paper);
+}
+
+.al-finish-stats span {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--b-on-paper-2);
+}
+
+.al-finish-stats b {
+  display: block;
+  margin-top: 4px;
+  font: 800 26px/1 var(--b-font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  .al-step-label {
+    font-size: 10px;
+  }
+
+  .al-step-dot {
+    width: 40px;
+    height: 40px;
+  }
+
+  .al-steps-line {
+    top: 18px;
+  }
+
+  .al-back span {
+    display: none;
+  }
+}

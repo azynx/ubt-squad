@@ -24,7 +24,6 @@ import {
   QzPlate,
   QzPortal,
   QzReviewItem,
-  QzRing,
   QzTrack,
   correctId,
   formatClock,
@@ -36,6 +35,7 @@ import {
   type DotState,
   type OptionState,
 } from '../../design/quiz/QuizKit';
+import { AnimatePresence, Burst, CountUp, FloatUp, MotionRoot, SweepRing, item, list, m, spring } from '../../design/motion/Motion';
 
 type Verdict = { isCorrect: boolean; xpGained: number };
 
@@ -77,7 +77,9 @@ function shuffle<T>(list: T[]) {
 export function QuizArena(props: QuizArenaProps) {
   return (
     <QzPortal>
-      <Arena {...props} />
+      <MotionRoot>
+        <Arena {...props} />
+      </MotionRoot>
     </QzPortal>
   );
 }
@@ -332,6 +334,9 @@ function Arena({
       </div>
       {phase !== 'intro' && total > 1 && (
         <div className="qz-hud-track">
+          <div className="qz-progress" aria-hidden="true">
+            <m.i initial={false} animate={{ scaleX: total ? doneCount / total : 0 }} transition={spring.soft} />
+          </div>
           <QzTrack states={dots} />
         </div>
       )}
@@ -345,59 +350,65 @@ function Arena({
       <div className="qz qz-overlay" ref={overlayRef} role="dialog" aria-modal="true" aria-labelledby="qz-intro-title">
         <div className="qz-shell">
           {header}
-          <div className="qz-cabinet qz-enter">
+          <m.div
+            className="qz-cabinet"
+            initial={{ opacity: 0, y: 30, scale: 0.94, rotate: -1 }}
+            animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+            transition={spring.soft}
+          >
             <div className="qz-screen">
-              <h2 className="qz-screen-title" id="qz-intro-title">
-                Дайынсың
+              <m.h2 className="qz-screen-title" id="qz-intro-title" variants={list} initial="hidden" animate="show">
+                <m.span className="qz-word" variants={item}>Дайынсың</m.span>
                 <br />
-                <span>
+                <m.span variants={item}>
                   ба? <ArrowRight aria-hidden="true" />
-                </span>
-              </h2>
+                </m.span>
+              </m.h2>
               <p>{topics.length === 1 ? topics[0] : title}</p>
-              <div className="qz-screen-stats">
-                <span>{total} сұрақ</span>
-                <span>~{minutes} мин</span>
-                {topics.length > 1 && <span>{topics.length} тақырып</span>}
-              </div>
+              <m.div className="qz-screen-stats" variants={list} initial="hidden" animate="show">
+                <m.span variants={item}>{total} сұрақ</m.span>
+                <m.span variants={item}>~{minutes} мин</m.span>
+                {topics.length > 1 && <m.span variants={item}>{topics.length} тақырып</m.span>}
+              </m.div>
+              <span className="qz-press" aria-hidden="true">PRESS START</span>
             </div>
             <div className="qz-cabinet-controls">
               <span className="qz-joystick" aria-hidden="true" />
-              <button type="button" className="b-btn b-btn--green" onClick={() => setPhase('play')} autoFocus>
+              <button type="button" className="b-btn b-btn--green qz-start" onClick={() => setPhase('play')} autoFocus>
                 Бастау <ArrowRight size={18} aria-hidden="true" />
               </button>
               <span className="qz-joystick" aria-hidden="true" />
             </div>
-          </div>
+          </m.div>
           {infoMessage && (
             <p className="qz-note">
               <Info aria-hidden="true" />
               <span>{infoMessage}</span>
             </p>
           )}
-          <ul className="qz-rules">
-            <li>
+          <m.ul className="qz-rules" variants={list} initial="hidden" animate="show">
+            <m.li variants={item}>
               <Keyboard aria-hidden="true" />
               <span>
                 <strong>Таңда да тексер</strong>
                 Жауапты бас немесе 1–5 / A–E пернелері, Enter — тексеру.
               </span>
-            </li>
-            <li>
+            </m.li>
+            <m.li variants={item}>
               <Flame aria-hidden="true" />
               <span>
                 <strong>Комбо жина</strong>
                 Қатарынан дұрыс жауаптар комбо береді. Ең ұзын сериясы нәтижеде көрінеді.
               </span>
-            </li>
-            <li>
+            </m.li>
+            <m.li variants={item}>
               <Wand2 aria-hidden="true" />
               <span>
                 <strong>Көмекші құралдар</strong>
                 50/50 — {halvesFor(total)} рет. Өткізу — сұрақты соңына қалдырады.
               </span>
-            </li>
-          </ul>
+            </m.li>
+          </m.ul>
         </div>
       </div>
     );
@@ -424,41 +435,51 @@ function Arena({
       <div className="qz qz-overlay" ref={overlayRef} role="dialog" aria-modal="true" aria-labelledby="qz-result-title">
         <div className="qz-shell">
           {header}
-          <section
-            className="qz-board qz-enter"
+          <m.section
+            className="qz-board"
             style={{ ['--qz-board-shadow' as string]: grade.color } as React.CSSProperties}
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={spring.soft}
           >
-            <QzRing value={acc} label="дәлдік" color={grade.color} />
+            <SweepRing value={acc} label="дәлдік" color={grade.color} />
             <div>
               <span className="b-kicker">Ұпай таблосы</span>
-              <h2 id="qz-result-title">{grade.word}</h2>
+              <m.h2
+                id="qz-result-title"
+                initial={{ opacity: 0, scale: 1.6, rotate: -8 }}
+                animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                transition={{ ...spring.bouncy, delay: 0.55 }}
+              >
+                {grade.word}
+              </m.h2>
               <p>
                 {total} сұрақтың {rightCount}-іне дұрыс жауап бердің.
                 {wrong.length > 0 ? ' Қате кеткендерін қазір қайта шешіп, бекітіп ал.' : ' Бірде-бір қате жоқ!'}
               </p>
             </div>
-          </section>
+          </m.section>
 
-          <div className="qz-stats">
-            <div className="qz-stat" data-tone="ok">
+          <m.div className="qz-stats" variants={list} initial="hidden" animate="show">
+            <m.div className="qz-stat" data-tone="ok" variants={item}>
               <span>Дұрыс</span>
               <strong>
-                {rightCount}/{total}
+                <CountUp value={rightCount} />/{total}
               </strong>
-            </div>
-            <div className="qz-stat" data-tone="hot">
+            </m.div>
+            <m.div className="qz-stat" data-tone="hot" variants={item}>
               <span>Ең ұзын комбо</span>
-              <strong>×{best}</strong>
-            </div>
-            <div className="qz-stat" data-tone="xp">
+              <strong>×<CountUp value={best} /></strong>
+            </m.div>
+            <m.div className="qz-stat" data-tone="xp" variants={item}>
               <span>Ұпай</span>
-              <strong>+{earnedXp} XP</strong>
-            </div>
-            <div className="qz-stat">
+              <strong>+<CountUp value={earnedXp} duration={1.2} /> XP</strong>
+            </m.div>
+            <m.div className="qz-stat" variants={item}>
               <span>Уақыт</span>
               <strong>{formatClock(time)}</strong>
-            </div>
-          </div>
+            </m.div>
+          </m.div>
 
           <div className="qz-actions">
             {wrong.length > 0 && (
@@ -524,9 +545,32 @@ function Arena({
           </p>
         )}
 
-        <QzPlate
+        <AnimatePresence>
+          {fresh && rec && !rec.correct && (
+            <m.div
+              key={`flash-${qi}`}
+              className="qz-flash"
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: [0, 1, 0] }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6 }}
+            />
+          )}
+        </AnimatePresence>
+
+        <AnimatePresence mode="wait" initial={false}>
+        <m.div
           key={`${qi}-${pos}`}
-          className="qz-enter"
+          className="qz-stage"
+          initial={{ opacity: 0, x: 48, rotate: 0.6 }}
+          animate={{ opacity: 1, x: 0, rotate: 0 }}
+          exit={{ opacity: 0, x: -48, rotate: -0.6, transition: { duration: 0.16, ease: 'easeIn' } }}
+          transition={spring.soft}
+          // The new heading mounts after the old card leaves; focus it once it is in.
+          onAnimationComplete={() => { if (!answered) headingRef.current?.focus({ preventScroll: true }); }}
+        >
+        <QzPlate
           tab={isBoss ? '!' : '?'}
           shadow={isBoss ? 'var(--b-pink)' : undefined}
           meta={
@@ -553,22 +597,26 @@ function Arena({
           )}
         </QzPlate>
 
-        <div className="qz-options" role="radiogroup" aria-labelledby="qz-question">
+        <m.div className="qz-options" role="radiogroup" aria-labelledby="qz-question" variants={list} initial="hidden" animate="show">
           {q.options.map((opt, i) => {
             const state = optionState(opt.id);
             return (
-              <QzOption
-                key={opt.id}
-                letter={LETTERS[i] ?? opt.id}
-                text={opt.text}
-                state={state}
-                fresh={fresh && (state === 'right' || state === 'wrong')}
-                disabled={answered || checking || state === 'hidden'}
-                onSelect={() => pick(i)}
-              />
+              <m.div key={opt.id} className="qz-option-slot" variants={item} whileTap={answered ? undefined : { scale: 0.97 }}>
+                <QzOption
+                  letter={LETTERS[i] ?? opt.id}
+                  text={opt.text}
+                  state={state}
+                  fresh={fresh && (state === 'right' || state === 'wrong')}
+                  disabled={answered || checking || state === 'hidden'}
+                  onSelect={() => pick(i)}
+                />
+                {state === 'right' && <Burst fire={fresh && rec?.correct ? `${qi}-${pos}` : false} />}
+              </m.div>
             );
           })}
-        </div>
+        </m.div>
+        </m.div>
+        </AnimatePresence>
 
         {!answered && (
           <div className="qz-actions">
@@ -587,10 +635,18 @@ function Arena({
         )}
 
         {rec && (
-          <div className="qz-feedback qz-enter" ref={feedbackRef} data-tone={rec.correct ? 'right' : 'wrong'}>
+          <m.div
+            className="qz-feedback"
+            ref={feedbackRef}
+            data-tone={rec.correct ? 'right' : 'wrong'}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={spring.soft}
+          >
             <div className="qz-feedback-head">
               <span className="qz-stamp" data-tone={rec.correct ? 'right' : 'wrong'} data-fresh={fresh || undefined}>
                 {rec.correct ? (isBoss ? 'Boss жеңілді!' : 'Дұрыс!') : 'Қате'}
+                {rec.correct && rec.xp > 0 && <FloatUp fire={fresh ? `${qi}-${pos}` : false} className="qz-xp-float">+{rec.xp} XP</FloatUp>}
               </span>
               <p>
                 {rec.correct
@@ -609,7 +665,7 @@ function Arena({
               </div>
             )}
             {social && <QuizSocial question={q} />}
-          </div>
+          </m.div>
         )}
 
         <div className="qz-dock">
