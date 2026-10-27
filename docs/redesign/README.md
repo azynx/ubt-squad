@@ -118,7 +118,7 @@ translate/scale, so content is never hidden. Remaining legacy findings (v1):
 | Check | Result |
 |---|---|
 | `npm run build` | passes |
-| `tsc --noEmit` | 944 errors, all pre-existing (958 on the pre-redesign baseline); none in v2 files |
+| `tsc --noEmit` | 944 errors at merge, one of them introduced by v2 in `src/main.tsx` (fixed in the audit below; now 941, all pre-existing) |
 | Existing tests (`audited-batches`, `reviewed-content`) | 8/8 pass |
 | Browser | puppeteer-core + Edge at 1440×900 and 390×844 (mobile emulation): landing at every section and chapter, sign-in/sign-up dialog, home, courses, history, mistakes, study room, Mock UNT, Ali course; 0 px horizontal overflow at both sizes |
 | Not tested | signed-in flows against production Firebase (no test account was created on production) |
@@ -147,3 +147,40 @@ translate/scale, so content is never hidden. Remaining legacy findings (v1):
 `home-1440-01…02`, `home-390-01…02`, `courses-1440`, `history-1440`,
 `mistakes-1440`, `study-1440`, `mock_unt-1440`, `ali_course-1440`, `auth-1440`.
 v1 screens remain in `docs/redesign/screens/`.
+
+## 10. Reliability audit (2026-10-27, branch `fix/redesign-audit`)
+
+Environment: Claude Code on a local clone of `azynx/ubt-squad`; local tree was
+identical to GitHub `main` @ `3148e51` (only an untracked `.claude/` launch
+config). AI Studio's workspace was not accessible from here.
+
+**Root cause of the AI Studio failures.** GitHub `main` is complete. The AI
+Studio workspace received modified files (e.g. `PublicLanding.tsx`,
+`StudyDashboard.tsx` now importing `../../design/Doodle`) but not the files the
+redesign added, so Vite failed to resolve `src/design/Doodle.tsx` and the
+design CSS. Its agent then wrote its own `Doodle.tsx`, which removes the error
+but not the cause: `system.css`, `legacy.css`, fonts and the other new files
+are still absent, so pages render unstyled. Remedy: bring the workspace back
+to GitHub `main` (Settings → GitHub pull, choosing the GitHub side in conflicts,
+or a fresh "Import from GitHub"); then run `npm run check:imports`.
+
+**Findings and fixes**
+
+| Finding | Class | Fix |
+|---|---|---|
+| `src/main.tsx` TS2339 `addEventListener` on `never` (idle font loader narrowed `window`) | introduced by v2 | proper feature check for `requestIdleCallback` |
+| FLOW tab crashed: `bossCandidates.map is not a function` | pre-existing (`flowService.findEligibleBossQuestions` was an async stub used synchronously; unchanged since `a260324`) | stub made synchronous with the signature its caller uses |
+| `favicon.ico` 404 on every page | pre-existing | brand favicon `public/favicon.svg` |
+| `src/features/mathVisuals` imports `TriangleDiagram`, `UnitCircle`, `VectorDiagram`, `demoSpecs` that do not exist | pre-existing, module unused by the app | left as is, listed as known in the checker |
+| No case mismatches, no missing redesign files, no missing `/public` assets (1,176 references in 453 files) | — | `npm run check:imports` added to catch this in any workspace |
+
+**Results after the audit**
+
+- TypeScript: 941 errors, 0 introduced since the pre-redesign base (`a260324`: 958).
+- `npm run build`: passes.
+- Tests: 8/8 pass.
+- Runtime, dev server (`server.ts` + Vite): landing, `/learn/math_literacy` and
+  all 26 app sections at 1440 and 390 px — no page errors, no failed module
+  loads, tokens/Tailwind/Manrope loaded, React mounted, 0 px overflow (one run
+  saw a third-party `telegram.org` request aborted; it loaded in every other run).
+- Runtime, production build: landing and learn route at both sizes — 0 issues.

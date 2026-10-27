@@ -10,12 +10,11 @@ import './design/legacy.css';
 import './styles/knowledgeWorlds.css';
 
 // Handwritten-note font is decorative: fetch it once the page is idle.
+// (Safari lacks requestIdleCallback, although the DOM typings always declare it.)
 const loadHandFont = () => void import('./design/fonts-hand.css');
-if ('requestIdleCallback' in window) {
-  window.addEventListener('load', () => (window as any).requestIdleCallback(loadHandFont, { timeout: 4000 }), { once: true });
-} else {
-  window.addEventListener('load', () => setTimeout(loadHandFont, 1500), { once: true });
-}
+const idle: ((cb: () => void, opts?: { timeout: number }) => number) | undefined =
+  typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback.bind(window) : undefined;
+window.addEventListener('load', () => (idle ? idle(loadHandFont, { timeout: 4000 }) : setTimeout(loadHandFont, 1500)), { once: true });
 
 // In production the entry stylesheet is preloaded without blocking the static
 // first paint (see vite.config.ts); mount only once it has applied.
