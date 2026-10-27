@@ -1,0 +1,83 @@
+/*
+ * ДӘПТЕР bridge for the ~100 legacy feature screens.
+ *
+ * Those screens are written with dark Tailwind utilities. The palette is
+ * re-pointed in index.css; this file adds the sticker language on top using
+ * the utilities they already share, so every section looks like one product
+ * without rewriting each component. Scoped to the signed-in shell.
+ */
+
+/* Display face for page titles */
+.sq-main h1 {
+  font-family: var(--b-font-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+
+/* Page header cards (rounded-3xl + gradient as first block of a tab):
+   flat ink sticker with a coloured offset shadow instead of a glow gradient. */
+.sq-main > div > [class*="rounded-3xl"][class*="bg-gradient"]:first-child,
+.sq-main > div > div > [class*="rounded-3xl"][class*="bg-gradient"]:first-child {
+  background-image: none;
+  background-color: var(--b-ink-2);
+  border: 2px solid var(--b-line-strong);
+  box-shadow: 8px 8px 0 0 var(--b-yellow);
+}
+
+.sq-main > div:nth-child(even) > [class*="rounded-3xl"][class*="bg-gradient"]:first-child {
+  box-shadow: 8px 8px 0 0 var(--b-pink);
+}
+
+/* Filled primary buttons: chunky, inked, pressable. Exact class tokens only
+   (a trailing space or end of attribute), so translucent tints like
+   bg-amber-500/10 are not affected. */
+.sq-app :is(button, a):is(
+    [class*="bg-amber-500 "], [class$="bg-amber-500"],
+    [class*="bg-amber-400 "], [class$="bg-amber-400"],
+    [class*="from-amber-500 "], [class*="from-amber-400 "],
+    [class*="bg-emerald-500 "], [class$="bg-emerald-500"],
+    [class*="bg-emerald-600 "], [class*="bg-indigo-600 "], [class*="bg-indigo-500 "],
+    [class*="bg-rose-500 "], [class*="bg-sky-500 "], [class*="bg-blue-600 "],
+    [class*="from-rose-500 "], [class*="from-indigo-500 "], [class*="from-emerald-500 "]
+  ) {
+  border: 2px solid var(--b-on-paper);
+  box-shadow: 3px 3px 0 0 var(--b-paper);
+  transition: transform var(--b-t-fast) var(--b-ease), box-shadow var(--b-t-fast) var(--b-ease), background-color var(--b-t-fast);
+}
+
+.sq-app :is(button, a):is(
+    [class*="bg-amber-500 "], [class$="bg-amber-500"],
+    [class*="bg-amber-400 "], [class$="bg-amber-400"],
+    [class*="from-amber-500 "], [class*="from-amber-400 "],
+    [class*="bg-emerald-500 "], [class$="bg-emerald-500"],
+    [class*="bg-emerald-600 "], [class*="bg-indigo-600 "], [class*="bg-indigo-500 "],
+    [class*="bg-rose-500 "], [class*="bg-sky-500 "], [class*="bg-blue-600 "],
+    [class*="from-rose-500 "], [class*="from-indigo-500 "], [class*="from-emerald-500 "]
+  ):not(:disabled):active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 0 var(--b-paper);
+}
+
+/* Gradient fills on buttons become flat highlighter colour */
+.sq-app :is(button, a)[class*="bg-gradient"]:is([class*="from-amber-500 "], [class*="from-amber-400 "]) {
+  background-image: none;
+  background-color: var(--b-yellow);
+}
+
+.sq-app :is(button, a)[class*="bg-gradient"][class*="from-rose-500 "] {
+  background-image: none;
+  background-color: var(--b-pink);
+}
+
+/* Section titles inside cards read as ink headings, not grey labels */
+.sq-main h2 {
+  letter-spacing: -0.015em;
+}
+
+/* Modal surfaces: a paper-white rim makes overlays read as stickers */
+.sq-app .fixed.inset-0 > [class*="rounded-3xl"][class*="bg-slate-9"] {
+  border: 2px solid var(--b-line-strong);
+  box-shadow: 10px 10px 0 0 var(--b-yellow);
+}

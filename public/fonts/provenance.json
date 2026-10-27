@@ -120,6 +120,39 @@
       "licenseUrl": "https://github.com/google/fonts/blob/main/ofl/unbounded/OFL.txt",
       "retrievalDate": "2026-10-07",
       "sha256": "22f9b928aa3928a896340422b54d690fbb5875c30eae4c106f029c61f2289fd6"
+    },
+    {
+      "family": "Caveat",
+      "subset": "cyrillic",
+      "sourceUrl": "https://registry.npmjs.org/@fontsource/caveat/-/caveat-5.3.0.tgz#files/caveat-cyrillic-700-normal.woff2",
+      "stylesheetUrl": null,
+      "localFilename": "public/fonts/caveat-cyrillic.woff2",
+      "license": "SIL Open Font License 1.1",
+      "licenseUrl": "public/fonts/caveat-OFL.txt",
+      "retrievalDate": "2026-10-27",
+      "sha256": "55a5d86e697f210278f3a6eab12abf30c73d19e097e98738150562be0bfd58ab"
+    },
+    {
+      "family": "Caveat",
+      "subset": "cyrillic-ext",
+      "sourceUrl": "https://registry.npmjs.org/@fontsource/caveat/-/caveat-5.3.0.tgz#files/caveat-cyrillic-ext-700-normal.woff2",
+      "stylesheetUrl": null,
+      "localFilename": "public/fonts/caveat-cyrillic-ext.woff2",
+      "license": "SIL Open Font License 1.1",
+      "licenseUrl": "public/fonts/caveat-OFL.txt",
+      "retrievalDate": "2026-10-27",
+      "sha256": "864357482c9ec9755f8e017c02145e73cdfde7ace3b892ea87bc9a62052a66a6"
+    },
+    {
+      "family": "Caveat",
+      "subset": "latin",
+      "sourceUrl": "https://registry.npmjs.org/@fontsource/caveat/-/caveat-5.3.0.tgz#files/caveat-latin-700-normal.woff2",
+      "stylesheetUrl": null,
+      "localFilename": "public/fonts/caveat-latin.woff2",
+      "license": "SIL Open Font License 1.1",
+      "licenseUrl": "public/fonts/caveat-OFL.txt",
+      "retrievalDate": "2026-10-27",
+      "sha256": "15f9638095ad5ec9816f93d66805ca1a87e71dc5a76b596bfce1c78d4704c405"
     }
   ]
 }

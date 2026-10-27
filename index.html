@@ -3,20 +3,93 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0b0d0a" />
+    <meta name="theme-color" content="#121212" />
     <meta name="color-scheme" content="dark" />
-    <title>ҰБТ SQUAD — ҰБТ-ға бірге дайындық</title>
+    <title>ҰБТ SQUAD — Түсін. Белгіле. Бірге.</title>
     <meta name="description" content="ҰБТ-ға өз қарқыныңмен және SQUAD-ыңмен бірге дайындал: пәндер, жаттығулар, Mock UNT, қателер банкі және бірге оқу бөлмелері." />
-    <meta property="og:title" content="ҰБТ SQUAD — ҰБТ-ға бірге дайындық" />
+    <meta property="og:title" content="ҰБТ SQUAD — Түсін. Белгіле. Бірге." />
     <meta property="og:description" content="ҰБТ-ға өз қарқыныңмен және SQUAD-ыңмен бірге дайындал: пәндер, жаттығулар, Mock UNT, қателер банкі және бірге оқу бөлмелері." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Decide the static first paint before the app bundle arrives:
+      // likely guest on "/" -> hero copy; anything else -> neutral splash.
+      (function () {
+        var mode = "app";
+        try {
+          var l = location;
+          var guest =
+            l.pathname === "/" &&
+            !/[?&](tab|join|code|u|creator|shell-preview)=?/.test(l.search) &&
+            !/tgWebApp/.test(l.hash) &&
+            localStorage.getItem("ubt_auth_hint") !== "1";
+          if (guest) mode = localStorage.getItem("ubt_landing_language") === "ru" ? "ru" : "kk";
+        } catch (e) {}
+        document.documentElement.setAttribute("data-boot", mode);
+      })();
+    </script>
+    <style>
+      /* Critical @font-face copies (same files as src/design/fonts.css) so the static paint already uses the web fonts. */
+      @font-face { font-family: "Manrope"; font-weight: 400 800; font-display: block; src: url(/fonts/manrope-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Manrope"; font-weight: 400 800; font-display: block; src: url(/fonts/manrope-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+      @font-face { font-family: "Manrope"; font-weight: 400 800; font-display: block; src: url(/fonts/manrope-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Unbounded"; font-weight: 500 700; font-display: block; src: url(/fonts/unbounded-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Unbounded"; font-weight: 500 700; font-display: block; src: url(/fonts/unbounded-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+      @font-face { font-family: "Unbounded"; font-weight: 500 700; font-display: block; src: url(/fonts/unbounded-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      /* Static first paint. Replaced by React on mount; mirrors .lp-nav/.lp-hero. */
+      html, body { background: #121212; margin: 0; }
+      .boot { color: #f5f2ea; font-family: "Manrope", system-ui, sans-serif; }
+      .boot-splash, .boot-hero { display: none; }
+      [data-boot="app"] .boot-splash { display: grid; place-items: center; min-height: 100vh; }
+      [data-boot="kk"] .boot-hero, [data-boot="ru"] .boot-hero { display: block; }
+      [data-boot="kk"] .boot-ru, [data-boot="ru"] .boot-kk { display: none; }
+      .boot-mark { display: inline-flex; align-items: center; gap: 10px; font: 700 15px/1 "Unbounded", "Manrope", sans-serif; letter-spacing: -0.02em; }
+      .boot-mark b { color: #ffe14d; font-weight: 700; }
+      .boot-nav { height: 68px; border-bottom: 1.5px solid rgb(245 242 234 / 0.24); }
+      .boot-wrap { max-width: 1280px; margin: 0 auto; padding: 0 18px; box-sizing: border-box; }
+      .boot-nav .boot-wrap { display: flex; align-items: center; height: 100%; }
+      .boot-main { padding: 44px 0 80px; }
+      .boot-kicker { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 44px; padding: 8px 14px; border: 1.5px solid rgb(245 242 234 / 0.24); border-radius: 999px; font: 800 12px/1 "Manrope", sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #cbc6bc; }
+      .boot-kicker i { width: 12px; height: 12px; border-radius: 50%; background: #5ee38f; }
+      .boot-title { margin: 0; display: grid; gap: 0.06em; font: 700 clamp(56px, 14vw, 132px)/1 "Unbounded", "Manrope", sans-serif; letter-spacing: -0.04em; }
+      .boot-title span span { display: inline-block; padding: 0.02em 0.16em 0; border: 2.5px solid #111; border-radius: 0.1em; color: #111; box-shadow: 0.06em 0.06em 0 0 #f7f2e8; }
+      .boot-title > span { margin-left: 0.18em; }
+      .boot-title > span + span { margin-left: 0; }
+      .boot-pink { background: #ff7ac6; rotate: -1.6deg; }
+      .boot-green { background: #5ee38f; rotate: 1deg; translate: 0.3em 0; }
+      .boot-sub { max-width: 34em; margin: 32px 0 0; font: 500 clamp(17px, 1.6vw, 20px)/1.55 "Manrope", sans-serif; color: #cbc6bc; }
+      @media (min-width: 640px) { .boot-wrap { padding: 0 28px; } }
+      @media (min-width: 1000px) {
+        .boot-main { padding: 72px 0 112px; }
+        .boot-title { font-size: clamp(84px, 8.6vw, 138px); }
+        .boot-copy { max-width: calc((100% - 72px) * 0.575); }
+      }
+      @media (min-width: 1024px) { .boot-wrap { padding: 0 56px; } }
+    </style>
     <!-- Deferred classic scripts run before the module entry, so Telegram.WebApp is ready for App init without blocking first paint. -->
     <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot" aria-hidden="true">
+        <div class="boot-splash">
+          <span class="boot-mark"><svg width="28" height="28" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="8" fill="#ffe14d"/></svg>ҰБТ <b>SQUAD</b></span>
+        </div>
+        <div class="boot-hero">
+          <div class="boot-nav"><div class="boot-wrap"><span class="boot-mark"><svg width="28" height="28" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="8" fill="#ffe14d"/></svg>ҰБТ <b>SQUAD</b></span></div></div>
+          <div class="boot-main"><div class="boot-wrap"><div class="boot-copy">
+            <p class="boot-kicker"><i></i><span class="boot-kk">ҰБТ-ға дайындық · қазақша</span><span class="boot-ru">Подготовка к ЕНТ · на казахском</span></p>
+            <p class="boot-title boot-kk"><span>Түсін.</span><span><span class="boot-pink">Белгіле.</span></span><span><span class="boot-green">Бірге.</span></span></p>
+            <p class="boot-title boot-ru"><span>Пойми.</span><span><span class="boot-pink">Отметь.</span></span><span><span class="boot-green">Вместе.</span></span></p>
+            <p class="boot-sub boot-kk">ҰБТ-ға өз қарқыныңмен дайындал: тақырыпты түсін, жаттығуда тексер, қатеңді талда — және мұның бәрін өз SQUAD-ыңмен бірге жаса.</p>
+            <p class="boot-sub boot-ru">Готовься к ЕНТ в своём темпе: разберись в теме, проверь себя на практике, разбери ошибки — и делай всё это вместе со своим SQUAD.</p>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

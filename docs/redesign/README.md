@@ -1,180 +1,149 @@
-# UBT SQUAD — BLANK redesign
+# UBT SQUAD — ДӘПТЕР redesign (v2)
 
-Branch: `redesign/squad-signal` · base: `main` @ `a260324` · date: 2026-10-27
+Branch `redesign/daptar-v2` · base `main` @ `1c092a9` (PR #49 "BLANK" merged) · 2026-10-27
 
-This document records the creative direction, the research behind it, what was
-implemented, how it was measured, and what is still open. Earlier work in
-`docs/UBT_SQUAD_DESIGN_REBIRTH.md` (PR #47, direction "ORTA") was read as history;
-this branch takes a different direction but keeps that audit's honesty rules.
+v1 ("BLANK", PR #49) introduced the answer-sheet system, the new shell, route
+splitting and honesty fixes. Feedback on it: in AI Studio the page rendered as
+unstyled text, and the look was not bold or creative enough. v2 keeps every v1
+structural and honesty fix and replaces the visual language.
 
-## 1. Creative direction: BLANK — the night answer sheet
+## 1. Why AI Studio showed bare text
 
-Every UNT candidate knows one object intimately: the answer sheet (бланк).
-Rows of numbered questions, five bubbles per row, scanner registration squares
-in the corners, and the moment a pencil fills a bubble. BLANK builds the whole
-product around that object instead of around a generic "learning dashboard".
+v1 loaded fonts and design tokens through `@import` chains inside `src/index.css`.
+The AI Studio copy of the project is not an exact mirror of GitHub (its agent
+reported re-pointing a stale `landing-fonts.css` import), and when those imports
+fail none of the `--b-*` tokens exist, so every `font:`/`background:` declaration
+that uses them is dropped. In v2:
 
-| Element | Decision | Why |
+- `src/main.tsx` imports the design layer directly (`design/fonts.css`,
+  `design/system.css`, `design/legacy.css`, `styles/knowledgeWorlds.css`);
+  `index.css` holds only `@import "tailwindcss"` and the `@theme` block.
+- To get v2 into AI Studio, re-import or re-sync the project from GitHub
+  `main` after this branch is merged (all new files under `src/design/` must be
+  present) rather than letting the AI Studio agent patch imports.
+
+## 2. Creative direction: ДӘПТЕР — the squad's doodled exam notebook
+
+The answer sheet from v1 is now the notebook a whole squad has drawn in.
+
+| Element | Decision | Source of the idea (opened 2026-10-27) |
 |---|---|---|
-| Ground | Ink-black night paper `#0B0D0A` with a 24px graph-paper dot grid | Students study late on cheap phones; dark saves OLED power and keeps every legacy dark screen legible |
-| Signal | Highlighter palette: lime `#D6F53B` (primary), pink `#FF74B1` (SQUAD), cyan `#63D8EA`, orange `#FF9B50`, mint, coral | Highlighters are how students mark what matters; one loud colour per role instead of gradients |
-| Motif 1 — bubbles | Navigation, progress, mission state and the logo are answer bubbles. A bubble is filled **only** when there is a real state behind it | Makes "progress" literal and stops decorative fake progress |
-| Motif 2 — boxed digits | Streak and XP appear in exam-sheet ID boxes | Real numbers, shown as they are: 0 stays 0 |
-| Motif 3 — registration squares | Black squares in sheet corners (landing demo sheet) | The scanner marks every student has seen; ownable, costs nothing |
-| Paper inversion | The demo question is printed on light paper on a dark desk | One reading surface with maximum contrast, the rest of the UI recedes |
-| Type | Unbounded (display, numbers) + Manrope (text), both local, OFL, Kazakh Cyrillic covered | No network fonts; strong wide display face for KK headlines |
-| Voice | «Түсін. Белгіле. Бірге.» / «Пойми. Отметь. Вместе.» — understand, mark, together | Three imperative words read like a sheet instruction |
-| Motion | One highlighter sweep on the hero word; bubbles fill with a 260ms press; CSS scroll-driven `view()` reveals and SQUAD-art marks as progressive enhancement; no idle loops | Movement confirms an action; content is visible without JS animation support and under reduced motion |
+| Doodles | Hand-drawn circles, underlines, boxes, arrows, stars and handwritten margin notes that draw themselves when they enter the viewport | aniko.ai hero (scribbled scores, arrows, "LEVEL UP") |
+| Highlighters | Words set on solid pink / green / yellow blocks with ink outlines | aniko.ai ("SAT" pink, "guaranteed" green) |
+| Stickers | Cream cards with 2.5px ink outlines, a black corner tab and hard coloured offset shadows; slight tilt | Hanuman and Super Hello images from the brief |
+| Chunky buttons | Pill, ink outline, offset shadow that presses flat on click | Super Hello |
+| Strips | Marquee tickers ("ТҮСІН ✦ БЕЛГІЛЕ ✦ БІРГЕ …") and a checkerboard finish line | tinaaeng.ru marquee, Hanuman checker |
+| Cinematic chapters | Pinned full-screen stage that changes chapter on scroll; giant disk ("bubble sun"), two-tone title, HUD corners, progress line, scroll cue | cinematic-web-experience.vercel.app ("Golden / Blue Hour…") |
+| Giant word | "SQUAD" in huge display type with the real registration avatars sitting on it | humankind image from the brief |
+| Wavy band | Percent lab on a pink band with wavy edges | Super Hello |
+| Bubbles | Still the unit of progress; filled only for real states | v1 |
 
-What it deliberately is not: no cosmic gradients, no glassmorphism, no glow orbs,
-no 3D runtime, no mascot, no invented social proof.
+Type: Unbounded 700 (display), Manrope (text), Caveat 700 (handwritten notes;
+OFL, Kazakh Cyrillic covered, loaded on idle). Palette: charcoal `#121212`,
+cream `#F7F2E8`, yellow `#FFE14D`, pink `#FF7AC6`, green `#5EE38F`,
+blue `#7CB7FF`, orange `#FF8A3D`.
 
-## 2. Research log (pages actually opened, 2026-10-26/27)
+21st.dev: searched for scroll-pinned storytelling, doodle/annotation and
+marquee components; the "Annotated Text" component (iamtoribryan) was
+retrieved and its seeded hand-drawn mark technique was re-implemented in
+`src/design/Doodle.tsx` without `cva`, `motion` or shadcn dependencies.
+`ui-ux-pro-max` checklist (contrast, 44px targets, focus, reduced motion) applied.
 
-| Reference | Observed | Taken / rejected |
+## 3. What changed in v2
+
+- `src/design/system.css` — tokens, stickers, chunky buttons, highlighters,
+  bubbles, marquee, checker, doodle styles, reveal animations (transform only,
+  never hidden content), reduced-motion rule.
+- `src/design/Doodle.tsx` — `Annot` (hand-drawn mark on a word), `Doodle`
+  (arrows, sparks, star, burst, crown, squiggle), `Marquee` (pauses off screen).
+- `src/design/legacy.css` — bridge for the ~100 legacy screens: display-face
+  page titles, page header cards as stickers with coloured offset shadows,
+  inked chunky primary buttons, flat highlighter fills instead of gradients.
+- `src/index.css` — palette remap to the highlighter set (generated).
+- Landing (`components/landing/*`): hero with highlighter blocks + doodle notes
+  + the demo answer sheet; yellow marquee; `ScrollChapters` (history, maths,
+  physics story, SQUAD); three steps with interface examples; colour sticker
+  index; pink percent-lab band; giant SQUAD word; ink marquee; authored-course
+  stickers; FAQ stickers; checkerboard final.
+- Home and shell: sticker stat cards, subject sticker lines, boss band, tool
+  tiles, SQUAD/author stickers, yellow sticker active states, handwritten motto.
+- Auth dialog: centred (Tailwind preflight had removed native `<dialog>`
+  centring), scrollable on short screens, sticker rim.
+
+## 4. Performance (measured)
+
+Lighthouse 12.6.0, headless Edge, local `vite preview` production builds of
+`main` (a260324, pre-redesign) and this branch. Lab data, not field data.
+
+**Applied throttling (`--throttling-method=devtools`, mobile, 3 runs):**
+
+| Landing | main | v2 |
 |---|---|---|
-| brilliant.org | Off-white page, serif display with italic emphasis, single saturated CTA with a chunky bottom shadow, content revealed on scroll (large blank areas while scrolling fast) | Took the tactile pressed button (3px bottom shadow). Rejected hiding content until scroll: our reveals start at 30% opacity |
-| blog.duolingo.com/core-tabs-redesign | Four explored directions (punchy, soft, modular, flat); tiered headers; fewer type styles; whitespace instead of containers | Adopted: one header system for all tabs, minimal type styles, rows instead of boxes |
-| ncase.me | Hand-drawn, playful, plain index of "shtuff you can play/read/watch" | Plain lists can carry personality; landing index is a list, not cards |
-| pudding.cool | Numbered issues (#226), dates, colour-blocked thumbnails | Numbered rows (01–06) in the landing index and subject lines |
-| are.na | Black, almost text-only, lettered list (a. b. c.) explaining the product | Confidence of a text-first explanation |
-| cosmos.so | Light, centred search, one black CTA | Not applicable beyond restraint |
-| archives.surfersjournal.com | Mint field, single cover, huge year and issue numerals in corners | Big corner numerals → display numerals in the index and boxed digits |
-| polypad.amplify.com | Bright manipulatives, colour-coded maths objects | Direct manipulation stays (percent lab, answer sheet) |
-| themonolithproject.net, lusion.co, atmos.leeroy.ca, bruno-simon.com, storytelling.noomoagency.com, itomdev.com | All gate content behind a WebGL load or a percentage preloader (Lusion "013", itomdev "85%"); Noomo: "If it doesn't help tell the story, it's not needed"; itomdev: "mechanics first… 60fps on mobile" | Rejected loaders and WebGL for a study tool on budget phones; kept Noomo's rule and itomdev's mechanics-first stance |
-| artsexperiments.withgoogle.com/meroe | Bilingual title lockup, explicit "Pause silent looping video", audio alternative | KK/RU switch is first-class; reduced-motion and pause respected |
-| Blob Opera (Arts & Culture) | Immediate response to direct manipulation | Answer sheet reacts on tap, no instructions needed |
-| awwwards.com education, siteinspire.com, dribbble education dashboards | Dribbble results are interchangeable light bento grids with bar charts and avatars | The anti-reference for the dashboard |
-| PP Neue Montreal (Pangram Pangram) | Commercial licence from $40, free only to try | Not shippable here; stayed with OFL Manrope/Unbounded already in the repo |
-| Codrops: Eduard Bodak animations (2025-07-29) | Scroll progress exposed as a 0..1 CSS variable "alone can animate a lot with just CSS" | Same idea with native `animation-timeline: view()` and no library |
-| Codrops: CSS scroll-driven animations (2024-01-17) | `scroll()`/`view()`, `animation-range`, wrap in `prefers-reduced-motion: no-preference` and `@supports` | Exactly how `.b-rise` and the SQUAD art are built |
-| fade.run | "This deployment is temporarily paused" | Could not be reviewed |
+| FCP | 10.8–11.4 s | **1.12–1.14 s** |
+| LCP | 13.0–13.1 s | **2.47–2.51 s** |
+| TBT | 380–821 ms | 631–760 ms |
+| TTI | 12.9–13.7 s | 8.1–8.8 s |
+| CLS | 0 | 0 |
 
-The `ui-ux-pro-max` design-system query returned a generic "Swiss / Nunito + DM Sans
-from Google Fonts" system; its checklist (contrast, focus, 44px targets, reduced
-motion, no emoji icons) was applied, its fonts were not (network fonts, weak
-Kazakh coverage verification).
+**Simulated throttling (Lighthouse default, mobile, median of 3):** main FCP 10.16 s /
+LCP 10.49 s / perf 56 / a11y 96 → v2 FCP 3.85 s / LCP 4.38 s / perf 71 / a11y 100.
+Simulation charges the 465 kB app bundle to first paint because it starts
+downloading before it; observed (unthrottled) FCP/LCP is 175 ms.
 
-## 3. What changed
+**Desktop (simulated):** main perf 76, LCP 2.26 s, a11y 92 → v2 perf 99, LCP 0.83 s, a11y 100.
 
-**Foundation** — `src/design/blank.css`, `src/design/fonts.css`, `src/index.css`
-- Tokens (`--b-*`), motifs (`.b-bubble`, `.b-hl`, `.b-reg`, `.b-btn`, `.b-kicker`, `.b-rise`), focus ring, reduced-motion rule.
-- The ~100 legacy feature components use dark Tailwind utilities. Instead of rewriting
-  them, Tailwind's own theme variables are re-pointed in `@theme`: amber/yellow/lime → signal,
-  indigo/blue/sky/cyan → cyan, purple/violet/pink/fuchsia → pink, emerald/green/teal → mint,
-  rose/red → coral, slate/gray/zinc/neutral/stone → warm graphite (same lightness steps,
-  so existing contrast pairs hold). Radii tightened. `slate-750/850` (used 210× but never
-  defined) now exist.
-- Backdrop blur and decorative `blur-2xl/3xl` glow orbs are neutralised globally.
-- Local fonts for the whole app; Google Fonts request removed; Telegram script `defer`.
-- `body { overflow-x: clip }` replaces `html, body { overflow-x: hidden }`, which made
-  `body` a scroll container and silently broke every sticky header.
+How: static first paint of the hero in `index.html` (guests only; signed-in
+visitors see a neutral splash, decided by a UI-only `ubt_auth_hint` flag),
+critical `@font-face` inlined with `font-display: block` so the static and
+React paints are identical (no second LCP, CLS 0), entry CSS preloaded instead
+of render-blocking (React mounts after it applies), `content-visibility: auto`
+for sections below the fold, marquees paused off screen, chapter photos loaded
+only near the section, Caveat loaded on idle. Main-thread work on the landing
+dropped from ~24 s to ~4.3 s (simulated trace) after these changes.
 
-**Shell** — `src/components/shell/*`, `Navbar.tsx`, `Sidebar.tsx`, `App.tsx`
-- Desktop rail with grouped navigation (every previous destination kept), bubble active state.
-- Top bar: group name, invite code copy, real days-to-UNT / streak / XP only when signed in,
-  account menu (profile, edit, squad, founder verification, status, language, logout).
-- Mobile: 5-item tab bar and a `<dialog>` menu sheet (modal, focus moves in, Escape closes,
-  focus returns to the trigger).
-- KK/RU shell labels, shared with the landing preference (`ubt_landing_language`).
-- Every tab is a lazy chunk with one Suspense boundary.
+Bundle: entry JS 465.1 kB gzip (v1: 464.9; pre-redesign main: 1,301.8), entry
+CSS 33.8 kB gzip, landing chunk 13.8 kB gzip + 5.6 kB CSS.
 
-**Landing** — `src/components/landing/*`
-- Hero «Түсін. Белгіле. Бірге.» with a printed demo answer sheet: three real questions
-  (maths, history, physics), tap a bubble, check, explanation; it states on the sheet that
-  nothing is saved.
-- Honest index of six existing features, percent lab (kept from the previous demo),
-  PROJECT ZERO story art, SQUAD band with an illustrative three-colour sheet, authored
-  courses (no prices: access terms are shown in-product), FAQ, final CTA.
-- Removed: sample charts and fake score histories (68 → 86 balls), course carousel.
+## 5. Accessibility
 
-**Signed-in home** — `StudyDashboard.tsx`, `DashboardHome.tsx`, `dashboard.css`
-- "Today's sheet": date, greeting, boxed streak/XP, today's questions vs target, daily
-  mission; subjects as numbered sheet lines; boss of the day; tools index; SQUAD side rail
-  with the real invite code and member count; authored courses.
+Lighthouse accessibility 100 on the landing (mobile and desktop). Doodles are
+`aria-hidden`; the scroll chapters expose an ordered list of all chapters to
+screen readers and mark inactive visual layers `inert`; marquees have a text
+label; all motion stops under `prefers-reduced-motion`; reveal animations only
+translate/scale, so content is never hidden. Remaining legacy findings (v1):
+`heading-order` in Team and Study Room.
 
-**Honesty fixes**
-- `streak || 1` and `xp || 750` fabrications removed.
-- Plan/retry buttons render only if AppContext provides the handler (it currently does not).
-- Mistake bank: static `teamWeakTopics` were presented as "analysis of your squad's
-  mistakes" with "6 адам" counts; now "suggested review topics", no counts.
-- Navigation no longer shows "HOT"/"ЖАҢА" badges, prices or a chat "unread" count that
-  was really the total number of messages.
+## 6. Validation
 
-## 4. Budgets and measurements
+| Check | Result |
+|---|---|
+| `npm run build` | passes |
+| `tsc --noEmit` | 944 errors, all pre-existing (958 on the pre-redesign baseline); none in v2 files |
+| Existing tests (`audited-batches`, `reviewed-content`) | 8/8 pass |
+| Browser | puppeteer-core + Edge at 1440×900 and 390×844 (mobile emulation): landing at every section and chapter, sign-in/sign-up dialog, home, courses, history, mistakes, study room, Mock UNT, Ali course; 0 px horizontal overflow at both sizes |
+| Not tested | signed-in flows against production Firebase (no test account was created on production) |
 
-Lab only (Lighthouse 12.6.0 in headless Edge, local `vite preview` production builds,
-default mobile = simulated slow 4G + 4× CPU). Not field data.
+## 7. Pre-existing defects (unchanged from v1 record)
 
-| Metric | Budget | `main` | this branch |
-|---|---|---|---|
-| Entry JS (gzip) | ≤ 480 kB | 1,301.8 kB | **464.8 kB** |
-| Entry CSS (gzip) | ≤ 36 kB | 33.2 kB | 32.1 kB (+3.9 kB landing chunk, lazy) |
-| Landing transfer, mobile run | ≤ 1,000 KiB | 1,809 KiB | **962 KiB** |
-| Landing LCP, mobile (median of 3) | ≤ 2.5 s goal | 10.49 s | **5.41 s** — goal not met |
-| Landing FCP, mobile (median of 3) | — | 10.16 s | 4.48 s |
-| Landing TBT, mobile (median of 3) | ≤ 200 ms | 1 ms | 38 ms |
-| Landing CLS | ≤ 0.1 | 0.000 | 0.001 |
-| Landing Lighthouse perf, mobile | — | 56 | 68–69 |
-| Landing Lighthouse perf / LCP, desktop | — | 78 / 2.13 s | **96 / 1.26 s** |
-| Lighthouse accessibility, landing | 100 | 96 (mobile), 92 (desktop) | **100** |
-| Accessibility (dev, signed-out shell preview) | ≥ 95 | — | dashboard 100, courses 100, history 100, team 98, study room 98 |
-| Fonts | ≤ 140 kB, local only | Google Fonts (2 families) + local | local only; KK text pulls Manrope cyrillic(+ext) and Unbounded cyrillic(+ext)+latin |
-| Idle animation loops on study screens | 0 | — | 0 added |
+1. `openStudyOnboarding`, `closeStudyOnboarding`, `studyOnboardingOpen`, `studyProfileReady`, `reloadStudy` are not provided by `AppContext`; plan buttons are hidden instead of being dead controls.
+2. `checkAliCourseAccess` / `checkDjtCourseAccess` grant access to any signed-in user.
+3. Default group `KOKTUMA-26` (120 days, `currentXp: 42350`) shows before a real group loads; registration pre-fills that invite code.
+4. `MistakeRecord` lacks `resolved`; `FriendStatus` lacks `resting`.
+5. 40 test files referenced by `package.json` do not exist.
 
-Why mobile LCP is still 5.4 s: the page is a client-rendered SPA; nothing paints until the
-entry chunk (Firebase Auth + Firestore ≈ 1.7 MB of source, plus question banks reached
-through `AppContext`) downloads and runs. Getting under 2.5 s needs either a prerendered
-landing or deferring Firestore until after first paint — both touch `AppContext`
-bootstrapping and were out of scope for a presentation change.
+## 8. Known limitations
 
-Remaining accessibility findings are legacy markup: `heading-order` in Team and Study Room.
+- Legacy feature screens get the sticker language through `legacy.css` and the
+  palette, not individual re-composition; some keep emoji icons.
+- Story scenes, Study Room call UI and FLOW keep their own composition.
+- Emoji avatars render with the platform's emoji font.
+- A first-time signed-in visit on a new device shows the static guest hero for
+  the moment before the app boots (the hint is set after the first sign-in).
+- Applied-throttling TBT on mobile (~700 ms) is dominated by Firebase in the entry bundle.
 
-## 5. Validation
+## 9. Screens
 
-| Check | `main` (baseline) | this branch |
-|---|---|---|
-| `npm run build` | passes | passes |
-| `npm run lint` (`tsc --noEmit`) | **fails: 958 errors** (pre-existing) | fails: 944 errors — none in new or rewritten files |
-| `tsx --test tests/audited-batches.test.ts tests/reviewed-content.test.ts` | 8/8 pass | 8/8 pass |
-| Other `test:*` scripts | reference 40 test files that do not exist in the repo | unchanged |
-| `npm install` | fails with an esbuild peer conflict (`bun.lock` is the real lockfile) | used `--legacy-peer-deps --no-package-lock`; no lockfile changes committed |
-
-Browser checks (Vite dev, built-in browser at 375×812 and headless Edge at 1440×900):
-landing KK/RU, demo sheet, percent lab, auth dialog, mobile landing menu, signed-out
-shell for dashboard, courses, history, mistakes, team, chat, study room, Ali course, Story,
-Worlds; mobile tab bar and menu sheet; no horizontal overflow at 375px on landing and home.
-Signed-in flows against production Firebase were **not** exercised (no test account was
-created on production).
-
-## 6. Pre-existing defects (found, not introduced)
-
-1. `openStudyOnboarding`, `closeStudyOnboarding`, `studyOnboardingOpen`, `studyProfileReady`,
-   `reloadStudy` are used by `StudyOnboarding`/`UserProfileModal`/the dashboard but are not
-   provided by `AppContext`; the "set up plan" flow cannot open. `usePersonalStudy` keeps the
-   profile in memory only (also noted in PR #47).
-2. `checkAliCourseAccess` / `checkDjtCourseAccess` return `hasAccess: true` for any signed-in user.
-3. The default group (`KOKTUMA-26`, `currentXp: 42350`, 120 days) is shown before a real group
-   loads; registration pre-fills that invite code for every new user.
-4. `MistakeRecord` type lacks `resolved` (runtime uses it); `FriendStatus` lacks `resting`.
-5. `html, body { overflow-x: hidden }` broke sticky headers — **fixed** here.
-6. Curator widget covered the mobile tab bar between 640–1023px and the chat composer — **fixed**.
-7. Chat badge counted all messages as unread — badge removed.
-8. `slate-750` / `slate-850` utilities produced no CSS — **fixed** by defining them.
-9. 958 TypeScript errors and 40 missing test files (see §5).
-
-## 7. Known limitations
-
-- Feature screens beyond landing, shell, home and auth are re-themed through the palette
-  rather than individually re-composed; some keep legacy emoji icons and card layouts.
-- Story / Chronicle / English scenes, the Study Room call UI and FLOW were intentionally
-  not re-composed (authored scenes and WebRTC lifecycle); they inherit palette and fonts.
-- Mobile LCP budget not met (see §4).
-- `?shell-preview=<tab>` is a dev-only QA switch (`import.meta.env.DEV`), stripped from production builds.
-
-## 8. Screens
-
-`docs/redesign/screens/`: `before-landing-1440.png`, `landing-1440.png`,
-`landing-mobile-375.jpg`, `landing-index-mobile-375.jpg`, `dashboard-1440.png`,
-`dashboard-mobile-375-ru.jpg`, `menu-sheet-mobile-375.jpg`, `courses-1440.png`,
-`mistakes-1440.png`, `study-room-1440.png`.
+`docs/redesign/screens/v2/` (WebP): `landing-1440-01…11`, `landing-390-01…06`,
+`home-1440-01…02`, `home-390-01…02`, `courses-1440`, `history-1440`,
+`mistakes-1440`, `study-1440`, `mock_unt-1440`, `ali_course-1440`, `auth-1440`.
+v1 screens remain in `docs/redesign/screens/`.

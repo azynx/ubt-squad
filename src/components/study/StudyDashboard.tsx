@@ -3,6 +3,7 @@ import { studySubject } from "../../data/study/subjectCatalog";
 import { relevantMockScores } from "../../services/studyPlanEngine";
 import { DashboardHome } from "./DashboardHome";
 import { useShellLanguage } from "../shell/navigation";
+import { Doodle } from "../../design/Doodle";
 import "./study.css";
 import "./dashboard.css";
 
@@ -71,7 +72,14 @@ export function StudyDashboard({ analyticsOnly = false }: { analyticsOnly?: bool
               t("Нақты прогрессің.", "Твой реальный прогресс.")
             ) : (
               <>
-                {firstName ? `${t("Сәлем", "Привет")}, ${firstName}.` : t("Сәлем.", "Привет.")}
+                {t("Сәлем", "Привет")}
+                {firstName ? (
+                  <>
+                    ,{" "}
+                    <span className="b-hl b-hl--yellow b-hl--sweep">{firstName}</span>
+                  </>
+                ) : null}
+                .
                 <span className="db-title-sub">{t("Бүгінгі бланкің дайын.", "Твой бланк на сегодня готов.")}</span>
               </>
             )}
@@ -105,6 +113,10 @@ export function StudyDashboard({ analyticsOnly = false }: { analyticsOnly?: bool
           </div>
         </div>
 
+        <span className="b-note db-note-hand" aria-hidden="true">
+          {t("бүгін бір белгі де жетеді", "сегодня хватит и одной отметки")}
+          <Doodle shape="arrow-down" size={24} color="var(--b-yellow)" />
+        </span>
         <dl className="db-stats" aria-label={t("Бүгінгі көрсеткіштер", "Показатели сегодня")}>
           <div className="db-stat">
             <dt>{t("Күн қатарынан", "Дней подряд")}</dt>

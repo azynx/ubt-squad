@@ -1,11 +1,30 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
+/**
+ * The static first paint in index.html carries its own inline CSS, so the app
+ * stylesheet does not need to block rendering. Turn the built entry
+ * stylesheet into a preload that applies itself on load; src/main.tsx waits
+ * for it before mounting React, so the app never renders unstyled.
+ */
+function nonBlockingEntryCss(): Plugin {
+  return {
+    name: 'ubt-non-blocking-entry-css',
+    apply: 'build',
+    enforce: 'post',
+    transformIndexHtml(html) {
+      return html.replace(
+        /<link rel="stylesheet"( crossorigin)? href="([^"]+\.css)">/,
+        (_m, crossorigin = '', href) =>
+          `<link rel="preload" as="style"${crossorigin} href="${href}" data-app-css onload="this.onload=null;this.rel='stylesheet'">` +
+          `<noscript><link rel="stylesheet"${crossorigin} href="${href}"></noscript>`,
+      );
+    },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [
-    react(),
-    tailwindcss(),
-  ],
+  plugins: [react(), tailwindcss(), nonBlockingEntryCss()],
 });
