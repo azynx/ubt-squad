@@ -6,3 +6,4 @@ export const batchBCMediaCoverage:Record<string,string[]>={
  ancient_turkic_writing:["bc_kultegin_copy"],turkic_spiritual_culture:["bc_kultegin_copy"],islam_spread:["bc_yasawi_site"],
  medieval_traveller_accounts:["bc_rubruck_manuscript"],kazakh_sources_18:["bc_rychkov_1772"],
 };
+// Source of truth: GitHub azynx/ubt-squad main. If this file is missing or differs in another workspace, restore it from GitHub instead of recreating it.

@@ -39,3 +39,4 @@ export function KnowledgeMapMain() {
     {practice&&questions.length>0&&<QuizModal key={uid+practice.topicId} questions={questions} title={data?.questions.find(q=>q.topicId===practice.topicId)?.topicName||practice.topicId} onClose={()=>setPractice(null)}/>}
   </>;
 }
+// Source of truth: GitHub azynx/ubt-squad main. If this file is missing or differs in another workspace, restore it from GitHub instead of recreating it.

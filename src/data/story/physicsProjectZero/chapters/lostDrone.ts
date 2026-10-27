@@ -34,3 +34,4 @@ export const LOST_DRONE_CHAPTER: StoryChapter = {
     { id: '1.4', title: 'Дронды қайтару', skillIds: ['direction', 'displacement'], estimatedMinutes: 3, checkpoint: true, sceneIds: scenes.slice(8).map(s => s.id) },
   ],
 };
+// Source of truth: GitHub azynx/ubt-squad main. If this file is missing or differs in another workspace, restore it from GitHub instead of recreating it.
