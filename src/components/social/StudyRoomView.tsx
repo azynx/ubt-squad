@@ -59,7 +59,7 @@ import './studyRoom.css';
 
 // Integrated Call & Game Components
 import { GameStage } from './studyRoom/GameStage';
-import { StudyRoomActivities } from './StudyRoomActivities';
+import { FocusSprint, SharedReading, FeynmanRound, FriendQuestions } from './squadGames/SquadActivities';
 
 interface StudyRoomViewProps {
   roomId: string;
@@ -101,7 +101,8 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     sendChatMessage,
     addXpNotification,
     triggerCelebration,
-    setActiveTab
+    setActiveTab,
+    materials
   } = useApp();
 
   // Firestore Synced Room State
@@ -920,6 +921,13 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
   const layout = pinnedHere || sharedStream || spotHere ? 'stage' : 'grid';
   const roomKind = room.roomType === 'solo_dating' ? 'Танысу бөлмесі' : `Сквад · ${room.groupName || currentGroup?.name || 'топ'}`;
   const panelTitle = sidebar === 'people' ? 'Қатысушылар' : sidebar === 'activities' ? 'Бірге не істейміз?' : 'Бөлме чаты';
+  const activityProps = {
+    room,
+    players: onlineParticipants.map((p) => ({ uid: p.uid, name: p.name || 'Оқушы', avatar: p.avatar })),
+    me: { uid: currentUser.id, name: currentUser.name || 'Оқушы', avatar: currentUser.avatar },
+    isHost: isCreator,
+    onXp: addXpNotification
+  };
   const toggleSidebar = (tab: 'chat' | 'people' | 'activities') => {
     setSidebar(sidebar === tab ? null : tab);
     if (tab === 'chat') setUnreadChatCount(0);
@@ -1089,13 +1097,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
 
           {/* Active Activity Rendering */}
           {['focus', 'sprint'].includes(activeMode) ? (
-            <div className="sr-focus">
-              <span className="sr-eyebrow">FOCUS SPRINT</span>
-              <h2>Бірге зейін қояйық.</h2>
-              <p>Микрофонды өшіріп, бір мақсатқа көңіл бөліңіз.</p>
-              <strong>{clock(timerSecondsLeft)}</strong>
-              {isCreator && <button onClick={() => { handleStartTimer(25); safePlaySound('playFocusStart'); }}>25 минут бастау</button>}
-            </div>
+            <FocusSprint {...activityProps} secondsLeft={timerSecondsLeft} onStart={(m) => { handleStartTimer(m); safePlaySound('playFocusStart'); }} />
           ) : room.activeQuiz && (!room.activeQuiz.gameMode || !room.activeQuiz.status) && ['quiz', 'hotseat', 'whoknows', 'teacher'].includes(activeMode) ? (
             <GameStage room={room} activeMode={activeMode} onlineParticipants={onlineParticipants} currentUserId={currentUser.id} currentUserName={currentUser.name || 'Оқушы'} currentUserAvatar={currentUser.avatar} isHost={isCreator} onCloseGame={() => handleSwitchActivity('study')} onSpotlightUidChange={setPinned} onSwitchMode={handleSwitchActivity} onAddXp={addXpNotification} />
           ) : ['quiz', 'hotseat', 'whoknows', 'teacher', 'battle'].includes(activeMode) ? (
@@ -1109,13 +1111,12 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
                 setActiveTab('courses');
               }}
             />
+          ) : activeMode === 'feynman' ? (
+            <FeynmanRound {...activityProps} materials={materials || []} />
+          ) : activeMode === 'friend_q' ? (
+            <FriendQuestions {...activityProps} />
           ) : (
-            <StudyRoomActivities
-              room={room}
-              activeActivity={activeMode as any}
-              onActivityChange={(newAct) => handleSwitchActivity(newAct)}
-              onlineParticipants={onlineParticipants}
-            />
+            <SharedReading {...activityProps} materials={materials || []} />
           )}
         </div>
 

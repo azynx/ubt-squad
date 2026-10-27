@@ -14,9 +14,10 @@
  * Timed steps (time-outs, reveals) are written by one device only: the referee.
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { doc, updateDoc } from 'firebase/firestore';
+import { doc, runTransaction, updateDoc } from 'firebase/firestore';
 import confetti from 'canvas-confetti';
 import {
+  Swords, Zap,
   Check, X, Flame, Hand, HelpCircle, Mic, Play, RotateCw, Send, Shuffle, Skull, Sparkles,
   ThumbsDown, ThumbsUp, Timer, Trophy, Users, PenLine, Heart, Crown, Eye, ArrowRight, Flag
 } from 'lucide-react';
@@ -142,6 +143,8 @@ export function initialGameState(mode: string, players: SquadPlayer[], host: Squ
     players.forEach((p) => { lives[p.uid] = SURVIVAL_LIVES; });
     return { sv: { phase: 'ready', round: 0, lives, out: {}, startedAlive: players.length } };
   }
+  if (mode === 'whoknows') return { wk: { phase: 'ready', round: 0, locked: [] } };
+  if (mode === 'battle') return { bt: { phase: 'pick', hp: {}, round: 0, cheers: {}, match: 0 } };
   return {};
 }
 
@@ -824,6 +827,346 @@ export function SurvivalGame({ room, quiz, players, me, canControl, onAnswered, 
           </QuestionCard>
         )}
       </div>
+      <Scoreboard quiz={quiz} players={players} />
+      {canControl && <EndGame roomId={room.id} />}
+    </section>
+  );
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   4. КІМ БІРІНШІ? — buzzer race
+   ═════════════════════════════════════════════════════════════════ */
+
+export const BUZZ_READ_MS = 3000;
+export const BUZZ_OPEN_SECONDS = 15;
+export const BUZZ_ANSWER_SECONDS = 10;
+
+interface WhoKnowsState {
+  phase: 'ready' | 'read' | 'answer' | 'result';
+  round: number;
+  openAt?: number;
+  closeAt?: number;
+  buzzUid?: string | null;
+  buzzAt?: number;
+  deadline?: number;
+  locked: string[];
+  pick?: string | null;
+  result?: 'right' | 'wrong' | 'nobody' | null;
+}
+
+export function WhoKnowsGame({ room, quiz, players, me, canControl, onAnswered, onXp }: GameProps) {
+  const wk = (quiz.wk || { phase: 'ready', round: 0, locked: [] }) as WhoKnowsState;
+  const questions = quiz.questions || [];
+  const q = questions[wk.round];
+  const now = useNow(wk.phase === 'read' || wk.phase === 'answer', 100);
+  const open = wk.phase === 'read' && !!wk.openAt && now >= wk.openAt;
+  const locked = wk.locked || [];
+  const iLocked = locked.includes(me.uid);
+  const iBuzzed = wk.buzzUid === me.uid;
+  const buzzer = players.find((p) => p.uid === wk.buzzUid);
+
+  const startRound = (round: number) => {
+    safePlaySound('playCountdownTick');
+    const openAt = Date.now() + BUZZ_READ_MS;
+    write(room.id, { wk: { phase: 'read', round, openAt, closeAt: openAt + BUZZ_OPEN_SECONDS * 1000, buzzUid: null, locked: [], pick: null, result: null } });
+  };
+
+  // First press wins: a transaction so two simultaneous presses cannot both win.
+  const buzz = async () => {
+    if (!open || iLocked || wk.buzzUid) return;
+    safePlaySound('playBuzzerPress');
+    const ref = doc(db, 'studyRooms', room.id);
+    try {
+      await runTransaction(db, async (tx) => {
+        const snap = await tx.get(ref);
+        const cur = snap.data()?.activeQuiz?.wk as WhoKnowsState | undefined;
+        if (!cur || cur.phase !== 'read' || cur.buzzUid || (cur.locked || []).includes(me.uid)) return;
+        tx.update(ref, { 'activeQuiz.wk.phase': 'answer', 'activeQuiz.wk.buzzUid': me.uid, 'activeQuiz.wk.buzzAt': Date.now(), 'activeQuiz.wk.deadline': Date.now() + BUZZ_ANSWER_SECONDS * 1000 });
+      });
+    } catch (e) { console.warn('Buzz failed:', e); }
+  };
+
+  const wrongOrTimeout = (uid: string, pick: string | null) => {
+    const nextLocked = Array.from(new Set([...locked, uid]));
+    const everyoneTried = players.every((p) => nextLocked.includes(p.uid));
+    if (everyoneTried) write(room.id, { wk: { ...wk, phase: 'result', locked: nextLocked, pick, result: 'wrong' } });
+    else {
+      // The buzzer reopens for the rest straight away.
+      const openAt = Date.now() + 600;
+      write(room.id, { wk: { ...wk, phase: 'read', locked: nextLocked, buzzUid: null, pick: null, openAt, closeAt: openAt + BUZZ_OPEN_SECONDS * 1000 } });
+    }
+  };
+
+  const answer = (optionId: string) => {
+    if (!q || !iBuzzed || wk.phase !== 'answer') return;
+    const ok = sameId(optionId, correctId(q));
+    onAnswered?.(q, optionId);
+    if (ok) {
+      safePlaySound('playCorrectChime');
+      confetti({ particleCount: 50, spread: 70, origin: { y: 0.6 } });
+      write(room.id, { wk: { ...wk, phase: 'result', pick: optionId, result: 'right' }, [`scores.${me.uid}`]: (quiz.scores?.[me.uid] || 0) + 1 });
+      onXp?.(10, 'Бірінші бастың және дұрыс! ⚡');
+    } else {
+      safePlaySound('playWrongBuzzer');
+      wrongOrTimeout(me.uid, optionId);
+    }
+  };
+
+  // Referee (room controller): nobody buzzed in time, or the buzzer winner went silent.
+  useEffect(() => {
+    if (!canControl) return;
+    if (wk.phase === 'read' && wk.closeAt) {
+      const t = window.setTimeout(() => write(room.id, { wk: { ...wk, phase: 'result', result: 'nobody' } }), Math.max(0, wk.closeAt - Date.now()));
+      return () => window.clearTimeout(t);
+    }
+    if (wk.phase === 'answer' && wk.deadline && wk.buzzUid) {
+      const t = window.setTimeout(() => { safePlaySound('playWrongBuzzer'); wrongOrTimeout(wk.buzzUid!, null); }, Math.max(0, wk.deadline + 900 - Date.now()));
+      return () => window.clearTimeout(t);
+    }
+  }, [canControl, wk.phase, wk.closeAt, wk.deadline, wk.buzzUid]);
+
+  // Space bar is the buzzer.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.code !== 'Space' || e.repeat || (e.target as HTMLElement)?.closest('input, textarea, select')) return;
+      if (open && !iLocked && !wk.buzzUid) { e.preventDefault(); void buzz(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  const countdown = wk.openAt ? Math.max(0, Math.ceil((wk.openAt - now) / 1000)) : 0;
+  const reaction = wk.buzzAt && wk.openAt ? Math.max(0, (wk.buzzAt - wk.openAt) / 1000) : 0;
+  const last = wk.round + 1 >= questions.length;
+
+  return (
+    <section className="sg sg-whoknows" data-phase={wk.phase} aria-label="Кім бірінші?">
+      <GameHead icon={<Zap size={18} />} title="Кім бірінші?" tone="yellow" note="Сұрақты оқы, батырманы бірінші бас (немесе Space), 10 секундта жауап бер" />
+
+      {wk.phase === 'ready' || !q ? (
+        <div className="sg-card sg-ready">
+          <span className="sg-big-icon sg-big-icon--yellow"><Zap size={34} /></span>
+          <h3>Ең жылдам саусақ кімде?</h3>
+          <p>Сұрақ шығады, 3 секунд оқуға беріледі, сосын батырма жанады. Бірінші басқан жауап береді. Қате болса — батырма қалғандарға қайта ашылады.</p>
+          {canControl ? <button className="sg-btn sg-btn--wide" onClick={() => startRound(0)} disabled={!questions.length}><Play size={18} /> Бастау</button> : <p className="sg-hint">Бөлме иесі бастайды…</p>}
+        </div>
+      ) : (
+        <>
+          <QuestionCard q={q} kicker={<><span><Flag size={14} /> Сұрақ {wk.round + 1}/{questions.length}</span>{wk.phase === 'answer' && <Fuse deadline={wk.deadline} seconds={BUZZ_ANSWER_SECONDS} now={now} />}</>}>
+            <Options q={q} picked={wk.pick || undefined} revealed={wk.phase === 'result'} disabled={!iBuzzed || wk.phase !== 'answer'} onPick={answer} />
+          </QuestionCard>
+
+          <div className="sg-buzz-zone">
+            {wk.phase === 'read' && (
+              <button
+                className="sg-buzzer"
+                data-state={!open ? 'wait' : iLocked ? 'locked' : 'live'}
+                onClick={buzz}
+                disabled={!open || iLocked}
+                aria-label={!open ? `${countdown} секундтан кейін ашылады` : iLocked ? 'Сіз бұл сұраққа жауап бердіңіз' : 'Мен білемін!'}
+              >
+                <span className="sg-buzzer-cap">{!open ? countdown : iLocked ? <X size={40} /> : 'МЕН БІЛЕМІН!'}</span>
+              </button>
+            )}
+            {wk.phase === 'answer' && (
+              <div className="sg-buzz-winner">
+                <Avatar player={buzzer} tone={toneOf(players, wk.buzzUid || undefined)} size="lg" ring />
+                <p><b>{buzzer?.name || 'Ойыншы'}</b> бірінші басты! <small>{reaction.toFixed(2)} с</small></p>
+                {iBuzzed ? <span className="sg-kicker">Жауабыңды таңда!</span> : <span className="sg-hint">Ол жауап беріп жатыр…</span>}
+              </div>
+            )}
+            {wk.phase === 'result' && (
+              <div className="sg-buzz-winner">
+                {wk.result === 'right' ? <Stamp ok>{buzzer?.name} — дұрыс!</Stamp> : wk.result === 'nobody' ? <Stamp ok={false}>Ешкім баспады</Stamp> : <Stamp ok={false}>Ешкім таппады</Stamp>}
+                {q.explanation && <p className="sg-explain"><Sparkles size={14} /> {q.explanation}</p>}
+                {canControl && (last
+                  ? <button className="sg-btn sg-btn--wide" onClick={() => write(room.id, { status: 'finished' })}><Trophy size={18} /> Нәтижелер</button>
+                  : <button className="sg-btn sg-btn--wide" onClick={() => startRound(wk.round + 1)}><ArrowRight size={18} /> Келесі сұрақ</button>)}
+              </div>
+            )}
+            {locked.length > 0 && wk.phase !== 'result' && <p className="sg-hint"><X size={14} /> Қателескендер: {locked.map((uid) => nameOf(players, uid)).join(', ')}</p>}
+          </div>
+        </>
+      )}
+      <Scoreboard quiz={quiz} players={players} highlight={wk.buzzUid || undefined} />
+      {canControl && <EndGame roomId={room.id} />}
+    </section>
+  );
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   5. BATTLE — 1 v 1 duel with health bars
+   ═════════════════════════════════════════════════════════════════ */
+
+export const BATTLE_HP = 100;
+export const BATTLE_SECONDS = 12;
+const HIT = 25;
+const FIRST_BONUS = 10;
+
+interface BattleState {
+  phase: 'pick' | 'question' | 'reveal' | 'ko';
+  a?: string;
+  b?: string;
+  hp: Record<string, number>;
+  round: number;
+  qIndex?: number;
+  deadline?: number;
+  cheers: Record<string, 'a' | 'b'>;
+  hits?: Record<string, number>;
+  winner?: string | null;
+  match?: number;
+}
+
+export function BattleGame({ room, quiz, players, me, canControl, onAnswered, onXp }: GameProps) {
+  const bt = (quiz.bt || { phase: 'pick', hp: {}, round: 0, cheers: {} }) as BattleState;
+  const questions = quiz.questions || [];
+  const q = typeof bt.qIndex === 'number' ? questions[bt.qIndex % Math.max(questions.length, 1)] : undefined;
+  const A = players.find((p) => p.uid === bt.a);
+  const B = players.find((p) => p.uid === bt.b);
+  const iFight = me.uid === bt.a || me.uid === bt.b;
+  const now = useNow(bt.phase === 'question', 200);
+  const [pickA, setPickA] = useState<string>('');
+  const [pickB, setPickB] = useState<string>('');
+  // Answers are keyed per match and round, so a rematch never sees the last fight's answers.
+  const key = `b${bt.match || 0}_${bt.round}`;
+  const ans = (uid?: string) => (uid ? (quiz.answers?.[uid] as any)?.[key] : undefined) as { optionId: string; isCorrect: boolean; timestamp: number } | undefined;
+  const myAnswer = ans(me.uid)?.optionId;
+  const cheersA = Object.values(bt.cheers || {}).filter((v) => v === 'a').length;
+  const cheersB = Object.values(bt.cheers || {}).filter((v) => v === 'b').length;
+
+  const fight = (a: string, b: string) => {
+    if (!a || !b || a === b) return;
+    safePlaySound('playBuzzerPress');
+    write(room.id, { bt: { phase: 'question', a, b, hp: { [a]: BATTLE_HP, [b]: BATTLE_HP }, round: 1, qIndex: bt.qIndex !== undefined ? (bt.qIndex as number) + 1 : 0, deadline: Date.now() + BATTLE_SECONDS * 1000, cheers: {}, hits: {}, winner: null, match: (bt.match || 0) + 1 } });
+  };
+  const nextRound = () => {
+    safePlaySound('playBuzzerPress');
+    write(room.id, { bt: { ...bt, phase: 'question', round: bt.round + 1, qIndex: (bt.qIndex || 0) + 1, deadline: Date.now() + BATTLE_SECONDS * 1000, hits: {} } });
+  };
+  const answer = (optionId: string) => {
+    if (!q || !iFight || bt.phase !== 'question' || myAnswer) return;
+    const ok = sameId(optionId, correctId(q));
+    safePlaySound('playPop');
+    onAnswered?.(q, optionId);
+    write(room.id, { [`answers.${me.uid}.${key}`]: { optionId, isCorrect: ok, timestamp: Date.now() } });
+  };
+  const cheer = (side: 'a' | 'b') => { safePlaySound('playBip'); write(room.id, { [`bt.cheers.${me.uid}`]: side }); };
+
+  // Referee: both answered or time is up → damage.
+  const resolve = () => {
+    if (!bt.a || !bt.b) return;
+    const ra = ans(bt.a), rb = ans(bt.b);
+    const hits: Record<string, number> = { [bt.a]: 0, [bt.b]: 0 };
+    const firstRight = [ra?.isCorrect ? { uid: bt.a, t: ra.timestamp } : null, rb?.isCorrect ? { uid: bt.b, t: rb.timestamp } : null].filter(Boolean).sort((x, y) => x!.t - y!.t)[0];
+    if (ra?.isCorrect) hits[bt.b] += HIT + (firstRight?.uid === bt.a ? FIRST_BONUS : 0);
+    if (rb?.isCorrect) hits[bt.a] += HIT + (firstRight?.uid === bt.b ? FIRST_BONUS : 0);
+    const hp = { [bt.a]: Math.max(0, (bt.hp[bt.a] ?? BATTLE_HP) - hits[bt.a]), [bt.b]: Math.max(0, (bt.hp[bt.b] ?? BATTLE_HP) - hits[bt.b]) };
+    const ko = hp[bt.a] === 0 || hp[bt.b] === 0;
+    const winner = ko ? (hp[bt.a] === hp[bt.b] ? null : hp[bt.a] > hp[bt.b] ? bt.a : bt.b) : null;
+    write(room.id, {
+      bt: { ...bt, phase: ko ? 'ko' : 'reveal', hp, hits, winner },
+      ...(winner ? { [`scores.${winner}`]: (quiz.scores?.[winner] || 0) + 3 } : {}),
+    });
+  };
+  const bothIn = !!ans(bt.a) && !!ans(bt.b);
+  useEffect(() => {
+    if (!canControl || bt.phase !== 'question' || !bt.deadline) return;
+    const t = window.setTimeout(resolve, bothIn ? 600 : Math.max(0, bt.deadline + 900 - Date.now()));
+    return () => window.clearTimeout(t);
+  }, [canControl, bt.phase, bt.deadline, bothIn]);
+
+  // Sound and confetti for hits and the knockout.
+  const seen = useRef('');
+  useEffect(() => {
+    const tag = `${bt.phase}-${bt.round}`;
+    if (seen.current === tag) return;
+    seen.current = tag;
+    if (bt.phase === 'reveal' && bt.hits && Object.values(bt.hits).some((h) => h > 0)) safePlaySound('playWrongBuzzer');
+    if (bt.phase === 'ko') {
+      safePlaySound('playLevelUpFanfare');
+      confetti({ particleCount: 160, spread: 110, origin: { y: 0.5 } });
+      if (bt.winner === me.uid) onXp?.(30, 'K.O.! Дуэльде жеңдің! ⚔️');
+    }
+  }, [bt.phase, bt.round]);
+
+  const left = bt.deadline ? Math.max(0, Math.ceil((bt.deadline - now) / 1000)) : BATTLE_SECONDS;
+
+  const Fighter = ({ p, side }: { p?: SquadPlayer; side: 'a' | 'b' }) => {
+    const hp = p ? bt.hp?.[p.uid] ?? BATTLE_HP : BATTLE_HP;
+    const hit = p ? bt.hits?.[p.uid] || 0 : 0;
+    const answered = p && bt.phase === 'question' && !!ans(p.uid);
+    return (
+      <div className="sg-fighter-card" data-side={side} data-hit={bt.phase !== 'question' && hit > 0 ? true : undefined} data-ko={bt.phase === 'ko' && hp === 0 ? true : undefined}>
+        <div className="sg-hp" aria-label={`${p?.name}: ${hp} денсаулық`}>
+          <i style={{ transform: `scaleX(${hp / BATTLE_HP})` }} data-low={hp <= 30} />
+          <b>{hp}</b>
+        </div>
+        <Avatar player={p} tone={side === 'a' ? 'yellow' : 'pink'} size="lg" />
+        <strong>{p?.name || '—'}{p?.uid === me.uid && ' · Сіз'}</strong>
+        {answered && <span className="sg-seat-badge"><Check size={12} /> жауап берді</span>}
+        {bt.phase !== 'question' && hit > 0 && <span className="sg-dmg">−{hit}</span>}
+        {!iFight && bt.phase !== 'pick' && bt.phase !== 'ko' && (
+          <button className="sg-cheer" data-on={bt.cheers?.[me.uid] === side} onClick={() => cheer(side)}>📣 {side === 'a' ? cheersA : cheersB}</button>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <section className="sg sg-battle" data-phase={bt.phase} aria-label="Battle">
+      <GameHead icon={<Swords size={18} />} title="Battle 1v1" tone="blue" note={`Дұрыс жауап қарсыласқа −${HIT}, бірінші дұрыс жауап тағы −${FIRST_BONUS}. ${BATTLE_SECONDS} секунд.`} />
+
+      {bt.phase === 'pick' ? (
+        <div className="sg-card sg-ready">
+          <span className="sg-big-icon sg-big-icon--blue"><Swords size={34} /></span>
+          <h3>Кім кіммен шайқасады?</h3>
+          {players.length < 2 ? <p>Дуэль үшін бөлмеде кемінде екі адам керек.</p> : canControl ? (
+            <>
+              <div className="sg-duel-pick">
+                <label className="sg-select"><span>1-ойыншы</span><select value={pickA} onChange={(e) => setPickA(e.target.value)}><option value="">Таңдаңыз</option>{players.map((p) => <option key={p.uid} value={p.uid}>{p.name}</option>)}</select></label>
+                <b>VS</b>
+                <label className="sg-select"><span>2-ойыншы</span><select value={pickB} onChange={(e) => setPickB(e.target.value)}><option value="">Таңдаңыз</option>{players.filter((p) => p.uid !== pickA).map((p) => <option key={p.uid} value={p.uid}>{p.name}</option>)}</select></label>
+              </div>
+              <div className="sg-feynman-actions">
+                <button className="sg-btn" onClick={() => fight(pickA, pickB)} disabled={!pickA || !pickB || pickA === pickB}><Swords size={16} /> Шайқас!</button>
+                <button className="sg-tool" onClick={() => { const s = [...players].sort(() => Math.random() - 0.5); fight(s[0].uid, s[1].uid); }}><Shuffle size={16} /> Кездейсоқ жұп</button>
+              </div>
+            </>
+          ) : <p className="sg-hint">Бөлме иесі дуэлянттарды таңдайды…</p>}
+        </div>
+      ) : (
+        <>
+          <div className="sg-arena-duel">
+            <Fighter p={A} side="a" />
+            <div className="sg-vs">
+              {bt.phase === 'ko' ? <span className="sg-ko">K.O.</span> : <span>VS</span>}
+              {bt.phase === 'question' && <b className="sg-vs-time" data-hot={left <= 4}>{left}</b>}
+              <small>Раунд {bt.round}</small>
+            </div>
+            <Fighter p={B} side="b" />
+          </div>
+
+          {bt.phase === 'ko' ? (
+            <div className="sg-card sg-ready">
+              <Crown size={34} className="sg-crown" />
+              <h3>{bt.winner ? `${nameOf(players, bt.winner)} жеңді!` : 'Тең түсті!'}</h3>
+              {canControl && (
+                <div className="sg-feynman-actions">
+                  <button className="sg-btn" onClick={() => bt.a && bt.b && fight(bt.a, bt.b)}><RotateCw size={16} /> Реванш</button>
+                  <button className="sg-tool" onClick={() => write(room.id, { bt: { ...bt, phase: 'pick', winner: null } })}><Users size={16} /> Жаңа жұп</button>
+                  <button className="sg-tool" onClick={() => write(room.id, { status: 'finished' })}><Trophy size={16} /> Нәтижелер</button>
+                </div>
+              )}
+            </div>
+          ) : q && (
+            <QuestionCard q={q} kicker={<span><Swords size={14} /> {iFight ? 'Жылдам әрі дұрыс жауап бер!' : 'Сен көрерменсің — өз жақтасыңды қолда 📣'}</span>}>
+              <Options q={q} picked={myAnswer} revealed={bt.phase === 'reveal'} disabled={!iFight || !!myAnswer || bt.phase !== 'question'} onPick={answer} />
+              {bt.phase === 'reveal' && q.explanation && <p className="sg-explain"><Sparkles size={14} /> {q.explanation}</p>}
+              {bt.phase === 'reveal' && canControl && <button className="sg-btn sg-btn--wide" onClick={nextRound}><ArrowRight size={18} /> Келесі раунд</button>}
+            </QuestionCard>
+          )}
+        </>
+      )}
       <Scoreboard quiz={quiz} players={players} />
       {canControl && <EndGame roomId={room.id} />}
     </section>

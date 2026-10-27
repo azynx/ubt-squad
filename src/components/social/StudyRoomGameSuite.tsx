@@ -41,7 +41,7 @@ import { safePlaySound } from '../../utils/mediaUtils';
 import { getAvailableParagraphs, getCourseQuestions, ParagraphOption } from '../../utils/courseQuestionExtractor';
 import { AliCuratorReaction, getRandomAliMessage, AliReactionType } from './AliCuratorReaction';
 import { checkAliCourseAccess } from '../../utils/courseAccess';
-import { HotSeatGame, TeacherGame, SurvivalGame, SquadPodium, initialGameState, SquadPlayer } from './squadGames/SquadGames';
+import { HotSeatGame, TeacherGame, SurvivalGame, WhoKnowsGame, BattleGame, SquadPodium, initialGameState, SquadPlayer } from './squadGames/SquadGames';
 import { correctId, sameId } from '../../design/quiz/QuizKit';
 
 interface StudyRoomGameSuiteProps {
@@ -844,8 +844,10 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
             <span className="text-4xl">🏆</span>
             <h3 className="text-lg font-black text-white mt-1">Ойын нәтижелері</h3>
             <p className="text-xs text-slate-400">
-              {activeQuiz.gameMode === 'hotseat' ? (
-                <>Орындықтағы дұрыс жауаптарыңыз: <strong className="text-amber-400">{myScore}</strong></>
+              {activeQuiz.gameMode === 'battle' ? (
+                <>Дуэльдегі жеңістеріңіз: <strong className="text-amber-400">{Math.round(myScore / 3)}</strong></>
+              ) : ['hotseat', 'whoknows'].includes(activeQuiz.gameMode) ? (
+                <>Сіздің дұрыс жауаптарыңыз: <strong className="text-amber-400">{myScore}</strong></>
               ) : (
                 <>Сіздің нәтижеңіз: <strong className="text-amber-400">{myScore}/{totalQuestions}</strong> ({accuracy}%)</>
               )}
@@ -854,7 +856,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
 
           <SquadPodium quiz={activeQuiz} players={squadPlayers} me={{ uid: currentUser.id, name: currentUser.name || 'Оқушы', avatar: currentUser.avatar }} />
 
-          <div className="space-y-2" hidden={['hotseat', 'teacher', 'quiz'].includes(activeQuiz.gameMode)}>
+          <div className="space-y-2" hidden={['hotseat', 'teacher', 'quiz', 'whoknows', 'battle'].includes(activeQuiz.gameMode)}>
             {sortedScores.map((player, idx) => (
               <div
                 key={player.uid}
@@ -968,7 +970,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
   }
 
   // SQUAD LIVE games have their own stages.
-  if (activeQuiz.gameMode === 'hotseat' || activeQuiz.gameMode === 'teacher' || activeQuiz.gameMode === 'quiz') {
+  if (['hotseat', 'teacher', 'quiz', 'whoknows', 'battle'].includes(activeQuiz.gameMode)) {
     const props = {
       room,
       quiz: activeQuiz,
@@ -978,7 +980,8 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
       onAnswered: recordAnswer,
       onXp: addXpNotification
     };
-    return activeQuiz.gameMode === 'hotseat' ? <HotSeatGame {...props} /> : activeQuiz.gameMode === 'teacher' ? <TeacherGame {...props} /> : <SurvivalGame {...props} />;
+    const Stage = { hotseat: HotSeatGame, teacher: TeacherGame, quiz: SurvivalGame, whoknows: WhoKnowsGame, battle: BattleGame }[activeQuiz.gameMode as 'hotseat'] || SurvivalGame;
+    return <Stage {...props} />;
   }
 
   // Hot Seat active check
