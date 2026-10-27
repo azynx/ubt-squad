@@ -184,3 +184,44 @@ or a fresh "Import from GitHub"); then run `npm run check:imports`.
   loads, tokens/Tailwind/Manrope loaded, React mounted, 0 px overflow (one run
   saw a third-party `telegram.org` request aborted; it loaded in every other run).
 - Runtime, production build: landing and learn route at both sizes — 0 issues.
+
+## 11. ҰБТ АРЕНА — tests and quizzes (branch `feat/quiz-arena`)
+
+One quiz layer for every "answer these questions" surface, in the ДӘПТЕР
+language: a quiz-show stage on the night page.
+
+- **Kit** — `src/design/quiz/quiz.css` + `QuizKit.tsx`: cream question plate
+  with a "?" tab, answer plates with coloured letter keys (A yellow, B pink,
+  C green, D blue, E orange), answer-sheet bubble track, result ring, review
+  rows, keyboard play (1–6 / A–F by physical key, Enter, ←/→), scroll lock and
+  a body portal (page wrappers create stacking contexts under the tab bar).
+- **Practice player** — `src/components/quiz/QuizArena.tsx`, behind the
+  unchanged `QuizModal` API: arcade intro ("Дайынсың ба?"), combo streak,
+  lifelines (50/50 — 1, or 2 from 8 questions; "Кейін" moves a question to the
+  end once), feedback stamp + "Неге?" explanation, discussion / send to a
+  friend after answering, results board (accuracy ring, best combo, XP, time,
+  per-question review) and "retry the wrong ones".
+- **Also restyled** — adaptive review, mock ҰБТ player (sticky HUD with a
+  countdown ring, subject tabs, ҰБТ answer sheet with bubbles and flags,
+  bottom-sheet on phones) and results, lesson-engine single/multiple choice,
+  Ali and Alinur course quizzes, micro-lessons, friend battle, story choices,
+  Hot Seat and "Who knows". Study-room games and FLOW keep their own design.
+
+**Defects fixed on the way**
+
+| Finding | Fix |
+|---|---|
+| Practice quiz never showed results: the last "Next" closed the modal | results board is the end of every run; `onFinish` fires once |
+| `answerQuestion` compared only `correctAnswerId`; bank questions carry `correctAnswer`, so right answers were scored wrong and sent to the mistake bank | compares `correctAnswerId ?? correctAnswer`, case-insensitive |
+| Unknown `difficulty` crashed the quiz header | label map with fallback |
+| Mock ҰБТ could not start: `assembleExamVariant` stub took different arguments than its callers | assembles sections from the bank (profile pair applied), names the variant by its real size, notes shortfalls |
+| Mock ҰБТ could not finish: `finishExamAttempt` was called with the wrong arguments; the timeout path also submitted the initial, empty answers | correct call; countdown reads answers through refs; per-subject scores and weak topics computed from the answers; attempt saved to local history |
+| Mock ҰБТ time limit was 4 h for any size | same pace as the real exam (240 min / 120 questions), scaled |
+| Adaptive review showed invented counts and a "+50 XP" toast that awarded nothing | real counts per group, toast removed |
+| "Түсінбедім" showed an alert claiming the squad would see it | opens the discussion with the comment pre-filled |
+
+Validation: TypeScript 894 errors (main 941), none new by file+message;
+`vite build` passes; tests 8/8; `check:imports` OK. Browser (dev server):
+adaptive review end-to-end at 800 and 375 px (keyboard pick + Enter, 50/50,
+"Кейін", results, retry-wrong), mock ҰБТ start → answer → mark → finish →
+results at 375 and 1280 px, 0 px horizontal overflow.

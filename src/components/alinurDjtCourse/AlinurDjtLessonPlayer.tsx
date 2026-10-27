@@ -18,6 +18,7 @@ import {
   Award
 } from 'lucide-react';
 import { DjtLessonNode, DjtQuestion, DjtFlashcard } from '../../data/alinurDjtCourse/types';
+import { LETTERS, QzOption } from '../../design/quiz/QuizKit';
 
 interface AlinurDjtLessonPlayerProps {
   lesson: DjtLessonNode;
@@ -269,41 +270,28 @@ export const AlinurDjtLessonPlayer: React.FC<AlinurDjtLessonPlayerProps> = ({
             </div>
 
             {/* Options list */}
-            <div className="space-y-3">
+            <div className="qz qz-options" role="radiogroup">
               {currentQ.options.map((optText, optIdx) => {
                 const isSelected = selectedOption === optIdx;
-                let btnStyle = 'border-slate-800 bg-slate-900 hover:border-slate-700 text-slate-200';
-
-                if (isSelected) {
-                  btnStyle = 'border-amber-500 bg-amber-500/10 text-white font-semibold ring-1 ring-amber-500';
-                }
-
-                if (isAnswerChecked) {
-                  if (optIdx === currentQ.correct) {
-                    btnStyle = 'border-emerald-500 bg-emerald-500/20 text-emerald-200 font-bold ring-2 ring-emerald-500';
-                  } else if (isSelected && optIdx !== currentQ.correct) {
-                    btnStyle = 'border-rose-500 bg-rose-500/20 text-rose-200 ring-2 ring-rose-500';
-                  } else {
-                    btnStyle = 'opacity-40 border-slate-800 bg-slate-900 text-slate-400';
-                  }
-                }
-
+                const state = isAnswerChecked
+                  ? optIdx === currentQ.correct
+                    ? 'right'
+                    : isSelected
+                      ? 'wrong'
+                      : 'dim'
+                  : isSelected
+                    ? 'selected'
+                    : 'idle';
                 return (
-                  <button
+                  <QzOption
                     key={optIdx}
+                    letter={LETTERS[optIdx] ?? String(optIdx + 1)}
+                    text={optText}
+                    state={state}
+                    fresh={isAnswerChecked}
                     disabled={isAnswerChecked}
-                    onClick={() => setSelectedOption(optIdx)}
-                    className={`w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ${btnStyle}`}
-                  >
-                    <span className="text-sm sm:text-base leading-relaxed">{optText}</span>
-                    <div className="w-6 h-6 rounded-full border border-slate-700 flex items-center justify-center shrink-0">
-                      {isAnswerChecked && optIdx === currentQ.correct ? (
-                        <Check className="w-4 h-4 text-emerald-400" />
-                      ) : (
-                        <span className="text-xs text-slate-500">{String.fromCharCode(65 + optIdx)}</span>
-                      )}
-                    </div>
-                  </button>
+                    onSelect={() => setSelectedOption(optIdx)}
+                  />
                 );
               })}
             </div>

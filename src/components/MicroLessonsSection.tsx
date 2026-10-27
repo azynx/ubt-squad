@@ -13,6 +13,7 @@ import {
 import { microLessons } from '../data/microLessons';
 import { MicroLesson, SubjectId } from '../types';
 import { useApp } from '../context/AppContext';
+import { LETTERS, QzOption } from '../design/quiz/QuizKit';
 
 export const MicroLessonsSection: React.FC = () => {
   const { setActiveTab, addXpNotification, triggerCelebration } = useApp();
@@ -224,35 +225,21 @@ export const MicroLessonsSection: React.FC = () => {
                 {selectedLesson.quickQuestion.question}
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {selectedLesson.quickQuestion.options.map((opt) => {
+              <div className="qz qz-options" role="radiogroup">
+                {selectedLesson.quickQuestion.options.map((opt: { id: string; text: string }, i: number) => {
                   const isSelected = quizAnswer === opt.id;
                   const isCorrect = opt.id === selectedLesson.quickQuestion.correctAnswerId;
-
-                  let btnStyle = 'bg-slate-800 border-slate-700 text-slate-200 hover:border-slate-600';
-                  if (isAnswered) {
-                    if (isCorrect) {
-                      btnStyle = 'bg-emerald-500/20 border-emerald-500 text-emerald-300 font-bold';
-                    } else if (isSelected) {
-                      btnStyle = 'bg-rose-500/20 border-rose-500 text-rose-300';
-                    } else {
-                      btnStyle = 'bg-slate-800/40 border-slate-800 text-slate-500 opacity-60';
-                    }
-                  }
-
+                  const state = isAnswered ? (isCorrect ? 'right' : isSelected ? 'wrong' : 'dim') : 'idle';
                   return (
-                    <button
+                    <QzOption
                       key={opt.id}
+                      letter={LETTERS[i] ?? opt.id}
+                      text={opt.text}
+                      state={state}
+                      fresh={isAnswered}
                       disabled={isAnswered}
-                      onClick={() => handleAnswerCheck(opt.id)}
-                      className={`p-3 rounded-xl border text-left text-xs transition-all flex items-center justify-between gap-2 ${btnStyle}`}
-                    >
-                      <span>
-                        <strong className="mr-2">{opt.id})</strong> {opt.text}
-                      </span>
-                      {isAnswered && isCorrect && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
-                      {isAnswered && isSelected && !isCorrect && <XCircle className="w-4 h-4 text-rose-400 shrink-0" />}
-                    </button>
+                      onSelect={() => handleAnswerCheck(opt.id)}
+                    />
                   );
                 })}
               </div>

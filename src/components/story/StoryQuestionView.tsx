@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { StoryQuestion } from '../../types/story';
 import { CheckCircle2, AlertTriangle, HelpCircle, ArrowRight, Sparkles, ShieldCheck, RefreshCw } from 'lucide-react';
 import { playSuccessChime, playAlertWarning, playChoiceClick } from '../../utils/storyAudio';
+import { LETTERS, QzOption } from '../../design/quiz/QuizKit';
 
 interface StoryQuestionViewProps {
   question: StoryQuestion;
@@ -90,47 +91,31 @@ export const StoryQuestionView: React.FC<StoryQuestionViewProps> = ({
       </div>
 
       {/* Options List */}
-      <div className="space-y-2.5 pt-1">
-        {question.options.map((option) => {
+      <div className="qz qz-options" role="radiogroup">
+        {question.options.map((option: { id: string; text: string; isCorrect?: boolean }, i: number) => {
           const isSelected = selectedOptionId === option.id;
-          let optionStyles = 'bg-slate-800/80 hover:bg-slate-800 border-slate-700/80 text-slate-200';
-
-          if (hasSubmitted) {
-            if (option.isCorrect) {
-              optionStyles = 'bg-emerald-500/20 border-emerald-500 text-emerald-200 shadow-md shadow-emerald-500/10';
-            } else if (isSelected && !option.isCorrect) {
-              optionStyles = 'bg-rose-500/20 border-rose-500 text-rose-200';
-            } else {
-              optionStyles = 'bg-slate-850/40 border-slate-800 text-slate-500 opacity-60';
-            }
-          } else if (isSelected) {
-            optionStyles = 'bg-amber-500/20 border-amber-500 text-amber-200 ring-1 ring-amber-500/50 shadow-md';
-          }
-
+          const state = hasSubmitted
+            ? option.isCorrect
+              ? 'right'
+              : isSelected
+                ? 'wrong'
+                : 'dim'
+            : isSelected
+              ? 'selected'
+              : 'idle';
           return (
-            <button
+            <QzOption
               key={option.id}
+              letter={LETTERS[i] ?? option.id}
+              text={option.text}
+              state={state}
+              fresh={hasSubmitted}
               disabled={hasSubmitted}
-              onClick={() => {
+              onSelect={() => {
                 playChoiceClick();
                 setSelectedOptionId(option.id);
               }}
-              className={`w-full p-4 rounded-2xl border text-left text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition-all cursor-pointer touch-manipulation active:scale-[0.99] ${optionStyles}`}
-            >
-              <div className="flex items-center gap-3">
-                <span className="w-7 h-7 rounded-xl bg-slate-900/80 border border-slate-700 flex items-center justify-center font-bold text-xs shrink-0">
-                  {option.id}
-                </span>
-                <span className="leading-snug">{option.text}</span>
-              </div>
-
-              {hasSubmitted && option.isCorrect && (
-                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-              )}
-              {hasSubmitted && isSelected && !option.isCorrect && (
-                <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0" />
-              )}
-            </button>
+            />
           );
         })}
       </div>
