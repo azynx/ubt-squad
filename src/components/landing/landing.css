@@ -1499,13 +1499,22 @@
 /* ---------------- Auth dialog ---------------- */
 
 .lp-auth-dialog {
+  /* Tailwind preflight zeroes margins, which removes native <dialog> centring */
+  margin: auto;
   width: min(480px, calc(100vw - 24px));
   max-height: calc(100dvh - 24px);
-  padding: 0;
+  padding: 12px 12px 18px 0;
   border: 0;
   background: transparent;
   color: var(--b-text);
-  overflow: visible;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.lp-auth-dialog [class*="rounded-3xl"][class*="bg-slate-9"] {
+  margin: 0;
+  border: var(--b-stroke) solid var(--b-paper);
+  box-shadow: 10px 10px 0 0 var(--b-yellow);
 }
 
 .lp-auth-dialog::backdrop { background: rgb(10 10 10 / 0.82); }
