@@ -33,3 +33,4 @@ export function canPractice(q: CanonicalQuestion): boolean {
     Array.isArray(q.options) && q.options.length >= 2 && q.options.every(o=>typeof o.id === 'string' && typeof o.text === 'string') &&
     typeof q.correctAnswer === 'string' && q.options.some(o=>o.id === q.correctAnswer);
 }
+// Source of truth: GitHub azynx/ubt-squad main. If this file is missing or differs in another workspace, restore it from GitHub instead of recreating it.

@@ -108,3 +108,4 @@ export async function checkUsernameAvailableInDb(_name: string, _userId?: string
 export async function validateAndCompressAvatar(file: File): Promise<string> {
   return URL.createObjectURL(file);
 }
+// Source of truth: GitHub azynx/ubt-squad main. If this file is missing or differs in another workspace, restore it from GitHub instead of recreating it.

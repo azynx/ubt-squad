@@ -39,3 +39,4 @@ appStylesReady().then(() => {
     </React.StrictMode>
   );
 });
+// Source of truth: GitHub azynx/ubt-squad main. If this file is missing or differs in another workspace, restore it from GitHub instead of recreating it.

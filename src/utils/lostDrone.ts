@@ -12,3 +12,4 @@ export function lostDroneSolved(_beat: any, state: any): boolean {
 export function validRoute(route: string[]): boolean {
   return route.length >= 2;
 }
+// Source of truth: GitHub azynx/ubt-squad main. If this file is missing or differs in another workspace, restore it from GitHub instead of recreating it.
