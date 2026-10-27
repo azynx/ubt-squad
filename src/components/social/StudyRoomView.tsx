@@ -31,7 +31,8 @@ import {
   Radio,
   Settings,
   ShieldCheck,
-  ChevronUp
+  ChevronUp,
+  Smile
 } from 'lucide-react';
 import {
   doc,
@@ -52,7 +53,7 @@ import { useApp } from '../../context/AppContext';
 import { StudyRoom, StudyRoomMessage, StudySessionSummary, StudyRoomPresence } from '../../types';
 import { WebRTCCallSession, RemoteParticipantStream, getCachedIceMode } from '../../utils/webrtcSignaling';
 import { safePlaySound, unlockSound } from '../../utils/soundFx';
-import { RoomPrejoin, RoomParticipant, SoundSettingsControl, RoomJoinOptions } from './StudyRoomChrome';
+import { RoomPrejoin, RoomParticipant, RoomInviteSeat, ReactionLayer, FloatingReaction, SoundSettingsControl, RoomJoinOptions, SR_TONES } from './StudyRoomChrome';
 import { StudyRoomGameSuite } from './StudyRoomGameSuite';
 import './studyRoom.css';
 
@@ -145,13 +146,30 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
   // Real-time Chat & Reactions inside Room
   const [messages, setMessages] = useState<StudyRoomMessage[]>([]);
   const [inputText, setInputText] = useState<string>('');
-  const [floatingReaction, setFloatingReaction] = useState<string | null>(null);
+  const [floaters, setFloaters] = useState<FloatingReaction[]>([]);
+  const [reactionsOpen, setReactionsOpen] = useState(false);
+  const [callStartedAt, setCallStartedAt] = useState<number | null>(null);
+  const [now, setNow] = useState(() => Date.now());
   const [isHandRaised, setIsHandRaised] = useState<boolean>(false);
   const [showCloseModal, setShowCloseModal] = useState<boolean>(false);
   const chatBottomRef = useRef<HTMLDivElement | null>(null);
 
   // Session Summary state on room end
   const [sessionSummary, setSessionSummary] = useState<StudySessionSummary | null>(null);
+
+  function floatReaction(emoji: string, from?: string) {
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    setFloaters((list) => [...list.slice(-11), { id, emoji, from, x: 8 + Math.random() * 74 }]);
+    setTimeout(() => setFloaters((list) => list.filter((r) => r.id !== id)), 2600);
+  }
+
+  // Call length shown in the header, counted from this device's join.
+  useEffect(() => {
+    if (!isCallJoined) { setCallStartedAt(null); return; }
+    setCallStartedAt((t) => t ?? Date.now());
+    const tick = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(tick);
+  }, [isCallJoined]);
 
   useEffect(() => {
     if (!sidebar) return;
@@ -415,12 +433,22 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     const messagesCol = collection(db, 'studyRooms', roomId, 'messages');
     const q = query(messagesCol, orderBy('timestamp', 'asc'), limit(50));
 
+    let firstSnapshot = true;
     const unsubscribe = onSnapshot(q, (snapshot) => {
       const list: StudyRoomMessage[] = [];
       snapshot.forEach((d) => {
         list.push({ id: d.id, ...(d.data() as Omit<StudyRoomMessage, 'id'>) });
       });
       setMessages(list);
+
+      // Other people's reactions float over the stage (own ones float on click).
+      if (!firstSnapshot) {
+        snapshot.docChanges().forEach((change) => {
+          const m = change.doc.data() as StudyRoomMessage;
+          if (change.type === 'added' && m.type === 'reaction' && m.senderId !== currentUser.id) floatReaction(m.text, m.senderName);
+        });
+      }
+      firstSnapshot = false;
 
       // Increment unread count if sidebar is closed
       if (!isSidebarOpen) {
@@ -575,9 +603,9 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
   };
 
   const handleTriggerReaction = (emoji: string) => {
-    setFloatingReaction(emoji);
+    floatReaction(emoji);
+    setReactionsOpen(false);
     safePlaySound('playBip');
-    setTimeout(() => setFloatingReaction(null), 2500);
 
     addDoc(collection(db, 'studyRooms', roomId, 'messages'), {
       senderId: currentUser.id,
@@ -749,6 +777,31 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
     });
   };
 
+  // Call hotkeys: M mic, V camera, H hand, C chat. Only on the call stage (games use letter
+  // keys for answers), never while typing or with modifiers.
+  const hotkeys = useRef<(key: string) => boolean>(() => false);
+  hotkeys.current = (key) => {
+    if (key === 'escape') { if (!showCloseModal && !reactionsOpen) return false; setShowCloseModal(false); setReactionsOpen(false); return true; }
+    if (!isCallJoined || stage !== 'call' || showCloseModal) return false;
+    if (key === 'm') void handleToggleMic();
+    else if (key === 'v') void handleToggleCamera();
+    else if (key === 'h') void handleToggleHandRaise();
+    else if (key === 'c') { setSidebar((s) => (s === 'chat' ? null : 'chat')); setUnreadChatCount(0); }
+    else return false;
+    return true;
+  };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      const el = e.target as HTMLElement | null;
+      if (el?.closest('input, textarea, select, [contenteditable="true"]')) return;
+      const key = e.key === 'Escape' ? 'escape' : ({ KeyM: 'm', KeyV: 'v', KeyH: 'h', KeyC: 'c' } as Record<string, string>)[e.code];
+      if (key && hotkeys.current(key)) e.preventDefault();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   // Loading state
   if (loading) {
     return (
@@ -827,200 +880,195 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
   }
 
   const activeMode = room.activeMode || 'study';
+  const roomCode = room.joinCode || room.code;
+  const pad = (n: number) => n.toString().padStart(2, '0');
+  const clock = (s: number) => `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+  const elapsed = callStartedAt ? Math.max(0, Math.floor((now - callStartedAt) / 1000)) : 0;
+  const elapsedText = elapsed >= 3600 ? `${Math.floor(elapsed / 3600)}:${clock(elapsed % 3600)}` : clock(elapsed);
+  const peers = onlineParticipants
+    .filter((p) => p.uid !== currentUser.id)
+    .sort((a, b) => Number(b.uid === pinned) - Number(a.uid === pinned));
+  const spotlightUid = pinned || (room.activeQuiz?.gameMode === 'teacher'
+    ? (room.activeQuiz?.teacherPlayerId || room.activeQuiz?.teacherStudentId)
+    : (room.activeQuiz?.currentActivePlayerId || room.activeQuiz?.hotSeatStudentId));
+  // Tiles in the grid: you, the others, or the invite seat while you are alone.
+  const tileCount = 1 + Math.max(1, peers.length);
+  // Stage only while the pinned person is still here (a pin on someone who left falls back to the grid).
+  const pinnedHere = pinned === currentUser.id || peers.some((p) => p.uid === pinned);
+  const layout = pinnedHere || sharedStream ? 'stage' : 'grid';
+  const roomKind = room.roomType === 'solo_dating' ? 'Танысу бөлмесі' : `Сквад · ${room.groupName || currentGroup?.name || 'топ'}`;
+  const panelTitle = sidebar === 'people' ? 'Қатысушылар' : sidebar === 'activities' ? 'Бірге не істейміз?' : 'Бөлме чаты';
+  const toggleSidebar = (tab: 'chat' | 'people' | 'activities') => {
+    setSidebar(sidebar === tab ? null : tab);
+    if (tab === 'chat') setUnreadChatCount(0);
+  };
 
   return (
-    <div className="squad-room" data-stage={stage} data-panel={sidebar || 'none'} onPointerDownCapture={unlockSound} onKeyDownCapture={unlockSound}>
-      <div className="sr-brand"><span className="sr-mark">S</span><strong>SQUAD <span>STUDY ROOM</span></strong><span className="sr-live">{connectionStatusText} · {onlineParticipants.length} қатысушы</span><SoundSettingsControl /></div>
-      {callError && <div className="sr-notice" role="alert">{callError}</div>}
-      {!isCallJoined && <RoomPrejoin name={currentUser.name || 'Оқушы'} avatar={currentUser.avatar} joining={joining} mic={isMicOn} camera={isVideoOn} onMic={() => setIsMicOn(v => !v)} onCamera={() => setIsVideoOn(v => !v)} onJoin={handleStartOrJoinCall} />}
-
-      {/* Floating Reaction Animation (Section 22) */}
-      {floatingReaction && (
-        <div className="fixed bottom-28 right-8 z-50 pointer-events-none text-5xl animate-bounce">
-          {floatingReaction}
+    <div
+      className="squad-room"
+      data-stage={stage}
+      data-panel={sidebar || 'none'}
+      data-joined={isCallJoined}
+      data-layout={layout}
+      data-count={Math.min(tileCount, 6)}
+      onPointerDownCapture={unlockSound}
+      onKeyDownCapture={unlockSound}
+    >
+      <header className="sr-top">
+        <button className="sr-icon" onClick={handleLeaveRoom} aria-label="Бөлмеден шығу" title="Бөлмеден шығу">
+          <ArrowLeft size={18} />
+        </button>
+        <div className="sr-title">
+          <span className="sr-kicker">
+            <span className="sr-live-dot" data-on={isCallJoined} />
+            {isCallJoined ? <>LIVE <b>{elapsedText}</b></> : 'SQUAD LIVE'}
+            <span className="sr-kind">{room.roomType === 'solo_dating' ? <Heart size={12} /> : <Users size={12} />}{roomKind}</span>
+          </span>
+          <h2>{room.name}</h2>
         </div>
+        <div className="sr-top-tools">
+          <div className="sr-timer" role="group" aria-label="Ортақ таймер">
+            <Clock size={15} />
+            <span className="sr-timer-value">{clock(timerSecondsLeft)}</span>
+            {isCreator && (
+              <span className="sr-timer-presets">
+                {[25, 45, 60].map((m) => (
+                  <button key={m} onClick={() => handleStartTimer(m)} aria-label={`${m} минуттық таймерді бастау`}>{m}</button>
+                ))}
+              </span>
+            )}
+          </div>
+          <button className="sr-code" onClick={handleCopyCode} aria-label={`Бөлме кодын көшіру: ${roomCode}`} title="Кодты көшіру">
+            {roomCode}{copiedCode ? <Check size={14} /> : <Copy size={14} />}
+          </button>
+          <SoundSettingsControl />
+          {isCreator && (
+            <button className="sr-icon" onClick={handleEndRoomSession} aria-label="Сессияны аяқтап, есепті көру" title="Сессия есебі">
+              <CheckCircle2 size={18} />
+            </button>
+          )}
+        </div>
+      </header>
+
+      <p className="sr-status" role="status">
+        <Radio size={13} /> {connectionStatusText} · {onlineParticipants.length} қатысушы
+      </p>
+      {callError && <div className="sr-notice" role="alert">{callError}</div>}
+      {!isCallJoined && (
+        <RoomPrejoin
+          name={currentUser.name || 'Оқушы'}
+          avatar={currentUser.avatar}
+          roomName={room.name}
+          others={peers.map((p) => ({ uid: p.uid, name: p.name || 'Оқушы', avatar: p.avatar }))}
+          joining={joining}
+          mic={isMicOn}
+          camera={isVideoOn}
+          onMic={() => setIsMicOn((v) => !v)}
+          onCamera={() => setIsVideoOn((v) => !v)}
+          onJoin={handleStartOrJoinCall}
+        />
       )}
 
-      {/* Top Bar: Room Title, Back, Sync Timer, Status */}
-      <div className="sr-topbar">
-        <div className="flex items-center gap-3">
-          <button
-            onClick={handleLeaveRoom}
-            className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-all"
-            title="Шығу"
-          >
-            <ArrowLeft className="w-4 h-4" />
-          </button>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              {room.roomType === 'solo_dating' ? (
-                <span className="text-xs font-bold text-pink-400 uppercase tracking-wider flex items-center gap-1">
-                  <Heart className="w-3.5 h-3.5 fill-pink-500" />
-                  <span>Танысу және сөйлесу бөлмесі (Жалғыздар үшін)</span>
-                </span>
-              ) : (
-                <span className="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1">
-                  <Users className="w-3.5 h-3.5" />
-                  <span>Топтық видеоқоңырау ({room.groupName || currentGroup?.name})</span>
-                </span>
-              )}
-              <span className="text-[10px] font-mono font-black uppercase px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
-                {room.joinCode || room.code}
-              </span>
-            </div>
-            <h2 className="text-base sm:text-lg font-black text-white line-clamp-1">
-              {room.name}
-            </h2>
-          </div>
-        </div>
-
-        {/* Center: Synchronized Study Timer (Section 8) */}
-        <div className="flex items-center gap-3 bg-slate-850 px-4 py-2 rounded-2xl border border-slate-800">
-          <Clock className="w-4 h-4 text-amber-400" />
-          <span className="font-mono font-black text-lg text-white">
-            {Math.floor(timerSecondsLeft / 60)
-              .toString()
-              .padStart(2, '0')}
-            :
-            {(timerSecondsLeft % 60).toString().padStart(2, '0')}
-          </span>
-
-          {isCreator && (
-            <div className="flex items-center gap-1 pl-2 border-l border-slate-700">
-              {[25, 30, 45, 60].map((m) => (
-                <button
-                  key={m}
-                  onClick={() => handleStartTimer(m)}
-                  className="px-2 py-0.5 rounded bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[10px] font-bold text-slate-400 transition-all"
-                >
-                  {m}м
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Right actions: Close Call & Session Report */}
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setShowCloseModal(true)}
-            className="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 font-bold text-xs flex items-center gap-1.5 transition-all shadow-sm"
-          >
-            <PhoneOff className="w-3.5 h-3.5 text-rose-400" />
-            <span className="hidden sm:inline">Қоңырауды жабу</span>
-          </button>
-          {isCreator && (
-            <button
-              onClick={handleEndRoomSession}
-              className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs transition-all"
-            >
-              Сессия есебі 📊
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Section 3: INVITING FRIENDS BANNER */}
-      <div className="sr-invite">
-        <div className="flex items-center gap-3">
-          <span className="text-3xl">🎓</span>
-          <div>
-            <h3 className="text-sm font-extrabold text-white">
-              Study Room: Достарыңды шақыр!
-            </h3>
-            <p className="text-xs text-slate-300">
-              Код: <strong className="text-amber-400 font-mono tracking-wider">{room.joinCode || room.code}</strong> — достарың код арқылы бірден қосыла алады.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-          <button
-            onClick={handleCopyCode}
-            className="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
-          >
-            {copiedCode ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copiedCode ? 'Көшірілді' : 'Кодты көшіру'}</span>
-          </button>
-
-          {currentGroup?.id && (
-            <button
-              onClick={handleSendToGroupChat}
-              disabled={hasSentGroupInvite}
-              className="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black flex items-center justify-center gap-1.5 transition-all disabled:opacity-50"
-            >
-              <Send className="w-3.5 h-3.5" />
-              <span>{hasSentGroupInvite ? 'Топқа жіберілді' : 'Топқа жіберу'}</span>
-            </button>
-          )}
-
-          <button
-            onClick={handleCopyLink}
-            className="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
-          >
-            {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5" />}
-            <span>{copiedLink ? 'Көшірілді' : 'Сілтемені бөлісу'}</span>
-          </button>
-        </div>
-      </div>
-
       <nav className="sr-navigation" aria-label="Бөлме көрінісі">
-        <button aria-pressed={stage === 'call'} onClick={() => setStage('call')}><Video size={17}/> Қоңырау</button>
-        <button aria-pressed={stage === 'activity'} onClick={() => setStage('activity')}><Zap size={17}/> Бірге оқу</button>
-        <span />
-        {(['chat','people','activities'] as const).map((tab,i) => <button key={tab} aria-label={['Чат','Қатысушылар','Режимдер'][i]} aria-expanded={sidebar === tab} aria-controls="sr-panel" onClick={() => { setSidebar(sidebar === tab ? null : tab); if (tab === 'chat') setUnreadChatCount(0); }}>{['Чат','Қатысушылар','Режимдер'][i]}{tab === 'chat' && unreadChatCount > 0 && <span aria-label="Оқылмаған"> {unreadChatCount}</span>}</button>)}
+        <div className="sr-seg">
+          <button aria-pressed={stage === 'call'} onClick={() => setStage('call')}><Video size={16} /> Қоңырау</button>
+          <button aria-pressed={stage === 'activity'} onClick={() => setStage('activity')}><Zap size={16} /> Бірге оқу</button>
+        </div>
+        <div className="sr-seg sr-seg-panels">
+          <button aria-expanded={sidebar === 'chat'} aria-controls="sr-panel" onClick={() => toggleSidebar('chat')}>
+            <MessageSquare size={16} /> <span>Чат</span>
+            {unreadChatCount > 0 && sidebar !== 'chat' && <b className="sr-badge" aria-label={`${unreadChatCount} оқылмаған`}>{unreadChatCount > 9 ? '9+' : unreadChatCount}</b>}
+          </button>
+          <button aria-expanded={sidebar === 'people'} aria-controls="sr-panel" onClick={() => toggleSidebar('people')}>
+            <Users size={16} /> <span>Адамдар</span> <b className="sr-count">{onlineParticipants.length}</b>
+          </button>
+          <button aria-expanded={sidebar === 'activities'} aria-controls="sr-panel" onClick={() => toggleSidebar('activities')}>
+            <Sparkles size={16} /> <span>Режимдер</span>
+          </button>
+        </div>
       </nav>
+
       <div className="sr-workspace">
         <section className="sr-videos" aria-label="Қатысушылар бейнесі">
-          {sharedStream && <div className="sr-share"><MediaStreamTile stream={sharedStream} muted/><span>Сіздің экраныңыз</span></div>}
+          {sharedStream && (
+            <div className="sr-share">
+              <MediaStreamTile stream={sharedStream} muted />
+              <span><Monitor size={14} /> Сіз экранды көрсетіп тұрсыз</span>
+            </div>
+          )}
           <div className="sr-video-grid">
-            <RoomParticipant name={currentUser.name + ' · Сіз'} avatar={currentUser.avatar} stream={localStream || undefined} local camera={isVideoOn && isCallJoined} mic={isMicOn && isCallJoined} hand={isHandRaised} active={pinned === currentUser.id} onPin={() => setPinned(pinned === currentUser.id ? null : currentUser.id)} />
-            {onlineParticipants.filter(p => p.uid !== currentUser.id).sort((a,b) => Number(b.uid === pinned) - Number(a.uid === pinned)).map(peer => <RoomParticipant key={peer.uid} name={peer.name} avatar={peer.avatar} stream={remoteStreams.get(peer.uid)?.stream} camera={peer.cameraEnabled !== false} mic={peer.micEnabled !== false} hand={peer.handRaised} active={pinned === peer.uid || (room.activeQuiz?.gameMode === 'teacher' ? (room.activeQuiz?.teacherPlayerId || room.activeQuiz?.teacherStudentId) : (room.activeQuiz?.currentActivePlayerId || room.activeQuiz?.hotSeatStudentId)) === peer.uid} connecting={isCallJoined && !remoteStreams.has(peer.uid)} onPin={() => setPinned(pinned === peer.uid ? null : peer.uid)} />)}
+            <RoomParticipant
+              name={currentUser.name + ' · Сіз'}
+              avatar={currentUser.avatar}
+              stream={localStream || undefined}
+              local
+              tone={SR_TONES[0]}
+              camera={isVideoOn && isCallJoined}
+              mic={isMicOn && isCallJoined}
+              hand={isHandRaised}
+              active={pinned === currentUser.id}
+              onPin={() => setPinned(pinned === currentUser.id ? null : currentUser.id)}
+            />
+            {peers.map((peer, i) => (
+              <RoomParticipant
+                key={peer.uid}
+                name={peer.name}
+                avatar={peer.avatar}
+                stream={remoteStreams.get(peer.uid)?.stream}
+                tone={SR_TONES[(i + 1) % SR_TONES.length]}
+                camera={peer.cameraEnabled !== false}
+                mic={peer.micEnabled !== false}
+                hand={peer.handRaised}
+                active={spotlightUid === peer.uid}
+                connecting={isCallJoined && !remoteStreams.has(peer.uid)}
+                onPin={() => setPinned(pinned === peer.uid ? null : peer.uid)}
+              />
+            ))}
+            {peers.length === 0 && roomCode && (
+              <RoomInviteSeat code={roomCode} copiedCode={copiedCode} copiedLink={copiedLink} onCopyCode={handleCopyCode} onCopyLink={handleCopyLink} />
+            )}
           </div>
         </section>
-        {/* CENTER COLUMN: Current Study Activity (Hero Area - 6 Cols) */}
+
         <div className="sr-activity" hidden={stage !== 'activity'}>
           {/* Section 23: "Не істейміз?" Activity Switcher */}
-          <div className="sr-modebar">
-            <div className="flex items-center gap-1.5 min-w-max">
-              <span className="text-xs font-black text-slate-400 uppercase tracking-wider px-2">
-                Не істейміз?
-              </span>
-              {[
-                { id: 'focus', label: 'Focus Sprint', icon: Clock },
-                { id: 'hotseat', label: 'Hot Seat', icon: Flame },
-                { id: 'whoknows', label: '⚡ Кто бірінші?', icon: Zap },
-                { id: 'teacher', label: '👨‍🏫 Мен мұғаліммін', icon: GraduationCap },
-                { id: 'quiz', label: '🏆 Квиз-сайыс', icon: Trophy },
-                { id: 'battle', label: '⚔️ Battle', icon: Swords },
-                { id: 'study', label: 'Материал оқу', icon: BookOpen },
-                { id: 'feynman', label: 'Feynman 60с', icon: Clock },
-                { id: 'friend_q', label: 'Досыңа сұрақ', icon: HelpCircle }
-              ].map((act) => {
-                const Icon = act.icon;
-                const isCurrent = activeMode === act.id;
-                return (
-                  <button
-                    key={act.id}
-                    onClick={() => { handleSwitchActivity(act.id); setStage('activity'); }}
-                    className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
-                      isCurrent
-                        ? 'bg-amber-500 text-slate-950 font-black shadow-md shadow-amber-500/20 scale-100'
-                        : 'text-slate-400 hover:text-white hover:bg-slate-800'
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5" />
-                    <span>{act.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+          <div className="sr-modebar" role="group" aria-label="Не істейміз?">
+            {[
+              { id: 'focus', label: 'Focus Sprint', icon: Clock },
+              { id: 'hotseat', label: 'Hot Seat', icon: Flame },
+              { id: 'whoknows', label: 'Кім бірінші?', icon: Zap },
+              { id: 'teacher', label: 'Мен мұғаліммін', icon: GraduationCap },
+              { id: 'quiz', label: 'Квиз-сайыс', icon: Trophy },
+              { id: 'battle', label: 'Battle', icon: Swords },
+              { id: 'study', label: 'Материал оқу', icon: BookOpen },
+              { id: 'feynman', label: 'Feynman 60с', icon: Clock },
+              { id: 'friend_q', label: 'Досыңа сұрақ', icon: HelpCircle }
+            ].map((act) => {
+              const Icon = act.icon;
+              return (
+                <button
+                  key={act.id}
+                  aria-pressed={activeMode === act.id}
+                  onClick={() => { handleSwitchActivity(act.id); setStage('activity'); }}
+                >
+                  <Icon size={15} />
+                  <span>{act.label}</span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Active Activity Rendering */}
-          {['focus', 'sprint'].includes(activeMode) ? <div className="sr-focus"><span className="sr-eyebrow">FOCUS SPRINT</span><h2>Бірге зейін қояйық.</h2><p>Микрофонды өшіріп, бір мақсатқа көңіл бөліңіз.</p><strong>{Math.floor(timerSecondsLeft / 60).toString().padStart(2,'0')}:{(timerSecondsLeft % 60).toString().padStart(2,'0')}</strong>{isCreator && <button onClick={() => { handleStartTimer(25); safePlaySound('playFocusStart'); }}>25 минут бастау</button>}</div> : room.activeQuiz && (!room.activeQuiz.gameMode || !room.activeQuiz.status) && ['quiz','hotseat','whoknows','teacher'].includes(activeMode) ? (
-            <GameStage room={room} activeMode={activeMode} onlineParticipants={onlineParticipants} currentUserId={currentUser.id} currentUserName={currentUser.name || 'Оқушы'} currentUserAvatar={currentUser.avatar} isHost={isCreator} onCloseGame={() => handleSwitchActivity('study')} onSpotlightUidChange={setPinned} onSwitchMode={handleSwitchActivity} onAddXp={addXpNotification}/>
+          {['focus', 'sprint'].includes(activeMode) ? (
+            <div className="sr-focus">
+              <span className="sr-eyebrow">FOCUS SPRINT</span>
+              <h2>Бірге зейін қояйық.</h2>
+              <p>Микрофонды өшіріп, бір мақсатқа көңіл бөліңіз.</p>
+              <strong>{clock(timerSecondsLeft)}</strong>
+              {isCreator && <button onClick={() => { handleStartTimer(25); safePlaySound('playFocusStart'); }}>25 минут бастау</button>}
+            </div>
+          ) : room.activeQuiz && (!room.activeQuiz.gameMode || !room.activeQuiz.status) && ['quiz', 'hotseat', 'whoknows', 'teacher'].includes(activeMode) ? (
+            <GameStage room={room} activeMode={activeMode} onlineParticipants={onlineParticipants} currentUserId={currentUser.id} currentUserName={currentUser.name || 'Оқушы'} currentUserAvatar={currentUser.avatar} isHost={isCreator} onCloseGame={() => handleSwitchActivity('study')} onSpotlightUidChange={setPinned} onSwitchMode={handleSwitchActivity} onAddXp={addXpNotification} />
           ) : ['quiz', 'hotseat', 'whoknows', 'teacher', 'battle'].includes(activeMode) ? (
             <StudyRoomGameSuite
               room={room}
@@ -1042,83 +1090,65 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
           )}
         </div>
 
-        {/* RIGHT COLUMN: Squad Chat & Reactions (3 Cols - Section 20, 22) */}
-        <div className="sr-sidebar" id="sr-panel" hidden={!sidebar}>
-          <div className="sr-panel-heading"><strong>{sidebar === 'people' ? 'Қатысушылар' : sidebar === 'activities' ? 'Бірге не істейміз?' : 'Бөлме чаты'}</strong><button onClick={() => setSidebar(null)} aria-label="Панельді жабу">×</button></div>
-          {sidebar === 'people' && <div className="sr-people">{onlineParticipants.map(p => <button key={p.uid} onClick={() => { setPinned(p.uid); setStage('call'); setSidebar(null); }}><span>{p.avatar}</span><strong>{p.name}</strong>{p.handRaised ? <Hand size={16}/> : p.micEnabled === false ? <MicOff size={16}/> : <Mic size={16}/>}</button>)}</div>}
-          {sidebar === 'activities' && <div className="sr-modes">{[['quiz','Quiz Arena','Барлығы бірге жауап береді'],['hotseat','Hot Seat','Кезекпен түсіндіріп жауап беру'],['teacher','Teacher Mode','Үйрет, талқыла, бағала'],['battle','Battle','Білім сайысы'],['focus','Focus Sprint','25 минут ортақ зейін'],['study','Материал оқу','Бір тақырыпты бірге талдау'],['whoknows','Кім бірінші?','Жылдам жауап'],['feynman','Feynman','60 секундта түсіндір'],['friend_q','Досыңа сұрақ','Сұрақпен бөлісу']].map(([id,title,desc]) => <button key={id} onClick={() => { handleSwitchActivity(id); setStage('activity'); setSidebar(null); }}><strong>{title}</strong><span>{desc}</span><Zap size={18}/></button>)}</div>}
-          <div className="sr-chat" hidden={sidebar !== 'chat'}>
-            {/* Chat Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-              <h4 className="text-xs font-black text-white uppercase tracking-wider">
-                💬 Бөлме чаты
-              </h4>
-              {/* Lightweight Quick Reactions (Section 22) */}
-              <div className="flex items-center gap-1">
-                {['🔥', '👏', '💡', '😂', '❓', '✅'].map((emoji) => (
-                  <button
-                    key={emoji}
-                    onClick={() => handleTriggerReaction(emoji)}
-                    className="hover:scale-125 transition-transform text-xs"
-                    title={emoji}
-                  >
-                    {emoji}
-                  </button>
-                ))}
-              </div>
-            </div>
+        <aside className="sr-sidebar" id="sr-panel" hidden={!sidebar} aria-label={panelTitle}>
+          <div className="sr-panel-heading">
+            <strong>{panelTitle}</strong>
+            <button onClick={() => setSidebar(null)} aria-label="Панельді жабу"><X size={18} /></button>
+          </div>
 
-            {/* Message List */}
-            <div className="flex-1 overflow-y-auto space-y-3 py-3 pr-1 custom-scrollbar">
-              {messages.length === 0 ? (
-                <div className="text-center py-10 text-xs text-slate-500">
-                  Хабарламалар әзірге жоқ. Бөлмедегі достарға сәлем жазыңыз!
+          {sidebar === 'people' && (
+            <div className="sr-people">
+              <div className="sr-invite">
+                <span className="sr-eyebrow">ДОСЫҢДЫ ШАҚЫР</span>
+                <button className="sr-code" onClick={handleCopyCode} aria-label={`Бөлме кодын көшіру: ${roomCode}`}>{roomCode}{copiedCode ? <Check size={14} /> : <Copy size={14} />}</button>
+                <div className="sr-invite-actions">
+                  <button onClick={handleCopyLink}>{copiedLink ? <Check size={15} /> : <Share2 size={15} />} {copiedLink ? 'Көшірілді' : 'Сілтеме'}</button>
+                  {currentGroup?.id && (
+                    <button onClick={handleSendToGroupChat} disabled={hasSentGroupInvite}><Send size={15} /> {hasSentGroupInvite ? 'Жіберілді' : 'Топ чатына'}</button>
+                  )}
                 </div>
+              </div>
+              {onlineParticipants.map((p, i) => (
+                <button key={p.uid} className="sr-person" onClick={() => { setPinned(p.uid); setStage('call'); setSidebar(null); }} aria-label={`${p.name}: сахнаға шығару`}>
+                  <span className="sr-person-face" data-tone={SR_TONES[i % SR_TONES.length]}>{p.avatar || (p.name || '?').slice(0, 1)}</span>
+                  <strong>{p.name}{p.uid === currentUser.id && <small> · Сіз</small>}</strong>
+                  {p.handRaised ? <Hand size={16} className="sr-person-hand" /> : p.micEnabled === false ? <MicOff size={16} /> : <Mic size={16} />}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {sidebar === 'activities' && (
+            <div className="sr-modes">
+              {[['quiz', 'Quiz Arena', 'Барлығы бірге жауап береді'], ['hotseat', 'Hot Seat', 'Кезекпен түсіндіріп жауап беру'], ['teacher', 'Teacher Mode', 'Үйрет, талқыла, бағала'], ['battle', 'Battle', 'Білім сайысы'], ['focus', 'Focus Sprint', '25 минут ортақ зейін'], ['study', 'Материал оқу', 'Бір тақырыпты бірге талдау'], ['whoknows', 'Кім бірінші?', 'Жылдам жауап'], ['feynman', 'Feynman', '60 секундта түсіндір'], ['friend_q', 'Досыңа сұрақ', 'Сұрақпен бөлісу']].map(([id, title, desc]) => (
+                <button key={id} aria-pressed={activeMode === id} onClick={() => { handleSwitchActivity(id); setStage('activity'); setSidebar(null); }}>
+                  <strong>{title}</strong><span>{desc}</span><Zap size={18} />
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div className="sr-chat" hidden={sidebar !== 'chat'}>
+            <div className="sr-chat-list">
+              {messages.length === 0 ? (
+                <p className="sr-chat-empty">Хабарламалар әзірге жоқ. Бөлмедегі достарға сәлем жаз!</p>
               ) : (
                 messages.map((msg) => {
                   const isMe = msg.senderId === currentUser.id;
-
-                  if (msg.type === 'system') {
-                    return (
-                      <div
-                        key={msg.id}
-                        className="text-center text-[10px] font-bold text-amber-400 py-1 px-2 rounded-lg bg-amber-500/10 border border-amber-500/20"
-                      >
-                        {msg.text}
-                      </div>
-                    );
-                  }
-
+                  if (msg.type === 'system') return <p key={msg.id} className="sr-msg-system">{msg.text}</p>;
                   if (msg.type === 'reaction') {
                     return (
-                      <div
-                        key={msg.id}
-                        className={`flex gap-1.5 items-center text-xs ${isMe ? 'justify-end' : 'justify-start'}`}
-                      >
-                        <span className="text-sm">{msg.senderAvatar}</span>
-                        <span className="text-xl">{msg.text}</span>
-                      </div>
+                      <p key={msg.id} className="sr-msg-reaction" data-me={isMe}>
+                        <span>{msg.senderAvatar}</span><b>{msg.text}</b>
+                      </p>
                     );
                   }
-
                   return (
-                    <div
-                      key={msg.id}
-                      className={`flex gap-2 items-start ${isMe ? 'flex-row-reverse' : ''}`}
-                    >
-                      <span className="text-base shrink-0">{msg.senderAvatar}</span>
-                      <div
-                        className={`p-2.5 rounded-2xl text-xs space-y-0.5 max-w-[85%] ${
-                          isMe
-                            ? 'bg-amber-500 text-slate-950 font-medium rounded-tr-none'
-                            : 'bg-slate-800 border border-slate-700 text-slate-200 rounded-tl-none'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2 text-[10px] opacity-75">
-                          <span className="font-bold">{msg.senderName}</span>
-                          <span>{msg.timestamp}</span>
-                        </div>
-                        <p className="leading-snug whitespace-pre-wrap">{msg.text}</p>
+                    <div key={msg.id} className="sr-msg" data-me={isMe}>
+                      <span className="sr-msg-face">{msg.senderAvatar}</span>
+                      <div>
+                        <small><b>{isMe ? 'Сіз' : msg.senderName}</b> {msg.timestamp}</small>
+                        <p>{msg.text}</p>
                       </div>
                     </div>
                   );
@@ -1126,165 +1156,91 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
               )}
               <div ref={chatBottomRef} />
             </div>
-
-            {/* Input Form */}
-            <form onSubmit={handleSendMessage} className="pt-3 border-t border-slate-800 flex gap-2">
+            <form onSubmit={handleSendMessage} className="sr-chat-form">
               <input
                 type="text"
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 placeholder="Хабарлама жазу..."
-                aria-label="Хабарлама" className="min-w-0 flex-1 px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-500"
+                aria-label="Хабарлама"
               />
-              <button
-                type="submit" aria-label="Хабарламаны жіберу"
-                className="p-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 transition-all"
-              >
-                <Send className="w-3.5 h-3.5" />
+              <button type="submit" aria-label="Хабарламаны жіберу" disabled={!inputText.trim()}>
+                <Send size={16} />
               </button>
             </form>
           </div>
-        </div>
+        </aside>
       </div>
 
-      {/* BOTTOM CONTROLS BAR: Video / Mic / Hand / Screen (Section 6) */}
-      <div className="sr-controls">
-        <div className="flex items-center gap-2">
-          {!isCallJoined ? (
-            <button
-              onClick={() => void handleStartOrJoinCall()}
-              disabled={joining}
-              className="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition-all transform active:scale-95"
-            >
-              <Video className="w-4 h-4" />
-              <span>{joining ? 'Қосылуда…' : 'Қоңырауға қосылу'}</span>
+      <ReactionLayer items={floaters} />
+
+      {/* Call dock: media toggles, reactions, panels, leave */}
+      {isCallJoined && (
+      <div className="sr-dock" role="toolbar" aria-label="Қоңырауды басқару">
+          <>
+            <button className="sr-dock-btn" data-off={!isMicOn} onClick={handleToggleMic} aria-pressed={isMicOn} disabled={mediaBusy} aria-label={isMicOn ? 'Микрофонды өшіру' : 'Микрофонды қосу'} title={`${isMicOn ? 'Микрофонды өшіру' : 'Микрофонды қосу'} (M)`}>
+              {isMicOn ? <Mic size={20} /> : <MicOff size={20} />}
+              <small>Микрофон</small>
             </button>
-          ) : (
-            <button
-              onClick={handleLeaveCall}
-              title="Қоңыраудан шығу"
-              className="px-4 py-2.5 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 font-bold text-xs flex items-center gap-1.5 transition-all"
-            >
-              <PhoneOff className="w-4 h-4" />
-              <span>Қоңыраудан шығу</span>
+            <button className="sr-dock-btn" data-off={!isVideoOn} onClick={handleToggleCamera} aria-pressed={isVideoOn} disabled={mediaBusy} aria-label={isVideoOn ? 'Камераны өшіру' : 'Камераны қосу'} title={`${isVideoOn ? 'Камераны өшіру' : 'Камераны қосу'} (V)`}>
+              {isVideoOn ? <Video size={20} /> : <VideoOff size={20} />}
+              <small>Камера</small>
             </button>
-          )}
-
-          {isCallJoined && (
-            <div className="flex items-center gap-2">
-              {/* Mic Toggle */}
-              <button
-                onClick={handleToggleMic}
-                aria-pressed={isMicOn}
-                disabled={mediaBusy}
-                className={`p-2.5 rounded-xl border transition-all ${
-                  isMicOn
-                    ? 'bg-slate-800 border-slate-700 text-emerald-400 hover:bg-slate-700'
-                    : 'bg-rose-500/20 border-rose-500/40 text-rose-400'
-                }`}
-                title={isMicOn ? 'Микрофонды өшіру' : 'Микрофонды қосу'}
-              >
-                {isMicOn ? <Mic className="w-4 h-4" /> : <MicOff className="w-4 h-4" />}
+            {typeof navigator !== 'undefined' && !!navigator.mediaDevices?.getDisplayMedia && (
+              <button className="sr-dock-btn sr-dock-share" data-on={isScreenSharing} onClick={handleToggleScreenShare} aria-pressed={isScreenSharing} aria-label={isScreenSharing ? 'Экран көрсетуді тоқтату' : 'Экранды көрсету'} title={isScreenSharing ? 'Экран көрсетуді тоқтату' : 'Материалды көрсету'}>
+                <Monitor size={20} />
+                <small>Экран</small>
               </button>
-
-              {/* Camera Toggle */}
-              <button
-                onClick={handleToggleCamera}
-                aria-pressed={isVideoOn}
-                disabled={mediaBusy}
-                className={`p-2.5 rounded-xl border transition-all ${
-                  isVideoOn
-                    ? 'bg-slate-800 border-slate-700 text-emerald-400 hover:bg-slate-700'
-                    : 'bg-rose-500/20 border-rose-500/40 text-rose-400'
-                }`}
-                title={isVideoOn ? 'Камераны өшіру' : 'Камераны қосу'}
-              >
-                {isVideoOn ? <Video className="w-4 h-4" /> : <VideoOff className="w-4 h-4" />}
+            )}
+            <button className="sr-dock-btn" data-on={isHandRaised} onClick={handleToggleHandRaise} aria-pressed={isHandRaised} aria-label={isHandRaised ? 'Қолды түсіру' : 'Қол көтеру'} title={`${isHandRaised ? 'Қолды түсіру' : 'Қол көтеру'} (H)`}>
+              <Hand size={20} />
+              <small>Қол</small>
+            </button>
+            <div className="sr-react">
+              <button className="sr-dock-btn" data-on={reactionsOpen} onClick={() => setReactionsOpen((v) => !v)} aria-expanded={reactionsOpen} aria-controls="sr-react-menu" aria-label="Реакция жіберу">
+                <Smile size={20} />
+                <small>Реакция</small>
               </button>
-
-              {/* Screen Share ("Материалды көрсету") */}
-              <button
-                onClick={handleToggleScreenShare}
-                aria-pressed={isScreenSharing}
-                title="Экранмен бөлісу"
-                className={`px-3.5 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all ${
-                  isScreenSharing
-                    ? 'bg-amber-500 text-slate-950 font-black'
-                    : 'bg-slate-800 border-slate-700 text-slate-300 hover:text-white'
-                }`}
-              >
-                <Monitor className="w-3.5 h-3.5" />
-                <span>{isScreenSharing ? 'Бөлісуді тоқтату' : 'Материалды көрсету'}</span>
-              </button>
+              {reactionsOpen && (
+                <div className="sr-react-menu" id="sr-react-menu" role="group" aria-label="Реакциялар">
+                  {['🔥', '👏', '💡', '😂', '❓', '✅'].map((emoji) => (
+                    <button key={emoji} onClick={() => handleTriggerReaction(emoji)} aria-label={`Реакция ${emoji}`}>{emoji}</button>
+                  ))}
+                </div>
+              )}
             </div>
-          )}
-        </div>
-
-        {/* Hand Raise & Leave Room */}
-        <div className="flex items-center gap-2">
-          <button
-            onClick={handleToggleHandRaise}
-            aria-pressed={isHandRaised}
-            title="Қол көтеру"
-            className={`px-4 py-2.5 rounded-2xl border text-xs font-bold flex items-center gap-2 transition-all ${
-              isHandRaised
-                ? 'bg-amber-500 text-slate-950 font-black shadow-lg shadow-amber-500/20 animate-pulse'
-                : 'bg-slate-800 border-slate-700 text-slate-300 hover:text-white'
-            }`}
-          >
-            <Hand className="w-4 h-4" />
-            <span>{isHandRaised ? 'Қол көтерілді 🙋' : 'Қол көтеру'}</span>
-          </button>
-
-          <button
-            onClick={() => setShowCloseModal(true)}
-            className="px-4 py-2.5 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-xs font-bold flex items-center gap-1.5 transition-all"
-          >
-            <PhoneOff className="w-3.5 h-3.5" />
-            <span>Қоңырауды жабу</span>
-          </button>
-        </div>
+            <span className="sr-dock-sep" aria-hidden="true" />
+            <button className="sr-dock-btn sr-dock-chat" data-on={sidebar === 'chat'} onClick={() => toggleSidebar('chat')} aria-expanded={sidebar === 'chat'} aria-controls="sr-panel" aria-label="Чат" title="Чат (C)">
+              <MessageSquare size={20} />
+              {unreadChatCount > 0 && sidebar !== 'chat' && <b className="sr-badge">{unreadChatCount > 9 ? '9+' : unreadChatCount}</b>}
+              <small>Чат</small>
+            </button>
+            <button className="sr-dock-btn sr-dock-leave" onClick={() => setShowCloseModal(true)} aria-label="Қоңыраудан шығу" title="Шығу">
+              <PhoneOff size={20} />
+              <small>Шығу</small>
+            </button>
+          </>
       </div>
+      )}
 
-      {/* Close Call Confirmation Modal */}
+      {/* Leave / close confirmation */}
       {showCloseModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="p-6 sm:p-7 rounded-3xl bg-slate-900 border border-rose-500/30 max-w-md w-full text-center space-y-5 animate-in zoom-in-95 shadow-2xl">
-            <div className="w-14 h-14 rounded-2xl bg-rose-500/20 text-rose-400 text-2xl flex items-center justify-center mx-auto border border-rose-500/30">
-              <PhoneOff className="w-7 h-7" />
-            </div>
-
-            <div>
-              <h3 className="text-lg font-black text-white">Бейнеқоңырауды жабу</h3>
-              <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                Қоңырауды барлығы үшін жабуды қалайсыз ба, әлде тек өзіңіз шығасыз ба?
-                Егер бөлмеде ешкім қалмаса, қоңырау автоматты түрде өшіріледі және сақталмайды.
-              </p>
-            </div>
-
-            <div className="space-y-2.5 pt-1">
-              <button
-                onClick={handleCloseAndDiscardCall}
-                className="w-full py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-rose-500/20 transition-all active:scale-[0.99]"
-              >
-                <PhoneOff className="w-4 h-4" />
-                <span>Қоңырауды толық жабу (Сақталмайды) ❌</span>
+        <div className="sr-modal-backdrop" onClick={(e) => { if (e.target === e.currentTarget) setShowCloseModal(false); }}>
+          <div className="sr-modal" role="dialog" aria-modal="true" aria-labelledby="sr-close-title">
+            <span className="sr-modal-icon"><PhoneOff size={26} /></span>
+            <h3 id="sr-close-title">Қалай шығамыз?</h3>
+            <p>Қоңыраудан ғана шықсаң, бөлмеде қалып чатты оқи бересің. Бөлмеде ешкім қалмаса, ол өшіріледі.</p>
+            <div className="sr-modal-actions">
+              <button autoFocus onClick={() => { setShowCloseModal(false); handleLeaveCall(); }}>
+                <PhoneOff size={16} /> Қоңыраудан шығу, бөлмеде қалу
               </button>
-
-              <button
-                onClick={handleLeaveRoom}
-                className="w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center gap-2 transition-all"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                <span>Тек өзім шығу (Leave room)</span>
+              <button onClick={handleLeaveRoom}>
+                <ArrowLeft size={16} /> Бөлмеден толық шығу
               </button>
-
-              <button
-                onClick={() => setShowCloseModal(false)}
-                className="w-full py-2.5 text-xs text-slate-400 hover:text-white transition-colors"
-              >
-                Бас тарту (Қоңырауда қалу)
+              <button className="sr-danger" onClick={handleCloseAndDiscardCall}>
+                <X size={16} /> Бөлмені барлығы үшін жабу
               </button>
+              <button className="sr-ghost" onClick={() => setShowCloseModal(false)}>Қоңырауда қалу</button>
             </div>
           </div>
         </div>
@@ -1292,46 +1248,27 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
 
       {/* Room Memory Modal (Section 24) */}
       {sessionSummary && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="p-8 rounded-3xl bg-slate-900 border border-amber-500/30 max-w-md w-full text-center space-y-6 animate-in zoom-in-95">
-            <div className="w-16 h-16 rounded-full bg-amber-500/20 text-3xl flex items-center justify-center mx-auto">
-              📊
+        <div className="sr-modal-backdrop">
+          <div className="sr-modal" role="dialog" aria-modal="true" aria-labelledby="sr-summary-title">
+            <span className="sr-modal-icon sr-modal-icon--good"><CheckCircle2 size={26} /></span>
+            <h3 id="sr-summary-title">Сессия аяқталды</h3>
+            <p>Бүгінгі бірлескен оқу сессиясының қысқаша есебі.</p>
+            <dl className="sr-summary">
+              <div><dt>Ұзақтығы</dt><dd>{sessionSummary.durationMinutes} мин</dd></div>
+              <div><dt>Қатысушылар</dt><dd>{onlineParticipants.length} оқушы</dd></div>
+              <div><dt>Берілген XP</dt><dd>+{sessionSummary.xpEarned} XP</dd></div>
+            </dl>
+            <div className="sr-modal-actions">
+              <button
+                autoFocus
+                onClick={() => {
+                  setSessionSummary(null);
+                  onLeave();
+                }}
+              >
+                Жабу және басты бетке өту
+              </button>
             </div>
-            <div>
-              <h3 className="text-xl font-black text-white">Study Session Report</h3>
-              <p className="text-xs text-slate-400 mt-1">
-                Бүгінгі бірлескен оқу сессиясының қорытынды есебі
-              </p>
-            </div>
-
-            <div className="space-y-2 text-xs text-left bg-slate-850 p-4 rounded-2xl border border-slate-800">
-              <div className="flex justify-between py-1 border-b border-slate-800">
-                <span className="text-slate-400">Ұзақтығы:</span>
-                <strong className="text-white">{sessionSummary.durationMinutes} мин</strong>
-              </div>
-              <div className="flex justify-between py-1 border-b border-slate-800">
-                <span className="text-slate-400">Қатысушылар:</span>
-                <strong className="text-white">{onlineParticipants.length} оқушы</strong>
-              </div>
-              <div className="flex justify-between py-1 border-b border-slate-800">
-                <span className="text-slate-400">Сұрақтар:</span>
-                <strong className="text-emerald-400">20 сұрақ (80% дұрыс)</strong>
-              </div>
-              <div className="flex justify-between py-1">
-                <span className="text-slate-400">Берілген XP:</span>
-                <strong className="text-amber-400">+{sessionSummary.xpEarned} XP</strong>
-              </div>
-            </div>
-
-            <button
-              onClick={() => {
-                setSessionSummary(null);
-                onLeave();
-              }}
-              className="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition-all"
-            >
-              Жабу және басты бетке өту
-            </button>
           </div>
         </div>
       )}
