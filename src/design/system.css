@@ -1,0 +1,643 @@
+/*
+ * ДӘПТЕР — UBT SQUAD design language (v2).
+ *
+ * An exam notebook that a whole squad has doodled in: charcoal night paper,
+ * cream sticker cards with thick ink outlines and hard offset shadows,
+ * highlighter blocks behind words, hand-drawn arrows and circles, marquee
+ * tickers and a checkerboard "finish line". Answer bubbles remain the unit of
+ * progress and are filled only when real data stands behind them.
+ *
+ * Presentation only: nothing here decides progress, access or ownership.
+ * Loaded from src/main.tsx (not through CSS @import) so the tokens arrive even
+ * if a host rewrites index.css. See docs/redesign/README.md.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Ink — the night page */
+  --b-ink: #121212;
+  --b-ink-2: #1a1a1a;
+  --b-ink-3: #232323;
+  --b-ink-4: #2d2d2d;
+  --b-ink-5: #3b3b3b;
+  --b-line: rgb(245 242 234 / 0.12);
+  --b-line-strong: rgb(245 242 234 / 0.24);
+
+  /* Paper — stickers and reading surfaces */
+  --b-paper: #f7f2e8;
+  --b-paper-2: #ece5d6;
+  --b-on-paper: #111111;
+  --b-on-paper-2: #4b463e;
+
+  /* Text on ink (≥ 4.5:1 on --b-ink-3) */
+  --b-text: #f5f2ea;
+  --b-text-2: #cbc6bc;
+  --b-text-3: #a09a90;
+
+  /* Highlighters */
+  --b-yellow: #ffe14d;
+  --b-pink: #ff7ac6;
+  --b-green: #5ee38f;
+  --b-blue: #7cb7ff;
+  --b-orange: #ff8a3d;
+  --b-purple: #b89cff;
+  --b-coral: #ff5c6c;
+
+  /* Roles */
+  --b-signal: var(--b-yellow);
+  --b-cyan: var(--b-blue);
+  --b-mint: var(--b-green);
+  --b-ok: var(--b-green);
+  --b-err: var(--b-coral);
+  --b-warn: var(--b-orange);
+  --b-focus: var(--b-yellow);
+
+  /* Type */
+  --b-font-text: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --b-font-display: "Unbounded", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --b-font-hand: "Caveat", "Segoe Print", "Comic Sans MS", cursive;
+
+  /* Space */
+  --b-s1: 4px;
+  --b-s2: 8px;
+  --b-s3: 12px;
+  --b-s4: 16px;
+  --b-s5: 24px;
+  --b-s6: 32px;
+  --b-s7: 48px;
+  --b-s8: 72px;
+  --b-s9: 112px;
+
+  --b-r-sm: 10px;
+  --b-r: 14px;
+  --b-r-lg: 20px;
+  --b-stroke: 2.5px;
+
+  /* Motion */
+  --b-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --b-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --b-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --b-t-fast: 140ms;
+  --b-t: 220ms;
+  --b-t-slow: 520ms;
+
+  --b-grid: radial-gradient(circle at 1px 1px, rgb(245 242 234 / 0.07) 1px, transparent 1.6px);
+}
+
+html {
+  background: var(--b-ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--b-ink);
+  background-image: var(--b-grid);
+  background-size: 22px 22px;
+  color: var(--b-text);
+  font-family: var(--b-font-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--b-yellow);
+  color: var(--b-on-paper);
+}
+
+:focus-visible {
+  outline: 3px solid var(--b-focus);
+  outline-offset: 2px;
+}
+
+/* iOS zooms the page when a focused field is under 16px. */
+@media (max-width: 767px) {
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Legacy normalisation (~100 feature screens written with dark        */
+/* Tailwind utilities; palette is re-pointed in index.css @theme).      */
+/* ------------------------------------------------------------------ */
+
+[class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.blur-3xl,
+.blur-2xl {
+  display: none;
+}
+
+.font-mono {
+  font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Type                                                                */
+/* ------------------------------------------------------------------ */
+
+.b-display {
+  font-family: var(--b-font-display);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+}
+
+.b-hand {
+  font-family: var(--b-font-hand);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.b-kicker {
+  font-family: var(--b-font-text);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--b-text-3);
+}
+
+.b-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ */
+/* Highlighter blocks (Aniko-style) and sweep                           */
+/* ------------------------------------------------------------------ */
+
+.b-hl {
+  --b-hl-color: var(--b-yellow);
+  background-image: linear-gradient(var(--b-hl-color), var(--b-hl-color));
+  background-repeat: no-repeat;
+  background-size: 100% 88%;
+  background-position: 0 60%;
+  color: var(--b-on-paper);
+  padding: 0 0.12em;
+  margin: 0 -0.04em;
+  border-radius: 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.b-hl--pink { --b-hl-color: var(--b-pink); }
+.b-hl--green { --b-hl-color: var(--b-green); }
+.b-hl--cyan,
+.b-hl--blue { --b-hl-color: var(--b-blue); }
+.b-hl--orange { --b-hl-color: var(--b-orange); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .b-hl--sweep {
+    animation: b-hl-sweep 720ms var(--b-ease-out) 180ms both;
+  }
+}
+
+@keyframes b-hl-sweep {
+  from {
+    background-size: 0% 88%;
+    color: var(--b-text);
+  }
+  55% {
+    color: var(--b-text);
+  }
+  to {
+    background-size: 100% 88%;
+    color: var(--b-on-paper);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Stickers (neo-brutal cards)                                         */
+/* ------------------------------------------------------------------ */
+
+.b-sticker {
+  --b-shadow: var(--b-yellow);
+  position: relative;
+  background: var(--b-paper);
+  color: var(--b-on-paper);
+  border: var(--b-stroke) solid var(--b-on-paper);
+  border-radius: var(--b-r-lg);
+  box-shadow: 6px 6px 0 0 var(--b-shadow);
+}
+
+.b-sticker--pink { --b-shadow: var(--b-pink); }
+.b-sticker--green { --b-shadow: var(--b-green); }
+.b-sticker--blue { --b-shadow: var(--b-blue); }
+.b-sticker--orange { --b-shadow: var(--b-orange); }
+
+.b-sticker--fill-yellow { background: var(--b-yellow); }
+.b-sticker--fill-pink { background: var(--b-pink); }
+.b-sticker--fill-green { background: var(--b-green); }
+.b-sticker--fill-blue { background: var(--b-blue); }
+.b-sticker--fill-orange { background: var(--b-orange); }
+
+/* Small black corner tab, as on the Hanuman reference and on exam sheets. */
+.b-corner::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 18px;
+  height: 18px;
+  background: var(--b-on-paper);
+  border-radius: 0 calc(var(--b-r-lg) - 4px) 0 4px;
+  pointer-events: none;
+}
+
+.b-tilt-l { rotate: -2deg; }
+.b-tilt-r { rotate: 1.6deg; }
+
+/* Dark panel with a hand-ruled outline */
+.b-sheet {
+  background: var(--b-ink-2);
+  border: 1.5px solid var(--b-line-strong);
+  border-radius: var(--b-r-lg);
+}
+
+.b-paper {
+  background: var(--b-paper);
+  color: var(--b-on-paper);
+}
+
+/* ------------------------------------------------------------------ */
+/* Buttons: chunky, pressable                                          */
+/* ------------------------------------------------------------------ */
+
+.b-btn {
+  --b-btn-bg: var(--b-yellow);
+  --b-btn-fg: var(--b-on-paper);
+  --b-btn-shadow: var(--b-paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: var(--b-stroke) solid var(--b-on-paper);
+  border-radius: 999px;
+  background: var(--b-btn-bg);
+  color: var(--b-btn-fg);
+  font: 800 16px/1 var(--b-font-text);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 0 var(--b-btn-shadow);
+  transition:
+    transform var(--b-t-fast) var(--b-ease),
+    box-shadow var(--b-t-fast) var(--b-ease),
+    background-color var(--b-t-fast) var(--b-ease);
+}
+
+.b-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 var(--b-btn-shadow);
+}
+
+.b-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 0 var(--b-btn-shadow);
+}
+
+.b-btn--ghost {
+  --b-btn-bg: transparent;
+  --b-btn-fg: var(--b-text);
+  --b-btn-shadow: transparent;
+  border-color: var(--b-text);
+}
+
+.b-btn--ghost:hover {
+  --b-btn-shadow: var(--b-pink);
+}
+
+.b-btn--paper {
+  --b-btn-bg: var(--b-paper);
+  --b-btn-shadow: var(--b-on-paper);
+}
+
+.b-btn--pink { --b-btn-bg: var(--b-pink); }
+.b-btn--green { --b-btn-bg: var(--b-green); }
+.b-btn--ink {
+  --b-btn-bg: var(--b-on-paper);
+  --b-btn-fg: var(--b-paper);
+  --b-btn-shadow: var(--b-on-paper);
+}
+
+/* buttons placed on paper/colour surfaces cast an ink shadow */
+.b-on-paper .b-btn,
+.b-sticker .b-btn {
+  --b-btn-shadow: var(--b-on-paper);
+}
+
+.b-on-paper .b-btn--ghost,
+.b-sticker .b-btn--ghost {
+  --b-btn-fg: var(--b-on-paper);
+  border-color: var(--b-on-paper);
+}
+
+.b-btn--sm {
+  min-height: 42px;
+  padding: 0 16px;
+  font-size: 14px;
+  box-shadow: 3px 3px 0 0 var(--b-btn-shadow);
+}
+
+.b-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  font: 800 12px/1 var(--b-font-text);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--b-text-2);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ */
+/* Answer bubbles                                                      */
+/* ------------------------------------------------------------------ */
+
+.b-bubble {
+  --b-bubble-size: 1.15em;
+  display: inline-grid;
+  place-items: center;
+  width: var(--b-bubble-size);
+  height: var(--b-bubble-size);
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  font: 800 0.62em/1 var(--b-font-text);
+  color: inherit;
+  transition: background-color var(--b-t-fast) var(--b-ease), color var(--b-t-fast) var(--b-ease);
+}
+
+.b-bubble[data-state="filled"] {
+  background: currentColor;
+}
+
+.b-bubble[data-state="filled"] > * {
+  color: var(--b-ink);
+}
+
+.b-bubble[data-state="half"] {
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
+.b-bubble[data-state="wrong"] {
+  color: var(--b-coral);
+  background:
+    linear-gradient(45deg, transparent 44%, currentColor 44% 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, currentColor 44% 56%, transparent 56%);
+}
+
+/* Registration squares (answer-sheet scanner marks) */
+.b-reg {
+  position: relative;
+  --b-reg-size: 10px;
+  --b-reg-color: var(--b-on-paper);
+  --b-reg-inset: 12px;
+}
+
+.b-reg::before,
+.b-reg::after {
+  content: "";
+  position: absolute;
+  width: var(--b-reg-size);
+  height: var(--b-reg-size);
+  background: var(--b-reg-color);
+  pointer-events: none;
+}
+
+.b-reg::before {
+  top: var(--b-reg-inset);
+  left: var(--b-reg-inset);
+}
+
+.b-reg::after {
+  right: var(--b-reg-inset);
+  bottom: var(--b-reg-inset);
+}
+
+/* ------------------------------------------------------------------ */
+/* Strips: marquee ticker and checkerboard finish line                 */
+/* ------------------------------------------------------------------ */
+
+.b-marquee {
+  --b-marquee-speed: 38s;
+  display: flex;
+  overflow: hidden;
+  border-block: var(--b-stroke) solid var(--b-on-paper);
+  background: var(--b-yellow);
+  color: var(--b-on-paper);
+  user-select: none;
+}
+
+.b-marquee-track {
+  display: flex;
+  flex: none;
+  gap: 28px;
+  padding: 14px 14px;
+  align-items: center;
+  font: 700 clamp(18px, 2.2vw, 26px)/1 var(--b-font-display);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.b-marquee-track > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .b-marquee-track {
+    animation: b-marquee var(--b-marquee-speed) linear infinite;
+  }
+
+  .b-marquee:hover .b-marquee-track,
+  .b-marquee:not([data-visible]) .b-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes b-marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.b-marquee--pink { background: var(--b-pink); }
+.b-marquee--green { background: var(--b-green); }
+.b-marquee--ink {
+  background: var(--b-on-paper);
+  color: var(--b-paper);
+  border-color: var(--b-paper);
+}
+
+.b-checker {
+  --b-check: 22px;
+  height: calc(var(--b-check) * 2);
+  background-color: var(--b-paper);
+  background-image: conic-gradient(var(--b-on-paper) 25%, transparent 0 50%, var(--b-on-paper) 0 75%, transparent 0);
+  background-size: calc(var(--b-check) * 2) calc(var(--b-check) * 2);
+}
+
+.b-checker--thin {
+  --b-check: 10px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Doodles (SVG paths drawn by the Doodle components)                   */
+/* ------------------------------------------------------------------ */
+
+.b-doodle {
+  display: inline-block;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.b-doodle path {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .b-doodle[data-draw] path {
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 700ms cubic-bezier(0.65, 0, 0.35, 1);
+    transition-delay: calc(var(--b-doodle-delay, 0ms) + var(--i, 0) * 160ms);
+  }
+
+  .b-doodle[data-draw="in"] path {
+    stroke-dashoffset: 0;
+  }
+}
+
+.b-annot {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  white-space: nowrap;
+}
+
+.b-annot > svg {
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+}
+
+.b-annot[data-mark="circle"],
+.b-annot[data-mark="box"] {
+  margin-inline: 0.3em;
+}
+
+/* Handwritten margin note, tilted, with optional arrow */
+.b-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--b-font-hand);
+  font-weight: 700;
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1;
+  color: var(--b-text);
+  rotate: -6deg;
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilities                                                           */
+/* ------------------------------------------------------------------ */
+
+.b-skip {
+  position: fixed;
+  left: 12px;
+  top: -80px;
+  z-index: 100;
+  padding: 12px 16px;
+  border-radius: var(--b-r);
+  border: var(--b-stroke) solid var(--b-on-paper);
+  background: var(--b-yellow);
+  color: var(--b-on-paper);
+  font-weight: 800;
+}
+
+.b-skip:focus {
+  top: 12px;
+}
+
+.b-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Scroll-driven entrance; progressive enhancement only. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .b-rise {
+      animation: b-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+
+    .b-pop {
+      animation: b-pop linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+    }
+  }
+}
+
+@keyframes b-rise {
+  from {
+    translate: 0 36px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes b-pop {
+  from {
+    scale: 0.86;
+    rotate: -4deg;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

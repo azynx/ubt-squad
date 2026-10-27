@@ -1,9 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight, Menu, Plus, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BookOpen, Brain, Menu, NotebookPen, Plus, Rocket, Video, X, XCircle } from "lucide-react";
 import { landingCopy, type LandingCopy, type LandingLanguage } from "./landingCopy";
+import { landingStory, SQUAD_AVATARS } from "./landingStory";
 import { AuthModal } from "../AuthModal";
 import { AnswerSheetDemo, PercentLab } from "./AnswerSheetDemo";
+import { ScrollChapters } from "./ScrollChapters";
 import { BrandMark } from "../shell/BrandMark";
+import { Annot, Doodle, Marquee } from "../../design/Doodle";
 import "./landing.css";
 
 const LANG_KEY = "ubt_landing_language";
@@ -49,57 +52,8 @@ export function LandingAuthDialog({
   );
 }
 
-/** Three friends' marks on one sheet. Purely illustrative, labelled as such. */
-function SquadSheetArt({ label }: { label: string }) {
-  const rows = 6;
-  const cols = 5;
-  // Deterministic pattern: [row, col, colour]
-  const marks: Array<[number, number, string]> = [
-    [0, 2, "var(--b-signal)"],
-    [1, 0, "var(--b-pink)"],
-    [1, 3, "var(--b-signal)"],
-    [2, 1, "var(--b-cyan)"],
-    [3, 4, "var(--b-pink)"],
-    [3, 2, "var(--b-signal)"],
-    [4, 0, "var(--b-cyan)"],
-    [5, 3, "var(--b-signal)"],
-    [5, 1, "var(--b-pink)"],
-  ];
-  return (
-    <figure className="lp-squad-art">
-      <svg viewBox="0 0 260 300" role="img" aria-label={label}>
-        {Array.from({ length: rows }, (_, r) => (
-          <g key={r}>
-            <text x="14" y={46 + r * 44} className="lp-squad-art-num">
-              {String(r + 1).padStart(2, "0")}
-            </text>
-            {Array.from({ length: cols }, (_, c) => {
-              const mark = marks.find(([mr, mc]) => mr === r && mc === c);
-              return (
-                <circle
-                  key={c}
-                  cx={68 + c * 40}
-                  cy={41 + r * 44}
-                  r="13"
-                  fill={mark ? mark[2] : "none"}
-                  stroke={mark ? mark[2] : "currentColor"}
-                  strokeWidth="2.5"
-                  style={{ "--i": r * cols + c } as React.CSSProperties}
-                  className={mark ? "lp-squad-art-mark" : undefined}
-                />
-              );
-            })}
-          </g>
-        ))}
-      </svg>
-      <figcaption>
-        <span style={{ "--c": "var(--b-signal)" } as React.CSSProperties}>A</span>
-        <span style={{ "--c": "var(--b-pink)" } as React.CSSProperties}>B</span>
-        <span style={{ "--c": "var(--b-cyan)" } as React.CSSProperties}>C</span>
-      </figcaption>
-    </figure>
-  );
-}
+const INDEX_TONES = ["yellow", "pink", "green", "blue", "orange", "paper"] as const;
+const INDEX_ICONS = [BookOpen, NotebookPen, XCircle, Rocket, Video, Brain];
 
 export function PublicLanding() {
   const [language, setLanguage] = useState<LandingLanguage>(() => {
@@ -111,8 +65,9 @@ export function PublicLanding() {
     }),
     [menu, setMenu] = useState(false),
     [auth, setAuth] = useState<"login" | "register" | null>(null);
-  const t = landingCopy[language],
-    menuTrigger = useRef<HTMLButtonElement>(null);
+  const t = landingCopy[language];
+  const s = landingStory[language];
+  const menuTrigger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const previous = document.documentElement.lang;
@@ -166,6 +121,7 @@ export function PublicLanding() {
         {t.skip}
       </a>
 
+      {/* ---------- Nav ---------- */}
       <header className="lp-nav">
         <div className="lp-wrap lp-nav-inner">
           <a href="#landing-top" className="lp-nav-brand">
@@ -229,65 +185,161 @@ export function PublicLanding() {
       </header>
 
       <main id="landing-main" tabIndex={-1}>
-        {/* 1 — Hero: the sheet */}
+        {/* ---------- 1. Hero ---------- */}
         <section className="lp-hero" aria-labelledby="lp-hero-title">
           <div className="lp-wrap lp-hero-grid">
             <div className="lp-hero-copy">
-              <p className="b-kicker lp-hero-kicker">
+              <p className="lp-hero-kicker">
                 <span className="b-bubble" data-state="filled" aria-hidden="true" /> {t.kicker}
               </p>
               <h1 id="lp-hero-title" className="b-display lp-hero-title">
-                {t.headline.map((word, i) => (
-                  <span key={word} className={i === 2 ? "lp-hero-word lp-hero-word--hl" : "lp-hero-word"}>
-                    {i === 2 ? <span className="b-hl b-hl--sweep">{word}</span> : word}
-                  </span>
-                ))}
+                <span className="lp-hero-line">
+                  <Annot mark="circle" color="var(--b-yellow)" delay={500}>
+                    {t.headline[0]}
+                  </Annot>
+                </span>
+                <span className="lp-hero-line">
+                  <span className="b-hl b-hl--pink b-hl--sweep">{t.headline[1]}</span>
+                </span>
+                <span className="lp-hero-line">
+                  <span className="b-hl b-hl--green b-hl--sweep lp-hl-late">{t.headline[2]}</span>
+                </span>
               </h1>
+              <span className="b-note lp-note lp-note--mark" aria-hidden="true">
+                {s.notes.mark}
+                <Doodle shape="arrow-curl" size={70} color="var(--b-text)" delay={900} />
+              </span>
               <p className="lp-hero-sub">{t.sub}</p>
               <div className="lp-hero-actions">
+                <span className="lp-rays" aria-hidden="true">
+                  <Doodle shape="rays" size={22} color="var(--b-yellow)" />
+                </span>
                 <button type="button" className="b-btn" onClick={start}>
                   {t.start} <ArrowUpRight size={18} aria-hidden="true" />
                 </button>
                 <button type="button" className="b-btn b-btn--ghost lp-hero-try" onClick={() => go("landing-sheet")}>
                   {t.tryIt} <ArrowDown size={18} aria-hidden="true" />
                 </button>
+                <span className="b-note lp-note lp-note--free" aria-hidden="true">
+                  {s.notes.free}
+                </span>
               </div>
               <p className="lp-hero-note">{t.heroNote}</p>
             </div>
+
             <div className="lp-hero-sheet">
+              <span className="b-note lp-note lp-note--demo" aria-hidden="true">
+                <Doodle shape="arrow-down" size={26} color="var(--b-pink)" delay={1100} />
+                {s.notes.demo}
+              </span>
               <AnswerSheetDemo t={t} />
+              <Doodle shape="star" size={58} fill color="var(--b-yellow)" className="lp-hero-star" />
+              <Doodle shape="burst" size={46} fill color="var(--b-pink)" className="lp-hero-burst" />
             </div>
           </div>
         </section>
 
-        {/* 2 — Index of what exists */}
-        <section className="lp-index" id="landing-index" tabIndex={-1} aria-labelledby="lp-index-title">
+        <Marquee items={s.marquee} />
+
+        {/* ---------- 2. Cinematic chapters ---------- */}
+        <ScrollChapters chapters={s.chapters} kicker={s.chaptersKicker} title={s.chaptersTitle} scrollLabel={s.scroll} onCta={start} />
+
+        {/* ---------- 3. Steps ---------- */}
+        <section className="lp-steps" aria-labelledby="lp-steps-title">
           <div className="lp-wrap">
-            <div className="lp-section-head">
-              <p className="b-kicker">{t.indexKicker}</p>
-              <h2 id="lp-index-title" className="b-display lp-h2">
-                {t.indexTitle}
+            <div className="lp-section-head lp-section-head--center">
+              <p className="b-kicker">{s.stepsKicker}</p>
+              <h2 id="lp-steps-title" className="b-display lp-h2">
+                {s.stepsTitle.split(". ")[0]}.{" "}
+                <Annot mark="underline" color="var(--b-pink)">
+                  {s.stepsTitle.split(". ")[1]}
+                </Annot>
               </h2>
             </div>
-            <ol className="lp-index-list">
-              {t.index.map(([title, body, tag], i) => (
-                <li key={title} className="lp-index-row b-rise">
-                  <span className="lp-index-num b-num" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                  <span className="b-chip" data-tag={tag === "SQUAD" ? "squad" : "free"}>
-                    {tag}
-                  </span>
+            <ol className="lp-steps-list">
+              {s.steps.map((step, i) => (
+                <li key={step.tag} className="lp-step b-rise">
+                  <p className="b-hand lp-step-tag">{step.tag}</p>
+                  <h3>{step.title}</h3>
+                  <p className="lp-step-body">{step.body}</p>
+                  <div className={`lp-step-ui b-sticker ${["", "b-sticker--pink", "b-sticker--green"][i]}`} aria-hidden="true">
+                    {i === 0 && (
+                      <ul className="lp-ui-subjects">
+                        {s.stepUi.subjects.map((subject, k) => (
+                          <li key={subject}>
+                            <span className="b-bubble" data-state={k === 0 ? "filled" : "empty"} />
+                            {subject}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {i === 1 && (
+                      <div className="lp-ui-question">
+                        <p>{s.stepUi.question}</p>
+                        <div>
+                          {["A", "B", "C", "D", "E"].map((letter, k) => (
+                            <span key={letter} className="b-bubble" data-state={k === 2 ? "filled" : "empty"}>
+                              <span>{letter}</span>
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    {i === 2 && (
+                      <div className="lp-ui-mistake">
+                        <span className="b-bubble" data-state="wrong" />
+                        <div>
+                          <strong>{s.stepUi.mistakeTitle}</strong>
+                          <small>{s.stepUi.mistakeBody}</small>
+                        </div>
+                      </div>
+                    )}
+                    <span className="lp-ui-sample">{s.stepUi.sample}</span>
+                  </div>
+                  {i < s.steps.length - 1 && (
+                    <Doodle shape="arrow-right" size={92} color="var(--b-text-2)" className="lp-step-arrow" delay={300} />
+                  )}
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        {/* 3 — Percent lab */}
+        {/* ---------- 4. Index as sticker cards ---------- */}
+        <section className="lp-index" id="landing-index" tabIndex={-1} aria-labelledby="lp-index-title">
+          <div className="lp-wrap">
+            <div className="lp-section-head">
+              <p className="b-kicker">{t.indexKicker}</p>
+              <h2 id="lp-index-title" className="b-display lp-h2">
+                {t.indexTitle.split(". ")[0]}.{" "}
+                <span className="b-hl b-hl--yellow">{t.indexTitle.split(". ")[1]}</span>
+              </h2>
+            </div>
+            <ol className="lp-index-grid">
+              {t.index.map(([title, body, tag], i) => {
+                const Icon = INDEX_ICONS[i] || BookOpen;
+                const tone = INDEX_TONES[i % INDEX_TONES.length];
+                return (
+                  <li key={title} className={`lp-card b-sticker b-corner b-pop ${tone === "paper" ? "" : `b-sticker--fill-${tone}`}`}>
+                    <span className="lp-card-num b-num" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <Icon className="lp-card-icon" aria-hidden="true" />
+                    <h3>{title}</h3>
+                    <p>{body}</p>
+                    <span className="lp-card-tag">{tag}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </section>
+
+        {/* ---------- 5. Percent lab (pink band) ---------- */}
         <section className="lp-lab" aria-labelledby="lp-lab-title">
+          <svg className="lp-wave lp-wave--top" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 40 V20 Q 50 0 100 20 T 200 20 T 300 20 T 400 20 T 500 20 T 600 20 T 700 20 T 800 20 T 900 20 T 1000 20 T 1100 20 T 1200 20 V40 Z" />
+          </svg>
           <div className="lp-wrap lp-lab-inner">
             <div className="lp-lab-copy">
               <p className="b-kicker">{t.labKicker}</p>
@@ -295,44 +347,45 @@ export function PublicLanding() {
                 {t.labTitle}
               </h2>
               <p>{t.labBody}</p>
+              <span className="b-note lp-note lp-note--lab" aria-hidden="true">
+                {s.notes.start}
+                <Doodle shape="arrow-right" size={80} color="var(--b-on-paper)" />
+              </span>
             </div>
             <PercentLab t={t} />
           </div>
+          <svg className="lp-wave lp-wave--bottom" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 0 V20 Q 50 40 100 20 T 200 20 T 300 20 T 400 20 T 500 20 T 600 20 T 700 20 T 800 20 T 900 20 T 1000 20 T 1100 20 T 1200 20 V0 Z" />
+          </svg>
         </section>
 
-        {/* 4 — Story */}
-        <section className="lp-story" aria-labelledby="lp-story-title">
-          <div className="lp-wrap lp-story-inner">
-            <figure className="lp-story-poster b-rise">
-              <img src="/story/project-zero/ch07/art/transport-ring.webp" alt="" loading="lazy" decoding="async" width="1536" height="1024" />
-              <figcaption>{t.storyCaption}</figcaption>
-            </figure>
-            <div className="lp-story-copy">
-              <p className="b-kicker">{t.storyKicker}</p>
-              <h2 id="lp-story-title" className="b-display lp-h2">
-                {t.storyTitle}
-              </h2>
-              <p>{t.storyBody}</p>
-              <button type="button" className="b-btn b-btn--ghost" onClick={() => setAuth("login")}>
-                {t.storyCta} <ArrowUpRight size={18} aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        </section>
-
-        {/* 5 — SQUAD */}
+        {/* ---------- 6. SQUAD: giant word with avatar stickers ---------- */}
         <section className="lp-squad" id="landing-squad" tabIndex={-1} aria-labelledby="lp-squad-title">
-          <div className="lp-wrap lp-squad-inner">
-            <div className="lp-squad-copy">
-              <p className="b-kicker">{t.squadKicker}</p>
-              <h2 id="lp-squad-title" className="b-display lp-h2">
-                {t.squadTitle}
-              </h2>
-              <p className="lp-squad-lead">{t.squadBody}</p>
+          <div className="lp-wrap">
+            <div className="lp-squad-word" aria-hidden="true">
+              <span className="b-display">{s.squadWord}</span>
+              {SQUAD_AVATARS.map((avatar, i) => (
+                <span key={avatar} className="lp-squad-avatar" style={{ ["--i" as string]: i }}>
+                  {avatar}
+                </span>
+              ))}
+              <span className="b-note lp-note lp-note--avatars">{s.squadAvatarsNote}</span>
+            </div>
+            <div className="lp-squad-grid">
+              <div className="lp-squad-copy">
+                <p className="b-kicker">{t.squadKicker}</p>
+                <h2 id="lp-squad-title" className="b-display lp-h2">
+                  {t.squadTitle}
+                </h2>
+                <p className="lp-squad-lead">{t.squadBody}</p>
+                <span className="b-note lp-note lp-note--together" aria-hidden="true">
+                  {s.notes.together} <Doodle shape="spark" size={30} color="var(--b-yellow)" />
+                </span>
+              </div>
               <ol className="lp-squad-steps">
                 {t.squadSteps.map(([title, body], i) => (
-                  <li key={title}>
-                    <span className="b-num">{i + 1}</span>
+                  <li key={title} className={`b-sticker b-rise ${["b-sticker--pink", "b-sticker--blue", "b-sticker--green"][i]}`}>
+                    <span className="lp-squad-num b-display">{i + 1}</span>
                     <div>
                       <h3>{title}</h3>
                       <p>{body}</p>
@@ -341,11 +394,12 @@ export function PublicLanding() {
                 ))}
               </ol>
             </div>
-            <SquadSheetArt label={t.squadArt} />
           </div>
         </section>
 
-        {/* 6 — Authored courses */}
+        <Marquee items={s.marquee2} tone="ink" separator="●" />
+
+        {/* ---------- 7. Authored courses ---------- */}
         <section className="lp-authors" id="landing-authors" tabIndex={-1} aria-labelledby="lp-authors-title">
           <div className="lp-wrap">
             <div className="lp-section-head">
@@ -355,13 +409,13 @@ export function PublicLanding() {
               </h2>
             </div>
             <div className="lp-authors-grid">
-              {t.authors.map((course) => (
-                <article key={course.title} className="lp-author b-rise">
-                  <span className="lp-author-mark" aria-hidden="true">
+              {t.authors.map((course, i) => (
+                <article key={course.title} className={`lp-author b-sticker b-corner b-pop ${i === 0 ? "b-sticker--fill-yellow lp-author--a" : "b-sticker--fill-blue lp-author--b"}`}>
+                  <span className="lp-author-mark b-display" aria-hidden="true">
                     {course.mark}
                   </span>
-                  <p className="b-kicker">{course.subject}</p>
-                  <h3>{course.title}</h3>
+                  <p className="lp-author-subject">{course.subject}</p>
+                  <h3 className="b-display">{course.title}</h3>
                   <p>{course.body}</p>
                 </article>
               ))}
@@ -370,18 +424,23 @@ export function PublicLanding() {
           </div>
         </section>
 
-        {/* 7 — FAQ */}
+        {/* ---------- 8. FAQ ---------- */}
         <section className="lp-faq" id="landing-faq" tabIndex={-1} aria-labelledby="lp-faq-title">
           <div className="lp-wrap lp-faq-inner">
             <div className="lp-section-head">
               <p className="b-kicker">{t.faqKicker}</p>
               <h2 id="lp-faq-title" className="b-display lp-h2">
-                {t.faqTitle}
+                <Annot mark="box" color="var(--b-blue)">
+                  {t.faqTitle}
+                </Annot>
               </h2>
+              <span className="b-note lp-note lp-note--faq" aria-hidden="true">
+                {s.notes.noScore}
+              </span>
             </div>
             <div className="lp-faq-list">
               {t.faq.map(([q, a]) => (
-                <details key={q}>
+                <details key={q} className="b-sticker">
                   <summary>
                     {q}
                     <Plus aria-hidden="true" />
@@ -393,12 +452,16 @@ export function PublicLanding() {
           </div>
         </section>
 
-        {/* 8 — Final */}
+        {/* ---------- 9. Final ---------- */}
         <section className="lp-final" aria-labelledby="lp-final-title">
-          <div className="lp-wrap">
+          <div className="b-checker" aria-hidden="true" />
+          <div className="lp-wrap lp-final-inner">
+            <Doodle shape="crown" size={64} color="var(--b-yellow)" className="lp-final-crown" />
             <h2 id="lp-final-title" className="b-display lp-final-title">
               <span>{t.finalTitle[0]}</span>
-              <span>{t.finalTitle[1]}</span>
+              <span>
+                <span className="b-hl b-hl--yellow">{t.finalTitle[1]}</span>
+              </span>
             </h2>
             <p>{t.finalSub}</p>
             <button type="button" className="b-btn" onClick={start}>
@@ -411,7 +474,7 @@ export function PublicLanding() {
       <footer className="lp-footer">
         <div className="lp-wrap lp-footer-inner">
           <BrandMark />
-          <span>{t.footer}</span>
+          <span className="b-hand lp-footer-motto">{t.footer}</span>
           <a href="#landing-top">{t.top} ↑</a>
         </div>
       </footer>

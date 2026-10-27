@@ -48,7 +48,17 @@ const ContentFactoryAdmin = React.lazy(() => import('./features/contentFactory/C
 const KnowledgeWorldsMain = React.lazy(() => import('./features/knowledgeWorlds/KnowledgeWorldsMain').then(module => ({default:module.KnowledgeWorldsMain})));
 
 const AppContent: React.FC = () => {
-  const { activeTab, setActiveTab, isAuthenticated, profileSetupError } = useApp();
+  const { activeTab, setActiveTab, isAuthenticated, profileSetupError, authLoading } = useApp();
+
+  // Hint for the static first paint in index.html: signed-in visitors get a
+  // neutral splash instead of the guest hero. Not an auth signal, UI only.
+  React.useEffect(() => {
+    if (authLoading) return;
+    try {
+      if (isAuthenticated) localStorage.setItem('ubt_auth_hint', '1');
+      else localStorage.removeItem('ubt_auth_hint');
+    } catch {}
+  }, [authLoading, isAuthenticated]);
   const [isQuestionManagerOpen, setIsQuestionManagerOpen] = React.useState(false);
   const [questionManagerSubject, setQuestionManagerSubject] = React.useState<'history' | 'math_literacy'>('math_literacy');
   const [urlCreatorId, setUrlCreatorId] = React.useState<string | null>(null);
