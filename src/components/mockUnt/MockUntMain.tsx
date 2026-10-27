@@ -118,7 +118,12 @@ export const MockUntMain: React.FC = () => {
       });
 
       let finalQuestions = questions;
-      let timeLimit = blueprint.timeLimitMinutes;
+      // Same pace as the real exam (240 min for 120 questions), scaled to this variant.
+      let timeLimit = Math.max(
+        10,
+        Math.round((blueprint.timeLimitMinutes * questions.length) / (blueprint.totalQuestions || questions.length || 1)),
+      );
+      if (warnings?.length) console.info('[mock-unt] variant notes:', warnings);
 
       // If single subject mode chosen
       if (examMode === 'subject') {

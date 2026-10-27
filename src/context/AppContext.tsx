@@ -1156,7 +1156,10 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     const q = questions.find((item) => item.id === questionId) || currentQuestionObj;
     if (!q) return { isCorrect: false, xpGained: 0, explanation: '' };
 
-    const isCorrect = q.correctAnswerId === optionId;
+    // Legacy questions carry `correctAnswerId`, canonical bank questions `correctAnswer`.
+    const correctKey = q.correctAnswerId ?? q.correctAnswer;
+    const isCorrect =
+      typeof correctKey === 'string' && correctKey.trim().toUpperCase() === String(optionId).trim().toUpperCase();
     const xpGained = isCorrect ? q.xpReward || 20 : 5;
 
     // Record standardized LearningEvent (Requirements 1, 4, 5, 6, 7)
@@ -1175,7 +1178,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       source: effectiveSource,
       correct: isCorrect,
       selectedAnswer: optionId,
-      correctAnswer: q.correctAnswerId,
+      correctAnswer: correctKey,
       responseTimeMs: timeSpentSeconds ? timeSpentSeconds * 1000 : undefined
     }).catch((err) => {
       console.debug('[LearningEventEngine] Answer event note:', err);
@@ -1212,9 +1215,9 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
           questionId,
           subjectId: q.subjectId,
           topic: q.topic,
-          questionText: q.question,
+          questionText: q.question ?? q.questionText,
           userAnswerId: optionId,
-          correctAnswerId: q.correctAnswerId,
+          correctAnswerId: correctKey,
           explanation: q.explanation,
           timestamp: new Date().toISOString(),
           resolved: false,

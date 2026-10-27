@@ -19,6 +19,7 @@ import { Question } from '../../types';
 import { safePlaySound } from '../../utils/mediaUtils';
 import { getCourseQuestions, getAvailableParagraphs } from '../../utils/courseQuestionExtractor';
 import { AliCuratorReaction, getRandomAliMessage, AliReactionType } from './AliCuratorReaction';
+import { LETTERS, QzOption } from '../../design/quiz/QuizKit';
 
 export const HotSeatView: React.FC = () => {
   const { friends, currentUser, questions, addXpNotification } = useApp();
@@ -336,42 +337,23 @@ export const HotSeatView: React.FC = () => {
             </div>
 
             {/* Option Buttons */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {activeQ.options.map((opt) => {
+            <div className="qz qz-options" role="radiogroup">
+              {activeQ.options.map((opt, i) => {
                 const isSelected = selectedOption === opt.id;
                 const isCorrect = opt.id === activeQ.correctAnswerId;
-
-                let optStyle =
-                  'bg-slate-950 border-slate-800 text-slate-200 hover:bg-slate-800 hover:border-slate-700';
-                if (selectedOption !== null) {
-                  if (isCorrect) {
-                    optStyle = 'bg-emerald-500/20 border-emerald-500 text-emerald-300 font-bold';
-                  } else if (isSelected) {
-                    optStyle = 'bg-rose-500/20 border-rose-500 text-rose-300 font-bold';
-                  } else {
-                    optStyle = 'bg-slate-950/40 border-slate-900 text-slate-500 opacity-50';
-                  }
-                }
-
+                const state =
+                  selectedOption !== null ? (isCorrect ? 'right' : isSelected ? 'wrong' : 'dim') : 'idle';
                 return (
-                  <button
+                  <QzOption
                     key={opt.id}
                     id={`hotseat-opt-${opt.id}`}
+                    letter={LETTERS[i] ?? opt.id}
+                    text={opt.text}
+                    state={state}
+                    fresh={selectedOption !== null}
                     disabled={selectedOption !== null || !isPlaying}
-                    onClick={() => handleSelectOption(opt.id)}
-                    className={`p-4 rounded-xl border text-left text-sm transition-all flex items-start gap-3 ${optStyle}`}
-                  >
-                    <span className="w-6 h-6 rounded-lg bg-slate-800 flex items-center justify-center font-bold text-xs shrink-0 text-slate-300">
-                      {opt.id}
-                    </span>
-                    <span className="flex-1 leading-normal">{opt.text}</span>
-                    {selectedOption !== null && isCorrect && (
-                      <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-                    )}
-                    {selectedOption !== null && isSelected && !isCorrect && (
-                      <XCircle className="w-5 h-5 text-rose-400 shrink-0" />
-                    )}
-                  </button>
+                    onSelect={() => handleSelectOption(opt.id)}
+                  />
                 );
               })}
             </div>

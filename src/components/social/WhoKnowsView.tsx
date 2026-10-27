@@ -15,6 +15,7 @@ import confetti from 'canvas-confetti';
 import { useApp } from '../../context/AppContext';
 import { Question } from '../../types';
 import { safePlaySound } from '../../utils/mediaUtils';
+import { LETTERS, QzOption } from '../../design/quiz/QuizKit';
 
 export const WhoKnowsView: React.FC = () => {
   const { currentUser, friends, questions, addXpNotification } = useApp();
@@ -259,44 +260,23 @@ export const WhoKnowsView: React.FC = () => {
                 </div>
 
                 {/* Options (enabled for buzzer winner) */}
-                <div className="space-y-2.5">
-                  {activeQ.options.map((opt) => {
+                <div className="qz qz-options" role="radiogroup">
+                  {activeQ.options.map((opt, i) => {
                     const isSelected = selectedOption === opt.id;
                     const isCorrect = opt.id === activeQ.correctAnswerId;
-
-                    let optClass =
-                      'bg-slate-950 border-slate-800 text-slate-300 hover:bg-slate-800';
-                    if (selectedOption !== null) {
-                      if (isCorrect) {
-                        optClass = 'bg-emerald-500/20 border-emerald-500 text-emerald-300 font-bold';
-                      } else if (isSelected) {
-                        optClass = 'bg-rose-500/20 border-rose-500 text-rose-300 font-bold';
-                      } else {
-                        optClass = 'bg-slate-950/40 border-slate-900 text-slate-500 opacity-50';
-                      }
-                    }
-
+                    const state =
+                      selectedOption !== null ? (isCorrect ? 'right' : isSelected ? 'wrong' : 'dim') : 'idle';
                     return (
-                      <button
+                      <QzOption
                         key={opt.id}
                         id={`whoknows-opt-${opt.id}`}
+                        letter={LETTERS[i] ?? opt.id}
+                        text={opt.text}
+                        state={state}
+                        fresh={selectedOption !== null}
                         disabled={selectedOption !== null || !buzzerWinner.isMe}
-                        onClick={() => handleSelectOption(opt.id)}
-                        className={`w-full p-3.5 rounded-xl border text-left text-xs sm:text-sm transition-all flex items-center justify-between ${optClass}`}
-                      >
-                        <div className="flex items-center gap-3">
-                          <span className="w-6 h-6 rounded bg-slate-800 flex items-center justify-center font-bold text-xs">
-                            {opt.id}
-                          </span>
-                          <span>{opt.text}</span>
-                        </div>
-                        {selectedOption !== null && isCorrect && (
-                          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-                        )}
-                        {selectedOption !== null && isSelected && !isCorrect && (
-                          <XCircle className="w-5 h-5 text-rose-400 shrink-0" />
-                        )}
-                      </button>
+                        onSelect={() => handleSelectOption(opt.id)}
+                      />
                     );
                   })}
                 </div>

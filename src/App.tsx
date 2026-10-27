@@ -264,8 +264,8 @@ const AppContent: React.FC = () => {
       </div>
 
       <React.Suspense fallback={null}>
-        {/* Floating curator widget (Ali); hidden where it would cover a composer or call controls */}
-        {activeTab !== 'chat' && activeTab !== 'study' && (
+        {/* Floating curator widget (Ali); hidden where it would cover a composer, call controls or exam answers */}
+        {activeTab !== 'chat' && activeTab !== 'study' && activeTab !== 'mock_unt' && (
           <div className="squad-study-widget"><AliCuratorWidget /></div>
         )}
 

@@ -23,6 +23,7 @@ import { useApp } from '../../context/AppContext';
 import { doc, setDoc } from 'firebase/firestore';
 import { db } from '../../lib/firebase';
 import { AliVideoLessonPlayer } from './AliVideoLessonPlayer';
+import { LETTERS, QzOption } from '../../design/quiz/QuizKit';
 import {
   recordQuestionAttempt,
   recordRecallAttempt,
@@ -573,35 +574,21 @@ export const AliLessonPlayer: React.FC<AliLessonPlayerProps> = ({
             </h2>
 
             {/* Options */}
-            <div className="space-y-2.5 mb-5">
+            <div className="qz qz-options mb-5" role="radiogroup">
               {activeQuestion.options.map((option, i) => {
                 const isSelected = selectedOption === i;
                 const isCorrect = i === activeQuestion.correct;
-
-                let btnStyle = 'bg-slate-800/70 border-slate-700/80 text-slate-200 hover:bg-slate-750 hover:border-slate-600';
-                if (isAnswerSubmitted) {
-                  if (isCorrect) {
-                    btnStyle = 'bg-emerald-500/20 border-emerald-500 text-emerald-200 font-bold';
-                  } else if (isSelected) {
-                    btnStyle = 'bg-rose-500/20 border-rose-500 text-rose-300';
-                  } else {
-                    btnStyle = 'opacity-40 bg-slate-800/40 border-slate-800 text-slate-400';
-                  }
-                }
-
+                const state = isAnswerSubmitted ? (isCorrect ? 'right' : isSelected ? 'wrong' : 'dim') : 'idle';
                 return (
-                  <button
+                  <QzOption
                     key={i}
+                    letter={LETTERS[i] ?? String(i + 1)}
+                    text={option}
+                    state={state}
+                    fresh={isAnswerSubmitted}
                     disabled={isAnswerSubmitted}
-                    onClick={() => handleSelectAnswer(i)}
-                    className={`w-full text-left min-h-[48px] p-3.5 sm:p-4 rounded-2xl border text-xs sm:text-sm transition-all flex items-center justify-between gap-3 touch-manipulation ${btnStyle}`}
-                  >
-                    <span className="leading-snug">{option}</span>
-                    {isAnswerSubmitted && isCorrect && <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />}
-                    {isAnswerSubmitted && isSelected && !isCorrect && (
-                      <XCircle className="w-5 h-5 text-rose-400 shrink-0" />
-                    )}
-                  </button>
+                    onSelect={() => handleSelectAnswer(i)}
+                  />
                 );
               })}
             </div>

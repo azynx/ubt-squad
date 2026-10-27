@@ -14,6 +14,7 @@ import {
 import confetti from 'canvas-confetti';
 import { useApp } from '../context/AppContext';
 import { Question } from '../types';
+import { LETTERS, QzOption, QzPlate } from '../design/quiz/QuizKit';
 
 export const FriendBattle: React.FC = () => {
   const { questions, friends, currentUser, answerQuestion } = useApp();
@@ -252,33 +253,34 @@ export const FriendBattle: React.FC = () => {
 
           {/* Active Question Box */}
           {battleQuestions[currentIndex] && (
-            <div className="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl space-y-5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-amber-400 uppercase tracking-wider">
-                  {battleQuestions[currentIndex].topic}
-                </span>
-                <span className="text-xs font-mono text-slate-400">
-                  +{battleQuestions[currentIndex].xpReward} ұпай
-                </span>
-              </div>
+            <div className="qz" style={{ display: 'grid', gap: 18 }}>
+              <QzPlate
+                key={currentIndex}
+                className="qz-enter"
+                tab={currentIndex + 1}
+                shadow="var(--b-pink)"
+                meta={
+                  <>
+                    {battleQuestions[currentIndex].topic && (
+                      <span className="qz-chip">{battleQuestions[currentIndex].topic}</span>
+                    )}
+                    <span className="qz-chip">+{battleQuestions[currentIndex].xpReward} ұпай</span>
+                  </>
+                }
+              >
+                <h2 className="qz-question" id="battle-question">
+                  {battleQuestions[currentIndex].question}
+                </h2>
+              </QzPlate>
 
-              <h2 className="text-base sm:text-lg font-bold text-white leading-relaxed">
-                {battleQuestions[currentIndex].question}
-              </h2>
-
-              {/* Answer options */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                {battleQuestions[currentIndex].options.map((opt) => (
-                  <button
+              <div className="qz-options" role="radiogroup" aria-labelledby="battle-question">
+                {battleQuestions[currentIndex].options.map((opt, i) => (
+                  <QzOption
                     key={opt.id}
-                    onClick={() => handleAnswer(opt.id)}
-                    className="p-4 rounded-2xl bg-slate-800/80 hover:bg-amber-500 hover:text-slate-950 text-slate-200 border border-slate-700 text-left transition-all font-semibold text-sm flex items-center gap-3 cursor-pointer group"
-                  >
-                    <span className="w-7 h-7 rounded-lg bg-slate-700 group-hover:bg-slate-900 group-hover:text-amber-400 flex items-center justify-center text-xs font-bold shrink-0">
-                      {opt.id}
-                    </span>
-                    <span>{opt.text}</span>
-                  </button>
+                    letter={LETTERS[i] ?? opt.id}
+                    text={opt.text}
+                    onSelect={() => handleAnswer(opt.id)}
+                  />
                 ))}
               </div>
             </div>
