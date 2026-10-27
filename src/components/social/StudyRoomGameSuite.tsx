@@ -29,7 +29,8 @@ import {
   Lock,
   CreditCard,
   ExternalLink,
-  ShieldAlert
+  ShieldAlert,
+  Skull
 } from 'lucide-react';
 import { doc, updateDoc, collection, addDoc } from 'firebase/firestore';
 import confetti from 'canvas-confetti';
@@ -40,6 +41,8 @@ import { safePlaySound } from '../../utils/mediaUtils';
 import { getAvailableParagraphs, getCourseQuestions, ParagraphOption } from '../../utils/courseQuestionExtractor';
 import { AliCuratorReaction, getRandomAliMessage, AliReactionType } from './AliCuratorReaction';
 import { checkAliCourseAccess } from '../../utils/courseAccess';
+import { HotSeatGame, TeacherGame, SurvivalGame, SquadPodium, initialGameState, SquadPlayer } from './squadGames/SquadGames';
+import { correctId, sameId } from '../../design/quiz/QuizKit';
 
 interface StudyRoomGameSuiteProps {
   room: StudyRoom;
@@ -230,10 +233,10 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
       });
 
       const modeTitles: Partial<Record<EducationalGameMode, string>> = {
-        hotseat: '🔥 Горячая стулья',
-        whoknows: '⚡ Кто бірінші?',
+        hotseat: '🔥 Ыстық орындық',
+        whoknows: '⚡ Кім бірінші?',
         teacher: '👨‍🏫 Мен мұғаліммін',
-        quiz: '🏆 Квиз-сайыс',
+        quiz: '💀 Ең ақылды аман қалады',
         battle: '⚔️ Battle'
       };
 
@@ -257,6 +260,8 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
         startedAt: new Date().toISOString(),
         creatorUid: currentUser.id,
         isMultiplayer: true,
+        // Per-mode state for the SQUAD LIVE games (hot seat table, chalkboard, survival lives).
+        ...initialGameState(selectedMode, eligiblePlayers.map((p) => ({ uid: p.uid, name: p.name || 'Оқушы', avatar: p.avatar })), { uid: currentUser.id, name: currentUser.name || 'Мұғалім', avatar: currentUser.avatar }),
         curatorReaction: {
           type: 'starting',
           message: getRandomAliMessage('starting'),
@@ -496,6 +501,15 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
     }
   };
 
+  const squadPlayers: SquadPlayer[] = onlineParticipants.map((p) => ({ uid: p.uid, name: p.name || 'Оқушы', avatar: p.avatar }));
+  if (!squadPlayers.some((p) => p.uid === currentUser.id)) squadPlayers.unshift({ uid: currentUser.id, name: currentUser.name || 'Оқушы', avatar: currentUser.avatar });
+
+  // Answers inside the SQUAD LIVE games feed progress and the end-of-game mistake list.
+  const recordAnswer = (q: Question, optionId: string) => {
+    try { answerQuestion(q.id, optionId, 5, q); } catch {}
+    if (!sameId(optionId, correctId(q as any))) setLocalMistakes((prev) => [...prev, { q, selectedOptId: optionId }]);
+  };
+
   // Sorted Leaderboard
   const sortedScores = Object.entries(activeQuiz?.scores || {})
     .map(([uid, score]) => {
@@ -557,31 +571,34 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
           <label className="block text-xs font-black text-slate-300 uppercase tracking-wider">
             1. Ойын режимін таңдаңыз:
           </label>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div className="sg-modecards" role="radiogroup" aria-label="Ойын режимі">
             {[
-              { id: 'hotseat', label: '🔥 Горячая стулья', desc: 'Кезекпен жауап беру' },
-              { id: 'whoknows', label: '⚡ Кто бірінші?', desc: 'Блиц / батырма басу' },
-              { id: 'teacher', label: '👨‍🏫 Мен мұғаліммін', desc: 'Түсіндіру & бағалау' },
-              { id: 'quiz', label: '🏆 Квиз-сайыс', desc: 'Барлығы бір уақытта' },
-              { id: 'battle', label: '⚔️ Battle', desc: '1v1 / Дуэль' }
-            ].map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => {
-                  setSelectedMode(m.id as EducationalGameMode);
-                  if (onSwitchMode) onSwitchMode(m.id);
-                }}
-                className={`p-3 rounded-2xl border text-left transition-all ${
-                  selectedMode === m.id
-                    ? 'bg-amber-500/15 border-amber-500 text-white shadow-lg shadow-amber-500/10 scale-[1.01]'
-                    : 'bg-slate-800/80 border-slate-700/80 text-slate-300 hover:border-slate-600'
-                }`}
-              >
-                <div className="text-xs sm:text-sm font-black text-amber-400">{m.label}</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">{m.desc}</div>
-              </button>
-            ))}
+              { id: 'hotseat', icon: Flame, tone: 'orange', label: 'Ыстық орындық', desc: 'Бөтелке таңдайды, класс сұрайды' },
+              { id: 'quiz', icon: Skull, tone: 'pink', label: 'Ең ақылды аман қалады', desc: '3 өмір · 15 секунд · соңғы қалған жеңеді' },
+              { id: 'teacher', icon: GraduationCap, tone: 'green', label: 'Мен мұғаліммін', desc: 'Бор тақта, сұрақ, кездейсоқ оқушы' },
+              { id: 'whoknows', icon: Zap, tone: 'yellow', label: 'Кім бірінші?', desc: 'Батырманы бірінші бас' },
+              { id: 'battle', icon: Swords, tone: 'blue', label: 'Battle', desc: '1v1 дуэль' }
+            ].map((m) => {
+              const Icon = m.icon;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={selectedMode === m.id}
+                  className="sg-modecard"
+                  data-tone={m.tone}
+                  onClick={() => {
+                    setSelectedMode(m.id as EducationalGameMode);
+                    if (onSwitchMode) onSwitchMode(m.id);
+                  }}
+                >
+                  <span className="sg-modecard-icon"><Icon size={22} /></span>
+                  <strong>{m.label}</strong>
+                  <small>{m.desc}</small>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -807,8 +824,11 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
   // 3. FINISHED / RESULTS VIEW
   // ========================================================
   if (activeQuiz.status === 'finished') {
-    const totalQuestions = activeQuiz.questions?.length || 20;
-    const myScore = activeQuiz.scores?.[currentUser.id] || 0;
+    // Count real answers (scores can include speed bonuses or spoken hot-seat answers).
+    const myAnswers = Object.values(activeQuiz.answers?.[currentUser.id] || {});
+    const usesAnswerLog = ['quiz', 'teacher'].includes(activeQuiz.gameMode) && myAnswers.length > 0;
+    const totalQuestions = usesAnswerLog ? myAnswers.length : activeQuiz.questions?.length || 20;
+    const myScore = usesAnswerLog ? myAnswers.filter((a: any) => a?.isCorrect).length : activeQuiz.scores?.[currentUser.id] || 0;
     const accuracy = Math.round((myScore / Math.max(1, totalQuestions)) * 100);
 
     return (
@@ -824,11 +844,17 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
             <span className="text-4xl">🏆</span>
             <h3 className="text-lg font-black text-white mt-1">Ойын нәтижелері</h3>
             <p className="text-xs text-slate-400">
-              Сіздің нәтижеңіз: <strong className="text-amber-400">{myScore}/{totalQuestions}</strong> ({accuracy}%)
+              {activeQuiz.gameMode === 'hotseat' ? (
+                <>Орындықтағы дұрыс жауаптарыңыз: <strong className="text-amber-400">{myScore}</strong></>
+              ) : (
+                <>Сіздің нәтижеңіз: <strong className="text-amber-400">{myScore}/{totalQuestions}</strong> ({accuracy}%)</>
+              )}
             </p>
           </div>
 
-          <div className="space-y-2">
+          <SquadPodium quiz={activeQuiz} players={squadPlayers} me={{ uid: currentUser.id, name: currentUser.name || 'Оқушы', avatar: currentUser.avatar }} />
+
+          <div className="space-y-2" hidden={['hotseat', 'teacher', 'quiz'].includes(activeQuiz.gameMode)}>
             {sortedScores.map((player, idx) => (
               <div
                 key={player.uid}
@@ -910,6 +936,14 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
           </button>
 
           <button
+            onClick={() => updateDoc(doc(db, 'studyRooms', room.id), { 'activeQuiz.status': 'idle' }).catch(() => {})}
+            className="w-full sm:flex-1 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all"
+          >
+            <RotateCcw className="w-4 h-4" />
+            <span>Тағы ойнау</span>
+          </button>
+
+          <button
             onClick={handleResetOrReturn}
             className="w-full sm:flex-1 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition-all"
           >
@@ -933,9 +967,24 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
     );
   }
 
+  // SQUAD LIVE games have their own stages.
+  if (activeQuiz.gameMode === 'hotseat' || activeQuiz.gameMode === 'teacher' || activeQuiz.gameMode === 'quiz') {
+    const props = {
+      room,
+      quiz: activeQuiz,
+      players: squadPlayers,
+      me: { uid: currentUser.id, name: currentUser.name || 'Оқушы', avatar: currentUser.avatar },
+      canControl,
+      onAnswered: recordAnswer,
+      onXp: addXpNotification
+    };
+    return activeQuiz.gameMode === 'hotseat' ? <HotSeatGame {...props} /> : activeQuiz.gameMode === 'teacher' ? <TeacherGame {...props} /> : <SurvivalGame {...props} />;
+  }
+
   // Hot Seat active check
-  const isHotSeat = activeQuiz.gameMode === 'hotseat';
-  const isTeacherMode = activeQuiz.gameMode === 'teacher';
+  // (hot seat / teacher now have their own stages above; kept for older saved games)
+  const isHotSeat = (activeQuiz.gameMode as string) === 'hotseat';
+  const isTeacherMode = (activeQuiz.gameMode as string) === 'teacher';
   const isBattleMode = activeQuiz.gameMode === 'battle';
   const isWhoKnows = activeQuiz.gameMode === 'whoknows';
 

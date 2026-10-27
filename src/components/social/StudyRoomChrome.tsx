@@ -55,7 +55,7 @@ function Equalizer({ level }: { level: number }) {
   return <span className="sr-eq" aria-hidden="true">{[0.6, 1, 0.75].map((k, i) => <i key={i} style={{ transform: `scaleY(${Math.max(0.2, Math.min(1, level * k * 1.6))})` }}/>)}</span>;
 }
 
-export function RoomParticipant({ name, avatar, stream, local, camera, mic, hand, active, connecting, tone = 'yellow', onPin }: { name:string; avatar?:string; stream?:MediaStream; local?:boolean; camera:boolean; mic:boolean; hand?:boolean; active?:boolean; connecting?:boolean; tone?:RoomTone; onPin?:()=>void }) {
+export function RoomParticipant({ name, avatar, stream, local, camera, mic, hand, active, connecting, tone = 'yellow', badge, onPin }: { name:string; avatar?:string; stream?:MediaStream; local?:boolean; camera:boolean; mic:boolean; hand?:boolean; active?:boolean; connecting?:boolean; tone?:RoomTone; badge?:string; onPin?:()=>void }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [audioBlocked, setAudioBlocked] = useState(false);
   useEffect(() => { const video=ref.current; if (!video) return; video.srcObject=stream || null; if (stream) void video.play().then(()=>setAudioBlocked(false)).catch(()=>setAudioBlocked(true)); return () => { video.srcObject=null; }; },[stream]);
@@ -68,6 +68,7 @@ export function RoomParticipant({ name, avatar, stream, local, camera, mic, hand
     {!hasVideo && <div className="sr-avatar"><span style={{ ['--sr-ring' as any]: 1 + level * 0.5 }}>{avatar || name.slice(0,2)}</span><small>{connecting ? 'Байланыс орнатылуда…' : 'Камера өшірулі'}</small></div>}
     {connecting && <span className="sr-connecting" title="Қосылуда"><Loader2 size={14} className="animate-spin"/> <span>Қосылуда</span></span>}
     {onPin && <button className="sr-pin" onClick={onPin} aria-label={active ? `${name}: сахнадан түсіру` : `${name}: сахнаға шығару`} aria-pressed={!!active} title={active ? 'Сахнадан түсіру' : 'Сахнаға шығару'}>{active ? <PinOff size={16}/> : <Pin size={16}/>}</button>}
+    {badge && <span className="sr-gamebadge">{badge}</span>}
     {hand && <span className="sr-hand" title="Қол көтерді"><Hand size={16}/> <span>Қол көтерді</span></span>}
     {audioBlocked && !local && <button className="sr-audio-retry" onClick={() => { void ref.current?.play().then(()=>setAudioBlocked(false)).catch(()=>{}); }}><Volume2 size={16}/> Дыбысты қосу</button>}
     <footer>

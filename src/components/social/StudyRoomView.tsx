@@ -888,14 +888,36 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
   const peers = onlineParticipants
     .filter((p) => p.uid !== currentUser.id)
     .sort((a, b) => Number(b.uid === pinned) - Number(a.uid === pinned));
-  const spotlightUid = pinned || (room.activeQuiz?.gameMode === 'teacher'
-    ? (room.activeQuiz?.teacherPlayerId || room.activeQuiz?.teacherStudentId)
-    : (room.activeQuiz?.currentActivePlayerId || room.activeQuiz?.hotSeatStudentId));
+  // A running game puts its main person on the stage: the hot-seat sitter, the teacher,
+  // or the buzzer/active player in the older modes. Survival has no single star.
+  const aq = room.activeQuiz;
+  const gameLive = !!aq && aq.status === 'in_progress';
+  const gameSpot: string | undefined = !gameLive ? undefined
+    : aq!.gameMode === 'hotseat' ? aq!.hs?.seatUid
+    : aq!.gameMode === 'teacher' ? (aq!.tc?.teacherUid || aq!.teacherPlayerId || aq!.teacherStudentId)
+    : aq!.gameMode === 'quiz' ? undefined
+    : (aq!.currentActivePlayerId || aq!.hotSeatStudentId);
+  const spotlightUid = pinned || gameSpot;
+  const gameBadge = (uid: string): string | undefined => {
+    if (!gameLive) return undefined;
+    if (aq!.gameMode === 'hotseat') return aq!.hs?.seatUid === uid ? '🔥 Орындықта' : aq!.hs?.askerUid === uid ? '❓ Сұрайды' : undefined;
+    if (aq!.gameMode === 'teacher') return aq!.tc?.teacherUid === uid ? '✏️ Мұғалім' : aq!.tc?.calledUid === uid ? '🙋 Жауап береді' : undefined;
+    if (aq!.gameMode === 'quiz' && aq!.sv?.phase && aq!.sv.phase !== 'ready') {
+      const l = aq!.sv.lives?.[uid];
+      return typeof l === 'number' ? (l > 0 ? '❤️'.repeat(l) : '💀 Шықты') : undefined;
+    }
+    return undefined;
+  };
+  const gameLabel = !gameLive ? '' : aq!.gameMode === 'hotseat' ? `🔥 Ыстық орындық${aq!.hs?.seatUid ? ` · ${onlineParticipants.find((p) => p.uid === aq!.hs?.seatUid)?.name || ''} орындықта` : ''}`
+    : aq!.gameMode === 'teacher' ? '✏️ Мен мұғаліммін · сабақ жүріп жатыр'
+    : aq!.gameMode === 'quiz' ? `💀 Ең ақылды аман қалады · раунд ${(aq!.sv?.round || 0) + 1}`
+    : '🎮 Ойын жүріп жатыр';
   // Tiles in the grid: you, the others, or the invite seat while you are alone.
   const tileCount = 1 + Math.max(1, peers.length);
   // Stage only while the pinned person is still here (a pin on someone who left falls back to the grid).
   const pinnedHere = pinned === currentUser.id || peers.some((p) => p.uid === pinned);
-  const layout = pinnedHere || sharedStream ? 'stage' : 'grid';
+  const spotHere = !!gameSpot && (gameSpot === currentUser.id || peers.some((p) => p.uid === gameSpot)) && tileCount > 2;
+  const layout = pinnedHere || sharedStream || spotHere ? 'stage' : 'grid';
   const roomKind = room.roomType === 'solo_dating' ? 'Танысу бөлмесі' : `Сквад · ${room.groupName || currentGroup?.name || 'топ'}`;
   const panelTitle = sidebar === 'people' ? 'Қатысушылар' : sidebar === 'activities' ? 'Бірге не істейміз?' : 'Бөлме чаты';
   const toggleSidebar = (tab: 'chat' | 'people' | 'activities') => {
@@ -990,6 +1012,11 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
 
       <div className="sr-workspace">
         <section className="sr-videos" aria-label="Қатысушылар бейнесі">
+          {gameLive && stage === 'call' && (
+            <button className="sr-gamebar" data-mode={aq!.gameMode} onClick={() => setStage('activity')}>
+              <span className="sr-live-dot" data-on="true" /> <span>{gameLabel}</span> <b>Ойынға өту <Zap size={14} /></b>
+            </button>
+          )}
           {sharedStream && (
             <div className="sr-share">
               <MediaStreamTile stream={sharedStream} muted />
@@ -1006,7 +1033,8 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
               camera={isVideoOn && isCallJoined}
               mic={isMicOn && isCallJoined}
               hand={isHandRaised}
-              active={pinned === currentUser.id}
+              active={spotlightUid === currentUser.id}
+              badge={gameBadge(currentUser.id)}
               onPin={() => setPinned(pinned === currentUser.id ? null : currentUser.id)}
             />
             {peers.map((peer, i) => (
@@ -1020,6 +1048,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
                 mic={peer.micEnabled !== false}
                 hand={peer.handRaised}
                 active={spotlightUid === peer.uid}
+                badge={gameBadge(peer.uid)}
                 connecting={isCallJoined && !remoteStreams.has(peer.uid)}
                 onPin={() => setPinned(pinned === peer.uid ? null : peer.uid)}
               />
@@ -1034,11 +1063,11 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
           {/* Section 23: "Не істейміз?" Activity Switcher */}
           <div className="sr-modebar" role="group" aria-label="Не істейміз?">
             {[
-              { id: 'focus', label: 'Focus Sprint', icon: Clock },
-              { id: 'hotseat', label: 'Hot Seat', icon: Flame },
-              { id: 'whoknows', label: 'Кім бірінші?', icon: Zap },
+              { id: 'hotseat', label: 'Ыстық орындық', icon: Flame },
+              { id: 'quiz', label: 'Ең ақылды аман қалады', icon: Trophy },
               { id: 'teacher', label: 'Мен мұғаліммін', icon: GraduationCap },
-              { id: 'quiz', label: 'Квиз-сайыс', icon: Trophy },
+              { id: 'whoknows', label: 'Кім бірінші?', icon: Zap },
+              { id: 'focus', label: 'Focus Sprint', icon: Clock },
               { id: 'battle', label: 'Battle', icon: Swords },
               { id: 'study', label: 'Материал оқу', icon: BookOpen },
               { id: 'feynman', label: 'Feynman 60с', icon: Clock },
@@ -1120,7 +1149,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
 
           {sidebar === 'activities' && (
             <div className="sr-modes">
-              {[['quiz', 'Quiz Arena', 'Барлығы бірге жауап береді'], ['hotseat', 'Hot Seat', 'Кезекпен түсіндіріп жауап беру'], ['teacher', 'Teacher Mode', 'Үйрет, талқыла, бағала'], ['battle', 'Battle', 'Білім сайысы'], ['focus', 'Focus Sprint', '25 минут ортақ зейін'], ['study', 'Материал оқу', 'Бір тақырыпты бірге талдау'], ['whoknows', 'Кім бірінші?', 'Жылдам жауап'], ['feynman', 'Feynman', '60 секундта түсіндір'], ['friend_q', 'Досыңа сұрақ', 'Сұрақпен бөлісу']].map(([id, title, desc]) => (
+              {[['hotseat', 'Ыстық орындық', 'Бөтелке таңдайды, класс сұрақ қояды'], ['quiz', 'Ең ақылды аман қалады', '3 өмір, соңғы қалған жеңеді'], ['teacher', 'Мен мұғаліммін', 'Бор тақта, сұрақ, кездейсоқ оқушы'], ['battle', 'Battle', 'Білім сайысы'], ['focus', 'Focus Sprint', '25 минут ортақ зейін'], ['study', 'Материал оқу', 'Бір тақырыпты бірге талдау'], ['whoknows', 'Кім бірінші?', 'Жылдам жауап'], ['feynman', 'Feynman', '60 секундта түсіндір'], ['friend_q', 'Досыңа сұрақ', 'Сұрақпен бөлісу']].map(([id, title, desc]) => (
                 <button key={id} aria-pressed={activeMode === id} onClick={() => { handleSwitchActivity(id); setStage('activity'); setSidebar(null); }}>
                   <strong>{title}</strong><span>{desc}</span><Zap size={18} />
                 </button>
