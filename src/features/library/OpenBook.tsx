@@ -5,21 +5,10 @@ import { AnimatePresence, m, spring, useReducedMotion } from '../../design/motio
 import { BookCover } from './BookCover';
 import { LIBRARY_AUTHOR, LIBRARY_EDITION, type BookEntry, type LibraryBook } from './books';
 import { LEVELS, type SelfLevel } from './libraryPlan';
+import { topicContent } from './content';
+import { PageFoot, TopicPage } from './TopicPage';
 
 type Phase = 'fly' | 'open' | 'read';
-
-/** Every page carries the SQUAD mark and its page number, like a printed book. */
-function PageFoot({ page }: { page: number | string }) {
-  return (
-    <footer className="lb-page-foot">
-      <span className="lb-page-brand">
-        <BrandGlyph size={14} />
-        ҰБТ SQUAD
-      </span>
-      <span className="lb-page-num">{page}</span>
-    </footer>
-  );
-}
 
 function TitlePage({ book, level }: { book: LibraryBook; level?: SelfLevel }) {
   return (
@@ -68,9 +57,18 @@ function ContentsPage({ book, onOpen }: { book: LibraryBook; onOpen: (entry: Boo
           <ol>
             {part.entries.map(entry => (
               <li key={entry.page}>
-                <button type="button" className="lb-entry" data-kind={entry.kind} onClick={() => onOpen(entry)}>
+                <button
+                  type="button"
+                  className="lb-entry"
+                  data-kind={entry.kind}
+                  data-ready={!!topicContent(book.id, entry.number)}
+                  onClick={() => onOpen(entry)}
+                >
                   <span className="lb-entry-num">{entry.kind === 'comic' ? <Clapperboard size={14} aria-label="Комикс" /> : `§${entry.number}`}</span>
-                  <span className="lb-entry-title">{entry.kind === 'comic' ? `Комикс: ${entry.title}` : entry.title}</span>
+                  <span className="lb-entry-title">
+                    {entry.kind === 'comic' ? `Комикс: ${entry.title}` : entry.title}
+                    {topicContent(book.id, entry.number) && <span className="lb-ready">дайын</span>}
+                  </span>
                   <span className="lb-leader" aria-hidden="true" />
                   <span className="lb-entry-page">{entry.page}</span>
                 </button>
@@ -122,6 +120,7 @@ export function OpenBook({ book, from, level, onClose }: { book: LibraryBook; fr
   const [entry, setEntry] = useState<BookEntry | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const rightRef = useRef<HTMLDivElement>(null);
+  const written = entry ? topicContent(book.id, entry.number) : undefined;
 
   // Closed-book size in the middle of the screen; the shelf cover scales up to it.
   const width = Math.min(300, window.innerWidth * 0.62);
@@ -200,13 +199,20 @@ export function OpenBook({ book, from, level, onClose }: { book: LibraryBook; fr
               if (e.target === e.currentTarget) onClose();
             }}
           >
-            <div className="lb-spread">
+            {/* A written topic takes the whole spread; everything else keeps the title page on the left. */}
+            <div className="lb-spread" data-wide={!!written}>
               <button ref={closeRef} type="button" className="lb-close" onClick={onClose} aria-label="Кітапты жабу">
                 <X size={20} />
               </button>
-              <TitlePage book={book} level={level} />
+              {!written && <TitlePage book={book} level={level} />}
               <div className="lb-right" ref={rightRef}>
-                {entry ? <EntryPage entry={entry} onBack={() => showRight(null)} /> : <ContentsPage book={book} onOpen={showRight} />}
+                {entry && written ? (
+                  <TopicPage entry={entry} content={written} onBack={() => showRight(null)} />
+                ) : entry ? (
+                  <EntryPage entry={entry} onBack={() => showRight(null)} />
+                ) : (
+                  <ContentsPage book={book} onOpen={showRight} />
+                )}
                 {!entry && (
                   <nav className="lb-tabs" aria-label="Бөлімдер">
                     {book.parts.map(part => (
