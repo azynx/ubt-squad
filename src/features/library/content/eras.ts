@@ -127,6 +127,61 @@ export const MEDIEVAL_CHRONICLE: PartChronicle = {
   focus: { 6: ['turkic', 'west_turkic'], 7: ['turgesh'], 8: ['karluk'], 9: ['oguz'], 10: ['karakhan'], 11: ['kimak'], 12: ['kipchak'], 13: ['silk'] },
 };
 
+export const MONGOL_CHRONICLE: PartChronicle = {
+  knots: [
+    [0, 1206],
+    [0.25, 1243],
+    [0.5, 1360],
+    [0.78, 1440],
+    [1, 1520],
+  ],
+  eras: [
+    {
+      id: 'mongols',
+      name: 'Моңғол империясы',
+      from: 1206,
+      to: 1260,
+      color: '#7cb7ff',
+      areas: [{ lon: 100.5, lat: 47, r: 6 }],
+      route: { from: 1218, to: 1221, points: [[100.5, 47], [88, 47.5], [80.26, 45.67], [75, 43.5], [68.3, 42.85], [66.9, 44.1], [64.42, 39.77], [66.97, 39.65], [59.15, 42.33]] },
+    },
+    { id: 'chagatai', name: 'Шағатай ұлысы', from: 1224, to: 1348, color: '#5ee38f', areas: [{ lon: 72, lat: 41.5, r: 4 }] },
+    {
+      id: 'golden_horde',
+      name: 'Алтын Орда',
+      from: 1243,
+      to: 1502,
+      color: '#e0b800',
+      areas: [{ lon: 48.5, lat: 48, r: 5.5, to: 1400 }, { lon: 48, lat: 50, r: 3, from: 1400 }],
+    },
+    { id: 'ak_orda', name: 'Ақ Орда', from: 1260, to: 1428, color: '#8fd3ff', areas: [{ lon: 67, lat: 46.5, r: 5 }] },
+    { id: 'mogholstan', name: 'Моғолстан', from: 1348, to: 1520, color: '#ff8a3d', areas: [{ lon: 80, lat: 43.5, r: 4 }] },
+    { id: 'timur', name: 'Әмір Темір мемлекеті', from: 1370, to: 1507, color: '#b89cff', areas: [{ lon: 66.5, lat: 39.8, r: 3.5 }] },
+    { id: 'abulkhair', name: 'Әбілқайыр хандығы', from: 1428, to: 1468, color: '#ff5c6c', areas: [{ lon: 64, lat: 49, r: 5.5 }] },
+    { id: 'nogai', name: 'Ноғай Ордасы', from: 1400, to: 1520, color: '#5b8de0', areas: [{ lon: 53.5, lat: 46.8, r: 3 }] },
+    { id: 'kazakh', name: 'Қазақ хандығы', from: 1465, to: 1520, color: '#ff7ac6', areas: [{ lon: 70, lat: 45.5, r: 3.5 }] },
+  ],
+  events: [
+    { year: 1206, label: 'Темучин Шыңғыс хан болып жарияланды' },
+    { year: 1211, label: 'Жетісу қарлұқтары моңғолдарға бағынды' },
+    { year: 1218, label: 'Отырар апаты: керуен қырылды' },
+    { year: 1219, label: 'Отырар қорғанысы басталды' },
+    { year: 1227, label: 'Шыңғыс хан қайтыс болды' },
+    { year: 1243, label: 'Бату Алтын Орданы құрды' },
+    { year: 1312, label: 'Өзбек хан: ислам мемлекеттік дін' },
+    { year: 1348, label: 'Моғолстан құрылды' },
+    { year: 1380, label: 'Тоқтамыс Алтын Орданы біріктірді' },
+    { year: 1395, label: 'Әмір Темір Тоқтамысты жеңді' },
+    { year: 1405, label: 'Әмір Темір Отырарда қайтыс болды' },
+    { year: 1428, label: 'Әбілқайыр хан болды' },
+    { year: 1446, label: 'Сығанақ Әбілқайырдың астанасы болды' },
+    { year: 1457, label: 'Ойраттар Әбілқайырды жеңді' },
+    { year: 1465, label: 'Қазақ хандығы құрылды' },
+    { year: 1502, label: 'Алтын Орданың соңғы бөлігі жойылды' },
+  ],
+  focus: { 14: ['mongols'], 15: ['golden_horde'], 16: ['ak_orda'], 17: ['mogholstan'], 18: ['abulkhair'], 19: ['nogai'] },
+};
+
 export function yearAt(knots: [number, number][], p: number) {
   for (let i = 1; i < knots.length; i++) {
     const [p0, y0] = knots[i - 1];
