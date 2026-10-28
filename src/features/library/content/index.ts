@@ -29,6 +29,16 @@ export function topicContent(book: BookId, number?: number): TopicContent | unde
   return number ? BOOK_CONTENT[book]?.[number] : undefined;
 }
 
+/** What is written so far across all books: shown on the checkout. */
+export function libraryStats() {
+  const topics = Object.values(BOOK_CONTENT).flatMap(book => Object.values(book ?? {}));
+  return {
+    topics: topics.length,
+    comics: Object.values(COMICS).reduce((n, book) => n + Object.keys(book ?? {}).length, 0),
+    tasks: topics.reduce((n, t) => n + t.tasks.A.length + t.tasks.B.length + t.tasks.C.length, 0),
+  };
+}
+
 /** The moving era map for a topic's part, when that part has one. */
 export function chronicleFor(book: BookId, number?: number): PartChronicle | undefined {
   return number ? CHRONICLES[book]?.find(c => c.focus[number]) : undefined;

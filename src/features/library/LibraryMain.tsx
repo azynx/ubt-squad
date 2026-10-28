@@ -1,11 +1,36 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { KeyRound, Lock, X } from 'lucide-react';
 import { MotionRoot, m, useReducedMotion } from '../../design/motion/Motion';
 import { BookCover } from './BookCover';
+import { LibraryAdmin } from './LibraryAdmin';
+import { LibraryCheckout } from './LibraryCheckout';
+import { LIBRARY_PRICE, useLibraryAccess } from './libraryAccess';
 import { LIBRARY_BOOKS, UPCOMING_BOOKS, type LibraryBook } from './books';
 import { LibraryOnboarding } from './LibraryOnboarding';
 import { restDaysLabel, useLibraryPlan } from './libraryPlan';
 import { OpenBook } from './OpenBook';
 import './library.css';
+
+/** A centred sheet over the shelf for the checkout or the founder panel. */
+function Sheet({ label, onClose, children }: { label: string; onClose: () => void; children: React.ReactNode }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+  return (
+    <div className="lb-pay-modal" role="dialog" aria-modal="true" aria-label={label} onClick={e => e.target === e.currentTarget && onClose()}>
+      <div className="lb-pay-sheet">
+        <button type="button" className="lb-pay-close" onClick={onClose} aria-label="Жабу">
+          <X size={18} />
+        </button>
+        {children}
+      </div>
+    </div>
+  );
+}
 
 /** A dombyra leaning against the books: the one decoration on the shelf. */
 function Dombyra() {
@@ -26,6 +51,8 @@ export function LibraryMain() {
   const [editing, setEditing] = useState(false);
   const [open, setOpen] = useState<{ book: LibraryBook; from: DOMRect } | null>(null);
   const buttons = useRef<Partial<Record<string, HTMLButtonElement | null>>>({});
+  const access = useLibraryAccess();
+  const [sheet, setSheet] = useState<'checkout' | 'admin' | null>(null);
 
   const showQuiz = editing || (!plan && !skipped);
   const books = plan ? [...LIBRARY_BOOKS].sort((a, b) => Number(b.id === plan.mainBook) - Number(a.id === plan.mainBook)) : LIBRARY_BOOKS;
@@ -62,9 +89,20 @@ export function LibraryMain() {
         <header className="lb-head">
           <div>
             <h1>Кітапхана</h1>
-            <p>ҰБТ SQUAD авторлары жазған кітаптар. Кітапты таңда да, мазмұнын аш.</p>
+            <p>ҰБТ SQUAD кітаптары. Кітапты таңда да, мазмұнын аш.</p>
           </div>
           <div className="lb-plan-note">
+            {(access.status === 'locked' || access.status === 'guest') && (
+              <button type="button" className="lb-unlock" onClick={() => setSheet('checkout')}>
+                <Lock size={16} />
+                Толық ашу · {LIBRARY_PRICE} ₸
+              </button>
+            )}
+            {access.isAdmin && (
+              <button type="button" className="lb-link" onClick={() => setSheet('admin')}>
+                <KeyRound size={14} /> Рұқсаттар
+              </button>
+            )}
             {plan ? (
               <>
                 <span>
@@ -130,7 +168,12 @@ export function LibraryMain() {
           </div>
         </div>
 
-        {open && <OpenBook book={open.book} from={open.from} level={plan?.levels[open.book.id]} onClose={close} />}
+        {open && <OpenBook book={open.book} from={open.from} level={plan?.levels[open.book.id]} access={access} onClose={close} />}
+        {sheet && (
+          <Sheet label={sheet === 'admin' ? 'Кітапхана рұқсаттары' : 'Кітапхананы ашу'} onClose={() => setSheet(null)}>
+            {sheet === 'admin' ? <LibraryAdmin /> : <LibraryCheckout access={access} />}
+          </Sheet>
+        )}
       </div>
     </MotionRoot>
   );

@@ -354,6 +354,12 @@ service cloud.firestore {
       allow write: if isFounderAdmin();
     }
 
+    // Library (Кітапхана) access: granted by the founder after a Kaspi payment.
+    match /library_access/{accessId} {
+      allow read: if mayReadCourseEntitlement(accessId, 'library');
+      allow write: if isFounderAdmin();
+    }
+
     // Video Lessons (Admin strictly managed: only dalelhanali517@gmail.com can add/edit/delete)
     match /videoLessons/{videoId} {
       allow read: if isFounderAdmin() || (isSignedIn() &&
