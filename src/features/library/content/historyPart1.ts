@@ -1,5 +1,5 @@
 import { SECTION_1_ANCIENT_QUESTIONS } from '../../../data/questionBank/historyQuestions/section1Ancient';
-import type { Task, TopicContent } from './types';
+import type { Photo, Task, TopicContent } from './types';
 
 /**
  * Қазақстан тарихы, I бөлім «Ежелгі Қазақстан».
@@ -20,6 +20,13 @@ function bank(topicId: string, difficulty: 'easy' | 'medium', limit: number): Ta
 }
 
 const SAKA_PHOTO_NOTE = 'Қазіргі музей фотосы, ежелгі дәуірде түсірілмеген.';
+const MUSEUM_NOTE = 'Қазіргі музей фотосы.';
+const SITE_NOTE = 'Қазіргі фото.';
+
+/** Wikimedia Commons, shown from Wikimedia's own image server with author and licence. */
+function commons(file: string, thumb: string, caption: string, credit: string, note?: string): Photo {
+  return { src: `https://thumb.wikimedia.org/wikipedia/commons/${thumb}`, caption, credit: `${credit}, Wikimedia Commons`, sourceUrl: `https://commons.wikimedia.org/wiki/${file}`, note };
+}
 
 export const HISTORY_PART_1: Record<number, TopicContent> = {
   1: {
@@ -50,6 +57,15 @@ export const HISTORY_PART_1: Record<number, TopicContent> = {
         { label: 'Ботай қонысы (Солтүстік Қазақстан)', lon: 67.6, lat: 53.2, precision: 'region' },
       ],
     },
+    photos: [
+      commons(
+        'File:Illustration_of_Botai_house_structure.png',
+        'thumb/e/e3/Illustration_of_Botai_house_structure.png/960px-Illustration_of_Botai_house_structure.png',
+        'Ботай үйінің құрылысы',
+        'Aigana Mukasheva, Victor Zaibert, CC BY-SA 4.0',
+        'Ғалымдардың қазіргі қайта құру сызбасы.',
+      ),
+    ],
     fact: 'Ботайдан табылған қыш ыдыстарда бие сүтінің іздері анықталған. Бұл — жылқы сауылған ең көне іздердің бірі, яғни қымыз тарихы осында басталуы мүмкін.',
     tasks: {
       A: bank('stone_age', 'easy', 3),
@@ -100,6 +116,17 @@ export const HISTORY_PART_1: Record<number, TopicContent> = {
         { label: 'Орталық Қазақстан: Беғазы-Дәндібай мәдениеті', lon: 74.5, lat: 47.5, precision: 'region' },
       ],
     },
+    photos: [
+      commons('File:Tamgaly_main_petroglyph.jpg', 'thumb/c/c4/Tamgaly_main_petroglyph.jpg/960px-Tamgaly_main_petroglyph.jpg', 'Тамғалының басты петроглифі', 'Stomac, CC BY-SA 3.0', SITE_NOTE),
+      commons('File:Tamgaly_Petroglyphs_Dancing_People.jpg', 'thumb/3/3b/Tamgaly_Petroglyphs_Dancing_People.jpg/960px-Tamgaly_Petroglyphs_Dancing_People.jpg', 'Тамғалы: билеп тұрған адамдар', 'Tokatosha, CC BY-SA 4.0', SITE_NOTE),
+      commons(
+        'File:Предметы_Андроновской_культуры._Andronovo_culture_artifacts.jpg',
+        'thumb/e/e6/%D0%9F%D1%80%D0%B5%D0%B4%D0%BC%D0%B5%D1%82%D1%8B_%D0%90%D0%BD%D0%B4%D1%80%D0%BE%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B9_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D1%8B._Andronovo_culture_artifacts.jpg/960px-%D0%9F%D1%80%D0%B5%D0%B4%D0%BC%D0%B5%D1%82%D1%8B_%D0%90%D0%BD%D0%B4%D1%80%D0%BE%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B9_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D1%8B._Andronovo_culture_artifacts.jpg',
+        'Андронов мәдениетінің бұйымдары',
+        'mtucan, CC0',
+        MUSEUM_NOTE,
+      ),
+    ],
     fact: 'Тамғалыда шамамен 5 мың петроглиф бар. Оларды бір күнде аралап шығу мүмкін емес — бұл нағыз тастағы кітапхана.',
     tasks: {
       A: bank('bronze_age', 'easy', 3),
@@ -152,18 +179,13 @@ export const HISTORY_PART_1: Record<number, TopicContent> = {
       ],
     },
     photos: [
+      commons('File:Golden_Man_(Issyk_kurgan).jpg', 'thumb/9/91/Golden_Man_%28Issyk_kurgan%29.jpg/960px-Golden_Man_%28Issyk_kurgan%29.jpg', '«Алтын адам» (Есік қорғаны)', 'eggry, CC BY-SA 2.0', 'Музейдегі қайта жасалған нұсқасы.'),
+      commons('File:Issyk_kurgan_bowl.jpg', 'thumb/8/89/Issyk_kurgan_bowl.jpg/960px-Issyk_kurgan_bowl.jpg', 'Есік қорғанының тостағаны', 'eggry, CC BY-SA 2.0', SAKA_PHOTO_NOTE),
       {
         src: '/history-media/batch_a_gold.webp',
         caption: 'Сақтардың алтын бұйымдары',
         credit: 'eggry, Wikimedia Commons, CC BY-SA 2.0',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Saka_gold_objects.jpg',
-        note: SAKA_PHOTO_NOTE,
-      },
-      {
-        src: '/history-media/batch_a_pot.webp',
-        caption: 'Сақтардың қола қазаны',
-        credit: 'eggry, Wikimedia Commons, CC BY-SA 2.0',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Saka_bronze_pot.jpg',
         note: SAKA_PHOTO_NOTE,
       },
       {
@@ -223,6 +245,10 @@ export const HISTORY_PART_1: Record<number, TopicContent> = {
         { label: 'Төменгі Еділ: Еуропаға жол', lon: 47, lat: 47, precision: 'region' },
       ],
     },
+    photos: [
+      commons('File:Warring_States_Xiongnu_Gold_Crown_-_b.jpg', 'thumb/2/2c/Warring_States_Xiongnu_Gold_Crown_-_b.jpg/960px-Warring_States_Xiongnu_Gold_Crown_-_b.jpg', 'Ғұндардың алтын тәжі', 'Gary Todd, CC0', MUSEUM_NOTE),
+      commons('File:Xiongnu_Bronze_Pot.jpg', 'thumb/5/51/Xiongnu_Bronze_Pot.jpg/960px-Xiongnu_Bronze_Pot.jpg', 'Ғұндардың қола қазаны', 'Gary Todd, CC0', MUSEUM_NOTE),
+    ],
     fact: 'Аңыз бойынша Мөде сарбаздарына «ысқырық жебе» ұшқан жаққа бірден оқ атуды үйреткен. Бұйрықты орындамағандар қатаң жазаланған — тәртіп ғұн әскерінің басты күші болды.',
     tasks: {
       A: bank('xiongnu_huns', 'easy', 3),
@@ -282,6 +308,16 @@ export const HISTORY_PART_1: Record<number, TopicContent> = {
         { label: 'Сырдарияның орта ағысы: қаңлылар', lon: 68, lat: 42.6, precision: 'region' },
       ],
     },
+    photos: [
+      {
+        src: 'https://upload.wikimedia.org/wikipedia/commons/b/b9/Wusun_pottery_vessel_1.jpg',
+        caption: 'Үйсіндердің қыш құмырасы',
+        credit: '疾風狐狸, Wikimedia Commons, public domain',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Wusun_pottery_vessel_1.jpg',
+        note: MUSEUM_NOTE,
+      },
+      commons('File:Copper_knife_1.jpg', 'thumb/8/8c/Copper_knife_1.jpg/960px-Copper_knife_1.jpg', 'Үйсін дәуірінің мыс пышағы', '疾風狐狸, public domain', MUSEUM_NOTE),
+    ],
     fact: 'Алматы маңындағы Қарғалы шатқалынан үйсін дәуірінің алтын диадемасы табылған. Онда аңдар мен құстар бейнеленіп, асыл тастармен әшекейленген.',
     tasks: {
       A: bank('wusun_kangly', 'easy', 3),

@@ -104,6 +104,8 @@ export function LibraryMain() {
                       aria-label={`${book.title} кітабын ашу`}
                       onClick={e => setOpen({ book, from: e.currentTarget.getBoundingClientRect() })}
                     >
+                      <span className="lb-book-back" aria-hidden="true" />
+                      <span className="lb-pages" aria-hidden="true" />
                       <BookCover id={book.id} title={book.title} />
                       {isMain && <span className="lb-main-sticker">Негізгі</span>}
                     </button>

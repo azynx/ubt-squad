@@ -3,8 +3,11 @@ import { ArrowLeft, Check, Lightbulb, X } from 'lucide-react';
 import base from '../historySources/batchBCMapBase.json';
 import { AnimatePresence, Burst, m, useReducedMotion } from '../../design/motion/Motion';
 import { BrandGlyph } from '../../components/shell/BrandMark';
-import type { BookEntry } from './books';
+import type { BookEntry, BookId } from './books';
+import { chronicleFor } from './content';
 import type { MapPoint, Task, TopicContent } from './content/types';
+import { EraMap } from './EraMap';
+import { Highlights } from './Highlights';
 
 /** Every page carries the SQUAD mark and its page number, like a printed book. */
 export function PageFoot({ page }: { page: number | string }) {
@@ -191,7 +194,8 @@ function TaskDeck({ tasks }: { tasks: TopicContent['tasks'] }) {
 }
 
 /** A written topic page: plain words, book words, timeline, map, photos, a fun fact and A/B/C tasks. */
-export function TopicPage({ entry, content, onBack }: { entry: BookEntry; content: TopicContent; onBack: () => void }) {
+export function TopicPage({ bookId, entry, content, onBack }: { bookId: BookId; entry: BookEntry; content: TopicContent; onBack: () => void }) {
+  const chronicle = chronicleFor(bookId, entry.number);
   return (
     <article className="lb-page lb-topic" aria-label={entry.title}>
       <button type="button" className="lb-back" onClick={onBack}>
@@ -204,9 +208,7 @@ export function TopicPage({ entry, content, onBack }: { entry: BookEntry; conten
 
       <section className="lb-plain">
         <h3>Қарапайым тілмен</h3>
-        {content.plain.map(p => (
-          <p key={p}>{p}</p>
-        ))}
+        <Highlights topic={`${bookId}-${entry.number}`} paragraphs={content.plain} />
       </section>
 
       <section>
@@ -214,7 +216,11 @@ export function TopicPage({ entry, content, onBack }: { entry: BookEntry; conten
         <Timeline items={content.timeline} />
       </section>
 
-      {content.map && <LibraryMap title={content.map.title} points={content.map.points} />}
+      {chronicle && entry.number ? (
+        <EraMap chronicle={chronicle} topic={entry.number} points={content.map?.points} />
+      ) : (
+        content.map && <LibraryMap title={content.map.title} points={content.map.points} />
+      )}
       {content.photos && <Photos photos={content.photos} />}
 
       <section>

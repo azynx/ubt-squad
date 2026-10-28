@@ -1369,6 +1369,449 @@
   margin-bottom: 20px;
 }
 
+/* ---------------------------------------------------------------- Era map */
+
+.lb-era {
+  margin: 30px 0 0;
+}
+
+.lb-era figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+  font: 700 18px/1.2 var(--b-font-display);
+}
+
+.lb-era-year {
+  padding: 4px 12px;
+  border-radius: 10px;
+  background: var(--b-on-paper);
+  color: var(--b-yellow);
+  font: 700 clamp(16px, 2.4vw, 22px) / 1.1 var(--b-font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-era-stage {
+  position: relative;
+}
+
+.lb-era-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2.5px solid var(--b-on-paper);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--b-on-paper);
+}
+
+.lb-era-area circle {
+  fill-opacity: 0.38;
+  stroke: var(--b-on-paper);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.lb-era-area[data-focus="true"] circle {
+  fill-opacity: 0.6;
+  stroke-width: 2.5;
+  stroke-dasharray: none;
+}
+
+.lb-era-area text {
+  fill: var(--b-on-paper);
+  font: 700 13px var(--b-font-display);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #fffaf0;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.lb-era-route-ghost {
+  fill: none;
+  stroke: rgb(17 17 17 / 0.22);
+  stroke-width: 2;
+  stroke-dasharray: 3 6;
+}
+
+.lb-era-route-line {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.lb-era-route-head {
+  stroke: var(--b-on-paper);
+  stroke-width: 2;
+}
+
+.lb-era-event {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: grid;
+  gap: 2px;
+  max-width: min(78%, 340px);
+  margin: 0;
+  padding: 8px 12px;
+  border: 2px solid var(--b-on-paper);
+  border-radius: 12px;
+  background: var(--b-yellow);
+  box-shadow: 3px 3px 0 var(--b-on-paper);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.lb-era-event b {
+  font: 700 12px/1 var(--b-font-display);
+}
+
+/* On phones the map is small, so the event sits under it instead of over it. */
+@media (max-width: 639px) {
+  .lb-era-event {
+    position: static;
+    max-width: none;
+    margin-top: 10px;
+  }
+}
+
+.lb-era-controls {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.lb-era-play {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 2.5px solid var(--b-on-paper);
+  border-radius: 50%;
+  background: var(--b-pink);
+  color: var(--b-on-paper);
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--b-on-paper);
+}
+
+.lb-era-play:active {
+  translate: 2px 2px;
+  box-shadow: 1px 1px 0 var(--b-on-paper);
+}
+
+.lb-era-scrub {
+  position: relative;
+  min-width: 0;
+}
+
+/* The chronicle band: who lived when, side by side */
+.lb-era-band {
+  position: relative;
+  height: 74px;
+  border: 2px solid var(--b-on-paper);
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.lb-era-bar {
+  position: absolute;
+  height: 9px;
+  border-radius: 999px;
+  opacity: 0.45;
+  font-size: 0;
+  cursor: pointer;
+  transition: opacity var(--b-t) var(--b-ease), height var(--b-t) var(--b-ease);
+}
+
+.lb-era-bar:nth-child(7n + 1) { top: 5px; }
+.lb-era-bar:nth-child(7n + 2) { top: 15px; }
+.lb-era-bar:nth-child(7n + 3) { top: 25px; }
+.lb-era-bar:nth-child(7n + 4) { top: 35px; }
+.lb-era-bar:nth-child(7n + 5) { top: 45px; }
+.lb-era-bar:nth-child(7n + 6) { top: 55px; }
+.lb-era-bar:nth-child(7n + 7) { top: 64px; }
+
+.lb-era-bar[data-live="true"] {
+  opacity: 1;
+}
+
+.lb-era-bar[data-focus="true"] {
+  outline: 2px solid var(--b-on-paper);
+}
+
+.lb-era-head {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--b-on-paper);
+  pointer-events: none;
+}
+
+.lb-era-scrub input[type="range"] {
+  width: 100%;
+  margin: 8px 0 0;
+  accent-color: var(--b-on-paper);
+  cursor: pointer;
+}
+
+.lb-era-scrub input[type="range"]:focus-visible {
+  outline: 3px solid var(--b-yellow);
+  outline-offset: 2px;
+}
+
+.lb-era-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 4px;
+}
+
+.lb-era-legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px 0 8px;
+  border: 2px solid rgb(17 17 17 / 0.2);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--b-on-paper-2);
+  font: 700 13px/1 var(--b-font-text);
+  cursor: pointer;
+}
+
+.lb-era-legend button[data-live="true"] {
+  border-color: var(--b-on-paper);
+  color: var(--b-on-paper);
+}
+
+.lb-era-legend button[data-focus="true"] {
+  box-shadow: 2px 2px 0 var(--b-on-paper);
+}
+
+.lb-era-legend i {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--b-on-paper);
+  border-radius: 50%;
+}
+
+/* ---------------------------------------------------------------- Marker and notes */
+
+.lb-hl-box {
+  position: relative;
+}
+
+.lb-hl {
+  padding: 0 2px;
+  border-radius: 3px 8px 4px 9px;
+  color: inherit;
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  background: linear-gradient(104deg, rgb(255 225 77 / 0.15) 0.9%, rgb(255 225 77 / 0.85) 2.4%, rgb(255 214 40 / 0.6) 5.8%, rgb(255 225 77 / 0.25) 93%, rgb(255 225 77 / 0.7) 96%, rgb(255 225 77 / 0.1) 98%) no-repeat;
+  background-size: 100% 100%;
+}
+
+.lb-hl[data-tone="green"] {
+  background-image: linear-gradient(104deg, rgb(94 227 143 / 0.15) 0.9%, rgb(94 227 143 / 0.8) 2.4%, rgb(70 210 120 / 0.55) 5.8%, rgb(94 227 143 / 0.25) 93%, rgb(94 227 143 / 0.7) 96%, rgb(94 227 143 / 0.1) 98%);
+}
+
+.lb-hl[data-tone="pink"] {
+  background-image: linear-gradient(104deg, rgb(255 122 198 / 0.15) 0.9%, rgb(255 122 198 / 0.75) 2.4%, rgb(255 100 180 / 0.5) 5.8%, rgb(255 122 198 / 0.25) 93%, rgb(255 122 198 / 0.65) 96%, rgb(255 122 198 / 0.1) 98%);
+}
+
+.lb-hl[data-note="true"] {
+  text-decoration: underline wavy rgb(17 17 17 / 0.5);
+  text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lb-hl[data-fresh="true"] {
+    animation: lb-sweep 520ms var(--b-ease-out) both;
+  }
+}
+
+@keyframes lb-sweep {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+.lb-hl-tool {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border: 2px solid var(--b-on-paper);
+  border-radius: 999px;
+  background: var(--b-on-paper);
+  box-shadow: 3px 3px 0 rgb(17 17 17 / 0.3);
+}
+
+.lb-hl-tool button {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--b-paper);
+  border-radius: 50%;
+  color: var(--b-on-paper);
+  cursor: pointer;
+}
+
+.lb-hl-tool [data-tone="yellow"] { background: var(--b-yellow); }
+.lb-hl-tool [data-tone="green"] { background: var(--b-green); }
+.lb-hl-tool [data-tone="pink"] { background: var(--b-pink); }
+
+.lb-hl-tool .lb-hl-note-btn {
+  display: inline-flex;
+  gap: 6px;
+  width: auto;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--b-paper);
+  font: 800 13px/1 var(--b-font-text);
+}
+
+.lb-hl-hint {
+  margin: 4px 0 0;
+  color: var(--b-on-paper-2);
+  font-size: 13px !important;
+  font-weight: 600;
+}
+
+.lb-notes {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 2px dashed rgb(17 17 17 / 0.3);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.55);
+}
+
+.lb-notes h4 {
+  margin: 0 0 8px;
+  font: 700 15px/1.2 var(--b-font-display);
+}
+
+.lb-notes ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lb-notes li {
+  padding-left: 10px;
+  border-left: 5px solid var(--b-yellow);
+}
+
+.lb-notes li[data-tone="green"] { border-left-color: var(--b-green); }
+.lb-notes li[data-tone="pink"] { border-left-color: var(--b-pink); }
+
+.lb-notes-quote {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--b-on-paper);
+  font: 700 14px/1.4 var(--b-font-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lb-notes li p {
+  margin: 2px 0 0 !important;
+  color: var(--b-on-paper-2);
+  font-size: 14px !important;
+}
+
+.lb-notes-edit {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.lb-notes-edit textarea {
+  min-height: 70px;
+  padding: 8px 10px;
+  border: 2px solid var(--b-on-paper);
+  border-radius: 10px;
+  background: #fffdf5;
+  color: var(--b-on-paper);
+  font: 600 14px/1.45 var(--b-font-text);
+  resize: vertical;
+}
+
+.lb-notes-edit button {
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--b-on-paper);
+  border-radius: 10px;
+  background: var(--b-coral);
+  color: var(--b-on-paper);
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- 3D shelf books */
+
+.lb-slot {
+  perspective: 900px;
+}
+
+.lb-book {
+  transform-style: preserve-3d;
+  transition: transform 500ms var(--b-ease-out);
+}
+
+.lb-book:hover {
+  transform: rotateY(-22deg) scale(1.05) translateX(-6px);
+}
+
+.lb-pages {
+  position: absolute;
+  top: 3px;
+  right: 0;
+  bottom: 3px;
+  width: var(--lb-depth, 14px);
+  transform-origin: right center;
+  transform: rotateY(-90deg);
+  background: repeating-linear-gradient(90deg, #f7efdc 0 1px, #d6c7a6 1px 2px);
+  border-radius: 1px;
+}
+
+.lb-book-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 10px 10px 4px;
+  background: #2a211a;
+  transform: translateZ(calc(-1 * var(--lb-depth, 14px)));
+}
+
+@media (max-width: 639px) {
+  .lb-book {
+    --lb-depth: 9px;
+  }
+}
+
 /* ---------------------------------------------------------------- First visit */
 
 .lb-quiz {
