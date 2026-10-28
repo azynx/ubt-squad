@@ -5,8 +5,12 @@ import { AnimatePresence, m, spring, useReducedMotion } from '../../design/motio
 import { BookCover } from './BookCover';
 import { LIBRARY_AUTHOR, LIBRARY_EDITION, type BookEntry, type LibraryBook } from './books';
 import { LEVELS, type SelfLevel } from './libraryPlan';
-import { topicContent } from './content';
+import { comicFor, topicContent } from './content';
+import { ComicReader } from './ComicReader';
 import { PageFoot, TopicPage } from './TopicPage';
+
+/** A topic page or a recap comic that has been written. */
+const isReady = (book: LibraryBook, entry: BookEntry) => !!(entry.kind === 'comic' ? comicFor(book.id, entry.part) : topicContent(book.id, entry.number));
 
 type Phase = 'fly' | 'open' | 'read';
 
@@ -21,7 +25,7 @@ function TitlePage({ book, level }: { book: LibraryBook; level?: SelfLevel }) {
       <p className="lb-title-blurb">{book.blurb}</p>
       <dl className="lb-title-meta">
         <div>
-          <dt>Авторы</dt>
+          <dt>Автор</dt>
           <dd>{LIBRARY_AUTHOR}</dd>
         </div>
         <div>
@@ -61,13 +65,13 @@ function ContentsPage({ book, onOpen }: { book: LibraryBook; onOpen: (entry: Boo
                   type="button"
                   className="lb-entry"
                   data-kind={entry.kind}
-                  data-ready={!!topicContent(book.id, entry.number)}
+                  data-ready={isReady(book, entry)}
                   onClick={() => onOpen(entry)}
                 >
                   <span className="lb-entry-num">{entry.kind === 'comic' ? <Clapperboard size={14} aria-label="Комикс" /> : `§${entry.number}`}</span>
                   <span className="lb-entry-title">
                     {entry.kind === 'comic' ? `Комикс: ${entry.title}` : entry.title}
-                    {topicContent(book.id, entry.number) && <span className="lb-ready">дайын</span>}
+                    {isReady(book, entry) && <span className="lb-ready">дайын</span>}
                   </span>
                   <span className="lb-leader" aria-hidden="true" />
                   <span className="lb-entry-page">{entry.page}</span>
@@ -121,6 +125,8 @@ export function OpenBook({ book, from, level, onClose }: { book: LibraryBook; fr
   const closeRef = useRef<HTMLButtonElement>(null);
   const rightRef = useRef<HTMLDivElement>(null);
   const written = entry ? topicContent(book.id, entry.number) : undefined;
+  const comic = entry?.kind === 'comic' ? comicFor(book.id, entry.part) : undefined;
+  const wide = !!written || !!comic;
 
   // Closed-book size in the middle of the screen; the shelf cover scales up to it.
   const width = Math.min(300, window.innerWidth * 0.62);
@@ -199,15 +205,22 @@ export function OpenBook({ book, from, level, onClose }: { book: LibraryBook; fr
               if (e.target === e.currentTarget) onClose();
             }}
           >
-            {/* A written topic takes the whole spread; everything else keeps the title page on the left. */}
-            <div className="lb-spread" data-wide={!!written}>
+            {/* A written topic or comic takes the whole spread; everything else keeps the title page on the left. */}
+            <div className="lb-spread" data-wide={wide}>
               <button ref={closeRef} type="button" className="lb-close" onClick={onClose} aria-label="Кітапты жабу">
                 <X size={20} />
               </button>
-              {!written && <TitlePage book={book} level={level} />}
+              {!wide && <TitlePage book={book} level={level} />}
               <div className="lb-right" ref={rightRef}>
                 {entry && written ? (
                   <TopicPage bookId={book.id} entry={entry} content={written} onBack={() => showRight(null)} />
+                ) : entry && comic ? (
+                  <ComicReader
+                    comic={comic}
+                    entry={entry}
+                    topics={book.parts[(entry.part ?? 1) - 1].entries.filter(e => e.kind === 'topic')}
+                    onBack={() => showRight(null)}
+                  />
                 ) : entry ? (
                   <EntryPage entry={entry} onBack={() => showRight(null)} />
                 ) : (
