@@ -207,7 +207,7 @@ export function OpenBook({ book, from, level, onClose }: { book: LibraryBook; fr
               {!written && <TitlePage book={book} level={level} />}
               <div className="lb-right" ref={rightRef}>
                 {entry && written ? (
-                  <TopicPage entry={entry} content={written} onBack={() => showRight(null)} />
+                  <TopicPage bookId={book.id} entry={entry} content={written} onBack={() => showRight(null)} />
                 ) : entry ? (
                   <EntryPage entry={entry} onBack={() => showRight(null)} />
                 ) : (
