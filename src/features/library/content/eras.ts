@@ -84,6 +84,49 @@ export const ANCIENT_CHRONICLE: PartChronicle = {
   focus: { 1: ['botai'], 2: ['andronovo', 'begazy'], 3: ['saka'], 4: ['huns'], 5: ['wusun', 'kangju'] },
 };
 
+export const MEDIEVAL_CHRONICLE: PartChronicle = {
+  knots: [
+    [0, 552],
+    [0.3, 704],
+    [0.5, 850],
+    [0.75, 1050],
+    [1, 1220],
+  ],
+  eras: [
+    { id: 'turkic', name: 'Түрік қағанаты', from: 552, to: 603, color: '#7cb7ff', areas: [{ lon: 95, lat: 47.5, r: 7 }, { lon: 79, lat: 45, r: 4.5 }] },
+    { id: 'west_turkic', name: 'Батыс Түрік қағанаты', from: 603, to: 704, color: '#5b8de0', areas: [{ lon: 75, lat: 43.6, r: 4 }] },
+    { id: 'turgesh', name: 'Түргештер', from: 704, to: 756, color: '#ff8a3d', areas: [{ lon: 76, lat: 43.8, r: 3.6 }] },
+    { id: 'karluk', name: 'Қарлұқтар', from: 756, to: 940, color: '#5ee38f', areas: [{ lon: 76.5, lat: 43.8, r: 3.8 }] },
+    { id: 'oguz', name: 'Оғыздар', from: 850, to: 1050, color: '#e0b800', areas: [{ lon: 63, lat: 45, r: 4 }] },
+    { id: 'kimak', name: 'Қимақтар', from: 850, to: 1050, color: '#b89cff', areas: [{ lon: 81, lat: 50.5, r: 4.5 }] },
+    { id: 'karakhan', name: 'Қарахандар', from: 940, to: 1210, color: '#ff5c6c', areas: [{ lon: 75.3, lat: 42.6, r: 3.6 }, { lon: 76, lat: 39.5, r: 2.6 }] },
+    { id: 'kipchak', name: 'Қыпшақтар', from: 1050, to: 1219, color: '#ff7ac6', areas: [{ lon: 70, lat: 49.5, r: 6.5 }, { lon: 52, lat: 48.5, r: 4 }, { lon: 66, lat: 44, r: 2.4 }] },
+    {
+      id: 'silk',
+      name: 'Ұлы Жібек жолы',
+      from: 552,
+      to: 1219,
+      color: '#8a552e',
+      areas: [],
+      route: { from: 552, to: 640, points: [[80.26, 45.67], [77.22, 43.28], [75.2, 42.8], [71.37, 42.9], [69.77, 42.3], [68.3, 42.85], [62, 45]] },
+    },
+  ],
+  events: [
+    { year: 552, label: 'Бумын қаған Түрік қағанатын құрды' },
+    { year: 568, label: 'Түріктер Византиямен одақ құрды' },
+    { year: 603, label: 'Қағанат екіге бөлінді' },
+    { year: 704, label: 'Түргеш қағанаты құрылды' },
+    { year: 751, label: 'Атлах шайқасы' },
+    { year: 756, label: 'Жетісуда қарлұқтар билігі' },
+    { year: 940, label: 'Қарахандар Баласағұнды алды' },
+    { year: 960, label: 'Ислам мемлекеттік дін болды' },
+    { year: 1041, label: 'Қарахан мемлекеті екіге бөлінді' },
+    { year: 1069, label: '«Құтты білік» жазылды' },
+    { year: 1219, label: 'Моңғол шапқыншылығы басталды' },
+  ],
+  focus: { 6: ['turkic', 'west_turkic'], 7: ['turgesh'], 8: ['karluk'], 9: ['oguz'], 10: ['karakhan'], 11: ['kimak'], 12: ['kipchak'], 13: ['silk'] },
+};
+
 export function yearAt(knots: [number, number][], p: number) {
   for (let i = 1; i < knots.length; i++) {
     const [p0, y0] = knots[i - 1];

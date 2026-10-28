@@ -217,7 +217,7 @@ export function TopicPage({ bookId, entry, content, onBack }: { bookId: BookId; 
       </section>
 
       {chronicle && entry.number ? (
-        <EraMap chronicle={chronicle} topic={entry.number} points={content.map?.points} />
+        <EraMap key={entry.number} chronicle={chronicle} topic={entry.number} points={content.map?.points} />
       ) : (
         content.map && <LibraryMap title={content.map.title} points={content.map.points} />
       )}
