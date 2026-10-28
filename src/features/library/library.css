@@ -1,0 +1,1107 @@
+/*
+ * Кітапхана: the SQUAD library. A lit bookcase on the night page, bright
+ * face-out hardcovers, and dotted planner paper inside the books.
+ */
+
+.lb-root {
+  --lb-wood: #8a552e;
+  --lb-wood-hi: #b0733f;
+  --lb-wood-lo: #4a2a15;
+  --lb-wall: #1c1814;
+  --lb-lapis: #1b3a8c;
+  --lb-gold: #f0c24b;
+  --lb-navy: #1e2a5a;
+  --lb-dots: radial-gradient(circle at 1px 1px, rgb(17 17 17 / 0.13) 1px, transparent 1.5px) 0 0 / 18px 18px;
+  color: var(--b-text);
+  font-family: var(--b-font-text);
+  padding-bottom: 40px;
+}
+
+.lb-root *,
+.lb-overlay * {
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------------- Header */
+
+.lb-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.lb-head h1 {
+  margin: 0;
+  font: 700 clamp(32px, 5vw, 52px) / 1 var(--b-font-display);
+  letter-spacing: -0.035em;
+}
+
+.lb-head p {
+  margin: 8px 0 0;
+  max-width: 46ch;
+  color: var(--b-text-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.lb-plan-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.lb-plan-note > span {
+  padding: 8px 14px;
+  border: 1.5px solid var(--b-line-strong);
+  border-radius: 999px;
+  background: var(--b-ink-2);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.lb-link {
+  padding: 10px 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 800 14px/1 var(--b-font-text);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- Bookcase */
+
+.lb-case {
+  overflow: hidden;
+  border: 12px solid var(--lb-wood-lo);
+  border-bottom-width: 0;
+  border-radius: 18px 18px 0 0;
+  background: var(--lb-wall);
+}
+
+.lb-shelf {
+  position: relative;
+  padding: 34px clamp(12px, 3vw, 32px) 0;
+  /* a warm lamp above each shelf */
+  background: radial-gradient(110% 80% at 50% -12%, rgb(255 205 130 / 0.2), transparent 62%);
+}
+
+.lb-row {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(10px, 3vw, 30px);
+}
+
+.lb-slot {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 178px;
+}
+
+.lb-board {
+  position: relative;
+  z-index: 1;
+  height: 18px;
+  margin: 0 calc(-1 * clamp(12px, 3vw, 32px));
+  background: linear-gradient(var(--lb-wood-hi), var(--lb-wood) 40%, var(--lb-wood-lo));
+  box-shadow: 0 16px 20px -12px rgb(0 0 0 / 0.85);
+}
+
+.lb-book {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 4px 10px 10px 4px;
+  box-shadow: 0 12px 18px -10px rgb(0 0 0 / 0.8);
+  transition: transform var(--b-t) var(--b-ease);
+}
+
+.lb-book:hover {
+  transform: translateY(-10px) rotate(-1.5deg);
+}
+
+.lb-book:focus-visible {
+  outline: 3px solid var(--b-yellow);
+  outline-offset: 4px;
+}
+
+.lb-main-sticker {
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  z-index: 2;
+  padding: 5px 10px;
+  border: 2px solid var(--b-on-paper);
+  border-radius: 999px;
+  background: var(--b-yellow);
+  color: var(--b-on-paper);
+  font: 700 11px/1 var(--b-font-display);
+  rotate: 8deg;
+  box-shadow: 2px 2px 0 var(--b-on-paper);
+}
+
+.lb-dombyra {
+  display: none;
+  flex: none;
+  height: clamp(200px, 32vw, 270px);
+  aspect-ratio: 60 / 200;
+  margin-left: auto;
+  rotate: 7deg;
+  transform-origin: bottom center;
+}
+
+@media (min-width: 640px) {
+  .lb-dombyra {
+    display: block;
+  }
+}
+
+.lb-dombyra-body {
+  fill: #c9874b;
+  stroke: var(--lb-wood-lo);
+  stroke-width: 2;
+}
+
+.lb-dombyra-neck {
+  fill: var(--lb-wood);
+}
+
+.lb-dombyra-head {
+  fill: #5a341b;
+}
+
+.lb-dombyra-hole {
+  fill: #2a1608;
+}
+
+.lb-dombyra-strings {
+  stroke: var(--b-paper);
+  stroke-width: 0.6;
+  opacity: 0.7;
+}
+
+/* Lower shelf: spines of the books still being written */
+.lb-shelf-soon {
+  padding-top: 26px;
+  padding-bottom: 18px;
+}
+
+.lb-row-spines {
+  gap: 6px;
+}
+
+.lb-spine {
+  display: grid;
+  place-items: center;
+  width: clamp(30px, 6vw, 40px);
+  height: clamp(112px, 16vw, 150px);
+  padding: 10px 0;
+  border: 1.5px dashed rgb(245 242 234 / 0.32);
+  border-radius: 4px;
+  color: var(--b-text-3);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+
+.lb-soon-note {
+  margin: 14px 0 0;
+  color: var(--b-text-3);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- Covers */
+
+/* The cover is the size container; everything inside scales with the book. */
+.lb-cover {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 2 / 2.9;
+  overflow: hidden;
+  border-radius: 4px 10px 10px 4px;
+  text-align: left;
+}
+
+.lb-cover-body {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  padding: 9cqi 8cqi 7cqi 12cqi;
+}
+
+/* the hinge of a hardcover */
+.lb-cover::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  width: 7%;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.32), rgb(255 255 255 / 0.12) 70%, rgb(0 0 0 / 0.18));
+}
+
+.lb-cover-art {
+  position: relative;
+  min-height: 0;
+}
+
+.lb-cover-title {
+  margin: 4cqi 0 3cqi;
+  font: 700 8.4cqi / 1.06 var(--b-font-display);
+  letter-spacing: -0.02em;
+}
+
+/* «Математикалық» is the longest word on any cover; it must fit one line. */
+.lb-cover[data-book="math_literacy"] .lb-cover-title {
+  font-size: 7.1cqi;
+}
+
+.lb-cover-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3cqi;
+  font-size: 3.6cqi;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.lb-cover-author {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lb-cover-brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 1.5cqi;
+}
+
+.lb-cover-brand svg {
+  width: 4.4cqi;
+  height: 4.4cqi;
+}
+
+/* History: lapis cloth, gold horns, a postage-stamp portrait */
+.lb-cover[data-book="history"] {
+  background: radial-gradient(90% 70% at 60% 30%, #2a4fae, var(--lb-lapis) 70%);
+  color: var(--lb-gold);
+}
+
+.lb-horn {
+  position: absolute;
+  width: 15cqi;
+  height: 15cqi;
+  fill: none;
+  stroke: var(--lb-gold);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.lb-horn-tl { top: -5cqi; left: -4cqi; }
+.lb-horn-tr { top: -5cqi; right: -2cqi; scale: -1 1; }
+
+.lb-stamp {
+  position: absolute;
+  top: 7cqi;
+  left: 50%;
+  width: 52cqi;
+  margin: 0;
+  padding: 3cqi 3cqi 2cqi;
+  background: var(--b-paper);
+  /* dots in the cover colour read as perforation */
+  outline: 2cqi dotted var(--lb-lapis);
+  outline-offset: -1cqi;
+  translate: -50% 0;
+  rotate: -4deg;
+  box-shadow: 1cqi 1.5cqi 0 rgb(0 0 0 / 0.25);
+}
+
+.lb-stamp img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.lb-stamp figcaption {
+  margin-top: 1.5cqi;
+  color: var(--lb-lapis);
+  font: 700 4cqi/1.1 var(--b-font-display);
+  text-align: center;
+}
+
+.lb-stamp figcaption small {
+  display: block;
+  margin-top: 0.6cqi;
+  font: 700 2.6cqi/1 var(--b-font-text);
+  opacity: 0.75;
+}
+
+/* Math literacy: a bright planner page with a growth curve */
+.lb-cover[data-book="math_literacy"] {
+  background:
+    linear-gradient(rgb(30 42 90 / 0.12) 1px, transparent 1px) 0 0 / 8.33% 5.75%,
+    linear-gradient(90deg, rgb(30 42 90 / 0.12) 1px, transparent 1px) 0 0 / 8.33% 5.75%,
+    var(--b-yellow);
+  color: var(--lb-navy);
+}
+
+.lb-math-art,
+.lb-read-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lb-axis {
+  fill: none;
+  stroke: var(--lb-navy);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.lb-curve {
+  fill: none;
+  stroke: var(--lb-navy);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+
+.lb-dot {
+  fill: var(--b-pink);
+  stroke: var(--lb-navy);
+  stroke-width: 2;
+}
+
+.lb-sticker-pink circle {
+  fill: var(--b-pink);
+  stroke: var(--lb-navy);
+  stroke-width: 2;
+}
+
+.lb-sticker-pink text {
+  fill: var(--lb-navy);
+  font: 700 15px var(--b-font-display);
+}
+
+.lb-tri {
+  fill: var(--b-green);
+  stroke: var(--lb-navy);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* Reading literacy: orange cloth, a big quote mark, a highlighted line */
+.lb-cover[data-book="reading_literacy"] {
+  background: var(--b-orange);
+  color: var(--b-on-paper);
+}
+
+.lb-quote {
+  fill: var(--b-on-paper);
+  font: 700 92px/1 var(--b-font-display);
+}
+
+.lb-line {
+  fill: var(--b-on-paper);
+}
+
+.lb-mark {
+  fill: var(--b-yellow);
+  rotate: -2deg;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.lb-underline {
+  fill: none;
+  stroke: var(--b-on-paper);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* ---------------------------------------------------------------- Opening */
+
+.lb-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  color: var(--b-on-paper);
+  font-family: var(--b-font-text);
+}
+
+.lb-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(12 10 8 / 0.86);
+}
+
+.lb-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.lb-closed {
+  position: relative;
+  aspect-ratio: 2 / 2.9;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.lb-closed-inside {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 4px 10px 10px 4px;
+  background: var(--lb-dots), var(--b-paper);
+  text-align: center;
+}
+
+.lb-closed-inside strong {
+  font: 700 20px/1.15 var(--b-font-display);
+}
+
+.lb-closed-inside span {
+  color: var(--b-on-paper-2);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lb-swing {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+
+.lb-swing-front,
+.lb-swing-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.lb-swing-back {
+  border-radius: 10px 4px 4px 10px;
+  background: var(--b-paper-2);
+  transform: rotateY(180deg);
+}
+
+/* ---------------------------------------------------------------- Reader */
+
+.lb-reader {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 64px 16px 40px;
+}
+
+.lb-spread {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  width: min(100%, 940px);
+  margin: 0 auto;
+}
+
+.lb-close {
+  position: absolute;
+  top: -50px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--b-on-paper);
+  border-radius: 50%;
+  background: var(--b-paper);
+  color: var(--b-on-paper);
+  cursor: pointer;
+}
+
+.lb-close:focus-visible,
+.lb-entry:focus-visible,
+.lb-back:focus-visible,
+.lb-tabs button:focus-visible {
+  outline: 3px solid var(--b-yellow);
+  outline-offset: 2px;
+}
+
+.lb-right {
+  position: relative;
+  scroll-margin-top: 56px;
+}
+
+.lb-page {
+  position: relative;
+  min-height: 100%;
+  padding: 32px clamp(20px, 4vw, 40px) 64px;
+  border-radius: 14px;
+  background: var(--lb-dots), var(--b-paper);
+}
+
+@media (min-width: 900px) {
+  .lb-spread {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .lb-spread > .lb-page {
+    border-radius: 14px 0 0 14px;
+    box-shadow: inset -22px 0 26px -22px rgb(0 0 0 / 0.4);
+  }
+
+  .lb-right > .lb-page {
+    border-radius: 0 14px 14px 0;
+    box-shadow: inset 22px 0 26px -22px rgb(0 0 0 / 0.4);
+  }
+}
+
+.lb-page-foot {
+  position: absolute;
+  right: clamp(20px, 4vw, 40px);
+  bottom: 20px;
+  left: clamp(20px, 4vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--b-on-paper-2);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.lb-page-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lb-page-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Title page */
+.lb-title-page {
+  --lb-accent: var(--lb-lapis);
+  border-top: 10px solid var(--lb-accent);
+}
+
+.lb-title-page[data-book="math_literacy"] {
+  --lb-accent: var(--b-yellow);
+}
+
+.lb-title-page[data-book="reading_literacy"] {
+  --lb-accent: var(--b-orange);
+}
+
+.lb-title-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 14px/1 var(--b-font-display);
+}
+
+.lb-title-page h2 {
+  margin: 44px 0 14px;
+  /* sized so «Математикалық» stays on one line */
+  font: 700 clamp(26px, 3.2vw, 37px) / 1.06 var(--b-font-display);
+  letter-spacing: -0.035em;
+}
+
+.lb-title-blurb {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--b-on-paper-2);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.lb-title-meta {
+  display: grid;
+  gap: 10px;
+  margin: 36px 0 0;
+}
+
+.lb-title-meta div {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1.5px dashed rgb(17 17 17 / 0.22);
+}
+
+.lb-title-meta dt {
+  color: var(--b-on-paper-2);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lb-title-meta dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* Contents */
+.lb-contents-head {
+  margin: 0 0 6px;
+  font: 700 26px/1.1 var(--b-font-display);
+  letter-spacing: -0.03em;
+}
+
+.lb-part {
+  --lb-tab: var(--b-blue);
+  scroll-margin-top: 24px;
+}
+
+.lb-part:nth-of-type(6n + 2) { --lb-tab: var(--b-yellow); }
+.lb-part:nth-of-type(6n + 3) { --lb-tab: var(--b-green); }
+.lb-part:nth-of-type(6n + 4) { --lb-tab: var(--b-pink); }
+.lb-part:nth-of-type(6n + 5) { --lb-tab: var(--b-orange); }
+.lb-part:nth-of-type(6n + 6) { --lb-tab: var(--b-purple); }
+
+.lb-part h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 6px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.lb-part-roman {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 26px;
+  padding: 0 6px;
+  border: 2px solid var(--b-on-paper);
+  border-radius: 7px;
+  background: var(--lb-tab);
+  font: 700 12px/1 var(--b-font-display);
+}
+
+.lb-part ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lb-entry {
+  display: grid;
+  grid-template-columns: 40px minmax(0, max-content) minmax(14px, 1fr) auto;
+  align-items: baseline;
+  gap: 6px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--b-on-paper);
+  font: 600 15px/1.35 var(--b-font-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lb-entry:hover {
+  background: rgb(255 225 77 / 0.5);
+}
+
+.lb-entry-num {
+  color: var(--b-on-paper-2);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-leader {
+  align-self: end;
+  margin-bottom: 6px;
+  border-bottom: 2px dotted rgb(17 17 17 / 0.32);
+}
+
+.lb-entry-page {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-entry[data-kind="comic"] {
+  background: rgb(255 122 198 / 0.16);
+  font-weight: 800;
+}
+
+.lb-entry[data-kind="comic"] .lb-entry-num {
+  color: #c0187a;
+}
+
+/* Planner tabs along the right edge, one per part */
+.lb-tabs {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .lb-tabs {
+    position: absolute;
+    top: 40px;
+    right: -36px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .lb-tabs button {
+    width: 36px;
+    height: 42px;
+    padding: 0 4px 0 0;
+    border: 2px solid var(--b-on-paper);
+    border-left: 0;
+    border-radius: 0 10px 10px 0;
+    background: var(--b-blue);
+    color: var(--b-on-paper);
+    font: 700 11px/1 var(--b-font-display);
+    cursor: pointer;
+    transition: translate var(--b-t-fast) var(--b-ease);
+  }
+
+  .lb-tabs button:hover {
+    translate: 4px 0;
+  }
+
+  .lb-tabs button:nth-child(6n + 2) { background: var(--b-yellow); }
+  .lb-tabs button:nth-child(6n + 3) { background: var(--b-green); }
+  .lb-tabs button:nth-child(6n + 4) { background: var(--b-pink); }
+  .lb-tabs button:nth-child(6n + 5) { background: var(--b-orange); }
+  .lb-tabs button:nth-child(6n + 6) { background: var(--b-purple); }
+}
+
+/* A topic page that is still being written */
+.lb-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--b-on-paper-2);
+  font: 800 14px/1 var(--b-font-text);
+  cursor: pointer;
+}
+
+.lb-entry-kicker {
+  margin: 18px 0 4px;
+  color: var(--b-on-paper-2);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.lb-entry-page-view h2 {
+  margin: 0;
+  font: 700 clamp(24px, 3.4vw, 32px) / 1.1 var(--b-font-display);
+  letter-spacing: -0.03em;
+}
+
+.lb-writing {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 22px;
+  padding: 7px 14px;
+  border: 2px solid var(--b-on-paper);
+  border-radius: 999px;
+  background: var(--b-yellow);
+  font-size: 14px;
+  font-weight: 800;
+  rotate: -2deg;
+  box-shadow: 2px 2px 0 var(--b-on-paper);
+}
+
+.lb-entry-lead {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.lb-plan {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lb-plan li {
+  padding: 14px 16px;
+  border: 2px dashed rgb(17 17 17 / 0.25);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.45);
+  color: var(--b-on-paper-2);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- First visit */
+
+.lb-quiz {
+  display: grid;
+  place-items: center;
+  padding: 8px 0 40px;
+}
+
+.lb-quiz-card {
+  width: min(100%, 740px);
+  padding: clamp(18px, 4vw, 30px);
+  border: var(--b-stroke) solid var(--b-on-paper);
+  border-radius: 22px;
+  background: var(--lb-dots), var(--b-paper);
+  color: var(--b-on-paper);
+  box-shadow: 8px 8px 0 var(--b-blue);
+}
+
+.lb-quiz-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.lb-quiz-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 2px solid rgb(17 17 17 / 0.22);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.lb-quiz-steps li[data-state="now"] {
+  border-color: var(--b-on-paper);
+  background: var(--b-on-paper);
+  color: var(--b-paper);
+}
+
+.lb-quiz-steps li[data-state="done"] {
+  border-color: var(--b-on-paper);
+  background: var(--b-green);
+}
+
+@media (max-width: 520px) {
+  .lb-quiz-steps li:not([data-state="now"]) span {
+    display: none;
+  }
+}
+
+.lb-quiz-body h2 {
+  margin: 0 0 8px;
+  font: 700 clamp(21px, 3.2vw, 28px) / 1.18 var(--b-font-display);
+  letter-spacing: -0.025em;
+}
+
+.lb-quiz-hint {
+  max-width: 52ch;
+  margin: 0 0 22px;
+  color: var(--b-on-paper-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.lb-quiz-books {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2.4vw, 18px);
+}
+
+.lb-quiz-book {
+  display: grid;
+  gap: 10px;
+  padding: clamp(6px, 1.4vw, 10px);
+  border: 2.5px solid transparent;
+  border-radius: 16px;
+  background: none;
+  color: var(--b-on-paper);
+  cursor: pointer;
+  transition: transform var(--b-t-fast) var(--b-ease);
+}
+
+.lb-quiz-book:hover {
+  transform: translateY(-4px);
+}
+
+.lb-quiz-book[aria-checked="true"] {
+  border-color: var(--b-on-paper);
+  background: rgb(255 225 77 / 0.6);
+}
+
+.lb-quiz-book-name {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.lb-pledge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 20px;
+  padding: 18px 22px;
+  border: var(--b-stroke) solid var(--b-on-paper);
+  border-radius: 18px;
+  background: #cfe0f2;
+  font: 600 clamp(17px, 2.6vw, 22px) / 1.2 var(--b-font-display);
+  box-shadow: 4px 4px 0 var(--b-on-paper);
+}
+
+.lb-pledge-num {
+  min-width: 2.4em;
+  padding: 6px 12px;
+  border: 2px solid var(--b-on-paper);
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lb-chip,
+.lb-day {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--b-on-paper);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.65);
+  color: var(--b-on-paper);
+  font: 800 14px/1 var(--b-font-text);
+  cursor: pointer;
+}
+
+.lb-day {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+}
+
+.lb-chip[aria-checked="true"],
+.lb-chip[aria-pressed="true"],
+.lb-day[aria-pressed="true"] {
+  background: var(--b-on-paper);
+  color: var(--b-paper);
+}
+
+.lb-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.lb-quiz .lb-link[aria-pressed="true"] {
+  text-decoration-color: var(--b-green);
+  text-decoration-thickness: 4px;
+}
+
+.lb-levels {
+  display: grid;
+  gap: 12px;
+}
+
+.lb-level-row {
+  margin: 0;
+  padding: 14px 16px;
+  border: 0;
+  border-left: 6px solid var(--lb-lapis);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.55);
+}
+
+.lb-level-row[data-book="math_literacy"] {
+  border-left-color: #e0b800;
+}
+
+.lb-level-row[data-book="reading_literacy"] {
+  border-left-color: var(--b-orange);
+}
+
+.lb-level-row legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.lb-level-row .lb-chips {
+  clear: both;
+}
+
+.lb-quiz-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.lb-quiz-actions .b-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-book,
+  .lb-quiz-book,
+  .lb-tabs button {
+    transition: none;
+  }
+
+  .lb-book:hover,
+  .lb-quiz-book:hover {
+    transform: none;
+  }
+}

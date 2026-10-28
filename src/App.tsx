@@ -46,6 +46,7 @@ const KnowledgeMapMain = React.lazy(() => import('./features/knowledgeMap/Knowle
 const SubjectHubMain = React.lazy(() => import('./features/subjectHub/SubjectHubMain').then(module => ({default:module.SubjectHubMain})));
 const ContentFactoryAdmin = React.lazy(() => import('./features/contentFactory/ContentFactoryAdmin').then(module => ({default:module.ContentFactoryAdmin})));
 const KnowledgeWorldsMain = React.lazy(() => import('./features/knowledgeWorlds/KnowledgeWorldsMain').then(module => ({default:module.KnowledgeWorldsMain})));
+const LibraryMain = React.lazy(() => import('./features/library/LibraryMain').then(module => ({default:module.LibraryMain})));
 
 const AppContent: React.FC = () => {
   const { activeTab, setActiveTab, isAuthenticated, profileSetupError, authLoading } = useApp();
@@ -98,7 +99,9 @@ const AppContent: React.FC = () => {
       const searchParams = new URLSearchParams(window.location.search);
       const tabParam = searchParams.get('tab');
       if (tabParam && learnSubjectFromPath(window.location.pathname) === null) {
-        if (tabParam === 'worlds' || tabParam === 'knowledge-worlds' || tabParam === 'knowledge_worlds' || tabParam === 'galamdar') {
+        if (tabParam === 'library' || tabParam === 'kitaphana') {
+          setActiveTab('library');
+        } else if (tabParam === 'worlds' || tabParam === 'knowledge-worlds' || tabParam === 'knowledge_worlds' || tabParam === 'galamdar') {
           setActiveTab('worlds');
         } else if (tabParam === 'squad-planner' || tabParam === 'squad_planner' || tabParam === 'planner') {
           setActiveTab('squad_planner');
@@ -141,6 +144,8 @@ const AppContent: React.FC = () => {
         return <KnowledgeMapMain/>;
       case 'squad_planner':
         return <SquadPlannerMain/>;
+      case 'library':
+        return <LibraryMain />;
       case 'worlds':
       case 'knowledge_worlds':
         return <KnowledgeWorldsMain />;

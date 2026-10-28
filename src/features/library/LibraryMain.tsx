@@ -1,0 +1,135 @@
+import React, { useRef, useState } from 'react';
+import { MotionRoot, m, useReducedMotion } from '../../design/motion/Motion';
+import { BookCover } from './BookCover';
+import { LIBRARY_BOOKS, UPCOMING_BOOKS, type LibraryBook } from './books';
+import { LibraryOnboarding } from './LibraryOnboarding';
+import { restDaysLabel, useLibraryPlan } from './libraryPlan';
+import { OpenBook } from './OpenBook';
+import './library.css';
+
+/** A dombyra leaning against the books: the one decoration on the shelf. */
+function Dombyra() {
+  return (
+    <svg className="lb-dombyra" viewBox="0 0 60 200" aria-hidden="true">
+      <path className="lb-dombyra-neck" d="M27 6 h6 v118 h-6 z" />
+      <path className="lb-dombyra-head" d="M25 2 h10 l-1 12 h-8 z" />
+      <path className="lb-dombyra-body" d="M30 116 C10 116 4 140 6 160 C8 184 20 196 30 196 C40 196 52 184 54 160 C56 140 50 116 30 116 Z" />
+      <circle className="lb-dombyra-hole" cx="30" cy="150" r="5" />
+      <path className="lb-dombyra-strings" d="M29 10 V186 M31 10 V186" />
+    </svg>
+  );
+}
+
+export function LibraryMain() {
+  const reduce = useReducedMotion();
+  const { plan, skipped, savePlan, skip } = useLibraryPlan();
+  const [editing, setEditing] = useState(false);
+  const [open, setOpen] = useState<{ book: LibraryBook; from: DOMRect } | null>(null);
+  const buttons = useRef<Partial<Record<string, HTMLButtonElement | null>>>({});
+
+  const showQuiz = editing || (!plan && !skipped);
+  const books = plan ? [...LIBRARY_BOOKS].sort((a, b) => Number(b.id === plan.mainBook) - Number(a.id === plan.mainBook)) : LIBRARY_BOOKS;
+
+  const close = () => {
+    const id = open?.book.id;
+    setOpen(null);
+    if (id) requestAnimationFrame(() => buttons.current[id]?.focus());
+  };
+
+  if (showQuiz) {
+    return (
+      <MotionRoot>
+        <div className="lb-root">
+          <LibraryOnboarding
+            initial={plan}
+            onDone={next => {
+              savePlan(next);
+              setEditing(false);
+            }}
+            onSkip={() => {
+              skip();
+              setEditing(false);
+            }}
+          />
+        </div>
+      </MotionRoot>
+    );
+  }
+
+  return (
+    <MotionRoot>
+      <div className="lb-root">
+        <header className="lb-head">
+          <div>
+            <h1>Кітапхана</h1>
+            <p>ҰБТ SQUAD авторлары жазған кітаптар. Кітапты таңда да, мазмұнын аш.</p>
+          </div>
+          <div className="lb-plan-note">
+            {plan ? (
+              <>
+                <span>
+                  Күніне {plan.minutes} минут, {restDaysLabel(plan.restDays)}
+                </span>
+                <button type="button" className="lb-link" onClick={() => setEditing(true)}>
+                  Жоспарды өзгерту
+                </button>
+              </>
+            ) : (
+              <button type="button" className="b-btn" onClick={() => setEditing(true)}>
+                Жоспар құру
+              </button>
+            )}
+          </div>
+        </header>
+
+        <div className="lb-case">
+          <div className="lb-shelf">
+            <div className="lb-row">
+              {books.map((book, i) => {
+                const isMain = plan?.mainBook === book.id;
+                return (
+                  <m.div
+                    key={book.id}
+                    className="lb-slot"
+                    initial={reduce ? false : { y: -40, opacity: 0 }}
+                    animate={{ y: 0, opacity: open?.book.id === book.id ? 0 : 1 }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 24, delay: reduce ? 0 : 0.08 * i }}
+                  >
+                    <button
+                      ref={el => {
+                        buttons.current[book.id] = el;
+                      }}
+                      type="button"
+                      className="lb-book"
+                      aria-label={`${book.title} кітабын ашу`}
+                      onClick={e => setOpen({ book, from: e.currentTarget.getBoundingClientRect() })}
+                    >
+                      <BookCover id={book.id} title={book.title} />
+                      {isMain && <span className="lb-main-sticker">Негізгі</span>}
+                    </button>
+                  </m.div>
+                );
+              })}
+              <Dombyra />
+            </div>
+            <div className="lb-board" />
+          </div>
+
+          <div className="lb-shelf lb-shelf-soon">
+            <div className="lb-row lb-row-spines">
+              {UPCOMING_BOOKS.map(name => (
+                <span key={name} className="lb-spine">
+                  {name}
+                </span>
+              ))}
+            </div>
+            <div className="lb-board" />
+            <p className="lb-soon-note">Бұл кітаптар жазылып жатыр.</p>
+          </div>
+        </div>
+
+        {open && <OpenBook book={open.book} from={open.from} level={plan?.levels[open.book.id]} onClose={close} />}
+      </div>
+    </MotionRoot>
+  );
+}

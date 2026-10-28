@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   Sparkles,
+  BookOpen,
   Layers,
   Compass,
   Crown,
@@ -335,15 +336,15 @@ export const CoursesHub: React.FC = () => {
           </div>
 
           <div className="pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="text-xs text-indigo-300">
-              🌌 <strong>Жаңа тәсіл:</strong> Барлық пәндерді <em>Knowledge Worlds</em> шеберлік картасымен оқу.
+            <div className="text-xs text-amber-200">
+              <strong>Жаңа:</strong> ҰБТ SQUAD авторлары жазған кітаптар: тарих, матсауаттылық, оқу сауаттылығы.
             </div>
             <button
-              onClick={() => setActiveTab('worlds')}
-              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-1.5 transition-all self-start sm:self-auto cursor-pointer shadow-md shadow-indigo-600/30"
+              onClick={() => setActiveTab('library')}
+              className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all self-start sm:self-auto cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Ғаламдарға өту →</span>
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>Кітапханаға өту</span>
             </button>
           </div>
         </div>
