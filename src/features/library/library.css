@@ -1530,14 +1530,6 @@
   transition: opacity var(--b-t) var(--b-ease), height var(--b-t) var(--b-ease);
 }
 
-.lb-era-bar:nth-child(7n + 1) { top: 5px; }
-.lb-era-bar:nth-child(7n + 2) { top: 15px; }
-.lb-era-bar:nth-child(7n + 3) { top: 25px; }
-.lb-era-bar:nth-child(7n + 4) { top: 35px; }
-.lb-era-bar:nth-child(7n + 5) { top: 45px; }
-.lb-era-bar:nth-child(7n + 6) { top: 55px; }
-.lb-era-bar:nth-child(7n + 7) { top: 64px; }
-
 .lb-era-bar[data-live="true"] {
   opacity: 1;
 }

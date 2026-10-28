@@ -190,16 +190,18 @@ export function EraMap({ chronicle, topic, points }: { chronicle: PartChronicle;
         <div className="lb-era-scrub">
           {/* The chronicle band: one bar per people, the playhead shows who lived together. */}
           <div className="lb-era-band" aria-hidden="true">
-            {chronicle.eras.map(e => {
+            {chronicle.eras.map((e, i) => {
               const left = positionOf(chronicle.knots, e.from) * 100;
               const right = positionOf(chronicle.knots, e.to) * 100;
+              // One row per people, spread over the band's height.
+              const row = 64 / Math.max(1, chronicle.eras.length - 1);
               return (
                 <span
                   key={e.id}
                   className="lb-era-bar"
                   data-focus={focus.includes(e.id)}
                   data-live={year >= e.from && year <= e.to}
-                  style={{ left: `${left}%`, width: `${right - left}%`, background: e.color }}
+                  style={{ left: `${left}%`, width: `${right - left}%`, top: 3 + i * row, height: Math.min(9, row - 1), background: e.color }}
                   onClick={() => seek(positionOf(chronicle.knots, (e.from + e.to) / 2))}
                 >
                   {e.name}
