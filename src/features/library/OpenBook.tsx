@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Clapperboard, PenLine, X } from 'lucide-react';
+import { ArrowLeft, Clapperboard, Lock, PenLine, X } from 'lucide-react';
 import { BrandGlyph } from '../../components/shell/BrandMark';
 import { AnimatePresence, m, spring, useReducedMotion } from '../../design/motion/Motion';
 import { BookCover } from './BookCover';
@@ -7,6 +7,8 @@ import { LIBRARY_AUTHOR, LIBRARY_EDITION, type BookEntry, type LibraryBook } fro
 import { LEVELS, type SelfLevel } from './libraryPlan';
 import { comicFor, topicContent } from './content';
 import { ComicReader } from './ComicReader';
+import { LibraryCheckout } from './LibraryCheckout';
+import type { LibraryAccess } from './libraryAccess';
 import { PageFoot, TopicPage } from './TopicPage';
 
 /** A topic page or a recap comic that has been written. */
@@ -48,7 +50,7 @@ function TitlePage({ book, level }: { book: LibraryBook; level?: SelfLevel }) {
   );
 }
 
-function ContentsPage({ book, onOpen }: { book: LibraryBook; onOpen: (entry: BookEntry) => void }) {
+function ContentsPage({ book, locked, onOpen }: { book: LibraryBook; locked: boolean; onOpen: (entry: BookEntry) => void }) {
   return (
     <section className="lb-page lb-contents" aria-label="Мазмұны">
       <h2 className="lb-contents-head">Мазмұны</h2>
@@ -72,6 +74,7 @@ function ContentsPage({ book, onOpen }: { book: LibraryBook; onOpen: (entry: Boo
                   <span className="lb-entry-title">
                     {entry.kind === 'comic' ? `Комикс: ${entry.title}` : entry.title}
                     {isReady(book, entry) && <span className="lb-ready">дайын</span>}
+                    {isReady(book, entry) && locked && <Lock className="lb-lock" size={14} aria-label="Төлемнен кейін ашылады" />}
                   </span>
                   <span className="lb-leader" aria-hidden="true" />
                   <span className="lb-entry-page">{entry.page}</span>
@@ -118,7 +121,7 @@ function EntryPage({ entry, onBack }: { entry: BookEntry; onBack: () => void }) 
  * The opened book. The cover flies from its spot on the shelf to the middle of
  * the screen, swings open, and the title page and contents take over.
  */
-export function OpenBook({ book, from, level, onClose }: { book: LibraryBook; from: DOMRect; level?: SelfLevel; onClose: () => void }) {
+export function OpenBook({ book, from, level, access, onClose }: { book: LibraryBook; from: DOMRect; level?: SelfLevel; access: LibraryAccess; onClose: () => void }) {
   const reduce = useReducedMotion();
   const [phase, setPhase] = useState<Phase>(reduce ? 'read' : 'fly');
   const [entry, setEntry] = useState<BookEntry | null>(null);
@@ -126,7 +129,10 @@ export function OpenBook({ book, from, level, onClose }: { book: LibraryBook; fr
   const rightRef = useRef<HTMLDivElement>(null);
   const written = entry ? topicContent(book.id, entry.number) : undefined;
   const comic = entry?.kind === 'comic' ? comicFor(book.id, entry.part) : undefined;
-  const wide = !!written || !!comic;
+  // Written pages are paid: until access opens, the checkout stands in their place.
+  const locked = access.status !== 'open';
+  const paywalled = (!!written || !!comic) && locked;
+  const wide = (!!written || !!comic) && !locked;
 
   // Closed-book size in the middle of the screen; the shelf cover scales up to it.
   const width = Math.min(300, window.innerWidth * 0.62);
@@ -212,7 +218,9 @@ export function OpenBook({ book, from, level, onClose }: { book: LibraryBook; fr
               </button>
               {!wide && <TitlePage book={book} level={level} />}
               <div className="lb-right" ref={rightRef}>
-                {entry && written ? (
+                {entry && paywalled ? (
+                  <LibraryCheckout access={access} onBack={() => showRight(null)} />
+                ) : entry && written ? (
                   <TopicPage bookId={book.id} entry={entry} content={written} onBack={() => showRight(null)} />
                 ) : entry && comic ? (
                   <ComicReader
@@ -224,7 +232,7 @@ export function OpenBook({ book, from, level, onClose }: { book: LibraryBook; fr
                 ) : entry ? (
                   <EntryPage entry={entry} onBack={() => showRight(null)} />
                 ) : (
-                  <ContentsPage book={book} onOpen={showRight} />
+                  <ContentsPage book={book} locked={locked} onOpen={showRight} />
                 )}
                 {!entry && (
                   <nav className="lb-tabs" aria-label="Бөлімдер">
