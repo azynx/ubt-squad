@@ -40,3 +40,61 @@ export interface TopicContent {
   /** Level A: recognise, B: apply, C: think it through. */
   tasks: { A: Task[]; B: Task[]; C: Task[] };
 }
+
+/* ---- Recap comics: every line in Kazakh and Russian. ---- */
+
+export type ComicLang = 'kk' | 'ru';
+export type Bilingual = Record<ComicLang, string>;
+
+export type CastId =
+  | 'dana' | 'arman' | 'tulpar'
+  | 'botai' | 'smith' | 'tomiris' | 'cyrus' | 'shyrak' | 'persian' | 'golden' | 'mode' | 'attila' | 'gunmo' | 'kangly'
+  | 'bumyn' | 'envoy' | 'scribe' | 'ushlik' | 'sulu' | 'arab' | 'karluk' | 'tang' | 'jabgu' | 'subashi'
+  | 'kashgari' | 'balasaguni' | 'kimak' | 'idrisi' | 'kipchak' | 'beibars' | 'merchant' | 'richthofen';
+
+export type Mood = 'happy' | 'laugh' | 'shock' | 'angry' | 'sly' | 'sad' | 'calm';
+
+export type SceneId =
+  | 'library' | 'portal' | 'botai' | 'forge' | 'tamgaly' | 'begazy' | 'battle' | 'desert' | 'kurgan'
+  | 'hunCamp' | 'wall' | 'europe' | 'issyk' | 'syr' | 'altai' | 'runes' | 'suyab' | 'bazaar'
+  | 'yangikent' | 'palace' | 'irtysh' | 'desht' | 'egypt' | 'caravanserai';
+
+export interface ComicBubble {
+  who: CastId;
+  say: Bilingual;
+  /** `shout` is loud, `think` is in the head, `whisper` is to a friend. */
+  kind?: 'say' | 'shout' | 'think' | 'whisper';
+}
+
+export interface ComicPanel {
+  scene: SceneId;
+  /** Who stands in the panel, left to right. */
+  cast: CastId[];
+  mood?: Partial<Record<CastId, Mood>>;
+  /** Narrator box: where and when we are. */
+  caption?: Bilingual;
+  bubbles: ComicBubble[];
+  /** A big sound word. */
+  sfx?: Bilingual;
+  /** «Есіңде сақта» note under the panel: the exam fact. */
+  fact?: Bilingual;
+  /** Takes the whole row on wide screens. */
+  wide?: boolean;
+}
+
+export interface ComicPage {
+  /** The § this page repeats, if any. */
+  topic?: number;
+  title: Bilingual;
+  panels: ComicPanel[];
+  /** Tap-to-reveal questions at the end of the comic. */
+  quiz?: { q: Bilingual; a: Bilingual }[];
+}
+
+export interface Comic {
+  title: Bilingual;
+  blurb: Bilingual;
+  /** Shown on the cover. */
+  stars: CastId[];
+  pages: ComicPage[];
+}

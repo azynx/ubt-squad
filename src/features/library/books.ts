@@ -4,8 +4,8 @@
  * written, so every entry is marked `writing` until its page is published.
  */
 
-/** Shown on every cover and title page. Replace with the author's name. */
-export const LIBRARY_AUTHOR = 'ҰБТ SQUAD авторлары';
+/** Shown on every cover, title page and comic page. */
+export const LIBRARY_AUTHOR = 'Али Далелхан';
 export const LIBRARY_EDITION = '1-басылым, 2026';
 
 export type BookId = 'history' | 'math_literacy' | 'reading_literacy';
@@ -14,6 +14,8 @@ export interface BookEntry {
   kind: 'topic' | 'comic';
   /** Paragraph number for topics, counted through the whole book. */
   number?: number;
+  /** For a recap comic: the part (1-based) it closes. */
+  part?: number;
   title: string;
   page: number;
   status: 'writing' | 'ready';
@@ -51,7 +53,7 @@ function book(id: BookId, title: string, blurb: string, parts: [string, string[]
       page += TOPIC_PAGES;
       return entry;
     });
-    entries.push({ kind: 'comic', title: comic, page, status: 'writing' });
+    entries.push({ kind: 'comic', part: i + 1, title: comic, page, status: 'writing' });
     page += COMIC_PAGES;
     return { id: `${id}-part-${i + 1}`, roman: ROMAN[i], title: partTitle, entries };
   });
