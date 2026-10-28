@@ -153,7 +153,7 @@ export function EraMap({ chronicle, topic, points }: { chronicle: PartChronicle;
           </AnimatePresence>
 
           {chronicle.eras
-            .filter(e => e.route && year >= e.route.from)
+            .filter(e => e.route && year >= e.route.from && year <= e.to)
             .map(e => (
               <Route key={e.id} points={e.route!.points} color={e.color} progress={Math.min(1, (year - e.route!.from) / (e.route!.to - e.route!.from))} />
             ))}
