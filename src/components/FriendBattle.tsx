@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { AvatarFace } from './common/AvatarFace';
 import {
   Swords,
   Trophy,
@@ -191,7 +192,7 @@ export const FriendBattle: React.FC = () => {
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <span className="text-2xl">{friend.avatar}</span>
+                    <span className="text-2xl"><AvatarFace avatar={friend.avatar} /></span>
                     <div>
                       <p className="font-bold text-xs sm:text-sm text-white">{friend.name}</p>
                       <p className="text-[11px] text-slate-400">Дәлдігі: {friend.accuracy}% • {friend.xp} XP</p>
@@ -214,7 +215,7 @@ export const FriendBattle: React.FC = () => {
           <div className="grid grid-cols-3 gap-3 p-4 sm:p-5 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl items-center text-center">
             {/* Player 1 (Me) */}
             <div className="space-y-1">
-              <div className="text-2xl">{currentUser.avatar}</div>
+              <div className="text-2xl"><AvatarFace avatar={currentUser.avatar} /></div>
               <p className="text-xs font-bold text-white">{currentUser.name}</p>
               <p className="text-xl sm:text-2xl font-black text-amber-400 font-mono">{myScore} ұпай</p>
               <div className="flex justify-center gap-1">
@@ -238,7 +239,7 @@ export const FriendBattle: React.FC = () => {
 
             {/* Player 2 (Opponent) */}
             <div className="space-y-1">
-              <div className="text-2xl">{opponent?.avatar}</div>
+              <div className="text-2xl"><AvatarFace avatar={opponent?.avatar} /></div>
               <p className="text-xs font-bold text-white">{opponent?.name}</p>
               <p className="text-xl sm:text-2xl font-black text-sky-400 font-mono">{opponentScore} ұпай</p>
               <div className="flex justify-center gap-1">

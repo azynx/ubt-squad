@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { AvatarFace } from '../common/AvatarFace';
 import {
   Mic,
   MicOff,
@@ -67,6 +68,9 @@ interface StudyRoomViewProps {
 }
 
 // Subcomponent to render MediaStream onto real HTML5 video
+/** Shown when two devices cannot reach each other directly, usually behind mobile internet. */
+const CALL_BLOCKED_MESSAGE = 'Досыңмен байланыс орнамады: желі тікелей қосылуды бөгеп тұр. Екеуің бір Wi-Fi-ға қосылып көріңдер.';
+
 const MediaStreamTile: React.FC<{
   stream: MediaStream;
   isLocal?: boolean;
@@ -130,6 +134,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
   const [remoteStreams, setRemoteStreams] = useState<Map<string, RemoteParticipantStream>>(new Map());
   const setSpotlightUid = setPinned;
   const [connectionStatusText, setConnectionStatusText] = useState<string>('Дайын');
+  const [peerStates, setPeerStates] = useState<Record<string, RTCPeerConnectionState>>({});
   const webrtcSessionRef = useRef<WebRTCCallSession | null>(null);
 
   // Invite & Share banner states
@@ -479,15 +484,20 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
         (updatedStreams) => {
           setRemoteStreams(new Map(updatedStreams));
         },
-        (_peerId, state) => {
+        (peerId, state) => {
           const mode = getCachedIceMode();
+          setPeerStates(current => ({ ...current, [peerId]: state }));
           setConnectionStatusText(
             state === 'connected'
               ? (mode === 'turn-enabled' ? 'Қосылған (TURN)' : 'Қосылған (STUN)')
               : state === 'connecting'
               ? 'Жалғануда...'
+              : state === 'failed'
+              ? 'Байланыс орнамады'
               : 'Дайын'
           );
+          if (state === 'failed') setCallError(CALL_BLOCKED_MESSAGE);
+          if (state === 'connected') setCallError(current => (current === CALL_BLOCKED_MESSAGE ? '' : current));
         }
       );
       webrtcSessionRef.current = session;
@@ -539,7 +549,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
       webrtcSessionRef.current = null;
     }
     setLocalStream(null); setSharedStream(null); setIsScreenSharing(false); setPinned(null); setConnectionStatusText('Дайын');
-    setRemoteStreams(new Map());
+    setRemoteStreams(new Map()); setPeerStates({});
     setIsCallJoined(false);
 
     updateDoc(doc(db, 'studyRooms', roomId), {
@@ -1057,7 +1067,8 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
                 hand={peer.handRaised}
                 active={spotlightUid === peer.uid}
                 badge={gameBadge(peer.uid)}
-                connecting={isCallJoined && !remoteStreams.has(peer.uid)}
+                connecting={isCallJoined && peerStates[peer.uid] !== 'connected' && peerStates[peer.uid] !== 'failed'}
+                failed={isCallJoined && peerStates[peer.uid] === 'failed'}
                 onPin={() => setPinned(pinned === peer.uid ? null : peer.uid)}
               />
             ))}
@@ -1140,7 +1151,7 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
               </div>
               {onlineParticipants.map((p, i) => (
                 <button key={p.uid} className="sr-person" onClick={() => { setPinned(p.uid); setStage('call'); setSidebar(null); }} aria-label={`${p.name}: сахнаға шығару`}>
-                  <span className="sr-person-face" data-tone={SR_TONES[i % SR_TONES.length]}>{p.avatar || (p.name || '?').slice(0, 1)}</span>
+                  <span className="sr-person-face" data-tone={SR_TONES[i % SR_TONES.length]}><AvatarFace avatar={p.avatar} fallback={(p.name || '?').slice(0, 1)} fill /></span>
                   <strong>{p.name}{p.uid === currentUser.id && <small> · Сіз</small>}</strong>
                   {p.handRaised ? <Hand size={16} className="sr-person-hand" /> : p.micEnabled === false ? <MicOff size={16} /> : <Mic size={16} />}
                 </button>
@@ -1169,13 +1180,13 @@ export const StudyRoomView: React.FC<StudyRoomViewProps> = ({ roomId, onLeave })
                   if (msg.type === 'reaction') {
                     return (
                       <p key={msg.id} className="sr-msg-reaction" data-me={isMe}>
-                        <span>{msg.senderAvatar}</span><b>{msg.text}</b>
+                        <span><AvatarFace avatar={msg.senderAvatar} /></span><b>{msg.text}</b>
                       </p>
                     );
                   }
                   return (
                     <div key={msg.id} className="sr-msg" data-me={isMe}>
-                      <span className="sr-msg-face">{msg.senderAvatar}</span>
+                      <span className="sr-msg-face"><AvatarFace avatar={msg.senderAvatar} fill /></span>
                       <div>
                         <small><b>{isMe ? 'Сіз' : msg.senderName}</b> {msg.timestamp}</small>
                         <p>{msg.text}</p>

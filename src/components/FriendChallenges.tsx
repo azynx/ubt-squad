@@ -92,7 +92,7 @@ export const FriendChallenges: React.FC = () => {
               >
                 {friends.map((f) => (
                   <option key={f.id} value={f.id}>
-                    {f.avatar} {f.name} ({f.accuracy}% дәлдік)
+                    {f.name} ({f.accuracy}% дәлдік)
                   </option>
                 ))}
               </select>

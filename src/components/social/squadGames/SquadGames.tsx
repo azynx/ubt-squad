@@ -14,6 +14,7 @@
  * Timed steps (time-outs, reveals) are written by one device only: the referee.
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AvatarFace } from '../../common/AvatarFace';
 import { doc, runTransaction, updateDoc } from 'firebase/firestore';
 import confetti from 'canvas-confetti';
 import {
@@ -65,12 +66,11 @@ function write(roomId: string, patch: Record<string, unknown>) {
   return updateDoc(doc(db, 'studyRooms', roomId), prefixed).catch((e) => console.warn('Game update failed:', e));
 }
 
-const face = (p?: { name?: string; avatar?: string }) => p?.avatar || (p?.name || '?').slice(0, 1).toUpperCase();
 const toneOf = (players: SquadPlayer[], uid?: string) => TONES[Math.max(0, players.findIndex((p) => p.uid === uid)) % TONES.length];
 const nameOf = (players: SquadPlayer[], uid?: string, fallback = 'Оқушы') => players.find((p) => p.uid === uid)?.name || fallback;
 
 function Avatar({ player, tone, size = 'md', ring }: { player?: SquadPlayer; tone?: string; size?: 'sm' | 'md' | 'lg'; ring?: boolean }) {
-  return <span className="sg-avatar" data-size={size} data-tone={tone} data-ring={ring || undefined}>{face(player)}</span>;
+  return <span className="sg-avatar" data-size={size} data-tone={tone} data-ring={ring || undefined}><AvatarFace avatar={player?.avatar} fallback={(player?.name || '?').slice(0, 1).toUpperCase()} fill /></span>;
 }
 
 /** A shrinking fuse with the seconds left; turns red in the last third. */

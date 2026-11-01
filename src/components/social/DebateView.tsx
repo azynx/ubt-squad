@@ -1,4 +1,5 @@
 import { apiFetch } from '../../lib/apiFetch';
+import { AvatarFace } from '../common/AvatarFace';
 import React, { useState } from 'react';
 import {
   Scale,
@@ -243,7 +244,7 @@ export const DebateView: React.FC = () => {
                 >
                   <div className="flex items-center justify-between text-[11px] text-slate-400">
                     <div className="flex items-center gap-1.5 font-bold">
-                      <span>{log.avatar}</span>
+                      <span><AvatarFace avatar={log.avatar} /></span>
                       <span className={isMe ? 'text-blue-300' : 'text-slate-300'}>
                         {log.sender}
                       </span>

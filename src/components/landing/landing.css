@@ -1498,16 +1498,18 @@
 
 /* ---------------- Auth dialog ---------------- */
 
+/* The sign-in screen fills the window; the dialog only lifts it above the page. */
 .lp-auth-dialog {
-  /* Tailwind preflight zeroes margins, which removes native <dialog> centring */
-  margin: auto;
-  width: min(480px, calc(100vw - 24px));
-  max-height: calc(100dvh - 24px);
-  padding: 12px 12px 18px 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
   border: 0;
-  background: transparent;
+  background: #0e0a1c;
   color: var(--b-text);
-  overflow-y: auto;
+  overflow: hidden;
   overscroll-behavior: contain;
 }
 
@@ -1518,14 +1520,6 @@
 }
 
 .lp-auth-dialog::backdrop { background: rgb(10 10 10 / 0.82); }
-
-.lp-auth-dialog > div {
-  position: static;
-  inset: auto;
-  min-height: 0;
-  padding: 0;
-  background: transparent;
-}
 
 .lp-auth-close {
   position: absolute;

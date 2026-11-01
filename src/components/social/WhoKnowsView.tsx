@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { AvatarFace } from '../common/AvatarFace';
 import {
   Zap,
   Clock,
@@ -247,7 +248,7 @@ export const WhoKnowsView: React.FC = () => {
                 <div className="bg-violet-500/15 border border-violet-500/30 p-4 rounded-xl flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-violet-500/30 flex items-center justify-center text-xl">
-                      {buzzerWinner.avatar}
+                      <AvatarFace avatar={buzzerWinner.avatar} fill />
                     </div>
                     <div>
                       <div className="text-xs text-violet-400 font-bold">Батырманы басты:</div>
@@ -327,7 +328,7 @@ export const WhoKnowsView: React.FC = () => {
                       {idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`}
                     </span>
                     <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-base">
-                      {item.avatar}
+                      <AvatarFace avatar={item.avatar} fill />
                     </div>
                     <div>
                       <div className="text-xs font-bold truncate max-w-[100px]">{item.name}</div>

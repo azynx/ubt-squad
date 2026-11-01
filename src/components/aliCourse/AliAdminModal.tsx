@@ -1,4 +1,5 @@
 import { apiFetch } from '../../lib/apiFetch';
+import { AvatarFace } from '../common/AvatarFace';
 import React, { useState, useEffect } from 'react';
 import { ShieldCheck, UserCheck, UserX, Search, Sparkles, Check, AlertCircle, RefreshCw, Video, Plus } from 'lucide-react';
 import { collection, getDocs, getDoc, doc, setDoc, updateDoc, query, where } from 'firebase/firestore';
@@ -252,7 +253,7 @@ export const AliAdminModal: React.FC = () => {
                 onClick={() => handleGrantAccess(m.email || m.id)}
                 className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 flex items-center gap-2 transition-colors"
               >
-                <span>{m.avatar}</span>
+                <span><AvatarFace avatar={m.avatar} /></span>
                 <span>{m.name}</span>
                 <span className="text-[10px] text-slate-400">({m.email || 'UID'})</span>
               </button>

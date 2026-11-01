@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AvatarFace } from '../common/AvatarFace';
 import {
   Shield,
   Trophy,
@@ -196,7 +197,7 @@ export const SquadMissionsView: React.FC = () => {
               >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-xl">
-                    {member.avatar}
+                    <AvatarFace avatar={member.avatar} fill />
                   </div>
                   <div>
                     <div className="text-xs font-bold text-white flex items-center gap-2">
