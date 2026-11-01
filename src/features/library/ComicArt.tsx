@@ -63,6 +63,45 @@ const LOOKS: Record<Exclude<CastId, 'tulpar'>, PersonLook> = {
   beibars: { skin: '#e0aa7a', hair: '#2b1a12', hairStyle: 'short', hat: 'turban', hatColor: '#f0c24b', beard: 'short', coat: '#d63a2f', trim: '#f0c24b', item: 'sword' },
   merchant: { skin: '#d9a173', hair: '#2b1a12', hairStyle: 'short', hat: 'saka', hatColor: '#5b2bd6', beard: 'short', coat: '#ff8a3d', trim: '#ffe14d', item: 'coin' },
   richthofen: { skin: '#f6d5b8', hair: '#8a6a4a', hairStyle: 'short', hat: 'tophat', beard: 'long', glasses: true, coat: '#2b2b2b', trim: '#ffffff', item: 'book' },
+  genghis: { skin: '#e0aa7a', hair: '#2b1a12', hairStyle: 'long', hat: 'fur', hatColor: '#4a2a15', beard: 'long', coat: '#1e2a5a', trim: '#f0c24b', item: 'sword' },
+  kair: { skin: '#d9a173', hair: '#1a1a1a', hairStyle: 'short', hat: 'turban', hatColor: '#3fb6c8', beard: 'short', coat: '#7a2e2e', trim: '#f0c24b', item: 'sword' },
+  batu: { skin: '#e0aa7a', hair: '#1a1a1a', hairStyle: 'long', hat: 'crown', beard: 'mustache', coat: '#c79a2a', trim: '#7a2e2e', item: 'staff' },
+  urus: { skin: '#e8b48a', hair: '#2b1a12', hairStyle: 'short', hat: 'crown', beard: 'short', coat: '#efe6d6', trim: '#2e7bbf', item: 'staff' },
+  abulkhair: { skin: '#d9a173', hair: '#1a1a1a', hairStyle: 'short', hat: 'turban', hatColor: '#ff5c6c', beard: 'long', coat: '#2e6b5b', trim: '#f0c24b', item: 'staff' },
+  kerey: { skin: '#e8b48a', hair: '#1a1a1a', hairStyle: 'short', hat: 'kalpak', beard: 'short', coat: '#2e7bbf', trim: '#f0c24b', item: 'staff' },
+  zhanibek: { skin: '#e0aa7a', hair: '#2b1a12', hairStyle: 'short', hat: 'kalpak', beard: 'mustache', coat: '#d63a2f', trim: '#f0c24b', item: 'sword' },
+  kasym: { skin: '#e0aa7a', hair: '#2b1a12', hairStyle: 'short', hat: 'crown', beard: 'long', coat: '#5b2bd6', trim: '#f0c24b', item: 'scroll' },
+  haqnazar: { skin: '#d9a173', hair: '#1a1a1a', hairStyle: 'short', hat: 'fur', hatColor: '#b0733f', beard: 'short', coat: '#2e8b57', trim: '#ffe14d', item: 'sword' },
+  esim: { skin: '#e8b48a', hair: '#1a1a1a', hairStyle: 'short', hat: 'crown', beard: 'mustache', coat: '#1b3a8c', trim: '#f0c24b', item: 'sword' },
+  zhangir: { skin: '#e0aa7a', hair: '#1a1a1a', hairStyle: 'short', hat: 'helmet', beard: 'short', coat: '#7a2e2e', trim: '#d0d6dc', item: 'sword' },
+  tauke: { skin: '#e8b48a', hair: '#d9d9d9', hairStyle: 'short', hat: 'crown', beard: 'long', coat: '#2e6b5b', trim: '#f0c24b', item: 'scroll' },
+  tole: { skin: '#d9a173', hair: '#d9d9d9', hairStyle: 'short', hat: 'kalpak', beard: 'long', coat: '#8a552e', trim: '#e0c08a', item: 'staff' },
+  kazybek: { skin: '#d9a173', hair: '#d9d9d9', hairStyle: 'short', hat: 'kalpak', beard: 'long', coat: '#3a7a8a', trim: '#f0c24b', item: 'staff' },
+  aiteke: { skin: '#e0aa7a', hair: '#8f969c', hairStyle: 'short', hat: 'kalpak', beard: 'short', coat: '#6b4a2e', trim: '#f0c24b', item: 'scroll' },
+  dzungar: { skin: '#d8a27a', hair: '#1a1a1a', hairStyle: 'long', hat: 'helmet', beard: 'mustache', coat: '#5b6b3a', trim: '#b89cff', item: 'sword' },
+  abilkair: { skin: '#e0aa7a', hair: '#2b1a12', hairStyle: 'short', hat: 'fur', hatColor: '#d0d6dc', beard: 'mustache', coat: '#7b3fbf', trim: '#f0c24b', item: 'staff' },
+  bogenbay: { skin: '#d9a173', hair: '#1a1a1a', hairStyle: 'short', hat: 'helmet', beard: 'long', coat: '#2e8b57', trim: '#d0d6dc', item: 'sword' },
+  abylai: { skin: '#e8b48a', hair: '#1a1a1a', hairStyle: 'short', hat: 'crown', beard: 'short', coat: '#d63a2f', trim: '#f0c24b', item: 'scroll' },
+  tevkelev: { skin: '#f3cba5', hair: '#6b4a2e', hairStyle: 'short', beard: 'mustache', coat: '#2e4a8c', trim: '#f0c24b', item: 'paper' },
+  syrym: { skin: '#d9a173', hair: '#1a1a1a', hairStyle: 'short', hat: 'kalpak', beard: 'short', coat: '#ff8a3d', trim: '#1e2a5a', item: 'bow' },
+  isatay: { skin: '#d9a173', hair: '#2b1a12', hairStyle: 'short', hat: 'fur', hatColor: '#6b4a2e', beard: 'long', coat: '#5e9e3a', trim: '#ffe14d', item: 'sword' },
+  makhambet: { skin: '#e8b48a', hair: '#1a1a1a', hairStyle: 'short', hat: 'kalpak', beard: 'mustache', coat: '#ff5c6c', trim: '#ffe14d', item: 'scroll' },
+  kenesary: { skin: '#e0aa7a', hair: '#1a1a1a', hairStyle: 'short', hat: 'crown', beard: 'short', coat: '#1b3a8c', trim: '#ffe14d', item: 'sword' },
+  officer: { skin: '#f6d5b8', hair: '#8a6a4a', hairStyle: 'short', beard: 'mustache', coat: '#3a4a5a', trim: '#f0c24b', item: 'paper' },
+  shokan: { skin: '#e8b48a', hair: '#1a1a1a', hairStyle: 'short', beard: 'mustache', coat: '#2b3a5a', trim: '#f0c24b', item: 'book' },
+  ybyrai: { skin: '#d9a173', hair: '#1a1a1a', hairStyle: 'short', hat: 'skullcap', hatColor: '#1e2a5a', beard: 'short', coat: '#6b4a2e', trim: '#efe6d6', item: 'book' },
+  abai: { skin: '#d9a173', hair: '#2b1a12', hairStyle: 'short', hat: 'skullcap', hatColor: '#2b2b2b', beard: 'long', coat: '#3a2a5a', trim: '#f0c24b', item: 'book' },
+  amangeldy: { skin: '#d9a173', hair: '#1a1a1a', hairStyle: 'short', hat: 'fur', hatColor: '#8a552e', beard: 'mustache', coat: '#6b4a2e', trim: '#d63a2f', item: 'sword' },
+  bokeikhan: { skin: '#e8b48a', hair: '#1a1a1a', hairStyle: 'short', beard: 'mustache', coat: '#2b2b2b', trim: '#ffffff', item: 'book' },
+  baitursyn: { skin: '#e0aa7a', hair: '#2b1a12', hairStyle: 'short', beard: 'mustache', glasses: true, coat: '#3a3a4a', trim: '#ffffff', item: 'paper' },
+  dulatuly: { skin: '#e0aa7a', hair: '#1a1a1a', hairStyle: 'short', beard: 'mustache', coat: '#2e4a5a', trim: '#ffffff', item: 'book' },
+  magzhan: { skin: '#e8b48a', hair: '#1a1a1a', hairStyle: 'short', coat: '#1e2a5a', trim: '#ffffff', item: 'scroll' },
+  elder: { skin: '#d9a173', hair: '#d9d9d9', hairStyle: 'short', hat: 'skullcap', hatColor: '#1e2a5a', beard: 'long', coat: '#5a4a3a', trim: '#e0c08a', item: 'staff' },
+  momyshuly: { skin: '#e0aa7a', hair: '#1a1a1a', hairStyle: 'short', hat: 'cap', hatColor: '#4a5a3a', coat: '#4a5a3a', trim: '#d63a2f', item: 'paper' },
+  aliya: { skin: '#e8b48a', hair: '#1a1a1a', hairStyle: 'short', hat: 'cap', hatColor: '#4a5a3a', coat: '#4a5a3a', trim: '#d63a2f' },
+  tselinnik: { skin: '#f3cba5', hair: '#8a6a4a', hairStyle: 'short', hat: 'cap', hatColor: '#2e7bbf', coat: '#2e7bbf', trim: '#ffe14d', item: 'hammer' },
+  student: { skin: '#e8b48a', hair: '#1a1a1a', hairStyle: 'short', coat: '#3a4a7a', trim: '#ffffff', item: 'book' },
+  kurokawa: { skin: '#f3cba5', hair: '#2b2b2b', hairStyle: 'short', glasses: true, coat: '#2b2b2b', trim: '#ffffff', item: 'paper' },
 };
 
 export const CAST_NAMES: Record<CastId, Bilingual> = {
@@ -98,6 +137,45 @@ export const CAST_NAMES: Record<CastId, Bilingual> = {
   beibars: { kk: 'Бейбарыс', ru: 'Бейбарс' },
   merchant: { kk: 'Соғды саудагері', ru: 'Согдийский купец' },
   richthofen: { kk: 'Рихтгофен', ru: 'Рихтгофен' },
+  genghis: { kk: 'Шыңғыс хан', ru: 'Чингисхан' },
+  kair: { kk: 'Қайыр хан', ru: 'Кайыр-хан' },
+  batu: { kk: 'Бату хан', ru: 'Бату-хан' },
+  urus: { kk: 'Орыс хан', ru: 'Урус-хан' },
+  abulkhair: { kk: 'Әбілқайыр хан (XV ғ.)', ru: 'Абулхаир-хан (XV в.)' },
+  kerey: { kk: 'Керей', ru: 'Керей' },
+  zhanibek: { kk: 'Жәнібек', ru: 'Жанибек' },
+  kasym: { kk: 'Қасым хан', ru: 'Касым-хан' },
+  haqnazar: { kk: 'Хақназар хан', ru: 'Хакназар-хан' },
+  esim: { kk: 'Есім хан', ru: 'Есим-хан' },
+  zhangir: { kk: 'Жәңгір хан', ru: 'Жангир-хан' },
+  tauke: { kk: 'Тәуке хан', ru: 'Тауке-хан' },
+  tole: { kk: 'Төле би', ru: 'Толе-би' },
+  kazybek: { kk: 'Қазыбек би', ru: 'Казыбек-би' },
+  aiteke: { kk: 'Әйтеке би', ru: 'Айтеке-би' },
+  dzungar: { kk: 'Жоңғар жауынгері', ru: 'Джунгарский воин' },
+  abilkair: { kk: 'Әбілқайыр хан (XVIII ғ.)', ru: 'Абулхаир-хан (XVIII в.)' },
+  bogenbay: { kk: 'Бөгенбай батыр', ru: 'Богенбай-батыр' },
+  abylai: { kk: 'Абылай хан', ru: 'Абылай-хан' },
+  tevkelev: { kk: 'Тевкелев', ru: 'Тевкелев' },
+  syrym: { kk: 'Сырым Датұлы', ru: 'Сырым Датулы' },
+  isatay: { kk: 'Исатай', ru: 'Исатай' },
+  makhambet: { kk: 'Махамбет', ru: 'Махамбет' },
+  kenesary: { kk: 'Кенесары', ru: 'Кенесары' },
+  officer: { kk: 'Империя шенеунігі', ru: 'Имперский чиновник' },
+  shokan: { kk: 'Шоқан', ru: 'Шокан' },
+  ybyrai: { kk: 'Ыбырай', ru: 'Ыбырай' },
+  abai: { kk: 'Абай', ru: 'Абай' },
+  amangeldy: { kk: 'Амангелді', ru: 'Амангельды' },
+  bokeikhan: { kk: 'Әлихан Бөкейхан', ru: 'Алихан Букейхан' },
+  baitursyn: { kk: 'Ахмет Байтұрсынұлы', ru: 'Ахмет Байтурсынулы' },
+  dulatuly: { kk: 'Міржақып Дулатұлы', ru: 'Миржакып Дулатулы' },
+  magzhan: { kk: 'Мағжан Жұмабаев', ru: 'Магжан Жумабаев' },
+  elder: { kk: 'Ата', ru: 'Ата' },
+  momyshuly: { kk: 'Бауыржан Момышұлы', ru: 'Бауыржан Момышулы' },
+  aliya: { kk: 'Әлия Молдағұлова', ru: 'Алия Молдагулова' },
+  tselinnik: { kk: 'Тың жастары', ru: 'Целинник' },
+  student: { kk: 'Студент', ru: 'Студент' },
+  kurokawa: { kk: 'Кисё Курокава', ru: 'Кисё Курокава' },
 };
 
 /* ---------------------------------- faces --------------------------------- */
@@ -511,7 +589,8 @@ export function CastRow({ cast, mood, speaking, delay = 0 }: { cast: CastId[]; m
 type Prop =
   | 'sun' | 'moon' | 'stars' | 'clouds' | 'grass' | 'pithouse' | 'yurt' | 'horses' | 'fire' | 'anvil' | 'petroglyphs'
   | 'mausoleum' | 'kurgan' | 'wall' | 'temple' | 'lake' | 'river' | 'reeds' | 'camels' | 'city' | 'stalls' | 'stele'
-  | 'palace' | 'trees' | 'pyramids' | 'palms' | 'walls' | 'banners' | 'dust' | 'balbals' | 'shelves' | 'swirl' | 'dunes';
+  | 'palace' | 'trees' | 'pyramids' | 'palms' | 'walls' | 'banners' | 'dust' | 'balbals' | 'shelves' | 'swirl' | 'dunes'
+  | 'snow' | 'board' | 'desk' | 'factory' | 'wheat' | 'rocket' | 'wire' | 'towers' | 'bayterek';
 
 interface SceneDef {
   sky: [string, string];
@@ -545,6 +624,23 @@ const SCENES: Record<SceneId, SceneDef> = {
   desht: { sky: ['#94d2ff', '#eaf7ff'], ground: '#b8c76a', far: { kind: 'hills', color: '#9fb05a' }, props: ['clouds', 'horses', 'balbals', 'grass'] },
   egypt: { sky: ['#ffc85a', '#fff2c4'], ground: '#e9c27a', props: ['sun', 'pyramids', 'palms'] },
   caravanserai: { sky: ['#ffb86a', '#ffe9c8'], ground: '#d6ad74', props: ['sun', 'walls', 'camels'] },
+  otrar: { sky: ['#ff8a4c', '#ffd28a'], ground: '#c79a52', props: ['sun', 'walls', 'banners', 'dust'] },
+  horde: { sky: ['#9ed3ff', '#eef8ff'], ground: '#c7c07a', far: { kind: 'hills', color: '#a9b85a' }, props: ['clouds', 'palace', 'yurt', 'grass'] },
+  ordabasy: { sky: ['#86c8ff', '#e4f4ff'], ground: '#a7b56a', far: { kind: 'mountains', color: '#8a7a9a' }, props: ['clouds', 'yurt', 'banners', 'grass'] },
+  kultobe: { sky: ['#ffcf9a', '#fff1d6'], ground: '#cdb46c', far: { kind: 'hills', color: '#b49a5e' }, props: ['sun', 'yurt', 'grass'] },
+  turkistan: { sky: ['#8fd3ff', '#e8f6ff'], ground: '#d9c39a', props: ['clouds', 'mausoleum', 'city'] },
+  winter: { sky: ['#8fa4c0', '#dfe8f2'], ground: '#eef3f8', far: { kind: 'hills', color: '#c6d2de' }, props: ['snow', 'yurt'] },
+  fort: { sky: ['#a9c4d8', '#eaf2f8'], ground: '#b8b07a', props: ['clouds', 'walls', 'river'] },
+  school: { sky: ['#e7d3a8', '#f6ecd6'], ground: '#a9744a', props: ['board', 'desk'] },
+  newsroom: { sky: ['#4a3426', '#2d1f16'], ground: '#6b4428', props: ['shelves', 'desk'] },
+  semey: { sky: ['#9ed3ff', '#eaf6ff'], ground: '#c7c07a', props: ['clouds', 'city', 'river'] },
+  frontline: { sky: ['#5a6472', '#b4bcc6'], ground: '#e4e9ee', props: ['snow', 'dust'] },
+  factory: { sky: ['#6a7078', '#c4c8cc'], ground: '#6b6258', props: ['factory'] },
+  wheat: { sky: ['#7cc4ff', '#e8f6ff'], ground: '#d9b84a', props: ['sun', 'clouds', 'wheat'] },
+  cosmodrome: { sky: ['#141844', '#ff8a4c'], ground: '#c4925e', props: ['stars', 'rocket'] },
+  camp: { sky: ['#6a7078', '#b4bcc6'], ground: '#e4e9ee', props: ['snow', 'wire'] },
+  square: { sky: ['#141844', '#3b3f8a'], ground: '#dfe6ee', props: ['moon', 'snow', 'towers'] },
+  astana: { sky: ['#6fbfff', '#d8f0ff'], ground: '#8cc06a', props: ['clouds', 'towers', 'bayterek'] },
 };
 
 function Cloud({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
@@ -875,6 +971,83 @@ function SceneProp({ prop, def }: { prop: Prop; def: SceneDef }) {
             })}
           </g>
           <circle cx={200} cy={120} r={40} fill="#fff" opacity={0.85} className="cm-glow" />
+        </g>
+      );
+    case 'snow':
+      return (
+        <g fill="#fff">
+          {[[30, 40], [86, 92], [132, 28], [178, 70], [228, 34], [262, 104], [312, 52], [366, 86], [52, 130], [348, 136]].map(([x, y]) => (
+            <circle key={x} cx={x} cy={y} r={3.5} />
+          ))}
+        </g>
+      );
+    case 'board':
+      return (
+        <g stroke={INK} strokeWidth={3}>
+          <rect x={120} y={36} width={170} height={92} fill="#2e6b5b" />
+          <path d="M140 62 h60 M140 82 h110 M140 102 h80" stroke="#fff" strokeWidth={4} strokeLinecap="round" />
+        </g>
+      );
+    case 'desk':
+      return (
+        <g stroke={INK} strokeWidth={3}>
+          <rect x={284} y={150} width={104} height={12} fill="#8a552e" />
+          <path d="M296 162 v22 M376 162 v22" />
+          <rect x={304} y={132} width={52} height={18} fill="#f6f1e6" />
+        </g>
+      );
+    case 'factory':
+      return (
+        <g stroke={INK} strokeWidth={3}>
+          <path d="M60 174 L60 118 L120 142 L120 118 L180 142 L180 118 L240 142 L240 174 Z" fill="#8a6a5a" />
+          <rect x={268} y={62} width={24} height={112} fill="#a0584a" />
+          <rect x={312} y={84} width={22} height={90} fill="#a0584a" />
+          <path d="M280 56 Q296 34 322 40 Q336 22 362 32" fill="none" stroke="#e4e4e4" strokeWidth={8} strokeLinecap="round" />
+        </g>
+      );
+    case 'wheat':
+      return (
+        <g stroke="#a8831f" strokeWidth={3} strokeLinecap="round">
+          {[16, 52, 88, 124, 276, 312, 348, 384].map(x => (
+            <path key={x} d={`M${x} 186 L${x} 150 M${x} 156 l-7 -8 M${x} 156 l7 -8 M${x} 168 l-7 -8 M${x} 168 l7 -8`} fill="none" />
+          ))}
+        </g>
+      );
+    case 'rocket':
+      return (
+        <g stroke={INK} strokeWidth={3}>
+          <path d="M300 170 L300 70 Q314 34 328 70 L328 170 Z" fill="#f6f1e6" />
+          <path d="M300 170 L286 186 L300 186 Z M328 170 L342 186 L328 186 Z" fill="#d63a2f" />
+          <circle cx={314} cy={92} r={7} fill="#7cb7ff" />
+          <path d="M60 176 L60 96 L96 96 L96 176 M60 122 L96 122 M60 148 L96 148" fill="none" />
+        </g>
+      );
+    case 'wire':
+      return (
+        <g stroke={INK} strokeWidth={3}>
+          {[30, 130, 230, 330].map(x => (
+            <path key={x} d={`M${x} 176 L${x} 92`} />
+          ))}
+          <path d="M30 104 L330 104 M30 124 L330 124 M30 144 L330 144" fill="none" stroke="#3a3f44" strokeDasharray="10 6" />
+        </g>
+      );
+    case 'towers':
+      return (
+        <g stroke={INK} strokeWidth={3}>
+          {[[16, 70, 62], [262, 88, 52], [322, 58, 64]].map(([x, y, w]) => (
+            <g key={x}>
+              <rect x={x} y={y} width={w} height={176 - y} fill="#8a9cb4" />
+              <path d={`M${x + 12} ${y + 16} v${150 - y} M${x + w - 12} ${y + 16} v${150 - y}`} stroke="#e7eef6" strokeWidth={5} strokeDasharray="6 8" />
+            </g>
+          ))}
+        </g>
+      );
+    case 'bayterek':
+      return (
+        <g stroke={INK} strokeWidth={3}>
+          <path d="M190 176 L196 72 M210 176 L204 72 M190 176 L176 96 M210 176 L224 96 M190 176 L164 112 M210 176 L236 112" fill="none" />
+          <circle cx={200} cy={54} r={22} fill="#f0c24b" />
+          <path d="M162 176 h76" />
         </g>
       );
     case 'dunes':

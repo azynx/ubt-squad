@@ -50,14 +50,21 @@ export type CastId =
   | 'dana' | 'arman' | 'tulpar'
   | 'botai' | 'smith' | 'tomiris' | 'cyrus' | 'shyrak' | 'persian' | 'golden' | 'mode' | 'attila' | 'gunmo' | 'kangly'
   | 'bumyn' | 'envoy' | 'scribe' | 'ushlik' | 'sulu' | 'arab' | 'karluk' | 'tang' | 'jabgu' | 'subashi'
-  | 'kashgari' | 'balasaguni' | 'kimak' | 'idrisi' | 'kipchak' | 'beibars' | 'merchant' | 'richthofen';
+  | 'kashgari' | 'balasaguni' | 'kimak' | 'idrisi' | 'kipchak' | 'beibars' | 'merchant' | 'richthofen'
+  | 'genghis' | 'kair' | 'batu' | 'urus' | 'abulkhair'
+  | 'kerey' | 'zhanibek' | 'kasym' | 'haqnazar' | 'esim' | 'zhangir' | 'tauke' | 'tole' | 'kazybek' | 'aiteke' | 'dzungar' | 'abilkair' | 'bogenbay' | 'abylai'
+  | 'tevkelev' | 'syrym' | 'isatay' | 'makhambet' | 'kenesary' | 'officer' | 'shokan' | 'ybyrai' | 'abai'
+  | 'amangeldy' | 'bokeikhan' | 'baitursyn' | 'dulatuly' | 'magzhan'
+  | 'elder' | 'momyshuly' | 'aliya' | 'tselinnik' | 'student' | 'kurokawa';
 
 export type Mood = 'happy' | 'laugh' | 'shock' | 'angry' | 'sly' | 'sad' | 'calm';
 
 export type SceneId =
   | 'library' | 'portal' | 'botai' | 'forge' | 'tamgaly' | 'begazy' | 'battle' | 'desert' | 'kurgan'
   | 'hunCamp' | 'wall' | 'europe' | 'issyk' | 'syr' | 'altai' | 'runes' | 'suyab' | 'bazaar'
-  | 'yangikent' | 'palace' | 'irtysh' | 'desht' | 'egypt' | 'caravanserai';
+  | 'yangikent' | 'palace' | 'irtysh' | 'desht' | 'egypt' | 'caravanserai'
+  | 'otrar' | 'horde' | 'ordabasy' | 'kultobe' | 'turkistan' | 'winter' | 'fort' | 'school' | 'newsroom' | 'semey'
+  | 'frontline' | 'factory' | 'wheat' | 'cosmodrome' | 'camp' | 'square' | 'astana';
 
 export interface ComicBubble {
   who: CastId;
