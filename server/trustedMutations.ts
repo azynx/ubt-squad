@@ -60,6 +60,8 @@ async function getQuestion(questionId: string, flow = false): Promise<any> {
 }
 
 async function readablePost(postId: string, uid: string): Promise<any> {
+  // Topic cards come from the book, not the database: they can be liked and saved, never answered.
+  if (/^lib_flow_\d+$/.test(postId)) return { virtual: true, options: [] };
   if (postId.startsWith('qb_flow_')) {
     const q = await getQuestion(postId.slice(8), true);
     return { ...q, correctAnswer: q.correctAnswerId, virtual: true };

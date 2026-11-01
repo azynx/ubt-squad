@@ -34,10 +34,12 @@ export const CreateFlowPostModal: React.FC<CreateFlowPostModalProps> = ({
   onPostCreated
 }) => {
   const { currentUser, currentGroup, addXpNotification, triggerCelebration } = useApp();
+  const planLines = (text: string) => text.split('\n').map((line) => line.trim()).filter(Boolean).slice(0, 7);
 
   const [postType, setPostType] = useState<
-    'test' | 'problem' | 'true_false' | 'find_mistake' | 'ask'
+    'test' | 'problem' | 'true_false' | 'find_mistake' | 'ask' | 'thought' | 'plan' | 'topic'
   >('test');
+  const [planText, setPlanText] = useState('');
 
   const [subjectId, setSubjectId] = useState<'math' | 'history' | 'djt' | 'general'>('math');
   const [topicName, setTopicName] = useState('');
@@ -126,6 +128,8 @@ export const CreateFlowPostModal: React.FC<CreateFlowPostModalProps> = ({
     general: 'Жалпы логика & Сауаттылық'
   };
 
+  const planSteps = planLines(planText);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
@@ -150,6 +154,9 @@ export const CreateFlowPostModal: React.FC<CreateFlowPostModalProps> = ({
         setErrorMsg('Кем дегенде 2 нұсқа (қадам) жазыңыз.');
         return;
       }
+    } else if (postType === 'plan' && planSteps.length < 2) {
+      setErrorMsg('Жоспарға кемінде 2 қадам жазыңыз: әр қадам жаңа жолдан.');
+      return;
     }
 
     setSubmitting(true);
@@ -196,7 +203,7 @@ export const CreateFlowPostModal: React.FC<CreateFlowPostModalProps> = ({
           { id: 'B', text: 'Талқылау' }
         ];
         finalCorrect = 'A';
-      } else if (postType === 'ask') {
+      } else if (postType === 'ask' || postType === 'thought' || postType === 'plan' || postType === 'topic') {
         finalOptions = [];
         finalCorrect = '';
       }
@@ -221,6 +228,7 @@ export const CreateFlowPostModal: React.FC<CreateFlowPostModalProps> = ({
         correctAnswer: finalCorrect,
         explanation: explanation.trim() || 'Түсіндірме қосылмаған.',
         problemSolution: problemSolution.trim() || null,
+        planItems: postType === 'plan' ? planSteps : null,
         musicTrackId: selectedMusicId || 'squad_lofi_focus',
         imageUrl: imageUrl && imageUrl.trim() ? imageUrl.trim() : null,
         tags: parsedTags,
@@ -291,7 +299,10 @@ export const CreateFlowPostModal: React.FC<CreateFlowPostModalProps> = ({
                 { id: 'problem', label: '🧮 Есеп', desc: 'Шешу жолымен' },
                 { id: 'true_false', label: '✅ Дұрыс / Қате', desc: 'Тез жауап' },
                 { id: 'find_mistake', label: '🕵️ Қатені тап', desc: 'Қадамдық қате' },
-                { id: 'ask', label: '💬 Сұрақ қой', desc: 'Студенттерге сауал' }
+                { id: 'ask', label: '💬 Сұрақ қой', desc: 'Студенттерге сауал' },
+                { id: 'thought', label: '🌌 Ой', desc: 'Философия, өз пікірің' },
+                { id: 'plan', label: '🗺️ Жоспар', desc: 'Қадамдарың, дайындығың' },
+                { id: 'topic', label: '📚 Тақырып', desc: 'Қысқаша түсіндір' }
               ].map((t) => (
                 <button
                   type="button"
@@ -347,6 +358,12 @@ export const CreateFlowPostModal: React.FC<CreateFlowPostModalProps> = ({
                 ? 'Сізді мазалаған сұрақ'
                 : postType === 'find_mistake'
                 ? 'Есеп / Мысал шарты'
+                : postType === 'thought'
+                ? 'Ойың немесе философиялық сұрағың'
+                : postType === 'plan'
+                ? 'Жоспардың мақсаты'
+                : postType === 'topic'
+                ? 'Тақырыптың ең басты ойы'
                 : 'Сұрақ / Тұжырым мәтіні'}
             </label>
             <textarea
@@ -548,6 +565,19 @@ export const CreateFlowPostModal: React.FC<CreateFlowPostModalProps> = ({
                 onChange={(e) => setExplanation(e.target.value)}
                 placeholder="Жауап берген соң көрінетін түсініктеме..."
                 className="w-full p-2.5 rounded-2xl bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 resize-none custom-scrollbar"
+              />
+            </div>
+          )}
+
+          {postType === 'plan' && (
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-bold text-slate-300">Қадамдар: әрқайсысы жаңа жолдан</label>
+              <textarea
+                rows={4}
+                value={planText}
+                onChange={(e) => setPlanText(e.target.value)}
+                placeholder={'Таңертең 20 тарих сұрағы\nКешке қателерді қайталау'}
+                className="w-full p-2.5 rounded-2xl bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
               />
             </div>
           )}
