@@ -1,3 +1,4 @@
+import { AliTutor } from '../../features/aliAi/AliTutor';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
@@ -664,6 +665,14 @@ function Arena({
                 <p>{q.explanation}</p>
               </div>
             )}
+            <AliTutor
+              key={`${qi}-${pos}`}
+              question={questionText(q)}
+              options={q.options.map((o: { text?: string }) => o.text ?? '')}
+              correct={q.options.find((o: { id: string }) => sameId(o.id, correctId(q)))?.text ?? correctId(q)}
+              chosen={q.options.find((o: { id: string }) => sameId(o.id, rec.optionId))?.text ?? ''}
+              explanation={q.explanation}
+            />
             {social && <QuizSocial question={q} />}
           </m.div>
         )}
