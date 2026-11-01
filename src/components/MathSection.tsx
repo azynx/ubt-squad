@@ -1,3 +1,4 @@
+import { LevelPicker } from './LevelPicker';
 import React, { useState, useEffect } from 'react';
 import {
   Play,
@@ -26,6 +27,8 @@ import {
   generateMixedPractice,
   loadUnifiedQuestionBank,
   getTopicQuestionCount,
+  topicLevelSummary,
+  type QuestionLevel,
   getQuestionsBySubject
 } from '../services/questionRepository';
 import { canonicalToQuizQuestion } from '../types/canonicalQuestion';
@@ -45,6 +48,7 @@ export const MathSection: React.FC = () => {
 
   // Question counts per topic
   const [questionCounts, setQuestionCounts] = useState<Record<string, number>>({});
+  const [level, setLevel] = useState<QuestionLevel>('mixed');
   const [loadingBank, setLoadingBank] = useState(true);
 
   // Load question bank on mount
@@ -81,7 +85,7 @@ export const MathSection: React.FC = () => {
 
   // Start Full Test (15 questions)
   const handleStartFullTest = async () => {
-    const result = await generateMixedPractice('math_literacy', 15);
+    const result = await generateMixedPractice('math_literacy', 15, level);
     if (result.totalAvailable === 0) {
       setEmptyTopic({
         id: 'all',
@@ -96,7 +100,7 @@ export const MathSection: React.FC = () => {
 
   // Start Topic Practice (10 questions)
   const handleStartTopic = async (topic: TopicDefinition) => {
-    const result = await generateTopicPractice('math_literacy', topic.id, 10);
+    const result = await generateTopicPractice('math_literacy', topic.id, 10, level);
 
     // 1. ZERO-QUESTION TEST BUG FIX: If 0 questions available, DO NOT open test or show 0/0 results
     if (result.totalAvailable === 0) {
@@ -160,6 +164,7 @@ export const MathSection: React.FC = () => {
 
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <LevelPicker level={level} onChange={setLevel} />
           <button
             onClick={handleStartFullTest}
             className="px-5 py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs shadow-lg shadow-sky-500/20 flex items-center gap-2 transition-all cursor-pointer"
@@ -275,7 +280,7 @@ export const MathSection: React.FC = () => {
                                 : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
                             }`}
                           >
-                            {hasQuestions ? `${count} сұрақ дайын` : 'Сұрақтар қосылуда'}
+                            {hasQuestions ? `${count} сұрақ · ${topicLevelSummary('math_literacy', topic.id)}` : 'Сұрақтар қосылуда'}
                           </span>
                           <span className="text-[11px] text-slate-400 font-mono">
                             Мақсат: 20 сұрақ
