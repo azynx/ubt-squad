@@ -55,7 +55,8 @@ export type CastId =
   | 'kerey' | 'zhanibek' | 'kasym' | 'haqnazar' | 'esim' | 'zhangir' | 'tauke' | 'tole' | 'kazybek' | 'aiteke' | 'dzungar' | 'abilkair' | 'bogenbay' | 'abylai'
   | 'tevkelev' | 'syrym' | 'isatay' | 'makhambet' | 'kenesary' | 'officer' | 'shokan' | 'ybyrai' | 'abai'
   | 'amangeldy' | 'bokeikhan' | 'baitursyn' | 'dulatuly' | 'magzhan'
-  | 'elder' | 'momyshuly' | 'aliya' | 'tselinnik' | 'student' | 'kurokawa';
+  | 'elder' | 'momyshuly' | 'aliya' | 'tselinnik' | 'student' | 'kurokawa'
+  | 'uzbek' | 'toktamys' | 'timur' | 'togluk' | 'edige' | 'tauekel' | 'dostoevsky' | 'mikhaelis' | 'kolchakman' | 'panfilov' | 'manshuk' | 'koshkarbaev';
 
 export type Mood = 'happy' | 'laugh' | 'shock' | 'angry' | 'sly' | 'sad' | 'calm';
 

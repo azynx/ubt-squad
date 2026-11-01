@@ -102,6 +102,18 @@ const LOOKS: Record<Exclude<CastId, 'tulpar'>, PersonLook> = {
   tselinnik: { skin: '#f3cba5', hair: '#8a6a4a', hairStyle: 'short', hat: 'cap', hatColor: '#2e7bbf', coat: '#2e7bbf', trim: '#ffe14d', item: 'hammer' },
   student: { skin: '#e8b48a', hair: '#1a1a1a', hairStyle: 'short', coat: '#3a4a7a', trim: '#ffffff', item: 'book' },
   kurokawa: { skin: '#f3cba5', hair: '#2b2b2b', hairStyle: 'short', glasses: true, coat: '#2b2b2b', trim: '#ffffff', item: 'paper' },
+  uzbek: { skin: '#e0aa7a', hair: '#1a1a1a', hairStyle: 'short', hat: 'turban', hatColor: '#f0c24b', beard: 'short', coat: '#5b2bd6', trim: '#f0c24b', item: 'staff' },
+  toktamys: { skin: '#e8b48a', hair: '#1a1a1a', hairStyle: 'short', hat: 'crown', beard: 'mustache', coat: '#3a7a8a', trim: '#f0c24b', item: 'sword' },
+  timur: { skin: '#d9a173', hair: '#6b4a2e', hairStyle: 'short', hat: 'turban', hatColor: '#2e6b5b', beard: 'long', coat: '#7a2e2e', trim: '#f0c24b', item: 'sword' },
+  togluk: { skin: '#e8b48a', hair: '#1a1a1a', hairStyle: 'short', hat: 'crown', coat: '#ff8a3d', trim: '#f0c24b', item: 'staff' },
+  edige: { skin: '#d9a173', hair: '#2b1a12', hairStyle: 'short', hat: 'fur', hatColor: '#5b2bd6', beard: 'long', coat: '#2e6b5b', trim: '#ffe14d', item: 'staff' },
+  tauekel: { skin: '#e0aa7a', hair: '#1a1a1a', hairStyle: 'short', hat: 'crown', beard: 'short', coat: '#b8322a', trim: '#f0c24b', item: 'sword' },
+  dostoevsky: { skin: '#f3cba5', hair: '#6b4a2e', hairStyle: 'short', beard: 'long', coat: '#3a3a4a', trim: '#ffffff', item: 'book' },
+  mikhaelis: { skin: '#f3cba5', hair: '#8a6a4a', hairStyle: 'short', beard: 'short', coat: '#4a3a2a', trim: '#ffffff', item: 'book' },
+  kolchakman: { skin: '#f6d5b8', hair: '#8f969c', hairStyle: 'short', beard: 'mustache', coat: '#efe6d6', trim: '#2e4a8c', item: 'paper' },
+  panfilov: { skin: '#f3cba5', hair: '#6b4a2e', hairStyle: 'short', hat: 'cap', hatColor: '#4a5a3a', beard: 'mustache', coat: '#4a5a3a', trim: '#f0c24b', item: 'paper' },
+  manshuk: { skin: '#e8b48a', hair: '#1a1a1a', hairStyle: 'short', hat: 'fur', hatColor: '#d9d9d9', coat: '#4a5a3a', trim: '#d63a2f' },
+  koshkarbaev: { skin: '#e0aa7a', hair: '#1a1a1a', hairStyle: 'short', hat: 'cap', hatColor: '#4a5a3a', coat: '#4a5a3a', trim: '#d63a2f', item: 'sword' },
 };
 
 export const CAST_NAMES: Record<CastId, Bilingual> = {
@@ -176,6 +188,18 @@ export const CAST_NAMES: Record<CastId, Bilingual> = {
   tselinnik: { kk: 'Тың жастары', ru: 'Целинник' },
   student: { kk: 'Студент', ru: 'Студент' },
   kurokawa: { kk: 'Кисё Курокава', ru: 'Кисё Курокава' },
+  uzbek: { kk: 'Өзбек хан', ru: 'Хан Узбек' },
+  toktamys: { kk: 'Тоқтамыс', ru: 'Токтамыш' },
+  timur: { kk: 'Әмір Темір', ru: 'Эмир Тимур' },
+  togluk: { kk: 'Тоғылық Темір', ru: 'Туглук-Тимур' },
+  edige: { kk: 'Едіге', ru: 'Едиге' },
+  tauekel: { kk: 'Тәуекел хан', ru: 'Тауекель-хан' },
+  dostoevsky: { kk: 'Достоевский', ru: 'Достоевский' },
+  mikhaelis: { kk: 'Михаэлис', ru: 'Михаэлис' },
+  kolchakman: { kk: 'Колчак өкілі', ru: 'Представитель Колчака' },
+  panfilov: { kk: 'Иван Панфилов', ru: 'Иван Панфилов' },
+  manshuk: { kk: 'Мәншүк Мәметова', ru: 'Маншук Маметова' },
+  koshkarbaev: { kk: 'Рақымжан Қошқарбаев', ru: 'Рахимжан Кошкарбаев' },
 };
 
 /* ---------------------------------- faces --------------------------------- */
