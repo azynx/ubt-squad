@@ -1,6 +1,6 @@
 import express from 'express';
 import crypto from 'crypto';
-import { askAliTutor, parseTutorRequest, takeTutorRequest } from './server/aliTutor';
+import { askAliTutor, askAliVisual, parseTutorRequest, takeTutorRequest } from './server/aliTutor';
 import type { AuthenticatedRequest } from './server/apiAuth';
 import { requireFirebaseAuth, requireFounder, requireTelegramWebhookSecret, createUserRateLimit } from './server/apiAuth';
 import { registerTrustedMutations } from './server/trustedMutations';
@@ -631,6 +631,10 @@ app.post('/api/ai/tutor', async (req: AuthenticatedRequest, res) => {
     return res.status(429).json({ error: 'Бүгінгі лимит бітті. Ертең қайта кел!' });
   }
   try {
+    if (request.mode === 'visual') {
+      const visual = await askAliVisual(request);
+      if (visual) return res.json({ visual });
+    }
     const message = await askAliTutor(request);
     if (!message) return res.status(502).json({ error: 'Али AI жауап бере алмады. Қайта көр.' });
     res.json({ message });

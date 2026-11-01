@@ -109,3 +109,215 @@
   color: #6b6777;
   font: 500 12px/1.3 var(--b-font-text);
 }
+
+.ai-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #5b2bd6, #ff4fa3);
+  color: #fff;
+  font: 800 16px/1 var(--b-font-text);
+  cursor: pointer;
+}
+
+.ai-main:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Visual lesson. */
+.vb {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background:
+    radial-gradient(#d9d2ea 1px, transparent 1.4px) 0 0 / 16px 16px,
+    #fffdf6;
+  color: #17171c;
+}
+
+.vb-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vb-head h4 {
+  margin: 0;
+  font: 800 19px/1.2 var(--b-font-display);
+}
+
+.vb-speak {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid #17171c;
+  border-radius: 999px;
+  background: #ffe14d;
+  color: #17171c;
+  font: 800 13px/1 var(--b-font-text);
+  cursor: pointer;
+}
+
+.vb-joke {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  animation: vb-rise 0.4s ease both;
+}
+
+.vb-joke img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.vb-joke p {
+  margin: 0;
+  padding: 10px 12px;
+  border: 2px solid #17171c;
+  border-radius: 16px 16px 16px 4px;
+  background: #fff;
+  font: 700 14.5px/1.4 var(--b-font-text);
+}
+
+.vb-card {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 2px solid #17171c;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 3px 3px 0 #17171c;
+}
+
+.vb-card b {
+  display: block;
+  font: 800 15px/1.25 var(--b-font-display);
+}
+
+.vb-card p {
+  margin: 4px 0 0;
+  font: 500 14.5px/1.4 var(--b-font-text);
+}
+
+.vb-list {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vb-list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  animation: vb-rise 0.45s ease both;
+}
+
+.vb-list[data-kind="timeline"]::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 20px;
+  width: 4px;
+  border-radius: 2px;
+  background: #5b2bd6;
+}
+
+.vb-node {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #17171c;
+  border-radius: 50%;
+  background: #ffe14d;
+  font: 800 18px/1 var(--b-font-display);
+}
+
+.vb-arrow {
+  grid-column: 2;
+  justify-self: center;
+  margin: -4px 0 -8px;
+  color: #ff4fa3;
+}
+
+.vb-compare {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.vb-compare .vb-card {
+  text-align: center;
+  animation: vb-rise 0.45s ease both;
+}
+
+.vb-compare .vb-card[data-side="0"] {
+  background: #e6f7ff;
+}
+
+.vb-compare .vb-card[data-side="1"] {
+  background: #ffe9f4;
+}
+
+.vb-emoji {
+  display: block;
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.vb-vs {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border-radius: 50%;
+  background: #17171c;
+  color: #ffe14d;
+  font: 800 13px/1 var(--b-font-display);
+}
+
+.vb-note {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #f1ecff;
+  font: 500 14.5px/1.45 var(--b-font-text);
+  animation: vb-rise 0.45s ease both;
+}
+
+.vb-check {
+  background: #e7f9ee;
+}
+
+@keyframes vb-rise {
+  from { transform: translateY(14px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vb-joke, .vb-list li, .vb-compare .vb-card, .vb-note { animation: none; }
+}
