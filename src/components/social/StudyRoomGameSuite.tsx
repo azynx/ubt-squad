@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { AvatarFace } from '../common/AvatarFace';
 import {
   Flame,
   Zap,
@@ -795,7 +796,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
                 key={p.uid}
                 className="p-3 rounded-2xl bg-slate-800/80 border border-slate-700 flex items-center gap-2.5"
               >
-                <span className="text-2xl">{p.avatar || '👤'}</span>
+                <span className="text-2xl"><AvatarFace avatar={p.avatar} fallback="👤" /></span>
                 <div className="min-w-0">
                   <div className="text-xs font-bold text-white truncate">{p.name}</div>
                   <div className="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
@@ -870,7 +871,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
                   <span className="text-base font-black text-amber-400 w-5">
                     {idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`}
                   </span>
-                  <span className="text-2xl">{player.avatar}</span>
+                  <span className="text-2xl"><AvatarFace avatar={player.avatar} /></span>
                   <div>
                     <div className="text-xs font-bold">{player.name}</div>
                     <div className="text-[10px] text-slate-400">
@@ -1100,7 +1101,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
       {isBattleMode && (
         <div className="p-4 rounded-3xl bg-gradient-to-r from-red-950/40 via-slate-900 to-indigo-950/40 border border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="text-2xl">{currentUser.avatar || '👤'}</span>
+            <span className="text-2xl"><AvatarFace avatar={currentUser.avatar} fallback="👤" /></span>
             <div>
               <div className="text-xs font-black text-white">{currentUser.name} (Сіз)</div>
               <div className="text-xs font-bold text-amber-400">{activeQuiz.scores?.[currentUser.id] || 0} ұпай</div>
@@ -1122,7 +1123,7 @@ export const StudyRoomGameSuite: React.FC<StudyRoomGameSuiteProps> = ({
               </div>
             </div>
             <span className="text-2xl">
-              {onlineParticipants.find((p) => p.uid !== currentUser.id)?.avatar || '⚔️'}
+              <AvatarFace avatar={onlineParticipants.find((p) => p.uid !== currentUser.id)?.avatar} fallback="⚔️" />
             </span>
           </div>
         </div>

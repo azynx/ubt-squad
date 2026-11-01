@@ -1,4 +1,5 @@
 import { apiFetch } from '../../lib/apiFetch';
+import { AvatarFace } from '../common/AvatarFace';
 import React, { useState } from 'react';
 import {
   HelpCircle,
@@ -316,7 +317,7 @@ export const FriendQuestionsView: React.FC = () => {
             >
               {friends.map((f) => (
                 <option key={f.id} value={f.id}>
-                  {f.avatar} {f.name}
+                  {f.name}
                 </option>
               ))}
             </select>
@@ -507,7 +508,7 @@ export const FriendQuestionsView: React.FC = () => {
               >
                 <div className="flex items-center justify-between text-xs pb-3 border-b border-slate-800/80">
                   <div className="flex items-center gap-2">
-                    <span className="text-lg">{item.senderAvatar}</span>
+                    <span className="text-lg"><AvatarFace avatar={item.senderAvatar} /></span>
                     <span className="font-bold text-white">{item.senderName}</span>
                     <span className="text-slate-400">➔</span>
                     <span className="text-amber-400 font-semibold">{item.targetUserName}</span>

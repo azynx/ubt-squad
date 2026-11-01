@@ -1,4 +1,5 @@
 import React from 'react';
+import { AvatarFace } from './common/AvatarFace';
 import {
   Trophy,
   Flame,
@@ -146,7 +147,7 @@ export const WeeklyChampionship: React.FC = () => {
                 <span className="w-6 text-center font-black text-sm text-slate-400">
                   {index + 1}
                 </span>
-                <span className="text-2xl">{member.avatar}</span>
+                <span className="text-2xl"><AvatarFace avatar={member.avatar} /></span>
                 <div>
                   <p className="text-xs sm:text-sm font-bold text-white">{member.name}</p>
                   <p className="text-[11px] text-slate-400">

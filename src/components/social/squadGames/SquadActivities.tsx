@@ -11,6 +11,7 @@
  * State is stored on the room document (focus / reading / feynman / friendQs).
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AvatarFace } from '../../common/AvatarFace';
 import { doc, updateDoc } from 'firebase/firestore';
 import confetti from 'canvas-confetti';
 import {
@@ -26,12 +27,11 @@ import './squadGames.css';
 
 const TONES = ['yellow', 'pink', 'green', 'blue', 'orange'] as const;
 const toneOf = (players: SquadPlayer[], uid?: string) => TONES[Math.max(0, players.findIndex((p) => p.uid === uid)) % TONES.length];
-const face = (p?: { name?: string; avatar?: string }) => p?.avatar || (p?.name || '?').slice(0, 1).toUpperCase();
 const save = (roomId: string, patch: Record<string, unknown>) =>
   updateDoc(doc(db, 'studyRooms', roomId), patch).catch((e) => console.warn('Room update failed:', e));
 
 function Avatar({ player, tone, size = 'md' }: { player?: SquadPlayer; tone?: string; size?: 'sm' | 'md' | 'lg' }) {
-  return <span className="sg-avatar" data-size={size} data-tone={tone}>{face(player)}</span>;
+  return <span className="sg-avatar" data-size={size} data-tone={tone}><AvatarFace avatar={player?.avatar} fallback={(player?.name || '?').slice(0, 1).toUpperCase()} fill /></span>;
 }
 
 function Head({ icon, title, note, tone }: { icon: React.ReactNode; title: string; note: string; tone: string }) {

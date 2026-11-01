@@ -1,4 +1,5 @@
 import { AliTutor } from '../../features/aliAi/AliTutor';
+import { AvatarFace } from '../common/AvatarFace';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
@@ -751,7 +752,7 @@ function QuizSocial({ question }: { question: Question }) {
           <select className="qz-select" value={friendId} onChange={(e) => setFriendId(e.target.value)} aria-label="Дос">
             {friends.map((f: any) => (
               <option key={f.id} value={f.id}>
-                {f.avatar} {f.name}
+                {f.name}
               </option>
             ))}
           </select>
@@ -776,7 +777,7 @@ function QuizSocial({ question }: { question: Question }) {
             comments.map((c) => (
               <div className="qz-comment" key={c.id}>
                 <b>
-                  {c.authorAvatar} {c.authorName}
+                  <AvatarFace avatar={c.authorAvatar} /> {c.authorName}
                   <time>{c.timestamp}</time>
                 </b>
                 {c.text}

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AvatarFace } from './common/AvatarFace';
 import {
   Send,
   MessageSquare,
@@ -85,7 +86,7 @@ export const SquadChat: React.FC = () => {
                 className={`flex gap-3 items-start ${isMe ? 'flex-row-reverse' : ''}`}
               >
                 <div className="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xl shrink-0">
-                  {msg.senderAvatar}
+                  <AvatarFace avatar={msg.senderAvatar} fill />
                 </div>
 
                 <div

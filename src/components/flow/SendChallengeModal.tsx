@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AvatarFace } from '../common/AvatarFace';
 import { X, Send, Target, Users, Check } from 'lucide-react';
 import { FlowPost } from '../../types/flow';
 import { sendQuestionChallengeToFriend } from '../../services/flowService';
@@ -128,7 +129,7 @@ export const SendChallengeModal: React.FC<SendChallengeModalProps> = ({
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
-                        <span className="text-base">{f.avatar || '🐺'}</span>
+                        <span className="text-base"><AvatarFace avatar={f.avatar} fallback="🐺" /></span>
                         <span className="text-xs font-bold">{f.name}</span>
                       </div>
                       {isSelected && <Check className="w-4 h-4 text-amber-400" />}

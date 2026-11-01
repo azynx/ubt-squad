@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { AvatarFace } from '../../../common/AvatarFace';
 import {
   Zap,
   Clock,
@@ -238,7 +239,7 @@ export const WhoKnowsStage: React.FC<WhoKnowsStageProps> = ({
               <div className="relative">
                 <div className="absolute -inset-3 rounded-full border-2 border-amber-400/80 animate-ping" />
                 <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-amber-400 to-amber-600 flex items-center justify-center text-3xl sm:text-4xl shadow-2xl ring-4 ring-amber-400/50">
-                  {buzzerWinnerAvatar || '👤'}
+                  <AvatarFace avatar={buzzerWinnerAvatar || undefined} fallback="👤" fill />
                 </div>
                 <div className="absolute -top-2 -right-2 p-1.5 rounded-full bg-amber-400 text-slate-950 shadow-md">
                   <Crown className="w-4 h-4" />

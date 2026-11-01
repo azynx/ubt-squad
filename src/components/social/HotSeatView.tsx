@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { AvatarFace } from '../common/AvatarFace';
 import {
   Flame,
   Clock,
@@ -202,7 +203,7 @@ export const HotSeatView: React.FC = () => {
                     : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'
                 }`}
               >
-                <span>{p.avatar}</span>
+                <span><AvatarFace avatar={p.avatar} /></span>
                 <span>{p.name}</span>
               </button>
             ))}
@@ -271,7 +272,7 @@ export const HotSeatView: React.FC = () => {
             <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-5">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-full bg-orange-500/20 border-2 border-orange-500 flex items-center justify-center text-2xl animate-pulse">
-                  {activePlayer.avatar}
+                  <AvatarFace avatar={activePlayer.avatar} fill />
                 </div>
                 <div>
                   <div className="text-[11px] uppercase tracking-wider font-bold text-orange-400">
@@ -428,7 +429,7 @@ export const HotSeatView: React.FC = () => {
                     <div className="flex items-center gap-3">
                       <span className="text-xs font-black text-slate-500 w-4">#{idx + 1}</span>
                       <div className="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center text-lg">
-                        {player.avatar}
+                        <AvatarFace avatar={player.avatar} fill />
                       </div>
                       <div>
                         <div className="text-xs font-bold truncate max-w-[110px]">{player.name}</div>

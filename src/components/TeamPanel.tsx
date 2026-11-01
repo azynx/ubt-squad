@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AvatarFace } from './common/AvatarFace';
 import {
   Users,
   Copy,
@@ -96,7 +97,7 @@ export const TeamPanel: React.FC = () => {
               {/* Top Row: Avatar, Name & XP */}
               <div className="flex items-start gap-3.5 mb-3 min-w-0">
                 <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-2xl sm:text-3xl shrink-0">
-                  {member.avatar}
+                  <AvatarFace avatar={member.avatar} fill />
                 </div>
                 <div className="flex-1 min-w-0 space-y-1">
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 min-w-0">

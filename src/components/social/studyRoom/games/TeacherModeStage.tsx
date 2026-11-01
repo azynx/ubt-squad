@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { AvatarFace } from '../../../common/AvatarFace';
 import {
   GraduationCap,
   Sparkles,
@@ -264,7 +265,7 @@ export const TeacherModeStage: React.FC<TeacherModeStageProps> = ({
                     className="p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-3"
                   >
                     <div className="flex items-center gap-2.5">
-                      <span className="text-xl">{student.avatar || '👤'}</span>
+                      <span className="text-xl"><AvatarFace avatar={student.avatar} fallback="👤" /></span>
                       <span className="text-xs font-bold text-white">{student.name}</span>
                     </div>
 

@@ -1,4 +1,5 @@
 import { useMediaDevices } from './studyRoom/useMediaDevices';
+import { AvatarFace } from '../common/AvatarFace';
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Mic, MicOff, Video, VideoOff, Hand, Pin, PinOff, Volume2, VolumeX, Loader2, Copy, Check, Share2, UserPlus } from 'lucide-react';
 import { getSoundSettings, subscribeSoundSettings, setSoundSettings, unlockSound, safePlaySound } from '../../utils/soundFx';
@@ -55,17 +56,18 @@ function Equalizer({ level }: { level: number }) {
   return <span className="sr-eq" aria-hidden="true">{[0.6, 1, 0.75].map((k, i) => <i key={i} style={{ transform: `scaleY(${Math.max(0.2, Math.min(1, level * k * 1.6))})` }}/>)}</span>;
 }
 
-export function RoomParticipant({ name, avatar, stream, local, camera, mic, hand, active, connecting, tone = 'yellow', badge, onPin }: { name:string; avatar?:string; stream?:MediaStream; local?:boolean; camera:boolean; mic:boolean; hand?:boolean; active?:boolean; connecting?:boolean; tone?:RoomTone; badge?:string; onPin?:()=>void }) {
+export function RoomParticipant({ name, avatar, stream, local, camera, mic, hand, active, connecting, failed, tone = 'yellow', badge, onPin }: { name:string; avatar?:string; stream?:MediaStream; local?:boolean; failed?:boolean; camera:boolean; mic:boolean; hand?:boolean; active?:boolean; connecting?:boolean; tone?:RoomTone; badge?:string; onPin?:()=>void }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [audioBlocked, setAudioBlocked] = useState(false);
   useEffect(() => { const video=ref.current; if (!video) return; video.srcObject=stream || null; if (stream) void video.play().then(()=>setAudioBlocked(false)).catch(()=>setAudioBlocked(true)); return () => { video.srcObject=null; }; },[stream]);
-  const hasVideo = camera && stream?.getVideoTracks().some(t => t.readyState === 'live' && t.enabled);
+  // A remote track exists long before any picture arrives: show the avatar until the link is up.
+  const hasVideo = camera && !connecting && !failed && stream?.getVideoTracks().some(t => t.readyState === 'live' && t.enabled);
   const level = useAudioLevel(stream, mic);
   const speaking = mic && level > SPEAKING_LEVEL;
   return <article className="sr-tile" data-active={!!active} data-local={!!local} data-tone={tone} data-speaking={speaking} aria-label={`${name}${speaking ? ', сөйлеп тұр' : ''}`}>
     {/* Keep remote audio mounted even when the camera is off. */}
     <video ref={ref} autoPlay playsInline muted={local} className={hasVideo ? 'sr-feed' : 'sr-feed sr-audio-only'}/>
-    {!hasVideo && <div className="sr-avatar"><span style={{ ['--sr-ring' as any]: 1 + level * 0.5 }}>{avatar || name.slice(0,2)}</span><small>{connecting ? 'Байланыс орнатылуда…' : 'Камера өшірулі'}</small></div>}
+    {!hasVideo && <div className="sr-avatar"><span style={{ ['--sr-ring' as any]: 1 + level * 0.5 }}><AvatarFace avatar={avatar} fallback={name.slice(0,2)} fill /></span><small>{failed ? 'Байланыс орнамады' : connecting ? 'Байланыс орнатылуда…' : 'Камера өшірулі'}</small></div>}
     {connecting && <span className="sr-connecting" title="Қосылуда"><Loader2 size={14} className="animate-spin"/> <span>Қосылуда</span></span>}
     {onPin && <button className="sr-pin" onClick={onPin} aria-label={active ? `${name}: сахнадан түсіру` : `${name}: сахнаға шығару`} aria-pressed={!!active} title={active ? 'Сахнадан түсіру' : 'Сахнаға шығару'}>{active ? <PinOff size={16}/> : <Pin size={16}/>}</button>}
     {badge && <span className="sr-gamebadge">{badge}</span>}
@@ -127,7 +129,7 @@ export function RoomPrejoin({name,avatar,mic,camera,joining,roomName,others,onMi
       <h1 id="sr-prejoin-title">Сквадың дайын.<br/><mark>Сен ше?</mark></h1>
       <p>{roomName ? <>«{roomName}» бөлмесі. </> : null}Камера мен микрофонды қосып-өшіріп, дайын болған кезде кір.</p>
       <div className="sr-roster">
-        {others.length ? <><span className="sr-roster-faces">{others.slice(0, 4).map(o => <i key={o.uid} title={o.name}>{o.avatar || o.name.slice(0, 1)}</i>)}</span><small>{others.length === 1 ? `${others[0].name} күтіп отыр` : `Бөлмеде ${others.length} адам бар`}</small></> : <small>Бөлмеде әзірге ешкім жоқ. Бірінші бол.</small>}
+        {others.length ? <><span className="sr-roster-faces">{others.slice(0, 4).map(o => <i key={o.uid} title={o.name}><AvatarFace avatar={o.avatar} fallback={o.name.slice(0, 1)} fill /></i>)}</span><small>{others.length === 1 ? `${others[0].name} күтіп отыр` : `Бөлмеде ${others.length} адам бар`}</small></> : <small>Бөлмеде әзірге ешкім жоқ. Бірінші бол.</small>}
       </div>
       <div className="sr-prejoin-actions">
         <button onClick={onMic} aria-pressed={mic} data-off={!mic}>{mic?<Mic size={20}/>:<MicOff size={20}/>}<span><strong>Микрофон</strong><small>{mic ? 'Қосулы' : 'Өшірулі'}</small></span></button>

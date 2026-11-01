@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AvatarFace } from '../../../common/AvatarFace';
 import {
   Flame,
   Users,
@@ -119,7 +120,7 @@ export const HotSeatStage: React.FC<HotSeatStageProps> = ({
               <div className="relative mb-2">
                 <div className="absolute -inset-2 rounded-full border-2 border-amber-400/80 animate-ping" />
                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-2xl sm:text-3xl font-extrabold text-slate-950 shadow-xl ring-4 ring-amber-400/50">
-                  {hotSeatPlayer?.avatar || hotSeatPlayer?.name?.slice(0, 2).toUpperCase() || 'HS'}
+                  <AvatarFace avatar={hotSeatPlayer?.avatar} fallback={hotSeatPlayer?.name?.slice(0, 2).toUpperCase() || 'HS'} fill />
                 </div>
                 <div className="absolute -top-2 -right-2 p-1.5 rounded-full bg-amber-400 text-slate-950 shadow-lg">
                   <Crown className="w-3.5 h-3.5" />

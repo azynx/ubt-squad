@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AvatarFace } from './common/AvatarFace';
 import {
   ShieldCheck,
   PlusCircle,
@@ -326,7 +327,7 @@ export const AdminPanel: React.FC = () => {
               className="p-3.5 rounded-2xl bg-slate-800/60 border border-slate-700/60 flex items-start gap-3 min-w-0"
             >
               <div className="w-10 h-10 rounded-xl bg-slate-700 flex items-center justify-center text-xl shrink-0">
-                {m.avatar}
+                <AvatarFace avatar={m.avatar} fill />
               </div>
               <div className="flex-1 min-w-0 space-y-1">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 min-w-0">

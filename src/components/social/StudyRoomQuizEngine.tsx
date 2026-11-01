@@ -1,4 +1,5 @@
 import { apiFetch } from '../../lib/apiFetch';
+import { AvatarFace } from '../common/AvatarFace';
 import React, { useState, useEffect } from 'react';
 import {
   Sparkles,
@@ -547,7 +548,7 @@ export const StudyRoomQuizEngine: React.FC<StudyRoomQuizEngineProps> = ({
                       <span className="w-5 text-center text-xs font-mono font-black text-amber-400">
                         #{idx + 1}
                       </span>
-                      <span className="text-xl">{player.avatar}</span>
+                      <span className="text-xl"><AvatarFace avatar={player.avatar} /></span>
                       <span className="text-xs font-bold truncate max-w-[120px]">
                         {player.name} {isMe && '(Сіз)'}
                       </span>
@@ -587,7 +588,7 @@ export const StudyRoomQuizEngine: React.FC<StudyRoomQuizEngineProps> = ({
               >
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-amber-400">#{idx + 1}</span>
-                  <span>{p.avatar}</span>
+                  <span><AvatarFace avatar={p.avatar} /></span>
                   <span>{p.name}</span>
                 </div>
                 <span className="text-emerald-400 font-mono font-black">{p.score} ұпай</span>

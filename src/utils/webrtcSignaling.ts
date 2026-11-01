@@ -28,7 +28,7 @@ interface PeerSignalData {
   senderId: string;
   targetId: string;
   callSessionId: string;
-  type: 'offer' | 'answer' | 'ice-candidate';
+  type: 'offer' | 'answer' | 'ice-candidate' | 'hello';
   sdp?: string;
   candidate?: RTCIceCandidateInit;
   createdAt: number;
@@ -102,6 +102,14 @@ export class WebRTCCallSession {
   private remoteStreams: Map<string, RemoteParticipantStream> = new Map();
   private peerStates: Map<string, RTCPeerConnectionState> = new Map();
   private reconnectAttempts: Map<string, number> = new Map();
+  private pendingCandidates: Map<string, RTCIceCandidateInit[]> = new Map();
+  private peerSessions: Map<string, string> = new Map();
+  // Signals wait here until the camera prompt ends, so a peer never answers without its tracks.
+  private mediaReady: Promise<void>;
+  private markMediaReady: () => void = () => {};
+  private signalQueue: Promise<void> = Promise.resolve();
+  private creatingPeers: Map<string, Promise<RTCPeerConnection>> = new Map();
+  private offeredPeers: Set<string> = new Set();
   private iceRestartTimers: Map<string, NodeJS.Timeout> = new Map();
 
   private onRemoteStreamsChanged: (streams: Map<string, RemoteParticipantStream>) => void;
@@ -126,6 +134,9 @@ export class WebRTCCallSession {
     this.callSessionId = `call_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
     this.onRemoteStreamsChanged = onRemoteStreamsChanged;
     this.onConnectionStateChange = onConnectionStateChange;
+    this.mediaReady = new Promise((resolve) => {
+      this.markMediaReady = resolve;
+    });
 
     this.listenToSignals();
     this.setupDeviceChangeListener();
@@ -184,6 +195,8 @@ export class WebRTCCallSession {
       // Create empty stream so call joining can proceed in audio-only / listen-only
       this.localStream = new MediaStream();
       return this.localStream;
+    } finally {
+      this.markMediaReady();
     }
   }
 
@@ -214,7 +227,10 @@ export class WebRTCCallSession {
         // This avoids simultaneous offer collisions / glare
         const isInitiator = this.localUserId < peerId;
         if (isInitiator) {
-          await this.sendOffer(peerId);
+          await this.sendFirstOffer(peerId);
+        } else {
+          // Our offer may have expired while we sat on the join screen: ask for a fresh one.
+          await this.sendSignal({ targetId: peerId, type: 'hello' });
         }
       }
     }
@@ -226,7 +242,18 @@ export class WebRTCCallSession {
   }
 
   // 3. Create individual RTCPeerConnection
-  private async createPeerConnection(peerId: string): Promise<RTCPeerConnection> {
+  // Peer sync and an incoming signal can ask for the same peer at once: share one connection.
+  private createPeerConnection(peerId: string): Promise<RTCPeerConnection> {
+    const existing = this.peerConnections.get(peerId);
+    if (existing) return Promise.resolve(existing);
+    const building = this.creatingPeers.get(peerId);
+    if (building) return building;
+    const job = this.buildPeerConnection(peerId).finally(() => this.creatingPeers.delete(peerId));
+    this.creatingPeers.set(peerId, job);
+    return job;
+  }
+
+  private async buildPeerConnection(peerId: string): Promise<RTCPeerConnection> {
     const iceServers = await getIceServers();
     const config: RTCConfiguration = {
       iceServers,
@@ -331,6 +358,13 @@ export class WebRTCCallSession {
     }
   }
 
+  // Peer sync and a peer's hello can both land here: the connection gets one first offer.
+  private async sendFirstOffer(peerId: string): Promise<void> {
+    if (this.offeredPeers.has(peerId)) return;
+    this.offeredPeers.add(peerId);
+    await this.sendOffer(peerId);
+  }
+
   // 5. Send SDP Answer
   private async sendAnswer(peerId: string): Promise<void> {
     const pc = this.peerConnections.get(peerId);
@@ -396,7 +430,10 @@ export class WebRTCCallSession {
             continue;
           }
 
-          await this.handleIncomingSignal(signal);
+          // One at a time and in order: an answer must land before its candidates.
+          this.signalQueue = this.signalQueue
+            .then(() => this.handleIncomingSignal(signal))
+            .catch((err) => console.warn('[WebRTC] Signal handling error:', err));
 
           // Delete signal after processing to prevent accumulation
           deleteDoc(change.doc.ref).catch(() => {});
@@ -407,7 +444,29 @@ export class WebRTCCallSession {
 
   // 8. Handle Received Signal
   private async handleIncomingSignal(signal: PeerSignalData): Promise<void> {
-    const { senderId, type, sdp, candidate } = signal;
+    const { senderId, type, sdp, candidate, callSessionId } = signal;
+
+    await this.mediaReady;
+    if (this.isDestroyed) return;
+
+    // A new session means the peer reloaded: its old connection can never recover.
+    const knownSession = this.peerSessions.get(senderId);
+    if (knownSession && knownSession !== callSessionId) {
+      this.cleanupPeer(senderId);
+    }
+    this.peerSessions.set(senderId, callSessionId);
+
+    if (type === 'hello') {
+      if (this.localUserId > senderId) return;
+      const current = this.peerConnections.get(senderId);
+      if (!current) {
+        await this.createPeerConnection(senderId);
+        await this.sendFirstOffer(senderId);
+      } else if (current.signalingState === 'have-local-offer' && current.localDescription) {
+        await this.sendSignal({ targetId: senderId, type: 'offer', sdp: current.localDescription.sdp });
+      }
+      return;
+    }
 
     let pc = this.peerConnections.get(senderId);
     if (!pc) {
@@ -426,21 +485,33 @@ export class WebRTCCallSession {
           await pc.setRemoteDescription(new RTCSessionDescription({ type: 'offer', sdp }));
         }
 
+        await this.flushCandidates(senderId, pc);
         await this.sendAnswer(senderId);
       } else if (type === 'answer' && sdp) {
         if (pc.signalingState === 'have-local-offer') {
           await pc.setRemoteDescription(new RTCSessionDescription({ type: 'answer', sdp }));
+          await this.flushCandidates(senderId, pc);
         }
       } else if (type === 'ice-candidate' && candidate) {
-        try {
+        if (!pc.remoteDescription) {
+          // Too early to apply: without this a dropped candidate can leave the call black.
+          const waiting = this.pendingCandidates.get(senderId) ?? [];
+          waiting.push(candidate);
+          this.pendingCandidates.set(senderId, waiting);
+        } else {
           await pc.addIceCandidate(new RTCIceCandidate(candidate));
-        } catch (e) {
-          // Can happen if candidate arrives before remoteDescription is set
-          console.warn('[WebRTC] Candidate buffering:', e);
         }
       }
     } catch (err) {
       console.warn(`[WebRTC] Error handling ${type} from ${senderId}:`, err);
+    }
+  }
+
+  private async flushCandidates(peerId: string, pc: RTCPeerConnection): Promise<void> {
+    const waiting = this.pendingCandidates.get(peerId) ?? [];
+    this.pendingCandidates.delete(peerId);
+    for (const candidate of waiting) {
+      await pc.addIceCandidate(new RTCIceCandidate(candidate)).catch((err) => console.warn('[WebRTC] Candidate rejected:', err));
     }
   }
 
@@ -476,9 +547,12 @@ export class WebRTCCallSession {
       if (this.isDestroyed) return;
       console.log(`[WebRTC] Controlled reconnect attempt ${attempts + 1} for ${peerId}`);
       this.cleanupPeer(peerId);
+      this.reconnectAttempts.set(peerId, attempts + 1);
       await this.createPeerConnection(peerId);
       if (this.localUserId < peerId) {
         await this.sendOffer(peerId);
+      } else {
+        await this.sendSignal({ targetId: peerId, type: 'hello' });
       }
     }, delay);
   }
@@ -589,24 +663,29 @@ export class WebRTCCallSession {
     }
   }
 
-  private async replaceVideoTrackAcrossPeers(newTrack: MediaStreamTrack | null): Promise<void> {
-    for (const pc of this.peerConnections.values()) {
-      const sender = pc.getSenders().find((s) => s.track?.kind === 'video' || s.track === null);
-      if (sender) {
-        await sender.replaceTrack(newTrack);
-      } else if (newTrack && this.localStream) {
-        pc.addTrack(newTrack, this.localStream);
-      }
-    }
+  private replaceVideoTrackAcrossPeers(newTrack: MediaStreamTrack | null): Promise<void> {
+    return this.replaceTrackAcrossPeers('video', newTrack);
   }
 
-  private async replaceAudioTrackAcrossPeers(newTrack: MediaStreamTrack | null): Promise<void> {
-    for (const pc of this.peerConnections.values()) {
-      const sender = pc.getSenders().find((s) => s.track?.kind === 'audio');
-      if (sender) {
-        await sender.replaceTrack(newTrack);
+  private replaceAudioTrackAcrossPeers(newTrack: MediaStreamTrack | null): Promise<void> {
+    return this.replaceTrackAcrossPeers('audio', newTrack);
+  }
+
+  private async replaceTrackAcrossPeers(kind: 'audio' | 'video', newTrack: MediaStreamTrack | null): Promise<void> {
+    for (const [peerId, pc] of this.peerConnections.entries()) {
+      const transceiver = pc.getTransceivers().find((t) => t.receiver.track.kind === kind);
+      if (transceiver) {
+        await transceiver.sender.replaceTrack(newTrack);
+        // A peer who joined without this device only receives: open sending and tell the other side.
+        if (newTrack && !transceiver.currentDirection?.includes('send')) {
+          if (this.localStream) transceiver.sender.setStreams(this.localStream);
+          transceiver.direction = 'sendrecv';
+          await this.sendOffer(peerId);
+        }
       } else if (newTrack && this.localStream) {
+        // A brand new track only reaches the peer after another offer.
         pc.addTrack(newTrack, this.localStream);
+        await this.sendOffer(peerId);
       }
     }
   }
@@ -689,6 +768,8 @@ export class WebRTCCallSession {
     }
     this.peerStates.delete(peerId);
     this.reconnectAttempts.delete(peerId);
+    this.pendingCandidates.delete(peerId);
+    this.offeredPeers.delete(peerId);
     const timer = this.iceRestartTimers.get(peerId);
     if (timer) {
       clearTimeout(timer);

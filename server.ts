@@ -68,10 +68,23 @@ app.get('/api/webrtc/ice-servers', (req, res) => {
   const stunUrl = process.env.STUN_SERVER_URL || process.env.VITE_STUN_SERVER_URL || 'stun:stun.l.google.com:19302';
   const turnServerUrl = process.env.TURN_SERVER_URL;
   const turnSharedSecret = process.env.TURN_SHARED_SECRET;
+  const turnUsername = process.env.TURN_USERNAME;
+  const turnCredential = process.env.TURN_CREDENTIAL;
 
   const defaultIceServers = [
     { urls: [stunUrl, 'stun:stun1.l.google.com:19302'] }
   ];
+
+  // Hosted TURN services hand out a fixed username and password instead of a shared secret.
+  if (turnServerUrl && turnUsername && turnCredential) {
+    return res.json({
+      mode: 'turn-enabled',
+      iceServers: [
+        ...defaultIceServers,
+        { urls: turnServerUrl.split(',').map((u) => u.trim()), username: turnUsername, credential: turnCredential }
+      ]
+    });
+  }
 
   if (!turnServerUrl || !turnSharedSecret) {
     // Development fallback: STUN-only mode with development warning

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { AvatarFace } from './common/AvatarFace';
 import {
   Play,
   Pause,
@@ -356,7 +357,7 @@ export const StudyTogether: React.FC = () => {
             {/* Myself */}
             <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <span className="text-2xl">{currentUser.avatar}</span>
+                <span className="text-2xl"><AvatarFace avatar={currentUser.avatar} /></span>
                 <div>
                   <p className="text-xs font-bold text-white flex items-center gap-1.5">
                     <span>{currentUser.name} (Сіз)</span>
@@ -381,7 +382,7 @@ export const StudyTogether: React.FC = () => {
                 className="p-3.5 rounded-2xl bg-slate-800/60 border border-slate-800 flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-2xl">{friend.avatar}</span>
+                  <span className="text-2xl"><AvatarFace avatar={friend.avatar} /></span>
                   <div>
                     <p className="text-xs font-bold text-white">{friend.name}</p>
                     <p className="text-[11px] text-slate-400 flex items-center gap-1.5">
