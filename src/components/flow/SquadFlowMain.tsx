@@ -1,24 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { ArrowDown, ArrowLeft, ArrowUp, Compass, Flame, PenLine, Plus, RefreshCw, Search, ShieldCheck, Sparkles, Volume2, VolumeX, X, Zap } from 'lucide-react';
 import {
-  Zap,
-  Plus,
-  Bookmark,
-  Users,
-  Sparkles,
-  ShieldCheck,
-  RefreshCw,
-  Search,
-  Flame,
-  ArrowUp,
-  ArrowDown,
-  X,
-  Volume2,
-  VolumeX,
-  ArrowLeft,
-  Music,
-  Home
-} from 'lucide-react';
-import {
+  FlowKind,
   FlowPost,
   ComboMilestone,
   COMBO_MILESTONES,
@@ -36,6 +19,9 @@ import { flushSeenPostsToFirebase } from '../../services/flowAlgorithmService';
 import { squadSounds } from '../../services/musicService';
 import { FlowCard } from './FlowCard';
 import { SpecialFlowCard } from './SpecialFlowCard';
+import { FlowDiscover } from './FlowDiscover';
+import { FLOW_KIND_ORDER, FLOW_KINDS } from './flowKinds';
+import './flow.css';
 import { FlowCommentsModal } from './FlowCommentsModal';
 import { FlowReportModal } from './FlowReportModal';
 import { CreateFlowPostModal } from './CreateFlowPostModal';
@@ -55,6 +41,8 @@ export const SquadFlowMain: React.FC = () => {
   // Minimal requested tabs: Саған | SQUAD | Жазылымдар
   const [activeSubTab, setActiveSubTab] = useState<'for_you' | 'squad' | 'following'>('for_you');
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
+  const [selectedKind, setSelectedKind] = useState<FlowKind | null>(null);
+  const [view, setView] = useState<'feed' | 'discover'>('feed');
 
   const [posts, setPosts] = useState<FlowPost[]>([]);
   const [loading, setLoading] = useState(true);
@@ -154,7 +142,8 @@ export const SquadFlowMain: React.FC = () => {
   const loadPosts = async (
     tab: 'for_you' | 'squad' | 'following',
     tag: string | null = null,
-    reset = true
+    reset = true,
+    kind: FlowKind | null = selectedKind
   ) => {
     if (reset) {
       setLoading(true);
@@ -169,6 +158,7 @@ export const SquadFlowMain: React.FC = () => {
       weakestSubject: currentUser?.weakestSubject,
       strongestSubject: currentUser?.strongestSubject,
       selectedTag: tag || undefined,
+      kind,
       offset: offsetToUse,
       limitCount: 15,
       isAdmin: Boolean(isAdmin)
@@ -196,8 +186,8 @@ export const SquadFlowMain: React.FC = () => {
   };
 
   useEffect(() => {
-    loadPosts(activeSubTab, selectedTag, true);
-  }, [activeSubTab, selectedTag, currentUser?.id, currentGroup?.id]);
+    loadPosts(activeSubTab, selectedTag, true, selectedKind);
+  }, [activeSubTab, selectedTag, selectedKind, currentUser?.id, currentGroup?.id]);
 
   // Deep-link post handling (?post=post_id)
   useEffect(() => {
@@ -350,136 +340,80 @@ export const SquadFlowMain: React.FC = () => {
     }
   };
 
+  // The active lens may sit past the edge of the scrolling row.
+  useEffect(() => {
+    document.querySelector('.fl-lenses [data-on="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  }, [activeSubTab, selectedKind, view]);
+
+  const goToPost = (postId: string) => {
+    setView('feed');
+    const index = posts.findIndex((p) => p.id === postId);
+    if (index < 0) return;
+    // The feed is display:none in Discover, so it has no height until the next frame.
+    requestAnimationFrame(() => (containerRef.current?.children[index] as HTMLElement | undefined)?.scrollIntoView());
+  };
+
+  const pickLens = (tab: 'for_you' | 'squad' | 'following', kind: FlowKind | null = null) => {
+    setActiveSubTab(tab);
+    setSelectedKind(kind);
+    setSelectedTag(null);
+    setView('feed');
+  };
+
   const bossCandidates = findEligibleBossQuestions(posts);
   const bossPostIds = new Set(bossCandidates.map((b) => b.id));
 
   return (
-    <div className="fixed inset-0 h-[100dvh] w-full bg-slate-950 text-slate-100 flex flex-col font-sans select-none overflow-hidden z-30">
-      {/* 3. MINIMAL TOP UI: SQUAD FLOW | Саған | SQUAD | Жазылымдар | Search | Create | Sounds */}
-      <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 py-2.5 bg-gradient-to-b from-slate-950/95 via-slate-950/70 to-transparent backdrop-blur-md flex items-center justify-between pointer-events-auto">
-        {/* Left: Exit to Dashboard + SQUAD FLOW Brand */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          <button
-            onClick={() => setActiveTab('dashboard')}
-            className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white flex items-center gap-1.5 transition-all text-xs font-bold cursor-pointer shadow-lg"
-            title="Басты бетке қайту"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span className="hidden sm:inline">Шығу</span>
+    <div className="fl-root">
+      <header className="fl-top">
+        <div className="fl-top-row">
+          <button type="button" className="fl-round" onClick={() => setActiveTab('dashboard')} aria-label="Басты бетке қайту">
+            <ArrowLeft size={19} />
           </button>
-
-          <div className="flex items-center gap-1.5">
-            <span className="font-black text-sm tracking-wider text-white">SQUAD FLOW</span>
+          <strong className="fl-logo">
+            <small>SQUAD</small>Flow
+          </strong>
+          <div className="fl-top-tools">
+            <button type="button" className="fl-round" data-on={!isMuted} onClick={() => squadSounds.toggleMute()} aria-label={isMuted ? 'Музыканы қосу' : 'Музыканы өшіру'}>
+              {isMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+            </button>
+            {isAdmin && (
+              <button type="button" className="fl-round" onClick={() => setIsAdminModOpen(true)} aria-label="Модерация">
+                <ShieldCheck size={18} />
+              </button>
+            )}
+            {isAdmin && (
+              <button type="button" className="fl-round" onClick={() => setIsAdminDebugOpen(true)} aria-label="Лента диагностикасы">
+                <span aria-hidden="true">🛠️</span>
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Center: 3 Minimal Tabs (Саған | SQUAD | Жазылымдар) */}
-        <div className="flex items-center gap-1 bg-slate-900/80 border border-slate-800/80 rounded-2xl p-1 backdrop-blur-md shadow-xl">
-          {[
-            { id: 'for_you', label: 'Саған' },
-            { id: 'squad', label: 'SQUAD' },
-            { id: 'following', label: 'Жазылымдар' }
-          ].map((tab) => {
-            const isTabActive = activeSubTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => {
-                  setActiveSubTab(tab.id as any);
-                  setSelectedTag(null);
-                }}
-                className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  isTabActive
-                    ? 'bg-amber-500 text-slate-950 font-black shadow-md shadow-amber-500/20'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                {tab.label}
+        {view === 'feed' && (
+          <nav className="fl-lenses" aria-label="Лента">
+            <button type="button" data-on={activeSubTab === 'for_you' && !selectedKind} onClick={() => pickLens('for_you')}>
+              Саған
+            </button>
+            <button type="button" data-on={activeSubTab === 'squad' && !selectedKind} onClick={() => pickLens('squad')}>
+              SQUAD
+            </button>
+            <button type="button" data-on={activeSubTab === 'following' && !selectedKind} onClick={() => pickLens('following')}>
+              Жазылым
+            </button>
+            <i aria-hidden="true" />
+            {FLOW_KIND_ORDER.map((kind) => (
+              <button key={kind} type="button" data-on={selectedKind === kind} data-kind={kind} onClick={() => pickLens('for_you', kind)}>
+                {FLOW_KINDS[kind].label}
               </button>
-            );
-          })}
-        </div>
-
-        {/* Right: Sound Mute + Search + Create Controls */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          {/* SQUAD SOUNDS Toggle */}
-          <button
-            onClick={() => squadSounds.toggleMute()}
-            className={`p-2 rounded-xl border transition-all cursor-pointer ${
-              isMuted
-                ? 'bg-slate-900/80 border-slate-850 text-slate-400 hover:text-white'
-                : 'bg-amber-500/20 border-amber-500/40 text-amber-300 shadow-md shadow-amber-500/10'
-            }`}
-            title={isMuted ? 'Музыканы қосу' : 'Музыканы өшіру'}
-          >
-            {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-          </button>
-
-          {/* Search / Discover */}
-          <button
-            onClick={() => setIsSearchOpen(true)}
-            className="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-850 text-slate-300 hover:text-white transition-colors cursor-pointer"
-            title="Іздеу"
-          >
-            <Search className="w-4 h-4" />
-          </button>
-
-          {/* Admin Moderation Button */}
-          {isAdmin && (
-            <button
-              onClick={() => setIsAdminModOpen(true)}
-              className="p-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 hover:bg-rose-500/25 transition-colors cursor-pointer"
-              title="Модерация"
-            >
-              <ShieldCheck className="w-4 h-4" />
-            </button>
-          )}
-
-          {/* Admin Debug Diagnostic Button */}
-          {isAdmin && (
-            <button
-              onClick={() => setIsAdminDebugOpen(true)}
-              className="px-2 py-1.5 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-300 hover:bg-purple-500/25 transition-colors cursor-pointer flex items-center gap-1 text-xs font-bold"
-              title="Лента диагностикасы (Тек әкімшіге)"
-            >
-              <span>🛠️</span>
-              {debugExclusions.length > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full bg-purple-500 text-slate-950 text-[10px] font-black">
-                  {debugExclusions.length}
-                </span>
-              )}
-            </button>
-          )}
-
-          {/* Create Post */}
-          <button
-            onClick={() => setIsCreateOpen(true)}
-            className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-xs shadow-md shadow-amber-500/20 flex items-center gap-1 transition-all cursor-pointer"
-          >
-            <Plus className="w-4 h-4 stroke-[3]" />
-            <span className="hidden sm:inline">Жариялау</span>
-          </button>
-
-          {/* Current User Profile Avatar */}
-          {currentUser?.id && (
-            <button
-              onClick={() => setActiveCreatorId(currentUser.id)}
-              className="p-0.5 rounded-full ring-2 ring-amber-500/40 hover:ring-amber-300 hover:scale-105 transition-all cursor-pointer shadow-lg shrink-0"
-              title="Менің SQUAD профилім"
-            >
-              <UserAvatar
-                avatar={currentUser.avatar}
-                name={currentUser.name}
-                size="xs"
-              />
-            </button>
-          )}
-        </div>
+            ))}
+          </nav>
+        )}
       </header>
 
       {/* Floating Combo Indicator (Visible but unobtrusive) */}
       {currentCombo > 0 && (
-        <div className="fixed top-14 sm:top-16 left-1/2 -translate-x-1/2 z-40 px-3 py-1 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-300 text-xs font-black flex items-center gap-1.5 shadow-2xl backdrop-blur-md animate-in fade-in zoom-in-95">
+        <div className="fl-chip fixed top-[6.6rem] left-1/2 -translate-x-1/2 z-40 px-3 py-1 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-300 text-xs font-black flex items-center gap-1.5 shadow-2xl backdrop-blur-md animate-in fade-in zoom-in-95">
           <Flame className="w-3.5 h-3.5 fill-amber-400 text-amber-400 animate-pulse" />
           <span>🔥 x{currentCombo} COMBO</span>
           {bestCombo > 0 && (
@@ -491,14 +425,14 @@ export const SquadFlowMain: React.FC = () => {
       )}
 
       {brokenMessage && (
-        <div className="fixed top-14 sm:top-16 left-1/2 -translate-x-1/2 z-40 px-3 py-1 rounded-full bg-rose-950/90 border border-rose-500/50 text-rose-300 text-xs font-extrabold flex items-center gap-1.5 shadow-2xl backdrop-blur-md animate-in fade-in duration-200">
+        <div className="fl-chip fixed top-[6.6rem] left-1/2 -translate-x-1/2 z-40 px-3 py-1 rounded-full bg-rose-950/90 border border-rose-500/50 text-rose-300 text-xs font-extrabold flex items-center gap-1.5 shadow-2xl backdrop-blur-md animate-in fade-in duration-200">
           <span>💥 COMBO үзілді</span>
         </div>
       )}
 
       {/* Milestone Overlay Alert */}
       {activeMilestone && (
-        <div className="fixed top-14 sm:top-16 left-1/2 -translate-x-1/2 z-40 px-4 py-1.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 text-xs font-black flex items-center gap-2 shadow-2xl animate-in zoom-in duration-300">
+        <div className="fl-chip fixed top-[6.6rem] left-1/2 -translate-x-1/2 z-40 px-4 py-1.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 text-xs font-black flex items-center gap-2 shadow-2xl animate-in zoom-in duration-300">
           <Sparkles className="w-4 h-4 fill-slate-950" />
           <span>{activeMilestone.message} (+{activeMilestone.bonusXp} XP)</span>
         </div>
@@ -506,8 +440,8 @@ export const SquadFlowMain: React.FC = () => {
 
       {/* Active Tag Filter Indicator */}
       {selectedTag && (
-        <div className="fixed top-14 sm:top-16 left-4 z-40 flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs shadow-lg backdrop-blur-md">
-          <span className="font-mono font-bold truncate">Тег: {selectedTag}</span>
+        <div className="fl-chip fixed top-[6.6rem] left-4 z-40 flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs shadow-lg backdrop-blur-md">
+          <span className="font-bold truncate">{selectedTag}</span>
           <button
             onClick={() => setSelectedTag(null)}
             className="p-0.5 hover:bg-amber-500/20 rounded-md transition-colors cursor-pointer"
@@ -517,55 +451,52 @@ export const SquadFlowMain: React.FC = () => {
         </div>
       )}
 
+      {view === 'discover' && (
+        <FlowDiscover
+          posts={posts}
+          onOpenPost={goToPost}
+          onPickKind={(kind) => pickLens('for_you', kind)}
+          onPickTopic={(topic) => {
+            setSelectedTag(topic);
+            setView('feed');
+          }}
+          onCreate={() => setIsCreateOpen(true)}
+          onSearch={() => setIsSearchOpen(true)}
+        />
+      )}
+
       {/* MAIN SWIPING FEED: ONE POST = ONE SCREEN (100dvh) */}
-      <main
-        ref={containerRef}
-        onScroll={handleScroll}
-        className="flex-1 w-full max-w-md mx-auto h-[100dvh] overflow-y-scroll snap-y snap-mandatory scroll-smooth custom-scrollbar relative"
-        style={{ scrollSnapType: 'y mandatory' }}
-      >
+      <main ref={containerRef} onScroll={handleScroll} className="fl-feed" hidden={view !== 'feed'}>
         {loading && posts.length === 0 ? (
-          <div className="h-full flex flex-col items-center justify-center space-y-3">
-            <RefreshCw className="w-8 h-8 text-amber-400 animate-spin" />
-            <p className="text-xs text-slate-400">FLOW лентасы жүктелуде...</p>
+          <div className="fl-empty">
+            <RefreshCw size={28} className="animate-spin" />
+            <p>Лента жүктелуде…</p>
           </div>
         ) : posts.length === 0 ? (
-          /* Empty State */
-          <div className="h-full flex flex-col items-center justify-center p-6 text-center space-y-4">
-            <div className="w-16 h-16 rounded-3xl bg-slate-850 border border-slate-750 flex items-center justify-center text-3xl">
-              {activeSubTab === 'following' ? '👥' : activeSubTab === 'squad' ? '🛡️' : '⚡'}
-            </div>
-            <div>
-              <h3 className="text-base sm:text-lg font-bold text-white">
-                {activeSubTab === 'following'
-                  ? 'Жазылымдарыңызда сұрақтар әзірге жоқ'
-                  : activeSubTab === 'squad'
-                  ? currentGroup?.name
-                    ? 'SQUAD лентасында әзірге жазба жоқ'
-                    : 'Сіз әлі сквадқа қосылмағансыз'
-                  : 'FLOW әзірге бос'}
-              </h3>
-              <p className="text-xs text-slate-400 max-w-xs mt-1">
-                {activeSubTab === 'following'
-                  ? 'Сүйікті авторларыңызға жазылып, олардың есептерін осы жерден бақылаңыз.'
-                  : 'Алғашқы есепті немесе тестті өзіңіз жариялап көріңіз!'}
-              </p>
-            </div>
-
+          <div className="fl-empty">
+            <span className="fl-empty-glyph" aria-hidden="true">
+              {selectedKind ? FLOW_KINDS[selectedKind].glyph : '∅'}
+            </span>
+            <h3>
+              {selectedKind
+                ? `«${FLOW_KINDS[selectedKind].label}» әзірге бос`
+                : activeSubTab === 'following'
+                ? 'Жазылымдарыңда жазба жоқ'
+                : activeSubTab === 'squad'
+                ? currentGroup?.name
+                  ? 'Сквадыңда әзірге жазба жоқ'
+                  : 'Сен әлі сквадқа қосылмағансың'
+                : 'Лента әзірге бос'}
+            </h3>
+            <p>{selectedTag ? 'Бұл тақырып бойынша жазба табылмады.' : 'Алғашқы жазбаны сен қалдыр: сұрақ, ой немесе жоспар.'}</p>
             {selectedTag ? (
-              <button
-                onClick={() => setSelectedTag(null)}
-                className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-lg cursor-pointer"
-              >
-                Барлық сұрақтарды көрсету
+              <button type="button" className="fl-cta" onClick={() => setSelectedTag(null)}>
+                Барлығын көрсету
               </button>
             ) : (
-              <button
-                onClick={() => setIsCreateOpen(true)}
-                className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-lg cursor-pointer flex items-center gap-1.5"
-              >
-                <Plus className="w-4 h-4" />
-                <span>Жариялау</span>
+              <button type="button" className="fl-cta" onClick={() => setIsCreateOpen(true)}>
+                <PenLine size={18} />
+                Жазу
               </button>
             )}
           </div>
@@ -594,22 +525,13 @@ export const SquadFlowMain: React.FC = () => {
         )}
       </main>
 
-      {/* Floating Desktop Navigation Arrows */}
-      {posts.length > 1 && (
-        <div className="hidden lg:flex flex-col gap-2 fixed right-6 bottom-8 z-40">
-          <button
-            onClick={scrollPrev}
-            title="Алдыңғы сұрақ (Up arrow)"
-            className="w-10 h-10 rounded-2xl bg-slate-900/90 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-850 flex items-center justify-center shadow-2xl transition-all cursor-pointer backdrop-blur-md"
-          >
-            <ArrowUp className="w-5 h-5" />
+      {view === 'feed' && posts.length > 1 && (
+        <div className="fl-arrows">
+          <button type="button" className="fl-round" onClick={scrollPrev} aria-label="Алдыңғы жазба">
+            <ArrowUp size={20} />
           </button>
-          <button
-            onClick={scrollNext}
-            title="Келесі сұрақ (Down arrow)"
-            className="w-10 h-10 rounded-2xl bg-slate-900/90 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-850 flex items-center justify-center shadow-2xl transition-all cursor-pointer backdrop-blur-md"
-          >
-            <ArrowDown className="w-5 h-5" />
+          <button type="button" className="fl-round" onClick={scrollNext} aria-label="Келесі жазба">
+            <ArrowDown size={20} />
           </button>
         </div>
       )}
@@ -856,78 +778,24 @@ export const SquadFlowMain: React.FC = () => {
         </div>
       )}
 
-      {/* Mobile Streamlined Bottom Navigation: Басты бет | FLOW | + | SQUAD | Профиль */}
-      <nav className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-xl border-t border-slate-800/80 px-2 py-1 flex items-center justify-around shadow-2xl safe-area-bottom pointer-events-auto">
-        {/* 1. Басты бет */}
-        <button
-          onClick={() => setActiveTab('dashboard')}
-          className="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 text-slate-400 hover:text-white transition-colors cursor-pointer"
-        >
-          <Home className="w-5 h-5" />
-          <span className="text-[10px] font-semibold">Басты бет</span>
+      {/* The floating bar: the active item opens into a labelled pill, the rest stay as icons. */}
+      <nav className="fl-nav" aria-label="Flow мәзірі">
+        <button type="button" data-on={view === 'feed'} onClick={() => setView('feed')}>
+          <Zap size={21} />
+          <span>Ағын</span>
         </button>
-
-        {/* 2. FLOW */}
-        <button
-          onClick={() => {
-            setActiveSubTab('for_you');
-            setSelectedTag(null);
-            if (containerRef.current) containerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-          className="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 text-amber-400 font-bold cursor-pointer"
-        >
-          <div className="relative">
-            <Zap className="w-5 h-5 text-amber-400 fill-amber-400/20" />
-            <span className="absolute -top-1 -right-1 px-1 py-0.2 text-[7px] font-black bg-amber-500 text-slate-950 rounded-full leading-none">
-              ЖАҢА
-            </span>
-          </div>
-          <span className="text-[10px] font-bold">FLOW</span>
+        <button type="button" data-on={view === 'discover'} onClick={() => setView('discover')}>
+          <Compass size={21} />
+          <span>Шолу</span>
         </button>
-
-        {/* 3. + (Create Flow Post) */}
-        <button
-          onClick={() => setIsCreateOpen(true)}
-          className="w-11 h-11 -my-1 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-400 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/30 hover:scale-105 active:scale-95 transition-all cursor-pointer font-black shrink-0"
-          title="Сұрақ жариялау"
-        >
-          <Plus className="w-6 h-6 stroke-[3]" />
+        <button type="button" className="fl-nav-add" onClick={() => setIsCreateOpen(true)} aria-label="Жазба қосу">
+          <Plus size={24} strokeWidth={2.6} />
         </button>
-
-        {/* 4. SQUAD */}
-        <button
-          onClick={() => {
-            setActiveSubTab('squad');
-            setSelectedTag(null);
-            if (containerRef.current) containerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-          className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-1 transition-colors cursor-pointer ${
-            activeSubTab === 'squad' ? 'text-amber-400 font-bold' : 'text-slate-400 hover:text-white'
-          }`}
-        >
-          <Users className="w-5 h-5" />
-          <span className="text-[10px] font-semibold">SQUAD</span>
+        <button type="button" onClick={() => setIsSearchOpen(true)} aria-label="Іздеу">
+          <Search size={21} />
         </button>
-
-        {/* 5. Профиль */}
-        <button
-          onClick={() => {
-            if (currentUser?.id) {
-              setActiveCreatorId(currentUser.id);
-            }
-          }}
-          className="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 text-slate-400 hover:text-white transition-colors cursor-pointer"
-          title="Менің профилім"
-        >
-          <div className="w-5 h-5 rounded-full overflow-hidden border border-amber-400/60 flex items-center justify-center">
-            <UserAvatar
-              avatar={currentUser?.avatar}
-              name={currentUser?.name}
-              size="xs"
-              className="w-full h-full border-none shadow-none"
-            />
-          </div>
-          <span className="text-[10px] font-semibold">Профиль</span>
+        <button type="button" onClick={() => currentUser?.id && setActiveCreatorId(currentUser.id)} aria-label="Менің профилім">
+          <UserAvatar avatar={currentUser?.avatar} name={currentUser?.name} size="xs" />
         </button>
       </nav>
     </div>

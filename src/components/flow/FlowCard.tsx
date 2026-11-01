@@ -1,32 +1,24 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  MessageSquare,
+  BookOpen,
   Bookmark,
-  Share2,
-  MoreVertical,
+  Brain,
   CheckCircle2,
-  XCircle,
-  Sparkles,
-  HelpCircle,
   Eye,
   EyeOff,
-  UserPlus,
-  UserCheck,
-  Zap,
-  Users,
+  Flag,
+  Flame,
+  MessageSquare,
+  MoreVertical,
   Send,
+  Sparkles,
+  ThumbsDown,
+  Users,
   Volume2,
   VolumeX,
-  Flame,
-  Brain,
-  Smile,
-  AlertCircle,
-  ThumbsDown,
-  Info,
-  Flag,
-  X
+  XCircle
 } from 'lucide-react';
-import { FlowPost, FlowResponse, FlowMusicTrack } from '../../types/flow';
+import { FlowPost, FlowResponse, flowKindOf } from '../../types/flow';
 import {
   checkUserAnswered,
   submitFlowAnswer,
@@ -46,6 +38,8 @@ import { squadSounds } from '../../services/musicService';
 import { useApp } from '../../context/AppContext';
 import { SquadVerificationBadge } from '../common/SquadVerificationBadge';
 import { UserAvatar } from '../common/UserAvatar';
+import { BrandGlyph } from '../shell/BrandMark';
+import { FLOW_KINDS, isOfficialPost, posterVars, timeAgo } from './flowKinds';
 
 interface FlowCardProps {
   post: FlowPost;
@@ -81,7 +75,7 @@ export const FlowCard: React.FC<FlowCardProps> = ({
   onPostHidden,
   onAnswerCompleted
 }) => {
-  const { currentUser, addXpNotification, triggerCelebration } = useApp();
+  const { currentUser, addXpNotification, triggerCelebration, setActiveTab } = useApp();
 
   const [selectedOption, setSelectedOption] = useState<'A' | 'B' | 'C' | 'D' | string | null>(null);
   const [userResponse, setUserResponse] = useState<FlowResponse | null>(null);
@@ -127,9 +121,27 @@ export const FlowCard: React.FC<FlowCardProps> = ({
   // Problem / Solution state
   const [showSolution, setShowSolution] = useState(false);
 
+  // Ticks on a plan stay on this device: they are the reader's progress, not the author's post.
+  const planKey = `flow_plan_${post.id}`;
+  const [doneSteps, setDoneSteps] = useState<number[]>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(planKey) || '[]');
+    } catch {
+      return [];
+    }
+  });
+  const toggleStep = (index: number) => {
+    const next = doneSteps.includes(index) ? doneSteps.filter((i) => i !== index) : [...doneSteps, index];
+    setDoneSteps(next);
+    try {
+      localStorage.setItem(planKey, JSON.stringify(next));
+    } catch {
+      // Without storage the ticks simply last for this visit.
+    }
+  };
+
   // Music state
   const [isMuted, setIsMuted] = useState(squadSounds.isMuted());
-  const track = squadSounds.getTrackById(post.musicTrackId);
 
   const [stats, setStats] = useState({
     answerCount: post.answerCount || 0,
@@ -312,619 +324,248 @@ export const FlowCard: React.FC<FlowCardProps> = ({
 
   const postType = post.type || 'test';
 
+  const kind = flowKindOf(post);
+  const meta = FLOW_KINDS[kind];
+  const KindIcon = meta.icon;
+  const official = isOfficialPost(post);
+  const answerable = ['test', 'question', 'true_false', 'find_mistake'].includes(postType);
+
+  const optionState = (id: string) => {
+    if (!isAnswered) return 'idle';
+    if (id === post.correctAnswer) return 'right';
+    return selectedOption === id ? 'wrong' : 'dim';
+  };
+  const optionPercent = (id: string) => (totalAnswers > 0 ? Math.round(((stats.optionCounts[id as 'A'] || 0) / totalAnswers) * 100) : 0);
+
   return (
-    <div className="w-full h-[100dvh] snap-start snap-always flex flex-col justify-between relative overflow-hidden bg-slate-950 p-4 sm:p-6 pb-20 sm:pb-8 select-none">
-      {/* Background Atmosphere */}
-      <div
-        className={`absolute -top-32 -right-32 w-80 h-80 rounded-full blur-[100px] pointer-events-none opacity-20 ${
-          isBoss ? 'bg-rose-600' : 'bg-amber-500'
-        }`}
-      />
-      <div className="absolute -bottom-32 -left-32 w-80 h-80 rounded-full blur-[100px] pointer-events-none opacity-15 bg-blue-600" />
-
-      {/* TOP: Category Pill, Subject, and Boss Banner */}
-      <div className="relative z-10 space-y-2 pt-1 sm:pt-2 shrink-0">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 truncate">
-            {/* Subject Pill */}
-            <span className="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 flex items-center gap-1.5 truncate shadow-sm">
-              <span>{post.subjectId === 'math' ? '🧮' : post.subjectId === 'history' ? '🇰🇿' : '🌍'}</span>
-              <span className="truncate">{post.subjectName}</span>
-            </span>
-
-            {/* Topic Pill */}
-            <span
-              onClick={() => onSelectTag && onSelectTag(post.topicName)}
-              className="px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-slate-850 text-slate-300 border border-slate-750 hover:border-amber-500/40 hover:text-white transition-colors cursor-pointer truncate"
-              title="Тақырып бойынша сүзу"
-            >
-              {post.topicName}
-            </span>
-          </div>
-
-          {/* Post Type Badge */}
-          <div className="flex items-center gap-1.5 shrink-0">
-            {postType === 'problem' && (
-              <span className="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 text-[10px] font-black border border-purple-500/30 uppercase tracking-wide">
-                🧮 Есеп
-              </span>
-            )}
-            {postType === 'true_false' && (
-              <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-black border border-emerald-500/30 uppercase tracking-wide">
-                ✅ Дұрыс / Қате
-              </span>
-            )}
-            {postType === 'find_mistake' && (
-              <span className="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 text-[10px] font-black border border-rose-500/30 uppercase tracking-wide">
-                🕵️ Қатені тап
-              </span>
-            )}
-            {postType === 'ask' && (
-              <span className="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 text-[10px] font-black border border-sky-500/30 uppercase tracking-wide">
-                💬 Сұрақ қой
-              </span>
-            )}
-            {post.visibility === 'squad' && (
-              <span
-                title="Тек сквадқа көрінеді"
-                className="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 text-[10px] font-bold border border-sky-500/30 flex items-center gap-1"
-              >
-                <Users className="w-3 h-3" />
-                <span>SQUAD</span>
-              </span>
-            )}
-          </div>
-        </div>
-
-        {/* Recommendation Reason Banner (Transparent Deterministic V4 Signal) */}
-        {recReason && (
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-[10px] font-medium backdrop-blur-md shadow-sm max-w-full">
-            <Sparkles className="w-3 h-3 text-amber-400 shrink-0" />
-            <span className="truncate">{recReason}</span>
-          </div>
-        )}
-
-        {/* Boss Alert if eligible */}
-        {isBoss && (
-          <div className="p-2.5 rounded-2xl bg-gradient-to-r from-rose-950/80 via-slate-900 to-rose-950/60 border border-rose-500/50 text-xs text-rose-200 flex items-center justify-between gap-2 shadow-lg animate-in fade-in duration-300">
-            <div className="flex items-center gap-2 truncate">
-              <span className="px-2 py-0.5 rounded-lg bg-rose-500 text-slate-950 font-black text-[10px] tracking-wider uppercase flex items-center gap-1 shadow-sm shrink-0">
-                <span>⚠️</span>
-                <span>BOSS QUESTION</span>
-              </span>
-              <span className="font-semibold text-rose-200 text-[11px] truncate">
-                {stats.answerCount >= 20
-                  ? `Тек ${accuracyPercent}% дұрыс шешті!`
-                  : 'Студенттердің көбі қателескен қиын сұрақ!'}
-              </span>
-            </div>
-            <span className="text-[10px] font-black text-amber-300 font-mono bg-amber-500/20 px-2 py-0.5 rounded-md border border-amber-500/30 shrink-0">
-              +25 XP
-            </span>
-          </div>
-        )}
+    <article className="fl-card" data-kind={kind} data-boss={!!isBoss} style={posterVars(post, isBoss)} aria-label={`${meta.label}: ${post.topicName}`}>
+      <div className="fl-poster" aria-hidden="true">
+        <span className="fl-glyph">{meta.glyph}</span>
       </div>
 
-      {/* CENTER: Main Question Content + Right Actions Column */}
-      <div className="relative z-10 flex-1 flex items-center justify-between gap-3 min-h-0 my-auto py-2">
-        {/* Left/Center Content Column */}
-        <div className="flex-1 overflow-y-auto max-h-full space-y-3 custom-scrollbar pr-1 flex flex-col justify-center">
-          {/* Optional Problem Image */}
-          {post.imageUrl && (
-            <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-900/60 max-h-40 flex items-center justify-center shrink-0">
-              <img
-                src={post.imageUrl}
-                alt="Иллюстрация"
-                className="max-h-40 w-auto object-contain"
-              />
-            </div>
+      <div className="fl-body">
+        <div className="fl-meta">
+          <span className="fl-kind">
+            <KindIcon size={14} />
+            {postType === 'true_false' ? 'Дұрыс / Қате' : postType === 'find_mistake' ? 'Қатені тап' : postType === 'ask' ? 'Сұрақ қой' : meta.label}
+          </span>
+          <button type="button" className="fl-topic" onClick={() => onSelectTag?.(post.topicName)} title="Тақырып бойынша сүзу">
+            {post.topicName}
+          </button>
+          {post.visibility === 'squad' && (
+            <span className="fl-kind" data-soft="true">
+              <Users size={13} />
+              SQUAD
+            </span>
           )}
+        </div>
 
-          {/* Question Text */}
-          <div className="text-base sm:text-lg md:text-xl font-black text-white leading-relaxed tracking-wide">
+        {recReason && (
+          <p className="fl-why">
+            <Sparkles size={13} />
+            <span>{recReason}</span>
+          </p>
+        )}
+
+        {isBoss && (
+          <p className="fl-boss">
+            <strong>BOSS</strong>
+            <span>{stats.answerCount >= 20 ? `Тек ${accuracyPercent}% дұрыс шешті` : 'Көбі қателескен сұрақ'}</span>
+            <b>+25 XP</b>
+          </p>
+        )}
+
+        <div className="fl-scroll">
+          {post.imageUrl && <img className="fl-image" src={post.imageUrl} alt="Жазбаның суреті" loading="lazy" />}
+
+          <h2 className="fl-text" data-long={post.questionText.length > 150}>
             {post.questionText}
-          </div>
+          </h2>
 
-          {/* 1. TEST / QUESTION TYPE: 4 OPTIONS */}
-          {(postType === 'test' || postType === 'question') && (
-            <div className="space-y-2 pt-1">
-              {post.options.map((opt) => {
-                const isSelected = selectedOption === opt.id;
-                const isOptionCorrect = opt.id === post.correctAnswer;
-                const optCount = stats.optionCounts[opt.id] || 0;
-                const optPercent = totalAnswers > 0 ? Math.round((optCount / totalAnswers) * 100) : 0;
-
-                let btnStyle =
-                  'bg-slate-900/90 hover:bg-slate-850 text-slate-100 border-slate-800 hover:border-amber-500/50 hover:shadow-lg hover:shadow-amber-500/10 active:scale-[0.99]';
-
-                if (isAnswered) {
-                  if (isOptionCorrect) {
-                    btnStyle =
-                      'bg-emerald-950/60 text-emerald-200 border-emerald-500/80 ring-1 ring-emerald-500/50 shadow-md shadow-emerald-950/30';
-                  } else if (isSelected && !isOptionCorrect) {
-                    btnStyle =
-                      'bg-rose-950/60 text-rose-200 border-rose-500/80 ring-1 ring-rose-500/50 shadow-md shadow-rose-950/30';
-                  } else {
-                    btnStyle = 'bg-slate-900/40 text-slate-400 border-slate-900 opacity-60';
-                  }
-                }
-
+          {(postType === 'test' || postType === 'question' || postType === 'find_mistake') && (
+            <div className="fl-options">
+              {postType === 'find_mistake' && <p className="fl-ask-line">Қай жерде қате жіберілген?</p>}
+              {post.options.map(opt => {
+                const state = optionState(opt.id);
+                const percent = optionPercent(opt.id);
                 return (
-                  <button
-                    key={opt.id}
-                    disabled={isAnswered}
-                    onClick={() => handleSelectOption(opt.id)}
-                    className={`w-full p-3 sm:p-3.5 rounded-2xl border text-left flex items-center justify-between gap-3 transition-all relative overflow-hidden group cursor-pointer ${btnStyle}`}
-                  >
-                    {/* Percent Fill Bar */}
-                    {isAnswered && (
-                      <div
-                        className={`absolute top-0 bottom-0 left-0 transition-all duration-700 opacity-20 ${
-                          isOptionCorrect ? 'bg-emerald-400' : 'bg-slate-400'
-                        }`}
-                        style={{ width: `${optPercent}%` }}
-                      />
-                    )}
-
-                    <div className="flex items-center gap-3 relative z-10 min-w-0">
-                      <span
-                        className={`w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center text-xs font-black shrink-0 transition-all ${
-                          isAnswered && isOptionCorrect
-                            ? 'bg-emerald-500 text-slate-950 font-black shadow-md'
-                            : isAnswered && isSelected
-                            ? 'bg-rose-500 text-white font-black shadow-md'
-                            : 'bg-slate-800 text-slate-300 group-hover:bg-amber-500 group-hover:text-slate-950'
-                        }`}
-                      >
-                        {opt.id}
-                      </span>
-                      <span className="text-xs sm:text-sm font-semibold leading-snug break-words">
-                        {opt.text}
-                      </span>
-                    </div>
-
-                    {isAnswered && (
-                      <div className="flex items-center gap-1.5 relative z-10 shrink-0 font-mono text-xs">
-                        {isOptionCorrect && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
-                        {isSelected && !isOptionCorrect && <XCircle className="w-4 h-4 text-rose-400 shrink-0" />}
-                        {totalAnswers >= 3 && (
-                          <span className="font-bold text-slate-300 text-[11px]">{optPercent}%</span>
-                        )}
-                      </div>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-
-          {/* 2. TRUE / FALSE TYPE */}
-          {postType === 'true_false' && (
-            <div className="grid grid-cols-2 gap-3 pt-2">
-              {[
-                { id: 'A', label: '✅ Дұрыс', isTrue: true },
-                { id: 'B', label: '❌ Қате', isTrue: false }
-              ].map((item) => {
-                const isSelected = selectedOption === item.id;
-                const isOptionCorrect = item.id === post.correctAnswer;
-                const optPercent =
-                  totalAnswers > 0
-                    ? Math.round(((stats.optionCounts[item.id as 'A' | 'B'] || 0) / totalAnswers) * 100)
-                    : 0;
-
-                let btnStyle =
-                  'bg-slate-900 border-slate-800 hover:border-amber-500/50 text-white hover:bg-slate-850';
-
-                if (isAnswered) {
-                  if (isOptionCorrect) {
-                    btnStyle = 'bg-emerald-950/60 border-emerald-500 text-emerald-200 ring-1 ring-emerald-500/50';
-                  } else if (isSelected) {
-                    btnStyle = 'bg-rose-950/60 border-rose-500 text-rose-200 ring-1 ring-rose-500/50';
-                  } else {
-                    btnStyle = 'bg-slate-900/40 border-slate-900 opacity-60 text-slate-400';
-                  }
-                }
-
-                return (
-                  <button
-                    key={item.id}
-                    disabled={isAnswered}
-                    onClick={() => handleSelectOption(item.id)}
-                    className={`py-4 px-3 rounded-2xl border text-center font-extrabold text-sm transition-all cursor-pointer relative overflow-hidden ${btnStyle}`}
-                  >
-                    {isAnswered && (
-                      <div
-                        className={`absolute top-0 bottom-0 left-0 transition-all duration-700 opacity-20 ${
-                          isOptionCorrect ? 'bg-emerald-400' : 'bg-slate-400'
-                        }`}
-                        style={{ width: `${optPercent}%` }}
-                      />
-                    )}
-                    <span className="relative z-10 block">{item.label}</span>
-                    {isAnswered && totalAnswers >= 3 && (
-                      <span className="relative z-10 text-[10px] font-mono text-slate-400 block mt-1">
-                        {optPercent}%
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-
-          {/* 3. FIND MISTAKE TYPE */}
-          {postType === 'find_mistake' && (
-            <div className="space-y-2 pt-1">
-              <span className="text-[11px] font-bold text-amber-400 uppercase tracking-wider block">
-                Қай жерде қате жіберілген?
-              </span>
-              {post.options.map((opt) => {
-                const isSelected = selectedOption === opt.id;
-                const isOptionCorrect = opt.id === post.correctAnswer;
-
-                let btnStyle = 'bg-slate-900 border-slate-800 text-slate-200 hover:border-amber-500/50';
-
-                if (isAnswered) {
-                  if (isOptionCorrect) {
-                    btnStyle = 'bg-emerald-950/60 border-emerald-500 text-emerald-200';
-                  } else if (isSelected) {
-                    btnStyle = 'bg-rose-950/60 border-rose-500 text-rose-200';
-                  } else {
-                    btnStyle = 'bg-slate-900/40 border-slate-900 text-slate-500';
-                  }
-                }
-
-                return (
-                  <button
-                    key={opt.id}
-                    disabled={isAnswered}
-                    onClick={() => handleSelectOption(opt.id)}
-                    className={`w-full p-3 rounded-2xl border text-left text-xs font-bold transition-all cursor-pointer flex items-center justify-between ${btnStyle}`}
-                  >
+                  <button key={opt.id} type="button" className="fl-option" data-state={state} disabled={isAnswered} onClick={() => handleSelectOption(opt.id)}>
+                    {isAnswered && <span className="fl-option-fill" style={{ width: `${percent}%` }} />}
+                    <b>{opt.id}</b>
                     <span>{opt.text}</span>
-                    {isAnswered && isOptionCorrect && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
-                    {isAnswered && isSelected && !isOptionCorrect && <XCircle className="w-4 h-4 text-rose-400" />}
+                    {state === 'right' && <CheckCircle2 size={18} />}
+                    {state === 'wrong' && <XCircle size={18} />}
+                    {isAnswered && totalAnswers >= 3 && <small>{percent}%</small>}
                   </button>
                 );
               })}
             </div>
           )}
 
-          {/* 4. PROBLEM TYPE: STEP-BY-STEP SOLUTION REVEAL */}
+          {postType === 'true_false' && (
+            <div className="fl-binary">
+              {[
+                { id: 'A', label: 'Дұрыс' },
+                { id: 'B', label: 'Қате' },
+              ].map(item => (
+                <button key={item.id} type="button" className="fl-option" data-state={optionState(item.id)} disabled={isAnswered} onClick={() => handleSelectOption(item.id)}>
+                  {isAnswered && <span className="fl-option-fill" style={{ width: `${optionPercent(item.id)}%` }} />}
+                  <span>{item.label}</span>
+                  {isAnswered && totalAnswers >= 3 && <small>{optionPercent(item.id)}%</small>}
+                </button>
+              ))}
+            </div>
+          )}
+
           {postType === 'problem' && (
-            <div className="space-y-3 pt-2">
-              <button
-                onClick={() => setShowSolution((prev) => !prev)}
-                className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-purple-600/30 to-indigo-600/30 hover:from-purple-600/40 hover:to-indigo-600/40 border border-purple-500/40 text-purple-200 font-black text-xs flex items-center justify-center gap-2 transition-all shadow-lg cursor-pointer"
-              >
-                {showSolution ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                <span>{showSolution ? 'Шешімді жасыру' : '💡 Шешімін ашу / Тәсілі'}</span>
+            <div className="fl-reveal">
+              <button type="button" className="fl-cta" onClick={() => setShowSolution(prev => !prev)}>
+                {showSolution ? <EyeOff size={18} /> : <Eye size={18} />}
+                {showSolution ? 'Шешімді жасыру' : 'Шешімін көру'}
               </button>
-
-              {showSolution && (
-                <div className="p-3.5 rounded-2xl bg-slate-900 border border-purple-500/30 space-y-2 animate-in fade-in duration-300">
-                  <div className="flex items-center gap-1.5 text-purple-300 font-bold text-xs">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>Толық шешу алгоритмі:</span>
-                  </div>
-                  <p className="text-xs text-slate-200 whitespace-pre-line leading-relaxed font-medium">
-                    {post.problemSolution || post.explanation || 'Шешім қосылмаған.'}
-                  </p>
-                </div>
-              )}
+              {showSolution && <p className="fl-note">{post.problemSolution || post.explanation || 'Шешім қосылмаған.'}</p>}
             </div>
           )}
 
-          {/* 5. ASK COMMUNITY TYPE */}
-          {postType === 'ask' && (
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-sky-950/40 via-slate-900 to-slate-900 border border-sky-500/30 space-y-3">
-              <div className="flex items-center gap-2 text-sky-400 font-black text-xs uppercase tracking-wider">
-                <MessageSquare className="w-4 h-4" />
-                <span>Студенттерден сұрақ: Төмендегі пікірлер арқылы жауап беріңіз</span>
-              </div>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                Бұл сұрақтың дайын дұрыс жауабы жоқ. Өз шешіміңізді немесе формулаңызды пікірге жазып, автордан «Ең пайдалы жауап» мәртебесін алыңыз!
+          {postType === 'plan' && post.planItems && post.planItems.length > 0 && (
+            <ol className="fl-plan">
+              {post.planItems.map((step, i) => (
+                <li key={i}>
+                  <label data-done={doneSteps.includes(i)}>
+                    <input type="checkbox" checked={doneSteps.includes(i)} onChange={() => toggleStep(i)} />
+                    <span>{step}</span>
+                  </label>
+                </li>
+              ))}
+            </ol>
+          )}
+
+          {postType === 'topic' && post.caption && <p className="fl-note">{post.caption}</p>}
+
+          {post.sourceType === 'library' && (
+            <button type="button" className="fl-cta" onClick={() => setActiveTab('library')}>
+              <BookOpen size={18} />
+              Кітаптан оқу
+            </button>
+          )}
+
+          {(postType === 'ask' || postType === 'thought') && (
+            <button type="button" className="fl-cta" onClick={() => onOpenComments(post)}>
+              <MessageSquare size={18} />
+              {postType === 'ask' ? 'Жауап жазу' : 'Ойыңды қос'}
+              {(post.commentCount || 0) > 0 && <small>{post.commentCount}</small>}
+            </button>
+          )}
+
+          {isAnswered && answerable && (
+            <div className="fl-result" data-right={!!isCorrect}>
+              <p>
+                <strong>{isCorrect ? 'Дұрыс!' : 'Қате. Дұрысы белгіленді.'}</strong>
+                {totalAnswers >= 3 && <span>{accuracyPercent}% дұрыс шешті</span>}
               </p>
-              <button
-                onClick={() => onOpenComments(post)}
-                className="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs flex items-center justify-center gap-2 transition-all shadow-md shadow-sky-500/20 cursor-pointer"
-              >
-                <MessageSquare className="w-4 h-4" />
-                <span>Жауап жазу ({post.commentCount || 0} жауап)</span>
-              </button>
-            </div>
-          )}
-
-          {/* Answer Feedback & Explanation for structured questions */}
-          {isAnswered && (postType === 'test' || postType === 'question' || postType === 'true_false' || postType === 'find_mistake') && (
-            <div className="space-y-2 animate-in fade-in duration-300 pt-1">
-              <div
-                className={`p-3 rounded-2xl border flex items-center justify-between text-xs font-bold ${
-                  isCorrect
-                    ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
-                    : 'bg-rose-500/15 border-rose-500/30 text-rose-300'
-                }`}
-              >
-                <div className="flex items-center gap-2">
-                  <span>{isCorrect ? '✅' : '❌'}</span>
-                  <span>{isCorrect ? 'Дұрыс жауап!' : 'Қате жауап! Дұрысы көрсетілді.'}</span>
-                </div>
-                {totalAnswers > 0 && (
-                  <span className="font-mono text-[11px] text-slate-300">
-                    {accuracyPercent}% дұрыс ({totalAnswers} жауап)
-                  </span>
-                )}
-              </div>
-
-              {post.explanation && (
-                <div className="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 text-xs text-slate-300 space-y-1">
-                  <div className="flex items-center gap-1.5 text-amber-400 font-bold text-[11px]">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>Түсіндірме:</span>
-                  </div>
-                  <p className="leading-relaxed text-slate-200">{post.explanation}</p>
-                </div>
-              )}
+              {post.explanation && <p className="fl-note">{post.explanation}</p>}
             </div>
           )}
         </div>
 
-        {/* RIGHT SIDE ACTION BAR (SHORT-FORM FEED UX) */}
-        <div className="w-13 shrink-0 flex flex-col items-center justify-end pb-2 space-y-3.5">
-          {/* Creator Avatar with Follow (+) Badge */}
-          <div className="relative group">
+        <footer className="fl-foot">
+          {official ? (
+            <span className="fl-author">
+              <span className="fl-brand">
+                <BrandGlyph size={22} />
+              </span>
+              <span className="fl-author-name">
+                <strong>ҰБТ SQUAD</strong>
+                <small>{post.sourceType === 'library' ? 'Кітапханадан' : 'Сұрақ банкінен'}</small>
+              </span>
+            </span>
+          ) : (
+            <>
+              <button type="button" className="fl-author" onClick={() => onOpenCreator(post.authorId)} title={`${post.authorName} профилі`}>
+                <UserAvatar avatar={post.authorAvatar} name={post.authorName} size="md" />
+                <span className="fl-author-name">
+                  <strong>
+                    {post.authorName}
+                    <SquadVerificationBadge isVerified={post.authorIsVerified} verificationType={post.authorVerificationType} size="sm" />
+                  </strong>
+                  <small>{timeAgo(post.createdAt)}</small>
+                </span>
+              </button>
+              {!isSelf && (
+                <button type="button" className="fl-follow" data-on={isFollowing} disabled={followLoading} onClick={handleToggleFollow}>
+                  {isFollowing ? 'Жазылымда' : 'Жазылу'}
+                </button>
+              )}
+            </>
+          )}
+        </footer>
+      </div>
+
+      <div className="fl-rail">
+        <button type="button" onClick={handleToggleLike} data-on={isLiked} aria-pressed={isLiked} aria-label="Пайдалы" title="Пайдалы">
+          <Brain size={22} />
+          {likesCount > 0 && <small>{likesCount}</small>}
+        </button>
+        {answerable && (
+          <button type="button" onClick={handleToggleHard} data-on={isHard} data-tone="hard" aria-pressed={isHard} aria-label="Қиын" title="Қиын">
+            <Flame size={22} />
+            {hardCount > 0 && <small>{hardCount}</small>}
+          </button>
+        )}
+        <button type="button" onClick={() => onOpenComments(post)} aria-label="Пікірлер" title="Пікірлер">
+          <MessageSquare size={22} />
+          {(post.commentCount || 0) > 0 && <small>{post.commentCount}</small>}
+        </button>
+        <button type="button" onClick={handleToggleSave} data-on={isSaved} data-tone="save" aria-pressed={isSaved} aria-label="Қайталауға сақтау" title="Сақтау">
+          <Bookmark size={22} />
+          {savesCount > 0 && <small>{savesCount}</small>}
+        </button>
+        <button type="button" onClick={() => onOpenShare(post)} aria-label="Бөлісу" title="Бөлісу">
+          <Send size={22} />
+        </button>
+        <button type="button" onClick={() => setShowOptionsMenu(!showOptionsMenu)} aria-label="Тағы" aria-expanded={showOptionsMenu} title="Тағы">
+          <MoreVertical size={20} />
+        </button>
+      </div>
+
+      {showOptionsMenu && (
+        <>
+          <button type="button" className="fl-scrim" aria-label="Мәзірді жабу" onClick={() => setShowOptionsMenu(false)} />
+          <div className="fl-menu" role="menu">
+            {recReason && (
+              <p>
+                <strong>Неге көрсетілді:</strong> {recReason}
+              </p>
+            )}
+            <button type="button" role="menuitem" onClick={handleLessOfThisTopic}>
+              <ThumbsDown size={15} />
+              Мұндайды аз көрсету
+            </button>
+            {!isSelf && !official && (
+              <button type="button" role="menuitem" onClick={handleHideCreator}>
+                <EyeOff size={15} />
+                Авторды жасыру
+              </button>
+            )}
+            <button type="button" role="menuitem" onClick={() => squadSounds.toggleMute()}>
+              {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+              {isMuted ? 'Музыканы қосу' : 'Музыканы өшіру'}
+            </button>
             <button
               type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onOpenCreator(post.authorId);
+              role="menuitem"
+              data-danger="true"
+              onClick={() => {
+                setShowOptionsMenu(false);
+                onOpenReport(post);
               }}
-              className="w-11 h-11 rounded-full p-0.5 border-2 border-amber-400/80 hover:border-amber-300 flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer overflow-hidden bg-slate-900 pointer-events-auto ring-2 ring-amber-400/30"
-              title={`@${post.authorName} профилін ашу`}
             >
-              <UserAvatar
-                avatar={post.authorAvatar}
-                name={post.authorName}
-                size="md"
-                className="w-full h-full border-none shadow-none"
-              />
+              <Flag size={15} />
+              Шағымдану
             </button>
-
-            {!isSelf && (
-              <button
-                onClick={handleToggleFollow}
-                disabled={followLoading}
-                className={`absolute -bottom-1 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black shadow-md transition-all cursor-pointer ${
-                  isFollowing
-                    ? 'bg-emerald-500 text-slate-950 border border-emerald-300'
-                    : 'bg-rose-500 hover:bg-rose-400 text-white border border-white'
-                }`}
-                title={isFollowing ? 'Жазылымда' : 'Жазылу'}
-              >
-                {isFollowing ? <UserCheck className="w-3 h-3 stroke-[3]" /> : <UserPlus className="w-3 h-3 stroke-[3]" />}
-              </button>
-            )}
           </div>
-
-          {/* 1. 🧠 Пайдалы (Useful) */}
-          <button
-            onClick={handleToggleLike}
-            className="flex flex-col items-center gap-0.5 group cursor-pointer"
-            title="Пайдалы деп белгілеу"
-          >
-            <div
-              className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
-                isLiked
-                  ? 'bg-amber-500/25 text-amber-300 scale-110 shadow-lg shadow-amber-500/20'
-                  : 'bg-slate-850/80 text-slate-300 hover:text-amber-400 hover:bg-slate-800'
-              }`}
-            >
-              <Brain className={`w-5 h-5 ${isLiked ? 'text-amber-400' : ''}`} />
-            </div>
-            <span className="text-[10px] font-bold font-mono text-slate-300">
-              {likesCount}
-            </span>
-          </button>
-
-          {/* 2. 😈 Қиын (Hard) */}
-          <button
-            onClick={handleToggleHard}
-            className="flex flex-col items-center gap-0.5 group cursor-pointer"
-            title="Қиын сұрақ деп белгілеу"
-          >
-            <div
-              className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
-                isHard
-                  ? 'bg-rose-500/25 text-rose-300 scale-110 shadow-lg shadow-rose-500/20'
-                  : 'bg-slate-850/80 text-slate-300 hover:text-rose-400 hover:bg-slate-800'
-              }`}
-            >
-              <Flame className={`w-5 h-5 ${isHard ? 'text-rose-400 fill-rose-500' : ''}`} />
-            </div>
-            <span className="text-[10px] font-bold font-mono text-slate-300">
-              {hardCount}
-            </span>
-          </button>
-
-          {/* 3. 💬 Пікір (Comments) */}
-          <button
-            onClick={() => onOpenComments(post)}
-            className="flex flex-col items-center gap-0.5 group cursor-pointer"
-            title="Талқылау және пікірлер"
-          >
-            <div className="w-10 h-10 rounded-full bg-slate-850/80 text-slate-300 hover:text-sky-400 hover:bg-slate-800 flex items-center justify-center transition-all">
-              <MessageSquare className="w-5 h-5" />
-            </div>
-            <span className="text-[10px] font-bold font-mono text-slate-300">
-              {post.commentCount || 0}
-            </span>
-          </button>
-
-          {/* 4. 🔖 Қайталау (Save / Repeat) */}
-          <button
-            onClick={handleToggleSave}
-            className="flex flex-col items-center gap-0.5 group cursor-pointer"
-            title="Қайталауға сақтау"
-          >
-            <div
-              className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
-                isSaved
-                  ? 'bg-emerald-500/25 text-emerald-300 scale-110 shadow-lg shadow-emerald-500/20'
-                  : 'bg-slate-850/80 text-slate-300 hover:text-emerald-400 hover:bg-slate-800'
-              }`}
-            >
-              <Bookmark className={`w-5 h-5 ${isSaved ? 'fill-emerald-400 text-emerald-400' : ''}`} />
-            </div>
-            <span className="text-[10px] font-bold font-mono text-slate-300">
-              {savesCount}
-            </span>
-          </button>
-
-          {/* 5. ↗ Бөлісу (Share & Direct Challenge) */}
-          <button
-            onClick={() => onOpenShare(post)}
-            className="flex flex-col items-center gap-0.5 group cursor-pointer"
-            title="Бөлісу"
-          >
-            <div className="w-10 h-10 rounded-full bg-slate-850/80 text-slate-300 hover:text-amber-400 hover:bg-slate-800 flex items-center justify-center transition-all">
-              <Share2 className="w-5 h-5" />
-            </div>
-            <span className="text-[9px] font-bold text-slate-300">Бөлісу</span>
-          </button>
-
-          {/* 6. ⋯ Options Menu */}
-          <div className="relative">
-            <button
-              onClick={() => setShowOptionsMenu(!showOptionsMenu)}
-              className="w-8 h-8 rounded-full bg-slate-850/60 hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition-all cursor-pointer"
-              title="Баптаулар мен шағымдану"
-            >
-              <MoreVertical className="w-4 h-4" />
-            </button>
-
-            {/* Options Popup Menu */}
-            {showOptionsMenu && (
-              <>
-                <div
-                  className="fixed inset-0 z-40"
-                  onClick={() => setShowOptionsMenu(false)}
-                />
-                <div className="absolute right-0 bottom-10 z-50 w-64 p-2 bg-slate-900/95 border border-slate-750 rounded-2xl shadow-2xl backdrop-blur-xl animate-in zoom-in-95 duration-150 space-y-1">
-                  {recReason && (
-                    <div className="p-2 mb-1 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-[10px]">
-                      <div className="flex items-center gap-1 font-bold text-amber-400 mb-0.5">
-                        <Sparkles className="w-3 h-3" />
-                        <span>Ұсынылу себебі:</span>
-                      </div>
-                      <p className="leading-snug text-slate-300">{recReason}</p>
-                    </div>
-                  )}
-
-                  <button
-                    onClick={handleLessOfThisTopic}
-                    className="w-full px-3 py-2 text-left text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/80 rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
-                  >
-                    <ThumbsDown className="w-3.5 h-3.5 text-amber-400" />
-                    <span>Мұндайды аз көрсету</span>
-                  </button>
-
-                  {!isSelf && post.authorId && (
-                    <button
-                      onClick={handleHideCreator}
-                      className="w-full px-3 py-2 text-left text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/80 rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
-                    >
-                      <EyeOff className="w-3.5 h-3.5 text-rose-400" />
-                      <span>Авторды жасыру</span>
-                    </button>
-                  )}
-
-                  <button
-                    onClick={() => {
-                      setShowOptionsMenu(false);
-                      onOpenReport(post);
-                    }}
-                    className="w-full px-3 py-2 text-left text-xs font-semibold text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
-                  >
-                    <Flag className="w-3.5 h-3.5" />
-                    <span>Шағымдану (Қате/Спам)</span>
-                  </button>
-                </div>
-              </>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* BOTTOM-LEFT: Creator Info, Tags & SQUAD Sounds Display */}
-      <div className="relative z-10 pt-2 shrink-0 space-y-1.5">
-        {/* Creator Name & Username */}
-        <div
-          onClick={(e) => {
-            e.stopPropagation();
-            onOpenCreator(post.authorId);
-          }}
-          className="flex items-center gap-2 cursor-pointer group truncate pointer-events-auto hover:opacity-90 transition-opacity"
-          title={`${post.authorName} (@${post.authorUsername?.replace('@', '') || ''}) профилін ашу`}
-        >
-          <span className="font-extrabold text-sm text-white group-hover:text-amber-300 transition-colors truncate">
-            {post.authorName}
-          </span>
-          <span className="text-xs text-amber-400/90 font-mono group-hover:text-amber-300 transition-colors truncate">
-            @{post.authorUsername?.replace('@', '') || (post.authorName || 'user').toLowerCase().replace(/[^a-z0-9_]/g, '')}
-          </span>
-          <SquadVerificationBadge
-            isVerified={post.authorIsVerified}
-            verificationType={post.authorVerificationType}
-            size="sm"
-          />
-          {post.sourceType === 'question_bank' && (
-            <span className="text-[9px] px-1.5 py-0.2 rounded-md bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30 shrink-0">
-              Ресми ҰБТ
-            </span>
-          )}
-        </div>
-
-        {/* Tags */}
-        {post.tags && post.tags.length > 0 && (
-          <div className="flex flex-wrap gap-1.5">
-            {post.tags.slice(0, 4).map((tag, idx) => (
-              <button
-                key={idx}
-                onClick={() => onSelectTag && onSelectTag(tag)}
-                className="text-[11px] font-mono font-semibold text-amber-400/90 hover:text-amber-300 hover:underline cursor-pointer"
-              >
-                {tag}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {/* SQUAD SOUNDS: Track Name & Animated Equalizer Waves */}
-        <div className="flex items-center justify-between pt-0.5">
-          <div className="flex items-center gap-2 text-xs text-slate-300 font-medium">
-            <span className="text-amber-400 font-bold">♫</span>
-            <span className="truncate max-w-[200px] text-slate-200 text-[11px] font-mono">
-              {track?.title || 'Deep Focus'} — SQUAD Sounds
-            </span>
-            {!isMuted && track?.id !== 'squad_no_music' && (
-              <div className="flex items-end gap-0.5 h-3 shrink-0">
-                <span className="w-0.5 bg-amber-400 rounded-full animate-[pulse_0.9s_ease-in-out_infinite] h-2.5" />
-                <span className="w-0.5 bg-amber-400 rounded-full animate-[pulse_0.6s_ease-in-out_infinite] h-3.5" />
-                <span className="w-0.5 bg-amber-400 rounded-full animate-[pulse_1.1s_ease-in-out_infinite] h-1.5" />
-              </div>
-            )}
-          </div>
-
-          {/* Quick Mute/Unmute Toggle on Post */}
-          <button
-            onClick={() => squadSounds.toggleMute()}
-            className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
-            title={isMuted ? 'Дыбысты қосу' : 'Дыбысты өшіру'}
-          >
-            {isMuted ? <VolumeX className="w-3.5 h-3.5 text-rose-400" /> : <Volume2 className="w-3.5 h-3.5 text-amber-400" />}
-          </button>
-        </div>
-      </div>
-    </div>
+        </>
+      )}
+    </article>
   );
 };
