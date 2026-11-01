@@ -12,6 +12,7 @@ import {
   RefreshCw
 } from 'lucide-react';
 import { useApp, normalizeEmail } from '../context/AppContext';
+import { inAppBrowserName } from '../lib/inAppBrowser';
 import { getFriendlyAuthErrorMessage, AuthStage, AuthStageError } from '../lib/firebase';
 import { BrandGlyph } from './shell/BrandMark';
 
@@ -28,6 +29,8 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
   } = useApp();
 
   const [mode, setMode] = useState<'login' | 'register' | 'forgot'>(initialMode);
+  const [inApp] = useState(() => inAppBrowserName());
+  const [linkCopied, setLinkCopied] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
@@ -153,7 +156,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-start sm:items-center justify-center p-4 overflow-y-auto">
       <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden my-8 animate-in zoom-in-95 duration-200">
         {/* Glow accent */}
         <div className="absolute -top-24 -left-24 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -238,6 +241,24 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
         )}
 
         {/* Error / Success alert */}
+        {inApp && (
+          <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl text-sm text-amber-200 space-y-2">
+            <p>
+              {inApp} ішінде Google арқылы кіру жұмыс істемейді. Пошта арқылы кір немесе сілтемені Safari не Chrome-да аш.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                void navigator.clipboard?.writeText(location.href);
+                setLinkCopied(true);
+              }}
+              className="min-h-11 px-3 rounded-lg bg-amber-500 text-slate-950 font-bold"
+            >
+              {linkCopied ? 'Көшірілді' : 'Сілтемені көшіру'}
+            </button>
+          </div>
+        )}
+
         {errorMessage && !hasPendingProfileError && (
           <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl flex items-start gap-2.5 text-sm text-rose-400">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -414,7 +435,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
             {/* Google Sign In */}
             <button
               type="button"
-              disabled={loading}
+              disabled={loading || !!inApp}
               onClick={handleGoogleSignIn}
               className="w-full py-2.5 bg-slate-800 hover:bg-slate-750 border border-slate-700 hover:border-slate-600 text-white rounded-xl text-sm font-semibold flex items-center justify-center gap-3 transition-colors active:scale-95 disabled:opacity-50"
             >

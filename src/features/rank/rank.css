@@ -1,0 +1,118 @@
+/* Hero card. Colours come from the subject class via --rk-from and --rk-to. */
+.rk {
+  position: relative;
+  overflow: hidden;
+  padding: 16px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--rk-from), var(--rk-to));
+  color: #fff;
+  box-shadow: 0 16px 32px -18px var(--rk-from);
+}
+
+/* Manga speed lines radiating from the rank letter. */
+.rk-lines {
+  position: absolute;
+  inset: -60%;
+  background: repeating-conic-gradient(from 0deg at 78% 34%, rgb(255 255 255 / 0.13) 0deg 3deg, transparent 3deg 11deg);
+  animation: rk-spin 40s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rk-spin {
+  to { transform: rotate(360deg); }
+}
+
+.rk-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rk-avatar {
+  flex: none;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+.rk-who {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rk-who strong {
+  overflow: hidden;
+  font: 800 18px/1.2 var(--b-font-display);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rk-class {
+  font: 800 12px/1.3 var(--b-font-text);
+  letter-spacing: 0.02em;
+}
+
+.rk-title {
+  font: 600 13px/1.3 var(--b-font-text);
+  opacity: 0.92;
+}
+
+.rk-letter {
+  flex: none;
+  font: 900 58px/1 var(--b-font-display);
+  text-shadow: 3px 4px 0 rgb(0 0 0 / 0.35);
+}
+
+.rk-letter[data-rank="S"] {
+  color: #ffd400;
+}
+
+.rk-bar {
+  position: relative;
+  height: 12px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.32);
+}
+
+.rk-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+  transition: width 0.5s ease;
+}
+
+.rk-next {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 8px 0 0;
+  font: 700 12.5px/1.3 var(--b-font-text);
+}
+
+.rk-classes {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rk-classes li {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.28);
+  font: 700 12px/1.2 var(--b-font-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rk-lines { animation: none; }
+  .rk-bar i { transition: none; }
+}
