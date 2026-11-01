@@ -26,6 +26,7 @@ import {
 } from '../../services/flowService';
 import { SquadVerificationBadge } from '../common/SquadVerificationBadge';
 import { UserAvatar } from '../common/UserAvatar';
+import { RankCard } from '../../features/rank/RankCard';
 import { CreatorProfileData } from '../../types/flow';
 
 interface UserProfileModalProps {
@@ -252,6 +253,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
         {/* Scrollable Body */}
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto space-y-4 custom-scrollbar pr-1">
+          <RankCard name={displayName || currentUser.name} avatar={avatar} xp={currentUser.xp} streak={currentUser.streak} subjects={selectedSubjects} />
+
           {/* Creator Live Statistics Bar */}
           <div className="grid grid-cols-4 gap-2 p-3 bg-slate-850/80 rounded-2xl border border-slate-800">
             <button

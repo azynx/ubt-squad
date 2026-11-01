@@ -13,6 +13,7 @@ import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   sendPasswordResetEmail
 } from 'firebase/auth';
@@ -942,6 +943,12 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       cred = await signInWithPopup(auth, googleProvider);
     } catch (firebaseErr: any) {
       const code = firebaseErr?.code || 'auth/unknown';
+      // Phones often block popups; the same sign-in then runs through a full-page
+      // redirect, and onAuthStateChanged picks the user up on return.
+      if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+        await signInWithRedirect(auth, googleProvider);
+        return;
+      }
       console.error('[auth:firebase] Google login failed:', code, firebaseErr);
       throw new AuthStageError('firebase', firebaseErr.message || 'Google login failed', {
         code,
