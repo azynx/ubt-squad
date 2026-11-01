@@ -27,6 +27,7 @@ import {
 import { SquadVerificationBadge } from '../common/SquadVerificationBadge';
 import { UserAvatar } from '../common/UserAvatar';
 import { RankCard } from '../../features/rank/RankCard';
+import { ANIME_AVATARS } from '../../features/avatars/animeAvatars';
 import { CreatorProfileData } from '../../types/flow';
 
 interface UserProfileModalProps {
@@ -36,7 +37,7 @@ interface UserProfileModalProps {
   isOnboarding?: boolean;
 }
 
-const POPULAR_MASCOTS = ['🐺', '🦁', '🦅', '⚡', '👑', '🧠', '🎯', '🚀', '🦉', '🦊', '🔥', '🦾'];
+const POPULAR_MASCOTS = ANIME_AVATARS.map((hero) => hero.src);
 
 const AVAILABLE_SUBJECTS = SUBJECT_CATALOG.map(subject => subject.name.kk);
 
@@ -354,13 +355,13 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                     key={emoji}
                     type="button"
                     onClick={() => setAvatar(emoji)}
-                    className={`w-8 h-8 rounded-xl flex items-center justify-center text-base transition-all cursor-pointer ${
+                    className={`w-12 h-12 p-0.5 rounded-xl flex items-center justify-center text-base transition-all cursor-pointer ${
                       avatar === emoji
                         ? 'bg-amber-500/25 border-2 border-amber-400 scale-110 shadow-md'
                         : 'bg-slate-800 border border-slate-700 hover:bg-slate-750'
                     }`}
                   >
-                    {emoji}
+                    <img src={emoji} alt="" className="w-full h-full rounded-xl object-cover" />
                   </button>
                 ))}
               </div>

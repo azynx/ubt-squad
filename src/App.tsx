@@ -1,4 +1,5 @@
 import {StudyOnboardingGate} from './components/study/StudyOnboarding';
+import { HeroSetup } from './features/auth/HeroSetup';
 import React from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { Navbar } from './components/Navbar';
@@ -292,6 +293,7 @@ export default function App() {
     <AppProvider>
       <AppContent />
       <StudyOnboardingGate />
+      <HeroSetup />
     </AppProvider>
   );
 }

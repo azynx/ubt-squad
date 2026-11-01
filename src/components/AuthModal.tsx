@@ -3,7 +3,6 @@ import {
   Lock,
   ArrowRight,
   Mail,
-  User,
   KeyRound,
   AlertCircle,
   CheckCircle2,
@@ -14,7 +13,10 @@ import {
 import { useApp, normalizeEmail } from '../context/AppContext';
 import { inAppBrowserName } from '../lib/inAppBrowser';
 import { getFriendlyAuthErrorMessage, AuthStage, AuthStageError } from '../lib/firebase';
-import { BrandGlyph } from './shell/BrandMark';
+import { AuthArt } from '../features/auth/AuthArt';
+import { HERO_SETUP_PENDING } from '../features/auth/HeroSetup';
+import { DEFAULT_ANIME_AVATAR } from '../features/avatars/animeAvatars';
+import '../features/auth/auth.css';
 
 export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialMode='login'}) => {
   const {
@@ -34,7 +36,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
-  const [selectedAvatar, setSelectedAvatar] = useState('🐺');
+  const [selectedAvatar, setSelectedAvatar] = useState(DEFAULT_ANIME_AVATAR);
   const [inviteCode, setInviteCode] = useState(currentGroup?.inviteCode || 'KOKTUMA-26');
   const [invitedFromCode, setInvitedFromCode] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -88,9 +90,6 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
         }
         await loginWithEmail(cleanEmail, password);
       } else if (mode === 'register') {
-        if (!displayName.trim()) {
-          throw new Error('Есіміңізді жазыңыз');
-        }
         // Never trim or mutate password
         if (!cleanEmail || !password) {
           throw new AuthStageError('firebase', 'Email мен құпиясөзді толық енгізіңіз', {
@@ -104,7 +103,9 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
             isAuthAccountCreated: false
           });
         }
-        await registerWithEmail(cleanEmail, password, displayName.trim(), selectedAvatar, inviteCode.trim());
+        // The hero name and avatar are chosen right after this, in HeroSetup.
+        sessionStorage.setItem(HERO_SETUP_PENDING, '1');
+        await registerWithEmail(cleanEmail, password, displayName.trim() || cleanEmail.split('@')[0], selectedAvatar, inviteCode.trim());
       } else if (mode === 'forgot') {
         if (!cleanEmail) {
           throw new AuthStageError('firebase', 'Email поштаңызды жазыңыз', {
@@ -116,6 +117,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
         setSuccessMessage('Құпиясөзді қалпына келтіру сілтемесі email-ге жіберілді!');
       }
     } catch (err: unknown) {
+      sessionStorage.removeItem(HERO_SETUP_PENDING);
       const friendly = getFriendlyAuthErrorMessage(err);
       setStageError(friendly);
       setErrorMessage(friendly.message);
@@ -156,18 +158,13 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-start sm:items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden my-8 animate-in zoom-in-95 duration-200">
-        {/* Glow accent */}
-        <div className="absolute -top-24 -left-24 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="text-center space-y-2 relative">
-          <BrandGlyph size={48} className="mx-auto text-slate-100" />
-          <h2 className="b-display text-2xl text-white">ҰБТ SQUAD</h2>
-          <p className="text-sm text-slate-400 max-w-xs mx-auto">
-            Достардың жеке ҰБТ дайындық штабы. Әр оқушының өз қауіпсіз аккаунты мен прогресі сақталады.
-          </p>
+    <div className="ax">
+      <AuthArt registering={mode === 'register'} />
+      <div className="ax-panel">
+      <div className="ax-card space-y-4">
+        <div className="relative">
+          <h2 className="ax-title">{mode === 'register' ? 'Жаңа батыр, қош келдің!' : mode === 'forgot' ? 'Құпиясөзді қалпына келтір' : 'Қайта оралдың, батыр!'}</h2>
+          <p className="ax-sub">{mode === 'register' ? 'Аккаунт аш, сосын кейіпкеріңді таңдайсың.' : 'Сквадың сені күтіп тұр. Жолыңды жалғастыр.'}</p>
 
           {invitedFromCode && (
             <div className="mt-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-sm font-bold flex items-center justify-center gap-2">
@@ -275,46 +272,8 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
         <form onSubmit={handleAuthSubmit} className="space-y-4">
           {mode === 'register' && (
             <>
-              <div>
-                <label className="block text-sm font-semibold text-slate-300 mb-1">
-                  Сіздің есіміңіз (Лақап атыңыз)
-                </label>
-                <div className="relative">
-                  <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    required
-                    value={displayName}
-                    onChange={(e) => setDisplayName(e.target.value)}
-                    placeholder="Мысалы: Батырхан, Айсұлу"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    autoComplete="name"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold text-slate-300 mb-1.5">
-                  Аватар таңдаңыз
-                </label>
-                <div className="grid grid-cols-5 gap-2 p-2 bg-slate-800/50 rounded-xl border border-slate-700/60">
-                  {avatars.map((av) => (
-                    <button
-                      key={av}
-                      type="button"
-                      onClick={() => setSelectedAvatar(av)}
-                      className={`text-xl p-2 rounded-lg transition-transform hover:scale-110 flex items-center justify-center ${
-                        selectedAvatar === av ? 'bg-amber-500/20 border-2 border-amber-500' : 'bg-slate-800/80'
-                      }`}
-                    >
-                      {av}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
+              <details className="ax-invite">
+                <summary>Шақыру коды бар ма?</summary>
               <div>
                 <label className="block text-sm font-semibold text-slate-300 mb-1">
                   Сквад шақыру коды (Қосылу үшін)
@@ -337,6 +296,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
                   Достарыңыздың тобына автоматты қосыласыз (мысалы: {currentGroup?.inviteCode || 'KOKTUMA-26'})
                 </p>
               </div>
+              </details>
             </>
           )}
 
@@ -483,6 +443,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
           <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>Firebase Authentication арқылы әрбір оқушының мәліметтері шифрланып, қауіпсіз сақталады.</span>
         </div>
+      </div>
       </div>
     </div>
   );

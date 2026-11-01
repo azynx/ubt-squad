@@ -1,4 +1,5 @@
 import React from 'react';
+import { animeFallback, isImageAvatar } from '../../features/avatars/animeAvatars';
 
 interface UserAvatarProps {
   avatar?: string;
@@ -22,23 +23,17 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
     '2xl': 'w-20 h-20 text-3xl'
   };
 
-  const isImage =
-    typeof avatar === 'string' &&
-    (avatar.startsWith('data:image') ||
-      avatar.startsWith('http://') ||
-      avatar.startsWith('https://') ||
-      avatar.startsWith('/assets') ||
-      avatar.startsWith('/curator_ali'));
+  // Old emoji avatars stay stored but show as a drawn hero.
+  const src = isImageAvatar(avatar) ? avatar : animeFallback(name || avatar);
 
   const baseSize = sizeClasses[size] || sizeClasses.md;
 
-  if (isImage) {
-    return (
-      <div
-        className={`relative rounded-full overflow-hidden shrink-0 bg-slate-800 border border-slate-700/80 shadow-sm flex items-center justify-center ${baseSize} ${className}`}
+  return (
+    <div
+      className={`relative rounded-full overflow-hidden shrink-0 bg-slate-800 border border-slate-700/80 shadow-sm flex items-center justify-center ${baseSize} ${className}`}
       >
         <img
-          src={avatar}
+          src={src}
           alt={name || 'Avatar'}
           className="w-full h-full object-cover"
           loading="lazy"
@@ -48,14 +43,5 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
           }}
         />
       </div>
-    );
-  }
-
-  return (
-    <div
-      className={`rounded-full shrink-0 bg-slate-800 border border-slate-700/80 flex items-center justify-center select-none shadow-sm ${baseSize} ${className}`}
-    >
-      <span>{avatar || '🐺'}</span>
-    </div>
   );
 };

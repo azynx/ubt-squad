@@ -105,7 +105,19 @@ export function validateUsername(name: string): { valid: boolean; error?: string
   return { valid: true };
 }
 export async function checkUsernameAvailableInDb(_name: string, _userId?: string): Promise<boolean> { return true; }
-export async function validateAndCompressAvatar(file: File): Promise<string> {
-  return URL.createObjectURL(file);
+/** Crops a photo to a 256 px square so it fits on the profile as a data URL. */
+export async function validateAndCompressAvatar(file: File): Promise<{ valid: boolean; dataUrl?: string; error?: string }> {
+  if (!file.type.startsWith('image/')) return { valid: false, error: 'Тек сурет файлын таңда.' };
+  try {
+    const image = await createImageBitmap(file);
+    const side = Math.min(image.width, image.height);
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 256;
+    canvas.getContext('2d')!.drawImage(image, (image.width - side) / 2, (image.height - side) / 2, side, side, 0, 0, 256, 256);
+    image.close();
+    return { valid: true, dataUrl: canvas.toDataURL('image/jpeg', 0.82) };
+  } catch {
+    return { valid: false, error: 'Суретті өңдеу мүмкін болмады.' };
+  }
 }
 // Source of truth: GitHub azynx/ubt-squad main. If this file is missing or differs in another workspace, restore it from GitHub instead of recreating it.
