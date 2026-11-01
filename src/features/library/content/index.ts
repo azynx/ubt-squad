@@ -9,6 +9,12 @@ import { HISTORY_PART_7 } from './historyPart7';
 import { HISTORY_PART_8 } from './historyPart8';
 import { COMIC_PART_1 } from './comicPart1';
 import { COMIC_PART_2 } from './comicPart2';
+import { COMIC_PART_3 } from './comicPart3';
+import { COMIC_PART_4 } from './comicPart4';
+import { COMIC_PART_5 } from './comicPart5';
+import { COMIC_PART_6 } from './comicPart6';
+import { COMIC_PART_7 } from './comicPart7';
+import { COMIC_PART_8 } from './comicPart8';
 import type { Comic, TopicContent } from './types';
 import { ALASH_CHRONICLE, ANCIENT_CHRONICLE, COLONIAL_CHRONICLE, INDEPENDENT_CHRONICLE, KHANATE_CHRONICLE, MEDIEVAL_CHRONICLE, MONGOL_CHRONICLE, SOVIET_CHRONICLE, type PartChronicle } from './eras';
 
@@ -23,7 +29,7 @@ const CHRONICLES: Partial<Record<BookId, PartChronicle[]>> = {
 
 /** Recap comics, by book and the part they close. */
 const COMICS: Partial<Record<BookId, Record<number, Comic>>> = {
-  history: { 1: COMIC_PART_1, 2: COMIC_PART_2 },
+  history: { 1: COMIC_PART_1, 2: COMIC_PART_2, 3: COMIC_PART_3, 4: COMIC_PART_4, 5: COMIC_PART_5, 6: COMIC_PART_6, 7: COMIC_PART_7, 8: COMIC_PART_8 },
 };
 
 export function comicFor(book: BookId, part?: number): Comic | undefined {
