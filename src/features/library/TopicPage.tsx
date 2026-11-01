@@ -1,5 +1,5 @@
 import React, { useId, useState } from 'react';
-import { ArrowLeft, Check, Lightbulb, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Lightbulb, X } from 'lucide-react';
 import base from '../historySources/batchBCMapBase.json';
 import { AnimatePresence, Burst, m, useReducedMotion } from '../../design/motion/Motion';
 import { BrandGlyph } from '../../components/shell/BrandMark';
@@ -194,7 +194,10 @@ function TaskDeck({ tasks }: { tasks: TopicContent['tasks'] }) {
 }
 
 /** A written topic page: plain words, book words, timeline, map, photos, a fun fact and A/B/C tasks. */
-export function TopicPage({ bookId, entry, content, onBack }: { bookId: BookId; entry: BookEntry; content: TopicContent; onBack: () => void }) {
+/** Short label for the entry a page turn leads to. */
+const entryLabel = (entry: BookEntry) => (entry.kind === 'comic' ? `Комикс: ${entry.title}` : `§${entry.number} ${entry.title}`);
+
+export function TopicPage({ bookId, entry, content, prev, next, onOpen, onBack }: { bookId: BookId; entry: BookEntry; content: TopicContent; prev?: BookEntry; next?: BookEntry; onOpen: (entry: BookEntry) => void; onBack: () => void }) {
   const chronicle = chronicleFor(bookId, entry.number);
   return (
     <article className="lb-page lb-topic" aria-label={entry.title}>
@@ -244,6 +247,21 @@ export function TopicPage({ bookId, entry, content, onBack }: { bookId: BookId; 
       </aside>
 
       <TaskDeck tasks={content.tasks} />
+
+      <nav className="lb-turn" aria-label="Беттер">
+        {prev && (
+          <button type="button" onClick={() => onOpen(prev)}>
+            <ArrowLeft size={16} />
+            <span>{entryLabel(prev)}</span>
+          </button>
+        )}
+        {next && (
+          <button type="button" data-next="true" onClick={() => onOpen(next)}>
+            <span>{entryLabel(next)}</span>
+            <ArrowRight size={16} />
+          </button>
+        )}
+      </nav>
 
       <PageFoot page={entry.page} />
     </article>

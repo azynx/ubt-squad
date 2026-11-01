@@ -30,6 +30,8 @@ export interface EraEvent {
 }
 
 export interface PartChronicle {
+  /** Modern parts span few years, so the moving year is shown exactly. */
+  yearly?: boolean;
   /** Slider knots: position 0..1 → year, so short eras still get room. */
   knots: [number, number][];
   eras: Era[];
@@ -182,6 +184,171 @@ export const MONGOL_CHRONICLE: PartChronicle = {
   focus: { 14: ['mongols'], 15: ['golden_horde'], 16: ['ak_orda'], 17: ['mogholstan'], 18: ['abulkhair'], 19: ['nogai'] },
 };
 
+export const KHANATE_CHRONICLE: PartChronicle = {
+  knots: [
+    [0, 1457],
+    [0.2, 1538],
+    [0.45, 1652],
+    [0.75, 1730],
+    [1, 1781],
+  ],
+  eras: [
+    { id: 'kerey', name: 'Керей мен Жәнібек', from: 1457, to: 1511, color: '#ff7ac6', areas: [{ lon: 74, lat: 43.8, r: 3, to: 1480 }, { lon: 70, lat: 44.5, r: 5, from: 1480 }] },
+    { id: 'kasym', name: 'Қасым хан', from: 1511, to: 1523, color: '#ff5c6c', areas: [{ lon: 66, lat: 46, r: 9 }] },
+    { id: 'haqnazar', name: 'Хақназар хан', from: 1538, to: 1580, color: '#ff8a3d', areas: [{ lon: 66, lat: 46, r: 8 }] },
+    { id: 'esim', name: 'Тәуекел, Есім, Жәңгір', from: 1582, to: 1652, color: '#e0b800', areas: [{ lon: 67, lat: 45.5, r: 8 }, { lon: 69.2, lat: 41.3, r: 1.8, from: 1598 }] },
+    { id: 'tauke', name: 'Тәуке хан', from: 1680, to: 1715, color: '#5ee38f', areas: [{ lon: 67, lat: 46, r: 8.5 }] },
+    {
+      id: 'dzungar',
+      name: 'Жоңғар хандығы',
+      from: 1635,
+      to: 1758,
+      color: '#b89cff',
+      areas: [{ lon: 86, lat: 46, r: 6 }],
+      route: { from: 1723, to: 1727, points: [[85, 45.5], [78, 44], [72, 43], [69.2, 41.3], [68.3, 43.3]] },
+    },
+    { id: 'anyrakay', name: 'Азаттық соғысы', from: 1726, to: 1730, color: '#7cb7ff', areas: [{ lon: 69.4, lat: 42.7, r: 1.8 }, { lon: 66.9, lat: 48.5, r: 2 }, { lon: 73.5, lat: 44.9, r: 2.2 }] },
+    { id: 'abylai', name: 'Абылай хан', from: 1740, to: 1781, color: '#8fd3ff', areas: [{ lon: 69, lat: 49, r: 7 }] },
+    { id: 'russia', name: 'Ресей бекіністері', from: 1716, to: 1781, color: '#8a552e', areas: [{ lon: 73.4, lat: 55, r: 2.2 }, { lon: 55.1, lat: 51.8, r: 2.2, from: 1735 }] },
+  ],
+  events: [
+    { year: 1465, label: 'Қазақ хандығы құрылды' },
+    { year: 1511, label: 'Билік Қасымның қолына көшті' },
+    { year: 1538, label: 'Хақназар хан болды' },
+    { year: 1598, label: 'Ташкент қаратылды, Есім хан болды' },
+    { year: 1643, label: 'Орбұлақ шайқасы' },
+    { year: 1680, label: 'Тәуке хан болды' },
+    { year: 1723, label: 'Ақтабан шұбырынды басталды' },
+    { year: 1726, label: 'Ордабасы басқосуы' },
+    { year: 1728, label: 'Бұланты шайқасы' },
+    { year: 1729, label: 'Аңырақай шайқасы' },
+    { year: 1758, label: 'Цин империясы Жоңғарияны жойды' },
+    { year: 1771, label: 'Абылай үш жүздің ханы болды' },
+  ],
+  focus: { 20: ['kerey'], 21: ['kasym'], 22: ['haqnazar'], 23: ['esim'], 24: ['tauke'], 25: ['dzungar'], 26: ['anyrakay'], 27: ['abylai'] },
+};
+
+export const COLONIAL_CHRONICLE: PartChronicle = {
+  knots: [
+    [0, 1731],
+    [0.3, 1800],
+    [0.6, 1847],
+    [0.82, 1868],
+    [1, 1904],
+  ],
+  eras: [
+    { id: 'junior', name: 'Кіші жүз бен Ресей', from: 1731, to: 1824, color: '#7cb7ff', areas: [{ lon: 57, lat: 47.5, r: 5 }] },
+    { id: 'srym', name: 'Сырым қозғалысы', from: 1783, to: 1797, color: '#ff8a3d', areas: [{ lon: 53, lat: 49, r: 4 }] },
+    { id: 'bokey', name: 'Исатай мен Махамбет', from: 1836, to: 1838, color: '#ff5c6c', areas: [{ lon: 49, lat: 48.5, r: 3.2 }, { lon: 56, lat: 47.5, r: 2.6 }] },
+    { id: 'kenesary', name: 'Кенесары', from: 1837, to: 1847, color: '#e0b800', areas: [{ lon: 69, lat: 50, r: 4.5, to: 1842 }, { lon: 66.5, lat: 45, r: 4, from: 1842, to: 1845 }, { lon: 76, lat: 43.5, r: 3, from: 1845 }] },
+    { id: 'reform', name: 'Империя облыстары', from: 1867, to: 1904, color: '#b89cff', areas: [{ lon: 77.5, lat: 44.5, r: 3 }, { lon: 66.5, lat: 43, r: 3 }, { lon: 63.5, lat: 49.5, r: 3 }, { lon: 53, lat: 49.5, r: 2.6 }, { lon: 71.4, lat: 52, r: 2.8 }, { lon: 79.5, lat: 49.5, r: 3 }] },
+    { id: 'shokan', name: 'Шоқан', from: 1835, to: 1865, color: '#5ee38f', areas: [{ lon: 73.4, lat: 55, r: 1.8, to: 1855 }, { lon: 76, lat: 39.8, r: 2.2, from: 1856 }] },
+    { id: 'ybyrai', name: 'Ыбырай', from: 1841, to: 1889, color: '#ff7ac6', areas: [{ lon: 63.5, lat: 49.6, r: 2.2 }] },
+    { id: 'abai', name: 'Абай', from: 1845, to: 1904, color: '#8fd3ff', areas: [{ lon: 79.3, lat: 49.3, r: 2.2 }] },
+  ],
+  events: [
+    { year: 1731, label: 'Әбілқайыр ант берді' },
+    { year: 1783, label: 'Сырым қозғалысы кеңейді' },
+    { year: 1801, label: 'Бөкей Ордасы құрылды' },
+    { year: 1822, label: 'Орта жүзде хандық жойылды' },
+    { year: 1824, label: 'Кіші жүзде хандық жойылды' },
+    { year: 1838, label: 'Ақбұлақ шайқасы' },
+    { year: 1841, label: 'Кенесары хан сайланды' },
+    { year: 1847, label: 'Кенесары қаза тапты' },
+    { year: 1864, label: 'Торғай мектебі ашылды' },
+    { year: 1867, label: 'Түркістан генерал-губернаторлығы' },
+    { year: 1886, label: 'Абайдың ақындық жолы' },
+    { year: 1891, label: '«Дала ережесі»' },
+  ],
+  focus: { 28: ['junior'], 29: ['srym'], 30: ['bokey'], 31: ['kenesary'], 32: ['reform'], 33: ['shokan'], 34: ['ybyrai'], 35: ['abai'] },
+};
+
+export const ALASH_CHRONICLE: PartChronicle = {
+  yearly: true,
+  knots: [
+    [0, 1905],
+    [0.35, 1916],
+    [0.7, 1918],
+    [1, 1920],
+  ],
+  eras: [
+    { id: 'zhadid', name: 'Газет пен петиция', from: 1905, to: 1917, color: '#7cb7ff', areas: [{ lon: 75.5, lat: 49.4, r: 2 }, { lon: 61.6, lat: 54.1, r: 1.8 }, { lon: 55.1, lat: 51.8, r: 2 }] },
+    { id: 'uprising', name: '1916 жылғы көтеріліс', from: 1916, to: 1917, color: '#ff5c6c', areas: [{ lon: 63.5, lat: 49.6, r: 3 }, { lon: 79, lat: 43, r: 2.8 }] },
+    { id: 'alash', name: 'Алаш партиясы', from: 1917, to: 1918, color: '#5ee38f', areas: [{ lon: 55.1, lat: 51.8, r: 2.4 }] },
+    { id: 'alashorda', name: 'Алашорда', from: 1917.9, to: 1920, color: '#e0b800', areas: [{ lon: 80.25, lat: 50.4, r: 2.8 }, { lon: 49.8, lat: 50.3, r: 2.4 }] },
+  ],
+  events: [
+    { year: 1905, label: 'Қарқаралы петициясы' },
+    { year: 1909, label: '«Оян, қазақ!» кітабы' },
+    { year: 1913, label: '«Қазақ» газеті шықты' },
+    { year: 1916, label: 'Николай II жарлығы' },
+    { year: 1917, label: 'I және II жалпықазақ съездері' },
+    { year: 1920, label: 'Алашорда таратылды, Қазақ АКСР құрылды' },
+  ],
+  focus: { 36: ['uprising'], 37: ['zhadid'], 38: ['alashorda'] },
+};
+
+export const SOVIET_CHRONICLE: PartChronicle = {
+  yearly: true,
+  knots: [
+    [0, 1925],
+    [0.3, 1938],
+    [0.5, 1945],
+    [0.75, 1961],
+    [1, 1991],
+  ],
+  eras: [
+    { id: 'famine', name: 'Ұжымдастыру, ашаршылық', from: 1928, to: 1933, color: '#ff5c6c', areas: [{ lon: 67, lat: 47.5, r: 9 }] },
+    { id: 'repression', name: 'Қуғын-сүргін, лагерьлер', from: 1931, to: 1956, color: '#b89cff', areas: [{ lon: 72.7, lat: 49.7, r: 2.8 }, { lon: 71.1, lat: 51.2, r: 1.8, from: 1938 }] },
+    { id: 'war', name: 'Соғыс және тыл', from: 1941, to: 1945, color: '#e0b800', areas: [{ lon: 76.95, lat: 43.2, r: 2 }, { lon: 73.1, lat: 49.8, r: 2 }, { lon: 69.6, lat: 42.3, r: 1.8 }, { lon: 75, lat: 46.8, r: 1.8 }] },
+    { id: 'polygon', name: 'Семей полигоны', from: 1949, to: 1989, color: '#ff8a3d', areas: [{ lon: 78.5, lat: 50.4, r: 2.4 }] },
+    { id: 'virgin', name: 'Тың игеру', from: 1954, to: 1965, color: '#5ee38f', areas: [{ lon: 68.5, lat: 52.5, r: 5 }] },
+    { id: 'baikonur', name: 'Байқоңыр', from: 1955, to: 1991, color: '#7cb7ff', areas: [{ lon: 63.3, lat: 46, r: 1.8 }] },
+    { id: 'december', name: 'Желтоқсан', from: 1985, to: 1990, color: '#ff7ac6', areas: [{ lon: 76.95, lat: 43.2, r: 2.4 }] },
+  ],
+  events: [
+    { year: 1928, label: 'Тәркілеу туралы декрет' },
+    { year: 1931, label: 'Жаппай ашаршылық басталды' },
+    { year: 1937, label: 'Жаппай қуғын-сүргін' },
+    { year: 1941, label: 'Соғыс басталды' },
+    { year: 1945, label: 'Жеңіс' },
+    { year: 1949, label: 'Семейдегі алғашқы сынақ' },
+    { year: 1954, label: 'Тың игеру басталды' },
+    { year: 1961, label: 'Гагарин Байқоңырдан ұшты' },
+    { year: 1986, label: 'Желтоқсан оқиғасы' },
+    { year: 1989, label: '«Невада–Семей» қозғалысы' },
+  ],
+  focus: { 39: ['famine'], 40: ['repression'], 41: ['war'], 42: ['virgin', 'polygon'], 43: ['december'] },
+};
+
+export const INDEPENDENT_CHRONICLE: PartChronicle = {
+  yearly: true,
+  knots: [
+    [0, 1990],
+    [0.45, 1998],
+    [0.75, 2019],
+    [1, 2026],
+  ],
+  eras: [
+    { id: 'independence', name: 'Тәуелсіздік алу', from: 1990, to: 1993, color: '#e0b800', areas: [{ lon: 76.95, lat: 43.2, r: 2.8 }] },
+    { id: 'constitution', name: 'Конституциялар', from: 1993, to: 2026, color: '#7cb7ff', areas: [{ lon: 76.95, lat: 43.2, r: 1.8, to: 1997 }, { lon: 71.43, lat: 51.13, r: 2.2, from: 1997 }] },
+    { id: 'capital', name: 'Астананың көшуі', from: 1994, to: 2026, color: '#5ee38f', areas: [{ lon: 71.43, lat: 51.13, r: 3 }], route: { from: 1994, to: 1997, points: [[76.95, 43.24], [74, 47], [71.43, 51.13]] } },
+  ],
+  events: [
+    { year: 1990, label: 'Егемендік декларациясы' },
+    { year: 1991, label: 'Тәуелсіздік туралы заң' },
+    { year: 1992, label: 'БҰҰ мүшесі болды' },
+    { year: 1993, label: 'Теңге енгізілді' },
+    { year: 1995, label: 'Екінші Конституция' },
+    { year: 1997, label: 'Астана Ақмолаға көшірілді' },
+    { year: 1998, label: 'Қала Астана деп аталды' },
+    { year: 2017, label: 'EXPO-2017' },
+    { year: 2022, label: 'Астана атауы қайтарылды' },
+    { year: 2026, label: 'Жаңа Конституция, Құрылтай' },
+  ],
+  focus: { 44: ['independence'], 45: ['constitution'], 46: ['capital'] },
+};
+
 export function yearAt(knots: [number, number][], p: number) {
   for (let i = 1; i < knots.length; i++) {
     const [p0, y0] = knots[i - 1];
@@ -202,6 +369,7 @@ export function positionOf(knots: [number, number][], year: number) {
 
 /** The moving year is rounded to tens so it does not flicker; event dates stay exact. */
 export function formatYear(year: number, exact = false) {
-  const y = (exact ? Math.abs(year) : Math.abs(Math.round(year / 10) * 10)) || 1;
-  return year < 0 ? `б.з.б. ${y} ж.` : `б.з. ${y} ж.`;
+  const y = (exact ? Math.abs(Math.round(year)) : Math.abs(Math.round(year / 10) * 10)) || 1;
+  if (year < 0) return `б.з.б. ${y} ж.`;
+  return year < 1000 ? `б.з. ${y} ж.` : `${y} ж.`;
 }

@@ -108,12 +108,12 @@ export function EraMap({ chronicle, topic, points }: { chronicle: PartChronicle;
       <figcaption>
         <span>Дәуірлер картасы</span>
         <strong className="lb-era-year" aria-live="off">
-          {formatYear(year)}
+          {formatYear(year, chronicle.yearly)}
         </strong>
       </figcaption>
 
       <div className="lb-era-stage">
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${formatYear(year)}: ${live.map(l => l.era.name).join(', ') || 'белгілі мәдениет жоқ'}`}>
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${formatYear(year, chronicle.yearly)}: ${live.map(l => l.era.name).join(', ') || 'белгілі мәдениет жоқ'}`}>
           <rect width={W} height={H} className="lb-map-water" />
           {LAND.map((d, i) => (
             <path key={`l${i}`} d={d} className="lb-map-land" fillRule="evenodd" />
@@ -217,7 +217,7 @@ export function EraMap({ chronicle, topic, points }: { chronicle: PartChronicle;
             step={0.001}
             value={pos}
             aria-label="Жыл"
-            aria-valuetext={formatYear(year)}
+            aria-valuetext={formatYear(year, chronicle.yearly)}
             onChange={e => seek(e.target.valueAsNumber)}
             onKeyDown={e => {
               const dir = ({ ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 } as Record<string, number>)[e.key];

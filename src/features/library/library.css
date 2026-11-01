@@ -2038,3 +2038,33 @@
     transform: none;
   }
 }
+
+/* Turning to the previous or next topic at the foot of a page. */
+.lb-turn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.lb-turn button {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lb-turn button[data-next] {
+  justify-content: flex-end;
+  text-align: right;
+}

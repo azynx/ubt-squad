@@ -421,7 +421,7 @@ export const SECTION_4_MODERN_QUESTIONS: QuestionBankItem[] = [
     sectionId: 'hist_modern',
     topicId: 'zheltoksan_independence',
     topicName: '1986 жылғы Желтоқсан көтерілісі және Тәуелсіз Қазақстан',
-    questionText: 'Қазіргі қолданыстағы Қазақстан Республикасының Конституциясы республикалық референдумда қай жылы қабылданды?',
+    questionText: 'Тәуелсіз Қазақстанның екінші Конституциясы республикалық референдумда қашан қабылданды?',
     options: [
       { id: 'A', text: '1993 жыл 28 қаңтар' },
       { id: 'B', text: '1995 жыл 30 тамыз' },
@@ -429,7 +429,7 @@ export const SECTION_4_MODERN_QUESTIONS: QuestionBankItem[] = [
       { id: 'D', text: '1998 жыл 10 маусым' }
     ],
     correctAnswer: 'B',
-    explanation: '1995 жылғы 30 тамызда бүкілхалықтық референдумда Қазақстанның қолданыстағы Ата Заңы қабылданды.',
+    explanation: '1995 жылғы 30 тамызда бүкілхалықтық референдумда екінші Конституция қабылданды. Ол 2026 жылғы 1 шілдеге дейін күшінде болды.',
     difficulty: 'easy',
     sourceType: 'official_sample',
     status: 'published',

@@ -159,6 +159,10 @@ export function OpenBook({ book, from, level, access, onClose }: { book: Library
     if (phase === 'read') closeRef.current?.focus();
   }, [phase]);
 
+  // Turning pages walks the written entries in book order.
+  const readable = book.parts.flatMap(part => part.entries).filter(e => isReady(book, e));
+  const at = entry ? readable.indexOf(entry) : -1;
+
   // On phones the pages are stacked, so bring the right-hand page into view.
   const showRight = (next: BookEntry | null) => {
     setEntry(next);
@@ -221,7 +225,7 @@ export function OpenBook({ book, from, level, access, onClose }: { book: Library
                 {entry && paywalled ? (
                   <LibraryCheckout access={access} onBack={() => showRight(null)} />
                 ) : entry && written ? (
-                  <TopicPage bookId={book.id} entry={entry} content={written} onBack={() => showRight(null)} />
+                  <TopicPage key={entry.page} bookId={book.id} entry={entry} content={written} prev={readable[at - 1]} next={readable[at + 1]} onOpen={showRight} onBack={() => showRight(null)} />
                 ) : entry && comic ? (
                   <ComicReader
                     comic={comic}
