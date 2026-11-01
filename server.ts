@@ -1,5 +1,7 @@
 import express from 'express';
 import crypto from 'crypto';
+import { askAliTutor, parseTutorRequest, takeTutorRequest } from './server/aliTutor';
+import type { AuthenticatedRequest } from './server/apiAuth';
 import { requireFirebaseAuth, requireFounder, requireTelegramWebhookSecret, createUserRateLimit } from './server/apiAuth';
 import { registerTrustedMutations } from './server/trustedMutations';
 import { registerContentFactory } from './server/contentFactory/routes';
@@ -620,6 +622,24 @@ JSON форматында қайтарыңыз:
 });
 
 // 13. Interactive Live AI Curator: "Куратор Али"
+// Али AI: explains one quiz question, for signed-in students only.
+app.post('/api/ai/tutor', async (req: AuthenticatedRequest, res) => {
+  const request = parseTutorRequest(req.body);
+  if (!request) return res.status(400).json({ error: 'Сұрақ толық жіберілмеді.' });
+  if (!hasApiKey()) return res.status(503).json({ error: 'Али AI уақытша қолжетімсіз.' });
+  if (!takeTutorRequest(req.firebaseUser?.uid ?? '')) {
+    return res.status(429).json({ error: 'Бүгінгі лимит бітті. Ертең қайта кел!' });
+  }
+  try {
+    const message = await askAliTutor(request);
+    if (!message) return res.status(502).json({ error: 'Али AI жауап бере алмады. Қайта көр.' });
+    res.json({ message });
+  } catch (error) {
+    console.error('tutor error:', error);
+    res.status(502).json({ error: 'Али AI жауап бере алмады. Қайта көр.' });
+  }
+});
+
 app.post('/api/ai/curator-chat', async (req, res) => {
   try {
     const { userMessage, userContext, chatHistory } = req.body;
