@@ -1,5 +1,5 @@
 import { LevelPicker } from './LevelPicker';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   Play,
   CheckCircle,
@@ -29,11 +29,14 @@ import {
   getQuestionsBySubject
 } from '../services/questionRepository';
 import { canonicalToQuizQuestion } from '../types/canonicalQuestion';
+import { AncestorsIntro, ancestorsIntroDue } from '../features/ancestors/AncestorsIntro';
 
 export const HistorySection: React.FC = () => {
   const { mistakes, currentUser } = useApp();
   const isAdmin = currentUser?.email === 'dalelhanali517@gmail.com';
 
+  const [introOpen, setIntroOpen] = useState(ancestorsIntroDue);
+  const closeIntro = useCallback(() => setIntroOpen(false), []);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSectionId, setSelectedSectionId] = useState<string>('all');
   const [activeQuiz, setActiveQuiz] = useState<Question[] | null>(null);
@@ -141,6 +144,8 @@ export const HistorySection: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-12 animate-in fade-in duration-300">
+      {introOpen && <AncestorsIntro onClose={closeIntro} />}
+
       {/* Subject Header */}
       <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-900 border border-amber-500/20 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
@@ -157,6 +162,13 @@ export const HistorySection: React.FC = () => {
           <p className="text-sm text-slate-300 mt-1 max-w-xl">
             Ежелгі дәуірден бастап бүгінгі Тәуелсіз Қазақстанға дейінгі негізгі тарихи даталар, тұлғалар мен шайқастар.
           </p>
+          <button
+            onClick={() => setIntroOpen(true)}
+            className="mt-1 min-h-[44px] text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1.5 cursor-pointer"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Ата-баба аманаты</span>
+          </button>
         </div>
 
         {/* Quick Launch Buttons */}
