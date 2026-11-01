@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Send, Sparkles } from 'lucide-react';
+import { Palette, Send, Sparkles } from 'lucide-react';
 import { apiFetch } from '../../lib/apiFetch';
+import { VisualBoard, type VisualAnswer } from './VisualBoard';
 import './aliAi.css';
 
 interface AliTutorProps {
@@ -11,7 +12,7 @@ interface AliTutorProps {
   explanation?: string;
 }
 
-type Mode = 'explain' | 'simple' | 'remember' | 'ask';
+type Mode = 'visual' | 'explain' | 'simple' | 'remember' | 'ask';
 
 const ACTIONS: { mode: Mode; label: string }[] = [
   { mode: 'explain', label: 'Неге қате?' },
@@ -23,6 +24,7 @@ const ACTIONS: { mode: Mode; label: string }[] = [
 export function AliTutor({ question, options, correct, chosen, explanation }: AliTutorProps) {
   const [busy, setBusy] = useState(false);
   const [answer, setAnswer] = useState('');
+  const [visual, setVisual] = useState<VisualAnswer | null>(null);
   const [message, setMessage] = useState('');
   const [failed, setFailed] = useState('');
 
@@ -36,8 +38,9 @@ export function AliTutor({ question, options, correct, chosen, explanation }: Al
         body: JSON.stringify({ mode, question, options, correct, chosen, explanation, message }),
       });
       const data = await res.json().catch(() => null);
-      if (!res.ok || !data?.message) throw new Error(data?.error);
-      setAnswer(data.message);
+      if (!res.ok || !(data?.message || data?.visual)) throw new Error(data?.error);
+      setVisual(data.visual ?? null);
+      setAnswer(data.message ?? '');
       if (mode === 'ask') setMessage('');
     } catch (err) {
       setFailed(err instanceof Error && err.message ? err.message : 'Али AI қазір жауап бере алмады. Қайта көр.');
@@ -54,6 +57,11 @@ export function AliTutor({ question, options, correct, chosen, explanation }: Al
         <Sparkles size={15} aria-hidden="true" />
       </header>
 
+      <button type="button" className="ai-main" disabled={busy} onClick={() => ask('visual')}>
+        <Palette size={18} aria-hidden="true" />
+        Көрнекі түсіндір
+      </button>
+
       <div className="ai-actions">
         {ACTIONS.map((a) => (
           <button key={a.mode} type="button" disabled={busy} onClick={() => ask(a.mode)}>
@@ -63,6 +71,7 @@ export function AliTutor({ question, options, correct, chosen, explanation }: Al
       </div>
 
       {busy && <p className="ai-wait">Али ойланып жатыр…</p>}
+      {!busy && visual && <VisualBoard answer={visual} />}
       {!busy && answer && <p className="ai-answer">{answer}</p>}
       {failed && <p className="ai-failed">{failed}</p>}
 
