@@ -9,7 +9,6 @@ import { blockPrivateArtifacts } from './server/privateArtifacts';
 import path from 'path';
 import dotenv from 'dotenv';
 import { apiNotFound } from './server/apiNotFound';
-import { createServer as createViteServer } from 'vite';
 import {
   hasApiKey,
   extractTextFromFile,
@@ -795,6 +794,8 @@ async function start() {
   app.use('/api', apiNotFound);
   app.use(blockPrivateArtifacts);
   if (process.env.NODE_ENV !== 'production') {
+    // Loaded only in development, so production does not need vite installed.
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa'
