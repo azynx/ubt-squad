@@ -804,6 +804,9 @@ async function start() {
     const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));
     app.get('*', (req, res) => {
+      // Only "/" (served by express.static above) is a public page; app deep links
+      // need sign-in or show personal data, so search engines must not index them.
+      res.setHeader('X-Robots-Tag', 'noindex');
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }

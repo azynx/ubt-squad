@@ -1,0 +1,10 @@
+# UBT SQUAD: only the public landing page is meant for search engines.
+# Everything else needs sign-in or holds personal data.
+User-agent: *
+Allow: /$
+Disallow: /api/
+Disallow: /u/
+Disallow: /learn/
+Disallow: /*?
+
+Sitemap: https://squad-225532553967.asia-southeast1.run.app/sitemap.xml
