@@ -27,5 +27,11 @@ function nonBlockingEntryCss(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), nonBlockingEntryCss()],
+  build: {
+    // public/ (story audio, images, video, course content, SEO files) is served by
+    // server.ts straight from public/ in production. Not copying it into dist keeps
+    // the published artifact under AI Studio's 250 MB upload limit (it was counted twice).
+    copyPublicDir: false,
+  },
 });
 // Source of truth: GitHub azynx/ubt-squad main. If this file is missing or differs in another workspace, restore it from GitHub instead of recreating it.

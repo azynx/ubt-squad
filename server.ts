@@ -804,6 +804,8 @@ async function start() {
   } else {
     const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));
+    // Files from public/ are not copied into dist (see vite.config.ts), so serve them from public/.
+    app.use(express.static(path.join(process.cwd(), 'public')));
     app.get('*', (req, res) => {
       // Only "/" (served by express.static above) is a public page; app deep links
       // need sign-in or show personal data, so search engines must not index them.

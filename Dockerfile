@@ -11,7 +11,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 COPY --from=build /app/dist ./dist
-# Static release API uses the same built artifact as the client.
-COPY --from=build /app/dist/course-content ./public/course-content
+# public/ is served at runtime (it is not copied into dist) and holds the static course release.
+COPY --from=build /app/public ./public
 EXPOSE 8080
 CMD ["node", "dist/server.cjs"]
