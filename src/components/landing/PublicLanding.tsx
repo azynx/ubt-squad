@@ -83,11 +83,15 @@ export function PublicLanding() {
 
   useEffect(() => {
     const previous = document.title;
-    document.title = `ҰБТ SQUAD — ${t.headline.join(" ")}`;
+    // Kazakh title matches the static SEO title in index.html.
+    document.title =
+      language === "kk"
+        ? "UBT SQUAD — ҰБТ-ға дайындық платформасы"
+        : `ҰБТ SQUAD — ${t.headline.join(" ")}`;
     return () => {
       document.title = previous;
     };
-  }, [t.headline]);
+  }, [language, t.headline]);
 
   const go = (id: string) => {
     setMenu(false);
