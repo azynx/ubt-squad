@@ -14,6 +14,7 @@ import { FieldValue } from 'firebase-admin/firestore';
 import { serverDb } from './firebaseServer';
 import { AuthenticatedRequest } from './apiAuth';
 import { ALL_COMBINED_STARTER_QUESTIONS } from '../src/data/questionBank';
+import { HISTORY_DRILL_QUESTIONS } from '../src/data/questionBank/historyDrill/all';
 import { historyQuestions } from '../src/data/historyQuestions';
 import { mathQuestions } from '../src/data/mathQuestions';
 import { getCourseQuestions } from '../src/utils/courseQuestionExtractor';
@@ -38,7 +39,7 @@ async function getQuestion(questionId: string, flow = false): Promise<any> {
     if (q.status !== 'published' || (flow && !isPublicPublishedQuestion(q))) throw new Error('Question is not published for this audience');
     return { ...q, correctAnswerId: q.correctAnswer, xpReward: Math.min(30, Math.max(0, number(q.xpReward) || (q.difficulty === 'hard' ? 20 : 15))) };
   }
-  const starter = ALL_COMBINED_STARTER_QUESTIONS.find(q => q.id === questionId);
+  const starter = ALL_COMBINED_STARTER_QUESTIONS.find(q => q.id === questionId) ?? HISTORY_DRILL_QUESTIONS.find(q => q.id === questionId);
   if (starter?.status === 'published') return { ...starter, correctAnswerId: starter.correctAnswer, xpReward: starter.difficulty === 'hard' ? 20 : starter.difficulty === 'medium' ? 15 : 10 };
   const legacy = await serverDb.doc(`questions/${questionId}`).get();
   if (legacy.exists) {

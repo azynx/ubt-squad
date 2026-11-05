@@ -25,6 +25,7 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsx scripts/build-history-bc-resource-pin.ts && tsx scripts/build-batch-catalog.ts && tsc --noEmit",
     "test:question-bank": "tsx --test tests/question-bank.test.ts",
+    "check:history-bank": "tsx scripts/check-history-bank.ts",
     "validate:question-bank": "tsx scripts/validate-question-bank.ts --complete",
     "report:question-bank": "tsx scripts/report-question-bank.ts",
     "test:personal-study": "tsx --test tests/personal-study.test.ts tests/personal-study-persistence.test.ts",
