@@ -1,0 +1,33 @@
+import type { QuestionModule, SubjectContent, SubjectQuestion } from './types';
+
+export { SUBJECTS, subjectMeta, type SubjectMeta } from './meta';
+
+
+// Vite splits every subject and every question file into its own lazily loaded chunk.
+const contentLoaders = import.meta.glob<{ content: SubjectContent }>('./*/index.ts');
+const questionLoaders = import.meta.glob<QuestionModule>('./*/questions/*.ts');
+
+const contentCache = new Map<string, Promise<SubjectContent>>();
+export function loadSubjectContent(subjectId: string): Promise<SubjectContent> {
+  let p = contentCache.get(subjectId);
+  if (!p) {
+    const loader = contentLoaders[`./${subjectId}/index.ts`];
+    p = loader ? loader().then((m) => m.content) : Promise.resolve({ subjectId, textbooks: [], topics: {} });
+    p.catch(() => contentCache.delete(subjectId));
+    contentCache.set(subjectId, p);
+  }
+  return p;
+}
+
+const questionCache = new Map<string, Promise<SubjectQuestion[]>>();
+/** All test questions of a subject (every file in <subject>/questions). */
+export function loadSubjectQuestions(subjectId: string): Promise<SubjectQuestion[]> {
+  let p = questionCache.get(subjectId);
+  if (!p) {
+    const files = Object.entries(questionLoaders).filter(([path]) => path.startsWith(`./${subjectId}/questions/`));
+    p = Promise.all(files.map(([, load]) => load())).then((mods) => mods.flatMap((m) => m.questions));
+    p.catch(() => questionCache.delete(subjectId));
+    questionCache.set(subjectId, p);
+  }
+  return p;
+}

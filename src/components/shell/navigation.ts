@@ -14,6 +14,7 @@ import {
   School,
   Layers,
   Library,
+  LayoutGrid,
   MessageSquare,
   NotebookPen,
   Send,
@@ -61,6 +62,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { id: 'library', kk: 'Кітапхана', ru: 'Библиотека', icon: Library },
       { id: 'courses', kk: 'Курстар', ru: 'Курсы', icon: GraduationCap, aliases: ['squad_story', 'story', 'history_chronicle', 'squad_english'] },
+      { id: 'subjects', kk: 'Пәндер', ru: 'Предметы', icon: LayoutGrid },
       { id: 'trainer', kk: 'Тренажер', ru: 'Тренажёр', icon: Dumbbell },
       { id: 'history', kk: 'Қазақстан тарихы', ru: 'История Казахстана', icon: BookOpen },
       { id: 'math', kk: 'Матсауаттылық', ru: 'Матграмотность', icon: Calculator },
