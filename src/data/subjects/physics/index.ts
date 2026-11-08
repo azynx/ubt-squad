@@ -1,12 +1,33 @@
-import type { SubjectContent } from '../types';
+import type { SubjectContent, TopicContent } from '../types';
+import { videos } from './lessons/videos';
+import { electricity } from './lessons/electricity';
+import { mechanicsMolecular } from './lessons/mechanics-molecular';
+import { wavesModern } from './lessons/waves-modern';
 
 // Reference subject for the content format. Topics are keyed by the official topic id
 // from src/curriculum/specifications/2026/physics.json.
+const withVideos = (topics: Record<string, TopicContent>) =>
+  Object.fromEntries(Object.entries(topics).map(([id, t]) => [id, videos[id] ? { ...t, videos: videos[id] } : t]));
+
 export const content: SubjectContent = {
   subjectId: 'physics',
-  textbooks: [],
+  textbooks: [
+    { title: 'Физика. Оқулық', grade: '7', authors: 'У. Тоқбергенова, Б. Кронгарт', publisher: 'Мектеп', year: '2017' },
+    { title: 'Физика. Оқулық', grade: '7', authors: 'Р. Башарұлы', publisher: 'Атамұра', year: '2017' },
+    { title: 'Физика. Оқулық', grade: '8', authors: 'Р. Башарұлы, Ш. Шүйіншина, К. Сейфоллина', publisher: 'Атамұра', year: '2018' },
+    { title: 'Физика. Оқулық', grade: '8', authors: 'Б. Кронгарт, Ш. Насохова', publisher: 'Мектеп', year: '2018' },
+    { title: 'Физика. Оқулық + CD', grade: '8', authors: 'Н. Закирова, Р. Аширов', publisher: 'Арман-ПВ', year: '2018' },
+    { title: 'Физика. Оқулық', grade: '9', authors: 'Р. Башарұлы, Ш. Шүйіншина, К. Сейфоллина', publisher: 'Атамұра', year: '2019' },
+    { title: 'Физика. Оқулық', grade: '9', authors: 'Д. Қазақбаева, Ш. Насохова, Н. Бекбасар', publisher: 'Мектеп', year: '2019' },
+    { title: 'Физика. Оқулық + CD', grade: '9', authors: 'Н. Закирова, Р. Аширов', publisher: 'Арман-ПВ', year: '2019' },
+    { title: 'Физика. Оқулық. 1, 2-бөлім (ЖМБ)', grade: '10', authors: 'Б. Кронгарт, Д. Қазақбаева, О. Иманбеков, Т. Қыстаубаев', publisher: 'Мектеп', year: '2019' },
+    { title: 'Физика. Оқулық + CD (ЖМБ)', grade: '10', authors: 'Н. Закирова, Р. Аширов', publisher: 'Арман-ПВ', year: '2019' },
+    { title: 'Физика. Оқулық. 1, 2-бөлім (ЖМБ)', grade: '11', authors: 'С. Тұяқбаев, Ш. Насохова, Б. Кронгарт, М. Абишев', publisher: 'Мектеп', year: '2020' },
+    { title: 'Физика. Оқулық. 1, 2-бөлім (ЖМБ)', grade: '11', authors: 'Р. Башарұлы, Қ. Шүнкеев, Л. Мясникова, Н. Жантурина, А. Бармина, З. Аймағанбетова', publisher: 'Атамұра', year: '2020' },
+    { title: 'Физика. Оқулық + CD (ЖМБ)', grade: '11', authors: 'Н. Закирова, Р. Аширов', publisher: 'Арман-ПВ', year: '2020' },
+  ],
   textbookListUrl: 'https://testcenter.kz/wp-content/uploads/2025/06/Физика-1.pdf',
-  topics: {
+  topics: withVideos({
     'physics@2026/topic/01': {
       sources: ['ҰБТ спецификациясы 2026, Физика: 01 Механика → Кинематика'],
       blocks: [
@@ -64,5 +85,8 @@ export const content: SubjectContent = {
         },
       ],
     },
-  },
+    ...mechanicsMolecular,
+    ...electricity,
+    ...wavesModern,
+  }),
 };
