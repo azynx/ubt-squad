@@ -245,7 +245,7 @@ export function makeKit(subject: string, short: string, chunk: FactChunk, topicI
       if (wrong) steps.push(choice(`${cap(fact)}. ${g.ask}`, name, wrong, prefix + 'g' + gi, `${name} — ${fact}.`));
       const [tn, tf] = items[1];
       const other = pick(`${prefix}T${gi}`, code, pool, (v) => norm(v[0]) !== norm(tn) && norm(v[1]) !== norm(tf), (v) => v[1], tf, 1);
-      const truth = hash(prefix + gi) % 2 === 1 || !other || g.oneWay;
+      const truth = hash(prefix + gi) % 2 === 1 || !other || !!g.oneWay;
       steps.push({ kind: 'truefalse', statement: `${tn} — ${truth ? tf : other![0]}.`, answer: truth, explain: `${tn} — ${tf}.` });
       out.push({ id: `${prefix}-g${gi + 1}`, title: `${f.title}: ${g.title.toLocaleLowerCase('kk')}`, goal: items.slice(0, 3).map((p) => p[0]).join(', '), steps });
     });
