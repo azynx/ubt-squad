@@ -1,4 +1,4 @@
-import { createBank, factPairs, sample } from '../lib/bank';
+import { createBank, factPairs } from '../lib/bank';
 
 // Topic 09: cell cycle and cell biology — organelles, mitosis, meiosis, gametogenesis
 // (Биология 8, 9, 10). Chromosome (n) and DNA (c) numbers are computed from 2n.
@@ -7,7 +7,7 @@ const b = createBank('biology_t09');
 
 // [organism, 2n] — well-known karyotypes used in the textbooks; plus abstract 2n values
 const ORGS: [string, number][] = [['адам', 46], ['бұршақ', 14], ['дрозофила', 8], ['жүгері', 20], ['ит', 78], ['мысық', 38], ['пияз', 16], ['қара бидай', 14]];
-const ABSTRACT = [6, 10, 12, 18, 22, 24, 26, 28, 30, 32, 36, 40, 44, 48];
+const ABSTRACT = [4, 6, 10, 12, 18, 22, 24, 26, 28, 30, 32, 34, 36, 40, 42, 44, 48, 50, 52, 54, 56, 60];
 // [stage, chromosomes as multiple of n, DNA as multiple of c]
 const STAGES: [string, number, number][] = [
   ['митоздың интерфазасының G₁ кезеңінде', 2, 2], ['интерфазаның S кезеңінен кейін (G₂)', 2, 4], ['митоз профазасында', 2, 4], ['митоз метафазасында', 2, 4],
@@ -21,7 +21,7 @@ for (const [stage, k, m] of STAGES) {
 for (const [org, d] of [...ORGS, ...ABSTRACT.map((x) => [`2n = ${x} ағза`, x] as [string, number])]) {
   const n = d / 2;
   const name = org.startsWith('2n') ? org : `${org} (2n = ${d})`;
-  for (const [stage, k, m] of sample(STAGES, 6, org)) {
+  for (const [stage, k, m] of STAGES) {
     const chr = (k * n), dna = m * n;
     b.add(T, `${name} жасушасындағы хромосомалар саны ${stage}:`, String(chr), [d, n, 2 * d, 4 * n, 3 * n, chr + 2].filter((x) => x !== chr).map(String), `${stage} жиынтық ${formulaOf(k, m)}; n = ${n} → ${chr} хромосома.`, 'hard');
     b.add(T, `${name} жасушасындағы ДНҚ молекулаларының (хроматидтердің) саны ${stage}:`, String(dna), [d, n, 2 * d, 4 * n, 3 * n, dna + 2].filter((x) => x !== dna).map(String), `${stage} жиынтық ${formulaOf(k, m)}; c = ${n} → ${dna}.`, 'hard');

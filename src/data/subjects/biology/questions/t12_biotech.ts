@@ -5,7 +5,7 @@ import { createBank, factPairs, fmt, sample } from '../lib/bank';
 const T = 'biology@2026/topic/12';
 const b = createBank('biology_t12');
 
-for (const n0 of [1, 2, 5, 10, 100, 1000]) for (const g of [20, 30]) for (const hours of [1, 2, 3, 4]) {
+for (const n0 of [1, 2, 5, 10, 100, 1000]) for (const g of [15, 20, 30, 60]) for (const hours of [1, 2, 3, 4]) {
   const k = (hours * 60) / g;
   const N = n0 * 2 ** k;
   b.add(T, `Бактерия әр ${g} минут сайын бөлінеді. ${n0} бактериядан ${hours} сағаттан кейін қанша бактерия болады (қолайлы жағдайда)?`, String(N), [n0 * 2 * k, n0 * 2 ** (k - 1), n0 * 2 ** (k + 1), n0 + 2 ** k].filter((x) => x !== N).map(String), `Бөліну саны ${hours}·60 / ${g} = ${k}; N = ${n0}·2^${k} = ${N}.`, 'medium');

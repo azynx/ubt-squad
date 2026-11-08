@@ -11,7 +11,7 @@ const CHAINS: string[][] = [
   ['өсімдіктер', 'тышқан', 'түлкі'], ['балдыр', 'шаян тәрізділер', 'балық', 'итбалық'], ['жапырақ', 'құрт', 'торғай', 'қаршыға'], ['шөп', 'сиыр', 'адам'],
 ];
 for (const chain of CHAINS) {
-  for (let k = 1; k < chain.length; k++) for (const mass of [1, 2, 3, 5, 8, 10, 12, 20, 50]) {
+  for (let k = 1; k < chain.length; k++) for (const mass of [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 50]) {
     const need = mass * 10 ** k;
     b.add(T, `Қоректік тізбек: ${chain.join(' → ')}. ${chain[k]} массасы ${mass} кг-ға артуы үшін қажет ${chain[0]} массасы (10% ережесі бойынша):`, `${fmt(need)} кг`,
       [mass * 10 ** (k - 1), mass * 10 ** (k + 1), mass * 10 * k, need / 2].filter((x) => x !== need).map((x) => `${fmt(x)} кг`), `Әр деңгейге 10% өтеді: ${mass}·10^${k} = ${fmt(need)} кг.`, k > 2 ? 'hard' : 'medium');

@@ -6,7 +6,7 @@ const T = 'biology@2026/topic/06';
 const b = createBank('biology_t06');
 
 // lever: F1·l1 = F2·l2 (forearm: biceps force × its arm = load × load arm)
-for (const load of [10, 20, 30, 50, 60, 100]) for (const l2 of [25, 30, 35, 40]) for (const l1 of [4, 5]) {
+for (const load of [10, 20, 30, 40, 50, 60, 80, 100]) for (const l2 of [25, 30, 35, 40]) for (const l1 of [3, 4, 5]) {
   const F = (load * l2) / l1;
   b.add(T, `Білекті рычаг ретінде қарастырайық: жүк ${load} Н, жүктің иіні ${l2} см, бицепс иіні ${l1} см. Бицепстің күші:`, `${fmt(F)} Н`, [load, (load * l1) / l2, load * l2, F / 2].map((x) => `${fmt(x)} Н`), `F₁·l₁ = F₂·l₂ → F = ${load}·${l2} / ${l1} = ${fmt(F)} Н.`, 'hard');
 }

@@ -26,7 +26,7 @@ const r = rng('biology-dna');
 const rand = (len: number, alphabet = 'ATGC') => Array.from({ length: len }, () => alphabet[Math.floor(r() * 4)]).join('');
 const swap = (s: string, i: number, j: number) => { const a = [...s]; [a[i], a[j]] = [a[j], a[i]]; return a.join(''); };
 
-for (let i = 0; i < 90; i++) {
+for (let i = 0; i < 200; i++) {
   const s = rand(9 + 3 * (i % 2));
   const comp = [...s].map((c) => DNA_PAIR[c]).join('');
   const mrna = [...s].map((c) => RNA_FROM_DNA[c]).join('');
@@ -36,7 +36,7 @@ for (let i = 0; i < 90; i++) {
     'Транскрипцияда РНҚ-да Т орнына У: А→У, Т→А, Г→Ц, Ц→Г.', 'medium');
 }
 // translation of 3–4 sense codons
-for (let i = 0; i < 90; i++) {
+for (let i = 0; i < 220; i++) {
   const codons = sample(SENSE, 3 + (i % 2), 'tr' + i);
   const m = codons.join('');
   const right = translate(m);

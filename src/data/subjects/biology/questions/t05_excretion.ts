@@ -6,7 +6,7 @@ const T = 'biology@2026/topic/05';
 const b = createBank('biology_t05');
 
 // filtration and reabsorption arithmetic (rates are given in each item)
-for (const gfr of [100, 110, 120, 125, 130]) for (const urine of [1, 1.2, 1.5, 2]) {
+for (const gfr of [90, 100, 105, 110, 115, 120, 125, 130]) for (const urine of [1, 1.2, 1.4, 1.5, 1.8, 2]) {
   const primary = (gfr * 60 * 24) / 1000;
   const back = primary - urine;
   b.add(T, `Шумақтық сүзілу жылдамдығы ${gfr} мл/мин. Тәулігіне түзілетін алғашқы несеп (л):`, fmt(primary, 1), [gfr * 24 / 1000, gfr * 60 / 1000, primary / 2, primary + 20].map((x) => fmt(x, 1)), `${gfr}·60·24 = ${gfr * 1440} мл ≈ ${fmt(primary, 1)} л.`, 'medium');

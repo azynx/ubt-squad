@@ -14,6 +14,15 @@ for (const hr of [60, 70, 75, 80, 90, 100, 120]) {
   const t = 60 / hr;
   b.add(T, `Жүрек минутына ${hr} рет соқса, бір жүрек циклінің ұзақтығы:`, `${fmt(t, 2)} с`, [hr / 60, 1, t * 2, t / 2].filter((x) => fmt(x, 2) !== fmt(t, 2)).map((x) => `${fmt(x, 2)} с`), `T = 60 / ${hr} = ${fmt(t, 2)} с.`, 'medium');
 }
+// heart cycle 0,8 s: atria systole 0,1 s, ventricles systole 0,3 s, general diastole 0,4 s (given in the text)
+const CYC = 'Жүрек циклі 0,8 с: жүрекшелер систоласы 0,1 с, қарыншалар систоласы 0,3 с, жалпы диастола 0,4 с.';
+for (const min of [1, 2, 5, 10, 30, 60]) {
+  const cycles = (min * 60) / 0.8;
+  for (const [what, per] of [['қарыншалар жұмыс істейтін (систола)', 0.3], ['қарыншалар демалатын', 0.5], ['жүрекшелер жұмыс істейтін (систола)', 0.1], ['жүрекшелер демалатын', 0.7]] as const) {
+    const t = cycles * per;
+    b.add(T, `${CYC} ${min} минутта ${what} уақыт (с):`, fmt(t, 1), [cycles * 0.4, cycles * (0.8 - per), min * 60 * 0.5, t / 2].filter((x) => fmt(x, 1) !== fmt(t, 1)).map((x) => fmt(x, 1)), `Цикл саны ${fmt(cycles, 1)}; ${fmt(cycles, 1)}·${fmt(per, 1)} = ${fmt(t, 1)} с.`, 'hard');
+  }
+}
 for (const days of [1, 7, 30, 365]) {
   const beats = 70 * 60 * 24 * days;
   b.add(T, `Жүрек минутына 70 рет соқса, ${days} тәулікте неше рет соғады?`, String(beats), [beats / 60, beats * 2, 70 * 24 * days, beats / 10].map((x) => String(Math.round(x))), `70·60·24·${days} = ${beats}.`, 'medium');

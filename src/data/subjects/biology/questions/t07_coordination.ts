@@ -6,7 +6,7 @@ const T = 'biology@2026/topic/07';
 const b = createBank('biology_t07');
 
 // nerve impulse speed v = s / t
-for (const s of [0.5, 0.8, 1, 1.2, 1.5, 2]) for (const v of [2, 10, 50, 60, 100, 120]) {
+for (const s of [0.3, 0.5, 0.6, 0.8, 1, 1.2, 1.5, 1.8, 2]) for (const v of [2, 10, 20, 50, 60, 100, 120]) {
   const t = (s / v) * 1000;
   b.add(T, `Жүйке импульсі ${v} м/с жылдамдықпен ${fmt(s)} м жол жүрді. Уақыты:`, `${fmt(t, 1)} мс`, [s * v, t * 10, t / 10, (v / s) * 1000].map((x) => `${fmt(x, 1)} мс`), `t = s / v = ${fmt(s)} / ${v} = ${fmt(t / 1000, 4)} с = ${fmt(t, 1)} мс.`, 'medium');
 }

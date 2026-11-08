@@ -50,6 +50,7 @@ for (const [trait, d, r] of TRAITS) {
     const phOpts = [`барлығы ${d}`, `барлығы ${r}`, `3 : 1 (${d} : ${r})`, `1 : 1 (${d} : ${r})`, `1 : 3 (${d} : ${r})`, `1 : 2 : 1`];
     b.add(T, `${intro} ${desc(p1)} × ${desc(p2)} будандастырғанда ұрпақтағы фенотип бойынша ажырау:`, ph, phOpts.filter((x) => x !== ph), `Гаметалар: ${p1} → ${[...new Set(p1)].join(', ')}; ${p2} → ${[...new Set(p2)].join(', ')}. Ұрпақ: ${gr}.`, 'medium');
     b.add(T, `${intro} ${desc(p1)} × ${desc(p2)} будандастырғанда ұрпақтағы генотип бойынша ажырау:`, gr, [`1 (${GW[0]})`, `1 (${GW[1]})`, `1 (${GW[2]})`, `1 : 1 (${GW[0]} : ${GW[1]})`, `1 : 1 (${GW[1]} : ${GW[2]})`, `1 : 2 : 1 (${GW.join(' : ')})`, `3 : 1 (${GW[0]} : ${GW[2]})`].filter((x) => x !== gr), `Пеннет торы: ${gr}.`, 'medium');
+    b.add(T, `${intro} ${desc(p1)} × ${desc(p2)} будандастырғанда ${d} белгілі ұрпақтың үлесі:`, pct(dom / n), ['0%', '25%', '50%', '75%', '100%'].filter((x) => x !== pct(dom / n)), `${d} белгі AA және Aa генотипінде: ${dom}/${n}.`, 'easy');
     b.add(T, `${intro} ${desc(p1)} × ${desc(p2)} будандастырғанда ${r} белгілі ұрпақтың пайда болу ықтималдығы:`, pct((n - dom) / n), ['0%', '25%', '50%', '75%', '100%'].filter((x) => x !== pct((n - dom) / n)), `${r} белгі тек aa генотипінде: ${n - dom}/${n}.`, 'easy');
     if (p1 !== p2 || p1 === 'Aa') b.add(T, `${intro} ${desc(p1)} × ${desc(p2)} будандастырғанда гетерозиготалы ұрпақтың үлесі:`, pct((m.get('Aa') ?? 0) / n), ['0%', '25%', '50%', '75%', '100%'].filter((x) => x !== pct((m.get('Aa') ?? 0) / n)), `Aa: ${m.get('Aa') ?? 0}/${n}.`, 'medium');
   }
@@ -75,13 +76,15 @@ for (const [org, A, a, B, bb] of DTR) {
   const intro = `${org}: A — ${A}, a — ${a}; B — ${B}, b — ${bb} (A мен B басым, гендер әртүрлі хромосомада).`;
   for (let i = 0; i < DI.length; i++) for (let j = i; j < DI.length; j++) {
     const p1 = DI[i], p2 = DI[j];
-    if (org !== 'Бұршақта' && (i + j) % 2) continue;
     const m = cross(p1, p2), n = total(m);
     const cls = [[true, true], [true, false], [false, true], [false, false]].map(([x, y]) => [...m].filter(([g]) => domAt(g, 0) === x && domAt(g, 1) === y).reduce((s, [, c]) => s + c, 0));
     const names = [`${A}, ${B}`, `${A}, ${bb}`, `${a}, ${B}`, `${a}, ${bb}`];
     const ph = ratio(cls);
     const phOpts = ['9 : 3 : 3 : 1', '1 : 1 : 1 : 1', '3 : 1', '1 : 1', '3 : 3 : 1 : 1', '1', '1 : 2 : 1'];
     b.add(T, `${intro} ${desc(p1)} × ${desc(p2)} ұрпағындағы фенотиптік кластардың қатынасы:`, ph, phOpts.filter((x) => x !== ph), `Кластар: ${names.map((x, k) => `${x} — ${cls[k]}/${n}`).filter((_, k) => cls[k]).join('; ')}.`, 'hard');
+    const want = DI[(i * 5 + j * 3) % DI.length];
+    const pg = (m.get(want) ?? 0) / n;
+    b.add(T, `${intro} ${desc(p1)} × ${desc(p2)} ұрпағында ${desc(want)} генотипті дарақтардың үлесі:`, pct(pg), ['0%', '6,25%', '12,5%', '25%', '50%', '18,75%', '100%'].filter((x) => x !== pct(pg)), `Пеннет торы: ${m.get(want) ?? 0}/${n}.`, 'hard');
     const k = (i * 7 + j) % 4;
     b.add(T, `${intro} ${desc(p1)} × ${desc(p2)} ұрпағында «${names[k]}» фенотипті дарақтардың ықтималдығы:`, pct(cls[k] / n), ['0%', '6,25%', '12,5%', '18,75%', '25%', '37,5%', '50%', '56,25%', '75%', '100%'].filter((x) => x !== pct(cls[k] / n)), `${cls[k]}/${n} = ${pct(cls[k] / n)}.`, 'hard');
   }
