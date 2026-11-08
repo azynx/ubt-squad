@@ -73,7 +73,7 @@ for (const n of [7, 10, 15, 16, 31, 32, 50, 64, 100, 127, 128, 200, 500, 1000, 1
 
 // Graphs: shortest path (Dijkstra) on random roads
 const NODES = ['A', 'B', 'C', 'D', 'E', 'F'];
-for (let i = 0; i < 70; i++) {
+for (let i = 0; i < 110; i++) {
   const edges: [number, number, number][] = [];
   for (let x = 0; x < 6; x++) for (let y = x + 1; y < 6; y++) if (r.next() < 0.5 && !(x === 0 && y === 5)) edges.push([x, y, r.int(1, 9)]);
   const dist = Array(6).fill(Infinity); dist[0] = 0;
@@ -94,7 +94,7 @@ for (let i = 0; i < 70; i++) {
 
 // Graphs: number of paths in a directed acyclic graph
 const CITIES = ['А', 'Б', 'В', 'Г', 'Д', 'Е', 'Ж', 'З'];
-for (let i = 0; i < 60; i++) {
+for (let i = 0; i < 100; i++) {
   const n = r.int(6, 8);
   const roads: [number, number][] = [];
   for (let x = 0; x < n; x++) for (let y = x + 1; y < Math.min(n, x + 4); y++) if (r.next() < 0.55) roads.push([x, y]);

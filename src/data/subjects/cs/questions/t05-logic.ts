@@ -24,7 +24,7 @@ const bit = (x: boolean) => (x ? '1' : '0');
 const showVals = (v: Record<string, boolean>) => Object.entries(v).map(([k, x]) => `${k} = ${bit(x)}`).join(', ');
 
 // How many rows of the truth table give F = 1
-for (let i = 0; i < 160; i++) {
+for (let i = 0; i < 220; i++) {
   const vars = i % 3 === 0 ? ['A', 'B'] : ['A', 'B', 'C'];
   const e = expr(vars, 2);
   if (!vars.every((n) => e.s.includes(n))) continue;
@@ -37,7 +37,7 @@ for (let i = 0; i < 160; i++) {
 }
 
 // Which expression is true for the given values (exactly one true)
-for (let i = 0; i < 150; i++) {
+for (let i = 0; i < 200; i++) {
   const vars = ['A', 'B', 'C'];
   const v = rows(vars)[r.int(0, 7)];
   const pool: E[] = [];

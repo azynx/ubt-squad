@@ -21,7 +21,7 @@ function table(n: number): Row[] {
 const show = (t: Row[]) => `Students кестесі (id, name, grade, score, city): ${t.map((x) => `(${x.id}, ${x.name}, ${x.grade}, ${x.score}, ${x.city})`).join('; ')}.`;
 const showKz = (t: Row[]) => `«Оқушылар» кестесі (№, Аты, Сынып, Балл, Қала): ${t.map((x) => `(${x.id}, ${x.name}, ${x.grade}, ${x.score}, ${x.city})`).join('; ')}.`;
 
-for (let i = 0; i < 150; i++) {
+for (let i = 0; i < 300; i++) {
   const t = table(r.int(6, 8));
   const k = r.pick([50, 60, 70, 75, 80, 90]);
   const g = r.int(9, 11);
@@ -40,7 +40,7 @@ for (let i = 0; i < 150; i++) {
   if (kind === 9) { const sel = t.filter((x) => x.score >= k).map((x) => x.name); if (sel.length >= 1 && sel.length < t.length) sql.pick(`${show(t)}\nSELECT name FROM Students WHERE score >= ${k}; сұранысы неше жол қайтарады?`, String(sel.length), nearInts(sel.length, [t.length]), `Шартқа сәйкес: ${sel.join(', ')}.`, 'easy'); }
 }
 
-for (let i = 0; i < 90; i++) {
+for (let i = 0; i < 200; i++) {
   const t = table(r.int(6, 8));
   const k = r.pick([55, 65, 70, 80, 85]);
   const c = r.pick(CITIES);
