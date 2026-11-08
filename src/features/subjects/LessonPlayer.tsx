@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Check, RotateCcw, X } from 'lucide-react';
+import { ArrowRight, Check, Heart, X } from 'lucide-react';
 import type { LessonBlock, LessonStep } from '../../data/subjects/types';
 import { Visual } from './Visual';
 
@@ -15,12 +15,13 @@ const shuffle = <T,>(xs: readonly T[]): T[] => {
 type Verdict = { ok: boolean; explain?: string; right?: string } | null;
 
 /**
- * One-minute micro-lesson. Cards explain, exercises check; a missed exercise comes back
- * at the end of the run, so the block always finishes with every exercise answered right.
+ * Full-screen player for a one-minute micro-lesson or a topic test.
+ * lesson: a missed exercise comes back at the end, so the block ends with everything answered right.
+ * test: one pass, the score is the share of first answers that were right.
  */
-export function LessonPlayer({ block, accent, onDone, onClose }: {
+export function LessonPlayer({ block, mode = 'lesson', onDone, onClose }: {
   block: LessonBlock;
-  accent: string;
+  mode?: 'lesson' | 'test';
   onDone: (score: number) => void;
   onClose: () => void;
 }) {
@@ -31,15 +32,21 @@ export function LessonPlayer({ block, accent, onDone, onClose }: {
   const [finished, setFinished] = useState(false);
   const [ready, setReady] = useState(false);
   const [answer, setAnswer] = useState<() => Verdict>(() => () => null);
+  const [startedAt] = useState(() => Date.now());
   const exercises = block.steps.filter((s) => s.kind !== 'card').length;
   const step = block.steps[queue[pos]];
   const score = Math.max(0, Math.round(((exercises - Math.min(mistakes, exercises)) / Math.max(1, exercises)) * 100));
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'Enter' && !finished) (document.querySelector('.ln-foot-inner .ln-btn') as HTMLButtonElement | null)?.click();
+    };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = overflow; };
+  }, [onClose, finished]);
 
   const advance = () => {
     setVerdict(null);
@@ -51,65 +58,77 @@ export function LessonPlayer({ block, accent, onDone, onClose }: {
     if (step.kind === 'card') return advance();
     const v = answer();
     if (!v) return;
-    if (!v.ok) { setMistakes((m) => m + 1); setQueue((q) => [...q, queue[pos]]); }
+    if (!v.ok) {
+      setMistakes((m) => m + 1);
+      if (mode === 'lesson') setQueue((q) => [...q, queue[pos]]);
+    }
     setVerdict(v);
   };
-  const restart = () => {
-    setQueue(block.steps.map((_, i) => i)); setPos(0); setVerdict(null); setMistakes(0); setFinished(false); setReady(false);
-  };
 
+  const seconds = Math.round((Date.now() - startedAt) / 1000);
   return (
-    <div className="tr-overlay" role="dialog" aria-modal="true" aria-label={block.title}>
-      <div className="tr-sheet tr-player sj-lesson" style={{ '--sj-accent': accent } as React.CSSProperties}>
-        <header className="sj-lesson-head">
-          <button type="button" className="tr-icon" onClick={onClose} aria-label="Жабу"><X /></button>
-          <div className="tr-bar sj-lesson-bar" aria-hidden="true"><i style={{ width: `${finished ? 100 : (pos / queue.length) * 100}%` }} /></div>
-          <span className="tr-pill" aria-label={`${mistakes} қате`}>✗ {mistakes}</span>
-        </header>
+    <div className="ln-root ln-player" role="dialog" aria-modal="true" aria-label={block.title}>
+      <header className="ln-player-top">
+        <button type="button" className="ln-x" onClick={onClose} aria-label="Жабу"><X /></button>
+        <div className="ln-bar" aria-hidden="true"><i style={{ width: `${finished ? 100 : (pos / queue.length) * 100}%` }} /></div>
+        <span className="ln-hearts" aria-label={`${mistakes} қате`}><Heart size={20} fill="currentColor" aria-hidden="true" />{mistakes}</span>
+      </header>
 
+      <div className="ln-player-body">
         {!finished && step && (
-          <div className="sj-step" key={`${pos}-${queue[pos]}`}>
+          <div className="ln-step" key={`${pos}-${queue[pos]}`}>
             <StepView step={step} locked={!!verdict} onReady={(fn) => { setAnswer(() => fn); setReady(true); }} onUnready={() => setReady(false)} />
           </div>
         )}
-
-        {!finished && step && (
-          <footer className="sj-lesson-foot" data-verdict={verdict ? (verdict.ok ? 'ok' : 'bad') : undefined}>
-            {verdict && (
-              <div className="sj-verdict" role="status">
-                <strong>{verdict.ok ? 'Керемет!' : 'Әзірге қате'}</strong>
-                {!verdict.ok && verdict.right && <p>Дұрыс жауап: <b>{verdict.right}</b></p>}
-                {verdict.explain && <p>{verdict.explain}</p>}
-                {!verdict.ok && <p className="sj-again">Бұл тапсырма сабақтың соңында қайта келеді.</p>}
-              </div>
-            )}
-            {verdict ? (
-              <button type="button" className="tr-btn tr-btn--big" data-color={verdict.ok ? 'lime' : 'pink'} onClick={advance} autoFocus>
-                Жалғастыру <ArrowRight size={18} aria-hidden="true" />
-              </button>
-            ) : (
-              <button type="button" className="tr-btn tr-btn--big" data-color="lime" onClick={check} disabled={step.kind !== 'card' && !ready}>
-                {step.kind === 'card' ? <>Түсіндім <ArrowRight size={18} aria-hidden="true" /></> : <>Тексеру <Check size={18} aria-hidden="true" /></>}
-              </button>
-            )}
-          </footer>
-        )}
-
         {finished && (
-          <div className="tr-result sj-finish">
-            <div className="sj-burst" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i key={i} style={{ '--i': i } as React.CSSProperties} />)}</div>
-            <div className="tr-result-score" data-color={score >= 80 ? 'lime' : 'yellow'}>
-              <strong>{score}%</strong>
-              <span>«{block.title}» аяқталды</span>
-              <em>{mistakes ? `${mistakes} қатені түзеттің` : 'Бір де қатесіз!'}</em>
-            </div>
-            <div className="tr-actions">
-              <button type="button" className="tr-btn" data-color="paper" onClick={restart}><RotateCcw size={18} aria-hidden="true" />Қайталау</button>
-              <button type="button" className="tr-btn" data-color="lime" onClick={onClose}>Келесі блокқа <ArrowRight size={18} aria-hidden="true" /></button>
+          <div className="ln-finish">
+            {score >= 80 && <div className="ln-confetti" aria-hidden="true">{Array.from({ length: 24 }, (_, i) => <i key={i} style={{ '--i': i } as React.CSSProperties} />)}</div>}
+            <div className="ln-trophy" aria-hidden="true">{score >= 80 ? '🏆' : score >= 50 ? '⭐' : '💪'}</div>
+            <h2>{mode === 'test' ? 'Тест аяқталды!' : 'Сабақ аяқталды!'}</h2>
+            <p className="ln-copy">{block.title}</p>
+            <div className="ln-finish-stats">
+              <div className="ln-finish-stat" style={{ '--c': 'var(--ln-gold)' } as React.CSSProperties}>
+                <small>{mode === 'test' ? 'Нәтиже' : 'Дәлдік'}</small><strong>{mode === 'test' ? `${exercises - mistakes}/${exercises}` : `${score}%`}</strong>
+              </div>
+              <div className="ln-finish-stat" style={{ '--c': 'var(--ln-blue)' } as React.CSSProperties}>
+                <small>Уақыт</small><strong>{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}</strong>
+              </div>
             </div>
           </div>
         )}
       </div>
+
+      <footer className="ln-player-foot" data-verdict={verdict ? (verdict.ok ? 'ok' : 'bad') : undefined}>
+        <div className="ln-foot-inner">
+          {finished ? (
+            <>
+              <span />
+              <button type="button" className="ln-btn" onClick={onClose} autoFocus>Жалғастыру</button>
+            </>
+          ) : verdict ? (
+            <>
+              <div className="ln-verdict" data-ok={verdict.ok || undefined} role="status">
+                <span className="ln-verdict-icon">{verdict.ok ? <Check size={30} strokeWidth={4} /> : <X size={30} strokeWidth={4} />}</span>
+                <div>
+                  <strong>{verdict.ok ? 'Керемет!' : 'Дұрыс жауап:'}</strong>
+                  {!verdict.ok && verdict.right && <p><b>{verdict.right}</b></p>}
+                  {verdict.explain && <p>{verdict.explain}</p>}
+                </div>
+              </div>
+              <button type="button" className="ln-btn" style={verdict.ok ? undefined : { '--c': 'var(--ln-red)', '--cd': '#d33131' } as React.CSSProperties} onClick={advance} autoFocus>
+                Жалғастыру
+              </button>
+            </>
+          ) : (
+            <>
+              <span className="ln-kicker">{step?.kind === 'card' ? 'Оқы да, түсін' : mode === 'test' ? 'Тест' : 'Тапсырма'}</span>
+              <button type="button" className="ln-btn" onClick={check} disabled={step?.kind !== 'card' && !ready}>
+                {step?.kind === 'card' ? <>Түсіндім <ArrowRight size={18} aria-hidden="true" /></> : 'Тексеру'}
+              </button>
+            </>
+          )}
+        </div>
+      </footer>
     </div>
   );
 }
@@ -124,11 +143,11 @@ function StepView({ step, locked, onReady, onUnready }: {
   switch (step.kind) {
     case 'card':
       return (
-        <div className="sj-card">
+        <>
           {step.title && <h2>{step.title}</h2>}
           {step.visual && <Visual visual={step.visual} />}
-          <p>{step.text}</p>
-        </div>
+          <p className="ln-copy">{step.text}</p>
+        </>
       );
     case 'choice': return <Choice step={step} locked={locked} onReady={onReady} />;
     case 'truefalse': return <TrueFalse step={step} locked={locked} onReady={onReady} />;
@@ -139,6 +158,8 @@ function StepView({ step, locked, onReady, onUnready }: {
 }
 
 type ReadyProps = { locked: boolean; onReady: (check: () => Verdict) => void };
+const stateOf = (locked: boolean, isPicked: boolean, isRight: boolean) =>
+  !locked ? (isPicked ? 'picked' : undefined) : isRight ? 'right' : isPicked ? 'wrong' : 'dim';
 
 function Choice({ step, locked, onReady }: ReadyProps & { step: Extract<LessonStep, { kind: 'choice' }> }) {
   const order = useMemo(() => shuffle(step.options.map((_, i) => i)), [step]);
@@ -148,20 +169,23 @@ function Choice({ step, locked, onReady }: ReadyProps & { step: Extract<LessonSt
     setPicked(i);
     onReady(() => ({ ok: i === step.answer, explain: step.explain, right: step.options[step.answer] }));
   };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { const n = Number(e.key); if (n >= 1 && n <= order.length) pick(order[n - 1]); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
   return (
-    <div className="sj-ex">
+    <>
+      <span className="ln-tag">Дұрыс жауапты таңда</span>
       <h2>{step.prompt}</h2>
-      <div className="tr-options">
-        {order.map((i, n) => {
-          const state = !locked ? (picked === i ? 'picked' : undefined) : i === step.answer ? 'right' : i === picked ? 'wrong' : 'dim';
-          return (
-            <button key={i} type="button" className="tr-option" data-state={state} onClick={() => pick(i)} disabled={locked}>
-              <b>{n + 1}</b><span>{step.options[i]}</span>
-            </button>
-          );
-        })}
+      <div className="ln-options">
+        {order.map((i, n) => (
+          <button key={i} type="button" className="ln-option" data-state={stateOf(locked, picked === i, i === step.answer)} onClick={() => pick(i)} disabled={locked}>
+            <kbd>{n + 1}</kbd><span>{step.options[i]}</span>
+          </button>
+        ))}
       </div>
-    </div>
+    </>
   );
 }
 
@@ -173,20 +197,17 @@ function TrueFalse({ step, locked, onReady }: ReadyProps & { step: Extract<Lesso
     onReady(() => ({ ok: v === step.answer, explain: step.explain, right: step.answer ? 'Дұрыс' : 'Қате' }));
   };
   return (
-    <div className="sj-ex">
-      <span className="tr-chip">Дұрыс па, қате ме?</span>
+    <>
+      <span className="ln-tag">Дұрыс па, қате ме?</span>
       <h2>{step.statement}</h2>
-      <div className="sj-tf">
-        {[true, false].map((v) => {
-          const state = !locked ? (picked === v ? 'picked' : undefined) : v === step.answer ? 'right' : v === picked ? 'wrong' : 'dim';
-          return (
-            <button key={String(v)} type="button" className="tr-option sj-tf-btn" data-state={state} onClick={() => pick(v)} disabled={locked}>
-              <span>{v ? '👍 Дұрыс' : '👎 Қате'}</span>
-            </button>
-          );
-        })}
+      <div className="ln-options ln-options--two">
+        {[true, false].map((v) => (
+          <button key={String(v)} type="button" className="ln-option ln-option--center" data-state={stateOf(locked, picked === v, v === step.answer)} onClick={() => pick(v)} disabled={locked}>
+            <span>{v ? '👍 Дұрыс' : '👎 Қате'}</span>
+          </button>
+        ))}
       </div>
-    </div>
+    </>
   );
 }
 
@@ -200,19 +221,17 @@ function Fill({ step, locked, onReady }: ReadyProps & { step: Extract<LessonStep
     onReady(() => ({ ok: w === step.answer, right: step.answer }));
   };
   return (
-    <div className="sj-ex">
-      <span className="tr-chip">Бос орынды толтыр</span>
-      <h2 className="sj-fill">
+    <>
+      <span className="ln-tag">Бос орынды толтыр</span>
+      <h2 className="ln-fill">
         {before}
-        <span className="sj-gap" data-state={locked ? (picked === step.answer ? 'right' : 'wrong') : picked ? 'picked' : undefined}>{picked ?? ' '}</span>
+        <span className="ln-gap" data-state={locked ? (picked === step.answer ? 'right' : 'wrong') : undefined}>{picked ?? ' '}</span>
         {after}
       </h2>
-      <div className="sj-words">
-        {words.map((w) => (
-          <button key={w} type="button" className="sj-word" aria-pressed={picked === w} onClick={() => pick(w)} disabled={locked}>{w}</button>
-        ))}
+      <div className="ln-chips">
+        {words.map((w) => <button key={w} type="button" className="ln-chip" aria-pressed={picked === w} onClick={() => pick(w)} disabled={locked}>{w}</button>)}
       </div>
-    </div>
+    </>
   );
 }
 
@@ -231,21 +250,20 @@ function Order({ step, locked, onReady, onUnready }: ReadyProps & { onUnready: (
     else onUnready();
   };
   return (
-    <div className="sj-ex">
-      <span className="tr-chip">Ретімен орналастыр</span>
+    <>
+      <span className="ln-tag">Ретімен басып шық</span>
       <h2>{step.prompt}</h2>
-      <div className="tr-options">
+      <div className="ln-options">
         {pool.map((i) => {
           const n = chosen.indexOf(i);
-          const state = locked ? (n === i ? 'right' : 'wrong') : n >= 0 ? 'picked' : undefined;
           return (
-            <button key={i} type="button" className="tr-option" data-state={state} onClick={() => toggle(i)} disabled={locked}>
-              <b>{n >= 0 ? n + 1 : '·'}</b><span>{step.items[i]}</span>
+            <button key={i} type="button" className="ln-option" data-state={locked ? (n === i ? 'right' : 'wrong') : n >= 0 ? 'picked' : undefined} onClick={() => toggle(i)} disabled={locked}>
+              <kbd>{n >= 0 ? n + 1 : '·'}</kbd><span>{step.items[i]}</span>
             </button>
           );
         })}
       </div>
-    </div>
+    </>
   );
 }
 
@@ -261,7 +279,7 @@ function Match({ step, locked, onReady }: ReadyProps & { step: Extract<LessonSte
       const next = [...done, i];
       setDone(next);
       setLeft(null);
-      if (next.length === step.pairs.length) onReady(() => ({ ok: miss <= 1, explain: miss ? `Жұптарды табуда ${miss} рет қателестің.` : undefined }));
+      if (next.length === step.pairs.length) onReady(() => ({ ok: miss <= 1, explain: miss ? `Жұп табуда ${miss} рет қателестің.` : undefined }));
     } else {
       setMiss((m) => m + 1);
       setFlash(i);
@@ -269,27 +287,23 @@ function Match({ step, locked, onReady }: ReadyProps & { step: Extract<LessonSte
     }
   };
   return (
-    <div className="sj-ex">
-      <span className="tr-chip">Жұбын тап</span>
+    <>
+      <span className="ln-tag">Жұбын тап</span>
       <h2>{step.prompt}</h2>
-      <div className="sj-match">
+      <div className="ln-match">
         <div>
           {step.pairs.map(([a], i) => (
-            <button key={i} type="button" className="tr-option sj-match-btn" data-state={done.includes(i) ? 'right' : left === i ? 'picked' : undefined}
-              onClick={() => !locked && !done.includes(i) && setLeft(i)} disabled={locked || done.includes(i)}>
-              <span>{a}</span>
-            </button>
+            <button key={i} type="button" className="ln-option" data-state={done.includes(i) ? 'right' : left === i ? 'picked' : undefined}
+              onClick={() => !locked && !done.includes(i) && setLeft(i)} disabled={locked || done.includes(i)}>{a}</button>
           ))}
         </div>
         <div>
           {right.map((i) => (
-            <button key={i} type="button" className="tr-option sj-match-btn" data-state={done.includes(i) ? 'right' : flash === i ? 'wrong' : undefined}
-              onClick={() => tapRight(i)} disabled={locked || done.includes(i)}>
-              <span>{step.pairs[i][1]}</span>
-            </button>
+            <button key={i} type="button" className="ln-option" data-state={done.includes(i) ? 'right' : flash === i ? 'wrong' : undefined}
+              onClick={() => tapRight(i)} disabled={locked || done.includes(i)}>{step.pairs[i][1]}</button>
           ))}
         </div>
       </div>
-    </div>
+    </>
   );
 }

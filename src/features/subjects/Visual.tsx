@@ -182,7 +182,7 @@ function Anim({ preset }: { preset: VisualPreset }) {
 export function Visual({ visual }: { visual: VisualData }) {
   if (visual.kind === 'anim') {
     return (
-      <figure className="sj-visual sj-visual--anim" aria-hidden={!visual.caption}>
+      <figure className="ln-visual" aria-hidden={!visual.caption}>
         <Anim preset={visual.preset} />
         {visual.caption && <figcaption>{visual.caption}</figcaption>}
       </figure>
@@ -190,17 +190,17 @@ export function Visual({ visual }: { visual: VisualData }) {
   }
   if (visual.kind === 'formula') {
     return (
-      <figure className="sj-visual sj-visual--formula">
-        <div className="sj-formula">{visual.text}</div>
+      <figure className="ln-visual">
+        <div className="ln-formula">{visual.text}</div>
         {visual.caption && <figcaption>{visual.caption}</figcaption>}
       </figure>
     );
   }
   if (visual.kind === 'icons') {
     return (
-      <div className="sj-visual sj-icons">
+      <div className="ln-visual ln-icons">
         {visual.items.map((it, i) => (
-          <div key={i} className="sj-icon" style={{ animationDelay: `${i * 120}ms` }}>
+          <div key={i} className="ln-icon" style={{ animationDelay: `${i * 120}ms` }}>
             <span aria-hidden="true">{it.icon}</span>
             <small>{it.label}</small>
           </div>
@@ -209,12 +209,14 @@ export function Visual({ visual }: { visual: VisualData }) {
     );
   }
   return (
-    <table className="sj-visual sj-table">
-      <tbody>
-        {visual.rows.map(([a, b], i) => (
-          <tr key={i}><th scope="row">{a}</th><td>{b}</td></tr>
-        ))}
-      </tbody>
-    </table>
+    <figure className="ln-visual">
+      <table className="ln-table">
+        <tbody>
+          {visual.rows.map(([a, b], i) => (
+            <tr key={i}><th scope="row">{a}</th><td>{b}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </figure>
   );
 }
