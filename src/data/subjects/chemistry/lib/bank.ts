@@ -114,3 +114,34 @@ export function createBank(prefix: string) {
 
   return { add, addMulti, addMatch, out, count: () => out.length };
 }
+
+type AnyBank = ReturnType<typeof createBank>;
+
+/**
+ * Questions from a checked fact table of pairs (a ↔ b): "a → ?" with other b's as distractors,
+ * optionally "b → ?" with other a's, and matching items of three pairs.
+ * Values that occur for several keys are never used as distractors for each other.
+ */
+export function factPairs(bank: AnyBank, topicId: string, pairs: [string, string][], opt: {
+  fwd: (a: string) => string; rev?: (b: string) => string; why?: (a: string, b: string) => string;
+  match?: string; matchCount?: number; difficulty?: Difficulty; seed?: string;
+}) {
+  const d = opt.difficulty ?? 'easy';
+  const why = opt.why ?? ((a, b2) => `${a} — ${b2}.`);
+  const aOf = (b2: string) => pairs.filter((p) => p[1] === b2).map((p) => p[0]);
+  for (const [a, v] of pairs) {
+    const own = new Set(pairs.filter((p) => p[0] === a).map((p) => p[1]));
+    bank.add(topicId, opt.fwd(a), v, shuffle(pairs.filter((p) => !own.has(p[1])).map((p) => p[1]), a + v), why(a, v), d);
+    if (opt.rev) {
+      const owners = new Set(aOf(v));
+      bank.add(topicId, opt.rev(v), a, shuffle(pairs.filter((p) => !owners.has(p[0]) && !pairs.some((q) => q[0] === p[0] && q[1] === v)).map((p) => p[0]), v + a), why(a, v), d);
+    }
+  }
+  if (opt.match) {
+    const uniq = pairs.filter((p) => aOf(p[1]).length === 1 && pairs.filter((q) => q[0] === p[0]).length === 1);
+    for (let i = 0; i < (opt.matchCount ?? 10) && uniq.length >= 3; i++) {
+      const pick = sample(uniq, uniq.length >= 4 && i % 2 ? 4 : 3, (opt.seed ?? opt.match) + i);
+      bank.addMatch(topicId, opt.match, pick, pick.map((p) => `${p[0]} — ${p[1]}`).join('; '), 'medium');
+    }
+  }
+}
