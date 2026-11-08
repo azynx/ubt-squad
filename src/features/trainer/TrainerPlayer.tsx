@@ -20,6 +20,10 @@ interface Props {
   subject?: TrainerSubject;
   seconds?: number;
   bestKey?: string;
+  /** false: no XP request and no trainer mistakes list (questions the server does not know). */
+  xp?: boolean;
+  /** Called after every answer, e.g. to keep a section's own progress. */
+  onAnswer?: (q: QuestionBankItem, correct: boolean) => void;
   onClose: () => void;
 }
 
@@ -29,7 +33,7 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
 const subjectOf = (q: QuestionBankItem): TrainerSubject => (q.subjectId === 'history' ? 'history' : 'math');
 
-export function TrainerPlayer({ title, mode, questions, seconds, bestKey, onClose }: Props) {
+export function TrainerPlayer({ title, mode, questions, seconds, bestKey, xp = true, onAnswer, onClose }: Props) {
   const app = useApp();
   const [queue, setQueue] = useState(() => (mode === 'blitz' ? shuffle(questions) : questions));
   const [pos, setPos] = useState(0);
@@ -68,9 +72,10 @@ export function TrainerPlayer({ title, mode, questions, seconds, bestKey, onClos
     const correct = optionId === q.correctAnswer;
     setPicked(optionId);
     setAnswers((a) => [...a, { id: q.id, picked: optionId, correct }]);
-    markAnswer(subjectOf(q), q.id, correct);
+    onAnswer?.(q, correct);
     const secs = Math.max(1, Math.round((Date.now() - shownAt.current) / 1000));
-    try {
+    if (xp) try {
+      markAnswer(subjectOf(q), q.id, correct);
       const quiz = { ...canonicalToQuizQuestion(q), correctAnswerId: q.correctAnswer };
       app.answerQuestion(q.id, optionId, secs, quiz as any);
     } catch {
@@ -159,7 +164,7 @@ export function TrainerPlayer({ title, mode, questions, seconds, bestKey, onClos
             {mode === 'exam' && <ExamBreakdown answers={answers} byId={byId} total={queue} />}
             {wrong.length > 0 && (
               <details className="tr-review" open={mode !== 'blitz'}>
-                <summary>Қателер ({wrong.length}) — «Қатемен жұмыс» бөліміне қосылды</summary>
+                <summary>Қателер ({wrong.length}){xp ? ' — «Қатемен жұмыс» бөліміне қосылды' : ''}</summary>
                 <ol>
                   {wrong.slice(0, 40).map((a) => {
                     const item = byId.get(a.id)!;
