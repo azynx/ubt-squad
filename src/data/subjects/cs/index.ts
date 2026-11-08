@@ -1,9 +1,13 @@
-import type { SubjectContent } from '../types';
+import type { SubjectContent, TopicContent } from '../types';
+import { videos } from './lessons/videos';
 import { topics } from './lessons/topics';
 
 // Topics are keyed by the official topic id from src/curriculum/specifications/2026/cs.json.
 // Terms in lessons follow the official «Информатика пәнінен терминдер» list:
 // https://testcenter.kz/wp-content/uploads/2025/06/Информатика-пәнінен-терминдер.pdf
+const withVideos = (topics: Record<string, TopicContent>) =>
+  Object.fromEntries(Object.entries(topics).map(([id, t]) => [id, videos[id] ? { ...t, videos: videos[id] } : t]));
+
 export const content: SubjectContent = {
   subjectId: 'cs',
   textbooks: [
@@ -29,5 +33,5 @@ export const content: SubjectContent = {
     { title: 'Informatics. Оқулық', grade: '11', authors: 'A. Zhunussov, T. Akhmetov, M. Myrzatov, Y. Shaniyev, A. Karabatyrov, D. Alimzhanov', publisher: 'Astanakitap', year: '2019' },
   ],
   textbookListUrl: 'https://testcenter.kz/wp-content/uploads/2026/04/Информатика_каз.pdf',
-  topics,
+  topics: withVideos(topics),
 };
