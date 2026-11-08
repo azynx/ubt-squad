@@ -50,9 +50,7 @@ for (let i = 0; i < 10; i++) {
   b.addMulti(T, 'Амфотерлі қасиет көрсететін заттарды таңдаңыз:', sample(['Al₂O₃', 'Al(OH)₃', 'BeO', 'Be(OH)₂', 'ZnO', 'Zn(OH)₂'], 3, 'am' + i), sample(['Na₂O', 'CaO', 'MgO', 'NaOH', 'KOH', 'Ca(OH)₂', 'Mg(OH)₂'], 3, 'b' + i), 'Al, Be, Zn оксидтері мен гидроксидтері — амфотерлі.', 'medium');
 }
 stoichItems(b, T, [
-  '2Na + 2H2O = 2NaOH + H2', '2K + 2H2O = 2KOH + H2', 'Ca + 2H2O = Ca(OH)2 + H2', '2Li + 2H2O = 2LiOH + H2', 'Mg + 2HCl = MgCl2 + H2', '2Al + 6HCl = 2AlCl3 + 3H2',
-  'CaCO3 = CaO + CO2', 'CaCO3 + 2HCl = CaCl2 + H2O + CO2', '4Al + 3O2 = 2Al2O3', 'Na2O + H2O = 2NaOH', '2NaHCO3 = Na2CO3 + H2O + CO2', 'CaO + H2O = Ca(OH)2',
-  'Al(OH)3 + NaOH = NaAlO2 + 2H2O', '2Al + 3H2SO4 = Al2(SO4)3 + 3H2', 'Na2CO3 + 2HCl = 2NaCl + H2O + CO2', '2Mg + O2 = 2MgO', 'Ba + 2H2O = Ba(OH)2 + H2', 'Ca(OH)2 + CO2 = CaCO3 + H2O',
+  '2Na + 2H2O = 2NaOH + H2', '2K + 2H2O = 2KOH + H2', 'Ca + 2H2O = Ca(OH)2 + H2', '2Li + 2H2O = 2LiOH + H2', 'Mg + 2HCl = MgCl2 + H2', '2Al + 6HCl = 2AlCl3 + 3H2', 'CaCO3 = CaO + CO2', 'CaCO3 + 2HCl = CaCl2 + H2O + CO2', '4Al + 3O2 = 2Al2O3', 'Na2O + H2O = 2NaOH', '2NaHCO3 = Na2CO3 + H2O + CO2', 'CaO + H2O = Ca(OH)2', 'Al(OH)3 + NaOH = NaAlO2 + 2H2O', '2Al + 3H2SO4 = Al2(SO4)3 + 3H2', 'Na2CO3 + 2HCl = 2NaCl + H2O + CO2', '2Mg + O2 = 2MgO', 'Ba + 2H2O = Ba(OH)2 + H2', 'Ca(OH)2 + CO2 = CaCO3 + H2O',
 ], 2);
 
 export const questions = b.out;

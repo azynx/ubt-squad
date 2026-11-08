@@ -54,9 +54,7 @@ const FACTS: [string, string, string[]][] = [
 ];
 for (const [q, a, w] of FACTS) b.add(T, q, a, w, `${a}.`, 'easy');
 stoichItems(b, T, [
-  'N2 + 3H2 = 2NH3', '4NH3 + 5O2 = 4NO + 6H2O', 'NH3 + HCl = NH4Cl', '2NO + O2 = 2NO2', '4NO2 + O2 + 2H2O = 4HNO3', '4P + 5O2 = 2P2O5', 'P2O5 + 3H2O = 2H3PO4',
-  'Cu + 4HNO3 = Cu(NO3)2 + 2NO2 + 2H2O', '3Cu + 8HNO3 = 3Cu(NO3)2 + 2NO + 4H2O', '2KNO3 = 2KNO2 + O2', 'NH4Cl + NaOH = NaCl + NH3 + H2O', '2NH4Cl + Ca(OH)2 = CaCl2 + 2NH3 + 2H2O',
-  'NH3 + HNO3 = NH4NO3', 'H3PO4 + 3NaOH = Na3PO4 + 3H2O', '2Cu(NO3)2 = 2CuO + 4NO2 + O2', 'NH4NO2 = N2 + 2H2O', '2AgNO3 = 2Ag + 2NO2 + O2', 'Ca3(PO4)2 + 2H2SO4 = Ca(H2PO4)2 + 2CaSO4',
+  'N2 + 3H2 = 2NH3', '4NH3 + 5O2 = 4NO + 6H2O', 'NH3 + HCl = NH4Cl', '2NO + O2 = 2NO2', '4NO2 + O2 + 2H2O = 4HNO3', '4P + 5O2 = 2P2O5', 'P2O5 + 3H2O = 2H3PO4', 'Cu + 4HNO3 = Cu(NO3)2 + 2NO2 + 2H2O', '3Cu + 8HNO3 = 3Cu(NO3)2 + 2NO + 4H2O', '2KNO3 = 2KNO2 + O2', 'NH4Cl + NaOH = NaCl + NH3 + H2O', '2NH4Cl + Ca(OH)2 = CaCl2 + 2NH3 + 2H2O', 'NH3 + HNO3 = NH4NO3', 'H3PO4 + 3NaOH = Na3PO4 + 3H2O', '2Cu(NO3)2 = 2CuO + 4NO2 + O2', 'NH4NO2 = N2 + 2H2O', '2AgNO3 = 2Ag + 2NO2 + O2', 'Ca3(PO4)2 + 2H2SO4 = Ca(H2PO4)2 + 2CaSO4',
 ], 2);
 
 export const questions = b.out;

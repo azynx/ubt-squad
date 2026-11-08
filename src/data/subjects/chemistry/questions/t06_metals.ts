@@ -83,8 +83,7 @@ for (const e of ELEMENTS.filter((x) => x.z <= 56 && x.group !== 18 && !['Ge', 'A
 }
 
 stoichItems(b, T, [
-  'Fe2O3 + 3CO = 2Fe + 3CO2', 'Fe3O4 + 4CO = 3Fe + 4CO2', 'WO3 + 3H2 = W + 3H2O', 'Cr2O3 + 2Al = Al2O3 + 2Cr', '2ZnS + 3O2 = 2ZnO + 2SO2', 'ZnO + C = Zn + CO',
-  'CuO + C = Cu + CO', '2Al2O3 = 4Al + 3O2', 'Fe + CuSO4 = FeSO4 + Cu', '3MnO2 + 4Al = 2Al2O3 + 3Mn', 'CuO + H2 = Cu + H2O', 'Fe2O3 + 2Al = Al2O3 + 2Fe',
+  'Fe2O3 + 3CO = 2Fe + 3CO2', 'Fe3O4 + 4CO = 3Fe + 4CO2', 'WO3 + 3H2 = W + 3H2O', 'Cr2O3 + 2Al = Al2O3 + 2Cr', '2ZnS + 3O2 = 2ZnO + 2SO2', 'ZnO + C = Zn + CO', 'CuO + C = Cu + CO', '2Al2O3 = 4Al + 3O2', 'Fe + CuSO4 = FeSO4 + Cu', '3MnO2 + 4Al = 2Al2O3 + 3Mn', 'CuO + H2 = Cu + H2O', 'Fe2O3 + 2Al = Al2O3 + 2Fe',
 ], 2);
 
 export const questions = b.out;

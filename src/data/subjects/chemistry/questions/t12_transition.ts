@@ -49,9 +49,7 @@ for (const f of ['Fe2O3', 'Fe3O4', 'FeO', 'FeS2', 'FeCO3', 'FeSO4', 'FeCl3', 'Fe
   b.add(T, `${sub(f)} құрамындағы ${el}-дің массалық үлесі (%):`, fmt(w, 1), [100 - w, w / 2, w + 10, w * 0.8].filter((x) => x < 100 && x > 0).map((x) => fmt(x, 1)), `ω(${el}) = ${fmt(w, 1)}%.`, 'medium');
 }
 stoichItems(b, T, [
-  'Fe + 2HCl = FeCl2 + H2', 'Fe + CuSO4 = FeSO4 + Cu', 'Fe2O3 + 3H2 = 2Fe + 3H2O', 'Zn + CuSO4 = ZnSO4 + Cu', 'FeCl3 + 3NaOH = Fe(OH)3 + 3NaCl', '2Fe(OH)3 = Fe2O3 + 3H2O',
-  '3Fe + 2O2 = Fe3O4', 'Cu(OH)2 = CuO + H2O', 'CuSO4 + 2NaOH = Cu(OH)2 + Na2SO4', '2Fe + 3Cl2 = 2FeCl3', 'Cu + 2AgNO3 = Cu(NO3)2 + 2Ag', 'ZnO + 2NaOH = Na2ZnO2 + H2O',
-  '4Fe(OH)2 + O2 + 2H2O = 4Fe(OH)3', 'Zn + 2AgNO3 = Zn(NO3)2 + 2Ag', 'Fe2O3 + 6HCl = 2FeCl3 + 3H2O', 'CuO + 2HCl = CuCl2 + H2O', '2Cu + O2 = 2CuO',
+  'Fe + 2HCl = FeCl2 + H2', 'Fe2O3 + 3H2 = 2Fe + 3H2O', 'Zn + CuSO4 = ZnSO4 + Cu', 'FeCl3 + 3NaOH = Fe(OH)3 + 3NaCl', '2Fe(OH)3 = Fe2O3 + 3H2O', '3Fe + 2O2 = Fe3O4', 'Cu(OH)2 = CuO + H2O', 'CuSO4 + 2NaOH = Cu(OH)2 + Na2SO4', 'Cu + 2AgNO3 = Cu(NO3)2 + 2Ag', 'ZnO + 2NaOH = Na2ZnO2 + H2O', '4Fe(OH)2 + O2 + 2H2O = 4Fe(OH)3', 'Zn + 2AgNO3 = Zn(NO3)2 + 2Ag', 'Fe2O3 + 6HCl = 2FeCl3 + 3H2O', 'CuO + 2HCl = CuCl2 + H2O', '2Cu + O2 = 2CuO',
 ], 2);
 
 export const questions = b.out;

@@ -49,9 +49,7 @@ for (const f of ['NaCl', 'KCl', 'HCl', 'CaCl2', 'AlCl3', 'FeCl3', 'KClO3', 'NaCl
   b.add(T, `${sub(f)} құрамындағы ${NAME[el]} элементінің массалық үлесі (%):`, fmt(w, 1), [100 - w, w / 2, w + 10, w * 0.8].filter((x) => x < 100).map((x) => fmt(x, 1)), `ω(${el}) = ${fmt(w, 1)}%.`, 'medium');
 }
 stoichItems(b, T, [
-  'H2 + Cl2 = 2HCl', 'MnO2 + 4HCl = MnCl2 + Cl2 + 2H2O', '2NaCl + H2SO4 = Na2SO4 + 2HCl', 'Cl2 + 2KBr = 2KCl + Br2', 'Cl2 + 2KI = 2KCl + I2', 'AgNO3 + NaCl = AgCl + NaNO3',
-  '2Fe + 3Cl2 = 2FeCl3', '2KMnO4 + 16HCl = 2KCl + 2MnCl2 + 5Cl2 + 8H2O', 'Br2 + 2NaI = 2NaBr + I2', 'Cl2 + 2NaOH = NaCl + NaClO + H2O', 'Zn + 2HCl = ZnCl2 + H2', 'Cu + Cl2 = CuCl2',
-  '2Na + Cl2 = 2NaCl', 'CaF2 + H2SO4 = CaSO4 + 2HF', 'H2 + Br2 = 2HBr', 'AgNO3 + KBr = AgBr + KNO3', '2Al + 3Cl2 = 2AlCl3',
+  'H2 + Cl2 = 2HCl', 'MnO2 + 4HCl = MnCl2 + Cl2 + 2H2O', '2NaCl + H2SO4 = Na2SO4 + 2HCl', 'Cl2 + 2KBr = 2KCl + Br2', 'Cl2 + 2KI = 2KCl + I2', 'AgNO3 + NaCl = AgCl + NaNO3', '2Fe + 3Cl2 = 2FeCl3', '2KMnO4 + 16HCl = 2KCl + 2MnCl2 + 5Cl2 + 8H2O', 'Br2 + 2NaI = 2NaBr + I2', 'Cl2 + 2NaOH = NaCl + NaClO + H2O', 'Zn + 2HCl = ZnCl2 + H2', 'Cu + Cl2 = CuCl2', '2Na + Cl2 = 2NaCl', 'CaF2 + H2SO4 = CaSO4 + 2HF', 'H2 + Br2 = 2HBr', 'AgNO3 + KBr = AgBr + KNO3', '2Al + 3Cl2 = 2AlCl3',
 ], 2);
 
 export const questions = b.out;

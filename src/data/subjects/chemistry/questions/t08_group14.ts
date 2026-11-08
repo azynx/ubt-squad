@@ -33,9 +33,7 @@ for (const f of ['CO', 'CO2', 'CH4', 'CaCO3', 'Na2CO3', 'NaHCO3', 'SiO2', 'Na2Si
     `ω(${el}) = ${fmt(w, 1)}%.`, 'medium');
 }
 stoichItems(b, T, [
-  'C + O2 = CO2', '2C + O2 = 2CO', '2CO + O2 = 2CO2', 'CO2 + C = 2CO', 'SiO2 + 2NaOH = Na2SiO3 + H2O', 'CO2 + Ca(OH)2 = CaCO3 + H2O', 'Si + 2NaOH + H2O = Na2SiO3 + 2H2',
-  'SiO2 + 2C = Si + 2CO', 'Si + O2 = SiO2', 'CaCO3 + CO2 + H2O = Ca(HCO3)2', 'Na2SiO3 + 2HCl = H2SiO3 + 2NaCl', 'SiO2 + CaO = CaSiO3', 'CaC2 + 2H2O = Ca(OH)2 + C2H2',
-  'SiO2 + 4HF = SiF4 + 2H2O', 'Na2CO3 + SiO2 = Na2SiO3 + CO2', 'MgCO3 = MgO + CO2', 'SiO2 + 3C = SiC + 2CO',
+  'C + O2 = CO2', '2C + O2 = 2CO', '2CO + O2 = 2CO2', 'CO2 + C = 2CO', 'SiO2 + 2NaOH = Na2SiO3 + H2O', 'CO2 + Ca(OH)2 = CaCO3 + H2O', 'Si + 2NaOH + H2O = Na2SiO3 + 2H2', 'SiO2 + 2C = Si + 2CO', 'Si + O2 = SiO2', 'CaCO3 + CO2 + H2O = Ca(HCO3)2', 'Na2SiO3 + 2HCl = H2SiO3 + 2NaCl', 'SiO2 + CaO = CaSiO3', 'CaC2 + 2H2O = Ca(OH)2 + C2H2', 'SiO2 + 4HF = SiF4 + 2H2O', 'Na2CO3 + SiO2 = Na2SiO3 + CO2', 'MgCO3 = MgO + CO2', 'SiO2 + 3C = SiC + 2CO',
 ], 2);
 
 export const questions = b.out;
