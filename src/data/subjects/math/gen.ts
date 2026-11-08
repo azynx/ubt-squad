@@ -116,7 +116,7 @@ export const range = (lo: number, hi: number, step = 1) => {
 type Opt = string | number | Frac;
 const show = (o: Opt, unit: string) => {
   const s = typeof o === 'number' ? num(o) : o.toString();
-  return unit ? (unit === '°' ? `${s}°` : `${s} ${unit}`) : s;
+  return unit ? (unit === '°' || unit === '%' ? `${s}${unit}` : `${s} ${unit}`) : s;
 };
 
 /** Collects the questions of one topic. */

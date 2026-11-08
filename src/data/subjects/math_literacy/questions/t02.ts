@@ -7,10 +7,10 @@ const r = rng(2202);
 // Ages
 for (const son of range(4, 16)) for (const k of [2, 3, 4, 5]) for (const yrs of [5, 10]) {
   const dad = son * k;
-  if (dad > 60) continue;
+  if (dad > 60 || dad < 24) continue;
   const futureRatio = new Frac(dad + yrs, son + yrs);
   b.add(`Әкесі ${dad} жаста, ұлы ${son} жаста. ${yrs} жылдан кейін әкесі ұлынан неше есе үлкен болады?`, futureRatio, [k, new Frac(dad + yrs, son), new Frac(dad, son + yrs)],
-    `${yrs} жылдан кейін: ${dad + yrs} және ${son + yrs}. Қатынасы ${dad + yrs}/${son + yrs} = ${futureRatio}.`, 'medium');
+    `${yrs} жылдан кейін: ${dad + yrs} және ${son + yrs}. Қатынасы ${dad + yrs}/${son + yrs}${futureRatio.d === son + yrs ? '' : ` = ${futureRatio}`}.`, 'medium');
 }
 for (const son of range(3, 14)) for (const k of [3, 4, 5]) {
   const diff = son * (k - 1);
@@ -52,7 +52,7 @@ for (let t = 1; t <= 9; t++) for (let u = 0; u <= 9; u++) {
   if (t + u < 5 || t === u || u === 0) continue;
   if ((t * 3 + u) % 4) continue;
   const n = 10 * t + u, rev = 10 * u + t;
-  b.add(`Екі таңбалы санның цифрларының қосындысы ${t + u}. Цифрларының орнын ауыстырсақ, сан ${Math.abs(rev - n)}-ге ${rev > n ? 'артады' : 'кемиді'}. Бастапқы санды табыңыз.`, n, [rev, n + 9, n - 9], `Сан 10a + b: a + b = ${t + u}, (10b + a) − (10a + b) = 9(b − a) = ${rev - n}; a = ${t}, b = ${u}. Сан ${n}.`, 'hard');
+  b.add(`Екі таңбалы санның цифрларының қосындысы ${t + u}. Цифрларының орнын ауыстырсақ, сан ${Math.abs(rev - n)}-ге ${rev > n ? 'артады' : 'кемиді'}. Бастапқы санды табыңыз.`, n, [rev, n + 9, n - 9], `Сан 10a + b: a + b = ${t + u}, (10b + a) − (10a + b) = 9(b − a) = ${num(rev - n)}; a = ${t}, b = ${u}. Сан ${n}.`, 'hard');
 }
 // Fraction of a quantity
 for (let i = 0; i < 60; i++) {
