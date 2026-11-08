@@ -117,7 +117,7 @@ for (const [dis, gene] of [['гемофилия', 'h'], ['дальтонизм',
 // ---------- ABO blood groups (codominance of IA and IB)
 const ABO: [string, string][] = [['IᴬIᴬ', 'II (A)'], ['Iᴬi', 'II (A)'], ['IᴮIᴮ', 'III (B)'], ['Iᴮi', 'III (B)'], ['IᴬIᴮ', 'IV (AB)'], ['ii', 'I (0)']];
 const al = (g: string) => (g === 'ii' ? ['i', 'i'] : g.match(/I[ᴬᴮ]|i/g)!);
-const groupOf = (x: string, y: string) => { const s = [x, y].sort().join(''); return s.includes('Iᴬ') && s.includes('Iᴮ') ? 'IV (AB)' : s.includes('Iᴬ') ? 'II (A)' : s.includes('Iᴮ') ? 'III (B)' : 'I (0)'; };
+const groupOf = (x: string, y: string): string => { const s = [x, y].sort().join(''); return s.includes('Iᴬ') && s.includes('Iᴮ') ? 'IV (AB)' : s.includes('Iᴬ') ? 'II (A)' : s.includes('Iᴮ') ? 'III (B)' : 'I (0)'; };
 const GROUPS = ['I (0)', 'II (A)', 'III (B)', 'IV (AB)'];
 for (let i = 0; i < ABO.length; i++) for (let j = i; j < ABO.length; j++) {
   const [g1, ph1] = ABO[i], [g2, ph2] = ABO[j];
