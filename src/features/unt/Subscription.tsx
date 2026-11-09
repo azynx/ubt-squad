@@ -1,6 +1,11 @@
-import React from 'react';
-import { Check, Crown, Lock, Minus } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Check, Clock, Crown, Minus } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+import { apiFetch } from '../../lib/apiFetch';
 import { usePlan } from './plan';
+import { KaspiPay } from './KaspiPay';
+import { PaymentsAdmin } from './PaymentsAdmin';
+import './kaspi.css';
 import '../subjects/learn.css';
 import './unt.css';
 
@@ -22,13 +27,23 @@ const FEATURES: [string, string | boolean, string | boolean][] = [
   ['ҰБТ: шексіз пробный ҰБТ және өткен апталар мұрағаты', false, true],
   ['Нәтиженің толық талдауы: әлсіз тақырыптар, уақыт, түсіндірмелер', 'тек жалпы балл', true],
   ['Грантқа түсу мүмкіндігі', false, true],
+  ['Али курсы', 'күніне 2 сабақ', 'шексіз'],
+  ['ИИ материал: конспекттен квиз жасау', 'күніне 1', 'күніне 15'],
   ['SQUAD көмекші (ИИ)', 'күніне 5 хабарлама', 'шексіз'],
-  ['Кітаптар, мақсаттар, кітапхана, сквад чаты, шайқастар', true, true],
+  ['Кітапхана: ҰБТ SQUAD кітаптары, тақырыптар мен комикстер', false, true],
+  ['Кітап оқу трекері, мақсаттар, сквад чаты, шайқастар', true, true],
 ];
 
+const FOUNDER_EMAIL = 'dalelhanali517@gmail.com';
+
 export function Subscription() {
-  const { info } = usePlan();
+  const { info, reload } = usePlan();
+  const { currentUser } = useApp();
   const pro = info?.plan === 'pro';
+  const [pay, setPay] = useState<{ id: string; name: string } | null>(null);
+  const [latest, setLatest] = useState<{ status: string; code: string; months: number } | null>(null);
+  const loadLatest = () => { apiFetch('/api/payments/mine').then((r) => (r.ok ? r.json() : null)).then((d) => setLatest(d?.latest ?? null)).catch(() => {}); };
+  useEffect(loadLatest, []);
   return (
     <div className="ln-root ln-page ux-page">
       <div className="ln-head">
@@ -36,13 +51,23 @@ export function Subscription() {
         <span className="ux-plan-badge" data-pro={pro || undefined}>{pro ? <><Crown size={16} aria-hidden="true" /> Pro{info?.until ? ` · ${new Date(info.until).toLocaleDateString('kk-KZ')} дейін` : ''}</> : 'Тегін тариф'}</span>
       </div>
 
+      {latest?.status === 'pending' && (
+        <p className="kp-status" role="status"><Clock size={18} aria-hidden="true" /> Төлемің тексерілуде · код <b>{latest.code}</b>. Тексерілген соң Pro {latest.months} айға қосылады.</p>
+      )}
+      {latest?.status === 'rejected' && (
+        <p className="kp-status" data-bad role="status">Соңғы төлем расталмады (код <b>{latest.code}</b>). Сұрақ болса: squadubt@gmail.com.</p>
+      )}
+
       <section className="ux-plans">
         {PLANS.map((p) => (
           <article key={p.id} className="ln-card ux-plan" data-best={p.best || undefined}>
             <div className="ux-plan-head"><strong>{p.name}</strong>{p.best && <span>Ең тиімді</span>}</div>
             <p className="ux-price">{p.price.toLocaleString('ru-RU')} ₸</p>
             {p.months > 1 && <small className="ln-side-text">{Math.round(p.price / p.months).toLocaleString('ru-RU')} ₸ / ай</small>}
-            <button type="button" className="ln-btn ln-btn--wide" disabled><Lock size={16} aria-hidden="true" />Төлем жақында қосылады</button>
+            <button type="button" className="kp-pay" onClick={() => setPay({ id: p.id, name: p.name })}>
+              <span className="kp-pay-mark" aria-hidden="true">K</span>Kaspi арқылы төлеу
+            </button>
+            <small className="kp-pay-note">Kaspi аударымы</small>
           </article>
         ))}
       </section>
@@ -61,8 +86,11 @@ export function Subscription() {
             ))}
           </tbody>
         </table>
-        <p className="ln-sources">Төлем жақында қосылады. Алдын ала төлем: мерзім біткенде картадан ақша автоматты түрде шешілмейді, прогресің сақталады.</p>
+        <p className="ln-sources">Алдын ала төлем: мерзім біткенде ақша автоматты түрде шешілмейді, прогресің сақталады. Pro ұзартылса, жаңа ай қалған мерзімге қосылады.</p>
       </section>
+
+      {currentUser?.email === FOUNDER_EMAIL && <PaymentsAdmin />}
+      {pay && <KaspiPay planId={pay.id} planName={pay.name} onClose={() => { setPay(null); reload(); }} onSent={loadLatest} />}
     </div>
   );
 }

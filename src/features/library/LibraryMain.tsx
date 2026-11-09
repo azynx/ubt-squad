@@ -4,7 +4,8 @@ import { MotionRoot, m, useReducedMotion } from '../../design/motion/Motion';
 import { BookCover } from './BookCover';
 import { LibraryAdmin } from './LibraryAdmin';
 import { LibraryCheckout } from './LibraryCheckout';
-import { LIBRARY_PRICE, useLibraryAccess } from './libraryAccess';
+import { useLibraryAccess } from './libraryAccess';
+import { usePro } from '../unt/gate';
 import { LIBRARY_BOOKS, UPCOMING_BOOKS, type LibraryBook } from './books';
 import { LibraryOnboarding } from './LibraryOnboarding';
 import { restDaysLabel, useLibraryPlan } from './libraryPlan';
@@ -51,7 +52,10 @@ export function LibraryMain() {
   const [editing, setEditing] = useState(false);
   const [open, setOpen] = useState<{ book: LibraryBook; from: DOMRect } | null>(null);
   const buttons = useRef<Partial<Record<string, HTMLButtonElement | null>>>({});
-  const access = useLibraryAccess();
+  const paidAccess = useLibraryAccess();
+  const { pro } = usePro();
+  // Pro opens the whole library; earlier one-time purchases stay open too.
+  const access = pro && paidAccess.status !== 'open' ? { ...paidAccess, status: 'open' as const } : paidAccess;
   const [sheet, setSheet] = useState<'checkout' | 'admin' | null>(null);
 
   const showQuiz = editing || (!plan && !skipped);
@@ -95,7 +99,7 @@ export function LibraryMain() {
             {(access.status === 'locked' || access.status === 'guest') && (
               <button type="button" className="lb-unlock" onClick={() => setSheet('checkout')}>
                 <Lock size={16} />
-                Толық ашу · {LIBRARY_PRICE} ₸
+                Pro-мен толық ашу
               </button>
             )}
             {access.isAdmin && (

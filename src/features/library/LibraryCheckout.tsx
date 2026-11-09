@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { ArrowLeft, BookOpen, Check, Clapperboard, Copy, Infinity as Forever, ListChecks, Lock, LogIn, MessageCircle, PartyPopper, RefreshCw, Sparkles, Wallet } from 'lucide-react';
+import { ArrowLeft, BookOpen, Clapperboard, Crown, Infinity as Forever, ListChecks, Lock, LogIn, PartyPopper, RefreshCw, Sparkles } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
 import { BrandGlyph } from '../../components/shell/BrandMark';
 import { m, spring, useReducedMotion } from '../../design/motion/Motion';
 import { LIBRARY_AUTHOR } from './books';
 import { libraryStats } from './content';
-import { KASPI_NUMBER, LIBRARY_PRICE, copyKaspiNumber, whatsappLink, type LibraryAccess } from './libraryAccess';
+import type { LibraryAccess } from './libraryAccess';
 import './checkout.css';
 
 /**
@@ -14,15 +15,9 @@ import './checkout.css';
 export function LibraryCheckout({ access, onBack }: { access: LibraryAccess; onBack?: () => void }) {
   const reduce = useReducedMotion();
   const stats = libraryStats();
-  const [copied, setCopied] = useState(false);
+  const { setActiveTab } = useApp();
   const [checking, setChecking] = useState(false);
   const [checked, setChecked] = useState(false);
-
-  const copy = () => {
-    copyKaspiNumber();
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2200);
-  };
 
   const check = () => {
     setChecking(true);
@@ -62,13 +57,13 @@ export function LibraryCheckout({ access, onBack }: { access: LibraryAccess; onB
             <Lock size={13} />
             Ерте қолжетімділік
           </span>
-          <h2>Кітапхананы толық аш</h2>
+          <h2>Кітапхана Pro-да ашық</h2>
           <m.p className="pay-price" initial={reduce ? false : { scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ ...spring.bouncy, delay: reduce ? 0 : 0.15 }}>
-            {LIBRARY_PRICE} <span>₸</span>
+            2 490 <span>₸ / ай</span>
           </m.p>
           <p className="pay-once">
             <Forever size={16} />
-            Бір рет төлейсің — мәңгілікке сенікі
+            Pro-мен бірге: пробный ҰБТ, толық талдау, шексіз тренажерлер
           </p>
         </div>
 
@@ -100,57 +95,30 @@ export function LibraryCheckout({ access, onBack }: { access: LibraryAccess; onB
         </m.div>
       ) : (
         <m.div className="pay-card" {...appear(3)}>
-          <div className="pay-method" aria-label="Төлем тәсілі">
-            <span className="pay-method-icon">
-              <Wallet size={20} />
-            </span>
-            <span>
-              <strong>Kaspi аударымы</strong>
-              <small>Телефон нөміріне аудару</small>
-            </span>
-            <Check className="pay-method-tick" size={18} />
-          </div>
-
           <ol className="pay-steps">
             <li>
               <span className="pay-step-num">1</span>
               <div>
-                <strong>Kaspi-ге {LIBRARY_PRICE} ₸ аудар</strong>
-                <button type="button" className="pay-copy" onClick={copy}>
-                  <span>{KASPI_NUMBER}</span>
-                  {copied ? <Check size={16} /> : <Copy size={16} />}
-                  <em>{copied ? 'Көшірілді' : 'Көшіру'}</em>
+                <strong>Pro жазылымын таңда</strong>
+                <button type="button" className="pay-btn pay-btn-main" onClick={() => setActiveTab('subscription')}>
+                  <Crown size={18} />
+                  Тарифтерді көру
                 </button>
               </div>
             </li>
             <li>
               <span className="pay-step-num">2</span>
               <div>
-                <strong>Чекті WhatsApp-қа жібер</strong>
-                <a className="pay-btn pay-btn-wa" href={whatsappLink(access.email)} target="_blank" rel="noreferrer">
-                  <MessageCircle size={18} />
-                  Чекті жіберу
-                </a>
-              </div>
-            </li>
-            <li>
-              <span className="pay-step-num">3</span>
-              <div>
-                <strong>Рұқсат ашылғанын тексер</strong>
-                <button type="button" className="pay-btn pay-btn-main" onClick={check} disabled={checking}>
+                <strong>Pro қосылған соң кітапхана өзі ашылады</strong>
+                <button type="button" className="pay-btn" onClick={check} disabled={checking}>
                   <RefreshCw size={18} className={checking ? 'pay-spin' : undefined} />
                   {checking ? 'Тексеріп жатырмыз…' : 'Тексеру'}
                 </button>
-                {checked && access.status === 'locked' && (
-                  <p className="pay-wait">Әзірге ашылмады. Админ чекті көрген соң аккаунтыңды ашады — кейін тағы тексер.</p>
-                )}
+                {checked && access.status === 'locked' && <p className="pay-wait">Әзірге ашылмады. Pro төлемі расталған соң қайта тексер.</p>}
               </div>
             </li>
           </ol>
-
-          <p className="pay-fine">
-            Төлем осы аккаунтқа байланады: <b>{access.email ?? 'аккаунтың'}</b>. Админ рұқсатты қолмен ашады.
-          </p>
+          <p className="pay-fine">Бұрын кітапханаға бөлек төлегендердің рұқсаты сақталады.</p>
         </m.div>
       )}
 

@@ -1,0 +1,61 @@
+/* Kaspi checkout: Kaspi red buttons and a clean white sheet, like the bank's own screens. */
+:root { --kp-red: #f14635; --kp-red-dark: #c8301f; }
+.kp-pay {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; padding: 10px 18px;
+  border: 0; border-radius: 16px; background: var(--kp-red); color: #fff; font: 800 16px/1 var(--ln-font, system-ui); cursor: pointer;
+  box-shadow: 0 4px 0 var(--kp-red-dark); transition: transform 80ms ease, box-shadow 80ms ease, filter 120ms ease;
+}
+.kp-pay:hover { filter: brightness(1.06); }
+.kp-pay:active { transform: translateY(4px); box-shadow: 0 0 0 var(--kp-red-dark); }
+.kp-pay:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.kp-pay-mark, .kp-mark {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; color: var(--kp-red);
+  font: 900 15px/1 var(--ln-font, system-ui); flex: none;
+}
+.kp-pay-note { display: block; text-align: center; color: var(--ln-muted, #a9a49b); font-size: 12px; font-weight: 700; }
+.kp-status { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, #ffc800 14%, var(--ln-card, #1b1b1b)); border: 2px solid rgb(255 200 0 / .5); font-size: 14.5px; }
+.kp-status[data-bad] { background: color-mix(in srgb, var(--kp-red) 14%, var(--ln-card, #1b1b1b)); border-color: rgb(241 70 53 / .55); }
+
+.kp-wrap { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 16px; background: rgb(0 0 0 / .6); animation: ln-fade 160ms ease-out; }
+.kp { width: min(460px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; background: #fff; color: #1d1d1f; border-radius: 22px; padding: 0 0 18px;
+  font-family: var(--ln-font, system-ui); box-shadow: 0 24px 60px rgb(0 0 0 / .4); animation: ln-pop 220ms cubic-bezier(.2, .9, .3, 1.2); }
+.kp-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px; background: var(--kp-red); color: #fff; border-radius: 22px 22px 0 0; }
+.kp-head div { flex: 1; display: grid; gap: 2px; }
+.kp-head strong { font-size: 18px; }
+.kp-head small { opacity: .9; font-weight: 700; }
+.kp-mark { width: 36px; height: 36px; font-size: 20px; }
+.kp-x { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 12px; background: rgb(255 255 255 / .16); color: #fff; cursor: pointer; }
+.kp-x:hover { background: rgb(255 255 255 / .28); }
+.kp-steps { list-style: none; margin: 16px 18px 0; padding: 0; display: grid; gap: 10px; }
+.kp-steps li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.45; }
+.kp-steps li > span { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #fdecea; color: var(--kp-red); font-weight: 800; font-size: 12.5px; }
+.kp-card { margin: 16px 18px 0; border-radius: 16px; background: #f4f4f6; padding: 4px 14px; }
+.kp-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+.kp-row + .kp-row { border-top: 1px solid #e3e3e8; }
+.kp-row span { display: grid; gap: 2px; min-width: 0; }
+.kp-row small { color: #6e6e73; font-size: 12.5px; font-weight: 700; }
+.kp-row b { font-size: 18px; letter-spacing: .01em; overflow-wrap: anywhere; }
+.kp-row button { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 6px 12px; border: 0; border-radius: 10px; background: #fff; color: var(--kp-red); font: 800 13px var(--ln-font, system-ui); cursor: pointer; box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+.kp-btn { display: block; width: calc(100% - 36px); margin: 16px 18px 0; min-height: 52px; border: 0; border-radius: 14px; background: var(--kp-red); color: #fff; font: 800 16px var(--ln-font, system-ui); cursor: pointer; }
+.kp-btn:disabled { opacity: .6; cursor: default; }
+.kp-btn--ghost { background: #f4f4f6; color: #1d1d1f; }
+.kp-btn:focus-visible, .kp-row button:focus-visible, .kp-x:focus-visible { outline: 3px solid #1d1d1f; outline-offset: 2px; }
+.kp-muted { margin: 12px 18px 0; color: #6e6e73; font-size: 13px; line-height: 1.45; }
+.kp-muted a { color: var(--kp-red); }
+.kp-error { margin: 14px 18px 0; padding: 10px 12px; border-radius: 12px; background: #fdecea; color: #b42318; font-weight: 700; font-size: 14px; }
+.kp-done { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 22px 18px 0; }
+.kp-done strong { font-size: 19px; }
+.kp-done p { margin: 0; color: #4a4a4f; font-size: 14.5px; line-height: 1.45; }
+.kp-done .kp-btn { width: 100%; margin: 8px 0 0; }
+.kp-done-icon { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #e7f6ec; color: #1f9d55; animation: ln-pop 380ms cubic-bezier(.3, 1.6, .5, 1); }
+
+.kp-admin { display: grid; gap: 10px; }
+.kp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.kp-list li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 14px; background: var(--ln-card-2, #232323); }
+.kp-code { font: 800 15px/1 var(--tr-display, system-ui); color: var(--kp-red); }
+.kp-who { flex: 1; min-width: 180px; display: grid; gap: 2px; }
+.kp-who small { color: var(--ln-muted, #a9a49b); font-size: 12.5px; }
+.kp-list .ln-btn { min-height: 40px; padding: 8px 12px; }
+
+.ux-compare tbody th { text-align: left !important; }
+.kp-steps li > p { margin: 0; }
