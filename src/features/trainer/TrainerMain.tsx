@@ -6,6 +6,7 @@ import type { QuestionBankItem } from '../../data/questionBank/types';
 import { TrainerPlayer, type PlayerMode } from './TrainerPlayer';
 import { ChronologyGame } from './ChronologyGame';
 import { bestScore, drillKind, loadPool, localMistakes, shuffle, type Pool, type TrainerSubject } from './pools';
+import { FREE_LIMITS, ProGate, takeDaily, usePro } from '../unt/gate';
 import './trainer.css';
 
 type Run =
@@ -59,6 +60,8 @@ export function TrainerMain() {
   const sectionName = section === 'all' ? 'Барлық бөлім' : sections.find((s) => s.id === section)?.name.replace(/^\d+\.\s*/, '');
   const subjectName = SUBJECTS.find((s) => s.id === subject)!.label;
 
+  const { pro } = usePro();
+  const [gate, setGate] = useState<string | null>(null);
   const changeSubject = (s: TrainerSubject) => { setSubject(s); setSection('all'); setPicking(false); };
   const play = (title: string, mode: PlayerMode, questions: QuestionBankItem[], extra: { seconds?: number; bestKey?: string } = {}) => {
     if (questions.length) setRun({ kind: 'player', title, mode, questions, ...extra });
@@ -66,14 +69,15 @@ export function TrainerMain() {
   const ofKinds = (kinds: string[]) => inSection.filter((q) => kinds.includes(drillKind(q) ?? ''));
 
   const startExam = () => {
+    if (!pro) { setGate('Тренажердегі ҰБТ сынағы Pro-да. Тегін тарифте «ҰБТ» бөліміндегі осы аптаның сынақ тесті ашық.'); return; }
     const h = pools.history?.questions ?? [], m = pools.math?.questions ?? [];
     play('ҰБТ сынағы', 'exam', [...shuffle(h).slice(0, EXAM.history), ...shuffle(m).slice(0, EXAM.math)], { seconds: EXAM.minutes * 60, bestKey: 'exam' });
   };
 
-  const modes: { id: string; title: string; text: string; color: string; icon: typeof Target; count?: string; disabled?: boolean; onClick: () => void; only?: TrainerSubject }[] = [
+  const modes: { id: string; title: string; text: string; color: string; icon: typeof Target; count?: string; disabled?: boolean; onClick: () => void; only?: TrainerSubject; pro?: boolean }[] = [
     { id: 'topic', title: 'Тақырып бойынша', text: 'Бір тақырыпты таңда да, 10 сұрақпен бекіт.', color: 'lime', icon: Target,
       count: `${new Set(inSection.map((q) => q.topicId)).size} тақырып`, onClick: () => setPicking((p) => !p) },
-    { id: 'mistakes', title: 'Қатемен жұмыс', text: 'Қате жауап берген сұрақтарыңды қайта шеш.', color: 'pink', icon: Repeat,
+    { id: 'mistakes', pro: true, title: 'Қатемен жұмыс', text: 'Қате жауап берген сұрақтарыңды қайта шеш.', color: 'pink', icon: Repeat,
       count: `${mistakeQs.length} сұрақ`, disabled: !mistakeQs.length,
       onClick: () => play(`Қатемен жұмыс · ${subjectName}`, 'practice', shuffle(mistakeQs).slice(0, 15)) },
     { id: 'blitz', title: 'Блиц 60 секунд', text: 'Минут ішінде барынша көп дұрыс жауап бер.', color: 'yellow', icon: Zap,
@@ -81,13 +85,13 @@ export function TrainerMain() {
       onClick: () => play(`Блиц · ${subjectName}`, 'blitz', inSection, { seconds: BLITZ_SECONDS, bestKey: `blitz_${subject}` }) },
     { id: 'chrono', title: 'Хронология', text: 'Төрт оқиғаны ерте болғанынан бастап ретте.', color: 'purple', icon: ListOrdered, only: 'history',
       count: `рекорд: ${bestScore('chronology')} / 5`, disabled: events.length < 8, onClick: () => setRun({ kind: 'chrono' }) },
-    { id: 'dates', title: 'Дата ↔ оқиға', text: 'Оқиғаның жылын тап немесе жылдан оқиғаны таны.', color: 'teal', icon: CalendarClock, only: 'history',
+    { id: 'dates', pro: true, title: 'Дата ↔ оқиға', text: 'Оқиғаның жылын тап немесе жылдан оқиғаны таны.', color: 'teal', icon: CalendarClock, only: 'history',
       count: `${ofKinds(['date', 'event']).length} сұрақ`,
       onClick: () => play('Дата ↔ оқиға', 'practice', shuffle(ofKinds(['date', 'event'])).slice(0, 15)) },
-    { id: 'people', title: 'Тұлға ↔ дерек', text: 'Тұлғалар, ескерткіштер және ұғымдар.', color: 'orange', icon: Users, only: 'history',
+    { id: 'people', pro: true, title: 'Тұлға ↔ дерек', text: 'Тұлғалар, ескерткіштер және ұғымдар.', color: 'orange', icon: Users, only: 'history',
       count: `${ofKinds(['person', 'fact', 'term', 'meaning']).length} сұрақ`,
       onClick: () => play('Тұлға ↔ дерек', 'practice', shuffle(ofKinds(['person', 'fact', 'term', 'meaning'])).slice(0, 15)) },
-    { id: 'hard', title: 'Қиын есептер', text: 'Тек C деңгейіндегі сұрақтар.', color: 'teal', icon: Flame, only: 'math',
+    { id: 'hard', pro: true, title: 'Қиын есептер', text: 'Тек C деңгейіндегі сұрақтар.', color: 'teal', icon: Flame, only: 'math',
       count: `${inSection.filter((q) => q.difficulty === 'hard').length} сұрақ`,
       onClick: () => play('Қиын есептер', 'practice', shuffle(inSection.filter((q) => q.difficulty === 'hard')).slice(0, 10)) },
   ];
@@ -139,7 +143,11 @@ export function TrainerMain() {
       {pool && (
         <div className="tr-modes">
           {modes.filter((m) => !m.only || m.only === subject).map((m) => (
-            <button key={m.id} type="button" className="tr-mode" data-color={m.color} onClick={m.onClick} disabled={m.disabled}
+            <button key={m.id} type="button" className="tr-mode" data-color={m.color} onClick={() => {
+                if (m.pro && !pro) return setGate(`«${m.title}» Pro-да ашық. Тегін тарифте: тақырып бойынша жаттығу, хронология және күніне ${FREE_LIMITS.blitzPerDay} блиц.`);
+                if (m.id === 'blitz' && !pro && !takeDaily('blitz', FREE_LIMITS.blitzPerDay)) return setGate('Тегін тарифте күніне 1 блиц. Pro-да блиц шексіз.');
+                m.onClick();
+              }} disabled={m.disabled} data-pro={m.pro && !pro ? '' : undefined}
               aria-expanded={m.id === 'topic' ? picking : undefined}>
               <span className="tr-mode-icon"><m.icon size={22} aria-hidden="true" /></span>
               <strong>{m.title}</strong>
@@ -179,6 +187,7 @@ export function TrainerMain() {
       {run?.kind === 'player' && (
         <TrainerPlayer {...run} subject={subject} onClose={() => { setRun(null); refresh((n) => n + 1); }} />
       )}
+      {gate && <ProGate reason={gate} onClose={() => setGate(null)} />}
       {run?.kind === 'chrono' && (
         <ChronologyGame events={events} title={`Хронология · ${sectionName}`} onClose={() => { setRun(null); refresh((n) => n + 1); }} />
       )}

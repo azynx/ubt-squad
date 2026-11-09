@@ -33,6 +33,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
   const [mode, setMode] = useState<'login' | 'register' | 'forgot'>(initialMode);
   const [inApp] = useState(() => inAppBrowserName());
   const [linkCopied, setLinkCopied] = useState(false);
+  const [agreed, setAgreed] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
@@ -72,6 +73,10 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
 
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (mode === 'register' && !agreed) {
+      setErrorMessage('Тіркелу үшін Пайдаланушы келісімі мен Құпиялылық саясатына келісуің керек');
+      return;
+    }
     setErrorMessage('');
     setSuccessMessage('');
     setStageError(null);
@@ -359,6 +364,15 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
             </div>
           )}
 
+          {mode === 'register' && (
+            <label className="flex items-start gap-2.5 text-xs leading-snug text-slate-300 cursor-pointer">
+              <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} required className="mt-0.5 w-4 h-4 accent-amber-500 shrink-0" />
+              <span>
+                <a href="/legal/terms.html" target="_blank" rel="noreferrer" className="underline text-amber-300">Пайдаланушы келісімін</a> оқыдым және қабылдаймын, дербес деректерімді <a href="/legal/privacy.html" target="_blank" rel="noreferrer" className="underline text-amber-300">Құпиялылық саясатына</a> сәйкес өңдеуге келісемін. 18-ге толмасам, ата-анамның (заңды өкілімнің) келісімі бар.
+              </span>
+            </label>
+          )}
+
           <button
             type="submit"
             disabled={loading}
@@ -419,6 +433,9 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
               </svg>
               Google арқылы кіру
             </button>
+            <p className="text-[11px] leading-snug text-slate-400 text-center mt-2">
+              Жалғастыру арқылы <a href="/legal/terms.html" target="_blank" rel="noreferrer" className="underline text-slate-300">Пайдаланушы келісімі</a> мен <a href="/legal/privacy.html" target="_blank" rel="noreferrer" className="underline text-slate-300">Құпиялылық саясатын</a> қабылдайсың.
+            </p>
           </div>
         )}
 

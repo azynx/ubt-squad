@@ -4,7 +4,7 @@ import { askAliTutor, askAliVisual, parseTutorRequest, takeTutorRequest } from '
 import type { AuthenticatedRequest } from './server/apiAuth';
 import { requireFirebaseAuth, requireFounder, requireTelegramWebhookSecret, createUserRateLimit } from './server/apiAuth';
 import { registerTrustedMutations } from './server/trustedMutations';
-import { registerSquadChat } from './server/squadChat';
+import { registerSquadChat, takeAiQuota } from './server/squadChat';
 import { registerContentFactory } from './server/contentFactory/routes';
 import { blockPrivateArtifacts } from './server/privateArtifacts';
 import path from 'path';
@@ -248,6 +248,19 @@ app.post('/api/ai/process-material', async (req, res) => {
     if (!text || text.length < 50) {
       return res.status(400).json({
         error: 'Материалдың мәтіні оқу пакетін жасау үшін тым қысқа (кемінде 50 таңба қажет).'
+      });
+    }
+
+    // Free plan: 1 generation a day; Pro: 15 (server-enforced).
+    const uid = (req as AuthenticatedRequest).firebaseUser?.uid;
+    if (!uid) return res.status(401).json({ error: 'Кіру қажет.' });
+    const quota = await takeAiQuota(uid, 'material', 1, 15);
+    if (!quota.ok) {
+      return res.status(429).json({
+        error: quota.plan === 'pro'
+          ? 'Бүгінгі 15 генерация таусылды. Ертең қайта жаса.'
+          : 'Тегін тарифте күніне 1 генерация. Pro-да күніне 15 генерация.',
+        limitReached: true, plan: quota.plan,
       });
     }
 

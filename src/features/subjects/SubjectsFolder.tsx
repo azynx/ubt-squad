@@ -5,6 +5,7 @@ import { SUBJECTS, loadSubjectContent, loadSubjectQuestions, subjectMeta, type S
 import type { LessonBlock, SubjectContent, SubjectQuestion, VideoLesson } from '../../data/subjects/types';
 import { LessonPlayer } from './LessonPlayer';
 import { doneBlocks, saveBlock } from './progress';
+import { FREE_LIMITS, ProGate, dailyLeft, takeDaily, usePro } from '../unt/gate';
 
 export const SUBJECT_COLORS: Record<SubjectMeta['color'], string> = {
   lime: '#7ac70c', yellow: '#e5a800', pink: '#ce82ff', purple: '#8e6cf0', teal: '#00b8a9',
@@ -99,8 +100,15 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
   const nextTopic = topics.find((t) => (content?.topics[t.id]?.blocks.length ?? 0) > 0 && !isTopicDone(t.id))?.id;
   let nodeIndex = 0;
 
+  const { pro } = usePro();
+  const [gate, setGate] = useState<string | null>(null);
   const startTest = (title: string, pool: SubjectQuestion[], count: number, id: string) => {
-    if (pool.length) setRun({ block: testBlock(id, title, pool, count), mode: 'test' });
+    if (!pool.length) return;
+    if (!pro && !takeDaily('topic-tests', FREE_LIMITS.topicTestsPerDay)) {
+      setGate(`Тегін тарифте күніне ${FREE_LIMITS.topicTestsPerDay} тест. Сабақтар мен видеолар шектеусіз. Pro-да тесттер де шексіз.`);
+      return;
+    }
+    setRun({ block: testBlock(id, title, pool, count), mode: 'test' });
   };
 
   return (
@@ -162,7 +170,7 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
           </div>
           <div className="ln-card">
             <h2 className="ln-side-title"><Trophy size={18} aria-hidden="true" /> Жалпы тест</h2>
-            <p className="ln-side-text">Барлық тақырыптан аралас 20 сұрақ.</p>
+            <p className="ln-side-text">Барлық тақырыптан аралас 20 сұрақ.{!pro && ` Бүгін тағы ${dailyLeft('topic-tests', FREE_LIMITS.topicTestsPerDay)} тегін тест.`}</p>
             <button type="button" className="ln-btn ln-btn--wide" disabled={!questions?.length}
               onClick={() => startTest(`${meta.kk}: жалпы тест`, questions ?? [], 20, `test-${subjectId}`)}>Бастау</button>
           </div>
@@ -187,6 +195,7 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
           onClose={() => setOpenTopic(null)}
         />
       )}
+      {gate && <ProGate reason={gate} onClose={() => setGate(null)} />}
       {run && (
         <LessonPlayer block={run.block} mode={run.mode}
           onDone={(score) => { if (run.save) saveBlock(subjectId, run.save, score); }}

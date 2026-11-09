@@ -4,20 +4,26 @@ import { usePlan } from './plan';
 import '../subjects/learn.css';
 import './unt.css';
 
-// Prices are not decided yet: set them here when they are (null = «жақында»).
-const PLANS: { id: string; name: string; months: number; price: number | null; best?: boolean }[] = [
-  { id: 'pro-1', name: 'Pro — 1 ай', months: 1, price: null },
-  { id: 'pro-3', name: 'Pro — 3 ай', months: 3, price: null, best: true },
-  { id: 'pro-6', name: 'Pro — 6 ай', months: 6, price: null },
+// Prices agreed with the owner (2026-11). Payment needs a seller (ИП/ТОО), so buying is not open yet.
+const PLANS: { id: string; name: string; months: number; price: number; best?: boolean }[] = [
+  { id: 'pro-1', name: 'Pro — 1 ай', months: 1, price: 2490 },
+  { id: 'pro-3', name: 'Pro — 3 ай', months: 3, price: 5990, best: true },
+  { id: 'pro-6', name: 'Pro — 6 ай', months: 6, price: 8990 },
 ];
 
-// Draft of what each plan gives; only the chat limit is enforced today.
+// What each plan gives. Free keeps all learning; Pro adds depth and removes limits.
 const FEATURES: [string, string | boolean, string | boolean][] = [
-  ['Пәндер: микро-сабақтар, видео, тесттер', true, true],
-  ['Тренажер: блиц, хронология, қатемен жұмыс', true, true],
-  ['Пробный ҰБТ және апталық сынақ тестер', true, true],
-  ['Грантқа түсу мүмкіндігінің болжамы', true, true],
+  ['Пәндер: барлық микро-сабақтар мен видео', true, true],
+  ['Пәндер: тақырып, бөлім және пән тесттері', 'күніне 3 тест', 'шексіз'],
+  ['Тренажер: тақырып бойынша, хронология', true, true],
+  ['Тренажер: блиц 60 секунд', 'күніне 1', 'шексіз'],
+  ['Тренажер: қатемен жұмыс, дата ↔ оқиға, тұлға ↔ дерек, қиын есептер', false, true],
+  ['ҰБТ: осы аптаның сынақ тесті', true, true],
+  ['ҰБТ: шексіз пробный ҰБТ және өткен апталар мұрағаты', false, true],
+  ['Нәтиженің толық талдауы: әлсіз тақырыптар, уақыт, түсіндірмелер', 'тек жалпы балл', true],
+  ['Грантқа түсу мүмкіндігі', false, true],
   ['SQUAD көмекші (ИИ)', 'күніне 5 хабарлама', 'шексіз'],
+  ['Кітаптар, мақсаттар, кітапхана, сквад чаты, шайқастар', true, true],
 ];
 
 export function Subscription() {
@@ -34,8 +40,8 @@ export function Subscription() {
         {PLANS.map((p) => (
           <article key={p.id} className="ln-card ux-plan" data-best={p.best || undefined}>
             <div className="ux-plan-head"><strong>{p.name}</strong>{p.best && <span>Ең тиімді</span>}</div>
-            <p className="ux-price">{p.price ? `${p.price.toLocaleString('ru-RU')} ₸` : 'Бағасы жақында'}</p>
-            {p.price && p.months > 1 && <small className="ln-side-text">{Math.round(p.price / p.months).toLocaleString('ru-RU')} ₸ / ай</small>}
+            <p className="ux-price">{p.price.toLocaleString('ru-RU')} ₸</p>
+            {p.months > 1 && <small className="ln-side-text">{Math.round(p.price / p.months).toLocaleString('ru-RU')} ₸ / ай</small>}
             <button type="button" className="ln-btn ln-btn--wide" disabled><Lock size={16} aria-hidden="true" />Төлем жақында қосылады</button>
           </article>
         ))}
@@ -55,7 +61,7 @@ export function Subscription() {
             ))}
           </tbody>
         </table>
-        <p className="ln-sources">Тариф мазмұны мен бағасы әлі талқылануда. Төлем қосылғанда мерзім біткенде картадан ақша автоматты түрде шешілмейді, прогресің сақталады.</p>
+        <p className="ln-sources">Төлем жақында қосылады. Алдын ала төлем: мерзім біткенде картадан ақша автоматты түрде шешілмейді, прогресің сақталады.</p>
       </section>
     </div>
   );

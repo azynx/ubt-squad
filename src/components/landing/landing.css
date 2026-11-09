@@ -1557,7 +1557,7 @@
 }
 /* ---------------- Big footer: link columns + filled-bubble wordmark ---------------- */
 .lp-footer--big { padding: 56px 0 calc(28px + env(safe-area-inset-bottom)); overflow: hidden; }
-.lpf-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; max-width: 760px; }
+.lpf-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
 .lpf-cols h2 { margin: 0 0 14px; font: 800 15px/1.2 var(--b-font-display); color: var(--b-text); }
 .lpf-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .lpf-cols a, .lpf-cols button { padding: 0; border: 0; background: none; color: var(--b-text-2); font: 600 15px/1.35 var(--b-font-text); text-decoration: none; cursor: pointer; text-align: left; }
@@ -1572,6 +1572,5 @@
 .lpf-legal p:first-child { color: var(--b-text-2); font-weight: 700; }
 @media (max-width: 640px) {
   .lpf-cols { grid-template-columns: 1fr 1fr; }
-  .lpf-cols > div:last-child { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { .lpf-bubble::after { transition: none; } }

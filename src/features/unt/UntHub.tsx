@@ -4,6 +4,7 @@ import { useApp } from '../../context/AppContext';
 import { subjectMeta } from '../../data/subjects/registry';
 import { ExamPlayer } from './ExamPlayer';
 import { ResultView } from './ResultView';
+import { ProGate, usePro } from './gate';
 import { SquadChat } from './SquadChat';
 import {
   EXAM_MINUTES, PAIRS, buildExam, chance, loadDraft, loadResults, saveDraft, saveResult, score, weeklyTests,
@@ -29,6 +30,8 @@ export function UntHub() {
   const [result, setResult] = useState<{ r: ExamResult; sections: ExamSection[]; st: ExamState; previous?: ExamResult } | null>(null);
   const [results, setResults] = useState<ExamResult[]>(loadResults);
   const [draft, setDraft] = useState<ExamDraft | null>(loadDraft);
+  const { pro } = usePro();
+  const [gate, setGate] = useState<string | null>(null);
   const [target, setTarget] = useState(() => { try { return Number(localStorage.getItem('ubt-target')) || 100; } catch { return 100; } });
 
   const weekly = useMemo(() => weeklyTests(), []);
@@ -120,7 +123,7 @@ export function UntHub() {
               ))}
             </div>
           ) : <p className="ux-muted">Алғашқы сынақты тапсырсаң, мұнда әр нәтиже бланктегі белгі сияқты толады: бір дөңгелек — 20 балл.</p>}
-          <button type="button" className="ln-btn ln-btn--ghost ux-paper-btn" onClick={() => open('mock')} disabled={!!loading}>
+          <button type="button" className="ln-btn ln-btn--ghost ux-paper-btn" onClick={() => (pro ? open('mock') : setGate('Жаңа сұрақтармен пробный ҰБТ-ны шексіз тапсыру Pro-да. Тегін тарифте осы аптаның сынақ тесті ашық.'))} disabled={!!loading}>
             <GraduationCap size={18} aria-hidden="true" />{loading === 'mock' ? 'Дайындалуда…' : 'Пробный ҰБТ (жаңа сұрақтар)'}
           </button>
         </article>
@@ -141,7 +144,7 @@ export function UntHub() {
                 <b>№{w.no}</b>
                 <span>{done ? `${done.total}/${done.maxTotal}` : w.open ? 'ашық' : `${w.days} күннен кейін`}</span>
                 <small>{day(w.opens)}</small>
-                {w.open && !done && <button type="button" onClick={() => open('weekly', w.no)} disabled={!!loading} aria-label={`№${w.no} сынақты бастау`}><Play size={14} aria-hidden="true" /></button>}
+                {w.open && !done && <button type="button" onClick={() => (pro || w.no === current.no ? open('weekly', w.no) : setGate(`Өткен апталардың сынақтары (мұрағат) Pro-да ашық. Тегін тарифте осы аптаның №${current.no} сынағы ашық.`))} disabled={!!loading} aria-label={`№${w.no} сынақты бастау`}><Play size={14} aria-hidden="true" /></button>}
                 {!w.open && <Lock size={14} aria-hidden="true" className="ux-stub-lock" />}
               </li>
             );
@@ -149,7 +152,15 @@ export function UntHub() {
         </ol>
       )}
 
-      {tab === 'chance' && (
+      {tab === 'chance' && !pro && (
+        <section className="ln-card ux-chance">
+          <h2>Грантқа түсу мүмкіндігі</h2>
+          <p className="ln-side-text">Мақсат балыңа жету мүмкіндігін сынақ нәтижелерің бойынша есептейміз. Бұл Pro мүмкіндігі.</p>
+          <button type="button" className="ln-btn" onClick={() => setActiveTab('subscription')}>Pro-ны көру</button>
+        </section>
+      )}
+
+      {tab === 'chance' && pro && (
         <section className="ln-card ux-chance">
           <h2>Грантқа түсу мүмкіндігі</h2>
           <p className="ln-side-text">Мамандығыңның өткен жылғы грант балын ресми дереккөзден қарап, төменге жаз. Мүмкіндік соңғы 5 нәтижеңнің орташасы мен тұрақтылығынан есептеледі. Бұл болжам, кепілдік емес.</p>
@@ -178,7 +189,8 @@ export function UntHub() {
 
       {run && <ExamPlayer title={run.title} sections={run.sections} minutes={EXAM_MINUTES} initial={run.initial}
         onChange={persist} onFinish={finish} onClose={() => setRun(null)} />}
-      {result && <ResultView {...result} onStudy={() => setActiveTab('subjects')} onClose={() => setResult(null)} />}
+      {gate && <ProGate reason={gate} onClose={() => setGate(null)} />}
+      {result && <ResultView {...result} full={pro} onUpgrade={() => setActiveTab('subscription')} onStudy={() => setActiveTab('subjects')} onClose={() => setResult(null)} />}
     </div>
   );
 }

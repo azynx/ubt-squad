@@ -22,7 +22,7 @@ import { allGrade10Lessons } from '../../data/aliCourse/grade10Data';
 import { allGrade6Lessons } from '../../data/aliCourse/grade6Data';
 import { allGrade78Lessons } from '../../data/aliCourse/grade78Data';
 import { AliLesson } from '../../data/aliCourse/types';
-import { AliPaywall } from './AliPaywall';
+import { FREE_LIMITS, ProGate, takeDailyUnique, usePro } from '../../features/unt/gate';
 import { AliLessonPlayer } from './AliLessonPlayer';
 import { AliMethodsView } from './AliMethodsView';
 import { AliMistakesBankView } from './AliMistakesBankView';
@@ -45,6 +45,8 @@ export const AliCourseMain: React.FC = () => {
 
   // Access state
   const [hasAccess, setHasAccess] = useState<boolean>(false);
+  const { pro } = usePro();
+  const [gate, setGate] = useState<string | null>(null);
   const [isCheckingAccess, setIsCheckingAccess] = useState<boolean>(true);
 
   // Current grade lessons
@@ -132,9 +134,11 @@ export const AliCourseMain: React.FC = () => {
   }
 
   // If no access, show paywall
-  if (!hasAccess && !isAdmin) {
-    return <AliPaywall userEmail={currentUser?.email} onRefreshAccess={checkUserAccess} />;
-  }
+  // Free plan: two different lessons a day. Pro, earlier course access and admins: no limit.
+  const openLesson = (lesson: AliLesson) => {
+    if (pro || hasAccess || isAdmin || takeDailyUnique('ali-lessons', lesson.id, FREE_LIMITS.aliLessonsPerDay)) setActiveLesson(lesson);
+    else setGate(`Тегін тарифте Али курсынан күніне ${FREE_LIMITS.aliLessonsPerDay} сабақ ашылады. Ертең жаңа сабақтар ашылады, ал Pro-да курс шектеусіз.`);
+  };
 
   // User has access -> Show Course UI
   const gradeDone = currentGradeLessons.filter((l) => completedLessons[l.id]?.completed).length;
@@ -240,14 +244,14 @@ export const AliCourseMain: React.FC = () => {
             if (l6) {
               setSelectedGrade(6);
               setInitialLessonStage('video');
-              setActiveLesson(l6);
+              openLesson(l6);
               return;
             }
             const l10 = allGrade10Lessons.find((l) => l.id === topicId);
             if (l10) {
               setSelectedGrade(10);
               setInitialLessonStage('video');
-              setActiveLesson(l10);
+              openLesson(l10);
               return;
             }
           }}
@@ -320,11 +324,12 @@ export const AliCourseMain: React.FC = () => {
               lessons={currentGradeLessons}
               progress={completedLessons}
               isAdmin={isAdmin}
-              onOpen={(lesson) => setActiveLesson(lesson)}
+              onOpen={(lesson) => openLesson(lesson)}
             />
           )}
         </div>
       )}
+      {gate && <ProGate reason={gate} onClose={() => setGate(null)} />}
     </div>
     </MotionRoot>
   );

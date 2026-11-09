@@ -7,6 +7,7 @@ const COPY = {
     links: [['Пәндер мен микро-сабақтар', 'subjects'], ['Тренажер', 'trainer'], ['Пробный ҰБТ', 'unt_class'], ['Апталық сынақ тестер', 'unt_class']],
     subjectLinks: ['Қазақстан тарихы', 'Математикалық сауаттылық', 'Математика', 'Физика', 'Химия', 'Биология'],
     tariffs: 'Тарифтер', install: 'Телефонға орнату', signIn: 'Кіру', top: 'Жоғары',
+    docs: 'Құжаттар', terms: 'Пайдаланушы келісімі', privacy: 'Құпиялылық саясаты',
     note: 'ҰБТ SQUAD — ҰБТ-ға дайындалуға арналған тәуелсіз оқу платформасы. Ұлттық тестілеу орталығымен және ҒЖБМ-мен байланысы жоқ. Платформадағы тапсырмалар мен сынақтар — оқу материалы, ресми ҰБТ тапсырмалары емес.',
   },
   ru: {
@@ -14,6 +15,7 @@ const COPY = {
     links: [['Предметы и микроуроки', 'subjects'], ['Тренажёр', 'trainer'], ['Пробный ЕНТ', 'unt_class'], ['Еженедельные пробники', 'unt_class']],
     subjectLinks: ['История Казахстана', 'Математическая грамотность', 'Математика', 'Физика', 'Химия', 'Биология'],
     tariffs: 'Тарифы', install: 'Установить на телефон', signIn: 'Войти', top: 'Наверх',
+    docs: 'Документы', terms: 'Пользовательское соглашение', privacy: 'Политика конфиденциальности',
     note: 'ҰБТ SQUAD — независимая учебная платформа для подготовки к ЕНТ. Не связана с Национальным центром тестирования и МНВО. Задания и пробники на платформе — учебные материалы, а не официальные задания ЕНТ.',
   },
 };
@@ -50,6 +52,15 @@ export function LandingFooter({ language, onStart }: { language: 'kk' | 'ru'; on
               <li><button type="button" onClick={() => setInstall(true)}>{c.install}</button></li>
               <li><button type="button" onClick={onStart}>{c.signIn}</button></li>
               <li><a href="#landing-top">{c.top}</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>{c.docs}</h2>
+            <ul>
+              <li><a href={`/legal/terms.html${language === 'ru' ? '#ru' : ''}`}>{c.terms}</a></li>
+              <li><a href={`/legal/privacy.html${language === 'ru' ? '#ru' : ''}`}>{c.privacy}</a></li>
+              <li><a href="mailto:squadubt@gmail.com">squadubt@gmail.com</a></li>
+              <li><a href="tel:+77053541276">+7 705 354 12 76</a></li>
             </ul>
           </div>
         </nav>
