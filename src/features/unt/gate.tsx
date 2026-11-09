@@ -5,7 +5,7 @@ import { usePlan } from './plan';
 import '../subjects/learn.css';
 
 /** Free-plan limits. The chat limit is enforced on the server (server/squadChat.ts). */
-export const FREE_LIMITS = { topicTestsPerDay: 3, blitzPerDay: 1 };
+export const FREE_LIMITS = { topicTestsPerDay: 3, blitzPerDay: 1, aliLessonsPerDay: 2 };
 
 export function usePro() {
   const { info } = usePlan();
@@ -28,6 +28,18 @@ export function takeDaily(key: string, limit: number): boolean {
   if (left <= 0) return false;
   try { localStorage.setItem(`ubt-quota-${key}`, JSON.stringify({ day: today(), count: limit - left + 1 })); } catch { /* not counted */ }
   return true;
+}
+
+/** Counts distinct items a day (e.g. lessons): reopening one already opened today is free. */
+export function takeDailyUnique(key: string, id: string, limit: number): boolean {
+  try {
+    const v = JSON.parse(localStorage.getItem(`ubt-quota-${key}`) || 'null');
+    const ids: string[] = v?.day === today() ? v.ids ?? [] : [];
+    if (ids.includes(id)) return true;
+    if (ids.length >= limit) return false;
+    localStorage.setItem(`ubt-quota-${key}`, JSON.stringify({ day: today(), ids: [...ids, id] }));
+    return true;
+  } catch { return true; }
 }
 
 /** Explains what Pro adds when a free learner reaches a Pro feature or a daily limit. */

@@ -216,6 +216,12 @@ export const ContentCenter: React.FC = () => {
       });
 
       const data = await res.json();
+      if (res.status === 429 || res.status === 401) {
+        // Daily limit (free 1, Pro 15): say so instead of falling back to local questions.
+        addXpNotification(0, data.error || 'Бүгінгі генерация лимиті таусылды.');
+        setIsGenerating(false);
+        return;
+      }
       if (res.ok && data.studyPackage?.questions) {
         setGeneratedQuestions(data.studyPackage.questions);
         addXpNotification(30, `${data.studyPackage.questions.length} сұрақ сәтті құрастырылды!`);

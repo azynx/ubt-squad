@@ -35,6 +35,23 @@ async function take(uid: string, limit: number): Promise<number | null> {
   });
 }
 
+/**
+ * Daily AI quota for other features (e.g. quiz generation from materials), counted in
+ * aiUsage/{uid}_{kind}_{day}. Returns the plan so the caller can word the refusal.
+ */
+export async function takeAiQuota(uid: string, kind: string, freeLimit: number, proLimit: number) {
+  const { plan } = await getPlan(uid);
+  const limit = plan === 'pro' ? proLimit : freeLimit;
+  const ref = serverDb.doc(`aiUsage/${uid}_${kind}_${almatyDay()}`);
+  const ok = await serverDb.runTransaction(async (tx) => {
+    const count = Number((await tx.get(ref)).data()?.count) || 0;
+    if (count >= limit) return false;
+    tx.set(ref, { uid, kind, day: almatyDay(), count: FieldValue.increment(1), updatedAt: new Date().toISOString() }, { merge: true });
+    return true;
+  });
+  return { ok, plan, limit };
+}
+
 const SYSTEM = `Сен — «ҰБТ SQUAD көмекшісі», Қазақстандағы ҰБТ-ға дайындалатын оқушыларға көмектесетін жылы, қысқа сөйлейтін тәлімгерсің.
 Ережелер:
 - Оқушы қай тілде жазса, сол тілде жауап бер (әдетте қазақша).
