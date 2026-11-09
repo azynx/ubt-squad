@@ -259,3 +259,13 @@
 @media (prefers-reduced-motion: reduce) {
   .ux-stamp, .ux-subj-bar i, .ux-q, .ux-timer[data-low] { animation: none !important; }
 }
+
+/* free plan: the detailed analysis is visible but locked */
+.ux-locked { position: relative; display: grid; gap: 16px; }
+.ux-locked-body { display: grid; gap: 16px; }
+.ux-locked[data-locked] .ux-locked-body { max-height: 460px; overflow: hidden; filter: blur(6px) saturate(.7); pointer-events: none; user-select: none;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.ux-lock-card { position: absolute; z-index: 2; left: 50%; top: 110px; translate: -50% 0; width: min(420px, calc(100% - 32px)); display: grid; justify-items: center; gap: 10px;
+  padding: 24px; border-radius: 22px; background: var(--ln-card, #1b1b1b); color: var(--ln-text, #f5f2ea); text-align: center; box-shadow: 0 20px 50px rgb(0 0 0 / .45); }
+.ux-lock-card strong { font: 800 20px/1.2 var(--ln-font); }
+.ux-lock-card p { margin: 0; color: var(--ln-muted); font-size: 14.5px; line-height: 1.45; }

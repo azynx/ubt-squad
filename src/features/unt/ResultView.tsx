@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, BookOpen, Clock, X } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, BookOpen, Clock, Crown, X } from 'lucide-react';
 import { OFFICIAL_SPECIFICATIONS } from '../../curriculum/specifications';
 import { subjectMeta } from '../../data/subjects/registry';
 import { analyse, type ExamResult, type ExamSection, type ExamState } from './exam';
@@ -24,8 +24,10 @@ function useCountUp(to: number, ms = 1100) {
 type Filter = 'wrong' | 'flag' | 'empty' | 'all';
 
 /** The scored answer sheet: one stamped total, then what to work on next. */
-export function ResultView({ r, sections, st, previous, onStudy, onClose }: {
+export function ResultView({ r, sections, st, previous, full = true, onUpgrade, onStudy, onClose }: {
   r: ExamResult; sections: ExamSection[]; st: ExamState; previous?: ExamResult;
+  /** false on the free plan: the detailed analysis is shown locked. */
+  full?: boolean; onUpgrade?: () => void;
   onStudy: () => void; onClose: () => void;
 }) {
   const shown = useCountUp(r.total);
@@ -81,6 +83,16 @@ export function ResultView({ r, sections, st, previous, onStudy, onClose }: {
           ))}
         </section>
 
+        <div className="ux-locked" data-locked={!full || undefined}>
+        {!full && (
+          <div className="ux-lock-card">
+            <Crown size={26} color="#ffc800" aria-hidden="true" />
+            <strong>Толық талдау Pro-да</strong>
+            <p>Әлсіз тақырыптар, деңгей бойынша дәлдік, уақыт талдауы және әр жауаптың түсіндірмесі.</p>
+            <button type="button" className="ln-btn" onClick={() => { onClose(); onUpgrade?.(); }}>Pro-ны көру</button>
+          </div>
+        )}
+        <div className="ux-locked-body" aria-hidden={!full || undefined} inert={!full}>
         <div className="ux-insights">
           <section className="ux-paper">
             <h3>Не қайталау керек</h3>
@@ -152,6 +164,8 @@ export function ResultView({ r, sections, st, previous, onStudy, onClose }: {
             </ol>
           )}
         </section>
+        </div>
+        </div>
       </div>
     </div>
   );

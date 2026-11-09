@@ -232,3 +232,9 @@
   .tr-overlay { padding: 8px; }
   .tr-player { border-radius: 20px; }
 }
+
+/* Pro-only mode on the free plan: a crown corner */
+.tr-mode[data-pro]::after {
+  content: "PRO"; position: absolute; top: 14px; right: 14px; padding: 5px 8px; border-radius: 999px; border: 2px solid var(--tr-ink);
+  background: var(--tr-yellow); font: 800 11px/1 var(--tr-text);
+}
