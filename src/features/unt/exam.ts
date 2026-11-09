@@ -22,9 +22,51 @@ export interface ExamResult {
   testNo?: number;
   pairId: string;
   at: string;
-  sections: { subjectId: string; correct: number; total: number; points: number; maxPoints: number }[];
+  sections: { subjectId: string; correct: number; total: number; points: number; maxPoints: number; seconds?: number }[];
   total: number;
   maxTotal: number;
+  /** Seconds spent in the test. */
+  seconds?: number;
+}
+
+/** What the learner did during a run; kept in a draft so a reload can resume. */
+export interface ExamState {
+  answers: Record<string, number>;
+  flags: string[];
+  struck: Record<string, number[]>;
+  times: Record<string, number>;
+  left: number;
+}
+export interface ExamDraft extends ExamState { seed: string; pairId: string; kind: ExamResult['kind']; testNo?: number; title: string; savedAt: string }
+
+const DRAFT_KEY = 'ubt-exam-draft-v1';
+export function loadDraft(): ExamDraft | null {
+  try { const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); return d && d.left > 0 ? d : null; } catch { return null; }
+}
+export function saveDraft(d: ExamDraft | null) {
+  try { if (d) localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); else localStorage.removeItem(DRAFT_KEY); } catch { /* not remembered */ }
+}
+
+export interface TopicStat { subjectId: string; topicId: string; right: number; total: number }
+/** Accuracy per topic, per difficulty and the slowest questions of a finished run. */
+export function analyse(sections: ExamSection[], st: ExamState) {
+  const topics = new Map<string, TopicStat>();
+  const diff = { easy: [0, 0], medium: [0, 0], hard: [0, 0] } as Record<'easy' | 'medium' | 'hard', [number, number]>;
+  const timed: { id: string; subjectId: string; text: string; seconds: number; right: boolean }[] = [];
+  for (const s of sections) {
+    for (const q of s.questions) {
+      const right = st.answers[q.id] === q.answer;
+      const k = `${s.subjectId}|${q.topicId}`;
+      const t = topics.get(k) ?? { subjectId: s.subjectId, topicId: q.topicId, right: 0, total: 0 };
+      t.total++; if (right) t.right++; topics.set(k, t);
+      diff[q.difficulty][1]++; if (right) diff[q.difficulty][0]++;
+      timed.push({ id: q.id, subjectId: s.subjectId, text: q.text, seconds: st.times[q.id] ?? 0, right });
+    }
+  }
+  const weak = [...topics.values()].filter((t) => t.total >= 2 && t.right / t.total < 0.7)
+    .sort((a, b) => a.right / a.total - b.right / b.total || b.total - a.total).slice(0, 6);
+  const slow = timed.filter((x) => x.seconds > 0).sort((a, b) => b.seconds - a.seconds).slice(0, 3);
+  return { weak, diff, slow };
 }
 
 // Deterministic choice: test №N with the same pair gives everyone the same questions.

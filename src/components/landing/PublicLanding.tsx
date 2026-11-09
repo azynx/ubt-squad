@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { LandingFooter } from './LandingFooter';
 import { ArrowDown, ArrowUpRight, BookOpen, Brain, Menu, NotebookPen, Plus, Rocket, Video, X, XCircle } from "lucide-react";
 import { landingCopy, type LandingCopy, type LandingLanguage } from "./landingCopy";
 import { landingStory, SQUAD_AVATARS } from "./landingStory";
@@ -475,13 +476,7 @@ export function PublicLanding() {
         </section>
       </main>
 
-      <footer className="lp-footer">
-        <div className="lp-wrap lp-footer-inner">
-          <BrandMark />
-          <span className="b-hand lp-footer-motto">{t.footer}</span>
-          <a href="#landing-top">{t.top} ↑</a>
-        </div>
-      </footer>
+      <LandingFooter language={language} onStart={start} />
 
       {auth && <LandingAuthDialog mode={auth} onClose={() => setAuth(null)} t={t} />}
     </div>

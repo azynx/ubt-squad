@@ -1555,3 +1555,23 @@
   /* its wave edges overhang the box */
   content-visibility: visible;
 }
+/* ---------------- Big footer: link columns + filled-bubble wordmark ---------------- */
+.lp-footer--big { padding: 56px 0 calc(28px + env(safe-area-inset-bottom)); overflow: hidden; }
+.lpf-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; max-width: 760px; }
+.lpf-cols h2 { margin: 0 0 14px; font: 800 15px/1.2 var(--b-font-display); color: var(--b-text); }
+.lpf-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lpf-cols a, .lpf-cols button { padding: 0; border: 0; background: none; color: var(--b-text-2); font: 600 15px/1.35 var(--b-font-text); text-decoration: none; cursor: pointer; text-align: left; }
+.lpf-cols a:hover, .lpf-cols button:hover { color: var(--b-yellow); }
+.lpf-mark { display: flex; align-items: center; gap: clamp(10px, 2vw, 24px); margin: clamp(40px, 7vw, 80px) 0 20px; color: var(--b-text); }
+.lpf-word { font: 800 clamp(34px, 9.6vw, 150px)/.85 var(--b-font-display); letter-spacing: -.045em; white-space: nowrap; }
+.lpf-bubble { flex: none; width: clamp(34px, 8.4vw, 128px); aspect-ratio: 1; border-radius: 50%; border: clamp(4px, .8vw, 10px) solid currentColor; position: relative; overflow: hidden; }
+.lpf-bubble::after { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: var(--b-yellow); transform: scale(0); transition: transform 700ms cubic-bezier(.3, 1.5, .5, 1) 150ms; }
+.lpf-mark[data-filled] .lpf-bubble::after { transform: scale(1); }
+.lpf-legal { display: grid; gap: 6px; padding-top: 18px; border-top: 1.5px solid var(--b-line-strong); color: var(--b-text-3); font: 500 13px/1.55 var(--b-font-text); }
+.lpf-legal p { margin: 0; max-width: 90ch; }
+.lpf-legal p:first-child { color: var(--b-text-2); font-weight: 700; }
+@media (max-width: 640px) {
+  .lpf-cols { grid-template-columns: 1fr 1fr; }
+  .lpf-cols > div:last-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .lpf-bubble::after { transition: none; } }

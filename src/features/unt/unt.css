@@ -4,73 +4,11 @@
 .ux-tabbar button { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex: none; }
 .ux-pair { max-width: 520px; }
 .ux-pair select { appearance: auto; }
-.ux-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-.ux-hero h2 { margin: 0 0 6px; font: 800 22px/1.2 var(--ln-font); }
-.ux-hero p { margin: 0; color: var(--ln-muted); font-size: 14.5px; line-height: 1.5; max-width: 620px; }
-.ux-h2 { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; font: 800 18px/1.2 var(--ln-font); }
-.ux-weeks { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
-.ux-week { display: grid; gap: 10px; padding: 16px; }
-.ux-week[data-open] { border-color: var(--ln-green); }
-.ux-week-head { display: flex; align-items: center; gap: 10px; }
-.ux-week-head strong { flex: 1; font-size: 16px; }
-.ux-week-head small { font: 800 12px/1 var(--ln-font); padding: 6px 9px; border-radius: 999px; border: 2px solid var(--ln-line); color: var(--ln-muted); }
-.ux-week-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--ln-card-2); color: var(--ln-muted); }
-.ux-week[data-open] .ux-week-icon { background: color-mix(in srgb, var(--ln-green) 20%, transparent); color: var(--ln-green); }
-.ux-week-icon svg { width: 18px; height: 18px; }
-.ux-week p { margin: 0; display: flex; align-items: center; gap: 6px; color: var(--ln-muted); font-size: 14px; font-weight: 700; }
-.ux-week-lock { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 12px; background: var(--ln-card-2); color: var(--ln-muted); font: 700 13px/1.2 var(--ln-font); }
-.ux-week .ln-btn { justify-self: start; min-height: 40px; }
-.ux-week-score { color: var(--ln-gold) !important; }
-.ux-results { display: grid; gap: 8px; }
-.ux-result-row { display: flex; align-items: center; gap: 16px; padding: 12px 16px; }
-.ux-result-row strong { font: 800 24px/1 var(--tr-display); color: var(--ln-gold); min-width: 90px; }
-.ux-result-row strong small { font-size: 14px; color: var(--ln-muted); }
-.ux-result-row span { display: grid; gap: 2px; font-weight: 700; font-size: 14px; }
-.ux-result-row span small { color: var(--ln-muted); font-weight: 600; }
-
-.ux-result { width: min(640px, 100%); }
-.ux-total { margin: 0; font: 800 44px/1 var(--tr-display); color: var(--ln-gold); }
-.ux-total small { font-size: 20px; color: var(--ln-muted); }
-.ux-table { width: 100%; border-collapse: collapse; }
-.ux-table th, .ux-table td { padding: 10px 8px; border-bottom: 2px solid var(--ln-line); text-align: left; font-size: 14.5px; }
-.ux-table th[scope="row"] { font-weight: 700; }
-.ux-table thead th { color: var(--ln-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
-.ux-table td:last-child, .ux-table th:last-child { text-align: right; }
-.ux-compare td, .ux-compare thead th:not(:first-child) { text-align: center !important; }
-.ux-compare svg { width: 20px; height: 20px; color: var(--ln-green); vertical-align: middle; }
-.ux-review { margin: 0; padding-left: 20px; display: grid; gap: 14px; }
-.ux-review small { color: var(--ln-blue); font-weight: 800; font-size: 12px; text-transform: uppercase; }
-.ux-review p { margin: 4px 0 0; font-size: 14.5px; line-height: 1.45; }
-.ux-right { color: #a5ed6e; font-weight: 800; }
-
 .ux-chance { display: grid; gap: 14px; }
 .ux-chance h2 { margin: 0; }
 .ux-chance .ln-label { max-width: 260px; }
 .ux-chance-out { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
 .ux-chance-out p { margin: 0 0 6px; }
-
-/* exam */
-.ux-exam { grid-template-rows: auto auto 1fr auto; }
-.ux-exam-top { display: flex; align-items: center; gap: 12px; width: min(1000px, 100%); margin: 0 auto; padding: 14px 16px 8px; }
-.ux-exam-title { flex: 1; min-width: 0; font: 800 16px/1.2 var(--ln-font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ux-timer { display: inline-flex; align-items: center; gap: 6px; font: 800 16px/1 var(--ln-font); font-variant-numeric: tabular-nums; padding: 8px 12px; border-radius: 12px; background: var(--ln-card-2); }
-.ux-timer[data-low] { background: color-mix(in srgb, var(--ln-red) 25%, transparent); color: #ff9b9b; }
-.ux-finish { min-height: 42px; padding: 8px 14px; }
-.ux-tabs { display: flex; gap: 8px; overflow-x: auto; width: min(1000px, 100%); margin: 0 auto; padding: 4px 16px 10px; scrollbar-width: none; }
-.ux-tabs button {
-  flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 14px; border-radius: 12px;
-  border: 2px solid var(--ln-line); background: transparent; color: var(--ln-text); font: 800 13px/1 var(--ln-font); cursor: pointer;
-}
-.ux-tabs button small { color: var(--ln-muted); font-weight: 700; }
-.ux-tabs button[aria-pressed="true"] { border-color: var(--ln-blue); background: color-mix(in srgb, var(--ln-blue) 16%, transparent); }
-.ux-q-text { white-space: pre-line; }
-.ux-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; margin-top: 8px; }
-.ux-grid button {
-  min-height: 40px; border-radius: 10px; border: 2px solid var(--ln-line); background: transparent; color: var(--ln-muted);
-  font: 800 13px/1 var(--ln-font); cursor: pointer;
-}
-.ux-grid button[data-done] { background: color-mix(in srgb, var(--ln-blue) 20%, transparent); border-color: var(--ln-blue); color: #7fd4ff; }
-.ux-grid button[aria-current="true"] { outline: 3px solid var(--ln-gold); outline-offset: 1px; color: var(--ln-text); }
 
 /* chat */
 .ux-chat { display: grid; grid-template-rows: auto 1fr auto auto; gap: 12px; min-height: min(70dvh, 640px); padding: 14px; }
@@ -107,9 +45,4 @@
 .ux-plan-head span { font: 800 11px/1 var(--ln-font); padding: 6px 9px; border-radius: 999px; background: var(--ln-blue); color: #fff; }
 .ux-price { margin: 4px 0 0; font: 800 28px/1.1 var(--tr-display); }
 
-@media (max-width: 560px) {
-  .ux-exam-top { flex-wrap: wrap; }
-  .ux-exam-title { order: 3; flex-basis: 100%; }
-  .ux-msg { max-width: 92%; }
-  .ux-result-row strong { min-width: 70px; font-size: 20px; }
-}
+@media (max-width: 560px) { .ux-msg { max-width: 92%; } }
