@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Bookmark, Menu, UserCheck, X } from 'lucide-react';
+import { Bookmark, Menu, PanelLeftClose, PanelLeftOpen, Smartphone, UserCheck, X } from 'lucide-react';
+import { InstallGuide } from './shell/InstallGuide';
 import { useApp } from '../context/AppContext';
 import { UserAvatar } from './common/UserAvatar';
 import { NAV_GROUPS, TAB_BAR, isNavItemActive, useShellLanguage, type NavItem } from './shell/navigation';
@@ -12,6 +13,15 @@ export const Sidebar: React.FC = () => {
   const { activeTab, setActiveTab, mistakes, challenges, currentUser } = useApp();
   const [language] = useShellLanguage();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [installOpen, setInstallOpen] = useState(false);
+  const [railCollapsed, setRailCollapsed] = useState(() => {
+    try { return localStorage.getItem('sq-rail-collapsed') === '1'; } catch { return false; }
+  });
+  useEffect(() => {
+    document.documentElement.dataset.rail = railCollapsed ? 'collapsed' : 'open';
+    try { localStorage.setItem('sq-rail-collapsed', railCollapsed ? '1' : '0'); } catch { /* not remembered */ }
+  }, [railCollapsed]);
+  const toggleRail = () => setRailCollapsed((c) => !c);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isFollowersOpen, setIsFollowersOpen] = useState(false);
   const [profileId, setProfileId] = useState<string | null>(null);
@@ -58,6 +68,7 @@ export const Sidebar: React.FC = () => {
           id={variant === 'rail' ? `nav-item-${item.id}` : undefined}
           className="sq-nav-item"
           aria-current={active ? 'page' : undefined}
+          title={variant === 'rail' ? t(item.kk, item.ru) : undefined}
           onClick={() => go(item.id)}
         >
           <span className="b-bubble sq-nav-bubble" data-state={active ? 'filled' : 'empty'} aria-hidden="true" />
@@ -85,10 +96,20 @@ export const Sidebar: React.FC = () => {
     <>
       {/* Desktop rail */}
       <aside className="sq-rail" aria-label={t('Негізгі навигация', 'Основная навигация')}>
-        <button type="button" className="sq-rail-brand" onClick={() => go('dashboard')}>
-          <BrandMark />
-        </button>
+        <div className="sq-rail-top">
+          <button type="button" className="sq-rail-brand" onClick={() => go('dashboard')}>
+            <BrandMark />
+          </button>
+          <button type="button" className="sq-rail-toggle" onClick={toggleRail} aria-pressed={railCollapsed}
+            aria-label={railCollapsed ? t('Мәзірді ашу', 'Развернуть меню') : t('Мәзірді жабу', 'Свернуть меню')}
+            title={railCollapsed ? t('Мәзірді ашу', 'Развернуть меню') : t('Мәзірді жабу', 'Свернуть меню')}>
+            {railCollapsed ? <PanelLeftOpen aria-hidden="true" /> : <PanelLeftClose aria-hidden="true" />}
+          </button>
+        </div>
         <nav className="sq-rail-nav">{groups('rail')}</nav>
+        <button type="button" className="sq-rail-install" onClick={() => setInstallOpen(true)} title={t('Телефонға орнату', 'Установить на телефон')}>
+          <Smartphone aria-hidden="true" /><span className="sq-nav-label">{t('Телефонға орнату', 'Установить на телефон')}</span>
+        </button>
         <p className="sq-rail-motto">{t('Өзің түсін. Бірге өс.', 'Пойми сам. Расти вместе.')}</p>
       </aside>
 
@@ -177,6 +198,13 @@ export const Sidebar: React.FC = () => {
                     <span className="sq-nav-label">{t('Жазылымдар', 'Подписки')}</span>
                   </button>
                 </li>
+                <li>
+                  <button type="button" className="sq-nav-item" onClick={() => { setIsMenuOpen(false); setInstallOpen(true); }}>
+                    <span className="b-bubble sq-nav-bubble" data-state="empty" aria-hidden="true" />
+                    <Smartphone className="sq-nav-icon" aria-hidden="true" />
+                    <span className="sq-nav-label">{t('Телефонға орнату', 'Установить на телефон')}</span>
+                  </button>
+                </li>
               </ul>
             </div>
           </nav>
@@ -210,6 +238,7 @@ export const Sidebar: React.FC = () => {
           />
         )}
       </React.Suspense>
+      {installOpen && <InstallGuide onClose={() => setInstallOpen(false)} />}
     </>
   );
 };

@@ -4,6 +4,7 @@ import { askAliTutor, askAliVisual, parseTutorRequest, takeTutorRequest } from '
 import type { AuthenticatedRequest } from './server/apiAuth';
 import { requireFirebaseAuth, requireFounder, requireTelegramWebhookSecret, createUserRateLimit } from './server/apiAuth';
 import { registerTrustedMutations } from './server/trustedMutations';
+import { registerSquadChat } from './server/squadChat';
 import { registerContentFactory } from './server/contentFactory/routes';
 import { blockPrivateArtifacts } from './server/privateArtifacts';
 import path from 'path';
@@ -55,6 +56,7 @@ app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
 registerTrustedMutations(app);
+registerSquadChat(app);
 registerContentFactory(app);
 
 // 1. Health check
