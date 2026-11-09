@@ -1,100 +1,190 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Clock, X } from 'lucide-react';
-import type { ExamSection } from './exam';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Bookmark, ClipboardList, Clock, Keyboard, X } from 'lucide-react';
+import type { ExamSection, ExamState } from './exam';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const clock = (s: number) => `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 
-/** ҰБТ-style run: subjects as tabs, free navigation, answers checked only at the end. */
-export function ExamPlayer({ title, sections, minutes, onFinish, onClose }: {
+/**
+ * ҰБТ run built around the answer sheet: the question on the left, the sheet on the right
+ * (a drawer on phones). Answers can be marked on either; nothing is checked until the end.
+ */
+export function ExamPlayer({ title, sections, minutes, initial, onChange, onFinish, onClose }: {
   title: string;
   sections: ExamSection[];
   minutes: number;
-  onFinish: (answers: Record<string, number>) => void;
+  initial?: Partial<ExamState>;
+  onChange: (state: ExamState) => void;
+  onFinish: (state: ExamState) => void;
   onClose: () => void;
 }) {
   const live = useMemo(() => sections.filter((s) => s.questions.length), [sections]);
-  const [sec, setSec] = useState(0);
-  const [pos, setPos] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, number>>({});
-  const [left, setLeft] = useState(minutes * 60);
+  const flat = useMemo(() => live.flatMap((s, si) => s.questions.map((q, qi) => ({ s, si, q, qi }))), [live]);
+  const [at, setAt] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, number>>(initial?.answers ?? {});
+  const [flags, setFlags] = useState<string[]>(initial?.flags ?? []);
+  const [struck, setStruck] = useState<Record<string, number[]>>(initial?.struck ?? {});
+  const [left, setLeft] = useState(initial?.left ?? minutes * 60);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const [confirm, setConfirm] = useState(false);
+  const [help, setHelp] = useState(false);
+  const times = useRef<Record<string, number>>({ ...(initial?.times ?? {}) });
+  const cur = flat[at];
 
+  const state = useCallback((): ExamState => ({ answers, flags, struck, times: { ...times.current }, left }), [answers, flags, struck, left]);
+
+  // Clock: one tick per second, also counted against the question on screen.
   useEffect(() => {
-    const t = window.setInterval(() => setLeft((s) => s - 1), 1000);
+    const t = window.setInterval(() => {
+      setLeft((s) => s - 1);
+      if (cur) times.current[cur.q.id] = (times.current[cur.q.id] ?? 0) + 1;
+    }, 1000);
+    return () => window.clearInterval(t);
+  }, [cur]);
+  useEffect(() => { if (left <= 0) onFinish(state()); }, [left]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Autosave every change, and every 10 s for the clock.
+  useEffect(() => { onChange(state()); }, [answers, flags, struck]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (left % 10 === 0) onChange(state()); }, [left]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
     const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    return () => { window.clearInterval(t); document.body.style.overflow = overflow; };
+    return () => { document.body.style.overflow = overflow; };
   }, []);
-  useEffect(() => { if (left <= 0) onFinish(answers); }, [left]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const s = live[sec];
-  const q = s?.questions[pos];
+  const answer = (id: string, i: number) => setAnswers((a) => {
+    if (a[id] !== i) return { ...a, [id]: i };
+    const { [id]: _, ...rest } = a;
+    return rest;
+  });
+  const flag = (id: string) => setFlags((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id]));
+  const strike = (id: string, i: number) => setStruck((s) => {
+    const list = s[id] ?? [];
+    return { ...s, [id]: list.includes(i) ? list.filter((x) => x !== i) : [...list, i] };
+  });
+  const go = (i: number) => { if (i >= 0 && i < flat.length) setAt(i); };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (confirm || !cur || (e.target as HTMLElement)?.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key.toLowerCase();
+      const letter = 'abcdef'.indexOf(k);
+      const n = letter >= 0 ? letter : Number(k) - 1;
+      if (n >= 0 && n < cur.q.options.length) { answer(cur.q.id, n); e.preventDefault(); }
+      else if (k === 'arrowright') go(at + 1);
+      else if (k === 'arrowleft') go(at - 1);
+      else if (k === 'f') flag(cur.q.id);
+      else if (k === '?') setHelp((h) => !h);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
   const answered = Object.keys(answers).length;
-  const total = live.reduce((n, x) => n + x.questions.length, 0);
-  const go = (d: number) => {
-    if (pos + d >= 0 && pos + d < s.questions.length) setPos(pos + d);
-    else if (d > 0 && sec + 1 < live.length) { setSec(sec + 1); setPos(0); }
-    else if (d < 0 && sec > 0) { setSec(sec - 1); setPos(live[sec - 1].questions.length - 1); }
-  };
+  const flaggedLeft = flags.filter((f) => answers[f] === undefined).length;
 
-  return (
-    <div className="ln-root ln-player ux-exam" role="dialog" aria-modal="true" aria-label={title}>
-      <header className="ux-exam-top">
-        <button type="button" className="ln-x" onClick={onClose} aria-label="Шығу"><X /></button>
-        <strong className="ux-exam-title">{title}</strong>
-        <span className="ux-timer" data-low={left < 600 || undefined}><Clock size={18} aria-hidden="true" />{clock(Math.max(0, left))}</span>
-        <button type="button" className="ln-btn ux-finish" onClick={() => setConfirm(true)}>Аяқтау</button>
-      </header>
-      <nav className="ux-tabs" aria-label="Пәндер">
-        {live.map((x, i) => {
-          const done = x.questions.filter((qq) => answers[qq.id] !== undefined).length;
+  const sheet = (
+    <aside className="ux-sheet" aria-label="Жауап парағы">
+      <div className="ux-sheet-head">
+        <strong>Жауап парағы</strong>
+        <span>{answered}/{flat.length}</span>
+        <button type="button" className="ux-sheet-close" onClick={() => setSheetOpen(false)} aria-label="Парақты жабу"><X size={18} /></button>
+      </div>
+      <div className="ux-sheet-body">
+        {live.map((s, si) => {
+          const base = flat.findIndex((x) => x.si === si);
           return (
-            <button key={x.subjectId} type="button" aria-pressed={i === sec} onClick={() => { setSec(i); setPos(0); }}>
-              {x.name}<small>{done}/{x.questions.length}</small>
-            </button>
+            <section key={s.subjectId} className="ux-sheet-sec">
+              <h3>{s.name}</h3>
+              {s.questions.map((q, qi) => {
+                const idx = base + qi;
+                return (
+                  <div key={q.id} className="ux-row" data-current={idx === at || undefined} data-flag={flags.includes(q.id) || undefined}>
+                    <button type="button" className="ux-row-no" onClick={() => { go(idx); setSheetOpen(false); }} aria-label={`${qi + 1}-сұраққа өту`}>{qi + 1}</button>
+                    {q.options.map((_, i) => (
+                      <button key={i} type="button" className="ux-bubble" data-filled={answers[q.id] === i || undefined}
+                        aria-pressed={answers[q.id] === i} aria-label={`${qi + 1}-сұрақ, ${LETTERS[i]} нұсқасы`}
+                        onClick={() => { answer(q.id, i); go(idx); }}>{LETTERS[i]}</button>
+                    ))}
+                  </div>
+                );
+              })}
+            </section>
           );
         })}
-      </nav>
+      </div>
+    </aside>
+  );
 
-      <div className="ln-player-body">
-        {q && (
-          <div className="ln-step ux-q" key={q.id}>
-            <span className="ln-tag">{s.name} · {pos + 1}/{s.questions.length}</span>
-            <h2 className="ux-q-text">{q.text}</h2>
-            <div className="ln-options">
-              {q.options.map((o, i) => (
-                <button key={i} type="button" className="ln-option" data-state={answers[q.id] === i ? 'picked' : undefined}
-                  onClick={() => setAnswers((a) => ({ ...a, [q.id]: i }))}>
-                  <kbd>{LETTERS[i]}</kbd><span>{o}</span>
+  return (
+    <div className="ln-root ux-exam" role="dialog" aria-modal="true" aria-label={title}>
+      <header className="ux-exam-top">
+        <button type="button" className="ln-x" onClick={onClose} aria-label="Шығу (прогресс сақталады)" title="Шығу: прогресс сақталады"><X /></button>
+        <div className="ux-exam-title"><strong>{title}</strong><small>{cur?.s.name}</small></div>
+        <span className="ux-timer" data-low={left < 600 || undefined} aria-label={`Қалған уақыт ${clock(Math.max(0, left))}`}><Clock size={18} aria-hidden="true" />{clock(Math.max(0, left))}</span>
+        <button type="button" className="ln-x ux-only-wide" onClick={() => setHelp((h) => !h)} aria-label="Пернелер" title="Пернелер"><Keyboard /></button>
+        <button type="button" className="ux-sheet-toggle" onClick={() => setSheetOpen(true)}><ClipboardList size={18} aria-hidden="true" />{answered}/{flat.length}</button>
+        <button type="button" className="ln-btn ux-finish" onClick={() => setConfirm(true)}>Тапсыру</button>
+      </header>
+      <div className="ux-progress" aria-hidden="true"><i style={{ width: `${(answered / Math.max(1, flat.length)) * 100}%` }} /></div>
+
+      <div className="ux-exam-main">
+        <main className="ux-exam-q">
+          {cur && (
+            <div className="ux-q" key={cur.q.id}>
+              <div className="ux-q-meta">
+                <span>{cur.s.name}</span>
+                <span>{cur.qi + 1} / {cur.s.questions.length}</span>
+                <button type="button" className="ux-flag" aria-pressed={flags.includes(cur.q.id)} onClick={() => flag(cur.q.id)}>
+                  <Bookmark size={16} aria-hidden="true" fill={flags.includes(cur.q.id) ? 'currentColor' : 'none'} />{flags.includes(cur.q.id) ? 'Белгіленді' : 'Кейін қайту'}
                 </button>
-              ))}
+              </div>
+              <h2 className="ux-q-text">{cur.q.text}</h2>
+              <div className="ux-options">
+                {cur.q.options.map((o, i) => {
+                  const off = struck[cur.q.id]?.includes(i);
+                  return (
+                    <div key={i} className="ux-option" data-picked={answers[cur.q.id] === i || undefined} data-struck={off || undefined}>
+                      <button type="button" className="ux-option-main" onClick={() => answer(cur.q.id, i)} aria-pressed={answers[cur.q.id] === i}>
+                        <span className="ux-bubble" data-filled={answers[cur.q.id] === i || undefined} aria-hidden="true">{LETTERS[i]}</span>
+                        <span>{o}</span>
+                      </button>
+                      <button type="button" className="ux-strike" onClick={() => strike(cur.q.id, i)} aria-pressed={!!off}
+                        aria-label={off ? `${LETTERS[i]} нұсқасын қайтару` : `${LETTERS[i]} нұсқасын сызып тастау`} title={off ? 'Қайтару' : 'Сызып тастау'}>
+                        <X size={16} aria-hidden="true" />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-            <div className="ux-grid" aria-label="Сұрақтар">
-              {s.questions.map((qq, i) => (
-                <button key={qq.id} type="button" aria-current={i === pos || undefined} data-done={answers[qq.id] !== undefined || undefined}
-                  onClick={() => setPos(i)}>{i + 1}</button>
-              ))}
-            </div>
-          </div>
-        )}
+          )}
+        </main>
+        <div className="ux-sheet-dock" data-open={sheetOpen || undefined} onClick={(e) => e.target === e.currentTarget && setSheetOpen(false)}>{sheet}</div>
       </div>
 
-      <footer className="ln-player-foot">
-        <div className="ln-foot-inner">
-          <button type="button" className="ln-btn ln-btn--ghost" onClick={() => go(-1)} disabled={sec === 0 && pos === 0}><ArrowLeft size={18} aria-hidden="true" />Алдыңғы</button>
-          <span className="ln-kicker">{answered}/{total} жауап</span>
-          <button type="button" className="ln-btn" onClick={() => go(1)} disabled={sec === live.length - 1 && pos === (s?.questions.length ?? 1) - 1}>Келесі<ArrowRight size={18} aria-hidden="true" /></button>
-        </div>
+      <footer className="ux-exam-foot">
+        <button type="button" className="ln-btn ln-btn--ghost" onClick={() => go(at - 1)} disabled={at === 0} aria-label="Алдыңғы сұрақ"><ArrowLeft size={18} aria-hidden="true" /><span className="ux-only-wide">Алдыңғы</span></button>
+        <span className="ux-foot-mid">{flaggedLeft > 0 ? `${flaggedLeft} белгіленген сұрақ жауапсыз` : `${flat.length - answered} сұрақ жауапсыз`}</span>
+        <button type="button" className="ln-btn" onClick={() => go(at + 1)} disabled={at === flat.length - 1} aria-label="Келесі сұрақ"><span className="ux-only-wide">Келесі</span><ArrowRight size={18} aria-hidden="true" /></button>
       </footer>
+
+      {help && (
+        <div className="ux-help" role="note">
+          <strong>Пернелер</strong>
+          <span><kbd>1</kbd>–<kbd>5</kbd> не <kbd>A</kbd>–<kbd>E</kbd> жауап белгілеу</span>
+          <span><kbd>←</kbd> <kbd>→</kbd> сұрақтар арасында жүру</span>
+          <span><kbd>F</kbd> кейін қайту белгісі</span>
+          <span><kbd>×</kbd> қате деп ойлаған нұсқаны сызып тастау</span>
+        </div>
+      )}
 
       {confirm && (
         <div className="ln-sheet-wrap" onClick={(e) => e.target === e.currentTarget && setConfirm(false)}>
-          <div className="ln-sheet" role="alertdialog" aria-modal="true" aria-label="Тестті аяқтау">
-            <h2 style={{ margin: 0 }}>Тестті аяқтайсың ба?</h2>
-            <p className="ln-copy">{answered}/{total} сұраққа жауап бердің.{answered < total ? ` ${total - answered} сұрақ бос қалады.` : ''}</p>
+          <div className="ln-sheet" role="alertdialog" aria-modal="true" aria-label="Тестті тапсыру">
+            <h2 style={{ margin: 0 }}>Тестті тапсырасың ба?</h2>
+            <p className="ln-copy">{answered}/{flat.length} сұраққа жауап бердің.{flat.length - answered > 0 ? ` ${flat.length - answered} сұрақ бос қалады.` : ''}{flaggedLeft ? ` ${flaggedLeft} белгіленген сұрақ жауапсыз.` : ''}</p>
             <div className="ln-row">
-              <button type="button" className="ln-btn" onClick={() => onFinish(answers)}>Иә, аяқтау</button>
+              <button type="button" className="ln-btn" onClick={() => onFinish(state())}>Тапсыру</button>
               <button type="button" className="ln-btn ln-btn--ghost" onClick={() => setConfirm(false)}>Жалғастыру</button>
             </div>
           </div>
