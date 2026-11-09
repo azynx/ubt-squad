@@ -145,7 +145,7 @@ export const MathSection: React.FC = () => {
   return (
     <div className="space-y-6 pb-12 animate-in fade-in duration-300">
       {/* Subject Header */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-sky-950/40 via-slate-900 to-slate-900 border border-sky-500/20 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-sky-950/40 via-slate-900 to-slate-900 border border-sky-500/20 shadow-xl flex flex-col xl:flex-row items-start xl:items-center justify-between gap-6 min-w-0">
         <div>
           <div className="flex items-center gap-2 mb-2">
             <span className="text-3xl">🧮</span>
@@ -163,7 +163,7 @@ export const MathSection: React.FC = () => {
         </div>
 
         {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-3 min-w-0 max-w-full">
           <LevelPicker level={level} onChange={setLevel} />
           <button
             onClick={handleStartFullTest}

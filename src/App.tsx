@@ -34,7 +34,6 @@ const FeynmanLab = named(() => import('./components/FeynmanLab'), 'FeynmanLab');
 const ContentCenter = named(() => import('./components/ContentCenter'), 'ContentCenter');
 const AliCourseMain = named(() => import('./components/aliCourse/AliCourseMain'), 'AliCourseMain');
 const AliCuratorWidget = named(() => import('./components/aliCourse/AliCuratorWidget'), 'AliCuratorWidget');
-const MockUntMain = named(() => import('./components/mockUnt/MockUntMain'), 'MockUntMain');
 const AlinurDjtCourseMain = named(() => import('./components/alinurDjtCourse/AlinurDjtCourseMain'), 'AlinurDjtCourseMain');
 const AdminQuestionManager = named(() => import('./components/questionBank/AdminQuestionManager'), 'AdminQuestionManager');
 const SquadFlowMain = named(() => import('./components/flow/SquadFlowMain'), 'SquadFlowMain');
@@ -47,7 +46,8 @@ const KnowledgeMapMain = React.lazy(() => import('./features/knowledgeMap/Knowle
 const SubjectHubMain = React.lazy(() => import('./features/subjectHub/SubjectHubMain').then(module => ({default:module.SubjectHubMain})));
 const ContentFactoryAdmin = React.lazy(() => import('./features/contentFactory/ContentFactoryAdmin').then(module => ({default:module.ContentFactoryAdmin})));
 const KnowledgeWorldsMain = React.lazy(() => import('./features/knowledgeWorlds/KnowledgeWorldsMain').then(module => ({default:module.KnowledgeWorldsMain})));
-const UntClassMain = React.lazy(() => import('./features/untClass/UntClassMain').then(module => ({default:module.UntClassMain})));
+const UntHub = React.lazy(() => import('./features/unt/UntHub').then(module => ({ default: module.UntHub })));
+const Subscription = React.lazy(() => import('./features/unt/Subscription').then(module => ({ default: module.Subscription })));
 const SubjectsMain = React.lazy(() => import('./features/subjects/SubjectsMain').then(module => ({ default: module.SubjectsMain })));
 const TrainerMain = React.lazy(() => import('./features/trainer/TrainerMain').then(module => ({ default: module.TrainerMain })));
 const LibraryMain = React.lazy(() => import('./features/library/LibraryMain').then(module => ({default:module.LibraryMain})));
@@ -126,7 +126,9 @@ const AppContent: React.FC = () => {
         } else if (tabParam === 'squad-story' || tabParam === 'squad_story' || tabParam === 'story') {
           setActiveTab('squad_story');
         } else if (tabParam === 'mock-unt' || tabParam === 'mock_unt') {
-          setActiveTab('mock_unt');
+          setActiveTab('unt_class');
+        } else if (tabParam === 'subscription' || tabParam === 'zhazylym') {
+          setActiveTab('subscription');
         } else if (tabParam === 'squad_english') {
           setActiveTab('squad_english');
         } else if (tabParam === 'history_chronicle') {
@@ -155,7 +157,10 @@ const AppContent: React.FC = () => {
       case 'squad_planner':
         return <SquadPlannerMain/>;
       case 'unt_class':
-        return <UntClassMain />;
+      case 'mock_unt':
+        return <UntHub />;
+      case 'subscription':
+        return <Subscription />;
       case 'library':
         return <LibraryMain />;
       case 'subjects':
@@ -172,8 +177,6 @@ const AppContent: React.FC = () => {
       case 'flow':
       case 'squad_flow':
         return <SquadFlowMain />;
-      case 'mock_unt':
-        return <MockUntMain />;
       case 'ali_course':
         return <AliCourseMain />;
       case 'djt_course':

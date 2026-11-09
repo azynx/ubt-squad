@@ -74,7 +74,7 @@ export const WeeklyChampionship: React.FC = () => {
             <div className="w-12 h-12 rounded-full bg-slate-700 text-slate-300 flex items-center justify-center font-black text-sm absolute -top-4 shadow-md border-2 border-slate-600">
               🥈 2
             </div>
-            <div className="text-4xl mt-3 mb-2">{allMembers[1].avatar}</div>
+            <div className="text-4xl mt-3 mb-2 w-12 h-12 mx-auto"><AvatarFace avatar={allMembers[1].avatar} fill /></div>
             <h3 className="text-base font-bold text-white">{allMembers[1].name}</h3>
             <p className="text-xs font-mono font-black text-slate-300 mt-1">
               {allMembers[1].weeklyXp} XP (осы аптада)
@@ -93,7 +93,7 @@ export const WeeklyChampionship: React.FC = () => {
             <div className="w-14 h-14 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 text-slate-950 flex items-center justify-center font-black text-base absolute -top-5 shadow-lg shadow-amber-500/30">
               👑 1
             </div>
-            <div className="text-5xl mt-3 mb-2">{allMembers[0].avatar}</div>
+            <div className="text-5xl mt-3 mb-2 w-14 h-14 mx-auto"><AvatarFace avatar={allMembers[0].avatar} fill /></div>
             <h3 className="text-lg font-extrabold text-white">{allMembers[0].name}</h3>
             <p className="text-sm font-mono font-black text-amber-400 mt-1">
               {allMembers[0].weeklyXp} XP (Апталық көшбасшы)
@@ -112,7 +112,7 @@ export const WeeklyChampionship: React.FC = () => {
             <div className="w-12 h-12 rounded-full bg-amber-800 text-amber-200 flex items-center justify-center font-black text-sm absolute -top-4 shadow-md border-2 border-amber-700">
               🥉 3
             </div>
-            <div className="text-4xl mt-3 mb-2">{allMembers[2].avatar}</div>
+            <div className="text-4xl mt-3 mb-2 w-12 h-12 mx-auto"><AvatarFace avatar={allMembers[2].avatar} fill /></div>
             <h3 className="text-base font-bold text-white">{allMembers[2].name}</h3>
             <p className="text-xs font-mono font-black text-amber-600 mt-1">
               {allMembers[2].weeklyXp} XP (осы аптада)
