@@ -7,6 +7,7 @@ import { registerTrustedMutations } from './server/trustedMutations';
 import { registerSquadChat, takeAiQuota } from './server/squadChat';
 import { registerPayments } from './server/payments';
 import { registerContentFactory } from './server/contentFactory/routes';
+import { registerIeltsAi } from './server/ieltsAiService';
 import { blockPrivateArtifacts } from './server/privateArtifacts';
 import path from 'path';
 import dotenv from 'dotenv';
@@ -60,6 +61,7 @@ registerTrustedMutations(app);
 registerSquadChat(app);
 registerPayments(app);
 registerContentFactory(app);
+registerIeltsAi(app);
 
 // 1. Health check
 app.get('/api/health', (req, res) => {

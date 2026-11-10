@@ -199,6 +199,11 @@ service cloud.firestore {
         allow read, write: if isOwner(userId);
       }
 
+      // IELTS course progress (lessons, trainers, diagnostic result)
+      match /ielts_course/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+
       // Ali Course mistakes bank subcollection
       match /ali_mistakes/{mistakeId} {
         allow read, write: if isOwner(userId);
@@ -359,6 +364,16 @@ service cloud.firestore {
       allow read: if mayReadCourseEntitlement(accessId, 'library');
       allow write: if isFounderAdmin();
     }
+
+    // IELTS Course Access Control (Admin-managed): a learner reads only the
+    // record keyed by their own UID or verified e-mail.
+    match /ielts_course_access/{accessId} {
+      allow read: if mayReadCourseEntitlement(accessId, 'ielts');
+      allow write: if isFounderAdmin();
+    }
+
+    // Free AI examiner checks are counted by the server only.
+    match /ielts_ai_usage/{userId} { allow read, write: if false; }
 
     // Video Lessons (Admin strictly managed: only dalelhanali517@gmail.com can add/edit/delete)
     match /videoLessons/{videoId} {

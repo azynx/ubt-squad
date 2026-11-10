@@ -13,6 +13,7 @@ import {
   GraduationCap,
   Home,
   School,
+  Languages,
   Layers,
   Library,
   LayoutGrid,
@@ -90,6 +91,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { id: 'ali_course', kk: 'Әли курсы · тарих', ru: 'Курс Али · история', icon: Crown },
       { id: 'djt_course', kk: 'Алинұр · ДЖТ', ru: 'Алинур · ВИ', icon: Globe2, aliases: ['alinur_djt'] },
+      { id: 'ielts_course', kk: 'IELTS · A1 → C2', ru: 'IELTS · A1 → C2', icon: Languages },
     ],
   },
   {

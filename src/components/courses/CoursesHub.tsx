@@ -9,10 +9,14 @@ import {
   CheckCircle2,
   Lock,
   ArrowRight,
-  ShieldAlert
+  ShieldAlert,
+  Languages
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { checkAliCourseAccess, checkDjtCourseAccess } from '../../utils/courseAccess';
+import { checkIeltsAccess } from '../../features/ielts/access';
+import { formatPrice, IELTS_PRICE_KZT } from '../../features/ielts/config';
+import { useShellLanguage } from '../shell/navigation';
 import { loadStoryProgress } from '../../services/storyProgressService';
 import { UserStoryProgress } from '../../types/story';
 import { FreeCourse, CourseFilterCategory } from './types';
@@ -28,6 +32,9 @@ export const CoursesHub: React.FC = () => {
 
   const [hasAliAccess, setHasAliAccess] = useState(false);
   const [hasDjtAccess, setHasDjtAccess] = useState(false);
+  const [hasIeltsAccess, setHasIeltsAccess] = useState(false);
+  const [language] = useShellLanguage();
+  const tr = (kk: string, ru: string) => (language === 'ru' ? ru : kk);
   const [storyProgress, setStoryProgress] = useState<UserStoryProgress | null>(null);
   const [chronicleProgress, setChronicleProgress] = useState<UserStoryProgress | null>(null);
   const [englishProgress, setEnglishProgress] = useState<UserStoryProgress | null>(null);
@@ -58,6 +65,10 @@ export const CoursesHub: React.FC = () => {
           setLoadingAccess(false);
         }
       });
+
+    checkIeltsAccess()
+      .then((res) => isMounted && setHasIeltsAccess(res.hasAccess))
+      .catch(() => {});
 
     return () => {
       isMounted = false;
@@ -451,6 +462,53 @@ export const CoursesHub: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          {/* IELTS: A1 → C2 (free diagnostic and first lessons, paid full course) */}
+          <div className="group relative md:col-span-2 rounded-3xl bg-slate-900 border border-pink-500/40 hover:border-pink-400 p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-all shadow-xl">
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="w-13 h-13 rounded-2xl bg-pink-400 text-slate-950 flex items-center justify-center font-black">
+                  <Languages className="w-7 h-7 stroke-[2.5]" />
+                </div>
+                <span className="inline-flex items-center px-3 py-1 rounded-xl bg-pink-500/20 border border-pink-500/40 text-pink-300 text-xs font-black uppercase tracking-wider">
+                  {tr('Жаңа курс', 'Новый курс')}
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-black">
+                  {hasIeltsAccess ? (
+                    <><CheckCircle2 className="w-3.5 h-3.5" /> {tr('Толық курс ашық', 'Полный курс открыт')}</>
+                  ) : (
+                    tr('Диагностика мен алғашқы сабақтар тегін', 'Диагностика и первые уроки бесплатно')
+                  )}
+                </span>
+              </div>
+              <h4 className="text-xl sm:text-2xl font-black text-white group-hover:text-pink-300 transition-colors">
+                IELTS · A1 → C2
+              </h4>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium">
+                {tr(
+                  'Нөлден band 8+ дейінгі саты: деңгей диагностикасы мен жеке жоспар, қазақ және орыс тілдеріндегі 32 сабақ, Reading, Listening, Writing, Speaking тренажёрлары және AI-емтихан алушы.',
+                  'Лестница с нуля до band 8+: диагностика уровня и личный план, 32 урока на казахском и русском, тренажёры Reading, Listening, Writing, Speaking и AI-экзаменатор.'
+                )}
+              </p>
+              <div className="flex flex-wrap gap-1.5 text-[11px] text-slate-300 font-medium">
+                <span className="px-2.5 py-1 rounded-lg bg-slate-850 border border-slate-800">🎯 {tr('Деңгей диагностикасы', 'Диагностика уровня')}</span>
+                <span className="px-2.5 py-1 rounded-lg bg-slate-850 border border-slate-800">🤖 {tr('AI-емтихан алушы', 'AI-экзаменатор')}</span>
+                <span className="px-2.5 py-1 rounded-lg bg-slate-850 border border-slate-800">🎧 {tr('6 тренажёр', '6 тренажёров')}</span>
+                <span className="px-2.5 py-1 rounded-lg bg-slate-850 border border-slate-800">ҚАЗ · РУС</span>
+              </div>
+            </div>
+            <button
+              onClick={() => setActiveTab('ielts_course')}
+              className="shrink-0 py-3.5 px-6 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-lg cursor-pointer bg-emerald-500 hover:bg-emerald-400 text-slate-950"
+            >
+              <span>
+                {hasIeltsAccess
+                  ? tr('Курсқа кіру', 'Войти в курс')
+                  : tr(`Тегін бастау · толық курс ${formatPrice(IELTS_PRICE_KZT)}`, `Начать бесплатно · полный курс ${formatPrice(IELTS_PRICE_KZT)}`)}
+              </span>
+              <ArrowRight className="w-4 h-4 stroke-[3]" />
+            </button>
+          </div>
+
           {/* Course 1: ⭐ Әлидің авторлық курсы */}
           <div className="group relative rounded-3xl bg-slate-900 border border-amber-500/30 hover:border-amber-400 p-6 flex flex-col justify-between transition-all shadow-xl hover:shadow-amber-500/10">
             <div className="space-y-4">

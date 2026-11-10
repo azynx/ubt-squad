@@ -49,6 +49,7 @@ const Subscription = React.lazy(() => import('./features/unt/Subscription').then
 const SubjectsMain = React.lazy(() => import('./features/subjects/SubjectsMain').then(module => ({ default: module.SubjectsMain })));
 const TrainerMain = React.lazy(() => import('./features/trainer/TrainerMain').then(module => ({ default: module.TrainerMain })));
 const LibraryMain = React.lazy(() => import('./features/library/LibraryMain').then(module => ({default:module.LibraryMain})));
+const IeltsCourseMain = React.lazy(() => import('./features/ielts/IeltsCourseMain').then(module => ({default:module.IeltsCourseMain})));
 
 const AppContent: React.FC = () => {
   const { activeTab, setActiveTab, isAuthenticated, profileSetupError, authLoading } = useApp();
@@ -121,6 +122,8 @@ const AppContent: React.FC = () => {
           setActiveTab('ali_course');
         } else if (tabParam === 'djt-course' || tabParam === 'djt_course' || tabParam === 'alinur_djt') {
           setActiveTab('djt_course');
+        } else if (tabParam === 'ielts' || tabParam === 'ielts-course' || tabParam === 'ielts_course') {
+          setActiveTab('ielts_course');
         } else if (tabParam === 'squad-story' || tabParam === 'squad_story' || tabParam === 'story') {
           setActiveTab('squad_story');
         } else if (tabParam === 'mock-unt' || tabParam === 'mock_unt') {
@@ -176,6 +179,8 @@ const AppContent: React.FC = () => {
       case 'djt_course':
       case 'alinur_djt':
         return <AlinurDjtCourseMain />;
+      case 'ielts_course':
+        return <IeltsCourseMain />;
       case 'history_chronicle':
         return <SquadStoryMain key="history_chronicle" courseId="history_chronicle" />;
       case 'squad_english':
