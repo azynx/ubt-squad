@@ -14,6 +14,7 @@ import {
   Globe,
   GraduationCap,
   Landmark,
+  Languages,
   Lightbulb,
   NotebookPen,
   School,
@@ -237,6 +238,14 @@ export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } 
             <span>
               <strong>{t('Алинұр · ДЖТ', 'Алинур · ВИ')}</strong>
               <small>{t('Дүниежүзі тарихы', 'Всемирная история')}</small>
+            </span>
+            <ArrowRight aria-hidden="true" />
+          </button>
+          <button type="button" className="db-author" onClick={() => app.setActiveTab('ielts_course')}>
+            <Languages aria-hidden="true" />
+            <span>
+              <strong>IELTS · A1 → C2</strong>
+              <small>{t('Нөлден band 8+ дейін', 'С нуля до band 8+')}</small>
             </span>
             <ArrowRight aria-hidden="true" />
           </button>
