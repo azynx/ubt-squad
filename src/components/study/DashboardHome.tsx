@@ -26,6 +26,7 @@ import { useApp } from '../../context/AppContext';
 import { configuration, studySubject, type StudyLanguage } from '../../data/study/subjectCatalog';
 import { curriculumSubject } from '../../curriculum/registry';
 import { navigateToSubject } from '../../features/subjectHub/routing';
+import { TelegramPromo } from '../promo/TelegramPromo';
 
 const QuizModal = React.lazy(() => import('../QuizModal').then((m) => ({ default: m.QuizModal })));
 
@@ -101,6 +102,7 @@ export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } 
   return (
     <div className="db-home">
       <div className="db-main">
+        <TelegramPromo />
         {/* Subjects as lines of the sheet */}
         <section className="db-section" aria-labelledby="db-subjects-title">
           <div className="db-section-head">
