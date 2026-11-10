@@ -1,19 +1,32 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, BookOpen, CheckCircle2, ClipboardList, PlayCircle, Star, Trophy, Video, X } from 'lucide-react';
+import { ArrowLeft, BookOpen, Check, ChevronRight, ClipboardList, FileText, Lock, PlayCircle, Star, Video, X } from 'lucide-react';
 import { OFFICIAL_SPECIFICATIONS } from '../../curriculum/specifications';
 import { SUBJECTS, loadSubjectContent, loadSubjectQuestions, subjectMeta, type SubjectMeta } from '../../data/subjects/registry';
-import type { LessonBlock, SubjectContent, SubjectQuestion, VideoLesson } from '../../data/subjects/types';
+import type { LessonBlock, SubjectContent, SubjectQuestion } from '../../data/subjects/types';
 import { LessonPlayer } from './LessonPlayer';
-import { doneBlocks, saveBlock } from './progress';
+import { Visual } from './Visual';
+import { VideoCard } from './VideoCard';
+import { blockScores, doneBlocks, saveBlock } from './progress';
 import { FREE_LIMITS, ProGate, dailyLeft, takeDaily, usePro } from '../unt/gate';
+import './learn.css';
+import './map.css'; // after learn.css: it restyles the shared player and sheet
 
 export const SUBJECT_COLORS: Record<SubjectMeta['color'], string> = {
   lime: '#7ac70c', yellow: '#e5a800', pink: '#ce82ff', purple: '#8e6cf0', teal: '#00b8a9',
   orange: '#ff9600', blue: '#1cb0f6', coral: '#ff4b4b', mint: '#2bb673',
 };
+/** Little scenery along each subject's road, so every map feels like its own world. */
+const DECOR: Record<string, string[]> = {
+  history: ['🏰', '🐎', '🏹', '📜', '⛺', '🦅'], math_literacy: ['📊', '🧮', '📈', '🎲'], reading_literacy: ['📖', '🔖', '✏️', '📰'],
+  math: ['📐', '➗', '🔺', '🧮', '📏'], physics: ['⚡', '🧲', '🔭', '🚀', '💡', '🪐'], chemistry: ['⚗️', '🧪', '🔥', '💎', '🫧'],
+  biology: ['🌿', '🍄', '🦋', '🌻', '🐞', '🌳'], geography: ['🏔️', '🌋', '🧭', '🌊', '🏜️', '🌲'], world_history: ['🗿', '🏛️', '⚔️', '👑', '🛡️'],
+  law: ['⚖️', '📜', '🏛️', '🔏'], cs: ['💻', '🤖', '🧩', '💾', '🛰️'], english: ['🗣️', '💬', '🇬🇧', '🎧'], kazakh_lang: ['✍️', '🪶', '📝', '💬'],
+  kazakh_literature: ['📜', '🪕', '🐎', '🌾'], russian_lang: ['🔤', '✍️', '📝', '💬'], russian_literature: ['🪶', '📚', '🕯️', '🎭'],
+};
 const specOf = (id: string) => OFFICIAL_SPECIFICATIONS.find((s) => s.subjectId === id);
 const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
 const topicCount = (id: string) => specOf(id)?.sections.reduce((n, s) => n + s.topics.length, 0) ?? 0;
+const starsOf = (score: number) => (score >= 90 ? 3 : score >= 70 ? 2 : 1);
 
 function shuffle<T>(xs: readonly T[]): T[] {
   const a = [...xs];
@@ -33,51 +46,50 @@ function testBlock(id: string, title: string, qs: SubjectQuestion[], count: numb
   };
 }
 
-type Run = { block: LessonBlock; mode: 'lesson' | 'test'; save?: string };
+type Run = { block: LessonBlock; mode: 'lesson' | 'test'; save?: string; topicId?: string };
 
 export function SubjectsFolder({ onBack }: { onBack: () => void }) {
   const [subjectId, setSubjectId] = useState<string | null>(null);
   const [filter, setFilter] = useState<'all' | 'mandatory' | 'profile'>('all');
-  if (!subjectId) {
-    const list = SUBJECTS.filter((s) => filter === 'all' || (filter === 'mandatory' ? s.mandatory : !s.mandatory));
-    return (
-      <div className="ln-page">
-        <button type="button" className="ln-back" onClick={onBack}><ArrowLeft size={18} aria-hidden="true" />Папкалар</button>
-        <div className="ln-head">
-          <div>
-            <span className="ln-kicker">ҰБТ спецификациясы 2026</span>
-            <h1>Пәндер</h1>
-          </div>
-          <div className="ln-filter" role="group" aria-label="Пән түрі">
-            {([['all', 'Барлығы'], ['mandatory', 'Міндетті'], ['profile', 'Бейіндік']] as const).map(([id, label]) => (
-              <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>
-            ))}
-          </div>
+  if (subjectId) return <Course subjectId={subjectId} onBack={() => setSubjectId(null)} />;
+  const list = SUBJECTS.filter((s) => filter === 'all' || (filter === 'mandatory' ? s.mandatory : !s.mandatory));
+  return (
+    <div className="ln-page gm-list-page">
+      <button type="button" className="gm-chip-btn" onClick={onBack}><ArrowLeft size={18} aria-hidden="true" />Папкалар</button>
+      <header className="gm-list-head">
+        <span className="ln-kicker">ҰБТ спецификациясы 2026</span>
+        <h1>Пәндер</h1>
+        <p>Пәнді таңда: әр тақырып — картадағы бір аялдама. Видео, 1 минуттық сабақ, конспект және тест.</p>
+        <div className="gm-seg" role="group" aria-label="Пән түрі">
+          {([['all', 'Барлығы'], ['mandatory', 'Міндетті'], ['profile', 'Бейіндік']] as const).map(([id, label]) => (
+            <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>
+          ))}
         </div>
-        <div className="ln-subjects">
-          {list.map((s) => {
-            const done = doneBlocks(s.id).size;
-            return (
-              <button key={s.id} type="button" className="ln-subject" style={{ '--s': SUBJECT_COLORS[s.color] } as React.CSSProperties} onClick={() => setSubjectId(s.id)}>
-                <span className="ln-subject-icon" aria-hidden="true">{s.emoji}</span>
-                <span className="ln-subject-text">
-                  <strong>{s.kk}</strong>
-                  <small>{topicCount(s.id)} тақырып{done ? ` · ${done} сабақ өтілді` : ''}</small>
-                </span>
-              </button>
-            );
-          })}
-        </div>
+      </header>
+      <div className="gm-tiles">
+        {list.map((s, i) => {
+          const done = doneBlocks(s.id).size;
+          return (
+            <button key={s.id} type="button" className="gm-tile" style={{ '--a': SUBJECT_COLORS[s.color], '--i': i } as React.CSSProperties} onClick={() => setSubjectId(s.id)}>
+              <span className="gm-orb" aria-hidden="true">{s.emoji}</span>
+              <span className="gm-tile-text">
+                <strong>{s.kk}</strong>
+                <small>{s.mandatory && <span className="gm-tile-tag">Міндетті</span>}{topicCount(s.id)} тақырып{done ? ` · ${done} сабақ ✓` : ''}</small>
+              </span>
+              <ChevronRight className="gm-tile-go" size={20} aria-hidden="true" />
+            </button>
+          );
+        })}
       </div>
-    );
-  }
-  return <Course subjectId={subjectId} onBack={() => setSubjectId(null)} />;
+    </div>
+  );
 }
 
 function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }) {
   const meta = subjectMeta(subjectId)!;
   const spec = specOf(subjectId);
   const accent = SUBJECT_COLORS[meta.color];
+  const decor = DECOR[subjectId] ?? ['⭐'];
   const [content, setContent] = useState<SubjectContent | null>(null);
   const [questions, setQuestions] = useState<SubjectQuestion[] | null>(null);
   const [openTopic, setOpenTopic] = useState<string | null>(null);
@@ -92,13 +104,15 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
     return () => { alive = false; };
   }, [subjectId]);
 
+  const scores = useMemo(() => blockScores(subjectId), [subjectId, version]); // eslint-disable-line react-hooks/exhaustive-deps
   const done = useMemo(() => doneBlocks(subjectId), [subjectId, version]); // eslint-disable-line react-hooks/exhaustive-deps
   const allBlocks = content ? Object.values(content.topics).flatMap((t) => t.blocks) : [];
-  const topicName = (id: string) => clean(spec?.sections.flatMap((s) => s.topics).find((t) => t.id === id)?.officialName ?? '');
   const topics = spec?.sections.flatMap((s) => s.topics) ?? [];
-  const isTopicDone = (id: string) => { const b = content?.topics[id]?.blocks ?? []; return b.length > 0 && b.every((x) => done.has(x.id)); };
-  const nextTopic = topics.find((t) => (content?.topics[t.id]?.blocks.length ?? 0) > 0 && !isTopicDone(t.id))?.id;
-  let nodeIndex = 0;
+  const topicName = (id: string) => clean(topics.find((t) => t.id === id)?.officialName ?? '');
+  const blocksOf = (id: string) => content?.topics[id]?.blocks ?? [];
+  const isTopicDone = (id: string) => { const b = blocksOf(id); return b.length > 0 && b.every((x) => done.has(x.id)); };
+  const nextTopic = topics.find((t) => blocksOf(t.id).length > 0 && !isTopicDone(t.id))?.id;
+  const pct = allBlocks.length ? Math.round((done.size / allBlocks.length) * 100) : 0;
 
   const { pro } = usePro();
   const [gate, setGate] = useState<string | null>(null);
@@ -111,77 +125,102 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
     setRun({ block: testBlock(id, title, pool, count), mode: 'test' });
   };
 
+  let n = 0; // running index along the whole road, so the wave continues across sections
   return (
-    <div className="ln-page" style={{ '--ln-accent': accent } as React.CSSProperties}>
-      <button type="button" className="ln-back" onClick={onBack}><ArrowLeft size={18} aria-hidden="true" />Пәндер</button>
-      <div className="ln-course">
-        <div>
-          {spec?.sections.map((sec, si) => (
-            <section key={sec.id} aria-label={clean(sec.officialName)}>
-              <div className="ln-unit">
-                <div>
-                  <small>{si + 1}-бөлім</small>
-                  <strong>{clean(sec.officialName)}</strong>
-                </div>
-                <button type="button" className="ln-unit-btn" disabled={!questions?.some((q) => sec.topics.some((t) => t.id === q.topicId))}
-                  onClick={() => startTest(clean(sec.officialName), questions!.filter((q) => sec.topics.some((t) => t.id === q.topicId)), 10, `test-${sec.id}`)}>
-                  <ClipboardList size={16} aria-hidden="true" />Тест
-                </button>
-              </div>
-              <ol className="ln-path">
-                {sec.topics.map((t) => {
-                  const blocks = content?.topics[t.id]?.blocks ?? [];
-                  const passed = blocks.filter((b) => done.has(b.id)).length;
-                  const state = isTopicDone(t.id) ? 'done' : t.id === nextTopic ? 'next' : 'todo';
-                  const x = Math.sin(nodeIndex++ * 0.9);
-                  return (
-                    <li key={t.id} className="ln-node" data-state={state} style={{ '--x': x } as React.CSSProperties}>
-                      {state === 'next' && <span className="ln-node-start">Баста</span>}
-                      <button type="button" className="ln-node-btn" onClick={() => setOpenTopic(t.id)} aria-label={clean(t.officialName)}>
-                        {state === 'done' ? <CheckCircle2 size={30} aria-hidden="true" /> : blocks.length ? <Star size={30} fill="currentColor" aria-hidden="true" /> : <BookOpen size={28} aria-hidden="true" />}
-                      </button>
-                      <span className="ln-node-label" title={clean(t.officialName)}>
-                        <span className="ln-node-name">{clean(t.officialName)}</span>
-                        <small>{blocks.length ? `${passed}/${blocks.length} сабақ` : 'дайындалуда'}</small>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ol>
-            </section>
-          ))}
+    <div className="ln-page gm" style={{ '--a': accent, '--ln-accent': accent } as React.CSSProperties}>
+      <header className="gm-hero">
+        <button type="button" className="gm-chip-btn" onClick={onBack}><ArrowLeft size={18} aria-hidden="true" />Пәндер</button>
+        <div className="gm-hero-main">
+          <span className="gm-orb gm-orb--big" aria-hidden="true">{meta.emoji}</span>
+          <div className="gm-hero-title">
+            <span className="ln-kicker">{meta.mandatory ? 'Міндетті пән' : 'Бейіндік пән'}</span>
+            <h1>{meta.kk}</h1>
+          </div>
+          <div className="gm-ring" style={{ '--p': pct / 100 } as React.CSSProperties} aria-label={`${pct}% өтілді`}><strong>{pct}%</strong></div>
         </div>
-
-        <aside className="ln-course-side">
-          <div className="ln-card">
-            <div className="ln-row" style={{ marginBottom: 14 }}>
-              <span className="ln-subject-icon" style={{ '--s': accent } as React.CSSProperties} aria-hidden="true">{meta.emoji}</span>
-              <div>
-                <span className="ln-kicker">{meta.mandatory ? 'Міндетті пән' : 'Бейіндік пән'}</span>
-                <h1 className="ln-side-title" style={{ fontSize: 20, marginTop: 4 }}>{meta.kk}</h1>
-              </div>
-            </div>
-            <div className="ln-bar" aria-label={`${done.size} / ${allBlocks.length} сабақ`}><i style={{ width: `${allBlocks.length ? (done.size / allBlocks.length) * 100 : 0}%` }} /></div>
-            <div className="ln-stat-row" style={{ marginTop: 12 }}>
-              <div className="ln-stat"><strong>{topics.length}</strong><small>тақырып</small></div>
-              <div className="ln-stat"><strong>{done.size}/{allBlocks.length}</strong><small>сабақ</small></div>
-              <div className="ln-stat"><strong>{questions ? questions.length : '…'}</strong><small>сұрақ</small></div>
-            </div>
-          </div>
-          <div className="ln-card">
-            <h2 className="ln-side-title"><Trophy size={18} aria-hidden="true" /> Жалпы тест</h2>
-            <p className="ln-side-text">Барлық тақырыптан аралас 20 сұрақ.{!pro && ` Бүгін тағы ${dailyLeft('topic-tests', FREE_LIMITS.topicTestsPerDay)} тегін тест.`}</p>
-            <button type="button" className="ln-btn ln-btn--wide" disabled={!questions?.length}
-              onClick={() => startTest(`${meta.kk}: жалпы тест`, questions ?? [], 20, `test-${subjectId}`)}>Бастау</button>
-          </div>
-          {content?.textbookListUrl && (
-            <div className="ln-card">
-              <h2 className="ln-side-title">Оқулықтар</h2>
-              <p className="ln-side-text">Сабақтар ҰТО ұсынған оқулықтар бойынша құрылады.</p>
-              <a className="ln-link" href={content.textbookListUrl} target="_blank" rel="noreferrer">Ресми тізім (PDF) ↗</a>
-            </div>
+        <div className="gm-stats">
+          <span><b>{topics.length}</b> тақырып</span>
+          <span><b>{done.size}/{allBlocks.length}</b> сабақ</span>
+          <span><b>{questions ? questions.length : '…'}</b> сұрақ</span>
+        </div>
+        <div className="gm-hero-actions">
+          {nextTopic && (
+            <button type="button" className="gm-btn" onClick={() => setOpenTopic(nextTopic)}>
+              <PlayCircle size={20} aria-hidden="true" /><span>Жалғастыру<small>{topicName(nextTopic)}</small></span>
+            </button>
           )}
-        </aside>
+          <button type="button" className="gm-btn gm-btn--glass" disabled={!questions?.length}
+            onClick={() => startTest(`${meta.kk}: жалпы тест`, questions ?? [], 20, `test-${subjectId}`)}>
+            <ClipboardList size={18} aria-hidden="true" /><span>Жалпы тест<small>20 сұрақ{!pro ? ` · бүгін ${dailyLeft('topic-tests', FREE_LIMITS.topicTestsPerDay)} тегін` : ''}</small></span>
+          </button>
+        </div>
+      </header>
+
+      <div className="gm-world">
+        {spec?.sections.map((sec, si) => {
+          const pool = questions?.filter((q) => sec.topics.some((t) => t.id === q.topicId)) ?? [];
+          const items = sec.topics.length + 1; // topics + the section chest
+          const ROW = 128;
+          const xs = Array.from({ length: items }, () => 50 + 24 * Math.sin(n++ * 0.85));
+          const ys = xs.map((_, i) => 100 + i * ROW);
+          const height = ys[ys.length - 1] + 84;
+          const road = xs.map((x, i) => (i === 0 ? `M ${x} ${ys[0]}` : `C ${xs[i - 1]} ${ys[i - 1] + ROW / 2} ${x} ${ys[i] - ROW / 2} ${x} ${ys[i]}`)).join(' ');
+          const secDone = sec.topics.filter((t) => isTopicDone(t.id)).length;
+          return (
+            <section key={sec.id} className="gm-section" aria-label={clean(sec.officialName)}>
+              <div className="gm-sign">
+                <span className="gm-sign-no">{si + 1}</span>
+                <div><small>{si + 1}-бөлім · {secDone}/{sec.topics.length}</small><strong>{clean(sec.officialName)}</strong></div>
+              </div>
+              <div className="gm-track" style={{ height }}>
+                <svg className="gm-road" viewBox={`0 0 100 ${height}`} preserveAspectRatio="none" aria-hidden="true">
+                  <path d={road} className="gm-road-base" vectorEffect="non-scaling-stroke" />
+                  <path d={road} className="gm-road-line" vectorEffect="non-scaling-stroke" />
+                </svg>
+                <ol className="gm-nodes">
+                  {sec.topics.map((t, i) => {
+                    const blocks = blocksOf(t.id);
+                    const passed = blocks.filter((b) => done.has(b.id));
+                    const state = !blocks.length ? 'soon' : isTopicDone(t.id) ? 'done' : t.id === nextTopic ? 'next' : passed.length ? 'started' : 'todo';
+                    const avg = passed.length ? passed.reduce((s, b) => s + (scores.get(b.id) ?? 0), 0) / passed.length : 0;
+                    const stars = state === 'done' ? starsOf(avg) : 0;
+                    return (
+                      <li key={t.id} className="gm-node" data-state={state} style={{ left: `${xs[i]}%`, top: ys[i] }}>
+                        {state === 'next' && <span className="gm-flag">Осыдан баста!</span>}
+                        {state === 'done' && (
+                          <span className="gm-stars" aria-label={`${stars} жұлдыз`}>
+                            {[1, 2, 3].map((k) => <Star key={k} size={14} aria-hidden="true" fill={k <= stars ? 'currentColor' : 'none'} data-on={k <= stars || undefined} />)}
+                          </span>
+                        )}
+                        <button type="button" className="gm-node-btn" onClick={() => setOpenTopic(t.id)}
+                          aria-label={`${clean(t.officialName)}: ${blocks.length ? `${passed.length}/${blocks.length} сабақ` : 'дайындалуда'}`}>
+                          {state === 'done' ? <Check size={30} strokeWidth={3.5} aria-hidden="true" />
+                            : state === 'soon' ? <BookOpen size={24} aria-hidden="true" />
+                            : <span className="gm-node-no">{i + 1}</span>}
+                          {state === 'started' && <i className="gm-node-arc" style={{ '--p': passed.length / blocks.length } as React.CSSProperties} />}
+                        </button>
+                        <span className="gm-node-name">{clean(t.officialName)}</span>
+                        {i % 2 === 0 && <span className="gm-decor" data-side={xs[i] > 50 ? 'l' : 'r'} aria-hidden="true">{decor[(si * 3 + i) % decor.length]}</span>}
+                      </li>
+                    );
+                  })}
+                  <li className="gm-node gm-node--chest" data-state={pool.length ? 'todo' : 'soon'} style={{ left: `${xs[items - 1]}%`, top: ys[items - 1] }}>
+                    <button type="button" className="gm-node-btn" disabled={!pool.length}
+                      onClick={() => startTest(clean(sec.officialName), pool, 10, `test-${sec.id}`)} aria-label={`${si + 1}-бөлім тесті, 10 сұрақ`}>
+                      <span aria-hidden="true">🎁</span>
+                    </button>
+                    <span className="gm-node-name">Бөлім тесті · 10 сұрақ</span>
+                  </li>
+                </ol>
+              </div>
+            </section>
+          );
+        })}
+        {content?.textbookListUrl && (
+          <a className="gm-books" href={content.textbookListUrl} target="_blank" rel="noreferrer">
+            <BookOpen size={18} aria-hidden="true" /><span>Сабақтар ҰТО ұсынған оқулықтар бойынша<small>Ресми тізім (PDF) ↗</small></span>
+          </a>
+        )}
       </div>
 
       {openTopic && !run && (
@@ -190,14 +229,14 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
           topic={content?.topics[openTopic]}
           done={done}
           questions={questions?.filter((q) => q.topicId === openTopic) ?? []}
-          onLesson={(b) => setRun({ block: b, mode: 'lesson', save: b.id })}
+          onLesson={(b) => setRun({ block: b, mode: 'lesson', save: b.id, topicId: openTopic })}
           onTest={(qs) => startTest(`Тест: ${topicName(openTopic)}`, qs, 10, `test-${openTopic}`)}
           onClose={() => setOpenTopic(null)}
         />
       )}
       {gate && <ProGate reason={gate} onClose={() => setGate(null)} />}
       {run && (
-        <LessonPlayer block={run.block} mode={run.mode}
+        <LessonPlayer block={run.block} mode={run.mode} videos={run.topicId ? content?.topics[run.topicId]?.videos : undefined}
           onDone={(score) => { if (run.save) saveBlock(subjectId, run.save, score); }}
           onClose={() => { setRun(null); setVersion((v) => v + 1); }} />
       )}
@@ -205,6 +244,10 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
   );
 }
 
+/**
+ * One topic as a clear four-step route: watch → learn in one-minute lessons → read the notes → test.
+ * «Конспект» puts every explanation of the topic on one page, for those who learn by reading.
+ */
 function TopicSheet({ name, topic, done, questions, onLesson, onTest, onClose }: {
   name: string;
   topic: SubjectContent['topics'][string] | undefined;
@@ -214,70 +257,104 @@ function TopicSheet({ name, topic, done, questions, onLesson, onTest, onClose }:
   onTest: (qs: SubjectQuestion[]) => void;
   onClose: () => void;
 }) {
+  const [view, setView] = useState<'route' | 'notes' | 'video'>('route');
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = overflow; };
   }, [onClose]);
   const blocks = topic?.blocks ?? [];
+  const videos = topic?.videos ?? [];
+  const passed = blocks.filter((b) => done.has(b.id)).length;
   const next = blocks.find((b) => !done.has(b.id)) ?? blocks[0];
+  const cards = blocks.flatMap((b) => b.steps.flatMap((s) => (s.kind === 'card' ? [{ block: b.title, ...s }] : [])));
+
   return (
-    <div className="ln-sheet-wrap" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="ln-sheet" role="dialog" aria-modal="true" aria-label={name}>
-        <div className="ln-sheet-head">
+    <div className="gm-sheet-wrap" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="gm-sheet" role="dialog" aria-modal="true" aria-label={name}>
+        <span className="gm-grab" aria-hidden="true" />
+        <div className="gm-sheet-head">
+          {view !== 'route' && <button type="button" className="ln-x" onClick={() => setView('route')} aria-label="Артқа"><ArrowLeft /></button>}
           <div>
-            <span className="ln-kicker">{blocks.length ? `${blocks.filter((b) => done.has(b.id)).length}/${blocks.length} сабақ өтілді` : 'Тақырып'}</span>
+            <span className="ln-kicker">{view === 'notes' ? 'Конспект' : view === 'video' ? 'Видеосабақ' : blocks.length ? `${passed}/${blocks.length} сабақ өтілді` : 'Тақырып'}</span>
             <h2>{name}</h2>
           </div>
           <button type="button" className="ln-x" onClick={onClose} aria-label="Жабу"><X /></button>
         </div>
-        {next ? (
-          <button type="button" className="ln-btn ln-btn--wide" onClick={() => onLesson(next)} autoFocus>
-            <PlayCircle size={20} aria-hidden="true" />{done.has(next.id) ? 'Қайталау' : blocks.some((b) => done.has(b.id)) ? 'Жалғастыру' : 'Бастау'}
-          </button>
-        ) : (
-          <p className="ln-empty"><strong>Сабақтар дайындалуда</strong>Тест пен видеосабақтарды қазір де қолдана аласың.</p>
-        )}
-        {blocks.length > 0 && (
-          <div className="ln-blocks">
-            {blocks.map((b, i) => (
-              <button key={b.id} type="button" className="ln-block" data-done={done.has(b.id) || undefined} onClick={() => onLesson(b)}>
-                <span className="ln-block-dot">{done.has(b.id) ? '✓' : i + 1}</span>
-                <span className="ln-block-text"><strong>{b.title}</strong><small>{b.goal} · ~1 мин</small></span>
+
+        {view === 'route' && (
+          <ol className="gm-route">
+            <li data-off={!videos.length || undefined}>
+              <span className="gm-route-dot"><Video size={18} aria-hidden="true" /></span>
+              <button type="button" className="gm-route-card" disabled={!videos.length} onClick={() => setView('video')}>
+                <strong>1. Видео қара</strong>
+                <small>{videos.length ? `Тақырыпты мұғалім түсіндіреді · ${videos.length} видео` : 'Бұл тақырыпқа видео әлі жоқ'}</small>
+                <ChevronRight size={18} aria-hidden="true" />
               </button>
+            </li>
+            <li data-off={!blocks.length || undefined}>
+              <span className="gm-route-dot"><PlayCircle size={18} aria-hidden="true" /></span>
+              <div className="gm-route-card gm-route-card--open">
+                <strong>2. Минуттық сабақтар</strong>
+                <small>{blocks.length ? 'Қысқа түсіндіру + тапсырма. Қате кетсе, ИИ қарапайым түсіндіреді.' : 'Сабақтар дайындалуда'}</small>
+                {blocks.length > 0 && (
+                  <div className="gm-lessons">
+                    {blocks.map((b, i) => (
+                      <button key={b.id} type="button" className="gm-lesson" data-done={done.has(b.id) || undefined} data-next={b === next || undefined} onClick={() => onLesson(b)}>
+                        <span className="gm-lesson-dot">{done.has(b.id) ? <Check size={16} strokeWidth={3} aria-hidden="true" /> : i + 1}</span>
+                        <span className="gm-lesson-text"><strong>{b.title}</strong><small>{b.goal}</small></span>
+                        <span className="gm-lesson-go">{done.has(b.id) ? 'Қайталау' : b === next ? 'Бастау' : '~1 мин'}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </li>
+            <li data-off={!cards.length || undefined}>
+              <span className="gm-route-dot"><FileText size={18} aria-hidden="true" /></span>
+              <button type="button" className="gm-route-card" disabled={!cards.length} onClick={() => setView('notes')}>
+                <strong>3. Конспект</strong>
+                <small>{cards.length ? 'Барлық теория мен формулалар бір бетте' : 'Конспект сабақтармен бірге шығады'}</small>
+                <ChevronRight size={18} aria-hidden="true" />
+              </button>
+            </li>
+            <li data-off={!questions.length || undefined}>
+              <span className="gm-route-dot">{questions.length ? <ClipboardList size={18} aria-hidden="true" /> : <Lock size={16} aria-hidden="true" />}</span>
+              <button type="button" className="gm-route-card" disabled={!questions.length} onClick={() => onTest(questions)}>
+                <strong>4. Тақырып тесті</strong>
+                <small>{questions.length ? `${Math.min(10, questions.length)} сұрақ · ҰБТ форматында` : 'Сұрақтар дайындалуда'}</small>
+                <ChevronRight size={18} aria-hidden="true" />
+              </button>
+            </li>
+          </ol>
+        )}
+
+        {view === 'route' && next && (
+          <button type="button" className="gm-btn gm-btn--wide" onClick={() => onLesson(next)}>
+            <PlayCircle size={20} aria-hidden="true" />{done.has(next.id) ? 'Қайталау' : passed ? 'Жалғастыру' : 'Сабақты бастау'}
+          </button>
+        )}
+
+        {view === 'video' && <div className="gm-sheet-videos">{videos.map((v, i) => <VideoCard key={v.youtubeId} video={v} autoPlay={i === 0} />)}</div>}
+
+        {view === 'notes' && (
+          <article className="gm-notes">
+            {cards.map((c, i) => (
+              <section key={i}>
+                {(i === 0 || cards[i - 1].block !== c.block) && <span className="ln-kicker">{c.block}</span>}
+                {c.title && <h3>{c.title}</h3>}
+                <p>{c.text}</p>
+                {c.visual && <Visual visual={c.visual} />}
+              </section>
             ))}
-          </div>
+            {next && <button type="button" className="gm-btn gm-btn--wide" onClick={() => onLesson(next)}><PlayCircle size={20} aria-hidden="true" />Енді тапсырмамен бекіт</button>}
+          </article>
         )}
-        <button type="button" className="ln-btn ln-btn--ghost ln-btn--wide" disabled={!questions.length} onClick={() => onTest(questions)}>
-          <ClipboardList size={18} aria-hidden="true" />Тақырып тесті{questions.length ? ` · ${Math.min(10, questions.length)} сұрақ` : ''}
-        </button>
-        {!!topic?.videos?.length && (
-          <div className="ln-videos">
-            <span className="ln-kicker"><Video size={14} aria-hidden="true" /> Видеосабақтар</span>
-            {topic.videos.map((v) => <VideoCard key={v.youtubeId} video={v} />)}
-          </div>
-        )}
-        {!!topic?.sources?.length && <p className="ln-sources">Дереккөз: {topic.sources.join('; ')}</p>}
+
+        {!!topic?.sources?.length && view !== 'video' && <p className="ln-sources">Дереккөз: {topic.sources.join('; ')}</p>}
       </div>
     </div>
-  );
-}
-
-/** Thumbnail first; the YouTube player (privacy mode) loads only after a click. */
-function VideoCard({ video }: { video: VideoLesson }) {
-  const [on, setOn] = useState(false);
-  return (
-    <figure className="ln-video">
-      {on ? (
-        <iframe src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1${video.start ? `&start=${video.start}` : ''}`}
-          title={video.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
-      ) : (
-        <button type="button" onClick={() => setOn(true)} aria-label={`Көру: ${video.title}`}>
-          <img src={`https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`} alt="" loading="lazy" />
-          <PlayCircle className="ln-video-play" size={56} aria-hidden="true" />
-        </button>
-      )}
-      <figcaption><strong>{video.title}</strong><small>{video.channel} · {video.lang.toUpperCase()}</small></figcaption>
-    </figure>
   );
 }

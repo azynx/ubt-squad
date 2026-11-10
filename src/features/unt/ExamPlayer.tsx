@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Bookmark, ClipboardList, Clock, Keyboard, X } from 'lucide-react';
 import type { ExamSection, ExamState } from './exam';
+import { ExamTools } from './tools/ExamTools';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const clock = (s: number) => `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -164,6 +165,7 @@ export function ExamPlayer({ title, sections, minutes, initial, onChange, onFini
 
       <footer className="ux-exam-foot">
         <button type="button" className="ln-btn ln-btn--ghost" onClick={() => go(at - 1)} disabled={at === 0} aria-label="Алдыңғы сұрақ"><ArrowLeft size={18} aria-hidden="true" /><span className="ux-only-wide">Алдыңғы</span></button>
+        <ExamTools />
         <span className="ux-foot-mid">{flaggedLeft > 0 ? `${flaggedLeft} белгіленген сұрақ жауапсыз` : `${flat.length - answered} сұрақ жауапсыз`}</span>
         <button type="button" className="ln-btn" onClick={() => go(at + 1)} disabled={at === flat.length - 1} aria-label="Келесі сұрақ"><span className="ux-only-wide">Келесі</span><ArrowRight size={18} aria-hidden="true" /></button>
       </footer>
