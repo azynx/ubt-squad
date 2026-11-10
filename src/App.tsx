@@ -43,9 +43,7 @@ const PublicLanding = React.lazy(() => import('./components/landing/PublicLandin
 const SquadStoryMain = React.lazy(() => import('./components/story/SquadStoryMain').then(module => ({ default: module.SquadStoryMain })));
 const SquadPlannerMain = React.lazy(() => import('./features/planner/SquadPlannerMain').then(module => ({default:module.SquadPlannerMain})));
 const KnowledgeMapMain = React.lazy(() => import('./features/knowledgeMap/KnowledgeMapMain').then(module => ({default:module.KnowledgeMapMain})));
-const SubjectHubMain = React.lazy(() => import('./features/subjectHub/SubjectHubMain').then(module => ({default:module.SubjectHubMain})));
 const ContentFactoryAdmin = React.lazy(() => import('./features/contentFactory/ContentFactoryAdmin').then(module => ({default:module.ContentFactoryAdmin})));
-const KnowledgeWorldsMain = React.lazy(() => import('./features/knowledgeWorlds/KnowledgeWorldsMain').then(module => ({default:module.KnowledgeWorldsMain})));
 const UntHub = React.lazy(() => import('./features/unt/UntHub').then(module => ({ default: module.UntHub })));
 const Subscription = React.lazy(() => import('./features/unt/Subscription').then(module => ({ default: module.Subscription })));
 const SubjectsMain = React.lazy(() => import('./features/subjects/SubjectsMain').then(module => ({ default: module.SubjectsMain })));
@@ -112,7 +110,7 @@ const AppContent: React.FC = () => {
         } else if (tabParam === 'library' || tabParam === 'kitaphana') {
           setActiveTab('library');
         } else if (tabParam === 'worlds' || tabParam === 'knowledge-worlds' || tabParam === 'knowledge_worlds' || tabParam === 'galamdar') {
-          setActiveTab('worlds');
+          setActiveTab('subjects'); // «Ғаламдар» was removed; old links land on Пәндер
         } else if (tabParam === 'squad-planner' || tabParam === 'squad_planner' || tabParam === 'planner') {
           setActiveTab('squad_planner');
         } else if (tabParam === 'flow' || tabParam === 'squad-flow' || tabParam === 'squad_flow') {
@@ -150,7 +148,6 @@ const AppContent: React.FC = () => {
   }, [setActiveTab]);
 
   const renderActiveTab = () => {
-    if (activeTab.startsWith('learn:')) return <SubjectHubMain key={activeTab} subjectId={activeTab.slice(6)}/>;
     switch (activeTab) {
       case 'knowledge_map':
         return <KnowledgeMapMain/>;
@@ -167,9 +164,6 @@ const AppContent: React.FC = () => {
         return <SubjectsMain />;
       case 'trainer':
         return <TrainerMain />;
-      case 'worlds':
-      case 'knowledge_worlds':
-        return <KnowledgeWorldsMain />;
       case 'dashboard':
         return <Dashboard />;
       case 'courses':

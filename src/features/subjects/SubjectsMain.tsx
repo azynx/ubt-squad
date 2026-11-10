@@ -6,6 +6,9 @@ import { SubjectsFolder } from './SubjectsFolder';
 import { BooksFolder } from './BooksFolder';
 import { GoalsFolder } from './GoalsFolder';
 import './learn.css';
+import { OPEN_SUBJECT_KEY } from '../subjectHub/routing';
+
+const pendingSubject = () => { try { return sessionStorage.getItem(OPEN_SUBJECT_KEY); } catch { return null; } };
 
 type FolderId = 'subjects' | 'skills' | 'books' | 'olympiad' | 'goals' | 'trainer';
 
@@ -21,7 +24,7 @@ const FOLDERS: { id: FolderId; name: string; color: string; stickers: [string, s
 /** «Оқу орталығы»: colourful folders, each opening its own learning space. */
 export function SubjectsMain() {
   const { setActiveTab } = useApp();
-  const [open, setOpen] = useState<FolderId | null>(null);
+  const [open, setOpen] = useState<FolderId | null>(() => (pendingSubject() ? 'subjects' : null));
   useEffect(() => { window.scrollTo({ top: 0 }); }, [open]);
   const back = () => setOpen(null);
 

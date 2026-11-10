@@ -29,7 +29,6 @@ import { AiMaterialEngineModal } from './AiMaterialEngineModal';
 import { MaterialDetailModal } from './MaterialDetailModal';
 import { AdaptiveReviewModal } from './AdaptiveReviewModal';
 
-import { KnowledgeWorldsFactory } from '../features/contentFactory/KnowledgeWorldsFactory';
 
 export const ContentCenter: React.FC = () => {
   const {
@@ -48,7 +47,7 @@ export const ContentCenter: React.FC = () => {
   } = useApp();
 
   const [activeSubTab, setActiveSubTab] = useState<
-    'materials' | 'create-question' | 'add-material' | 'generator' | 'my-content' | 'kw-factory'
+    'materials' | 'create-question' | 'add-material' | 'generator' | 'my-content'
   >('materials');
 
   // Modals state
@@ -336,8 +335,7 @@ export const ContentCenter: React.FC = () => {
           { id: 'create-question', label: '+ Өз сұрағымды қосу', icon: PlusCircle },
           { id: 'add-material', label: '+ Материал қосу (Қолмен)', icon: FileText },
           { id: 'generator', label: 'AI Сұрақ жасау', icon: Sparkles },
-          { id: 'my-content', label: `Менің контентім (${myCreatedQuestions.length + myCreatedMaterials.length})`, icon: CheckCircle2 },
-          { id: 'kw-factory', label: '🌌 Knowledge Worlds Фабрикасы', icon: Sparkles }
+          { id: 'my-content', label: `Менің контентім (${myCreatedQuestions.length + myCreatedMaterials.length})`, icon: CheckCircle2 }
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeSubTab === tab.id;
@@ -1087,10 +1085,6 @@ export const ContentCenter: React.FC = () => {
         </div>
       )}
 
-      {/* SUBTAB 6: KNOWLEDGE WORLDS CONTENT FACTORY */}
-      {activeSubTab === 'kw-factory' && (
-        <KnowledgeWorldsFactory />
-      )}
     </div>
   );
 };

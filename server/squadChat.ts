@@ -100,6 +100,7 @@ export function registerSquadChat(app: express.Express) {
       const response = await generateContentSafe({
         contents: `${transcript}\nКӨМЕКШІ:`,
         config: { systemInstruction: SYSTEM, temperature: 0.5, maxOutputTokens: 700 },
+        fast: true,
       });
       const reply = (response.text ?? '').trim();
       if (!reply) return res.status(502).json({ error: 'Көмекші жауап бере алмады. Қайта көр.' });

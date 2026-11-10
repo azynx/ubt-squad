@@ -41,27 +41,46 @@ export function hasApiKey(): boolean {
  * Execute Gemini model request with multi-model fallback to ensure high reliability
  * during peak demand or quota variations.
  */
+const MODELS = {
+  /** Quality first: quizzes from materials, longer texts. */
+  default: ['gemini-flash-latest', 'gemini-3.1-flash-lite', 'gemini-3.8-flash'],
+  /** Speed first: chat answers and short explanations (lite models do not «think» before answering). */
+  fast: ['gemini-flash-lite-latest', 'gemini-3.1-flash-lite', 'gemini-flash-latest'],
+};
+/** The model that answered last time, per tier, so a failing model is not retried before every request. */
+const lastGood: Partial<Record<keyof typeof MODELS, string>> = {};
+
+const withTimeout = <T,>(p: Promise<T>, ms: number) =>
+  ms > 0 ? Promise.race([p, new Promise<never>((_, reject) => setTimeout(() => reject(new Error(`timeout ${ms} ms`)), ms))]) : p;
+
 export async function generateContentSafe(params: {
   contents: any;
   config?: any;
+  /** Short interactive answers: fastest models first, and a stuck model is dropped after 15 s. */
+  fast?: boolean;
 }) {
   const ai = getAiClient();
   if (!ai) {
     throw new Error('AI функцияларын пайдалану үшін Gemini API key қажет.');
   }
 
-  const candidateModels = ['gemini-flash-latest', 'gemini-3.1-flash-lite', 'gemini-3.8-flash'];
+  const tier = params.fast ? 'fast' : 'default';
+  const remembered = lastGood[tier];
+  const candidateModels = remembered ? [remembered, ...MODELS[tier].filter((m) => m !== remembered)] : MODELS[tier];
   let lastError: any = null;
 
   for (const model of candidateModels) {
     try {
-      return await ai.models.generateContent({
+      const response = await withTimeout(ai.models.generateContent({
         model,
         contents: params.contents,
         config: params.config
-      });
+      }), params.fast ? 15000 : 0);
+      lastGood[tier] = model;
+      return response;
     } catch (err: any) {
       lastError = err;
+      if (lastGood[tier] === model) delete lastGood[tier];
       console.warn(`Gemini model ${model} request note:`, err.message || err);
     }
   }

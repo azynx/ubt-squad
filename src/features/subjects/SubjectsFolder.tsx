@@ -8,6 +8,8 @@ import { Visual } from './Visual';
 import { VideoCard } from './VideoCard';
 import { blockScores, doneBlocks, saveBlock } from './progress';
 import { FREE_LIMITS, ProGate, dailyLeft, takeDaily, usePro } from '../unt/gate';
+import { OPEN_SUBJECT_KEY } from '../subjectHub/routing';
+import { TelegramPromo } from '../../components/promo/TelegramPromo';
 import './learn.css';
 import './map.css'; // after learn.css: it restyles the shared player and sheet
 
@@ -49,7 +51,14 @@ function testBlock(id: string, title: string, qs: SubjectQuestion[], count: numb
 type Run = { block: LessonBlock; mode: 'lesson' | 'test'; save?: string; topicId?: string };
 
 export function SubjectsFolder({ onBack }: { onBack: () => void }) {
-  const [subjectId, setSubjectId] = useState<string | null>(null);
+  // A subject picked on the dashboard opens straight away (read once, then forgotten).
+  const [subjectId, setSubjectId] = useState<string | null>(() => {
+    try {
+      const id = sessionStorage.getItem(OPEN_SUBJECT_KEY);
+      sessionStorage.removeItem(OPEN_SUBJECT_KEY);
+      return id && subjectMeta(id) ? id : null;
+    } catch { return null; }
+  });
   const [filter, setFilter] = useState<'all' | 'mandatory' | 'profile'>('all');
   if (subjectId) return <Course subjectId={subjectId} onBack={() => setSubjectId(null)} />;
   const list = SUBJECTS.filter((s) => filter === 'all' || (filter === 'mandatory' ? s.mandatory : !s.mandatory));
@@ -81,6 +90,7 @@ export function SubjectsFolder({ onBack }: { onBack: () => void }) {
           );
         })}
       </div>
+      <TelegramPromo />
     </div>
   );
 }
