@@ -1,7 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Check, Heart, X } from 'lucide-react';
-import type { LessonBlock, LessonStep } from '../../data/subjects/types';
+import { ArrowRight, Check, Heart, PlayCircle, X } from 'lucide-react';
+import type { LessonBlock, LessonStep, VideoLesson } from '../../data/subjects/types';
 import { Visual } from './Visual';
+import { AskAi, explainPrompt, whyPrompt } from './AskAi';
+import { VideoCard } from './VideoCard';
+
+/** The question text of an exercise step, for the «Неге?» explanation. */
+const promptOf = (s: LessonStep) =>
+  s.kind === 'truefalse' ? s.statement : s.kind === 'fill' ? s.sentence : s.kind === 'card' ? s.text : s.prompt;
 
 const shuffle = <T,>(xs: readonly T[]): T[] => {
   const a = [...xs];
@@ -19,12 +25,15 @@ type Verdict = { ok: boolean; explain?: string; right?: string } | null;
  * lesson: a missed exercise comes back at the end, so the block ends with everything answered right.
  * test: one pass, the score is the share of first answers that were right.
  */
-export function LessonPlayer({ block, mode = 'lesson', onDone, onClose }: {
+export function LessonPlayer({ block, mode = 'lesson', videos = [], onDone, onClose }: {
   block: LessonBlock;
   mode?: 'lesson' | 'test';
+  /** The topic's video lessons: one tap away while learning. */
+  videos?: VideoLesson[];
   onDone: (score: number) => void;
   onClose: () => void;
 }) {
+  const [video, setVideo] = useState(false);
   const [queue, setQueue] = useState<number[]>(() => block.steps.map((_, i) => i));
   const [pos, setPos] = useState(0);
   const [verdict, setVerdict] = useState<Verdict>(null);
@@ -39,14 +48,14 @@ export function LessonPlayer({ block, mode = 'lesson', onDone, onClose }: {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-      if (e.key === 'Enter' && !finished) (document.querySelector('.ln-foot-inner .ln-btn') as HTMLButtonElement | null)?.click();
+      if (e.key === 'Escape') { if (video) setVideo(false); else onClose(); }
+      if (e.key === 'Enter' && !finished && !video) (document.querySelector('.ln-foot-inner .ln-btn') as HTMLButtonElement | null)?.click();
     };
     window.addEventListener('keydown', onKey);
     const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = overflow; };
-  }, [onClose, finished]);
+  }, [onClose, finished, video]);
 
   const advance = () => {
     setVerdict(null);
@@ -66,11 +75,20 @@ export function LessonPlayer({ block, mode = 'lesson', onDone, onClose }: {
   };
 
   const seconds = Math.round((Date.now() - startedAt) / 1000);
+  // What the lesson taught, shown once more at the end: card titles and their formulas.
+  const recap = mode === 'lesson'
+    ? block.steps.flatMap((s) => s.kind === 'card' ? [{ title: s.title ?? s.text.split('.')[0], formula: s.visual?.kind === 'formula' ? s.visual.text : undefined }] : [])
+    : [];
   return (
     <div className="ln-root ln-player" role="dialog" aria-modal="true" aria-label={block.title}>
       <header className="ln-player-top">
         <button type="button" className="ln-x" onClick={onClose} aria-label="Жабу"><X /></button>
         <div className="ln-bar" aria-hidden="true"><i style={{ width: `${finished ? 100 : (pos / queue.length) * 100}%` }} /></div>
+        {videos.length > 0 && (
+          <button type="button" className="gm-video-btn" onClick={() => setVideo(true)} aria-label="Тақырып бойынша видеосабақ">
+            <PlayCircle size={18} aria-hidden="true" /><span>Видео</span>
+          </button>
+        )}
         <span className="ln-hearts" aria-label={`${mistakes} қате`}><Heart size={20} fill="currentColor" aria-hidden="true" />{mistakes}</span>
       </header>
 
@@ -78,6 +96,10 @@ export function LessonPlayer({ block, mode = 'lesson', onDone, onClose }: {
         {!finished && step && (
           <div className="ln-step" key={`${pos}-${queue[pos]}`}>
             <StepView step={step} locked={!!verdict} onReady={(fn) => { setAnswer(() => fn); setReady(true); }} onUnready={() => setReady(false)} />
+            {mode === 'lesson' && step.kind === 'card' && <AskAi prompt={explainPrompt(step.title ?? block.title, step.text)} />}
+            {verdict && !verdict.ok && (
+              <AskAi label="Неге бұлай? Түсіндіріп бер" prompt={whyPrompt(promptOf(step), verdict.right ?? '', verdict.explain)} />
+            )}
           </div>
         )}
         {finished && (
@@ -94,9 +116,27 @@ export function LessonPlayer({ block, mode = 'lesson', onDone, onClose }: {
                 <small>Уақыт</small><strong>{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}</strong>
               </div>
             </div>
+            {recap.length > 0 && (
+              <div className="gm-recap">
+                <span className="ln-kicker">Есте сақта</span>
+                <ul>{recap.map((r, i) => <li key={i}><strong>{r.title}</strong>{r.formula && <code>{r.formula}</code>}</li>)}</ul>
+              </div>
+            )}
           </div>
         )}
       </div>
+
+      {video && (
+        <div className="gm-video-wrap" onClick={(e) => e.target === e.currentTarget && setVideo(false)}>
+          <div className="gm-video-sheet" role="dialog" aria-modal="true" aria-label="Видеосабақ">
+            <div className="ln-sheet-head">
+              <div><span className="ln-kicker">Видеосабақ</span><h2>{block.title}</h2></div>
+              <button type="button" className="ln-x" onClick={() => setVideo(false)} aria-label="Жабу"><X /></button>
+            </div>
+            {videos.map((v, i) => <VideoCard key={v.youtubeId} video={v} autoPlay={i === 0} />)}
+          </div>
+        </div>
+      )}
 
       <footer className="ln-player-foot" data-verdict={verdict ? (verdict.ok ? 'ok' : 'bad') : undefined}>
         <div className="ln-foot-inner">
