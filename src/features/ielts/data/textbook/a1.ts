@@ -1,6 +1,7 @@
 // Textbook A1: from zero to simple sentences about yourself and your day. Written for this course.
 import { ch, gap, ord } from '../build';
 import type { TextbookLevel } from './types';
+import { A1_UNITS_B } from './a1b';
 
 export const BOOK_A1: TextbookLevel = {
   cefr: 'A1', tone: 'green', band: '2.5–3',
@@ -246,5 +247,6 @@ export const BOOK_A1: TextbookLevel = {
       ],
       canDo: ['Я могу рассказать о прошлых выходных и спросить о них.', 'Өткен демалыс туралы айтып, сұрай аламын.'],
     },
+    ...A1_UNITS_B,
   ],
 };
