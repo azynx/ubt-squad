@@ -45,11 +45,12 @@ const ListeningTrainer = React.lazy(() => import('./trainers/ListeningTrainer').
 const WritingLab = React.lazy(() => import('./trainers/WritingLab').then((m) => ({ default: m.WritingLab })));
 const SpeakingSim = React.lazy(() => import('./trainers/SpeakingSim').then((m) => ({ default: m.SpeakingSim })));
 const VocabTrainer = React.lazy(() => import('./trainers/VocabTrainer').then((m) => ({ default: m.VocabTrainer })));
+const MockTest = React.lazy(() => import('./trainers/MockTest').then((m) => ({ default: m.MockTest })));
 const BookReader = React.lazy(() => import('./trainers/BookReader').then((m) => ({ default: m.BookReader })));
 const BandCalculator = React.lazy(() => import('./trainers/BandCalculator').then((m) => ({ default: m.BandCalculator })));
 const IeltsAdmin = React.lazy(() => import('./IeltsAdmin').then((m) => ({ default: m.IeltsAdmin })));
 
-type ToolId = 'reading' | 'listening' | 'writing' | 'speaking' | 'vocab' | 'book' | 'calc';
+type ToolId = 'mock' | 'reading' | 'listening' | 'writing' | 'speaking' | 'vocab' | 'book' | 'calc';
 type View = { name: 'home' | 'diagnostic' | 'offer' | 'admin' | ToolId } | { name: 'lesson'; id: string };
 
 const RUNG_NAMES: Record<Cefr, Bi> = {
@@ -299,7 +300,8 @@ export function IeltsCourseMain() {
 
   const trainerProps = { access: access.hasAccess, progress, update, onBack: home, onLocked: locked };
   const trainer =
-    view.name === 'reading' ? <ReadingTrainer {...trainerProps} />
+    view.name === 'mock' ? <MockTest {...trainerProps} />
+    : view.name === 'reading' ? <ReadingTrainer {...trainerProps} />
       : view.name === 'listening' ? <ListeningTrainer {...trainerProps} />
         : view.name === 'writing' ? <WritingLab {...trainerProps} />
           : view.name === 'speaking' ? <SpeakingSim {...trainerProps} />
@@ -325,6 +327,11 @@ export function IeltsCourseMain() {
   const vocabLearned = Object.values(progress.vocab).filter((item) => item.box >= 3).length;
 
   const tools: Array<{ id: ToolId; icon: React.ReactNode; tone: Tone; title: string; text: Bi; meta: string[] }> = [
+    {
+      id: 'mock', icon: <Target />, tone: 'blue', title: t(['Пробный тест', 'Сынақ тест']),
+      text: ['Полный Listening и Reading как на экзамене: 40 вопросов, таймер, band.', 'Емтихандағыдай толық Listening пен Reading: 40 сұрақ, таймер, band.'],
+      meta: ['40 + 40', t(['Бесплатно', 'Тегін'])],
+    },
     {
       id: 'reading', icon: <BookOpenText />, tone: 'orange', title: 'Reading',
       text: ['Тексты с таймером. Каждая ошибка подсвечивается в тексте.', 'Таймері бар мәтіндер. Әр қате мәтінде белгіленеді.'],
