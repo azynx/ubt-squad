@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { onAuthStateChanged } from 'firebase/auth';
 import {
   ArrowRight, BookMarked, BookOpenText, Bot, Calculator, Check, Flame, Headphones, Languages, Lock, MessagesSquare, PenLine,
-  Play, ShieldCheck, Sparkles, Target,
+  Play, Radio, ShieldCheck, Sparkles, Target,
 } from 'lucide-react';
 import { Annot, Doodle, Marquee } from '../../design/Doodle';
 import { auth } from '../../lib/firebase';
@@ -16,6 +16,7 @@ import { SPEAKING_TOPICS } from './data/speaking';
 import { VOCAB_DECKS } from './data/vocab';
 import { WRITING_TASKS } from './data/writing';
 import { BOOK } from './data/book';
+import { PODCASTS } from './data/podcasts';
 import { RU_CHECK, RU_LESSON, RU_TASK, RU_TOPIC, RU_WORD, ruForm, useIeltsLang } from './i18n';
 import { IeltsDiagnostic } from './IeltsDiagnostic';
 import { IeltsLessonPlayer } from './IeltsLessonPlayer';
@@ -48,10 +49,11 @@ const VocabTrainer = React.lazy(() => import('./trainers/VocabTrainer').then((m)
 const TextbookReader = React.lazy(() => import('./trainers/TextbookReader').then((m) => ({ default: m.TextbookReader })));
 const MockTest = React.lazy(() => import('./trainers/MockTest').then((m) => ({ default: m.MockTest })));
 const BookReader = React.lazy(() => import('./trainers/BookReader').then((m) => ({ default: m.BookReader })));
+const PodcastPlayer = React.lazy(() => import('./trainers/PodcastPlayer').then((m) => ({ default: m.PodcastPlayer })));
 const BandCalculator = React.lazy(() => import('./trainers/BandCalculator').then((m) => ({ default: m.BandCalculator })));
 const IeltsAdmin = React.lazy(() => import('./IeltsAdmin').then((m) => ({ default: m.IeltsAdmin })));
 
-type ToolId = 'textbook' | 'mock' | 'reading' | 'listening' | 'writing' | 'speaking' | 'vocab' | 'book' | 'calc';
+type ToolId = 'textbook' | 'mock' | 'reading' | 'listening' | 'writing' | 'speaking' | 'vocab' | 'book' | 'podcast' | 'calc';
 type View = { name: 'home' | 'diagnostic' | 'offer' | 'admin' | ToolId } | { name: 'lesson'; id: string };
 
 const RUNG_NAMES: Record<Cefr, Bi> = {
@@ -309,6 +311,7 @@ export function IeltsCourseMain() {
           : view.name === 'speaking' ? <SpeakingSim {...trainerProps} />
             : view.name === 'vocab' ? <VocabTrainer {...trainerProps} />
               : view.name === 'book' ? <BookReader {...trainerProps} />
+              : view.name === 'podcast' ? <PodcastPlayer {...trainerProps} />
               : view.name === 'calc' ? <BandCalculator {...trainerProps} />
                 : view.name === 'admin' && access.isAdmin ? <IeltsAdmin onBack={home} />
                   : null;
@@ -332,7 +335,7 @@ export function IeltsCourseMain() {
     {
       id: 'textbook', icon: <BookMarked />, tone: 'green', title: t(['Учебник A1 → C2', 'A1 → C2 оқулығы']),
       text: ['Книга на каждый уровень: текст, слова, грамматика с разбором ошибок, упражнения.', 'Әр деңгейге кітап: мәтін, сөздер, қателер талданған грамматика, жаттығулар.'],
-      meta: [t(['A1 готова', 'A1 дайын']), t(['A2–C2 пишутся', 'A2–C2 жазылуда'])],
+      meta: [t(['A1–A2 готовы', 'A1–A2 дайын']), t(['B1–C2 пишутся', 'B1–C2 жазылуда'])],
     },
     {
       id: 'mock', icon: <Target />, tone: 'blue', title: t(['Пробный тест', 'Сынақ тест']),
@@ -368,6 +371,11 @@ export function IeltsCourseMain() {
       id: 'book', icon: <BookMarked />, tone: 'orange', title: t(['Книга', 'Кітап']),
       text: ['Повесть на английском: одна глава в день, озвучка, словарик и вопросы.', 'Ағылшынша повесть: күніне бір тарау, дыбыстау, сөздік және сұрақтар.'],
       meta: [`${BOOK.chapters.length} ${t([ruForm(BOOK.chapters.length, ['глава', 'главы', 'глав']), 'тарау'])}`, 'B1 → B2'],
+    },
+    {
+      id: 'podcast', icon: <Radio />, tone: 'pink', title: 'SQUAD Radio',
+      text: ['Подкасты как радио-эфир: два ведущих, британское произношение, живые субтитры и вопросы.', 'Радио эфир сияқты подкастер: екі жүргізуші, британ айтылымы, тірі субтитрлер және сұрақтар.'],
+      meta: [`${PODCASTS.length} ${t([ruForm(PODCASTS.length, ['выпуск', 'выпуска', 'выпусков']), 'шығарылым'])}`, t(['Бесплатно', 'Тегін'])],
     },
     {
       id: 'calc', icon: <Calculator />, tone: 'yellow', title: t(['Калькулятор баллов', 'Балл калькуляторы']),
