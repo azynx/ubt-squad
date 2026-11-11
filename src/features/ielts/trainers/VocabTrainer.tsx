@@ -4,7 +4,7 @@ import { VOCAB_DECKS, VOCAB_INTERVALS } from '../data/vocab';
 import { RU_WORD, ruForm, useIeltsLang } from '../i18n';
 import { addDays, today } from '../progress';
 import { speakText } from '../speech';
-import type { IeltsProgress, VocabCard, VocabDeck } from '../types';
+import type { Bi, Cefr, IeltsProgress, Tone, VocabCard, VocabDeck } from '../types';
 import { FreeChip, LockChip, TopBar } from '../ui';
 import type { TrainerProps } from './shared';
 
@@ -117,14 +117,77 @@ function VocabSession({ deck, progress, update, onExit }: { deck: VocabDeck; onE
   );
 }
 
+const LEVELS: Array<{ cefr: Cefr; tone: Tone; name: Bi }> = [
+  { cefr: 'A1', tone: 'yellow', name: ['Первые шаги', 'Алғашқы қадамдар'] },
+  { cefr: 'A2', tone: 'pink', name: ['Повседневный английский', 'Күнделікті ағылшын'] },
+  { cefr: 'B1', tone: 'orange', name: ['Самостоятельный уровень', 'Өз бетінше деңгей'] },
+  { cefr: 'B2', tone: 'blue', name: ['Уверенный английский', 'Сенімді ағылшын'] },
+  { cefr: 'C1', tone: 'green', name: ['Продвинутый английский', 'Жоғары деңгей'] },
+  { cefr: 'C2', tone: 'yellow', name: ['Мастерство', 'Шеберлік'] },
+];
+
+/** Inside a level the «A1:» / «Тема:» prefixes repeat what the screen already says. */
+const shortTitle = (title: string) => {
+  const rest = title.replace(/^[ABC][12]:\s*/, '').replace(/^(Тема|Тақырып):\s*/, '');
+  return rest.charAt(0).toUpperCase() + rest.slice(1);
+};
+
 export function VocabTrainer({ access, progress, update, onBack, onLocked }: TrainerProps) {
   const { t } = useIeltsLang();
   const [active, setActive] = useState<VocabDeck | null>(null);
+  const [level, setLevel] = useState<Cefr | null>(null);
   const day = today();
   const total = useMemo(() => VOCAB_DECKS.reduce((sum, deck) => sum + deck.cards.length, 0), []);
   const totalLearned = VOCAB_DECKS.reduce((sum, deck) => sum + learned(progress, deck), 0);
+  const wordsLabel = (n: number) => `${n} ${t([ruForm(n, RU_WORD), 'сөз'])}`;
 
   if (active) return <VocabSession key={active.id} deck={active} progress={progress} update={update} onExit={() => setActive(null)} />;
+
+  if (level) {
+    const info = LEVELS.find((item) => item.cefr === level)!;
+    const decks = VOCAB_DECKS.filter((deck) => deck.cefr === level);
+    const words = decks.reduce((sum, deck) => sum + deck.cards.length, 0);
+    const done = decks.reduce((sum, deck) => sum + learned(progress, deck), 0);
+    return (
+      <div className="il-view">
+        <TopBar onBack={() => setLevel(null)} label={t(['Все уровни', 'Барлық деңгей'])} />
+        <div className="il-stack">
+          <p className="b-kicker">{t(['Словарь', 'Сөздік'])} · {level}</p>
+          <h1 className="il-h2">{level} · {t(info.name)}</h1>
+          <p className="il-muted">
+            {t([`Тем: ${decks.length} · ${wordsLabel(words)} · выучено ${done}`, `Тақырып: ${decks.length} · ${wordsLabel(words)} · жатталды ${done}`])}
+          </p>
+        </div>
+        <div className="il-setlist">
+          {decks.map((deck) => {
+            const open = access || !!deck.free;
+            const due = deck.cards.filter((card) => isDue(progress, card, day)).length;
+            const learnedHere = learned(progress, deck);
+            return (
+              <button key={deck.id} type="button" className="il-set" data-tone={deck.tone} onClick={() => (open ? setActive(deck) : onLocked())}>
+                <div className="il-row">
+                  <span className="il-chip il-chip--tone">{deck.cards.length}</span>
+                  {deck.free ? <FreeChip t={t} /> : !access && <LockChip t={t} />}
+                </div>
+                <strong>{shortTitle(t(deck.title))}</strong>
+                <span className="il-muted">
+                  {wordsLabel(deck.cards.length)} · {t(['выучено', 'жатталды'])} {learnedHere}
+                  {open && due > 0 ? ` · ${t(['на сегодня', 'бүгінге'])} ${due}` : ''}
+                </span>
+                <div className="il-bar il-bar--dark"><i style={{ width: `${(learnedHere / deck.cards.length) * 100}%` }} /></div>
+                {open && due === 0 && (
+                  <span className="il-muted">
+                    <RotateCcw size={13} aria-hidden="true" style={{ verticalAlign: -2, marginRight: 6 }} />
+                    {t(['Сегодня повторять нечего — можно пройти всю колоду', 'Бүгін қайталайтын сөз жоқ — колоданы түгел өтуге болады'])}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="il-view">
@@ -133,8 +196,8 @@ export function VocabTrainer({ access, progress, update, onBack, onLocked }: Tra
         <h1 className="il-h2">{t(['Словарь', 'Сөздік'])}</h1>
         <p className="il-lead">
           {t([
-            'Карточки от A1 до C2 с переводом на русский и казахский. Слово, которое ты знаешь, возвращается всё реже; забытое — в тот же день.',
-            'A1-ден C2-ге дейінгі орысша және қазақша аудармасы бар карточкалар. Білетін сөзің сирегірек қайтады; ұмытқаның — сол күні.',
+            'Выбери уровень, внутри — темы. Карточки с переводом на русский и казахский: знакомое слово возвращается всё реже, забытое — в тот же день.',
+            'Деңгейді таңда, ішінде — тақырыптар. Орысша және қазақша аудармасы бар карточкалар: таныс сөз сирегірек қайтады, ұмытқаның — сол күні.',
           ])}
         </p>
         <p className="il-muted">
@@ -142,28 +205,23 @@ export function VocabTrainer({ access, progress, update, onBack, onLocked }: Tra
         </p>
       </div>
       <div className="il-setlist">
-        {VOCAB_DECKS.map((deck) => {
-          const open = access || !!deck.free;
-          const due = deck.cards.filter((card) => isDue(progress, card, day)).length;
-          const done = learned(progress, deck);
+        {LEVELS.map((item) => {
+          const decks = VOCAB_DECKS.filter((deck) => deck.cefr === item.cefr);
+          if (!decks.length) return null;
+          const words = decks.reduce((sum, deck) => sum + deck.cards.length, 0);
+          const done = decks.reduce((sum, deck) => sum + learned(progress, deck), 0);
+          const free = decks.filter((deck) => deck.free).length;
           return (
-            <button key={deck.id} type="button" className="il-set" data-tone={deck.tone} onClick={() => (open ? setActive(deck) : onLocked())}>
+            <button key={item.cefr} type="button" className="il-set il-vocab-level" data-tone={item.tone} onClick={() => setLevel(item.cefr)}>
               <div className="il-row">
-                <span className="il-chip il-chip--tone">{deck.cefr}</span>
-                {deck.free ? <FreeChip t={t} /> : !access && <LockChip t={t} />}
+                <span className="il-chip il-chip--tone">{item.cefr}</span>
+                {free > 0 && !access && <FreeChip t={t} />}
               </div>
-              <strong>{t(deck.title)}</strong>
+              <strong>{t(item.name)}</strong>
               <span className="il-muted">
-                {deck.cards.length} {t([ruForm(deck.cards.length, RU_WORD), 'сөз'])} · {t(['выучено', 'жатталды'])} {done}
-                {open && due > 0 ? ` · ${t(['на сегодня', 'бүгінге'])} ${due}` : ''}
+                {t([`${decks.length} ${ruForm(decks.length, ['тема', 'темы', 'тем'])}`, `${decks.length} тақырып`])} · {wordsLabel(words)} · {t(['выучено', 'жатталды'])} {done}
               </span>
-              <div className="il-bar il-bar--dark"><i style={{ width: `${(done / deck.cards.length) * 100}%` }} /></div>
-              {open && due === 0 && (
-                <span className="il-muted">
-                  <RotateCcw size={13} aria-hidden="true" style={{ verticalAlign: -2, marginRight: 6 }} />
-                  {t(['Сегодня повторять нечего — можно пройти всю колоду', 'Бүгін қайталайтын сөз жоқ — колоданы түгел өтуге болады'])}
-                </span>
-              )}
+              <div className="il-bar il-bar--dark"><i style={{ width: `${(done / words) * 100}%` }} /></div>
             </button>
           );
         })}

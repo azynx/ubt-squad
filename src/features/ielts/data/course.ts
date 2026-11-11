@@ -2,6 +2,7 @@ import type { CourseModule, Lesson } from '../types';
 import { LESSONS_A } from './lessonsA';
 import { LESSONS_B } from './lessonsB';
 import { LESSONS_F } from './lessonsF';
+import { LESSONS_C } from './lessonsC';
 
 export const MODULES: CourseModule[] = [
   {
@@ -50,7 +51,7 @@ const ORDER = MODULES.map((m) => m.id);
 const RUNGS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
 /** Every lesson of the course, grouped by module and sorted from A1 to C2 inside it. */
-export const LESSONS: Lesson[] = [...LESSONS_A, ...LESSONS_F, ...LESSONS_B]
+export const LESSONS: Lesson[] = [...LESSONS_A, ...LESSONS_F, ...LESSONS_B, ...LESSONS_C]
   .map((lesson, index) => ({ lesson, index }))
   .sort(
     (a, b) =>

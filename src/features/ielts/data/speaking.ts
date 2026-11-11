@@ -1,5 +1,6 @@
 // Speaking simulator topics in the format of the three interview parts.
 import type { SpeakingTopic } from '../types';
+import { SPEAKING_MORE } from './writingSpeakingMore';
 
 export const SPEAKING_TOPICS: SpeakingTopic[] = [
   {
@@ -92,4 +93,5 @@ export const SPEAKING_TOPICS: SpeakingTopic[] = [
       "I think the main reason is job opportunities. Cities simply offer more careers and higher salaries than small towns. In Kazakhstan, for instance, many young people move to Almaty or Astana as soon as they finish school. Having said that, the trend may be slowing down: some people are now returning to smaller towns because they can work online and housing is far cheaper there.",
     phrases: ['The main reason is…', 'for instance, …', 'the trend may be…', 'It depends on…'],
   },
+  ...SPEAKING_MORE,
 ];

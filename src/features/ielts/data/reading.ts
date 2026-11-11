@@ -2,6 +2,7 @@
 // IELTS Academic format (shorter than exam passages); nothing is copied from
 // published tests. `evidence` is an exact fragment of the passage.
 import type { ReadingSet } from '../types';
+import { READING_MORE } from './readingMore';
 
 export const READING_SETS: ReadingSet[] = [
   {
@@ -142,4 +143,5 @@ export const READING_SETS: ReadingSet[] = [
         why: ['Staff = employees; третий пункт перечисления.', 'Staff = employees; тізімнің үшінші тармағы.'] },
     ],
   },
+  ...READING_MORE,
 ];

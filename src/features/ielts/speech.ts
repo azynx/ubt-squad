@@ -1,6 +1,8 @@
 // Browser text-to-speech for the listening tasks and the examiner's voice.
 // No audio files: every device with an English system voice can play them.
 import type { ListeningLine } from './types';
+import { EXAMINER_VOICE } from './data/examinerVoice';
+import { voiceKey } from './voiceKey';
 
 const synth = (): SpeechSynthesis | null =>
   typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null;
@@ -107,3 +109,34 @@ export const speakText = (text: string, options: { rate?: number; onEnd?: (compl
   speakLines([{ who: 'N', text }], options);
 
 export const canSpeak = () => synth() !== null;
+
+/**
+ * The examiner's voice: a pre-recorded British neural voice (Kokoro, Apache-2.0) when the
+ * line has a recording in /ielts/voice, otherwise the browser voice. No cost per play.
+ */
+export function speakExaminer(text: string, options: { onEnd?: (completed: boolean) => void } = {}): SpeakHandle {
+  const key = voiceKey(text);
+  if (typeof Audio === 'undefined' || !EXAMINER_VOICE.has(key)) return speakText(text, { rate: 0.95, ...options });
+  let finished = false;
+  let fallback: SpeakHandle | null = null;
+  const end = (completed: boolean) => {
+    if (finished) return;
+    finished = true;
+    options.onEnd?.(completed);
+  };
+  const audio = new Audio(`/ielts/voice/${key}.mp3`);
+  const useBrowserVoice = () => {
+    if (finished || fallback) return;
+    fallback = speakText(text, { rate: 0.95, onEnd: end });
+  };
+  audio.onended = () => end(true);
+  audio.onerror = useBrowserVoice;
+  audio.play().catch(useBrowserVoice);
+  return {
+    cancel: () => {
+      audio.pause();
+      fallback?.cancel();
+      end(false);
+    },
+  };
+}

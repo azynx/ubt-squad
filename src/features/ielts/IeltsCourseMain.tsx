@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import {
-  ArrowRight, BookOpenText, Bot, Calculator, Check, Flame, Headphones, Languages, Lock, MessagesSquare, PenLine,
-  Play, ShieldCheck, Sparkles, Target,
+  ArrowRight, BookMarked, BookOpenText, Bot, Calculator, Check, Flame, Headphones, Languages, Lock, MessagesSquare, PenLine,
+  Play, Radio, ShieldCheck, Sparkles, Target,
 } from 'lucide-react';
 import { Annot, Doodle, Marquee } from '../../design/Doodle';
 import { auth } from '../../lib/firebase';
@@ -15,6 +15,8 @@ import { READING_SETS } from './data/reading';
 import { SPEAKING_TOPICS } from './data/speaking';
 import { VOCAB_DECKS } from './data/vocab';
 import { WRITING_TASKS } from './data/writing';
+import { BOOK } from './data/book';
+import { PODCASTS } from './data/podcasts';
 import { RU_CHECK, RU_LESSON, RU_TASK, RU_TOPIC, RU_WORD, ruForm, useIeltsLang } from './i18n';
 import { IeltsDiagnostic } from './IeltsDiagnostic';
 import { IeltsLessonPlayer } from './IeltsLessonPlayer';
@@ -25,15 +27,33 @@ import type { Bi, Cefr, IeltsProgress, Lesson, PlanItem, Skill, Tone } from './t
 import { LangToggle, useToast } from './ui';
 import './ielts.css';
 
+/** Free outside resources: official sample tests and the PDFs Prep Edu gives away. Links only, nothing copied. */
+const FREE_MATERIALS: Array<{ title: string; by: string; url: string; tone: Tone; text: Bi }> = [
+  { title: 'IELTS sample test questions', by: 'IELTS.org', tone: 'blue', url: 'https://ielts.org/take-a-test/preparation-resources/sample-test-questions',
+    text: ['Официальные примеры заданий всех четырёх частей', 'Төрт бөлімнің ресми тапсырма үлгілері'] },
+  { title: 'Free IELTS practice & mock tests', by: 'British Council', tone: 'pink', url: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests',
+    text: ['Бесплатные пробные тесты на время', 'Уақытпен тегін сынақ тесттері'] },
+  { title: 'IELTS Speaking Topics Vocabulary', by: 'Prep Edu', tone: 'green', url: 'https://drive.google.com/file/d/1-0nF8j8wDtBelafpb-bF-zUmJw94Tg-x/view',
+    text: ['Слова по темам Speaking, PDF', 'Speaking тақырыптары бойынша сөздер, PDF'] },
+  { title: 'IELTS Writing Topics Vocabulary', by: 'Prep Edu', tone: 'yellow', url: 'https://drive.google.com/file/d/1X-k0fN3RmnWG6OReqbhHPptmTbE2_pee/view',
+    text: ['Слова по темам Writing, PDF', 'Writing тақырыптары бойынша сөздер, PDF'] },
+  { title: 'Paraphrase & Collocation Practice', by: 'Prep Edu', tone: 'orange', url: 'https://drive.google.com/file/d/1oO5c8RJBc45gjjtIn8znijDLv2uLAeRa/view',
+    text: ['Практика парафраза и коллокаций, PDF', 'Парафраз бен коллокация жаттығулары, PDF'] },
+];
+
 const ReadingTrainer = React.lazy(() => import('./trainers/ReadingTrainer').then((m) => ({ default: m.ReadingTrainer })));
 const ListeningTrainer = React.lazy(() => import('./trainers/ListeningTrainer').then((m) => ({ default: m.ListeningTrainer })));
 const WritingLab = React.lazy(() => import('./trainers/WritingLab').then((m) => ({ default: m.WritingLab })));
 const SpeakingSim = React.lazy(() => import('./trainers/SpeakingSim').then((m) => ({ default: m.SpeakingSim })));
 const VocabTrainer = React.lazy(() => import('./trainers/VocabTrainer').then((m) => ({ default: m.VocabTrainer })));
+const TextbookReader = React.lazy(() => import('./trainers/TextbookReader').then((m) => ({ default: m.TextbookReader })));
+const MockTest = React.lazy(() => import('./trainers/MockTest').then((m) => ({ default: m.MockTest })));
+const BookReader = React.lazy(() => import('./trainers/BookReader').then((m) => ({ default: m.BookReader })));
+const PodcastPlayer = React.lazy(() => import('./trainers/PodcastPlayer').then((m) => ({ default: m.PodcastPlayer })));
 const BandCalculator = React.lazy(() => import('./trainers/BandCalculator').then((m) => ({ default: m.BandCalculator })));
 const IeltsAdmin = React.lazy(() => import('./IeltsAdmin').then((m) => ({ default: m.IeltsAdmin })));
 
-type ToolId = 'reading' | 'listening' | 'writing' | 'speaking' | 'vocab' | 'calc';
+type ToolId = 'textbook' | 'mock' | 'reading' | 'listening' | 'writing' | 'speaking' | 'vocab' | 'book' | 'podcast' | 'calc';
 type View = { name: 'home' | 'diagnostic' | 'offer' | 'admin' | ToolId } | { name: 'lesson'; id: string };
 
 const RUNG_NAMES: Record<Cefr, Bi> = {
@@ -283,11 +303,15 @@ export function IeltsCourseMain() {
 
   const trainerProps = { access: access.hasAccess, progress, update, onBack: home, onLocked: locked };
   const trainer =
-    view.name === 'reading' ? <ReadingTrainer {...trainerProps} />
+    view.name === 'textbook' ? <TextbookReader {...trainerProps} />
+    : view.name === 'mock' ? <MockTest {...trainerProps} />
+    : view.name === 'reading' ? <ReadingTrainer {...trainerProps} />
       : view.name === 'listening' ? <ListeningTrainer {...trainerProps} />
         : view.name === 'writing' ? <WritingLab {...trainerProps} />
           : view.name === 'speaking' ? <SpeakingSim {...trainerProps} />
             : view.name === 'vocab' ? <VocabTrainer {...trainerProps} />
+              : view.name === 'book' ? <BookReader {...trainerProps} />
+              : view.name === 'podcast' ? <PodcastPlayer {...trainerProps} />
               : view.name === 'calc' ? <BandCalculator {...trainerProps} />
                 : view.name === 'admin' && access.isAdmin ? <IeltsAdmin onBack={home} />
                   : null;
@@ -308,6 +332,16 @@ export function IeltsCourseMain() {
   const vocabLearned = Object.values(progress.vocab).filter((item) => item.box >= 3).length;
 
   const tools: Array<{ id: ToolId; icon: React.ReactNode; tone: Tone; title: string; text: Bi; meta: string[] }> = [
+    {
+      id: 'textbook', icon: <BookMarked />, tone: 'green', title: t(['Учебник A1 → C2', 'A1 → C2 оқулығы']),
+      text: ['Книга на каждый уровень: текст, слова, грамматика с разбором ошибок, упражнения.', 'Әр деңгейге кітап: мәтін, сөздер, қателер талданған грамматика, жаттығулар.'],
+      meta: [t(['A1–B1 готовы', 'A1–B1 дайын']), t(['B2–C2 пишутся', 'B2–C2 жазылуда'])],
+    },
+    {
+      id: 'mock', icon: <Target />, tone: 'blue', title: t(['Пробный тест', 'Сынақ тест']),
+      text: ['Полный Listening и Reading как на экзамене: 40 вопросов, таймер, band.', 'Емтихандағыдай толық Listening пен Reading: 40 сұрақ, таймер, band.'],
+      meta: ['40 + 40', t(['Бесплатно', 'Тегін'])],
+    },
     {
       id: 'reading', icon: <BookOpenText />, tone: 'orange', title: 'Reading',
       text: ['Тексты с таймером. Каждая ошибка подсвечивается в тексте.', 'Таймері бар мәтіндер. Әр қате мәтінде белгіленеді.'],
@@ -332,6 +366,16 @@ export function IeltsCourseMain() {
       id: 'vocab', icon: <Languages />, tone: 'blue', title: t(['Словарь', 'Сөздік']),
       text: ['Карточки A1–C2 с переводом. Повтор тогда, когда слово забывается.', 'Аудармасы бар A1–C2 карточкалары. Сөз ұмытыла бастағанда қайталау.'],
       meta: [`${vocabTotal} ${t([ruForm(vocabTotal, RU_WORD), 'сөз'])}`, vocabLearned ? `${t(['выучено', 'жатталды'])} ${vocabLearned}` : ''],
+    },
+    {
+      id: 'book', icon: <BookMarked />, tone: 'orange', title: t(['Книга', 'Кітап']),
+      text: ['Повесть на английском: одна глава в день, озвучка, словарик и вопросы.', 'Ағылшынша повесть: күніне бір тарау, дыбыстау, сөздік және сұрақтар.'],
+      meta: [`${BOOK.chapters.length} ${t([ruForm(BOOK.chapters.length, ['глава', 'главы', 'глав']), 'тарау'])}`, 'B1 → B2'],
+    },
+    {
+      id: 'podcast', icon: <Radio />, tone: 'pink', title: 'SQUAD Radio',
+      text: ['Подкасты как радио-эфир: два ведущих, британское произношение, живые субтитры и вопросы.', 'Радио эфир сияқты подкастер: екі жүргізуші, британ айтылымы, тірі субтитрлер және сұрақтар.'],
+      meta: [`${PODCASTS.length} ${t([ruForm(PODCASTS.length, ['выпуск', 'выпуска', 'выпусков']), 'шығарылым'])}`, t(['Бесплатно', 'Тегін'])],
     },
     {
       id: 'calc', icon: <Calculator />, tone: 'yellow', title: t(['Калькулятор баллов', 'Балл калькуляторы']),
@@ -540,6 +584,25 @@ export function IeltsCourseMain() {
                   {tool.meta.filter(Boolean).map((item) => <span className="il-chip il-chip--ink" key={item}>{item}</span>)}
                 </span>
               </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="il-stack" aria-labelledby="il-free-title">
+          <h2 className="il-h2" id="il-free-title">{t(['Бесплатные материалы', 'Тегін материалдар'])}</h2>
+          <p className="il-muted">
+            {t([
+              'Официальные пробные тесты от организаторов IELTS и бесплатные PDF от Prep Edu. Ссылки ведут на сайты авторов.',
+              'IELTS ұйымдастырушыларының ресми сынақ тесттері және Prep Edu-дің тегін PDF-тері. Сілтемелер авторлардың сайттарына апарады.',
+            ])}
+          </p>
+          <div className="il-setlist">
+            {FREE_MATERIALS.map((item) => (
+              <a key={item.url} className="il-set" data-tone={item.tone} href={item.url} target="_blank" rel="noreferrer">
+                <span className="il-chip il-chip--tone">{item.by}</span>
+                <strong lang="en">{item.title}</strong>
+                <span className="il-muted">{t(item.text)} ↗</span>
+              </a>
             ))}
           </div>
         </section>

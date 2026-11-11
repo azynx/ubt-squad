@@ -1011,3 +1011,53 @@ audio.il-playback { width: 100%; height: 40px; }
 .il-method > div::before { content: counter(il-step); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--il-tone); color: var(--b-on-paper); font: 700 15px/1 var(--b-font-display); }
 .il-method strong { font: 800 16px/1.25 var(--b-font-text); }
 .il-method p { font: 600 13.5px/1.5 var(--b-font-text); color: var(--b-text-3); }
+
+/* Book reader */
+.il-book-par { display: grid; gap: 6px; }
+.il-book-par p { margin: 0; font-size: 17px; line-height: 1.7; }
+.il-glossary { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px 16px; }
+.il-glossary div { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.il-glossary dt { font-weight: 800; }
+.il-glossary dd { margin: 0; opacity: .8; }
+
+a.il-set { text-decoration: none; color: inherit; }
+
+/* Level textbook */
+.il-tb-text { margin: 0; font-size: 19px; line-height: 1.75; }
+.il-tb-words { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+.il-tb-word { display: grid; gap: 4px; text-align: left; padding: 12px 14px; border-radius: 16px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+.il-tb-word b { font-size: 18px; }
+.il-tb-word small { opacity: 0.65; }
+.il-tb-table { width: 100%; border-collapse: collapse; }
+.il-tb-table th, .il-tb-table td { padding: 10px 12px; text-align: left; border-bottom: 2px dashed rgba(0, 0, 0, 0.18); font-size: 16px; }
+.il-tb-table th { width: 46%; font-weight: 800; }
+.il-tb-mistake { margin: 0; font-size: 16px; }
+.il-tb-mistake s { opacity: 0.6; }
+
+/* SQUAD Radio */
+.il-radio {
+  display: grid; gap: 16px; padding: 22px;
+  border: var(--b-stroke) solid var(--b-on-paper); border-radius: var(--b-r-lg);
+  background: #17131f; color: #f6f1ff; box-shadow: 6px 6px 0 0 var(--b-pink);
+}
+.il-radio-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.il-radio-live { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.il-radio-live i { width: 10px; height: 10px; border-radius: 50%; background: #6b6478; }
+.il-radio[data-on] .il-radio-live i { background: #ff4d6d; box-shadow: 0 0 0 4px rgba(255, 77, 109, .25); }
+.il-radio-title { margin: 0; font-size: clamp(22px, 5vw, 32px); line-height: 1.15; }
+.il-radio-hosts { display: flex; gap: 10px; flex-wrap: wrap; }
+.il-radio-host { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, .18); font-weight: 700; transition: border-color .2s, background .2s; }
+.il-radio-host b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--h); color: #17131f; }
+.il-radio-host[data-talking] { border-color: var(--h); background: rgba(255, 255, 255, .08); }
+.il-radio-wave { display: flex; align-items: center; gap: 4px; height: 40px; }
+.il-radio-wave i { flex: 1; height: 20%; border-radius: 3px; background: rgba(255, 255, 255, .25); }
+.il-radio[data-on] .il-radio-wave i { background: var(--b-pink); }
+.il-radio .b-btn--paper { --b-btn-bg: #fff; }
+.il-radio-subs { display: grid; gap: 10px; max-height: 320px; overflow-y: auto; padding: 14px; border-radius: 14px; background: rgba(255, 255, 255, .06); }
+.il-radio-subs p { margin: 0; font-size: 17px; line-height: 1.6; opacity: .55; }
+.il-radio-subs p[data-live] { opacity: 1; font-size: 19px; }
+.il-radio-subs .il-muted { opacity: .7; }
+@media (prefers-reduced-motion: no-preference) {
+  .il-radio[data-on] .il-radio-wave i { animation: il-wave 0.9s ease-in-out infinite alternate; animation-delay: calc(var(--k) * -73ms); }
+  @keyframes il-wave { from { height: 15%; } to { height: 100%; } }
+}
