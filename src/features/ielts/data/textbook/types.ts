@@ -33,4 +33,6 @@ export interface TextbookLevel {
   /** Approximate IELTS band reached at the end of the level. */
   band: string;
   units: TextbookUnit[];
+  /** End-of-book check: «am I really at this level?». Each item names the unit to review. */
+  finalTest?: { passPct: number; items: Array<{ unit: string; exercise: Exercise }> };
 }

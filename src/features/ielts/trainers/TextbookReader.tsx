@@ -121,14 +121,94 @@ function UnitView({ book, unit, onExit, onDone, nextTitle, onNext }: {
   );
 }
 
+
+/** «Проверь себя»: the end-of-book test. Pass = the level is confirmed; otherwise it lists the units to review. */
+function FinalTest({ book, onExit, onDone, onOpenUnit }: {
+  book: TextbookLevel; onExit: () => void; onDone: (pct: number) => void; onOpenUnit: (index: number) => void;
+}) {
+  const { t } = useIeltsLang();
+  const test = book.finalTest!;
+  const [i, setI] = useState(0);
+  const [results, setResults] = useState<boolean[]>([]);
+  const finished = results.length === test.items.length && i >= test.items.length;
+  useEffect(() => { window.scrollTo({ top: 0 }); }, [i]);
+  const right = results.filter(Boolean).length;
+  const pct = Math.round((right / test.items.length) * 100);
+  const pass = pct >= test.passPct;
+  const weakUnits = [...new Set(test.items.filter((_, k) => results[k] === false).map((x) => x.unit))]
+    .map((id) => book.units.findIndex((u) => u.id === id)).filter((k) => k >= 0).sort((a, b) => a - b);
+
+  return (
+    <div className="il-view">
+      <TopBar onBack={onExit} label={`${book.cefr} · ${t(['Финальный тест', 'Қорытынды тест'])}`} />
+      {!finished ? (
+        <section className="il-paper il-stack--lg il-player" data-tone="yellow">
+          <p className="b-kicker">{t(['Проверь себя: ты реально', 'Өзіңді тексер: сен шынымен'])} {book.cefr}? · {i + 1} / {test.items.length}</p>
+          <div className="il-bar il-bar--dark"><i style={{ width: `${(i / test.items.length) * 100}%` }} /></div>
+          <ExerciseView key={i} exercise={test.items[i].exercise} onResult={(ok) => setResults((r) => [...r, ok])} />
+          {results.length > i && (
+            <div className="il-btn-row">
+              <button type="button" className="b-btn" onClick={() => {
+                const next = i + 1;
+                setI(next);
+                if (next >= test.items.length) onDone(Math.round((results.filter(Boolean).length / test.items.length) * 100));
+              }}>{i + 1 < test.items.length ? t(['Дальше', 'Келесі']) : t(['Узнать результат', 'Нәтижені білу'])} <ArrowRight size={18} aria-hidden="true" /></button>
+            </div>
+          )}
+        </section>
+      ) : (
+        <section className="il-paper il-stack--lg" data-tone={pass ? 'green' : 'pink'}>
+          <div className="il-row" style={{ gap: 22 }}>
+            <div className="il-score" data-tone={pass ? 'green' : 'yellow'}><span>{pct}%<small>{right}/{test.items.length}</small></span></div>
+            <div className="il-stack" style={{ flex: 1, minWidth: 220 }}>
+              <h2 className="il-card-title">{pass
+                ? t([`Уровень ${book.cefr} подтверждён!`, `${book.cefr} деңгейі расталды!`])
+                : t([`Пока не ${book.cefr}: нужно ${test.passPct}%`, `Әзірге ${book.cefr} емес: ${test.passPct}% керек`])}</h2>
+              <p className="il-rich">{pass
+                ? t(['Ты уверенно владеешь грамматикой, словами и ситуациями этого уровня. Можно переходить к следующей книге.', 'Сен осы деңгейдің грамматикасын, сөздерін және жағдаяттарын сенімді меңгердің. Келесі кітапқа өтуге болады.'])
+                : t(['Ничего страшного — ниже юниты, где были ошибки. Повтори их и пройди тест ещё раз.', 'Ештеңе етпейді — төменде қате кеткен юниттер. Оларды қайталап, тестті қайта тапсыр.'])}</p>
+            </div>
+          </div>
+          {weakUnits.length > 0 && (
+            <div className="il-stack">
+              <h3 className="il-h3">{t(['Повторить', 'Қайталау'])}</h3>
+              <div className="il-btn-row">
+                {weakUnits.map((k) => (
+                  <button key={k} type="button" className="b-btn b-btn--paper" onClick={() => onOpenUnit(k)}>
+                    {t(['Юнит', 'Юнит'])} {k + 1}: <span lang="en">{book.units[k].title}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          <div className="il-btn-row"><button type="button" className="b-btn" onClick={onExit}>{t(['К книге', 'Кітапқа'])}</button></div>
+        </section>
+      )}
+    </div>
+  );
+}
+
 /** «Учебник A1–C2»: one book per level; every unit = text, words, grammar with mistakes, practice. */
 export function TextbookReader({ access, update, onBack, onLocked }: TrainerProps) {
   const { t } = useIeltsLang();
   const [done, setDone] = useState<Done>(readDone);
   const [bookId, setBookId] = useState<string | null>(null);
   const [unitIndex, setUnitIndex] = useState<number | null>(null);
+  const [testing, setTesting] = useState(false);
   const book = TEXTBOOKS.find((b) => b.cefr === bookId);
   const canOpen = (i: number) => access || i < FREE_UNITS;
+
+  if (book && testing && book.finalTest) {
+    return (
+      <FinalTest book={book} onExit={() => setTesting(false)} onOpenUnit={(k) => { setTesting(false); canOpen(k) ? setUnitIndex(k) : onLocked(); }}
+        onDone={(pct) => {
+          const key = `final-${book.cefr}`;
+          const nextDone = { ...done, [key]: { score: Math.max(done[key]?.score ?? 0, pct), at: new Date().toISOString() } };
+          setDone(nextDone); writeDone(nextDone);
+          if (pct >= book.finalTest!.passPct) update((c) => ({ ...c, xp: c.xp + 50 }));
+        }} />
+    );
+  }
 
   if (book && unitIndex !== null) {
     const unit = book.units[unitIndex];
@@ -170,6 +250,17 @@ export function TextbookReader({ access, update, onBack, onLocked }: TrainerProp
               <span className="il-muted">{t(u.topic)}</span>
             </button>
           ))}
+          {book.finalTest && (
+            <button type="button" className="il-set" data-tone="yellow" onClick={() => setTesting(true)}>
+              <div className="il-row">
+                <span className="il-chip il-chip--tone">{t(['Финал', 'Финал'])}</span>
+                <FreeChip t={t} />
+                {done[`final-${book.cefr}`] && <span className="il-chip il-chip--paper">{t(['лучший', 'үздік'])}: {done[`final-${book.cefr}`].score}%</span>}
+              </div>
+              <strong>{t(['Проверь себя: ты реально', 'Өзіңді тексер: сен шынымен'])} {book.cefr}?</strong>
+              <span className="il-muted">{book.finalTest.items.length} {t(['заданий по всей книге · зачёт от', 'тапсырма бүкіл кітап бойынша · өту шегі'])} {book.finalTest.passPct}%</span>
+            </button>
+          )}
         </div>
       </div>
     );

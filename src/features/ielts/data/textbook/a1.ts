@@ -3,6 +3,7 @@ import { ch, gap, ord } from '../build';
 import type { TextbookLevel } from './types';
 import { A1_UNITS_B } from './a1b';
 import { A1_UNITS_C } from './a1c';
+import { A1_FINAL_TEST } from './a1test';
 
 export const BOOK_A1: TextbookLevel = {
   cefr: 'A1', tone: 'green', band: '2.5–3',
@@ -251,4 +252,5 @@ export const BOOK_A1: TextbookLevel = {
     ...A1_UNITS_B,
     ...A1_UNITS_C,
   ],
+  finalTest: A1_FINAL_TEST,
 };
