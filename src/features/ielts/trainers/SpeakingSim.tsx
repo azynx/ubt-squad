@@ -4,7 +4,7 @@ import { AI_FAILURE_TEXT, checkSpeaking, type AiFailure, type SpeakingFeedback }
 import { formatBand } from '../band';
 import { SPEAKING_TOPICS } from '../data/speaking';
 import { useIeltsLang } from '../i18n';
-import { speakText, type SpeakHandle } from '../speech';
+import { speakExaminer, type SpeakHandle } from '../speech';
 import type { Bi, SpeakingTopic } from '../types';
 import { formatClock, FreeChip, LockChip, TopBar } from '../ui';
 import { countWords } from '../writingAnalysis';
@@ -101,7 +101,7 @@ function SpeakingSession({ topic, access, update, onExit, onLocked }: { topic: S
 
   const say = useCallback(() => {
     voice.current?.cancel();
-    voice.current = speakText(question, { rate: 0.95 });
+    voice.current = speakExaminer(question);
   }, [question]);
 
   useEffect(() => {

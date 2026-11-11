@@ -26,6 +26,20 @@ import type { Bi, Cefr, IeltsProgress, Lesson, PlanItem, Skill, Tone } from './t
 import { LangToggle, useToast } from './ui';
 import './ielts.css';
 
+/** Free outside resources: official sample tests and the PDFs Prep Edu gives away. Links only, nothing copied. */
+const FREE_MATERIALS: Array<{ title: string; by: string; url: string; tone: Tone; text: Bi }> = [
+  { title: 'IELTS sample test questions', by: 'IELTS.org', tone: 'blue', url: 'https://ielts.org/take-a-test/preparation-resources/sample-test-questions',
+    text: ['Официальные примеры заданий всех четырёх частей', 'Төрт бөлімнің ресми тапсырма үлгілері'] },
+  { title: 'Free IELTS practice & mock tests', by: 'British Council', tone: 'pink', url: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests',
+    text: ['Бесплатные пробные тесты на время', 'Уақытпен тегін сынақ тесттері'] },
+  { title: 'IELTS Speaking Topics Vocabulary', by: 'Prep Edu', tone: 'green', url: 'https://drive.google.com/file/d/1-0nF8j8wDtBelafpb-bF-zUmJw94Tg-x/view',
+    text: ['Слова по темам Speaking, PDF', 'Speaking тақырыптары бойынша сөздер, PDF'] },
+  { title: 'IELTS Writing Topics Vocabulary', by: 'Prep Edu', tone: 'yellow', url: 'https://drive.google.com/file/d/1X-k0fN3RmnWG6OReqbhHPptmTbE2_pee/view',
+    text: ['Слова по темам Writing, PDF', 'Writing тақырыптары бойынша сөздер, PDF'] },
+  { title: 'Paraphrase & Collocation Practice', by: 'Prep Edu', tone: 'orange', url: 'https://drive.google.com/file/d/1oO5c8RJBc45gjjtIn8znijDLv2uLAeRa/view',
+    text: ['Практика парафраза и коллокаций, PDF', 'Парафраз бен коллокация жаттығулары, PDF'] },
+];
+
 const ReadingTrainer = React.lazy(() => import('./trainers/ReadingTrainer').then((m) => ({ default: m.ReadingTrainer })));
 const ListeningTrainer = React.lazy(() => import('./trainers/ListeningTrainer').then((m) => ({ default: m.ListeningTrainer })));
 const WritingLab = React.lazy(() => import('./trainers/WritingLab').then((m) => ({ default: m.WritingLab })));
@@ -548,6 +562,25 @@ export function IeltsCourseMain() {
                   {tool.meta.filter(Boolean).map((item) => <span className="il-chip il-chip--ink" key={item}>{item}</span>)}
                 </span>
               </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="il-stack" aria-labelledby="il-free-title">
+          <h2 className="il-h2" id="il-free-title">{t(['Бесплатные материалы', 'Тегін материалдар'])}</h2>
+          <p className="il-muted">
+            {t([
+              'Официальные пробные тесты от организаторов IELTS и бесплатные PDF от Prep Edu. Ссылки ведут на сайты авторов.',
+              'IELTS ұйымдастырушыларының ресми сынақ тесттері және Prep Edu-дің тегін PDF-тері. Сілтемелер авторлардың сайттарына апарады.',
+            ])}
+          </p>
+          <div className="il-setlist">
+            {FREE_MATERIALS.map((item) => (
+              <a key={item.url} className="il-set" data-tone={item.tone} href={item.url} target="_blank" rel="noreferrer">
+                <span className="il-chip il-chip--tone">{item.by}</span>
+                <strong lang="en">{item.title}</strong>
+                <span className="il-muted">{t(item.text)} ↗</span>
+              </a>
             ))}
           </div>
         </section>
