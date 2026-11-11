@@ -4,6 +4,9 @@ import type { VocabCard, VocabDeck } from '../types';
 import { A1_DECKS } from './vocabA1';
 import { A1_DECKS_B } from './vocabA1b';
 import { A2_DECKS } from './vocabA2';
+import { A2_DECKS_B } from './vocabA2b';
+import { A2_DECKS_C } from './vocabA2c';
+import { A2_DECKS_D } from './vocabA2d';
 
 const deck = (prefix: string, rows: Array<[en: string, ru: string, kk: string, example: string]>): VocabCard[] =>
   rows.map(([en, ru, kk, example], index) => ({ id: `${prefix}-${index + 1}`, en, ru, kk, example }));
@@ -12,6 +15,9 @@ export const TOPIC_DECKS: VocabDeck[] = [
   ...A1_DECKS,
   ...A1_DECKS_B,
   ...A2_DECKS,
+  ...A2_DECKS_B,
+  ...A2_DECKS_C,
+  ...A2_DECKS_D,
   {
     id: 'v-a1-time', cefr: 'A1', tone: 'green', free: true,
     title: ['A1: дни, месяцы, время', 'A1: күндер, айлар, уақыт'],
