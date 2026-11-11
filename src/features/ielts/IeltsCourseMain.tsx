@@ -45,12 +45,13 @@ const ListeningTrainer = React.lazy(() => import('./trainers/ListeningTrainer').
 const WritingLab = React.lazy(() => import('./trainers/WritingLab').then((m) => ({ default: m.WritingLab })));
 const SpeakingSim = React.lazy(() => import('./trainers/SpeakingSim').then((m) => ({ default: m.SpeakingSim })));
 const VocabTrainer = React.lazy(() => import('./trainers/VocabTrainer').then((m) => ({ default: m.VocabTrainer })));
+const TextbookReader = React.lazy(() => import('./trainers/TextbookReader').then((m) => ({ default: m.TextbookReader })));
 const MockTest = React.lazy(() => import('./trainers/MockTest').then((m) => ({ default: m.MockTest })));
 const BookReader = React.lazy(() => import('./trainers/BookReader').then((m) => ({ default: m.BookReader })));
 const BandCalculator = React.lazy(() => import('./trainers/BandCalculator').then((m) => ({ default: m.BandCalculator })));
 const IeltsAdmin = React.lazy(() => import('./IeltsAdmin').then((m) => ({ default: m.IeltsAdmin })));
 
-type ToolId = 'mock' | 'reading' | 'listening' | 'writing' | 'speaking' | 'vocab' | 'book' | 'calc';
+type ToolId = 'textbook' | 'mock' | 'reading' | 'listening' | 'writing' | 'speaking' | 'vocab' | 'book' | 'calc';
 type View = { name: 'home' | 'diagnostic' | 'offer' | 'admin' | ToolId } | { name: 'lesson'; id: string };
 
 const RUNG_NAMES: Record<Cefr, Bi> = {
@@ -300,7 +301,8 @@ export function IeltsCourseMain() {
 
   const trainerProps = { access: access.hasAccess, progress, update, onBack: home, onLocked: locked };
   const trainer =
-    view.name === 'mock' ? <MockTest {...trainerProps} />
+    view.name === 'textbook' ? <TextbookReader {...trainerProps} />
+    : view.name === 'mock' ? <MockTest {...trainerProps} />
     : view.name === 'reading' ? <ReadingTrainer {...trainerProps} />
       : view.name === 'listening' ? <ListeningTrainer {...trainerProps} />
         : view.name === 'writing' ? <WritingLab {...trainerProps} />
@@ -327,6 +329,11 @@ export function IeltsCourseMain() {
   const vocabLearned = Object.values(progress.vocab).filter((item) => item.box >= 3).length;
 
   const tools: Array<{ id: ToolId; icon: React.ReactNode; tone: Tone; title: string; text: Bi; meta: string[] }> = [
+    {
+      id: 'textbook', icon: <BookMarked />, tone: 'green', title: t(['Учебник A1 → C2', 'A1 → C2 оқулығы']),
+      text: ['Книга на каждый уровень: текст, слова, грамматика с разбором ошибок, упражнения.', 'Әр деңгейге кітап: мәтін, сөздер, қателер талданған грамматика, жаттығулар.'],
+      meta: [t(['A1 готова', 'A1 дайын']), t(['A2–C2 пишутся', 'A2–C2 жазылуда'])],
+    },
     {
       id: 'mock', icon: <Target />, tone: 'blue', title: t(['Пробный тест', 'Сынақ тест']),
       text: ['Полный Listening и Reading как на экзамене: 40 вопросов, таймер, band.', 'Емтихандағыдай толық Listening пен Reading: 40 сұрақ, таймер, band.'],

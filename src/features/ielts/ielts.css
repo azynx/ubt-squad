@@ -1021,3 +1021,15 @@ audio.il-playback { width: 100%; height: 40px; }
 .il-glossary dd { margin: 0; opacity: .8; }
 
 a.il-set { text-decoration: none; color: inherit; }
+
+/* Level textbook */
+.il-tb-text { margin: 0; font-size: 19px; line-height: 1.75; }
+.il-tb-words { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+.il-tb-word { display: grid; gap: 4px; text-align: left; padding: 12px 14px; border-radius: 16px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+.il-tb-word b { font-size: 18px; }
+.il-tb-word small { opacity: 0.65; }
+.il-tb-table { width: 100%; border-collapse: collapse; }
+.il-tb-table th, .il-tb-table td { padding: 10px 12px; text-align: left; border-bottom: 2px dashed rgba(0, 0, 0, 0.18); font-size: 16px; }
+.il-tb-table th { width: 46%; font-weight: 800; }
+.il-tb-mistake { margin: 0; font-size: 16px; }
+.il-tb-mistake s { opacity: 0.6; }
