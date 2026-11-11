@@ -1,11 +1,13 @@
 // Topic vocabulary for IELTS Writing and Speaking, plus collocations, paraphrase pairs and
 // linking words. Word lists and example sentences are written for this course.
 import type { VocabCard, VocabDeck } from '../types';
+import { A1_DECKS } from './vocabA1';
 
 const deck = (prefix: string, rows: Array<[en: string, ru: string, kk: string, example: string]>): VocabCard[] =>
   rows.map(([en, ru, kk, example], index) => ({ id: `${prefix}-${index + 1}`, en, ru, kk, example }));
 
 export const TOPIC_DECKS: VocabDeck[] = [
+  ...A1_DECKS,
   {
     id: 'v-a1-time', cefr: 'A1', tone: 'green', free: true,
     title: ['A1: дни, месяцы, время', 'A1: күндер, айлар, уақыт'],
@@ -58,6 +60,8 @@ export const TOPIC_DECKS: VocabDeck[] = [
       ['train', 'поезд', 'пойыз', 'We go to Almaty by train.'],
       ['near', 'рядом, близко', 'жақын', 'I live near the park.'],
       ['far from', 'далеко от', '…-дан алыс', 'The school is far from my house.'],
+      ['fridge', 'холодильник', 'тоңазытқыш', 'The milk is in the fridge.'],
+      ['sofa', 'диван', 'диван', 'We watch TV on the sofa.'],
     ]),
   },
   {

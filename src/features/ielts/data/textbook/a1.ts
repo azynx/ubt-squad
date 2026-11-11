@@ -2,6 +2,7 @@
 import { ch, gap, ord } from '../build';
 import type { TextbookLevel } from './types';
 import { A1_UNITS_B } from './a1b';
+import { A1_UNITS_C } from './a1c';
 
 export const BOOK_A1: TextbookLevel = {
   cefr: 'A1', tone: 'green', band: '2.5–3',
@@ -143,8 +144,8 @@ export const BOOK_A1: TextbookLevel = {
       grammar: {
         title: ['There is / there are и предлоги места', 'There is / there are және орын демеуліктері'],
         body: [
-          'Чтобы сказать, что где-то что-то находится, используем {there is} (одна вещь) и {there are} (много).\n{There is a bed. There are two shelves.}\nОтрицание: {there isn\'t a…}, {there aren\'t any…}\nВопрос: {Is there a desk? Are there any books?}\nПредлоги: {in, on, under, next to, opposite, above, between}.',
-          'Бір жерде бір нәрсе бар екенін айту үшін {there is} (бір зат) және {there are} (көп) қолданамыз.\n{There is a bed. There are two shelves.}\nБолымсыз: {there isn\'t a…}, {there aren\'t any…}\nСұрақ: {Is there a desk? Are there any books?}\nДемеуліктер: {in, on, under, next to, opposite, above, between}.',
+          'Чтобы сказать, что где-то что-то находится, используем {there is} (одна вещь) и {there are} (много).\n{There is a bed. There are two shelves.}\nОтрицание: {there isn\'t a…}, {there aren\'t any…}\nВопрос: {Is there a desk? Are there any books?}\nПредлоги: {in} (в), {on} (на), {at} (у, возле: {at the door}), {under} (под), {behind} (за), {next to} (рядом), {opposite} (напротив), {above} (над), {between} (между).',
+          'Бір жерде бір нәрсе бар екенін айту үшін {there is} (бір зат) және {there are} (көп) қолданамыз.\n{There is a bed. There are two shelves.}\nБолымсыз: {there isn\'t a…}, {there aren\'t any…}\nСұрақ: {Is there a desk? Are there any books?}\nДемеуліктер: {in} (ішінде), {on} (үстінде), {at} (жанында: {at the door}), {under} (астында), {behind} (артында), {next to} (қасында), {opposite} (қарсысында), {above} (жоғарыда), {between} (арасында).',
         ],
         table: [['There is + a + singular', 'There is a desk.'], ['There are + plural', 'There are two shelves.'], ['There aren\'t any + plural', 'There aren\'t any posters.'], ['Is there…? / Are there…?', 'Are there any books?']],
         mistakes: [['There is two shelves.', 'There are two shelves.'], ['In my room is a bed.', 'There is a bed in my room.'], ['There aren\'t posters any.', 'There aren\'t any posters.']],
@@ -248,5 +249,6 @@ export const BOOK_A1: TextbookLevel = {
       canDo: ['Я могу рассказать о прошлых выходных и спросить о них.', 'Өткен демалыс туралы айтып, сұрай аламын.'],
     },
     ...A1_UNITS_B,
+    ...A1_UNITS_C,
   ],
 };
