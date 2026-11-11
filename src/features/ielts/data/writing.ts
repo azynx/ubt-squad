@@ -1,6 +1,7 @@
 // Writing lab tasks. Prompts, chart figures and model answers are written for
 // this course; the chart data is illustrative, not real statistics.
 import type { WritingTask } from '../types';
+import { WRITING_MORE } from './writingSpeakingMore';
 
 export const WRITING_TASKS: WritingTask[] = [
   {
@@ -146,4 +147,5 @@ export const WRITING_TASKS: WritingTask[] = [
       'Салыстырулар әртүрлі берілген: «almost three times», «more than four times as long», «less than half». Соңғы сөйлем себепті түсіндірмейді, сандардан қорытынды жасайды.',
     ],
   },
+  ...WRITING_MORE,
 ];

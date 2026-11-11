@@ -1,6 +1,7 @@
 // Listening trainer. Scripts are written for this course in the format of the
 // four IELTS sections and are spoken by the browser's English voices.
 import type { ListeningSet } from '../types';
+import { LISTENING_MORE } from './listeningMore';
 
 const NUM = ['Ответ произносится один раз. Число можно записать цифрами.', 'Жауап бір рет айтылады. Санды цифрмен жазуға болады.'] as const;
 
@@ -124,4 +125,5 @@ export const LISTENING_SETS: ListeningSet[] = [
       { id: 'q9', kind: 'gap', label: 'Most young trees die in their first ___ years', accept: ['three', '3'], why: NUM },
     ],
   },
+  ...LISTENING_MORE,
 ];

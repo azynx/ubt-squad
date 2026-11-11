@@ -1011,3 +1011,11 @@ audio.il-playback { width: 100%; height: 40px; }
 .il-method > div::before { content: counter(il-step); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--il-tone); color: var(--b-on-paper); font: 700 15px/1 var(--b-font-display); }
 .il-method strong { font: 800 16px/1.25 var(--b-font-text); }
 .il-method p { font: 600 13.5px/1.5 var(--b-font-text); color: var(--b-text-3); }
+
+/* Book reader */
+.il-book-par { display: grid; gap: 6px; }
+.il-book-par p { margin: 0; font-size: 17px; line-height: 1.7; }
+.il-glossary { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px 16px; }
+.il-glossary div { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.il-glossary dt { font-weight: 800; }
+.il-glossary dd { margin: 0; opacity: .8; }

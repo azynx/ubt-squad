@@ -1,5 +1,6 @@
 // Vocabulary decks from A1 to C2 with Russian and Kazakh translations.
 import type { VocabCard, VocabDeck } from '../types';
+import { TOPIC_DECKS } from './vocabTopics';
 
 const deck = (prefix: string, rows: Array<[en: string, ru: string, kk: string, example: string]>): VocabCard[] =>
   rows.map(([en, ru, kk, example], index) => ({ id: `${prefix}-${index + 1}`, en, ru, kk, example }));
@@ -139,6 +140,7 @@ export const VOCAB_DECKS: VocabDeck[] = [
       ['counterproductive', 'приводящий к обратному результату', 'кері нәтиже беретін', 'Banning phones completely may be counterproductive.'],
     ]),
   },
+  ...TOPIC_DECKS,
 ];
 
 export const VOCAB_BY_ID = new Map(VOCAB_DECKS.flatMap((d) => d.cards.map((c) => [c.id, c] as const)));

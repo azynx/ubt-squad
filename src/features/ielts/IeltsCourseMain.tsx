@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import {
-  ArrowRight, BookOpenText, Bot, Calculator, Check, Flame, Headphones, Languages, Lock, MessagesSquare, PenLine,
+  ArrowRight, BookMarked, BookOpenText, Bot, Calculator, Check, Flame, Headphones, Languages, Lock, MessagesSquare, PenLine,
   Play, ShieldCheck, Sparkles, Target,
 } from 'lucide-react';
 import { Annot, Doodle, Marquee } from '../../design/Doodle';
@@ -15,6 +15,7 @@ import { READING_SETS } from './data/reading';
 import { SPEAKING_TOPICS } from './data/speaking';
 import { VOCAB_DECKS } from './data/vocab';
 import { WRITING_TASKS } from './data/writing';
+import { BOOK } from './data/book';
 import { RU_CHECK, RU_LESSON, RU_TASK, RU_TOPIC, RU_WORD, ruForm, useIeltsLang } from './i18n';
 import { IeltsDiagnostic } from './IeltsDiagnostic';
 import { IeltsLessonPlayer } from './IeltsLessonPlayer';
@@ -30,10 +31,11 @@ const ListeningTrainer = React.lazy(() => import('./trainers/ListeningTrainer').
 const WritingLab = React.lazy(() => import('./trainers/WritingLab').then((m) => ({ default: m.WritingLab })));
 const SpeakingSim = React.lazy(() => import('./trainers/SpeakingSim').then((m) => ({ default: m.SpeakingSim })));
 const VocabTrainer = React.lazy(() => import('./trainers/VocabTrainer').then((m) => ({ default: m.VocabTrainer })));
+const BookReader = React.lazy(() => import('./trainers/BookReader').then((m) => ({ default: m.BookReader })));
 const BandCalculator = React.lazy(() => import('./trainers/BandCalculator').then((m) => ({ default: m.BandCalculator })));
 const IeltsAdmin = React.lazy(() => import('./IeltsAdmin').then((m) => ({ default: m.IeltsAdmin })));
 
-type ToolId = 'reading' | 'listening' | 'writing' | 'speaking' | 'vocab' | 'calc';
+type ToolId = 'reading' | 'listening' | 'writing' | 'speaking' | 'vocab' | 'book' | 'calc';
 type View = { name: 'home' | 'diagnostic' | 'offer' | 'admin' | ToolId } | { name: 'lesson'; id: string };
 
 const RUNG_NAMES: Record<Cefr, Bi> = {
@@ -288,6 +290,7 @@ export function IeltsCourseMain() {
         : view.name === 'writing' ? <WritingLab {...trainerProps} />
           : view.name === 'speaking' ? <SpeakingSim {...trainerProps} />
             : view.name === 'vocab' ? <VocabTrainer {...trainerProps} />
+              : view.name === 'book' ? <BookReader {...trainerProps} />
               : view.name === 'calc' ? <BandCalculator {...trainerProps} />
                 : view.name === 'admin' && access.isAdmin ? <IeltsAdmin onBack={home} />
                   : null;
@@ -332,6 +335,11 @@ export function IeltsCourseMain() {
       id: 'vocab', icon: <Languages />, tone: 'blue', title: t(['Словарь', 'Сөздік']),
       text: ['Карточки A1–C2 с переводом. Повтор тогда, когда слово забывается.', 'Аудармасы бар A1–C2 карточкалары. Сөз ұмытыла бастағанда қайталау.'],
       meta: [`${vocabTotal} ${t([ruForm(vocabTotal, RU_WORD), 'сөз'])}`, vocabLearned ? `${t(['выучено', 'жатталды'])} ${vocabLearned}` : ''],
+    },
+    {
+      id: 'book', icon: <BookMarked />, tone: 'orange', title: t(['Книга', 'Кітап']),
+      text: ['Повесть на английском: одна глава в день, озвучка, словарик и вопросы.', 'Ағылшынша повесть: күніне бір тарау, дыбыстау, сөздік және сұрақтар.'],
+      meta: [`${BOOK.chapters.length} ${t([ruForm(BOOK.chapters.length, ['глава', 'главы', 'глав']), 'тарау'])}`, 'B1 → B2'],
     },
     {
       id: 'calc', icon: <Calculator />, tone: 'yellow', title: t(['Калькулятор баллов', 'Балл калькуляторы']),
