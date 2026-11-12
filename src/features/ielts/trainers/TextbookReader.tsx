@@ -5,10 +5,10 @@ import { useIeltsLang } from '../i18n';
 import { speakText, type SpeakHandle } from '../speech';
 import { ExerciseView, FreeChip, LockChip, Rich, TopBar } from '../ui';
 import type { TrainerProps } from './shared';
+import { PaidItem } from '../PaidItem';
+import { FREE_UNITS } from '../paidSpec';
 
 const KEY = 'ielts-textbook-v1';
-/** The first two units of every book are open without the full course. */
-const FREE_UNITS = 2;
 type Done = Record<string, { score: number; at: string }>;
 const readDone = (): Done => { try { return JSON.parse(localStorage.getItem(KEY) ?? '{}'); } catch { return {}; } };
 const writeDone = (d: Done) => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* storage blocked */ } };
@@ -28,7 +28,7 @@ function UnitView({ book, unit, onExit, onDone, nextTitle, onNext }: {
   useEffect(() => { window.scrollTo({ top: 0 }); }, [step]);
   const finished = results.length === unit.exercises.length;
   const score = results.filter(Boolean).length;
-  const index = book.units.indexOf(unit) + 1;
+  const index = book.units.findIndex((u) => u.id === unit.id) + 1;
 
   const listen = () => {
     if (reading) { voice.current?.cancel(); setReading(false); return; }
@@ -214,7 +214,8 @@ export function TextbookReader({ access, update, onBack, onLocked }: TrainerProp
     const unit = book.units[unitIndex];
     const next = unitIndex + 1 < book.units.length ? unitIndex + 1 : null;
     return (
-      <UnitView key={unit.id} book={book} unit={unit} onExit={() => setUnitIndex(null)}
+      <PaidItem key={unit.id} pack="textbook" item={unit} onBack={() => setUnitIndex(null)} onLocked={onLocked}>
+      {(full) => <UnitView book={book} unit={full} onExit={() => setUnitIndex(null)}
         nextTitle={next !== null ? book.units[next].title : undefined}
         onNext={next !== null ? () => (canOpen(next) ? setUnitIndex(next) : onLocked()) : undefined}
         onDone={(score) => {
@@ -222,7 +223,8 @@ export function TextbookReader({ access, update, onBack, onLocked }: TrainerProp
           const nextDone = { ...done, [unit.id]: { score: Math.max(done[unit.id]?.score ?? 0, score), at: new Date().toISOString() } };
           setDone(nextDone); writeDone(nextDone);
           if (first) update((c) => ({ ...c, xp: c.xp + 15 }));
-        }} />
+        }} />}
+      </PaidItem>
     );
   }
 

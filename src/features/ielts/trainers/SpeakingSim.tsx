@@ -9,6 +9,7 @@ import type { Bi, SpeakingTopic } from '../types';
 import { formatClock, FreeChip, LockChip, TopBar } from '../ui';
 import { countWords } from '../writingAnalysis';
 import type { TrainerProps } from './shared';
+import { PaidItem } from '../PaidItem';
 
 /** Seconds: [good from, good to, hard stop] for one answer in each part. */
 const TIMING: Record<1 | 2 | 3, [number, number, number]> = { 1: [12, 35, 50], 2: [80, 120, 125], 3: [30, 70, 90] };
@@ -532,7 +533,11 @@ export function SpeakingSim({ access, progress, update, onBack, onLocked }: Trai
   const { t } = useIeltsLang();
   const [active, setActive] = useState<SpeakingTopic | null>(null);
 
-  if (active) return <SpeakingSession key={active.id} topic={active} access={access} update={update} onLocked={onLocked} onExit={() => setActive(null)} />;
+  if (active) return (
+    <PaidItem key={active.id} pack="speaking" item={active} onBack={() => setActive(null)} onLocked={onLocked}>
+      {(full) => <SpeakingSession topic={full} access={access} update={update} onLocked={onLocked} onExit={() => setActive(null)} />}
+    </PaidItem>
+  );
 
   const parts: Array<[1 | 2 | 3, Bi]> = [
     [1, ['вопросы о тебе, 2–3 предложения', 'өзің туралы сұрақтар, 2–3 сөйлем']],

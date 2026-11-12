@@ -8,6 +8,7 @@ import { registerSquadChat, takeAiQuota } from './server/squadChat';
 import { registerPayments } from './server/payments';
 import { registerContentFactory } from './server/contentFactory/routes';
 import { registerIeltsAi } from './server/ieltsAiService';
+import { registerPaidContent } from './server/paidContent';
 import { blockPrivateArtifacts } from './server/privateArtifacts';
 import path from 'path';
 import dotenv from 'dotenv';
@@ -52,6 +53,8 @@ app.use('/api', (req, res, next) => {
 app.use(['/api/send-daily-missions', '/api/telegram-notify-purchase', '/api/question-bank', '/api/mock-unt', '/api/content-factory'], requireFounder);
 app.use(['/api/ai', '/api/question-bank', '/api/mock-unt'], createUserRateLimit(20));
 app.use('/api/groups/join', createUserRateLimit(10));
+// Paid lessons are fetched one at a time; this is plenty for a person, slow for a scraper.
+app.use('/api/content', createUserRateLimit(60));
 
 // High payload limits for PDF / images base64 uploads
 app.use(express.json({ limit: '50mb' }));
@@ -62,6 +65,7 @@ registerSquadChat(app);
 registerPayments(app);
 registerContentFactory(app);
 registerIeltsAi(app);
+registerPaidContent(app);
 
 // 1. Health check
 app.get('/api/health', (req, res) => {

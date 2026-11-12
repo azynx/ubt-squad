@@ -20,6 +20,7 @@ import { PODCASTS } from './data/podcasts';
 import { RU_CHECK, RU_LESSON, RU_TASK, RU_TOPIC, RU_WORD, ruForm, useIeltsLang } from './i18n';
 import { IeltsDiagnostic } from './IeltsDiagnostic';
 import { IeltsLessonPlayer } from './IeltsLessonPlayer';
+import { PaidItem } from './PaidItem';
 import { IeltsOffer } from './IeltsOffer';
 import { buildPlan, focusSkill, nextLesson, planWeeks } from './plan';
 import { useIeltsProgress } from './progress';
@@ -247,14 +248,17 @@ export function IeltsCourseMain() {
       const after = position >= 0 ? order[position + 1] : undefined;
       return (
         <div className="il">
-          <IeltsLessonPlayer
-            key={lesson.id}
-            lesson={lesson}
-            onExit={home}
-            onComplete={(score) => completeLesson(lesson.id, score)}
-            nextTitle={after ? t(after.title) : undefined}
-            onNext={after ? () => openLesson(after) : undefined}
-          />
+          <PaidItem key={lesson.id} pack="lessons" item={lesson} onBack={home} onLocked={locked}>
+            {(full) => (
+              <IeltsLessonPlayer
+                lesson={full}
+                onExit={home}
+                onComplete={(score) => completeLesson(lesson.id, score)}
+                nextTitle={after ? t(after.title) : undefined}
+                onNext={after ? () => openLesson(after) : undefined}
+              />
+            )}
+          </PaidItem>
           {toast}
         </div>
       );
