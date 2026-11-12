@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Mic, MicOff, Music, Pause, Play, RotateCcw, SkipForward } from 'lucide-react';
+import { Check, Mic, MicOff, Music, Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react';
 import { SONGS, plainLine, type Song } from '../data/songs';
-import { useIeltsLang } from '../i18n';
+import { ruForm, useIeltsLang } from '../i18n';
 import { speakText, type SpeakHandle } from '../speech';
 import { TopBar } from '../ui';
 import type { TrainerProps } from './shared';
@@ -83,19 +83,48 @@ function usePlayer(song: Song) {
   return { audio, playLine, stop };
 }
 
-// ---------- karaoke ----------
+// ---------- karaoke: Spotify-style now playing ----------
+
+const COLORS: Record<string, [string, string]> = {
+  'every-morning': ['#f59e0b', '#e8473b'],
+  'have-you-ever': ['#0ea5b7', '#3157d4'],
+  'this-time-tomorrow': ['#e23b5a', '#7b3fe4'],
+  'if-i-could-fly': ['#8b5cf6', '#e0479e'],
+  'i-wish-id-known': ['#4b6584', '#1f8fd6'],
+  'band-seven': ['#1db954', '#c7a51a'],
+};
+const colorsOf = (song: Song) => COLORS[song.id] ?? ['#7b3fe4', '#e0479e'];
+const songVars = (song: Song) => ({ '--c1': colorsOf(song)[0], '--c2': colorsOf(song)[1] } as React.CSSProperties);
+const clock = (s: number) => (Number.isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00');
+
+function Cover({ song, size = 'md' }: { song: Song; size?: 'sm' | 'md' | 'lg' }) {
+  return (
+    <div className="sp-cover" data-size={size} style={songVars(song)} aria-hidden="true">
+      <span className="sp-cover-kicker">SQUAD SONGS</span>
+      <strong lang="en">{song.title}</strong>
+      <span className="sp-cover-lvl">{song.cefr}</span>
+    </div>
+  );
+}
 
 function Karaoke({ song }: { song: Song }) {
   const { t } = useIeltsLang();
   const { audio, playLine, stop } = usePlayer(song);
   const [line, setLine] = useState(-1);
   const [frac, setFrac] = useState(0);
+  const [now, setNow] = useState(0);
   const [playing, setPlaying] = useState(false);
   const playingRef = useRef(false);
   const liveRef = useRef<HTMLParagraphElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
   const timed = hasTimes(song);
+  const n = song.lines.length;
 
-  useEffect(() => { liveRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, [line]);
+  // Keep the current line in the middle of the lyrics card without moving the page.
+  useEffect(() => {
+    const box = boxRef.current; const live = liveRef.current;
+    if (box && live) box.scrollTo({ top: live.offsetTop - box.clientHeight / 2 + live.clientHeight / 2, behavior: 'smooth' });
+  }, [line]);
   useEffect(() => () => { playingRef.current = false; stop(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Timed song: follow the audio clock.
@@ -105,13 +134,13 @@ function Karaoke({ song }: { song: Song }) {
     const tick = () => {
       const a = audio.current;
       if (a) {
-        const now = a.currentTime;
+        const at = a.currentTime;
         const times = song.times!;
         let i = -1;
-        for (let k = 0; k < times.length; k++) if (now >= times[k]) i = k;
-        const end = i + 1 < times.length ? times[i + 1] : a.duration || now + 4;
-        setLine(i);
-        setFrac(i >= 0 ? Math.min(1, (now - times[i]) / Math.max(0.5, (end - times[i]) * 0.85)) : 0);
+        for (let k = 0; k < times.length; k++) if (at >= times[k]) i = k;
+        const end = i + 1 < times.length ? times[i + 1] : a.duration || at + 4;
+        setNow(at); setLine(i);
+        setFrac(i >= 0 ? Math.min(1, (at - times[i]) / Math.max(0.5, (end - times[i]) * 0.85)) : 0);
         if (a.ended) { setPlaying(false); return; }
       }
       raf = requestAnimationFrame(tick);
@@ -121,38 +150,77 @@ function Karaoke({ song }: { song: Song }) {
   }, [timed, playing, audio, song]);
 
   const fromLine = (i: number) => {
-    if (i >= song.lines.length) { playingRef.current = false; setPlaying(false); return; }
+    if (i >= n) { playingRef.current = false; setPlaying(false); setLine(n); return; }
     setLine(i); setFrac(1);
     playLine(i, () => { if (playingRef.current) fromLine(i + 1); });
+  };
+  const jump = (i: number) => {
+    const to = Math.max(0, Math.min(n - 1, i));
+    if (timed && audio.current) { audio.current.currentTime = song.times![to]; if (!playing) { setLine(to); setFrac(0); } return; }
+    if (playing) fromLine(to); else { setLine(to); setFrac(1); }
   };
   const toggle = () => {
     if (playing) { playingRef.current = false; setPlaying(false); stop(); return; }
     playingRef.current = true; setPlaying(true);
-    if (timed && audio.current) { if (line < 0) audio.current.currentTime = 0; void audio.current.play(); return; }
-    fromLine(line < 0 || line >= song.lines.length - 1 ? 0 : line);
+    if (timed && audio.current) { void audio.current.play(); return; }
+    fromLine(line < 0 || line >= n ? 0 : line);
+  };
+  const restart = () => {
+    playingRef.current = false; setPlaying(false); stop(); setLine(-1); setNow(0);
+    if (audio.current) audio.current.currentTime = 0;
   };
 
+  const duration = timed ? audio.current?.duration ?? 0 : n;
+  const pos = timed ? now : Math.max(0, line + (playing ? 0.5 : 0));
+  const pct = duration ? Math.min(100, (pos / duration) * 100) : 0;
+
   return (
-    <div className="il-stack">
-      <div className="il-btn-row">
-        <button type="button" className="b-btn" onClick={toggle}>{playing ? <><Pause size={18} aria-hidden="true" /> {t(['Пауза', 'Кідіріс'])}</> : <><Play size={18} aria-hidden="true" /> {t(['Включить', 'Қосу'])}</>}</button>
-        <button type="button" className="b-btn b-btn--paper" onClick={() => { playingRef.current = false; setPlaying(false); stop(); setLine(-1); if (audio.current) audio.current.currentTime = 0; }}><RotateCcw size={16} aria-hidden="true" /> {t(['С начала', 'Басынан'])}</button>
+    <div className="sp-now">
+      <div className="sp-now-top">
+        <Cover song={song} size="lg" />
+        <div className="sp-now-meta">
+          <span className="sp-label">{playing ? t(['Сейчас играет', 'Қазір ойнап тұр']) : 'SQUAD Songs'}</span>
+          <h1 lang="en">{song.title}</h1>
+          <p>SQUAD · {song.cefr} · {t(song.grammar)}</p>
+        </div>
       </div>
-      <div className="il-song-lyrics" lang="en">
-        {song.lines.map((l, i) => {
-          const words = plainLine(l.text).split(' ');
-          const lit = i === line ? Math.ceil(words.length * frac) : i < line ? words.length : 0;
-          return (
-            <React.Fragment key={i}>
-              {l.section && <span className="il-song-section">{l.section}</span>}
-              <p ref={i === line ? liveRef : undefined} data-live={i === line || undefined} data-past={i < line || undefined} onClick={() => { if (!timed) { playingRef.current = false; setPlaying(false); setLine(i); playLine(i); } else if (audio.current) { audio.current.currentTime = song.times![i]; } }}>
+
+      <div className="sp-progress" role="slider" aria-label={t(['Позиция', 'Орын'])} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)} tabIndex={0}
+        onClick={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          const f = (e.clientX - r.left) / r.width;
+          if (timed && audio.current) audio.current.currentTime = f * (audio.current.duration || 0); else jump(Math.floor(f * n));
+        }}>
+        <i style={{ width: `${pct}%` }} />
+      </div>
+      <div className="sp-times">
+        <span>{timed ? clock(now) : `${Math.max(0, Math.min(n, line + 1))}`}</span>
+        <span>{timed ? clock(duration) : `${n}`}</span>
+      </div>
+
+      <div className="sp-controls">
+        <button type="button" className="sp-icon" aria-label={t(['С начала', 'Басынан'])} onClick={restart}><RotateCcw size={20} /></button>
+        <button type="button" className="sp-icon" aria-label={t(['Предыдущая строка', 'Алдыңғы жол'])} onClick={() => jump(line - 1)}><SkipBack size={24} /></button>
+        <button type="button" className="sp-play" aria-label={playing ? t(['Пауза', 'Кідіріс']) : t(['Играть', 'Ойнату'])} onClick={toggle}>{playing ? <Pause size={28} fill="currentColor" /> : <Play size={28} fill="currentColor" style={{ marginLeft: 3 }} />}</button>
+        <button type="button" className="sp-icon" aria-label={t(['Следующая строка', 'Келесі жол'])} onClick={() => jump(line + 1)}><SkipForward size={24} /></button>
+        <span className="sp-icon sp-icon--ghost" aria-hidden="true"><Music size={20} /></span>
+      </div>
+
+      <section className="sp-lyrics" style={songVars(song)} aria-label={t(['Текст песни', 'Ән мәтіні'])}>
+        <span className="sp-lyrics-title">{t(['Текст', 'Мәтін'])}</span>
+        <div className="sp-lyrics-scroll" ref={boxRef} lang="en">
+          {song.lines.map((l, i) => {
+            const words = plainLine(l.text).split(' ');
+            const lit = i === line ? Math.ceil(words.length * frac) : i < line ? words.length : 0;
+            return (
+              <p key={i} ref={i === line ? liveRef : undefined} data-live={i === line || undefined} data-past={i < line || undefined} onClick={() => jump(i)}>
                 {words.map((w, k) => <span key={k} data-lit={k < lit || undefined}>{w} </span>)}
               </p>
-            </React.Fragment>
-          );
-        })}
-      </div>
-      {!timed && <p className="il-muted">{t(['Пока песня читается голосом. Как только загрузим музыку, здесь будет настоящее караоке.', 'Әзірге ән дауыспен оқылады. Музыка жүктелгенде, мұнда нағыз караоке болады.'])}</p>}
+            );
+          })}
+        </div>
+      </section>
+      {!timed && <p className="sp-note">{t(['Пока песню читает голос. Когда добавим музыку из Google Flow, здесь будет настоящее караоке под трек.', 'Әзірге әнді дауыс оқиды. Google Flow музыкасын қосқанда, мұнда трекпен нағыз караоке болады.'])}</p>}
     </div>
   );
 }
@@ -342,22 +410,22 @@ function SongView({ song, onExit, onScore }: { song: Song; onExit: () => void; o
   const { t } = useIeltsLang();
   const [mode, setMode] = useState<Mode>('karaoke');
   const sync = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('songsync') && song.audio;
+  const modes: Array<[Mode, [string, string]]> = [['karaoke', ['Караоке', 'Караоке']], ['game', ['Впиши слово', 'Сөзді жаз']], ['sing', ['Спой сам', 'Өзің айт']]];
   return (
-    <div className="il-view">
+    <div className="il-view sp" style={songVars(song)}>
       <TopBar onBack={onExit} label="SQUAD Songs" />
-      <section className="il-song-hero" data-on={undefined}>
-        <span className="il-chip il-chip--paper">{song.cefr}</span>
-        <h1 className="il-radio-title" lang="en">{song.title}</h1>
-        <p className="il-muted">{t(song.grammar)}</p>
-      </section>
-      <div className="il-seg" role="group" aria-label={t(['Режим', 'Режим'])}>
-        {([['karaoke', ['Караоке', 'Караоке']], ['game', ['Игра: пропуски', 'Ойын: бос орын']], ['sing', ['Спой сам', 'Өзің айт']]] as Array<[Mode, [string, string]]>).map(([id, name]) => (
-          <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)}>{t(name)}</button>
-        ))}
+      <div className="sp-pills" role="group" aria-label={t(['Режим', 'Режим'])}>
+        {modes.map(([id, name]) => <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)}>{t(name)}</button>)}
       </div>
       {mode === 'karaoke' && <Karaoke key={song.id} song={song} />}
-      {mode === 'game' && <GapGame key={song.id} song={song} onScore={onScore} />}
-      {mode === 'sing' && <SingAlong key={song.id} song={song} />}
+      {mode !== 'karaoke' && (
+        <div className="sp-mini">
+          <Cover song={song} size="sm" />
+          <div><strong lang="en">{song.title}</strong><span>SQUAD · {song.cefr} · {t(song.grammar)}</span></div>
+        </div>
+      )}
+      {mode === 'game' && <div className="sp-panel"><GapGame key={song.id} song={song} onScore={onScore} /></div>}
+      {mode === 'sing' && <div className="sp-panel"><SingAlong key={song.id} song={song} /></div>}
       {sync && <SyncTool song={song} />}
     </div>
   );
@@ -376,30 +444,39 @@ export function SongsPlayer({ onBack, update }: TrainerProps) {
     if (first) update((c) => ({ ...c, xp: c.xp + 10 }));
   };
   if (open) return <SongView key={open.id} song={open} onExit={() => setOpen(null)} onScore={(pct) => save(open.id, pct)} />;
+  const levels = [...new Set(SONGS.map((s) => s.cefr))];
   return (
-    <div className="il-view">
+    <div className="il-view sp" style={songVars(SONGS[3] ?? SONGS[0])}>
       <TopBar onBack={onBack} label="IELTS" />
-      <div className="il-stack">
-        <p className="b-kicker"><Music size={14} aria-hidden="true" style={{ verticalAlign: -2, marginRight: 6 }} />SQUAD Songs</p>
-        <h1 className="il-h2">{t(['Английский через песни', 'Ән арқылы ағылшын'])}</h1>
-        <p className="il-lead">{t([
-          'Каждая песня написана под одну тему грамматики. Пой караоке, вписывай пропущенные слова на слух и пой сам в микрофон.',
-          'Әр ән грамматиканың бір тақырыбына жазылған. Караоке айт, тыңдап бос сөздерді жаз және микрофонға өзің айт.',
-        ])}</p>
+      <header className="sp-hero">
+        <div className="sp-mosaic" aria-hidden="true">{SONGS.slice(0, 4).map((s) => <Cover key={s.id} song={s} size="sm" />)}</div>
+        <div className="sp-hero-text">
+          <span className="sp-label">{t(['Плейлист', 'Плейлист'])}</span>
+          <h1>SQUAD Songs</h1>
+          <p>{t(['Английский через песни: каждая про одну тему грамматики. Караоке, «впиши слово на слух» и «спой сам».', 'Ән арқылы ағылшын: әрқайсысы грамматиканың бір тақырыбы туралы. Караоке, «тыңдап сөзді жаз» және «өзің айт».'])}</p>
+          <span className="sp-hero-meta"><b>SQUAD</b> · {SONGS.length} {t([ruForm(SONGS.length, ['песня', 'песни', 'песен']), 'ән'])} · {levels[0]}–{levels[levels.length - 1]}</span>
+        </div>
+      </header>
+      <div className="sp-actions">
+        <button type="button" className="sp-play sp-play--big" aria-label={t(['Открыть первую песню', 'Бірінші әнді ашу'])} onClick={() => setOpen(SONGS[0])}><Play size={30} fill="currentColor" style={{ marginLeft: 3 }} /></button>
+        <span className="sp-actions-hint">{t(['Нажми на песню, чтобы открыть', 'Ашу үшін әнді бас'])}</span>
       </div>
-      <div className="il-setlist">
-        {SONGS.map((song) => (
-          <button key={song.id} type="button" className="il-set" data-tone="yellow" onClick={() => setOpen(song)}>
-            <div className="il-row">
-              <span className="il-chip il-chip--tone">{song.cefr}</span>
-              <span className="il-chip il-chip--paper">{song.audio ? t(['Музыка', 'Музыка']) : t(['Голос', 'Дауыс'])}</span>
-              {scores[song.id] !== undefined && <span className="il-chip il-chip--paper">{scores[song.id]}%</span>}
-            </div>
-            <strong lang="en">{song.title}</strong>
-            <span className="il-muted">{t(song.grammar)}</span>
-          </button>
+      <ol className="sp-tracks">
+        {SONGS.map((song, i) => (
+          <li key={song.id}>
+            <button type="button" className="sp-track" onClick={() => setOpen(song)}>
+              <span className="sp-track-num"><span>{i + 1}</span><Play size={16} fill="currentColor" /></span>
+              <Cover song={song} size="sm" />
+              <span className="sp-track-main">
+                <strong lang="en">{song.title}</strong>
+                <span><em className="sp-badge">{song.cefr}</em>{song.audio ? t(['Музыка', 'Музыка']) : t(['Голос', 'Дауыс'])}</span>
+              </span>
+              <span className="sp-track-gram">{t(song.grammar)}</span>
+              <span className="sp-track-score">{scores[song.id] !== undefined ? `${scores[song.id]}%` : '—'}</span>
+            </button>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   );
 }
