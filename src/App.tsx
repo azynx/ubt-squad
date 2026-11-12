@@ -1,7 +1,7 @@
 import {StudyOnboardingGate} from './components/study/StudyOnboarding';
 import { HeroSetup } from './features/auth/HeroSetup';
 import React from 'react';
-import { AppProvider, useApp } from './context/AppContext';
+import { AppProvider, useApp, hasRememberedSession } from './context/AppContext';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
 import { XPToasts } from './components/XPToasts';
@@ -51,8 +51,27 @@ const TrainerMain = React.lazy(() => import('./features/trainer/TrainerMain').th
 const LibraryMain = React.lazy(() => import('./features/library/LibraryMain').then(module => ({default:module.LibraryMain})));
 const IeltsCourseMain = React.lazy(() => import('./features/ielts/IeltsCourseMain').then(module => ({default:module.IeltsCourseMain})));
 
+// A student who signed in on this device before skips the guest landing: the
+// cabinet frame shows at once while Firebase restores the session, and the
+// home chunk starts downloading in parallel instead of after auth.
+const rememberedSession = typeof window !== 'undefined' && hasRememberedSession();
+if (rememberedSession) void import('./components/Dashboard').catch(() => {});
+
+/** Neutral cabinet frame shown while a remembered session is being restored. */
+const SessionRestoreShell: React.FC = () => (
+  <div className="sq-app" aria-busy="true">
+    <aside className="sq-rail" aria-hidden="true" />
+    <div className="sq-stage">
+      <main id="sq-main" tabIndex={-1} className="sq-main">
+        <RouteFallback />
+      </main>
+    </div>
+  </div>
+);
+
 const AppContent: React.FC = () => {
   const { activeTab, setActiveTab, isAuthenticated, profileSetupError, authLoading } = useApp();
+  const restoringSession = authLoading && rememberedSession;
 
   // Hint for the static first paint in index.html: signed-in visitors get a
   // neutral splash instead of the guest hero. Not an auth signal, UI only.
@@ -254,7 +273,7 @@ const AppContent: React.FC = () => {
     return (
       <div className="sq-flow-frame">
         <XPToasts />
-        {!isAuthenticated && !shellPreview && <AuthModal />}
+        {!isAuthenticated && !restoringSession && !shellPreview && <AuthModal />}
         <React.Suspense fallback={<RouteFallback />}>
           <SquadFlowMain />
           {creatorModal}
@@ -263,6 +282,9 @@ const AppContent: React.FC = () => {
     );
   }
 
+  if (restoringSession && !shellPreview) {
+    return <SessionRestoreShell />;
+  }
   if (!shellPreview && shouldShowPublicLanding({authenticated:isAuthenticated,profileError:profileSetupError,activeTab,pathname:window.location.pathname,search:window.location.search,telegramData:(window as any).Telegram?.WebApp?.initData || ''})) {
     return <React.Suspense fallback={<div className="min-h-screen" aria-busy="true"/>}><PublicLanding/></React.Suspense>;
   }

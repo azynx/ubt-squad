@@ -2,6 +2,7 @@ import type express from 'express';
 import type { AuthenticatedRequest } from './apiAuth';
 import { requireFounder } from './apiAuth';
 import { serverDb } from './firebaseServer';
+import { randomInt } from 'node:crypto';
 
 /**
  * Kaspi payments, semi-automatic: the learner transfers the amount with a code in the comment
@@ -14,7 +15,7 @@ export const PLANS: Record<string, { months: number; amount: number }> = {
   'pro-6': { months: 6, amount: 8990 },
 };
 
-const code = () => 'SQ-' + Array.from({ length: 5 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
+const code = () => 'SQ-' + Array.from({ length: 5 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[randomInt(32)]).join('');
 
 export function registerPayments(app: express.Express) {
   /** Starts (or reuses) a pending request for a plan and returns its code. */

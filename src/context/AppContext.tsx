@@ -48,6 +48,43 @@ import {
 export function normalizeEmail(email: string): string {
   return email ? email.trim().toLowerCase() : '';
 }
+
+// Last confirmed profile of the student signed in on this device. UI only:
+// it lets the cabinet open as soon as Firebase restores the session, while the
+// Firestore profile refreshes in the background. Never an auth signal.
+const PROFILE_CACHE_KEY = 'ubt_profile_cache_v1';
+
+function readCachedProfile(uid: string): (SquadMember & { currentGroupId?: string }) | null {
+  try {
+    const raw = localStorage.getItem(PROFILE_CACHE_KEY);
+    if (!raw) return null;
+    const cached = JSON.parse(raw);
+    return cached && cached.id === uid ? cached : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedProfile(profile: SquadMember): void {
+  try {
+    localStorage.setItem(PROFILE_CACHE_KEY, JSON.stringify(profile));
+  } catch {}
+}
+
+function clearCachedProfile(): void {
+  try {
+    localStorage.removeItem(PROFILE_CACHE_KEY);
+  } catch {}
+}
+
+/** True when this device has a signed-in student from an earlier visit (UI hint only). */
+export function hasRememberedSession(): boolean {
+  try {
+    return localStorage.getItem('ubt_auth_hint') === '1' || !!localStorage.getItem(PROFILE_CACHE_KEY);
+  } catch {
+    return false;
+  }
+}
 import {
   Question,
   SquadGroup,
@@ -333,11 +370,12 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       updates.status = 'online';
       updates.lastSeen = new Date().toISOString();
 
-      if (Object.keys(updates).length > 0) {
-        await updateDoc(userDocRef, updates).catch((e) => {
-          console.warn('[auth:profile] Update profile note:', e);
-        });
-      }
+      // Presence fields are a background write: the profile is already known,
+      // so a returning student does not wait for a Firestore round trip.
+      const profileWrite = updateDoc(userDocRef, updates).catch((e) => {
+        console.warn('[auth:profile] Update profile note:', e);
+      });
+      if (initialRegistrationData) await profileWrite;
 
       setProfileSetupError(null);
       return userProfile;
@@ -423,18 +461,75 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setFirebaseUser(user);
       if (user) {
+        // A returning student on this device opens the cabinet from the last
+        // known profile at once; Firestore refreshes it right after.
+        const cachedProfile = readCachedProfile(user.uid);
+        if (cachedProfile) {
+          setCurrentUser(cachedProfile);
+          setProfileSetupError(null);
+          setAuthLoading(false);
+        }
         try {
           // [auth:profile] Idempotent profile setup & restoration
           const userProfile = await syncUserProfile(user);
           setCurrentUser(userProfile);
           setProfileSetupError(null);
+          // The first screen needs only the profile; groups load in the background.
+          setAuthLoading(false);
+          void loadGroupsInBackground(user, userProfile);
+        } catch (err: any) {
+          console.error('[auth:profile] Error fetching/syncing user profile:', err);
+          const friendly = getFriendlyAuthErrorMessage(
+            err instanceof AuthStageError
+              ? err
+              : new AuthStageError('profile', err?.message || 'Profile sync error', {
+                  code: err?.code || 'profile/setup-failed',
+                  originalError: err,
+                  isAuthAccountCreated: true
+                })
+          );
+          setProfileSetupError(friendly.message);
+        }
+      } else {
+        try {
+          if (typeof localStorage !== 'undefined') localStorage.removeItem('ubt_telegram_user');
+        } catch {}
+        clearCachedProfile();
+        setCurrentUser(DEFAULT_USER);
+        setProfileSetupError(null);
+      }
+      setAuthLoading(false);
+    });
 
-          // [auth:group] Ensure membership in default squad safely
-          try {
-            await writeMembership(DEFAULT_GROUP.id, user.uid, 'member', DEFAULT_GROUP.inviteCode);
-          } catch (groupErr) {
-            console.warn('[auth:group] Default squad membership note:', groupErr);
-          }
+    async function loadGroupsInBackground(
+      user: FirebaseUser,
+      userProfile: SquadMember & { currentGroupId?: string }
+    ) {
+        try {
+          // [auth:group] Default squad membership, the stored group and owned
+          // groups are independent requests, so they run side by side.
+          const membership = writeMembership(DEFAULT_GROUP.id, user.uid, 'member', DEFAULT_GROUP.inviteCode)
+            .catch((groupErr) => console.warn('[auth:group] Default squad membership note:', groupErr));
+
+          const ownedGroups = (async () => {
+            try {
+              const ownerQuery = query(collection(db, 'groups'), where('ownerId', '==', user.uid));
+              const ownerDocs = await getDocs(ownerQuery);
+              const userGroups: SquadGroup[] = [];
+              ownerDocs.forEach((d) => {
+                userGroups.push({ id: d.id, ...(d.data() as Omit<SquadGroup, 'id'>) });
+              });
+              if (userGroups.length > 0) {
+                setMyGroups((prev) => {
+                  const combined = [...userGroups];
+                  prev.forEach((p) => {
+                    if (!combined.some((c) => c.id === p.id)) combined.push(p);
+                  });
+                  return combined;
+                });
+              }
+            } catch (e) {}
+          })();
 
           // Check if user has a stored currentGroupId in Firestore
           if (userProfile.currentGroupId) {
@@ -459,9 +554,10 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
             if (urlCode && typeof window !== 'undefined') {
               window.history.replaceState({}, document.title, window.location.pathname);
             }
-            setTimeout(() => {
+            // Join only after the default squad membership is written, as before.
+            void membership.then(() => setTimeout(() => {
               joinGroupByCode(cleanCode).catch((e) => console.warn('[auth:group] Pending join note:', e));
-            }, 300);
+            }, 300));
           } else if (!userProfile.currentGroupId) {
             // Check localStorage for saved current group
             const savedGroupId = typeof localStorage !== 'undefined' ? localStorage.getItem('ubt_current_group_id') : null;
@@ -474,50 +570,20 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
             }
           }
 
-          // Fetch all groups user owns to populate myGroups
-          try {
-            const ownerQuery = query(collection(db, 'groups'), where('ownerId', '==', user.uid));
-            const ownerDocs = await getDocs(ownerQuery);
-            const userGroups: SquadGroup[] = [];
-            ownerDocs.forEach((d) => {
-              userGroups.push({ id: d.id, ...(d.data() as Omit<SquadGroup, 'id'>) });
-            });
-            if (userGroups.length > 0) {
-              setMyGroups((prev) => {
-                const combined = [...userGroups];
-                prev.forEach((p) => {
-                  if (!combined.some((c) => c.id === p.id)) combined.push(p);
-                });
-                return combined;
-              });
-            }
-          } catch (e) {}
-
-        } catch (err: any) {
-          console.error('[auth:profile] Error fetching/syncing user profile:', err);
-          const friendly = getFriendlyAuthErrorMessage(
-            err instanceof AuthStageError
-              ? err
-              : new AuthStageError('profile', err?.message || 'Profile sync error', {
-                  code: err?.code || 'profile/setup-failed',
-                  originalError: err,
-                  isAuthAccountCreated: true
-                })
-          );
-          setProfileSetupError(friendly.message);
+          await Promise.all([membership, ownedGroups]);
+        } catch (e) {
+          console.warn('[auth:group] Background group load note:', e);
         }
-      } else {
-        try {
-          if (typeof localStorage !== 'undefined') localStorage.removeItem('ubt_telegram_user');
-        } catch {}
-        setCurrentUser(DEFAULT_USER);
-        setProfileSetupError(null);
-      }
-      setAuthLoading(false);
-    });
+    }
 
     return () => unsubscribe();
   }, []);
+
+  // Keep the device profile cache in step with the live profile (XP, avatar, subjects).
+  useEffect(() => {
+    if (!firebaseUser || profileSetupError || currentUser.id !== firebaseUser.uid) return;
+    writeCachedProfile(currentUser);
+  }, [currentUser, firebaseUser, profileSetupError]);
 
   // Real-time listener for currentGroup document changes (XP, name, target, etc.)
   useEffect(() => {

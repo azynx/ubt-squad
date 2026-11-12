@@ -295,16 +295,19 @@ service cloud.firestore {
       // Squad missions subcollection
       match /squadMissions/{missionId} {
         allow read: if isGroupMember(groupId);
-        allow create, update: if isGroupMember(groupId);
-        allow delete: if isGroupMember(groupId) && get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid;
+        // Missions are set by the squad owner; members cannot mark rewards for themselves.
+        allow create, update: if isFounderAdmin() || isGroupOwner(groupId);
+        allow delete: if isFounderAdmin() || isGroupOwner(groupId);
       }
     }
 
     // Questions bank
     match /questions/{questionId} {
       allow read: if isSignedIn();
-      allow create: if isSignedIn() && request.resource.data.createdBy == request.auth.uid;
-      allow update: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      // The server pays XP for these questions, so only the founder adds new ones.
+      allow create: if isFounderAdmin();
+      allow update: if isFounderAdmin() || (isSignedIn() && resource.data.createdBy == request.auth.uid &&
+        request.resource.data.createdBy == resource.data.createdBy);
       allow delete: if isSignedIn() && resource.data.createdBy == request.auth.uid;
     }
 
@@ -327,9 +330,11 @@ service cloud.firestore {
 
     // Feynman Sessions
     match /feynmanSessions/{sessionId} {
-      allow read: if isSignedIn();
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isFounderAdmin());
       allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
-      allow update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid &&
+        request.resource.data.userId == resource.data.userId;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
     }
 
     // Global Study Rooms (by short code or roomId) with signaling and chat
@@ -342,9 +347,14 @@ service cloud.firestore {
 
     // Study Sessions (Pomodoro)
     match /studySessions/{sessionId} {
-      allow read: if isSignedIn();
-      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
-      allow update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isFounderAdmin());
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid &&
+        request.resource.data.get('durationMinutes', 0) is int &&
+        request.resource.data.get('durationMinutes', 0) >= 1 && request.resource.data.get('durationMinutes', 0) <= 120;
+      // A rewarded session cannot be stretched or moved to another account afterwards.
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['mode', 'groupId', 'updatedAt']);
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
     }
 
     // Ali Course Access Control (Admin-managed)
@@ -387,7 +397,9 @@ service cloud.firestore {
     match /videoProgress/{progressId} {
       allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isFounderAdmin());
       allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
-      allow update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid &&
+        request.resource.data.userId == resource.data.userId;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
     }
 
     // Mock UNT: Exam Blueprints (Admin managed, public read)
@@ -399,21 +411,8 @@ service cloud.firestore {
     // Canonical Question Bank
     match /questionBank/{questionId} {
       allow read: if isSignedIn();
-      allow create: if isSignedIn() && (
-        isFounderAdmin() ||
-        request.resource.data.authorId == request.auth.uid ||
-        request.resource.data.createdBy == request.auth.uid
-      );
-      allow update: if isSignedIn() && (
-        isFounderAdmin() ||
-        resource.data.authorId == request.auth.uid ||
-        resource.data.createdBy == request.auth.uid
-      );
-      allow delete: if isSignedIn() && (
-        isFounderAdmin() ||
-        resource.data.authorId == request.auth.uid ||
-        resource.data.createdBy == request.auth.uid
-      );
+      // Published questions feed Flow and XP rewards for everyone: founder (or the server) only.
+      allow create, update, delete: if isFounderAdmin();
     }
 
     // Mock UNT: Source Materials (Admin managed)
@@ -425,14 +424,15 @@ service cloud.firestore {
     // Mock UNT: Exam Variants (Admin assembled or generated)
     match /examVariants/{variantId} {
       allow read: if isSignedIn();
-      allow write: if isSignedIn();
+      allow write: if isFounderAdmin();
     }
 
     // Mock UNT: Student Exam Attempts
     match /examAttempts/{attemptId} {
       allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isFounderAdmin());
       allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
-      allow update: if isSignedIn() && (resource.data.userId == request.auth.uid || isFounderAdmin());
+      allow update: if isFounderAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid &&
+        request.resource.data.userId == resource.data.userId);
       allow delete: if isSignedIn() && (resource.data.userId == request.auth.uid || isFounderAdmin());
     }
 
@@ -527,9 +527,12 @@ service cloud.firestore {
 
     // Flow Direct Challenges
     match /flowChallenges/{challengeId} {
-      allow read: if isSignedIn();
-      allow create: if isSignedIn() && request.resource.data.fromUserId == request.auth.uid;
-      allow update, delete: if isSignedIn() && (resource.data.fromUserId == request.auth.uid || resource.data.toUserId == request.auth.uid);
+      allow read: if isSignedIn() && (resource.data.fromUserId == request.auth.uid || resource.data.toUserId == request.auth.uid);
+      allow create: if isSignedIn() && request.resource.data.fromUserId == request.auth.uid &&
+        request.resource.data.get('status', 'pending') == 'pending';
+      allow update: if isSignedIn() && (resource.data.fromUserId == request.auth.uid || resource.data.toUserId == request.auth.uid) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isSignedIn() && (resource.data.fromUserId == request.auth.uid || resource.data.toUserId == request.auth.uid);
     }
 
     // Flow Music Tracks (Administrator catalog)
@@ -540,8 +543,11 @@ service cloud.firestore {
 
     // Flow User Topic Stats (Personalized Learning Profile)
     match /flowUserTopicStats/{statId} {
-      allow read: if isSignedIn();
-      allow write: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid &&
+        request.resource.data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
     }
 
     // Flow User Preferences (Hidden creators, Less preferred topics)

@@ -32,7 +32,7 @@ const id = (value: unknown): string => {
 const number = (value: unknown) => Number.isFinite(Number(value)) ? Number(value) : 0;
 const staticQuestions = [...historyQuestions, ...mathQuestions, ...getCourseQuestions(6, 'ALL', 10000), ...getCourseQuestions(10, 'ALL', 10000)];
 
-async function getQuestion(questionId: string, flow = false): Promise<any> {
+async function getQuestion(questionId: string, flow = false, uid = ''): Promise<any> {
   const canonical = await serverDb.doc(`questionBank/${questionId}`).get();
   if (canonical.exists) {
     const q = canonical.data()!;
@@ -49,7 +49,8 @@ async function getQuestion(questionId: string, flow = false): Promise<any> {
       const normalized = normalizeLegacyQuestion({ ...data, id: questionId } as any);
       return { ...normalized, correctAnswerId: normalized.correctAnswer };
     }
-    return { ...data, xpReward: Math.min(30, Math.max(0, number(data.xpReward) || 20)) };
+    // A student who wrote the question knows its key: answering it earns no "correct" reward.
+    return { ...data, xpReward: Math.min(30, Math.max(0, number(data.xpReward) || 20)), userGenerated: !!uid && data.createdBy === uid };
   }
   const q = staticQuestions.find(q => q.id === questionId);
   if (!q) throw new Error('Question not found');
@@ -87,9 +88,9 @@ async function reward(uid: string, body: any): Promise<any> {
   let key: string, xp = 0, correct = false, subject = '', minutes = 0;
   if (kind === 'question') {
     const questionId = id(body.questionId);
-    const q = await getQuestion(questionId);
+    const q = await getQuestion(questionId, false, uid);
     if (!q.options?.some((option: any) => option.id === body.optionId)) throw new Error('Invalid answer');
-    correct = q.correctAnswerId === body.optionId;
+    correct = !q.userGenerated && q.correctAnswerId === body.optionId;
     subject = q.subjectId;
     xp = correct ? Math.min(30, number(q.xpReward) || 20) : 5;
     key = `${today}:question:${questionId}`;
@@ -116,7 +117,9 @@ async function reward(uid: string, body: any): Promise<any> {
     if (!userSnap.exists) throw new Error('User profile not found');
     const user = userSnap.data()!;
     if (paid.exists) return { xpAwarded: 0, stats: user };
-    const daily = { history: 0, math: 0, questions: 0, minutes: 0, feynman: 0, ...dailySnap.data() };
+    const daily = { history: 0, math: 0, questions: 0, minutes: 0, feynman: 0, lastStudyAt: 0, ...dailySnap.data() };
+    // A session of N minutes cannot be claimed sooner than ~N minutes after the previous one.
+    if (kind === 'study' && Date.now() - number(daily.lastStudyAt) < minutes * 48_000) throw new Error('Study session was submitted too soon');
     if (kind === 'daily') {
       const profileSnap = await tx.get(serverDb.doc(`users/${uid}/studyProfiles/current`));
       if (profileSnap.exists) {
@@ -156,7 +159,7 @@ async function reward(uid: string, body: any): Promise<any> {
       if (subject === 'history') daily.history++;
       if (['math', 'math_literacy'].includes(subject)) daily.math++;
     }
-    if (kind === 'study') { stats.studyMinutes = number(user.studyMinutes) + minutes; daily.minutes += minutes; }
+    if (kind === 'study') { stats.studyMinutes = number(user.studyMinutes) + minutes; daily.minutes += minutes; daily.lastStudyAt = Date.now(); }
     if (kind === 'feynman') daily.feynman++;
     // Read membership before any writes; currentGroupId alone cannot grant membership.
     const groupId = typeof user.currentGroupId === 'string' ? user.currentGroupId : typeof body.groupId === 'string' ? body.groupId : null;

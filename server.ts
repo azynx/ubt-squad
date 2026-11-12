@@ -52,13 +52,21 @@ app.use('/api', (req, res, next) => {
 });
 app.use(['/api/send-daily-missions', '/api/telegram-notify-purchase', '/api/question-bank', '/api/mock-unt', '/api/content-factory'], requireFounder);
 app.use(['/api/ai', '/api/question-bank', '/api/mock-unt'], createUserRateLimit(20));
+// Daily ceiling per account across every AI route, so one script cannot drain the Gemini quota.
+app.use('/api/ai', createUserRateLimit(400, 24 * 60 * 60 * 1000));
 app.use('/api/groups/join', createUserRateLimit(10));
+// XP, Flow, story and payment writes: generous for people, too slow for a script.
+app.use(['/api/learning', '/api/flow', '/api/story'], createUserRateLimit(90));
+app.use('/api/payments', createUserRateLimit(15));
 // Paid lessons are fetched one at a time; this is plenty for a person, slow for a scraper.
 app.use('/api/content', createUserRateLimit(60));
 
-// High payload limits for PDF / images base64 uploads
-app.use(express.json({ limit: '50mb' }));
-app.use(express.urlencoded({ extended: true, limit: '50mb' }));
+// High payload limits only where PDF / image / material uploads arrive; everything else stays small.
+const bigBodyRoutes = ['/api/ai', '/api/question-bank', '/api/mock-unt', '/api/content-factory'];
+app.use(bigBodyRoutes, express.json({ limit: '50mb' }));
+app.use(bigBodyRoutes, express.urlencoded({ extended: true, limit: '50mb' }));
+app.use(express.json({ limit: '1mb' }));
+app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
 registerTrustedMutations(app);
 registerSquadChat(app);
