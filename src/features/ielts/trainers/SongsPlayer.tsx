@@ -45,7 +45,7 @@ const hasTimes = (song: Song) => !!song.audio && !!song.times && song.times.leng
 
 /**
  * The song file. Google AI Studio does not sync binary files to the app, so when the mp3
- * cannot be played the same song is read from `/ielts/songs/<id>.b64` (base64 text).
+ * cannot be played the same song is read from `/ielts/songs/<id>.txt` (base64 text).
  */
 function songAudio(id: string): { el: HTMLAudioElement; release: () => void } {
   const el = new Audio(`/ielts/songs/${id}.mp3`);
@@ -54,7 +54,7 @@ function songAudio(id: string): { el: HTMLAudioElement; release: () => void } {
   el.addEventListener('error', () => {
     if (triedText) return;
     triedText = true;
-    void fetch(`/ielts/songs/${id}.b64`)
+    void fetch(`/ielts/songs/${id}.txt`)
       .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
       .then((text) => {
         if (text.trimStart().startsWith('<')) throw new Error('no audio');
