@@ -32,6 +32,8 @@ export default defineConfig({
     // server.ts straight from public/ in production. Not copying it into dist keeps
     // the published artifact under AI Studio's 250 MB upload limit (it was counted twice).
     copyPublicDir: false,
+    // No source maps in production: DevTools then shows only the minified bundle.
+    sourcemap: false,
   },
 });
 // Source of truth: GitHub azynx/ubt-squad main. If this file is missing or differs in another workspace, restore it from GitHub instead of recreating it.
