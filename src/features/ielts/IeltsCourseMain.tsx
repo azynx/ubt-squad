@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { onAuthStateChanged } from 'firebase/auth';
 import {
   ArrowRight, BookMarked, BookOpenText, Bot, Calculator, Check, Flame, Headphones, Languages, Lock, MessagesSquare, PenLine,
-  Play, Radio, ShieldCheck, Sparkles, Target,
+  Music, Play, Radio, ShieldCheck, Sparkles, Target,
 } from 'lucide-react';
 import { Annot, Doodle, Marquee } from '../../design/Doodle';
 import { auth } from '../../lib/firebase';
@@ -17,6 +17,7 @@ import { VOCAB_DECKS } from './data/vocab';
 import { WRITING_TASKS } from './data/writing';
 import { BOOK } from './data/book';
 import { PODCASTS } from './data/podcasts';
+import { SONGS } from './data/songs';
 import { RU_CHECK, RU_LESSON, RU_TASK, RU_TOPIC, RU_WORD, ruForm, useIeltsLang } from './i18n';
 import { IeltsDiagnostic } from './IeltsDiagnostic';
 import { IeltsLessonPlayer } from './IeltsLessonPlayer';
@@ -50,11 +51,12 @@ const VocabTrainer = React.lazy(() => import('./trainers/VocabTrainer').then((m)
 const TextbookReader = React.lazy(() => import('./trainers/TextbookReader').then((m) => ({ default: m.TextbookReader })));
 const MockTest = React.lazy(() => import('./trainers/MockTest').then((m) => ({ default: m.MockTest })));
 const BookReader = React.lazy(() => import('./trainers/BookReader').then((m) => ({ default: m.BookReader })));
+const SongsPlayer = React.lazy(() => import('./trainers/SongsPlayer').then((m) => ({ default: m.SongsPlayer })));
 const PodcastPlayer = React.lazy(() => import('./trainers/PodcastPlayer').then((m) => ({ default: m.PodcastPlayer })));
 const BandCalculator = React.lazy(() => import('./trainers/BandCalculator').then((m) => ({ default: m.BandCalculator })));
 const IeltsAdmin = React.lazy(() => import('./IeltsAdmin').then((m) => ({ default: m.IeltsAdmin })));
 
-type ToolId = 'textbook' | 'mock' | 'reading' | 'listening' | 'writing' | 'speaking' | 'vocab' | 'book' | 'podcast' | 'calc';
+type ToolId = 'textbook' | 'mock' | 'reading' | 'listening' | 'writing' | 'speaking' | 'vocab' | 'book' | 'podcast' | 'songs' | 'calc';
 type View = { name: 'home' | 'diagnostic' | 'offer' | 'admin' | ToolId } | { name: 'lesson'; id: string };
 
 const RUNG_NAMES: Record<Cefr, Bi> = {
@@ -316,6 +318,7 @@ export function IeltsCourseMain() {
             : view.name === 'vocab' ? <VocabTrainer {...trainerProps} />
               : view.name === 'book' ? <BookReader {...trainerProps} />
               : view.name === 'podcast' ? <PodcastPlayer {...trainerProps} />
+              : view.name === 'songs' ? <SongsPlayer {...trainerProps} />
               : view.name === 'calc' ? <BandCalculator {...trainerProps} />
                 : view.name === 'admin' && access.isAdmin ? <IeltsAdmin onBack={home} />
                   : null;
@@ -380,6 +383,11 @@ export function IeltsCourseMain() {
       id: 'podcast', icon: <Radio />, tone: 'pink', title: 'SQUAD Radio',
       text: ['Подкасты как радио-эфир: два ведущих, британское произношение, живые субтитры и вопросы.', 'Радио эфир сияқты подкастер: екі жүргізуші, британ айтылымы, тірі субтитрлер және сұрақтар.'],
       meta: [`${PODCASTS.length} ${t([ruForm(PODCASTS.length, ['выпуск', 'выпуска', 'выпусков']), 'шығарылым'])}`, t(['Бесплатно', 'Тегін'])],
+    },
+    {
+      id: 'songs', icon: <Music />, tone: 'yellow', title: 'SQUAD Songs',
+      text: ['Английский через песни: караоке, игра «впиши слово на слух» и «спой сам» в микрофон.', 'Ән арқылы ағылшын: караоке, «тыңдап сөзді жаз» ойыны және микрофонға «өзің айт».'],
+      meta: [`${SONGS.length} ${t([ruForm(SONGS.length, ['песня', 'песни', 'песен']), 'ән'])}`, t(['Бесплатно', 'Тегін'])],
     },
     {
       id: 'calc', icon: <Calculator />, tone: 'yellow', title: t(['Калькулятор баллов', 'Балл калькуляторы']),

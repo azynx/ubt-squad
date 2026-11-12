@@ -1061,3 +1061,24 @@ a.il-set { text-decoration: none; color: inherit; }
   .il-radio[data-on] .il-radio-wave i { animation: il-wave 0.9s ease-in-out infinite alternate; animation-delay: calc(var(--k) * -73ms); }
   @keyframes il-wave { from { height: 15%; } to { height: 100%; } }
 }
+
+/* SQUAD Songs */
+.il-song-hero { display: grid; gap: 8px; justify-items: start; padding: 22px; border: var(--b-stroke) solid var(--b-on-paper); border-radius: var(--b-r-lg); background: linear-gradient(135deg, #2a1745, #17131f 60%); color: #f6f1ff; box-shadow: 6px 6px 0 0 var(--b-yellow); }
+.il-song-hero .il-muted { color: #d9cff0; opacity: 1; }
+.il-song-lyrics { display: grid; gap: 6px; max-height: 420px; overflow-y: auto; padding: 18px; border-radius: var(--b-r-lg); background: #17131f; color: #f6f1ff; }
+.il-song-lyrics p { margin: 0; font-size: 19px; line-height: 1.5; opacity: .45; cursor: pointer; transition: opacity .2s; }
+.il-song-lyrics p[data-past] { opacity: .65; }
+.il-song-lyrics p[data-live] { opacity: 1; font-size: 23px; font-weight: 800; }
+.il-song-lyrics span[data-lit] { color: var(--b-yellow); }
+.il-song-section { margin-top: 10px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #a99bc7; }
+.il-song-game p { cursor: default; }
+.il-song-game span[data-state="ok"] { color: #7ee2a8; }
+.il-song-game span[data-state="miss"] { color: #ff8fa3; }
+.il-song-blank { color: #a99bc7; letter-spacing: 1px; }
+.il-song-blank[data-next] { color: var(--b-yellow); border-bottom: 2px solid var(--b-yellow); }
+.il-song-input { flex: 1; min-width: 0; font-size: 18px; }
+.il-song-input[data-shake] { animation: il-shake .3s; border-color: #ff6b81; }
+@keyframes il-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.il-song-sing { margin: 0; font-size: 24px; line-height: 1.5; font-weight: 800; }
+.il-song-sing span[data-hit="yes"] { color: #1f9d55; }
+.il-song-sing span[data-hit="no"] { color: #d64560; }
