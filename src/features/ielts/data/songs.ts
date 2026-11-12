@@ -30,6 +30,8 @@ export const SONGS: Song[] = [
     grammar: W('Present Simple: I wake up / she doesn\'t / Do you…?', 'Present Simple: I wake up / she doesn\'t / Do you…?'),
     about: W('Весёлая песня про утро: распорядок дня и Present Simple.', 'Таң туралы көңілді ән: күн тәртібі және Present Simple.'),
     style: 'Upbeat acoustic pop, 100 BPM, bright ukulele and claps, friendly female vocal',
+    audio: true,
+    times: [8.84, 13.46, 19.08, 23.02, 28.02, 32.76, 37.7, 42.42, 48, 51.66, 56.52, 61.74, 67.48, 71.06, 76.08, 80.76, 95.94, 99.84],
     lines: [
       L('I {wake} up at seven, I {open} my eyes', 'Verse 1'),
       L('The sun {comes} in, it\'s a bright blue sky'),
@@ -47,6 +49,8 @@ export const SONGS: Song[] = [
       L('I {get} up and I\'m on my way'),
       L('Every morning, rain or shine'),
       L('I {go} to school and I\'m feeling fine'),
+      L('Every morning, rain or shine', 'Outro'),
+      L('I {go} to school and I\'m feeling fine'),
     ],
   },
   {
@@ -54,6 +58,8 @@ export const SONGS: Song[] = [
     grammar: W('Present Perfect: ever / never / just / already / yet / for / since', 'Present Perfect: ever / never / just / already / yet / for / since'),
     about: W('Песня про опыт: что ты уже видел и где никогда не был.', 'Тәжірибе туралы ән: не көрдің, қайда ешқашан болмадың.'),
     style: 'Warm indie pop, 92 BPM, acoustic guitar and soft drums, gentle male vocal',
+    audio: true,
+    times: [9.84, 13.26, 15.84, 20.9, 23.82, 28.98, 33.82, 38.96, 45.46, 49.66, 54.88, 60.18, 65.04, 68.8, 73.48, 78.94],
     lines: [
       L('{Have} you ever {seen} the snow on the mountains?', 'Verse 1'),
       L('{Have} you ever {swum} in a cold blue lake?'),
@@ -78,6 +84,8 @@ export const SONGS: Song[] = [
     grammar: W('Будущее: going to / will / might / Present Continuous для планов', 'Келер шақ: going to / will / might / жоспарға Present Continuous'),
     about: W('Песня о планах на завтра: три способа сказать о будущем.', 'Ертеңгі жоспар туралы ән: болашақ туралы айтудың үш тәсілі.'),
     style: 'Energetic pop rock, 120 BPM, electric guitar and driving drums, confident female vocal',
+    audio: true,
+    times: [8.14, 12.86, 16.24, 20.56, 23.92, 28.52, 32.02, 35.94, 62.68, 66.98, 70.82, 74.82, 78.9, 83.34, 86.84, 90.88],
     lines: [
       L('I\'m {going} {to} study, I\'m {going} {to} try', 'Verse 1'),
       L('I\'m not giving up, I\'m not saying goodbye'),
@@ -102,6 +110,8 @@ export const SONGS: Song[] = [
     grammar: W('Second Conditional: If I had…, I would… / If I were you', 'Second Conditional: If I had…, I would… / If I were you'),
     about: W('Мечтательная песня про «если бы»: воображаемые ситуации.', '«Егер» туралы арманшыл ән: ойдан шығарылған жағдайлар.'),
     style: 'Dreamy synth pop, 96 BPM, soft pads and piano, airy female vocal',
+    audio: true,
+    times: [10.96, 14.82, 18.98, 21.56, 24.84, 27.96, 34.56, 40.78, 49.98, 53.28, 56.68, 63.2, 66.68, 69.8, 74.82, 78.86, 85.58, 91.82],
     lines: [
       L('If I {had} a little more time', 'Verse 1'),
       L('I {would} read every book, every line'),
@@ -128,6 +138,8 @@ export const SONGS: Song[] = [
     grammar: W('I wish / Third Conditional / should have / used to', 'I wish / Third Conditional / should have / used to'),
     about: W('Спокойная песня о сожалениях и о том, как двигаться дальше.', 'Өкініш және алға жүру туралы сабырлы ән.'),
     style: 'Slow piano ballad, 76 BPM, piano and light strings, emotional male vocal',
+    audio: true,
+    times: [12.32, 17, 22.34, 31.24, 37.72, 43.1, 49.02, 56.62, 63, 69.4, 76.06, 82.64, 114.64, 120.06, 125.98, 133.54],
     lines: [
       L('I {wish} I {had} {known} what I know today', 'Verse 1'),
       L('I {would} {have} {said} the words I was afraid to say'),
@@ -152,6 +164,8 @@ export const SONGS: Song[] = [
     grammar: W('Связки: although, despite, however, therefore, whereas, as a result', 'Байланыстырғыштар: although, despite, however, therefore, whereas, as a result'),
     about: W('Гимн подготовки к IELTS: связки из Writing и Speaking в припеве.', 'IELTS-ке дайындық гимні: Writing пен Speaking байланыстырғыштары қайырмада.'),
     style: 'Motivational hip-hop pop, 95 BPM, punchy beat and piano, rhythmic male rap verses and a sung female chorus',
+    audio: true,
+    times: [10.04, 12.14, 14.82, 17.12, 19.14, 23.5, 34.8, 39.72, 44.9, 50.56, 55.14, 59.3, 62.26, 67.6, 76.86, 81.45, 86.04, 91.36],
     lines: [
       L('{Although} it\'s late and my eyes are tired', 'Verse 1'),
       L('I write one more essay, I\'m still inspired'),

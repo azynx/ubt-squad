@@ -1203,3 +1203,6 @@ a.il-set { text-decoration: none; color: inherit; }
 .sp-panel .il-input { border-radius: 999px; padding-inline: 18px; }
 .sp .sp-tracks, .sp .sp-tracks li { list-style: none; margin: 0; padding: 0; }
 .sp .sp-tracks li::marker { content: none; }
+.sp-artist { display: inline-flex; align-items: center; gap: 4px; color: #fff; font-weight: 800; }
+.sp-artist svg { color: var(--sp-green, #1ed760); }
+.sp-credit { margin: 0; color: rgba(255,255,255,.6); font-size: 12px; }

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Mic, MicOff, Music, Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react';
+import { BadgeCheck, Check, Mic, MicOff, Music, Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react';
 import { SONGS, plainLine, type Song } from '../data/songs';
 import { ruForm, useIeltsLang } from '../i18n';
 import { speakText, type SpeakHandle } from '../speech';
@@ -43,6 +43,33 @@ const isGap = (song: Song, line: number, index: number, token: Token, level: Lev
 
 const hasTimes = (song: Song) => !!song.audio && !!song.times && song.times.length === song.lines.length;
 
+/**
+ * The song file. Google AI Studio does not sync binary files to the app, so when the mp3
+ * cannot be played the same song is read from `/ielts/songs/<id>.b64` (base64 text).
+ */
+function songAudio(id: string): { el: HTMLAudioElement; release: () => void } {
+  const el = new Audio(`/ielts/songs/${id}.mp3`);
+  let url: string | null = null;
+  let triedText = false;
+  el.addEventListener('error', () => {
+    if (triedText) return;
+    triedText = true;
+    void fetch(`/ielts/songs/${id}.b64`)
+      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
+      .then((text) => {
+        if (text.trimStart().startsWith('<')) throw new Error('no audio');
+        const bin = atob(text.trim());
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        url = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+        el.src = url;
+        el.load();
+      })
+      .catch(() => { /* no audio: lines fall back to the browser voice */ });
+  });
+  return { el, release: () => { el.pause(); if (url) URL.revokeObjectURL(url); } };
+}
+
 function usePlayer(song: Song) {
   const audio = useRef<HTMLAudioElement | null>(null);
   const voice = useRef<SpeakHandle | null>(null);
@@ -51,7 +78,7 @@ function usePlayer(song: Song) {
 
   useEffect(() => {
     if (!song.audio) return;
-    const a = new Audio(`/ielts/songs/${song.id}.mp3`);
+    const { el: a, release } = songAudio(song.id);
     a.preload = 'auto';
     a.ontimeupdate = () => {
       if (stopAt.current !== null && a.currentTime >= stopAt.current) {
@@ -61,7 +88,7 @@ function usePlayer(song: Song) {
     };
     a.onended = () => { const cb = onDone.current; onDone.current = null; cb?.(); };
     audio.current = a;
-    return () => { a.pause(); audio.current = null; };
+    return () => { release(); audio.current = null; };
   }, [song]);
   useEffect(() => () => voice.current?.cancel(), []);
 
@@ -100,7 +127,7 @@ const clock = (s: number) => (Number.isFinite(s) ? `${Math.floor(s / 60)}:${Stri
 function Cover({ song, size = 'md' }: { song: Song; size?: 'sm' | 'md' | 'lg' }) {
   return (
     <div className="sp-cover" data-size={size} style={songVars(song)} aria-hidden="true">
-      <span className="sp-cover-kicker">SQUAD SONGS</span>
+      <span className="sp-cover-kicker">ҰБТ SQUAD ORIGINAL</span>
       <strong lang="en">{song.title}</strong>
       <span className="sp-cover-lvl">{song.cefr}</span>
     </div>
@@ -179,9 +206,10 @@ function Karaoke({ song }: { song: Song }) {
       <div className="sp-now-top">
         <Cover song={song} size="lg" />
         <div className="sp-now-meta">
-          <span className="sp-label">{playing ? t(['Сейчас играет', 'Қазір ойнап тұр']) : 'SQUAD Songs'}</span>
+          <span className="sp-label">{playing ? t(['Сейчас играет', 'Қазір ойнап тұр']) : t(['Оригинальная песня', 'Түпнұсқа ән'])}</span>
           <h1 lang="en">{song.title}</h1>
-          <p>SQUAD · {song.cefr} · {t(song.grammar)}</p>
+          <p><b className="sp-artist"><BadgeCheck size={15} aria-hidden="true" /> ҰБТ SQUAD</b> · {song.cefr} · {t(song.grammar)}</p>
+          <p className="sp-credit">{t(['Слова и музыка: ҰБТ SQUAD. Песня создана специально для курса.', 'Сөзі мен әуені: ҰБТ SQUAD. Ән курс үшін арнайы жасалған.'])}</p>
         </div>
       </div>
 
@@ -384,7 +412,7 @@ function SingAlong({ song }: { song: Song }) {
 function SyncTool({ song }: { song: Song }) {
   const a = useRef<HTMLAudioElement | null>(null);
   const [marks, setMarks] = useState<number[]>([]);
-  useEffect(() => { const el = new Audio(`/ielts/songs/${song.id}.mp3`); a.current = el; return () => el.pause(); }, [song]);
+  useEffect(() => { const { el, release } = songAudio(song.id); a.current = el; return release; }, [song]);
   const mark = () => { if (a.current && marks.length < song.lines.length) setMarks((m) => [...m, Math.round(a.current!.currentTime * 100) / 100]); };
   useEffect(() => { const on = (e: KeyboardEvent) => { if (e.code === 'Space') { e.preventDefault(); mark(); } }; window.addEventListener('keydown', on); return () => window.removeEventListener('keydown', on); });
   return (
@@ -421,7 +449,7 @@ function SongView({ song, onExit, onScore }: { song: Song; onExit: () => void; o
       {mode !== 'karaoke' && (
         <div className="sp-mini">
           <Cover song={song} size="sm" />
-          <div><strong lang="en">{song.title}</strong><span>SQUAD · {song.cefr} · {t(song.grammar)}</span></div>
+          <div><strong lang="en">{song.title}</strong><span>ҰБТ SQUAD · {song.cefr} · {t(song.grammar)}</span></div>
         </div>
       )}
       {mode === 'game' && <div className="sp-panel"><GapGame key={song.id} song={song} onScore={onScore} /></div>}
@@ -454,7 +482,7 @@ export function SongsPlayer({ onBack, update }: TrainerProps) {
           <span className="sp-label">{t(['Плейлист', 'Плейлист'])}</span>
           <h1>SQUAD Songs</h1>
           <p>{t(['Английский через песни: каждая про одну тему грамматики. Караоке, «впиши слово на слух» и «спой сам».', 'Ән арқылы ағылшын: әрқайсысы грамматиканың бір тақырыбы туралы. Караоке, «тыңдап сөзді жаз» және «өзің айт».'])}</p>
-          <span className="sp-hero-meta"><b>SQUAD</b> · {SONGS.length} {t([ruForm(SONGS.length, ['песня', 'песни', 'песен']), 'ән'])} · {levels[0]}–{levels[levels.length - 1]}</span>
+          <span className="sp-hero-meta"><b className="sp-artist"><BadgeCheck size={15} aria-hidden="true" /> ҰБТ SQUAD</b> · {t(['оригинальные песни', 'түпнұсқа әндер'])} · {SONGS.length} {t([ruForm(SONGS.length, ['песня', 'песни', 'песен']), 'ән'])} · {levels[0]}–{levels[levels.length - 1]}</span>
         </div>
       </header>
       <div className="sp-actions">
@@ -469,7 +497,7 @@ export function SongsPlayer({ onBack, update }: TrainerProps) {
               <Cover song={song} size="sm" />
               <span className="sp-track-main">
                 <strong lang="en">{song.title}</strong>
-                <span><em className="sp-badge">{song.cefr}</em>{song.audio ? t(['Музыка', 'Музыка']) : t(['Голос', 'Дауыс'])}</span>
+                <span><em className="sp-badge">{song.cefr}</em>ҰБТ SQUAD · {song.audio ? 'Original' : t(['Голос', 'Дауыс'])}</span>
               </span>
               <span className="sp-track-gram">{t(song.grammar)}</span>
               <span className="sp-track-score">{scores[song.id] !== undefined ? `${scores[song.id]}%` : '—'}</span>
