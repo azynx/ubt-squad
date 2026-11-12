@@ -7,6 +7,7 @@ import { RU_QUESTION, ruForm, useIeltsLang } from '../i18n';
 import type { ReadingQuestion, ReadingSet } from '../types';
 import { ChoiceOptions, formatClock, FreeChip, LockChip, TopBar, useElapsed } from '../ui';
 import type { TrainerProps } from './shared';
+import { PaidItem } from '../PaidItem';
 
 const TFNG = ['TRUE', 'FALSE', 'NOT GIVEN'] as const;
 
@@ -228,7 +229,11 @@ export function ReadingTrainer({ access, progress, update, onBack, onLocked }: T
   const { t } = useIeltsLang();
   const [active, setActive] = useState<ReadingSet | null>(null);
 
-  if (active) return <ReadingSession key={active.id} set={active} progress={progress} update={update} onExit={() => setActive(null)} />;
+  if (active) return (
+    <PaidItem key={active.id} pack="reading" item={active} onBack={() => setActive(null)} onLocked={onLocked}>
+      {(full) => <ReadingSession set={full} progress={progress} update={update} onExit={() => setActive(null)} />}
+    </PaidItem>
+  );
 
   return (
     <div className="il-view">

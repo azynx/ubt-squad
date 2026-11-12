@@ -5,9 +5,9 @@ import { useIeltsLang } from '../i18n';
 import { speakText, type SpeakHandle } from '../speech';
 import { ChoiceOptions, FreeChip, LockChip, TopBar } from '../ui';
 import type { TrainerProps } from './shared';
+import { PaidItem } from '../PaidItem';
+import { FREE_CHAPTERS } from '../paidSpec';
 
-/** Chapters 1–2 are free; the rest come with the full course. */
-const FREE_CHAPTERS = 2;
 const KEY = 'ielts-book-v1';
 type BookState = Record<string, string>; // chapter id → date it was finished
 
@@ -19,8 +19,8 @@ const writeState = (state: BookState) => {
 };
 const todayIso = () => new Date().toISOString().slice(0, 10);
 
-function ChapterView({ chapter, onDone, onExit, nextTitle, onNext }: {
-  chapter: BookChapter; onDone: (score: number) => void; onExit: () => void; nextTitle?: string; onNext?: () => void;
+function ChapterView({ chapter, number, onDone, onExit, nextTitle, onNext }: {
+  chapter: BookChapter; number: number; onDone: (score: number) => void; onExit: () => void; nextTitle?: string; onNext?: () => void;
 }) {
   const { t, lang } = useIeltsLang();
   const [picked, setPicked] = useState<Record<number, number>>({});
@@ -44,7 +44,7 @@ function ChapterView({ chapter, onDone, onExit, nextTitle, onNext }: {
     <div className="il-view">
       <TopBar onBack={() => { stop(); onExit(); }} label={BOOK.title} />
       <article className="il-paper il-stack--lg il-player" data-tone="blue">
-        <p className="b-kicker">{chapter.cefr} · {t(['Глава', 'Тарау'])} {BOOK.chapters.indexOf(chapter) + 1}/{BOOK.chapters.length}</p>
+        <p className="b-kicker">{chapter.cefr} · {t(['Глава', 'Тарау'])} {number}/{BOOK.chapters.length}</p>
         <h1 className="il-card-title" lang="en">{chapter.title}</h1>
         {chapter.paragraphs.map((text, index) => (
           <div key={index} className="il-book-par">
@@ -111,7 +111,8 @@ export function BookReader({ access, update, onBack, onLocked }: TrainerProps) {
     const chapter = BOOK.chapters[open];
     const after = open + 1 < BOOK.chapters.length ? open + 1 : null;
     return (
-      <ChapterView key={chapter.id} chapter={chapter} onExit={() => setOpen(null)}
+      <PaidItem key={chapter.id} pack="book" item={chapter} onBack={() => setOpen(null)} onLocked={onLocked}>
+      {(full) => <ChapterView chapter={full} number={open + 1} onExit={() => setOpen(null)}
         nextTitle={after !== null ? BOOK.chapters[after].title.replace(/^Chapter \d+\.\s*/, '') : undefined}
         onNext={after !== null ? () => (canOpen(after) ? setOpen(after) : onLocked()) : undefined}
         onDone={(score) => {
@@ -120,7 +121,8 @@ export function BookReader({ access, update, onBack, onLocked }: TrainerProps) {
           setState(next);
           writeState(next);
           if (first) update((current) => ({ ...current, xp: current.xp + 10 + score * 2 }));
-        }} />
+        }} />}
+      </PaidItem>
     );
   }
 

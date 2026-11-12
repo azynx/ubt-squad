@@ -7,6 +7,7 @@ import { speakText } from '../speech';
 import type { Bi, Cefr, IeltsProgress, Tone, VocabCard, VocabDeck } from '../types';
 import { FreeChip, LockChip, TopBar } from '../ui';
 import type { TrainerProps } from './shared';
+import { PaidItem } from '../PaidItem';
 
 const isDue = (progress: IeltsProgress, card: VocabCard, day: string) => {
   const state = progress.vocab[card.id];
@@ -141,7 +142,11 @@ export function VocabTrainer({ access, progress, update, onBack, onLocked }: Tra
   const totalLearned = VOCAB_DECKS.reduce((sum, deck) => sum + learned(progress, deck), 0);
   const wordsLabel = (n: number) => `${n} ${t([ruForm(n, RU_WORD), 'сөз'])}`;
 
-  if (active) return <VocabSession key={active.id} deck={active} progress={progress} update={update} onExit={() => setActive(null)} />;
+  if (active) return (
+    <PaidItem key={active.id} pack="vocab" item={active} onBack={() => setActive(null)} onLocked={onLocked}>
+      {(full) => <VocabSession deck={full} progress={progress} update={update} onExit={() => setActive(null)} />}
+    </PaidItem>
+  );
 
   if (level) {
     const info = LEVELS.find((item) => item.cefr === level)!;

@@ -8,6 +8,7 @@ import type { WritingTask } from '../types';
 import { formatClock, FreeChip, LockChip, TopBar, useElapsed } from '../ui';
 import { analyseWriting, countWords, type WritingStats } from '../writingAnalysis';
 import type { TrainerProps } from './shared';
+import { PaidItem } from '../PaidItem';
 
 const SERIES_COLORS = ['var(--b-blue)', 'var(--b-pink)', 'var(--b-green)', 'var(--b-orange)'];
 
@@ -329,7 +330,11 @@ export function WritingLab({ access, progress, update, onBack, onLocked }: Train
   const { t } = useIeltsLang();
   const [active, setActive] = useState<WritingTask | null>(null);
 
-  if (active) return <WritingSession key={active.id} task={active} access={access} update={update} onLocked={onLocked} onExit={() => setActive(null)} />;
+  if (active) return (
+    <PaidItem key={active.id} pack="writing" item={active} onBack={() => setActive(null)} onLocked={onLocked}>
+      {(full) => <WritingSession task={full} access={access} update={update} onLocked={onLocked} onExit={() => setActive(null)} />}
+    </PaidItem>
+  );
 
   const attempts = (taskId: string) => progress.writing.filter((item) => item.taskId === taskId);
 

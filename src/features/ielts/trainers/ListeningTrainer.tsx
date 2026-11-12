@@ -8,6 +8,7 @@ import { loadEnglishVoices, speakLines, type SpeakHandle } from '../speech';
 import type { ListeningQuestion, ListeningSet } from '../types';
 import { ChoiceOptions, FreeChip, LockChip, TopBar } from '../ui';
 import type { TrainerProps } from './shared';
+import { PaidItem } from '../PaidItem';
 
 const isRight = (question: ListeningQuestion, value: string | number | undefined) => {
   if (value === undefined || value === '') return false;
@@ -255,7 +256,11 @@ export function ListeningTrainer({ access, progress, update, onBack, onLocked }:
   const { t } = useIeltsLang();
   const [active, setActive] = useState<ListeningSet | null>(null);
 
-  if (active) return <ListeningSession key={active.id} set={active} progress={progress} update={update} onExit={() => setActive(null)} />;
+  if (active) return (
+    <PaidItem key={active.id} pack="listening" item={active} onBack={() => setActive(null)} onLocked={onLocked}>
+      {(full) => <ListeningSession set={full} progress={progress} update={update} onExit={() => setActive(null)} />}
+    </PaidItem>
+  );
 
   return (
     <div className="il-view">

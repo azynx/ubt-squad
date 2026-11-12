@@ -8,6 +8,7 @@ import { registerSquadChat, takeAiQuota } from './server/squadChat';
 import { registerPayments } from './server/payments';
 import { registerContentFactory } from './server/contentFactory/routes';
 import { registerIeltsAi } from './server/ieltsAiService';
+import { registerPaidContent } from './server/paidContent';
 import { blockPrivateArtifacts } from './server/privateArtifacts';
 import path from 'path';
 import dotenv from 'dotenv';
@@ -57,6 +58,8 @@ app.use('/api/groups/join', createUserRateLimit(10));
 // XP, Flow, story and payment writes: generous for people, too slow for a script.
 app.use(['/api/learning', '/api/flow', '/api/story'], createUserRateLimit(90));
 app.use('/api/payments', createUserRateLimit(15));
+// Paid lessons are fetched one at a time; this is plenty for a person, slow for a scraper.
+app.use('/api/content', createUserRateLimit(60));
 
 // High payload limits only where PDF / image / material uploads arrive; everything else stays small.
 const bigBodyRoutes = ['/api/ai', '/api/question-bank', '/api/mock-unt', '/api/content-factory'];
@@ -70,6 +73,7 @@ registerSquadChat(app);
 registerPayments(app);
 registerContentFactory(app);
 registerIeltsAi(app);
+registerPaidContent(app);
 
 // 1. Health check
 app.get('/api/health', (req, res) => {

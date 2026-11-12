@@ -14,7 +14,7 @@ export const FREE_AI_CHECKS = 2;
 
 const accessKey = (value: string) => value.trim().replace(/[^a-zA-Z0-9_-]/g, '_');
 
-async function hasPaidAccess(user: DecodedIdToken): Promise<boolean> {
+export async function hasPaidAccess(user: DecodedIdToken): Promise<boolean> {
   if (isFounder(user)) return true;
   const ids = [user.uid];
   if (user.email && user.email_verified) ids.push(accessKey(user.email.toLowerCase()));

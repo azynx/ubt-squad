@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { paidContent } from './scripts/vitePaidContent.ts';
 
 /**
  * The static first paint in index.html carries its own inline CSS, so the app
@@ -26,7 +27,7 @@ function nonBlockingEntryCss(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), nonBlockingEntryCss()],
+  plugins: [paidContent(), react(), tailwindcss(), nonBlockingEntryCss()],
   build: {
     // public/ (story audio, images, video, course content, SEO files) is served by
     // server.ts straight from public/ in production. Not copying it into dist keeps
