@@ -6,9 +6,9 @@ import type { LessonBlock, SubjectContent, SubjectQuestion } from '../../data/su
 import { LessonPlayer } from './LessonPlayer';
 import { Visual } from './Visual';
 import { VideoCard } from './VideoCard';
-import { blockScores, doneBlocks, saveBlock } from './progress';
+import { blockScores, doneBlocks, recordTopicAnswers, saveBlock } from './progress';
 import { FREE_LIMITS, ProGate, dailyLeft, takeDaily, usePro } from '../unt/gate';
-import { OPEN_SUBJECT_KEY } from '../subjectHub/routing';
+import { OPEN_SUBJECT_KEY, takeOpenTopic } from '../subjectHub/routing';
 import { TelegramPromo } from '../../components/promo/TelegramPromo';
 import './learn.css';
 import './map.css'; // after learn.css: it restyles the shared player and sheet
@@ -39,16 +39,22 @@ function shuffle<T>(xs: readonly T[]): T[] {
   return a;
 }
 
-/** A test is a lesson made only of choice steps (multiple-answer items wait for their own step kind). */
-function testBlock(id: string, title: string, qs: SubjectQuestion[], count: number): LessonBlock {
+/**
+ * A test is a lesson made only of choice steps (multiple-answer items wait for their own step kind).
+ * topics[i] is the official topic of step i, so every answer can be counted for the knowledge map.
+ */
+function testBlock(id: string, title: string, qs: SubjectQuestion[], count: number): { block: LessonBlock; topics: string[] } {
+  const picked = shuffle(qs.filter((q) => !Array.isArray(q.answer))).slice(0, count);
   return {
-    id, title, goal: '',
-    steps: shuffle(qs.filter((q) => !Array.isArray(q.answer))).slice(0, count)
-      .map((q) => ({ kind: 'choice' as const, prompt: q.text, options: q.options, answer: q.answer as number, explain: q.explanation })),
+    block: {
+      id, title, goal: '',
+      steps: picked.map((q) => ({ kind: 'choice' as const, prompt: q.text, options: q.options, answer: q.answer as number, explain: q.explanation })),
+    },
+    topics: picked.map((q) => q.topicId),
   };
 }
 
-type Run = { block: LessonBlock; mode: 'lesson' | 'test'; save?: string; topicId?: string };
+type Run = { block: LessonBlock; mode: 'lesson' | 'test'; save?: string; topicId?: string; topics?: string[] };
 
 export function SubjectsFolder({ onBack }: { onBack: () => void }) {
   // A subject picked on the dashboard opens straight away (read once, then forgotten).
@@ -102,7 +108,8 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
   const decor = DECOR[subjectId] ?? ['⭐'];
   const [content, setContent] = useState<SubjectContent | null>(null);
   const [questions, setQuestions] = useState<SubjectQuestion[] | null>(null);
-  const [openTopic, setOpenTopic] = useState<string | null>(null);
+  // A topic picked on the knowledge map opens straight away (read once, then forgotten).
+  const [openTopic, setOpenTopic] = useState<string | null>(() => takeOpenTopic(subjectId));
   const [run, setRun] = useState<Run | null>(null);
   const [version, setVersion] = useState(0);
 
@@ -132,7 +139,7 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
       setGate(`Тегін тарифте күніне ${FREE_LIMITS.topicTestsPerDay} тест. Сабақтар мен видеолар шектеусіз. Pro-да тесттер де шексіз.`);
       return;
     }
-    setRun({ block: testBlock(id, title, pool, count), mode: 'test' });
+    setRun({ ...testBlock(id, title, pool, count), mode: 'test' });
   };
 
   let n = 0; // running index along the whole road, so the wave continues across sections
@@ -248,6 +255,7 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
       {run && (
         <LessonPlayer block={run.block} mode={run.mode} videos={run.topicId ? content?.topics[run.topicId]?.videos : undefined}
           onDone={(score) => { if (run.save) saveBlock(subjectId, run.save, score); }}
+          onAnswer={run.topics ? (step, ok) => recordTopicAnswers([{ topicId: run.topics![step], ok }]) : undefined}
           onClose={() => { setRun(null); setVersion((v) => v + 1); }} />
       )}
     </div>

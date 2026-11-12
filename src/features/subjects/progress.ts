@@ -41,3 +41,39 @@ export function saveBlock(subjectId: string, blockId: string, score: number) {
   write(p);
 }
 
+
+/** Every finished lesson block of every subject, keyed "subject/block". */
+export const allBlocks = (): Progress['blocks'] => read().blocks;
+
+// Right/wrong answers to test questions, per official topic id (topic tests, section tests, mock ҰБТ).
+// The knowledge map reads them to tell strong topics from weak ones. Newest answer last.
+const ANSWERS_KEY = 'ubt-topic-answers-v1';
+const KEEP_ANSWERS = 20;
+
+export interface TopicAnswers { recent: number[]; at: string }
+
+export function topicAnswers(): Record<string, TopicAnswers> {
+  try {
+    const raw = localStorage.getItem(ANSWERS_KEY);
+    const p = raw ? JSON.parse(raw) : null;
+    return p && typeof p === 'object' ? p : {};
+  } catch {
+    return {};
+  }
+}
+
+export function recordTopicAnswers(items: { topicId: string; ok: boolean }[]) {
+  if (!items.length) return;
+  const all = topicAnswers();
+  const at = new Date().toISOString();
+  for (const { topicId, ok } of items) {
+    if (!topicId) continue;
+    const prev = Array.isArray(all[topicId]?.recent) ? all[topicId].recent : [];
+    all[topicId] = { recent: [...prev, ok ? 1 : 0].slice(-KEEP_ANSWERS), at };
+  }
+  try {
+    localStorage.setItem(ANSWERS_KEY, JSON.stringify(all));
+  } catch {
+    /* storage unavailable: answers are not remembered */
+  }
+}

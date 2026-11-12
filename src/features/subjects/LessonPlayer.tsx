@@ -25,12 +25,14 @@ type Verdict = { ok: boolean; explain?: string; right?: string } | null;
  * lesson: a missed exercise comes back at the end, so the block ends with everything answered right.
  * test: one pass, the score is the share of first answers that were right.
  */
-export function LessonPlayer({ block, mode = 'lesson', videos = [], onDone, onClose }: {
+export function LessonPlayer({ block, mode = 'lesson', videos = [], onDone, onAnswer, onClose }: {
   block: LessonBlock;
   mode?: 'lesson' | 'test';
   /** The topic's video lessons: one tap away while learning. */
   videos?: VideoLesson[];
   onDone: (score: number) => void;
+  /** Test mode: called once per answered question with its step index and whether it was right. */
+  onAnswer?: (step: number, ok: boolean) => void;
   onClose: () => void;
 }) {
   const [video, setVideo] = useState(false);
@@ -67,6 +69,7 @@ export function LessonPlayer({ block, mode = 'lesson', videos = [], onDone, onCl
     if (step.kind === 'card') return advance();
     const v = answer();
     if (!v) return;
+    if (mode === 'test') onAnswer?.(queue[pos], v.ok);
     if (!v.ok) {
       setMistakes((m) => m + 1);
       if (mode === 'lesson') setQueue((q) => [...q, queue[pos]]);
