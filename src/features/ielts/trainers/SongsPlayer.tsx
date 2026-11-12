@@ -70,11 +70,33 @@ function songAudio(id: string): { el: HTMLAudioElement; release: () => void } {
   return { el, release: () => { el.pause(); if (url) URL.revokeObjectURL(url); } };
 }
 
+/**
+ * Starts the song (from `at` seconds) as soon as it can play: the text copy may still be
+ * downloading when the learner presses Play. Returns a function that cancels the wait.
+ */
+function startWhenReady(a: HTMLAudioElement, at: number | null, onFail?: () => void): () => void {
+  let settled = false;
+  const go = () => {
+    if (settled) return;
+    settled = true;
+    a.removeEventListener('canplay', go);
+    if (at !== null) a.currentTime = at;
+    void a.play().catch(() => onFail?.());
+  };
+  if (a.readyState >= 3 && !a.error) go();
+  else {
+    a.addEventListener('canplay', go);
+    window.setTimeout(() => { if (!settled) { settled = true; a.removeEventListener('canplay', go); onFail?.(); } }, 30000);
+  }
+  return () => { settled = true; a.removeEventListener('canplay', go); };
+}
+
 function usePlayer(song: Song) {
   const audio = useRef<HTMLAudioElement | null>(null);
   const voice = useRef<SpeakHandle | null>(null);
   const stopAt = useRef<number | null>(null);
   const onDone = useRef<(() => void) | null>(null);
+  const pending = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     if (!song.audio) return;
@@ -92,22 +114,30 @@ function usePlayer(song: Song) {
   }, [song]);
   useEffect(() => () => voice.current?.cancel(), []);
 
-  const stop = () => { audio.current?.pause(); voice.current?.cancel(); stopAt.current = null; onDone.current = null; };
+  const stop = () => {
+    pending.current?.(); pending.current = null;
+    audio.current?.pause(); voice.current?.cancel(); stopAt.current = null; onDone.current = null;
+  };
 
   /** Plays one line; calls `done` when it is over. */
   const playLine = (i: number, done?: () => void) => {
     stop();
     if (hasTimes(song) && audio.current) {
-      const a = audio.current;
-      a.currentTime = song.times![i];
       stopAt.current = i + 1 < song.lines.length ? song.times![i + 1] : null;
       onDone.current = done ?? null;
-      void a.play().catch(() => { voice.current = speakText(plainLine(song.lines[i].text), { rate: 0.9, onEnd: () => done?.() }); });
+      pending.current = startWhenReady(audio.current, song.times![i], () => {
+        voice.current = speakText(plainLine(song.lines[i].text), { rate: 0.9, onEnd: () => done?.() });
+      });
       return;
     }
     voice.current = speakText(plainLine(song.lines[i].text), { rate: 0.9, onEnd: (ok) => ok && done?.() });
   };
-  return { audio, playLine, stop };
+  /** Plays the whole song from `at` (or from where it stopped). */
+  const playSong = (at: number | null) => {
+    stop();
+    if (audio.current) pending.current = startWhenReady(audio.current, at);
+  };
+  return { audio, playLine, playSong, stop };
 }
 
 // ---------- karaoke: Spotify-style now playing ----------
@@ -136,8 +166,9 @@ function Cover({ song, size = 'md' }: { song: Song; size?: 'sm' | 'md' | 'lg' })
 
 function Karaoke({ song }: { song: Song }) {
   const { t } = useIeltsLang();
-  const { audio, playLine, stop } = usePlayer(song);
+  const { audio, playLine, playSong, stop } = usePlayer(song);
   const [line, setLine] = useState(-1);
+  const [sounding, setSounding] = useState(false);
   const [frac, setFrac] = useState(0);
   const [now, setNow] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -153,6 +184,18 @@ function Karaoke({ song }: { song: Song }) {
     if (box && live) box.scrollTo({ top: live.offsetTop - box.clientHeight / 2 + live.clientHeight / 2, behavior: 'smooth' });
   }, [line]);
   useEffect(() => () => { playingRef.current = false; stop(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // «Loading» until the audio really sounds (the text copy can take a few seconds).
+  useEffect(() => {
+    const a = audio.current;
+    if (!a) return;
+    const on = () => setSounding(true);
+    const off = () => setSounding(false);
+    a.addEventListener('playing', on);
+    a.addEventListener('pause', off);
+    a.addEventListener('waiting', off);
+    return () => { a.removeEventListener('playing', on); a.removeEventListener('pause', off); a.removeEventListener('waiting', off); };
+  }, [audio, song]);
 
   // Timed song: follow the audio clock.
   useEffect(() => {
@@ -189,7 +232,7 @@ function Karaoke({ song }: { song: Song }) {
   const toggle = () => {
     if (playing) { playingRef.current = false; setPlaying(false); stop(); return; }
     playingRef.current = true; setPlaying(true);
-    if (timed && audio.current) { void audio.current.play(); return; }
+    if (timed && audio.current) { playSong(line < 0 ? 0 : null); return; }
     fromLine(line < 0 || line >= n ? 0 : line);
   };
   const restart = () => {
@@ -206,7 +249,7 @@ function Karaoke({ song }: { song: Song }) {
       <div className="sp-now-top">
         <Cover song={song} size="lg" />
         <div className="sp-now-meta">
-          <span className="sp-label">{playing ? t(['Сейчас играет', 'Қазір ойнап тұр']) : t(['Оригинальная песня', 'Түпнұсқа ән'])}</span>
+          <span className="sp-label">{playing ? (timed && !sounding ? t(['Загружаем песню…', 'Ән жүктелуде…']) : t(['Сейчас играет', 'Қазір ойнап тұр'])) : t(['Оригинальная песня', 'Түпнұсқа ән'])}</span>
           <h1 lang="en">{song.title}</h1>
           <p><b className="sp-artist"><BadgeCheck size={15} aria-hidden="true" /> ҰБТ SQUAD</b> · {song.cefr} · {t(song.grammar)}</p>
           <p className="sp-credit">{t(['Слова и музыка: ҰБТ SQUAD. Песня создана специально для курса.', 'Сөзі мен әуені: ҰБТ SQUAD. Ән курс үшін арнайы жасалған.'])}</p>
