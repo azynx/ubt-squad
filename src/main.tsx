@@ -10,6 +10,7 @@ import './design/legacy.css';
 import './design/theme/legacy-themes.css';
 import './design/theme/themes.css';
 import './design/theme/sections.css';
+import './design/theme/paper.css';
 import { initAppearance } from './design/theme/theme';
 
 initAppearance();

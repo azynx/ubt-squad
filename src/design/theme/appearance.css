@@ -108,6 +108,16 @@
     radial-gradient(1px 1px at 45% 80%, #c6a6ff, transparent 60%),
     radial-gradient(1px 1px at 60% 50%, #fff, transparent 60%);
 }
+.ap-preview-torn {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(#233c72, #233c72) top / 100% 15px no-repeat,
+    linear-gradient(#233c72, #233c72) bottom / 100% 13px no-repeat;
+  clip-path: polygon(0 0, 100% 0, 100% 13px, 92% 11px, 84% 14px, 75% 10px, 66% 13px, 57% 11px, 48% 14px, 39% 10px, 30% 13px, 21% 11px, 12% 14px, 4% 11px, 0 13px,
+    0 calc(100% - 11px), 6% calc(100% - 9px), 15% calc(100% - 12px), 24% calc(100% - 9px), 33% calc(100% - 11px), 42% calc(100% - 8px), 51% calc(100% - 12px), 60% calc(100% - 9px), 69% calc(100% - 11px), 78% calc(100% - 8px), 87% calc(100% - 12px), 96% calc(100% - 9px), 100% calc(100% - 11px), 100% 100%, 0 100%);
+}
 .ap-preview-rail {
   position: relative;
   display: grid;

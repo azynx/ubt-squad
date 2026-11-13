@@ -12,6 +12,8 @@ interface Swatch {
   text: string;
   muted: string;
   stars?: boolean;
+  /** Torn navy paper strips (light theme). */
+  torn?: boolean;
 }
 
 const THEME_OPTIONS: Array<{ id: ThemeChoice; kk: string; ru: string; noteKk: string; noteRu: string; swatch: Swatch }> = [
@@ -24,8 +26,8 @@ const THEME_OPTIONS: Array<{ id: ThemeChoice; kk: string; ru: string; noteKk: st
     swatch: { bg: '#121212', rail: '#1a1a1a', card: '#232323', text: '#f5f2ea', muted: '#a09a90' },
   },
   {
-    id: 'light', kk: 'Ақ', ru: 'Светлая', noteKk: 'Жұмсақ ақшыл фон, көзге жеңіл', noteRu: 'Мягкий светлый фон, не режет глаза',
-    swatch: { bg: '#eeebe4', rail: '#faf9f6', card: '#faf9f6', text: '#25231f', muted: '#5f5a51' },
+    id: 'light', kk: 'Ақ', ru: 'Светлая', noteKk: 'Мыжылған ақ қағаз, көк жыртық жиек', noteRu: 'Мятая белая бумага, синие рваные края',
+    swatch: { bg: '#eeebe4', rail: '#faf9f6', card: '#faf9f6', text: '#25231f', muted: '#5f5a51', torn: true },
   },
   {
     id: 'focus', kk: 'Фокус', ru: 'Фокус', noteKk: 'Тыныш түстер, ірі мәтін, анимациясыз', noteRu: 'Спокойные цвета, крупный текст, без анимаций',
@@ -50,6 +52,7 @@ function ThemePreview({ swatch, accent }: { swatch: Swatch; accent: string }) {
   return (
     <span className="ap-preview" style={{ background: swatch.bg }} aria-hidden="true">
       {swatch.stars && <span className="ap-preview-stars" />}
+      {swatch.torn && <span className="ap-preview-torn" />}
       <span className="ap-preview-rail" style={{ background: swatch.rail }}>
         <i style={{ background: accent }} />
         <i style={{ background: swatch.muted }} />
