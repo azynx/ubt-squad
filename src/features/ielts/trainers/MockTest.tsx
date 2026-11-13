@@ -52,7 +52,7 @@ function Question({ q, n, value, submitted, onChange, t }: {
       )}
       {submitted && (
         <p className="il-q-why">
-          {ok ? <Check size={15} aria-hidden="true" style={{ verticalAlign: -2, color: 'var(--b-green)' }} /> : <X size={15} aria-hidden="true" style={{ verticalAlign: -2, color: 'var(--b-coral)' }} />}{' '}
+          {ok ? <Check size={15} aria-hidden="true" style={{ verticalAlign: -2, color: 'var(--b-green-fg)' }} /> : <X size={15} aria-hidden="true" style={{ verticalAlign: -2, color: 'var(--b-coral-fg)' }} />}{' '}
           {!ok && q.kind === 'gap' && <>{t(['Ответ:', 'Жауап:'])} <b lang="en">{q.accept[0]}</b>. </>}
           {t(q.why)}
         </p>

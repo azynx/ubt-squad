@@ -78,7 +78,7 @@
 }
 
 .sq-brand-word span {
-  color: var(--b-signal);
+  color: var(--b-signal-fg);
 }
 
 /* ---------------- Rail (desktop) ---------------- */
@@ -183,7 +183,7 @@
 }
 
 .sq-nav-item[aria-current="page"] .sq-nav-bubble {
-  color: var(--b-signal);
+  color: var(--b-signal-fg);
 }
 
 .sq-nav-icon {
@@ -222,7 +222,7 @@
   gap: 12px;
   padding: 0 12px 0 16px;
   padding-top: env(safe-area-inset-top);
-  background: rgb(11 13 10 / 0.94);
+  background: color-mix(in srgb, var(--b-ink) 94%, transparent);
   border-bottom: 1px solid var(--b-line);
 }
 
@@ -283,7 +283,7 @@
 }
 
 .sq-code strong {
-  color: var(--b-signal);
+  color: var(--b-signal-fg);
   font-weight: 800;
   letter-spacing: 0.04em;
 }
@@ -325,11 +325,11 @@
 .sq-meta svg {
   width: 15px;
   height: 15px;
-  color: var(--b-orange);
+  color: var(--b-orange-fg);
 }
 
 .sq-meta--xp strong {
-  color: var(--b-signal);
+  color: var(--b-signal-fg);
 }
 
 .sq-meta--wide {
@@ -509,13 +509,13 @@
 }
 
 .sq-segment button[aria-pressed="true"] .b-bubble {
-  color: var(--b-signal);
+  color: var(--b-signal-fg);
 }
 
 .sq-logout {
   width: 100%;
   margin-top: 10px;
-  color: var(--b-coral);
+  color: var(--b-coral-fg);
   border-top: 1px solid var(--b-line);
   border-radius: 0 0 var(--b-r-sm) var(--b-r-sm);
 }
@@ -576,7 +576,7 @@
 }
 
 .sq-tab[aria-current="page"] svg {
-  color: var(--b-signal);
+  color: var(--b-signal-fg);
 }
 
 /* ---------------- Menu sheet ---------------- */
@@ -656,7 +656,7 @@
 
 .sq-sheet-me small {
   font: 600 12px/1 var(--b-font-text);
-  color: var(--b-signal);
+  color: var(--b-signal-fg);
 }
 
 .sq-icon-btn {
@@ -775,12 +775,12 @@
 
 .sq-rail-motto {
   font: 700 22px/1.1 var(--b-font-hand);
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
   rotate: -3deg;
 }
 
 .sq-topbar {
-  background: rgb(18 18 18 / 0.96);
+  background: color-mix(in srgb, var(--b-ink) 96%, transparent);
   border-bottom: 1.5px solid var(--b-line-strong);
 }
 
@@ -803,7 +803,7 @@
   border-radius: 999px;
 }
 
-.sq-code strong { color: var(--b-yellow); }
+.sq-code strong { color: var(--b-yellow-fg); }
 
 .sq-account-trigger[aria-expanded="true"],
 .sq-account-trigger:hover {
@@ -851,7 +851,7 @@
   border-color: var(--b-on-paper);
 }
 
-.sq-segment button[aria-pressed="true"] .b-bubble { color: var(--b-yellow); }
+.sq-segment button[aria-pressed="true"] .b-bubble { color: var(--b-yellow-fg); }
 
 .sq-logout {
   color: #b42335;
@@ -888,7 +888,7 @@
   background: var(--b-ink-2);
 }
 
-.sq-sheet-me small { color: var(--b-yellow); }
+.sq-sheet-me small { color: var(--b-yellow-fg); }
 
 .sq-fallback-bubbles span { border-color: var(--b-text-3); }
 /* ---------------- Logo, collapsible rail, install guide ---------------- */

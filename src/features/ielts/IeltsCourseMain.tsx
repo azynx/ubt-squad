@@ -486,7 +486,7 @@ export function IeltsCourseMain() {
                 {t(['Программа курса', 'Курс бағдарламасы'])}
               </button>
               {!diagnostic && (
-                <span className="b-note" style={{ position: 'absolute', left: 8, top: '100%', marginTop: 14, color: 'var(--b-yellow)' }} aria-hidden="true">
+                <span className="b-note" style={{ position: 'absolute', left: 8, top: '100%', marginTop: 14, color: 'var(--b-yellow-fg)' }} aria-hidden="true">
                   <Doodle shape="arrow-curl" size={54} style={{ transform: 'scaleY(-1) rotate(20deg)' }} />
                   {t(['бесплатно', 'тегін'])}
                 </span>
@@ -558,7 +558,7 @@ export function IeltsCourseMain() {
                   <span>{t(['уроков плана', 'жоспар сабағы'])}</span>
                 </div>
                 <div className="il-stat">
-                  <strong><Flame size={20} aria-hidden="true" style={{ verticalAlign: -2, color: 'var(--b-orange)' }} /> {progress.streak.days}</strong>
+                  <strong><Flame size={20} aria-hidden="true" style={{ verticalAlign: -2, color: 'var(--b-orange-fg)' }} /> {progress.streak.days}</strong>
                   <span>{t(['дней подряд', 'күн қатарынан'])}</span>
                 </div>
               </div>

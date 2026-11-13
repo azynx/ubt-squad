@@ -7,6 +7,12 @@ import './index.css';
 import './design/fonts.css';
 import './design/system.css';
 import './design/legacy.css';
+import './design/theme/legacy-themes.css';
+import './design/theme/themes.css';
+import './design/theme/sections.css';
+import { initAppearance } from './design/theme/theme';
+
+initAppearance();
 
 // Handwritten-note font is decorative: fetch it once the page is idle.
 // (Safari lacks requestIdleCallback, although the DOM typings always declare it.)

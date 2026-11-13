@@ -57,7 +57,7 @@
   border: 1px solid var(--b-line);
 }
 .uc-hero small {
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
   font-weight: 800;
   letter-spacing: 0.14em;
   font-size: 12px;
@@ -160,7 +160,7 @@
   height: 44px;
   border-radius: 50%;
   background: #141414;
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
 }
 .uc-diary-banner {
   display: flex;
@@ -179,7 +179,7 @@
   line-height: 1.4;
 }
 .uc-diary-banner b {
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
   font-variant-numeric: tabular-nums;
 }
 .uc-slots {
@@ -272,7 +272,7 @@
 }
 .uc-seg button[aria-checked='true'] {
   background: #141414;
-  color: var(--b-yellow) !important;
+  color: var(--b-yellow-fg) !important;
 }
 .uc-hint {
   flex-basis: 100%;
@@ -394,7 +394,7 @@
   height: 20px;
   border-radius: 50%;
   background: #141414;
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
   border: 2px solid var(--b-ink);
   font-style: normal;
   font-size: 11px;
@@ -523,7 +523,7 @@
   height: 54px;
   border-radius: 18px;
   background: rgb(255 255 255 / 0.12);
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
 }
 
 /* Lesson */
@@ -566,7 +566,7 @@
   font-variant-numeric: tabular-nums;
 }
 .uc-timer.is-low {
-  color: var(--b-orange);
+  color: var(--b-orange-fg);
 }
 .uc-timer.is-over {
   background: var(--b-coral);
@@ -591,7 +591,7 @@
   padding: 10px 14px;
   border-radius: 14px;
   background: rgb(255 92 108 / 0.15);
-  color: var(--b-coral);
+  color: var(--b-coral-fg);
   font-weight: 700;
 }
 
@@ -982,7 +982,7 @@
 }
 .uc-reply[data-ok='yes'] {
   background: rgb(94 227 143 / 0.12);
-  color: var(--b-green);
+  color: var(--b-green-fg);
 }
 .uc-reply[data-ok='no'] {
   background: rgb(255 92 108 / 0.12);
@@ -1067,7 +1067,7 @@
   text-align: center;
 }
 .uc-break-icon {
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
 }
 .uc-break > small {
   font-weight: 800;
@@ -1113,7 +1113,7 @@
   min-width: 0;
 }
 .uc-mate-main small {
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
   font-weight: 700;
   font-size: 13px;
 }
@@ -1178,7 +1178,7 @@
   color: rgb(255 255 255 / 0.85);
 }
 .uc-clock[data-low] {
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
 }
 .uc-timebar {
   height: 4px;
@@ -1233,7 +1233,7 @@
   text-align: center;
 }
 .uc-result svg {
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
 }
 .uc-result[data-outcome='loss'] svg {
   color: var(--b-text-3);

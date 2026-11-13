@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, ChevronDown, Copy, Crown, Flame, LogOut, Settings, User, Users } from 'lucide-react';
+import { Check, ChevronDown, Copy, Crown, Flame, LogOut, Palette, Settings, User, Users } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { FriendStatus } from '../types';
 import { SquadVerificationBadge } from './common/SquadVerificationBadge';
@@ -9,6 +9,7 @@ import { useShellLanguage } from './shell/navigation';
 
 const UserProfileModal = React.lazy(() => import('./profile/UserProfileModal').then(m => ({ default: m.UserProfileModal })));
 const CreatorProfileModal = React.lazy(() => import('./flow/CreatorProfileModal').then(m => ({ default: m.CreatorProfileModal })));
+const AppearancePanel = React.lazy(() => import('../design/theme/AppearancePanel'));
 const AdminVerificationModal = React.lazy(() => import('./admin/AdminVerificationModal').then(m => ({ default: m.AdminVerificationModal })));
 
 // 'resting' is written at runtime although FriendStatus does not list it (pre-existing type drift).
@@ -28,6 +29,7 @@ export const Navbar: React.FC = () => {
   const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
   const [isViewProfileOpen, setIsViewProfileOpen] = useState(false);
   const [isAdminVerificationOpen, setIsAdminVerificationOpen] = useState(false);
+  const [isAppearanceOpen, setIsAppearanceOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -141,6 +143,9 @@ export const Navbar: React.FC = () => {
                   <button type="button" role="menuitem" onClick={closeAnd(() => setIsEditProfileOpen(true))}>
                     <Settings aria-hidden="true" /> {t('Профильді өңдеу', 'Редактировать профиль')}
                   </button>
+                  <button type="button" role="menuitem" onClick={closeAnd(() => setIsAppearanceOpen(true))}>
+                    <Palette aria-hidden="true" /> {t('Безендіру: тақырып, түс', 'Оформление: тема и цвет')}
+                  </button>
                   <button type="button" role="menuitem" onClick={closeAnd(() => setActiveTab('admin'))}>
                     <Users aria-hidden="true" /> {t('Сквад және мүшелер', 'Сквад и участники')}
                   </button>
@@ -198,6 +203,7 @@ export const Navbar: React.FC = () => {
             }}
           />
         )}
+        {isAppearanceOpen && <AppearancePanel language={language} onClose={() => setIsAppearanceOpen(false)} />}
         {isAdminVerificationOpen && (
           <AdminVerificationModal isOpen={isAdminVerificationOpen} onClose={() => setIsAdminVerificationOpen(false)} />
         )}

@@ -1,0 +1,284 @@
+/*
+ * Appearance: themes and accent colour.
+ *
+ *   <html data-theme="dark | light | focus | galaxy" data-accent="yellow | pink | blue | violet | orange | mint">
+ *
+ * Set before first paint by the inline script in index.html and kept in sync
+ * by src/design/theme/theme.ts. "dark" is the original ДӘПТЕР look and needs
+ * no rules here. Every theme only re-points tokens (--b-*, plus the section
+ * tokens --ln-*, --gl-*, --fl-* …); the legacy Tailwind palette is in
+ * legacy-themes.css (generated).
+ *
+ * Text contrast is WCAG AA (≥ 4.5:1) for --b-text-3 on --b-ink-3 in every theme.
+ */
+
+/* ------------------------------------------------------------------ */
+/* Shared tokens (dark default)                                        */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* A highlighter used as *text* on the page. Same as the fill on dark
+     pages; light pages swap in a deep shade of the same hue. */
+  --b-yellow-deep: #7a5800;
+  --b-yellow-fg: var(--b-yellow);
+  --b-pink-fg: var(--b-pink);
+  --b-green-fg: var(--b-green);
+  --b-blue-fg: var(--b-blue);
+  --b-orange-fg: var(--b-orange);
+  --b-purple-fg: var(--b-purple);
+  --b-coral-fg: var(--b-coral);
+  --b-signal-fg: var(--b-yellow-fg);
+
+  /* Card that stays light in every theme (lesson visuals, stickers). */
+  --b-sheet: #fffdf8;
+  --b-on-sheet: #141414;
+
+  --b-theme-transition: background-color 260ms ease, color 260ms ease;
+}
+
+/* ------------------------------------------------------------------ */
+/* Accent palette — re-points the brand highlighter (--b-yellow)       */
+/* ------------------------------------------------------------------ */
+
+:root[data-accent="pink"] { --b-yellow: #ff7ac6; --b-yellow-deep: #a8155f; }
+:root[data-accent="blue"] { --b-yellow: #7cb7ff; --b-yellow-deep: #1d5bab; }
+:root[data-accent="violet"] { --b-yellow: #b89cff; --b-yellow-deep: #5f34c2; }
+:root[data-accent="orange"] { --b-yellow: #ff8a3d; --b-yellow-deep: #9c410a; }
+:root[data-accent="mint"] { --b-yellow: #5fe0cf; --b-yellow-deep: #0a6a5f; }
+
+/* ------------------------------------------------------------------ */
+/* LIGHT — white pages, ink text                                       */
+/* ------------------------------------------------------------------ */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --b-ink: #ffffff;
+  --b-ink-2: #f6f5f2;
+  --b-ink-3: #efede8;
+  --b-ink-4: #e5e2db;
+  --b-ink-5: #d3cfc6;
+  --b-line: rgb(20 19 17 / 0.13);
+  --b-line-strong: rgb(20 19 17 / 0.28);
+
+  --b-paper: #fffbf2;
+  --b-paper-2: #f3ecdc;
+
+  --b-text: #141311;
+  --b-text-2: #403c36;
+  --b-text-3: #5c574f;
+
+  --b-focus: var(--b-yellow-deep);
+  --b-yellow-fg: var(--b-yellow-deep);
+  --b-pink-fg: #a8155f;
+  --b-green-fg: #0d6b36;
+  --b-blue-fg: #1d5bab;
+  --b-orange-fg: #9c410a;
+  --b-purple-fg: #5f34c2;
+  --b-coral-fg: #b3202c;
+
+  --b-grid: radial-gradient(circle at 1px 1px, rgb(20 19 17 / 0.07) 1px, transparent 1.6px);
+}
+
+/* ------------------------------------------------------------------ */
+/* FOCUS — calm warm paper, big type, no decoration or motion          */
+/* ------------------------------------------------------------------ */
+
+:root[data-theme="focus"] {
+  color-scheme: light;
+  font-size: 106.25%; /* 17px base: Tailwind rem text grows with it */
+
+  --b-ink: #f6f1e7;
+  --b-ink-2: #efe9dc;
+  --b-ink-3: #e9e2d3;
+  --b-ink-4: #dfd7c6;
+  --b-ink-5: #cfc5b0;
+  --b-line: rgb(42 38 32 / 0.12);
+  --b-line-strong: rgb(42 38 32 / 0.24);
+
+  --b-paper: #fbf8f1;
+  --b-paper-2: #f1ebdf;
+  --b-on-paper: #221e19;
+  --b-on-paper-2: #4e483f;
+
+  --b-text: #221e19;
+  --b-text-2: #3f3931;
+  --b-text-3: #5a5348;
+
+  /* Muted highlighters */
+  --b-yellow: #f2dc85;
+  --b-pink: #efb3cf;
+  --b-green: #a9dbb6;
+  --b-blue: #aecbec;
+  --b-orange: #f2bf94;
+  --b-purple: #cbbcef;
+  --b-coral: #eda9a9;
+
+  --b-focus: #3c6fb0;
+  --b-yellow-fg: var(--b-yellow-deep);
+  --b-pink-fg: #93204f;
+  --b-green-fg: #1f6438;
+  --b-blue-fg: #275591;
+  --b-orange-fg: #8c4416;
+  --b-purple-fg: #5a3fa3;
+  --b-coral-fg: #9e2b2b;
+
+  --b-grid: none;
+  --b-stroke: 1.5px;
+}
+
+/* Calm versions of the chosen accent in focus */
+:root[data-theme="focus"][data-accent="pink"] { --b-yellow: #efb3cf; }
+:root[data-theme="focus"][data-accent="blue"] { --b-yellow: #aecbec; }
+:root[data-theme="focus"][data-accent="violet"] { --b-yellow: #cbbcef; }
+:root[data-theme="focus"][data-accent="orange"] { --b-yellow: #f2bf94; }
+:root[data-theme="focus"][data-accent="mint"] { --b-yellow: #a7ded5; }
+
+:root[data-theme="focus"] body { background-image: none; line-height: 1.6; }
+
+/* Less decoration: no hard offset shadows, tilts, doodles, promos, tickers. */
+:root[data-theme="focus"] :is(.b-sticker, [class*="b-sticker--"]) { box-shadow: 0 1px 0 var(--b-line-strong); }
+:root[data-theme="focus"] :is(.b-tilt-l, .b-tilt-r, [class*="-tilt"]) { rotate: none; }
+:root[data-theme="focus"] :is(
+  .b-doodle, .b-note, .db-note-hand, .tr-doodle, .sq-rail-motto, .tg-promo,
+  .b-marquee, .ln-confetti, .gm-notes, .lp-note--mark
+) { display: none !important; }
+:root[data-theme="focus"] .squad-study-widget { opacity: 0.6; transition: opacity 200ms ease; }
+:root[data-theme="focus"] .squad-study-widget:is(:hover, :focus-within) { opacity: 1; }
+:root[data-theme="focus"] .b-hl { background-size: 100% 40%; background-position: 0 92%; color: inherit; }
+:root[data-theme="focus"] .b-hand { font-family: var(--b-font-text); font-weight: 700; }
+
+/* No motion beyond short fades */
+:root[data-theme="focus"] *,
+:root[data-theme="focus"] *::before,
+:root[data-theme="focus"] *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* GALAXY — deep navy / violet night, soft stars, neon accents         */
+/* ------------------------------------------------------------------ */
+
+:root[data-theme="galaxy"] {
+  color-scheme: dark;
+
+  --b-ink: #0b0d26;
+  --b-ink-2: #121539;
+  --b-ink-3: #1a1d48;
+  --b-ink-4: #242858;
+  --b-ink-5: #33386e;
+  --b-line: rgb(196 204 255 / 0.14);
+  --b-line-strong: rgb(196 204 255 / 0.28);
+
+  --b-text: #eef0ff;
+  --b-text-2: #c8cbef;
+  --b-text-3: #a2a7d6;
+
+  /* Neon highlighters (still light enough for dark ink text on them) */
+  --b-pink: #ff86dc;
+  --b-green: #5ff2c2;
+  --b-blue: #86aaff;
+  --b-purple: #c6a6ff;
+  --b-orange: #ffa25e;
+  --b-coral: #ff6f8e;
+
+  --b-grid: none;
+}
+
+:root[data-theme="galaxy"] body {
+  background-color: transparent;
+  background-image: none;
+}
+
+:root[data-theme="galaxy"] {
+  background:
+    radial-gradient(120% 80% at 85% -10%, rgb(124 76 255 / 0.34), transparent 60%),
+    radial-gradient(90% 70% at -10% 110%, rgb(40 110 255 / 0.22), transparent 60%),
+    #0b0d26;
+  background-attachment: fixed;
+}
+
+/* Star field: two static tiled layers on one fixed, composited pseudo
+   element. Only opacity animates (cheap); none with reduced motion. */
+:root[data-theme="galaxy"] body::before,
+:root[data-theme="galaxy"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: repeat;
+}
+:root[data-theme="galaxy"] body::before {
+  background-image:
+    radial-gradient(1.5px 1.5px at 23px 41px, rgb(255 255 255 / 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 141px 97px, rgb(255 255 255 / 0.6), transparent),
+    radial-gradient(2px 2px at 211px 23px, rgb(214 220 255 / 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 67px 173px, rgb(255 255 255 / 0.55), transparent),
+    radial-gradient(1.5px 1.5px at 183px 211px, rgb(200 210 255 / 0.7), transparent),
+    radial-gradient(2px 2px at 101px 251px, rgb(255 236 250 / 0.75), transparent);
+  background-size: 260px 280px;
+}
+:root[data-theme="galaxy"] body::after {
+  background-image:
+    radial-gradient(2px 2px at 57px 83px, rgb(255 255 255 / 0.9), transparent),
+    radial-gradient(1.5px 1.5px at 301px 151px, rgb(210 220 255 / 0.8), transparent),
+    radial-gradient(2.5px 2.5px at 197px 317px, rgb(196 166 255 / 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 371px 29px, rgb(255 255 255 / 0.7), transparent);
+  background-size: 420px 380px;
+  opacity: 0.8;
+  will-change: opacity;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="galaxy"] body::after { animation: b-twinkle 7s ease-in-out infinite alternate; }
+}
+@keyframes b-twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 0.9; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Section tokens                                                      */
+/* ------------------------------------------------------------------ */
+
+/* Пәндер / lessons (learn.css, map.css) */
+:root:is([data-theme="light"], [data-theme="focus"]) .ln-root {
+  --ln-text: var(--b-text);
+  --ln-muted: var(--b-text-3);
+  --ln-card: var(--b-ink-2);
+  --ln-card-2: var(--b-ink-3);
+  --ln-line: var(--b-ink-5);
+  --ln-line-2: color-mix(in srgb, var(--b-ink-5) 70%, var(--b-text) 30%);
+  --ln-node: #d5d1c8;
+  --ln-node-dark: #b9b4a9;
+  --gl-fill: linear-gradient(160deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.66) 55%, rgb(255 255 255 / 0.8));
+  --gl-line: rgb(20 19 17 / 0.12);
+  --gl-hi: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(20 19 17 / 0.05);
+  --gl-shadow: 0 16px 34px -20px rgb(40 34 20 / 0.35);
+}
+:root[data-theme="galaxy"] .ln-root {
+  --ln-card: #161a44;
+  --ln-card-2: #1f2354;
+  --ln-line: #2f3470;
+  --ln-line-2: #434a8c;
+  --ln-muted: var(--b-text-3);
+  --ln-node: #2d3270;
+  --ln-node-dark: #1f2357;
+}
+
+/* Squad Flow (stays a dark video feed in light themes: only the accent follows) */
+:root .fl-root { --fl-accent: var(--b-yellow); }
+:root[data-theme="galaxy"] .fl-root { --fl-ink: #0b0d26; --fl-raised: #151842; --fl-glass: rgb(20 22 60 / 0.62); --fl-muted: #b8bce6; }
+
+/* Smooth swap when the reader changes theme (not on first paint). */
+:root[data-theme-switching] body,
+:root[data-theme-switching] .sq-rail,
+:root[data-theme-switching] .sq-topbar { transition: var(--b-theme-transition); }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme-switching] body,
+  :root[data-theme-switching] .sq-rail,
+  :root[data-theme-switching] .sq-topbar { transition: none; }
+}
