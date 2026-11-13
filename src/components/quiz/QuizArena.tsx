@@ -1,4 +1,5 @@
 import { AliTutor } from '../../features/aliAi/AliTutor';
+import { ReportFlag } from '../../features/feedback/ReportFlag';
 import { AvatarFace } from '../common/AvatarFace';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -584,6 +585,7 @@ function Arena({
               )}
               {(q.topic || q.topicName) && <span className="qz-chip">{q.topic || q.topicName}</span>}
               {q.needsReview && <span className="qz-chip" data-tone="hard">Жауабы тексерілуде</span>}
+              <ReportFlag className="qz-report-flag" context={{ itemType: 'question', itemId: q.id, subject: q.subjectId, topic: q.topic || q.topicName, text: questionText(q) }} />
             </>
           }
         >
