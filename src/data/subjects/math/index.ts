@@ -1,4 +1,5 @@
 import type { SubjectContent } from '../types';
+import { COURSE } from './course';
 import { equations } from './lessons/equations';
 import { geometry } from './lessons/geometry';
 import { numbers } from './lessons/numbers';
@@ -16,3 +17,13 @@ export const content: SubjectContent = {
   textbookListUrl: 'https://testcenter.kz/wp-content/uploads/2025/06/Математикалық-сауаттылық-және-математика.pdf',
   topics,
 };
+
+for (const [id, c] of Object.entries(COURSE)) {
+  const old = content.topics[id];
+  content.topics[id] = {
+    ...old,
+    sources: [...c.sources, ...(old?.sources ?? [])],
+    blocks: [...c.blocks, ...(old?.blocks ?? [])],
+  };
+}
+
