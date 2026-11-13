@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Check, X } from 'lucide-react';
-import { useAppearance, type AccentChoice, type ThemeChoice } from './theme';
+import { useAppearance, type AccentChoice, type LightBg, type ThemeChoice } from './theme';
 import './appearance.css';
 
 type Lang = 'kk' | 'ru';
@@ -26,7 +26,7 @@ const THEME_OPTIONS: Array<{ id: ThemeChoice; kk: string; ru: string; noteKk: st
     swatch: { bg: '#121212', rail: '#1a1a1a', card: '#232323', text: '#f5f2ea', muted: '#a09a90' },
   },
   {
-    id: 'light', kk: 'Ақ', ru: 'Светлая', noteKk: 'Мыжылған ақ қағаз, көк жыртық жиек', noteRu: 'Мятая белая бумага, синие рваные края',
+    id: 'light', kk: 'Ақ', ru: 'Светлая', noteKk: 'Анимациясы бар 5 фон: қағаз, бұлт, мәрмәр…', noteRu: '5 живых фонов: бумага, облака, мрамор…',
     swatch: { bg: '#eeebe4', rail: '#faf9f6', card: '#faf9f6', text: '#25231f', muted: '#5f5a51', torn: true },
   },
   {
@@ -37,6 +37,14 @@ const THEME_OPTIONS: Array<{ id: ThemeChoice; kk: string; ru: string; noteKk: st
     id: 'galaxy', kk: 'Галактика', ru: 'Галактика', noteKk: 'Түнгі ғарыш, жұмсақ жұлдыздар', noteRu: 'Ночной космос, мягкие звёзды',
     swatch: { bg: 'radial-gradient(120% 90% at 90% 0%, #3b2a8c, transparent 60%), #0b0d26', rail: '#121539', card: '#1a1d48', text: '#eef0ff', muted: '#a2a7d6', stars: true },
   },
+];
+
+const BG_OPTIONS: Array<{ id: LightBg; kk: string; ru: string }> = [
+  { id: 'paper', kk: 'Қағаз', ru: 'Бумага' },
+  { id: 'clouds', kk: 'Бұлттар', ru: 'Облака' },
+  { id: 'marble', kk: 'Мәрмәр', ru: 'Мрамор' },
+  { id: 'silk', kk: 'Жібек', ru: 'Шёлк' },
+  { id: 'classic', kk: 'Классика', ru: 'Классика' },
 ];
 
 const ACCENT_OPTIONS: Array<{ id: AccentChoice; kk: string; ru: string; color: string }> = [
@@ -71,7 +79,7 @@ function ThemePreview({ swatch, accent }: { swatch: Swatch; accent: string }) {
 }
 
 export function AppearancePanel({ language, onClose }: { language: Lang; onClose: () => void }) {
-  const { theme, accent, setTheme, setAccent } = useAppearance();
+  const { theme, resolved, accent, bg, setTheme, setAccent, setBg } = useAppearance();
   const t = (kk: string, ru: string) => (language === 'ru' ? ru : kk);
   const dialogRef = useRef<HTMLDivElement>(null);
   const accentColor = ACCENT_OPTIONS.find((a) => a.id === accent)?.color ?? '#ffe14d';
@@ -136,6 +144,33 @@ export function AppearancePanel({ language, onClose }: { language: Lang; onClose
                   </strong>
                   <small>{t(option.noteKk, option.noteRu)}</small>
                 </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <p className="ap-label" id="ap-bg-label">{t('Ақ тақырыптың фоны', 'Фон светлой темы')}</p>
+        <div className="ap-bgs" role="radiogroup" aria-labelledby="ap-bg-label" onKeyDown={onRadioKeys}>
+          {BG_OPTIONS.map((option) => {
+            const active = resolved === 'light' && bg === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                tabIndex={active || (resolved !== 'light' && option.id === bg) ? 0 : -1}
+                className="ap-bg"
+                onClick={() => {
+                  setBg(option.id);
+                  if (resolved !== 'light') setTheme('light');
+                }}
+              >
+                <span className={`ap-bg-thumb ap-bg-thumb--${option.id}`} aria-hidden="true">
+                  {option.id === 'paper' && <span className="ap-preview-torn" />}
+                  {active && <Check />}
+                </span>
+                <span className="ap-bg-name">{t(option.kk, option.ru)}</span>
               </button>
             );
           })}

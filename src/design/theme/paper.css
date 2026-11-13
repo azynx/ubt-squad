@@ -8,7 +8,7 @@
  * under prefers-reduced-motion. Generated textures: see the data URIs below.
  */
 
-:root[data-theme="light"] {
+:root[data-theme="light"][data-bg="paper"] {
   --pp-navy: #233c72;
   --pp-navy-3: #5b7cbf;
   --pp-on-navy: #f3f6fd;
@@ -19,11 +19,11 @@
 }
 
 /* ---------- Crumpled paper page -------------------------------------- */
-:root[data-theme="light"] body {
+:root[data-theme="light"][data-bg="paper"] body {
   background-color: transparent;
   background-image: none;
 }
-:root[data-theme="light"] body::before {
+:root[data-theme="light"][data-bg="paper"] body::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -33,7 +33,7 @@
   background-blend-mode: multiply;
 }
 /* Slow light moving across the paper */
-:root[data-theme="light"] body::after {
+:root[data-theme="light"][data-bg="paper"] body::after {
   content: "";
   position: fixed;
   inset: -20% -60%;
@@ -43,7 +43,7 @@
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-theme="light"] body::after {
+  :root[data-theme="light"][data-bg="paper"] body::after {
     opacity: 1;
     will-change: transform;
     animation: pp-sheen 18s ease-in-out infinite alternate;
@@ -55,7 +55,7 @@
 }
 
 /* ---------- Navy torn frame: topbar (+ rail brand on desktop) --------- */
-:root[data-theme="light"] :is(.sq-topbar, .sq-rail-top) {
+:root[data-theme="light"][data-bg="paper"] :is(.sq-topbar, .sq-rail-top) {
   --b-text: var(--pp-on-navy);
   --b-text-2: var(--pp-on-navy-2);
   --b-text-3: var(--pp-on-navy-2);
@@ -69,8 +69,8 @@
   background: var(--pp-navy);
   border-bottom-color: transparent;
 }
-:root[data-theme="light"] .sq-topbar::before,
-:root[data-theme="light"] .sq-topbar::after {
+:root[data-theme="light"][data-bg="paper"] .sq-topbar::before,
+:root[data-theme="light"][data-bg="paper"] .sq-topbar::after {
   content: "";
   position: absolute;
   left: 0;
@@ -79,23 +79,23 @@
   pointer-events: none;
 }
 /* lighter torn layer peeking under the dark one, with a white fibre rim */
-:root[data-theme="light"] .sq-topbar::before {
+:root[data-theme="light"][data-bg="paper"] .sq-topbar::before {
   height: 22px;
   background: var(--pp-navy-3);
   -webkit-mask: var(--pp-edge-2) 0 0 / 420px 100% repeat-x;
   mask: var(--pp-edge-2) 0 0 / 420px 100% repeat-x;
   filter: drop-shadow(0 1.5px 0 rgb(255 255 255 / 0.95)) drop-shadow(0 3px 3px rgb(20 30 60 / 0.22));
 }
-:root[data-theme="light"] .sq-topbar::after {
+:root[data-theme="light"][data-bg="paper"] .sq-topbar::after {
   height: 16px;
   background: var(--pp-navy);
   -webkit-mask: var(--pp-edge) 0 0 / 480px 100% repeat-x;
   mask: var(--pp-edge) 0 0 / 480px 100% repeat-x;
 }
-:root[data-theme="light"] .sq-rail-top .sq-brand-word { color: var(--pp-on-navy); }
+:root[data-theme="light"][data-bg="paper"] .sq-rail-top .sq-brand-word { color: var(--pp-on-navy); }
 
 /* Account menu opens out of the navy bar but is a paper sheet again */
-:root[data-theme="light"] .sq-account-menu {
+:root[data-theme="light"][data-bg="paper"] .sq-account-menu {
   --b-text: #25231f;
   --b-text-2: #4b4740;
   --b-text-3: #5f5a51;
@@ -109,7 +109,7 @@
 }
 
 /* ---------- Navy torn frame: phone tab bar ---------------------------- */
-:root[data-theme="light"] .sq-tabbar {
+:root[data-theme="light"][data-bg="paper"] .sq-tabbar {
   --b-text: var(--pp-on-navy);
   --b-text-2: var(--pp-on-navy-2);
   --b-text-3: var(--pp-on-navy-2);
@@ -121,8 +121,8 @@
   border-top-color: transparent;
   box-shadow: none;
 }
-:root[data-theme="light"] .sq-tabbar::before,
-:root[data-theme="light"] .sq-tabbar::after {
+:root[data-theme="light"][data-bg="paper"] .sq-tabbar::before,
+:root[data-theme="light"][data-bg="paper"] .sq-tabbar::after {
   content: "";
   position: absolute;
   left: 0;
@@ -131,14 +131,14 @@
   pointer-events: none;
   transform: scaleY(-1);
 }
-:root[data-theme="light"] .sq-tabbar::before {
+:root[data-theme="light"][data-bg="paper"] .sq-tabbar::before {
   height: 22px;
   background: var(--pp-navy-3);
   -webkit-mask: var(--pp-edge-2) 0 0 / 420px 100% repeat-x;
   mask: var(--pp-edge-2) 0 0 / 420px 100% repeat-x;
   filter: drop-shadow(0 1.5px 0 rgb(255 255 255 / 0.95)) drop-shadow(0 3px 3px rgb(20 30 60 / 0.22));
 }
-:root[data-theme="light"] .sq-tabbar::after {
+:root[data-theme="light"][data-bg="paper"] .sq-tabbar::after {
   height: 16px;
   background: var(--pp-navy);
   -webkit-mask: var(--pp-edge) 0 0 / 480px 100% repeat-x;
@@ -146,7 +146,7 @@
 }
 
 /* ---------- Clear structure: the rail is its own paper sheet ---------- */
-:root[data-theme="light"] .sq-rail {
+:root[data-theme="light"][data-bg="paper"] .sq-rail {
   /* translucent sheet: the crumpled paper shows through */
   background: color-mix(in srgb, #fbfbf9 38%, transparent);
   box-shadow: 1px 0 0 var(--b-line), 8px 0 24px -18px rgb(40 50 80 / 0.35);

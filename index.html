@@ -34,17 +34,22 @@
     <script>
       // Appearance before first paint (keys and logic mirror src/design/theme/theme.ts).
       (function () {
-        var d = document.documentElement, t = "auto", a = "yellow";
+        var d = document.documentElement, t = "auto", a = "yellow", b = "paper";
         try {
           t = localStorage.getItem("ubt_theme") || "auto";
           a = localStorage.getItem("ubt_accent") || "yellow";
+          b = localStorage.getItem("ubt_light_bg") || "paper";
         } catch (e) {}
+        if (!/^(paper|clouds|marble|silk|classic)$/.test(b)) b = "paper";
         if (!/^(auto|dark|light|focus|galaxy)$/.test(t)) t = "auto";
         if (!/^(yellow|pink|blue|violet|orange|mint)$/.test(a)) a = "yellow";
         if (t === "auto") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
         d.setAttribute("data-theme", t);
         d.setAttribute("data-accent", a);
-        var chrome = { dark: "#121212", light: "#eeebe4", focus: "#f6f1e7", galaxy: "#0b0d26" }[t];
+        d.setAttribute("data-bg", b);
+        var chrome = t === "light"
+          ? { paper: "#233c72", clouds: "#e4eaf2", marble: "#f4f4f3", silk: "#eceef2", classic: "#f1f1ef" }[b]
+          : { dark: "#121212", focus: "#f6f1e7", galaxy: "#0b0d26" }[t];
         var metas = document.querySelectorAll('meta[name="theme-color"]');
         for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", chrome);
         var cs = document.querySelector('meta[name="color-scheme"]');

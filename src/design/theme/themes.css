@@ -86,7 +86,7 @@
 
   --b-text: #25231f;
   --b-text-2: #4b4740;
-  --b-text-3: #57524a; /* ≥ 4.5:1 even in the deepest paper creases */
+  --b-text-3: #4f4a43; /* ≥ 4.5:1 over the darkest pixels of every light background */
 
   --b-outline: rgb(37 35 31 / 0.34);
   --b-drop: rgb(37 35 31 / 0.1);
@@ -101,14 +101,16 @@
   --b-purple: #dcd0fb;
   --b-coral: #f6bcc1;
 
+  /* Highlighters as text: a deep shade, deep enough for the textured
+     backgrounds (>= 4.5:1 over their darkest pixels). */
   --b-focus: var(--b-yellow-deep);
-  --b-yellow-fg: var(--b-yellow-deep);
-  --b-pink-fg: #a8155f;
-  --b-green-fg: #0d6b36;
-  --b-blue-fg: #1d5bab;
-  --b-orange-fg: #9c410a;
-  --b-purple-fg: #5f34c2;
-  --b-coral-fg: #b3202c;
+  --b-yellow-fg: color-mix(in oklab, var(--b-yellow-deep) 80%, #000);
+  --b-pink-fg: #8c0f4e;
+  --b-green-fg: #0a5a2d;
+  --b-blue-fg: #174b8f;
+  --b-orange-fg: #833508;
+  --b-purple-fg: #4f2aa6;
+  --b-coral-fg: #961a24;
 
   --b-grid: radial-gradient(circle at 1px 1px, rgb(37 35 31 / 0.06) 1px, transparent 1.6px);
 }
