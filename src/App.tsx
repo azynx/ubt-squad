@@ -42,6 +42,7 @@ const CoursesHub = named(() => import('./components/courses/CoursesHub'), 'Cours
 const PublicLanding = React.lazy(() => import('./components/landing/PublicLanding').then(module => ({ default: module.PublicLanding })));
 const SquadStoryMain = React.lazy(() => import('./components/story/SquadStoryMain').then(module => ({ default: module.SquadStoryMain })));
 const SquadPlannerMain = React.lazy(() => import('./features/planner/SquadPlannerMain').then(module => ({default:module.SquadPlannerMain})));
+const VisualLab = React.lazy(() => import('./features/subjects/visual/VisualLab'));
 const KnowledgeMapMain = React.lazy(() => import('./features/knowledgeMap/KnowledgeMapMain').then(module => ({default:module.KnowledgeMapMain})));
 const ContentFactoryAdmin = React.lazy(() => import('./features/contentFactory/ContentFactoryAdmin').then(module => ({default:module.ContentFactoryAdmin})));
 const UntHub = React.lazy(() => import('./features/unt/UntHub').then(module => ({ default: module.UntHub })));
@@ -171,6 +172,8 @@ const AppContent: React.FC = () => {
 
   const renderActiveTab = () => {
     switch (activeTab) {
+      case 'visual_lab':
+        return import.meta.env.DEV ? <VisualLab /> : <Dashboard />;
       case 'knowledge_map':
         return <KnowledgeMapMain/>;
       case 'squad_planner':

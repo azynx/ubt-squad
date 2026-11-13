@@ -1,5 +1,8 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import type { Visual as VisualData, VisualPreset } from '../../data/subjects/types';
+
+// Interactive visuals (3D, graphs, charts, steps…) load only when a lesson uses them.
+const RichVisual = lazy(() => import('./visual/RichVisual'));
 
 /** Small looping motion graphics drawn in SVG + CSS. Each preset is a teaching sketch, not decoration. */
 function Anim({ preset }: { preset: VisualPreset }) {
@@ -180,6 +183,13 @@ function Anim({ preset }: { preset: VisualPreset }) {
 }
 
 export function Visual({ visual }: { visual: VisualData }) {
+  if (visual.kind !== 'anim' && visual.kind !== 'formula' && visual.kind !== 'icons' && visual.kind !== 'table') {
+    return (
+      <Suspense fallback={<figure className="ln-visual vz vz-loading" aria-busy="true"><span className="vz-spinner" /></figure>}>
+        <RichVisual visual={visual} />
+      </Suspense>
+    );
+  }
   if (visual.kind === 'anim') {
     return (
       <figure className="ln-visual" aria-hidden={!visual.caption}>

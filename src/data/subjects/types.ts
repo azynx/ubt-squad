@@ -15,6 +15,18 @@ export type VisualPreset =
   | 'motion' | 'fall' | 'circle' | 'wave' | 'pendulum' | 'orbit' | 'atom' | 'molecule'
   | 'cell' | 'dna' | 'globe' | 'layers' | 'timeline' | 'scales' | 'graph' | 'book' | 'chat' | 'code';
 
+/** 3D solids the learner can rotate with a finger. */
+export type SolidShape =
+  | 'cube' | 'cuboid' | 'prism3' | 'prism6' | 'pyramid4' | 'pyramid3' | 'tetra'
+  | 'cylinder' | 'cone' | 'frustum' | 'sphere';
+
+/** Ball-and-stick molecule models the learner can rotate. */
+export type MoleculeName =
+  | 'H2' | 'O2' | 'N2' | 'HCl' | 'H2O' | 'CO2' | 'NH3' | 'CH4' | 'C2H6' | 'C2H4' | 'C2H2' | 'C6H6' | 'NaCl';
+
+/** A slider for a graph parameter, e.g. { name: 'k', min: -3, max: 3, value: 1 }. */
+export interface PlotParam { name: string; min: number; max: number; value: number; step?: number }
+
 export type Visual =
   | { kind: 'anim'; preset: VisualPreset; caption?: string }
   /** A formula or rule shown large, e.g. "v = s / t". Plain Unicode, no TeX. */
@@ -22,7 +34,21 @@ export type Visual =
   /** Up to six big symbols or emoji with labels, e.g. a mini diagram. */
   | { kind: 'icons'; items: { icon: string; label: string }[] }
   /** A small key/value table. */
-  | { kind: 'table'; rows: [string, string][] };
+  | { kind: 'table'; rows: [string, string][] }
+  /** Rotatable 3D solid. dims: a, b, c (box), r, h, r2 (frustum top). labels: short marks shown beside it, e.g. ['r = 3', 'h = 5']. */
+  | { kind: 'solid'; shape: SolidShape; dims?: Record<string, number>; labels?: string[]; caption?: string }
+  /** Rotatable 3D molecule model. */
+  | { kind: 'molecule'; name: MoleculeName; caption?: string }
+  /** Graph of one or more functions of x, e.g. 'k*x + b' or 'x^2 - 4', with sliders for parameters. */
+  | { kind: 'plot'; fn: string | string[]; params?: PlotParam[]; x?: [number, number]; y?: [number, number]; points?: [number, number][]; caption?: string }
+  /** Bar, pie or line chart: data = [label, value][]. */
+  | { kind: 'chart'; chart: 'bar' | 'pie' | 'line'; data: [string, number][]; unit?: string; caption?: string }
+  /** A solution shown step by step: the learner taps «Келесі» to reveal the next line. */
+  | { kind: 'steps'; frames: string[]; caption?: string }
+  /** A timeline: events = [year or date, what happened][] in time order. */
+  | { kind: 'timeline'; events: [string, string][]; caption?: string }
+  /** Two-set Venn diagram with the items in each part. */
+  | { kind: 'venn'; a: string; b: string; onlyA?: string[]; onlyB?: string[]; both?: string[]; caption?: string };
 
 export type LessonStep =
   /** Explanation card: 1–3 short sentences, optional visual. */
