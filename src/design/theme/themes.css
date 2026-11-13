@@ -86,7 +86,7 @@
 
   --b-text: #25231f;
   --b-text-2: #4b4740;
-  --b-text-3: #5f5a51;
+  --b-text-3: #57524a; /* ≥ 4.5:1 even in the deepest paper creases */
 
   --b-outline: rgb(37 35 31 / 0.34);
   --b-drop: rgb(37 35 31 / 0.1);

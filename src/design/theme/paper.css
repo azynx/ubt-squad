@@ -3,7 +3,7 @@
  * paper at the top (topbar) and bottom (phone tab bar).
  *
  * Everything is drawn by the browser: the crumple is an SVG noise +
- * lighting filter rasterised once into a 560px tile, the torn edges are
+ * lighting filter rasterised once into a 700px tile, the torn edges are
  * seamless SVG masks. Motion is transform/opacity only and is switched off
  * under prefers-reduced-motion. Generated textures: see the data URIs below.
  */
@@ -13,7 +13,7 @@
   --pp-navy-3: #5b7cbf;
   --pp-on-navy: #f3f6fd;
   --pp-on-navy-2: #cdd8f0;
-  --pp-paper-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.009' numOctaves='5' seed='4' stitchTiles='stitch' result='c'/%3E%3CfeDiffuseLighting in='c' surfaceScale='5' lighting-color='%23fff' result='l'%3E%3CfeDistantLight azimuth='235' elevation='58'/%3E%3C/feDiffuseLighting%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='9' stitchTiles='stitch' result='g'/%3E%3CfeColorMatrix in='g' type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.2 1.1' result='gm'/%3E%3CfeComposite in='gm' in2='l' operator='arithmetic' k1='0' k2='0.06' k3='0.94' k4='0' result='m'/%3E%3CfeComponentTransfer in='m'%3E%3CfeFuncR type='linear' slope='0.22' intercept='0.8'/%3E%3CfeFuncG type='linear' slope='0.22' intercept='0.8'/%3E%3CfeFuncB type='linear' slope='0.2' intercept='0.82'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29'/%3E%3C/svg%3E");
+  --pp-paper-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.0026 0.004' numOctaves='5' seed='7' stitchTiles='stitch' result='c'/%3E%3CfeDiffuseLighting in='c' surfaceScale='9' lighting-color='%23fff' result='l'%3E%3CfeDistantLight azimuth='235' elevation='45'/%3E%3C/feDiffuseLighting%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='9' stitchTiles='stitch' result='g'/%3E%3CfeColorMatrix in='g' type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.2 1.1' result='gm'/%3E%3CfeComposite in='gm' in2='l' operator='arithmetic' k1='0' k2='0.08' k3='0.92' k4='0' result='m'/%3E%3CfeComponentTransfer in='m'%3E%3CfeFuncR type='linear' slope='0.4' intercept='0.64'/%3E%3CfeFuncG type='linear' slope='0.4' intercept='0.64'/%3E%3CfeFuncB type='linear' slope='0.4' intercept='0.65'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29'/%3E%3C/svg%3E");
   --pp-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='16' viewBox='0 0 480 16' preserveAspectRatio='none'%3E%3Cpath d='M0 0H480V8.9L476.7 10.0L474.7 10.0L471.0 11.4L469.0 12.7L467.2 12.9L465.5 12.5L461.9 12.6L459.2 11.4L456.7 12.4L452.7 10.7L449.1 10.5L444.9 10.9L441.0 9.7L437.5 10.9L433.8 11.6L431.7 11.8L428.9 12.7L425.2 12.7L422.1 11.6L418.1 11.3L415.4 9.5L411.9 9.8L410.1 9.1L406.4 7.0L402.8 6.6L399.9 6.3L397.4 5.5L395.3 6.3L392.5 5.3L390.4 6.4L388.3 7.0L384.2 7.7L380.9 7.5L378.1 7.4L376.4 6.3L374.2 7.2L372.5 6.2L370.6 5.0L366.9 4.6L363.8 4.8L362.1 4.8L360.5 3.2L357.7 4.8L353.9 4.0L351.0 5.2L348.3 5.2L346.0 6.4L344.0 6.8L339.9 8.7L336.1 9.7L333.2 8.7L330.8 9.5L328.2 9.9L324.2 9.4L321.5 8.0L318.2 8.1L314.2 8.4L310.9 9.7L308.9 8.9L305.5 10.0L303.9 10.4L299.9 12.2L297.0 13.0L294.8 13.0L291.6 12.4L288.1 12.3L284.3 12.3L281.2 12.1L278.6 11.4L274.7 10.9L271.4 8.7L268.3 9.4L265.7 9.5L262.6 10.2L258.9 9.8L255.1 11.0L251.7 10.2L247.7 10.6L244.3 9.8L240.3 8.7L237.3 6.4L233.1 5.5L229.6 4.9L226.4 3.7L222.3 4.9L218.3 4.1L216.6 4.6L213.5 6.2L210.2 7.3L206.3 6.6L204.3 7.1L201.8 6.3L200.0 6.6L197.7 5.5L195.6 6.8L193.2 5.9L189.4 5.3L187.2 4.2L183.8 4.4L181.4 5.5L177.6 5.7L174.2 6.7L170.1 7.8L168.2 9.1L165.1 10.8L161.0 10.4L157.0 11.6L154.9 10.6L151.1 11.4L149.1 9.8L145.3 10.1L142.4 10.6L139.6 9.5L136.5 9.6L133.4 9.8L131.6 10.6L129.1 12.0L126.9 11.5L122.7 12.1L119.4 13.7L116.8 12.5L112.9 12.1L109.2 12.4L106.9 10.3L104.2 9.2L100.9 8.3L97.4 7.6L94.7 7.9L92.6 8.2L90.8 6.9L88.6 7.1L85.0 8.9L82.6 7.6L80.3 9.0L77.0 7.9L74.4 9.4L71.6 8.9L69.4 6.8L65.6 7.5L63.0 6.5L60.4 5.6L58.6 4.3L56.4 3.9L53.0 4.4L48.8 4.8L46.4 4.1L43.1 4.9L39.9 5.8L36.1 6.6L33.3 6.4L31.0 7.0L29.3 7.7L27.6 7.1L24.4 7.9L20.3 8.1L18.6 7.4L14.9 5.9L12.5 5.8L8.9 7.0L5.9 6.6L2.8 8.0L0.0 8.9Z'/%3E%3C/svg%3E");
   --pp-edge-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='22' viewBox='0 0 420 22' preserveAspectRatio='none'%3E%3Cpath d='M0 0H420V12.5L420.0 13.6L418.1 14.1L414.0 13.9L411.2 13.3L407.8 14.2L405.9 13.4L403.8 13.6L401.7 13.0L399.3 13.0L397.2 13.9L394.6 12.6L392.5 13.4L390.6 13.1L386.7 12.8L384.4 11.7L380.6 12.4L377.3 13.1L374.0 15.5L370.5 16.4L368.6 16.0L365.3 17.5L361.6 18.7L358.2 18.9L354.0 17.5L352.0 18.6L350.3 19.5L348.4 18.0L346.4 17.3L342.5 17.5L340.5 15.7L337.3 14.3L333.6 13.2L331.8 13.9L329.2 13.4L325.7 13.0L323.4 11.3L320.7 12.9L317.4 12.6L315.0 12.0L311.8 11.7L308.3 13.5L304.4 13.0L302.2 14.0L299.9 12.7L296.4 12.4L292.6 11.5L289.4 12.0L286.7 10.5L284.5 11.1L280.9 10.5L278.7 7.5L276.7 8.8L272.7 6.5L269.3 5.3L265.3 5.3L262.0 5.2L258.5 6.5L255.1 7.0L253.2 6.1L249.7 7.8L247.1 8.6L243.2 8.4L241.3 8.7L237.7 10.7L233.5 9.8L231.7 11.6L228.2 11.0L224.8 9.7L222.2 9.5L220.0 10.0L217.8 8.7L214.1 8.7L212.4 9.9L210.2 7.9L206.7 9.2L203.3 8.4L200.9 9.3L199.0 9.8L196.2 12.2L193.2 11.0L189.9 12.1L187.9 14.3L184.6 14.2L180.6 15.6L178.4 16.6L174.4 18.4L172.0 18.7L168.7 17.4L166.2 16.4L163.6 17.3L159.7 16.3L157.1 15.7L153.7 14.7L149.8 14.2L147.4 13.4L143.8 14.7L141.3 14.5L137.7 14.9L134.1 16.0L131.6 14.8L127.8 16.4L125.6 17.3L122.0 15.7L120.0 16.0L118.0 16.9L115.9 15.7L113.7 16.5L111.7 15.1L108.7 16.7L104.8 14.8L103.2 13.5L99.7 13.3L95.8 12.4L91.8 9.2L89.9 10.5L85.9 7.5L81.7 7.6L79.6 9.2L76.1 9.3L72.7 9.3L70.2 9.1L66.2 9.2L62.9 9.5L60.3 8.9L57.8 9.2L55.8 9.7L51.8 8.8L48.2 9.6L45.5 9.2L42.4 8.8L38.8 7.5L35.2 6.5L33.0 6.4L30.7 6.5L28.5 6.1L24.9 5.7L22.2 5.4L19.4 7.2L16.7 7.5L14.2 9.1L11.7 8.0L9.0 8.7L4.8 10.8L2.4 11.9L0.0 12.5Z'/%3E%3C/svg%3E");
 }
@@ -29,7 +29,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: var(--pp-paper-tex) 0 0 / 560px 560px repeat, var(--b-ink);
+  background: var(--pp-paper-tex) 0 0 / 700px 700px repeat, #f6f6f4;
   background-blend-mode: multiply;
 }
 /* Slow light moving across the paper */
@@ -147,7 +147,8 @@
 
 /* ---------- Clear structure: the rail is its own paper sheet ---------- */
 :root[data-theme="light"] .sq-rail {
-  background: color-mix(in srgb, var(--b-ink-2) 92%, transparent);
+  /* translucent sheet: the crumpled paper shows through */
+  background: color-mix(in srgb, #fbfbf9 38%, transparent);
   box-shadow: 1px 0 0 var(--b-line), 8px 0 24px -18px rgb(40 50 80 / 0.35);
 }
 
