@@ -44,7 +44,7 @@
         if (t === "auto") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
         d.setAttribute("data-theme", t);
         d.setAttribute("data-accent", a);
-        var chrome = { dark: "#121212", light: "#ffffff", focus: "#f6f1e7", galaxy: "#0b0d26" }[t];
+        var chrome = { dark: "#121212", light: "#eeebe4", focus: "#f6f1e7", galaxy: "#0b0d26" }[t];
         var metas = document.querySelectorAll('meta[name="theme-color"]');
         for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", chrome);
         var cs = document.querySelector('meta[name="color-scheme"]');
@@ -79,10 +79,10 @@
       /* Static first paint. Replaced by React on mount; mirrors .lp-nav/.lp-hero. */
       html, body { background: #121212; margin: 0; }
       .boot { color: #f5f2ea; font-family: "Manrope", system-ui, sans-serif; }
-      [data-theme="light"], [data-theme="light"] body { background: #ffffff; }
+      [data-theme="light"], [data-theme="light"] body { background: #eeebe4; }
       [data-theme="focus"], [data-theme="focus"] body { background: #f6f1e7; }
       [data-theme="galaxy"], [data-theme="galaxy"] body { background: #0b0d26; }
-      [data-theme="light"] .boot { color: #141311; }
+      [data-theme="light"] .boot { color: #25231f; }
       [data-theme="focus"] .boot { color: #221e19; }
       [data-theme="light"] .boot-sub, [data-theme="light"] .boot-kicker, [data-theme="focus"] .boot-sub, [data-theme="focus"] .boot-kicker { color: #403c36; }
       [data-theme="light"] .boot-nav, [data-theme="light"] .boot-kicker, [data-theme="focus"] .boot-nav, [data-theme="focus"] .boot-kicker { border-color: rgb(20 19 17 / 0.24); }

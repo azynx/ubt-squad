@@ -757,7 +757,7 @@
 .sq-nav-item[aria-current="page"] {
   background: var(--b-yellow);
   color: var(--b-on-paper);
-  border-color: var(--b-on-paper);
+  border-color: var(--b-outline);
   box-shadow: 3px 3px 0 0 var(--b-paper);
 }
 
@@ -770,7 +770,7 @@
 }
 
 .sq-nav-count {
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
 }
 
 .sq-rail-motto {
@@ -785,7 +785,7 @@
 }
 
 .sq-meta {
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   background: var(--b-paper);
   color: var(--b-on-paper);
   font-weight: 700;
@@ -811,7 +811,7 @@
 }
 
 .sq-account-menu {
-  border: var(--b-stroke) solid var(--b-on-paper);
+  border: var(--b-stroke) solid var(--b-outline);
   background: var(--b-paper);
   color: var(--b-on-paper);
   box-shadow: 7px 7px 0 0 var(--b-pink);
@@ -820,7 +820,7 @@
 .sq-account-card {
   background: var(--b-yellow);
   color: var(--b-on-paper);
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
 }
 
 .sq-account-card small { color: var(--b-on-paper-2); }
@@ -840,7 +840,7 @@
 .sq-account-label { color: var(--b-on-paper-2); }
 
 .sq-segment button {
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   color: var(--b-on-paper);
   border-radius: 999px;
 }
@@ -848,7 +848,7 @@
 .sq-segment button[aria-pressed="true"] {
   background: var(--b-on-paper);
   color: var(--b-paper);
-  border-color: var(--b-on-paper);
+  border-color: var(--b-outline);
 }
 
 .sq-segment button[aria-pressed="true"] .b-bubble { color: var(--b-yellow-fg); }
@@ -860,7 +860,7 @@
 
 .sq-tabbar {
   background: var(--b-ink);
-  border-top: 2px solid var(--b-on-paper);
+  border-top: 2px solid var(--b-outline);
   box-shadow: 0 -1px 0 var(--b-line-strong);
 }
 
@@ -879,11 +879,11 @@
 .sq-tab[aria-current="page"] svg {
   color: var(--b-on-paper);
   background: var(--b-yellow);
-  border-color: var(--b-on-paper);
+  border-color: var(--b-outline);
 }
 
 .sq-sheet {
-  border: var(--b-stroke) solid var(--b-on-paper);
+  border: var(--b-stroke) solid var(--b-outline);
   border-bottom: 0;
   background: var(--b-ink-2);
 }

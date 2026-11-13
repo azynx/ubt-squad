@@ -17,15 +17,15 @@ interface Swatch {
 const THEME_OPTIONS: Array<{ id: ThemeChoice; kk: string; ru: string; noteKk: string; noteRu: string; swatch: Swatch }> = [
   {
     id: 'auto', kk: 'Жүйе бойынша', ru: 'Как в системе', noteKk: 'Құрылғыға қарай ақ не қараңғы', noteRu: 'Светлая или тёмная по устройству',
-    swatch: { bg: 'linear-gradient(135deg, #ffffff 0 50%, #121212 50% 100%)', rail: 'transparent', card: 'rgb(128 128 128 / 0.35)', text: '#8a857c', muted: '#8a857c' },
+    swatch: { bg: 'linear-gradient(135deg, #eeebe4 0 50%, #121212 50% 100%)', rail: 'transparent', card: 'rgb(128 128 128 / 0.35)', text: '#8a857c', muted: '#8a857c' },
   },
   {
     id: 'dark', kk: 'Қараңғы', ru: 'Тёмная', noteKk: 'Түнгі дәптер, әдепкі', noteRu: 'Ночная тетрадь, по умолчанию',
     swatch: { bg: '#121212', rail: '#1a1a1a', card: '#232323', text: '#f5f2ea', muted: '#a09a90' },
   },
   {
-    id: 'light', kk: 'Ақ', ru: 'Светлая', noteKk: 'Ақ бет, қара мәтін', noteRu: 'Белый фон, тёмный текст',
-    swatch: { bg: '#ffffff', rail: '#f6f5f2', card: '#efede8', text: '#141311', muted: '#5c574f' },
+    id: 'light', kk: 'Ақ', ru: 'Светлая', noteKk: 'Жұмсақ ақшыл фон, көзге жеңіл', noteRu: 'Мягкий светлый фон, не режет глаза',
+    swatch: { bg: '#eeebe4', rail: '#faf9f6', card: '#faf9f6', text: '#25231f', muted: '#5f5a51' },
   },
   {
     id: 'focus', kk: 'Фокус', ru: 'Фокус', noteKk: 'Тыныш түстер, ірі мәтін, анимациясыз', noteRu: 'Спокойные цвета, крупный текст, без анимаций',

@@ -33,6 +33,15 @@
   --b-sheet: #fffdf8;
   --b-on-sheet: #141414;
 
+  /* Ink outline of stickers/buttons and their hard drop shadow. Same as
+     --b-on-paper on dark pages; light pages soften them. */
+  --b-outline: var(--b-on-paper);
+  --b-drop: var(--b-on-paper);
+
+  /* Brand accent (data-accent). --b-yellow follows it. */
+  --b-accent: #ffe14d;
+  --b-yellow: var(--b-accent);
+
   --b-theme-transition: background-color 260ms ease, color 260ms ease;
 }
 
@@ -40,33 +49,57 @@
 /* Accent palette — re-points the brand highlighter (--b-yellow)       */
 /* ------------------------------------------------------------------ */
 
-:root[data-accent="pink"] { --b-yellow: #ff7ac6; --b-yellow-deep: #a8155f; }
-:root[data-accent="blue"] { --b-yellow: #7cb7ff; --b-yellow-deep: #1d5bab; }
-:root[data-accent="violet"] { --b-yellow: #b89cff; --b-yellow-deep: #5f34c2; }
-:root[data-accent="orange"] { --b-yellow: #ff8a3d; --b-yellow-deep: #9c410a; }
-:root[data-accent="mint"] { --b-yellow: #5fe0cf; --b-yellow-deep: #0a6a5f; }
+:root[data-accent="pink"] { --b-accent: #ff7ac6; --b-yellow-deep: #a8155f; }
+:root[data-accent="blue"] { --b-accent: #7cb7ff; --b-yellow-deep: #1d5bab; }
+:root[data-accent="violet"] { --b-accent: #b89cff; --b-yellow-deep: #5f34c2; }
+:root[data-accent="orange"] { --b-accent: #ff8a3d; --b-yellow-deep: #9c410a; }
+:root[data-accent="mint"] { --b-accent: #5fe0cf; --b-yellow-deep: #0a6a5f; }
 
 /* ------------------------------------------------------------------ */
-/* LIGHT — white pages, ink text                                       */
+/* LIGHT — soft daylight paper                                         */
 /* ------------------------------------------------------------------ */
-
+/*
+ * Not pure white: a pure #fff page with neon stickers and black 2.5px
+ * outlines puts maximum contrast everywhere and tires the eyes. Instead:
+ *  - page is a warm light grey (L≈95%), cards sit slightly lighter on it,
+ *    so depth comes from tone, not from heavy lines;
+ *  - text is soft graphite (#25231f), still ≥ 7:1 on the page;
+ *  - highlighters become pastels (accent mixed with paper), outlines are
+ *    translucent ink and hard drop shadows are faint;
+ *  - only reading text keeps full contrast.
+ */
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --b-ink: #ffffff;
-  --b-ink-2: #f6f5f2;
-  --b-ink-3: #efede8;
-  --b-ink-4: #e5e2db;
-  --b-ink-5: #d3cfc6;
-  --b-line: rgb(20 19 17 / 0.13);
-  --b-line-strong: rgb(20 19 17 / 0.28);
+  --b-ink: #eeebe4;      /* page */
+  --b-ink-2: #faf9f6;    /* raised: rail, cards, menus */
+  --b-ink-3: #e6e2da;    /* inset: chips, hover, tracks */
+  --b-ink-4: #e1ddd4;
+  --b-ink-5: #cfc9be;
+  --b-line: rgb(37 35 31 / 0.1);
+  --b-line-strong: rgb(37 35 31 / 0.2);
 
-  --b-paper: #fffbf2;
-  --b-paper-2: #f3ecdc;
+  --b-paper: #fdfcf9;
+  --b-paper-2: #f2eee6;
+  --b-on-paper: #25231f;
+  --b-on-paper-2: #545048;
 
-  --b-text: #141311;
-  --b-text-2: #403c36;
-  --b-text-3: #5c574f;
+  --b-text: #25231f;
+  --b-text-2: #4b4740;
+  --b-text-3: #5f5a51;
+
+  --b-outline: rgb(37 35 31 / 0.34);
+  --b-drop: rgb(37 35 31 / 0.1);
+  --b-stroke: 1.5px;
+
+  /* Pastel highlighters (dark text stays ≥ 7:1 on all of them) */
+  --b-yellow: color-mix(in oklab, var(--b-accent) 58%, #fffaf0);
+  --b-pink: #f8c4df;
+  --b-green: #b7e8c8;
+  --b-blue: #c3dafa;
+  --b-orange: #f9cfab;
+  --b-purple: #dcd0fb;
+  --b-coral: #f6bcc1;
 
   --b-focus: var(--b-yellow-deep);
   --b-yellow-fg: var(--b-yellow-deep);
@@ -77,8 +110,14 @@
   --b-purple-fg: #5f34c2;
   --b-coral-fg: #b3202c;
 
-  --b-grid: radial-gradient(circle at 1px 1px, rgb(20 19 17 / 0.07) 1px, transparent 1.6px);
+  --b-grid: radial-gradient(circle at 1px 1px, rgb(37 35 31 / 0.06) 1px, transparent 1.6px);
 }
+
+/* Soft elevation instead of hard offset blocks */
+:root[data-theme="light"] :is(.b-sticker, [class*="b-sticker--"]) {
+  box-shadow: 0 1px 0 var(--b-drop), 0 10px 24px -16px rgb(60 50 30 / 0.28);
+}
+:root[data-theme="light"] .sq-account-menu { box-shadow: 0 18px 44px -18px rgb(60 50 30 / 0.3); }
 
 /* ------------------------------------------------------------------ */
 /* FOCUS — calm warm paper, big type, no decoration or motion          */

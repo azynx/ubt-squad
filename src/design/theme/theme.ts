@@ -20,7 +20,7 @@ const ACCENTS: AccentChoice[] = ['yellow', 'pink', 'blue', 'violet', 'orange', '
 /** Browser chrome colour (status bar / tab strip) per theme. */
 export const THEME_CHROME: Record<ResolvedTheme, string> = {
   dark: '#121212',
-  light: '#ffffff',
+  light: '#eeebe4',
   focus: '#f6f1e7',
   galaxy: '#0b0d26',
 };

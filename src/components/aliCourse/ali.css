@@ -14,7 +14,7 @@
   margin-bottom: 28px;
   padding: 22px;
   border-radius: 28px;
-  border: var(--b-stroke) solid var(--b-on-paper);
+  border: var(--b-stroke) solid var(--b-outline);
   background:
     repeating-linear-gradient(transparent 0 31px, rgb(18 18 18 / 0.06) 31px 32px),
     var(--b-paper);
@@ -46,7 +46,7 @@
   gap: 6px;
   padding: 5px 12px;
   border-radius: 999px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   background: var(--b-pink);
   font: 800 11px/1 var(--b-font-text);
   letter-spacing: 0.06em;
@@ -97,9 +97,9 @@
 .al-hero-nums > div {
   padding: 10px 14px;
   border-radius: 14px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   background: #fff;
-  box-shadow: 3px 3px 0 var(--b-on-paper);
+  box-shadow: 3px 3px 0 var(--b-drop);
 }
 
 .al-hero-nums b {
@@ -134,9 +134,9 @@
   height: 56px;
   padding: 3px;
   background: #fff;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   rotate: -5deg;
-  box-shadow: 3px 3px 0 var(--b-on-paper);
+  box-shadow: 3px 3px 0 var(--b-drop);
 }
 
 .al-curator-photo::before {
@@ -183,7 +183,7 @@
   min-height: 44px;
   padding: 0 16px;
   border-radius: 14px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   background: #fff;
   color: var(--b-on-paper);
   font: 800 13px/1 var(--b-font-text);
@@ -195,13 +195,13 @@
 .al-tab:hover,
 .al-grade:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 3px 3px 0 var(--b-on-paper);
+  box-shadow: 3px 3px 0 var(--b-drop);
 }
 
 .al-tab[data-on="true"],
 .al-grade[data-on="true"] {
   background: var(--b-yellow);
-  box-shadow: 3px 3px 0 var(--b-on-paper);
+  box-shadow: 3px 3px 0 var(--b-drop);
 }
 
 .al-tab--exam {
@@ -216,7 +216,7 @@
 
 .al-grade[data-on="true"] {
   color: var(--b-on-paper);
-  border-color: var(--b-on-paper);
+  border-color: var(--b-outline);
 }
 
 .al-grade span + span {
@@ -280,11 +280,11 @@
   height: 78px;
   padding: 0;
   border-radius: 50%;
-  border: 3px solid var(--b-on-paper);
+  border: 3px solid var(--b-outline);
   background: var(--b-ink-2);
   color: var(--b-text);
   cursor: pointer;
-  box-shadow: 0 6px 0 var(--b-on-paper);
+  box-shadow: 0 6px 0 var(--b-drop);
 }
 
 .al-seal-face {
@@ -312,7 +312,7 @@
 }
 
 .al-seal[data-state="current"] {
-  box-shadow: 0 6px 0 var(--b-on-paper), 0 0 0 8px rgb(94 227 143 / 0.35);
+  box-shadow: 0 6px 0 var(--b-drop), 0 0 0 8px rgb(94 227 143 / 0.35);
 }
 
 .al-seal[data-state="locked"] {
@@ -337,7 +337,7 @@
   gap: 1px;
   padding: 3px 6px;
   border-radius: 999px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   background: var(--b-paper);
 }
 
@@ -401,14 +401,14 @@
   height: 44px;
   object-fit: cover;
   border-radius: 50%;
-  border: 3px solid var(--b-on-paper);
-  box-shadow: 2px 2px 0 var(--b-on-paper);
+  border: 3px solid var(--b-outline);
+  box-shadow: 2px 2px 0 var(--b-drop);
 }
 
 .al-guide span {
   padding: 7px 12px;
   border-radius: 14px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   background: var(--b-green);
   color: var(--b-on-paper);
   font: 800 12px/1 var(--b-font-display);
@@ -422,12 +422,12 @@
   gap: 6px;
   padding: 6px 12px;
   border-radius: 10px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   background: var(--b-pink);
   color: var(--b-on-paper);
   font: 800 12px/1 var(--b-font-display);
   white-space: nowrap;
-  box-shadow: 3px 3px 0 var(--b-on-paper);
+  box-shadow: 3px 3px 0 var(--b-drop);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -443,10 +443,10 @@
 @keyframes al-beat {
   0%,
   100% {
-    box-shadow: 0 6px 0 var(--b-on-paper), 0 0 0 6px rgb(94 227 143 / 0.35);
+    box-shadow: 0 6px 0 var(--b-drop), 0 0 0 6px rgb(94 227 143 / 0.35);
   }
   50% {
-    box-shadow: 0 6px 0 var(--b-on-paper), 0 0 0 14px rgb(94 227 143 / 0.08);
+    box-shadow: 0 6px 0 var(--b-drop), 0 0 0 14px rgb(94 227 143 / 0.08);
   }
 }
 
@@ -494,7 +494,7 @@
   margin-bottom: 18px;
   padding: 12px 14px;
   border-radius: 20px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   background: var(--b-paper);
   color: var(--b-on-paper);
   box-shadow: 5px 5px 0 var(--b-yellow);
@@ -508,7 +508,7 @@
   min-height: 44px;
   padding: 0 14px;
   border-radius: 12px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   background: #fff;
   color: var(--b-on-paper);
   font: 800 13px/1 var(--b-font-text);
@@ -612,7 +612,7 @@
 
 .al-step[data-state="done"] .al-step-dot {
   background: var(--b-green);
-  border-color: var(--b-on-paper);
+  border-color: var(--b-outline);
   color: var(--b-on-paper);
 }
 
@@ -622,7 +622,7 @@
 
 .al-step[data-state="now"] .al-step-dot {
   background: var(--b-yellow);
-  border-color: var(--b-on-paper);
+  border-color: var(--b-outline);
   color: var(--b-on-paper);
   transform: scale(1.12);
   box-shadow: 0 0 0 6px rgb(255 225 77 / 0.2);
@@ -669,7 +669,7 @@
   padding: 34px 22px;
   text-align: center;
   border-radius: 28px;
-  border: var(--b-stroke) solid var(--b-on-paper);
+  border: var(--b-stroke) solid var(--b-outline);
   background:
     radial-gradient(circle at 50% 0%, rgb(255 225 77 / 0.35), transparent 60%),
     var(--b-paper);
@@ -684,9 +684,9 @@
   width: 96px;
   height: 96px;
   border-radius: 50%;
-  border: 3px solid var(--b-on-paper);
+  border: 3px solid var(--b-outline);
   background: var(--b-yellow);
-  box-shadow: 4px 4px 0 var(--b-on-paper);
+  box-shadow: 4px 4px 0 var(--b-drop);
 }
 
 .al-finish h2 {
@@ -714,9 +714,9 @@
 .al-finish-stats > div {
   padding: 12px;
   border-radius: 16px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   background: #fff;
-  box-shadow: 3px 3px 0 var(--b-on-paper);
+  box-shadow: 3px 3px 0 var(--b-drop);
 }
 
 .al-finish-stats span {

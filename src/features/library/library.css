@@ -142,13 +142,13 @@
   right: -10px;
   z-index: 2;
   padding: 5px 10px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   border-radius: 999px;
   background: var(--b-yellow);
   color: var(--b-on-paper);
   font: 700 11px/1 var(--b-font-display);
   rotate: 8deg;
-  box-shadow: 2px 2px 0 var(--b-on-paper);
+  box-shadow: 2px 2px 0 var(--b-drop);
 }
 
 .lb-dombyra {
@@ -542,7 +542,7 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   border-radius: 50%;
   background: var(--b-paper);
   color: var(--b-on-paper);
@@ -705,7 +705,7 @@
   min-width: 30px;
   height: 26px;
   padding: 0 6px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   border-radius: 7px;
   background: var(--lb-tab);
   font: 700 12px/1 var(--b-font-display);
@@ -784,7 +784,7 @@
     width: 36px;
     height: 42px;
     padding: 0 4px 0 0;
-    border: 2px solid var(--b-on-paper);
+    border: 2px solid var(--b-outline);
     border-left: 0;
     border-radius: 0 10px 10px 0;
     background: var(--b-blue);
@@ -838,13 +838,13 @@
   gap: 8px;
   margin: 16px 0 22px;
   padding: 7px 14px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   border-radius: 999px;
   background: var(--b-yellow);
   font-size: 14px;
   font-weight: 800;
   rotate: -2deg;
-  box-shadow: 2px 2px 0 var(--b-on-paper);
+  box-shadow: 2px 2px 0 var(--b-drop);
 }
 
 .lb-entry-lead {
@@ -961,7 +961,7 @@
   left: -22px;
   width: 15px;
   height: 15px;
-  border: 3px solid var(--b-on-paper);
+  border: 3px solid var(--b-outline);
   border-radius: 50%;
   background: var(--b-yellow);
 }
@@ -1020,9 +1020,9 @@
   display: block;
   width: 100%;
   height: auto;
-  border: 2.5px solid var(--b-on-paper);
+  border: 2.5px solid var(--b-outline);
   border-radius: 14px;
-  box-shadow: 4px 4px 0 var(--b-on-paper);
+  box-shadow: 4px 4px 0 var(--b-drop);
 }
 
 .lb-map-water {
@@ -1118,7 +1118,7 @@
   place-items: center;
   width: 26px;
   height: 26px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   border-radius: 50%;
   background: var(--b-yellow);
   font: 700 12px/1 var(--b-font-display);
@@ -1184,7 +1184,7 @@
 
 .lb-terms div {
   padding: 12px 14px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   border-radius: 12px;
   background: #fff;
 }
@@ -1205,10 +1205,10 @@
   gap: 12px;
   margin: 30px 0 0;
   padding: 16px 18px;
-  border: 2.5px solid var(--b-on-paper);
+  border: 2.5px solid var(--b-outline);
   border-radius: 16px;
   background: var(--b-yellow);
-  box-shadow: 4px 4px 0 var(--b-on-paper);
+  box-shadow: 4px 4px 0 var(--b-drop);
   rotate: -0.6deg;
 }
 
@@ -1237,7 +1237,7 @@
   gap: 8px;
   min-height: 44px;
   padding: 0 16px 0 8px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   border-radius: 999px;
   background: #fff;
   color: var(--b-on-paper);
@@ -1311,7 +1311,7 @@
   gap: 10px;
   min-height: 48px;
   padding: 8px 12px 8px 8px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   border-radius: 12px;
   background: #fff;
   color: var(--b-on-paper);
@@ -1323,7 +1323,7 @@
 
 .lb-option:not(:disabled):hover {
   transform: translate(-2px, -2px);
-  box-shadow: 3px 3px 0 var(--b-on-paper);
+  box-shadow: 3px 3px 0 var(--b-drop);
 }
 
 .lb-option:disabled {
@@ -1402,9 +1402,9 @@
   display: block;
   width: 100%;
   height: auto;
-  border: 2.5px solid var(--b-on-paper);
+  border: 2.5px solid var(--b-outline);
   border-radius: 14px;
-  box-shadow: 4px 4px 0 var(--b-on-paper);
+  box-shadow: 4px 4px 0 var(--b-drop);
 }
 
 .lb-era-area circle {
@@ -1457,10 +1457,10 @@
   max-width: min(78%, 340px);
   margin: 0;
   padding: 8px 12px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   border-radius: 12px;
   background: var(--b-yellow);
-  box-shadow: 3px 3px 0 var(--b-on-paper);
+  box-shadow: 3px 3px 0 var(--b-drop);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.35;
@@ -1492,17 +1492,17 @@
   place-items: center;
   width: 48px;
   height: 48px;
-  border: 2.5px solid var(--b-on-paper);
+  border: 2.5px solid var(--b-outline);
   border-radius: 50%;
   background: var(--b-pink);
   color: var(--b-on-paper);
   cursor: pointer;
-  box-shadow: 3px 3px 0 var(--b-on-paper);
+  box-shadow: 3px 3px 0 var(--b-drop);
 }
 
 .lb-era-play:active {
   translate: 2px 2px;
-  box-shadow: 1px 1px 0 var(--b-on-paper);
+  box-shadow: 1px 1px 0 var(--b-drop);
 }
 
 .lb-era-scrub {
@@ -1514,7 +1514,7 @@
 .lb-era-band {
   position: relative;
   height: 74px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   border-radius: 10px;
   background: #fff;
   overflow: hidden;
@@ -1535,7 +1535,7 @@
 }
 
 .lb-era-bar[data-focus="true"] {
-  outline: 2px solid var(--b-on-paper);
+  outline: 2px solid var(--b-outline);
 }
 
 .lb-era-head {
@@ -1582,18 +1582,18 @@
 }
 
 .lb-era-legend button[data-live="true"] {
-  border-color: var(--b-on-paper);
+  border-color: var(--b-outline);
   color: var(--b-on-paper);
 }
 
 .lb-era-legend button[data-focus="true"] {
-  box-shadow: 2px 2px 0 var(--b-on-paper);
+  box-shadow: 2px 2px 0 var(--b-drop);
 }
 
 .lb-era-legend i {
   width: 12px;
   height: 12px;
-  border: 1.5px solid var(--b-on-paper);
+  border: 1.5px solid var(--b-outline);
   border-radius: 50%;
 }
 
@@ -1649,7 +1649,7 @@
   align-items: center;
   gap: 6px;
   padding: 6px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   border-radius: 999px;
   background: var(--b-on-paper);
   box-shadow: 3px 3px 0 rgb(17 17 17 / 0.3);
@@ -1742,7 +1742,7 @@
 .lb-notes-edit textarea {
   min-height: 70px;
   padding: 8px 10px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   border-radius: 10px;
   background: #fffdf5;
   color: var(--b-on-paper);
@@ -1756,7 +1756,7 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   border-radius: 10px;
   background: var(--b-coral);
   color: var(--b-on-paper);
@@ -1815,7 +1815,7 @@
 .lb-quiz-card {
   width: min(100%, 740px);
   padding: clamp(18px, 4vw, 30px);
-  border: var(--b-stroke) solid var(--b-on-paper);
+  border: var(--b-stroke) solid var(--b-outline);
   border-radius: 22px;
   background: var(--lb-dots), var(--b-paper);
   color: var(--b-on-paper);
@@ -1844,13 +1844,13 @@
 }
 
 .lb-quiz-steps li[data-state="now"] {
-  border-color: var(--b-on-paper);
+  border-color: var(--b-outline);
   background: var(--b-on-paper);
   color: var(--b-paper);
 }
 
 .lb-quiz-steps li[data-state="done"] {
-  border-color: var(--b-on-paper);
+  border-color: var(--b-outline);
   background: var(--b-green);
 }
 
@@ -1897,7 +1897,7 @@
 }
 
 .lb-quiz-book[aria-checked="true"] {
-  border-color: var(--b-on-paper);
+  border-color: var(--b-outline);
   background: rgb(255 225 77 / 0.6);
 }
 
@@ -1917,17 +1917,17 @@
   max-width: 100%;
   margin: 0 0 20px;
   padding: 18px 22px;
-  border: var(--b-stroke) solid var(--b-on-paper);
+  border: var(--b-stroke) solid var(--b-outline);
   border-radius: 18px;
   background: #cfe0f2;
   font: 600 clamp(17px, 2.6vw, 22px) / 1.2 var(--b-font-display);
-  box-shadow: 4px 4px 0 var(--b-on-paper);
+  box-shadow: 4px 4px 0 var(--b-drop);
 }
 
 .lb-pledge-num {
   min-width: 2.4em;
   padding: 6px 12px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   border-radius: 10px;
   background: #fff;
   text-align: center;
@@ -1944,7 +1944,7 @@
 .lb-day {
   min-height: 44px;
   padding: 0 16px;
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   border-radius: 999px;
   background: rgb(255 255 255 / 0.65);
   color: var(--b-on-paper);
