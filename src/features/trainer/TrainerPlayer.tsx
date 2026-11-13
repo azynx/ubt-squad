@@ -4,6 +4,7 @@ import { useApp } from '../../context/AppContext';
 import { canonicalToQuizQuestion } from '../../types/canonicalQuestion';
 import type { QuestionBankItem } from '../../data/questionBank/types';
 import { markAnswer, saveBest, shuffle, type TrainerSubject } from './pools';
+import { ReportFlag } from '../feedback/ReportFlag';
 
 /**
  * practice: feedback after each answer.
@@ -125,7 +126,10 @@ export function TrainerPlayer({ title, mode, questions, seconds, bestKey, xp = t
 
         {!done && q && (
           <div className="tr-question" key={q.id + pos}>
-            <span className="tr-chip">{q.topicName}</span>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+              <span className="tr-chip">{q.topicName}</span>
+              <ReportFlag context={{ itemType: 'question', itemId: q.id, subject: q.subjectId, topic: q.topicName, text: q.questionText }} />
+            </div>
             <h2>{q.questionText}</h2>
             <div className="tr-options">
               {q.options.map((o, i) => {

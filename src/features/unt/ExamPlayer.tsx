@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Bookmark, ClipboardList, Clock, Keyboard, X } from 'lucide-react';
 import type { ExamSection, ExamState } from './exam';
+import { ReportFlag } from '../feedback/ReportFlag';
 import { ExamTools } from './tools/ExamTools';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -138,6 +139,7 @@ export function ExamPlayer({ title, sections, minutes, initial, onChange, onFini
                 <button type="button" className="ux-flag" aria-pressed={flags.includes(cur.q.id)} onClick={() => flag(cur.q.id)}>
                   <Bookmark size={16} aria-hidden="true" fill={flags.includes(cur.q.id) ? 'currentColor' : 'none'} />{flags.includes(cur.q.id) ? 'Белгіленді' : 'Кейін қайту'}
                 </button>
+                <ReportFlag context={{ itemType: 'question', itemId: cur.q.id, subject: cur.s.name, text: cur.q.text }} />
               </div>
               <h2 className="ux-q-text">{cur.q.text}</h2>
               <div className="ux-options">

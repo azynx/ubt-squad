@@ -50,6 +50,7 @@ const Subscription = React.lazy(() => import('./features/unt/Subscription').then
 const SubjectsMain = React.lazy(() => import('./features/subjects/SubjectsMain').then(module => ({ default: module.SubjectsMain })));
 const TrainerMain = React.lazy(() => import('./features/trainer/TrainerMain').then(module => ({ default: module.TrainerMain })));
 const LibraryMain = React.lazy(() => import('./features/library/LibraryMain').then(module => ({default:module.LibraryMain})));
+const FeedbackHost = React.lazy(() => import('./features/feedback/FeedbackHost').then(module => ({default:module.FeedbackHost})));
 const IeltsCourseMain = React.lazy(() => import('./features/ielts/IeltsCourseMain').then(module => ({default:module.IeltsCourseMain})));
 
 // A student who signed in on this device before skips the guest landing: the
@@ -336,6 +337,7 @@ export default function App() {
       <AppContent />
       <StudyOnboardingGate />
       <HeroSetup />
+      <React.Suspense fallback={null}><FeedbackHost /></React.Suspense>
     </AppProvider>
   );
 }

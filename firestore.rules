@@ -82,7 +82,7 @@ service cloud.firestore {
     function profileFields() {
       return ['name', 'displayName', 'avatar', 'username', 'bio', 'selectedSubjects',
               'status', 'statusText', 'lastSeen', 'targetToday', 'strongestSubject',
-              'weakestSubject', 'currentGroupId', 'updatedAt'];
+              'weakestSubject', 'currentGroupId', 'updatedAt', 'referralSource'];
     }
 
     function initialProfileIsSafe(userId) {
@@ -628,6 +628,97 @@ service cloud.firestore {
       allow get: if isSignedIn() && isValidId(lessonId);
       allow list: if isSignedIn();
       allow write: if isFounderAdmin() && isValidId(lessonId);
+    }
+
+    // ---- Student feedback: «Қате туралы хабарлау» and «Қайдан білдіңіз?» ----
+    // Students only create their own records; only the founder reads them and changes statuses.
+
+    function reportKinds() {
+      return ['site', 'question', 'lesson', 'typo', 'idea', 'other'];
+    }
+
+    function optionalString(m, key, maxLen) {
+      return !(key in m) || (m[key] is string && m[key].size() <= maxLen);
+    }
+
+    function validReportContext(c) {
+      return c is map && c.keys().hasOnly(['subject', 'topic', 'itemId', 'itemType', 'text']) &&
+        optionalString(c, 'subject', 80) && optionalString(c, 'topic', 160) &&
+        optionalString(c, 'itemId', 160) && optionalString(c, 'itemType', 20) &&
+        optionalString(c, 'text', 600);
+    }
+
+    // Each report travels in one batch with bugReportLimits/{uid}, which proves the rate limit.
+    function reportLimitAfter() {
+      return getAfter(/databases/$(database)/documents/bugReportLimits/$(request.auth.uid)).data;
+    }
+
+    match /bugReports/{reportId} {
+      allow read: if isFounderAdmin();
+      allow create: if isSignedIn() && isValidId(reportId) &&
+        request.resource.data.keys().hasOnly(['uid', 'userName', 'kind', 'message', 'context', 'page', 'lang', 'status', 'createdAt']) &&
+        request.resource.data.keys().hasAll(['uid', 'kind', 'message', 'status', 'createdAt']) &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.status == 'new' &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.kind in reportKinds() &&
+        request.resource.data.message is string &&
+        request.resource.data.message.size() >= 5 && request.resource.data.message.size() <= 1000 &&
+        optionalString(request.resource.data, 'userName', 80) &&
+        optionalString(request.resource.data, 'page', 300) &&
+        (!('lang' in request.resource.data) || request.resource.data.lang in ['kk', 'ru']) &&
+        (!('context' in request.resource.data) || validReportContext(request.resource.data.context)) &&
+        reportLimitAfter().lastReportId == reportId &&
+        reportLimitAfter().lastAt == request.time;
+      allow update: if isFounderAdmin() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt']) &&
+        request.resource.data.status in ['new', 'fixed', 'rejected'] &&
+        optionalString(request.resource.data, 'adminNote', 500);
+      allow delete: if isFounderAdmin();
+    }
+
+    // At most one report per 30 seconds and 10 per 24 hours for each student.
+    match /bugReportLimits/{userId} {
+      allow read: if isOwner(userId) || isFounderAdmin();
+      allow create: if isOwner(userId) &&
+        request.resource.data.keys().hasOnly(['lastAt', 'windowStart', 'count', 'lastReportId']) &&
+        request.resource.data.lastAt == request.time &&
+        request.resource.data.windowStart == request.time &&
+        request.resource.data.count == 1 &&
+        request.resource.data.lastReportId is string &&
+        !exists(/databases/$(database)/documents/bugReports/$(request.resource.data.lastReportId)) &&
+        existsAfter(/databases/$(database)/documents/bugReports/$(request.resource.data.lastReportId));
+      allow update: if isOwner(userId) &&
+        request.resource.data.keys().hasOnly(['lastAt', 'windowStart', 'count', 'lastReportId']) &&
+        request.resource.data.lastAt == request.time &&
+        request.time > resource.data.lastAt + duration.value(30, 's') &&
+        request.resource.data.lastReportId is string &&
+        request.resource.data.lastReportId != resource.data.lastReportId &&
+        !exists(/databases/$(database)/documents/bugReports/$(request.resource.data.lastReportId)) &&
+        existsAfter(/databases/$(database)/documents/bugReports/$(request.resource.data.lastReportId)) &&
+        ((request.time < resource.data.windowStart + duration.value(1, 'd') &&
+          request.resource.data.windowStart == resource.data.windowStart &&
+          request.resource.data.count == resource.data.count + 1 &&
+          request.resource.data.count <= 10) ||
+         (request.time >= resource.data.windowStart + duration.value(1, 'd') &&
+          request.resource.data.windowStart == request.time &&
+          request.resource.data.count == 1));
+      allow delete: if isFounderAdmin();
+    }
+
+    // One answer per student (document id = uid); never edited afterwards.
+    match /referralSurvey/{userId} {
+      allow read: if isOwner(userId) || isFounderAdmin();
+      allow create: if isOwner(userId) &&
+        request.resource.data.keys().hasOnly(['uid', 'source', 'other', 'lang', 'createdAt']) &&
+        request.resource.data.keys().hasAll(['uid', 'source', 'createdAt']) &&
+        request.resource.data.uid == userId &&
+        request.resource.data.source in ['tiktok', 'instagram', 'youtube', 'telegram', 'friend', 'teacher', 'google', 'other', 'skipped'] &&
+        optionalString(request.resource.data, 'other', 120) &&
+        (!('lang' in request.resource.data) || request.resource.data.lang in ['kk', 'ru']) &&
+        request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if isFounderAdmin();
     }
 
     // Idempotency records used by trusted reward and FLOW mutations.
