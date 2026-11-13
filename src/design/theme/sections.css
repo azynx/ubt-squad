@@ -38,7 +38,7 @@
 :root:is([data-theme="light"], [data-theme="focus"]) .gm-route li[data-off] .gm-route-dot { background: var(--b-ink-4); color: var(--b-text-3); }
 :root:is([data-theme="light"], [data-theme="focus"]) .gm-route-card { border-color: rgb(20 19 17 / 0.1); background: rgb(20 19 17 / 0.035); box-shadow: none; }
 :root:is([data-theme="light"], [data-theme="focus"]) button.gm-route-card:hover:not(:disabled) { background: rgb(20 19 17 / 0.07); }
-:root:is([data-theme="light"], [data-theme="focus"]) .gm-lesson { border-color: rgb(20 19 17 / 0.1); background: var(--b-ink); }
+:root:is([data-theme="light"], [data-theme="focus"]) .gm-lesson { border-color: rgb(20 19 17 / 0.1); background: var(--b-ink-2); }
 :root:is([data-theme="light"], [data-theme="focus"]) .gm-lesson:hover { background: var(--b-ink-2); }
 :root:is([data-theme="light"], [data-theme="focus"]) .gm-lesson[data-next] { background: color-mix(in srgb, var(--a, #888) 12%, var(--b-ink)); }
 :root:is([data-theme="light"], [data-theme="focus"]) .gm-lesson-dot { background: rgb(20 19 17 / 0.08); }
@@ -64,10 +64,10 @@
 :root:is([data-theme="light"], [data-theme="focus"]) :is(.ln-option, .ln-chip) {
   border-color: rgb(20 19 17 / 0.16);
   border-bottom-color: rgb(20 19 17 / 0.14);
-  background: var(--b-ink);
+  background: var(--b-ink-2);
   box-shadow: none;
 }
-:root:is([data-theme="light"], [data-theme="focus"]) .ln-option:hover:not(:disabled) { background: var(--b-ink-2); }
+:root:is([data-theme="light"], [data-theme="focus"]) .ln-option:hover:not(:disabled) { background: var(--b-ink-3); }
 :root:is([data-theme="light"], [data-theme="focus"]) .ln-option kbd { border-color: rgb(20 19 17 / 0.2); background: var(--b-ink-3); }
 :root:is([data-theme="light"], [data-theme="focus"]) :is(.ln-option[data-state="picked"], .ln-chip[aria-pressed="true"]) { border-color: var(--ln-blue); background: color-mix(in srgb, var(--ln-blue) 12%, var(--b-ink)); color: #0b5e94; }
 :root:is([data-theme="light"], [data-theme="focus"]) .ln-option[data-state="picked"] kbd { border-color: var(--ln-blue); color: #0b5e94; }
@@ -116,3 +116,28 @@
 :root[data-theme="focus"] .ln-step p.ln-copy { font-size: 19px; line-height: 1.7; }
 :root[data-theme="focus"] .gm-notes p { font-size: 17.5px; line-height: 1.7; }
 :root[data-theme="focus"] .gm-world::before { display: none; }
+
+/* ---------- Light: trainer and lessons use soft outlines + pastels -- */
+:root[data-theme="light"] :is(.tr-page, .tr-overlay) {
+  --tr-ink: #2a2723;
+  --tr-border: 1.5px solid var(--b-outline);
+  --tr-shadow: 0 1px 0 var(--b-drop), 0 10px 22px -16px rgb(60 50 30 / 0.3);
+  --tr-shadow-sm: 0 1px 0 var(--b-drop);
+  --tr-lime: #e2f2a6;
+  --tr-teal: #b4e8df;
+}
+:root[data-theme="light"] .ln-root {
+  --tr-lime: #e2f2a6;
+  --tr-yellow: var(--b-yellow);
+  --tr-pink: var(--b-pink);
+  --tr-purple: var(--b-purple);
+  --tr-teal: #b4e8df;
+  --tr-orange: var(--b-orange);
+  --tr-coral: var(--b-coral);
+  --tr-green: var(--b-green);
+}
+
+/* White button text needs a deeper fill on light pages (AA ≥ 4.5:1). */
+:root:is([data-theme="light"], [data-theme="focus"]) .ln-btn:not(.ln-btn--dark-text):not(:disabled) {
+  background: color-mix(in oklab, var(--c) 78%, #000);
+}

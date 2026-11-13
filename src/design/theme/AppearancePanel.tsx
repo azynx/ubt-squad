@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Check, X } from 'lucide-react';
-import { useAppearance, type AccentChoice, type ThemeChoice } from './theme';
+import { useAppearance, type AccentChoice, type LightBg, type ThemeChoice } from './theme';
 import './appearance.css';
 
 type Lang = 'kk' | 'ru';
@@ -12,20 +12,22 @@ interface Swatch {
   text: string;
   muted: string;
   stars?: boolean;
+  /** Torn navy paper strips (light theme). */
+  torn?: boolean;
 }
 
 const THEME_OPTIONS: Array<{ id: ThemeChoice; kk: string; ru: string; noteKk: string; noteRu: string; swatch: Swatch }> = [
   {
     id: 'auto', kk: 'Жүйе бойынша', ru: 'Как в системе', noteKk: 'Құрылғыға қарай ақ не қараңғы', noteRu: 'Светлая или тёмная по устройству',
-    swatch: { bg: 'linear-gradient(135deg, #ffffff 0 50%, #121212 50% 100%)', rail: 'transparent', card: 'rgb(128 128 128 / 0.35)', text: '#8a857c', muted: '#8a857c' },
+    swatch: { bg: 'linear-gradient(135deg, #eeebe4 0 50%, #121212 50% 100%)', rail: 'transparent', card: 'rgb(128 128 128 / 0.35)', text: '#8a857c', muted: '#8a857c' },
   },
   {
     id: 'dark', kk: 'Қараңғы', ru: 'Тёмная', noteKk: 'Түнгі дәптер, әдепкі', noteRu: 'Ночная тетрадь, по умолчанию',
     swatch: { bg: '#121212', rail: '#1a1a1a', card: '#232323', text: '#f5f2ea', muted: '#a09a90' },
   },
   {
-    id: 'light', kk: 'Ақ', ru: 'Светлая', noteKk: 'Ақ бет, қара мәтін', noteRu: 'Белый фон, тёмный текст',
-    swatch: { bg: '#ffffff', rail: '#f6f5f2', card: '#efede8', text: '#141311', muted: '#5c574f' },
+    id: 'light', kk: 'Ақ', ru: 'Светлая', noteKk: 'Анимациясы бар 5 фон: қағаз, бұлт, мәрмәр…', noteRu: '5 живых фонов: бумага, облака, мрамор…',
+    swatch: { bg: '#eeebe4', rail: '#faf9f6', card: '#faf9f6', text: '#25231f', muted: '#5f5a51', torn: true },
   },
   {
     id: 'focus', kk: 'Фокус', ru: 'Фокус', noteKk: 'Тыныш түстер, ірі мәтін, анимациясыз', noteRu: 'Спокойные цвета, крупный текст, без анимаций',
@@ -35,6 +37,14 @@ const THEME_OPTIONS: Array<{ id: ThemeChoice; kk: string; ru: string; noteKk: st
     id: 'galaxy', kk: 'Галактика', ru: 'Галактика', noteKk: 'Түнгі ғарыш, жұмсақ жұлдыздар', noteRu: 'Ночной космос, мягкие звёзды',
     swatch: { bg: 'radial-gradient(120% 90% at 90% 0%, #3b2a8c, transparent 60%), #0b0d26', rail: '#121539', card: '#1a1d48', text: '#eef0ff', muted: '#a2a7d6', stars: true },
   },
+];
+
+const BG_OPTIONS: Array<{ id: LightBg; kk: string; ru: string }> = [
+  { id: 'paper', kk: 'Қағаз', ru: 'Бумага' },
+  { id: 'clouds', kk: 'Бұлттар', ru: 'Облака' },
+  { id: 'marble', kk: 'Мәрмәр', ru: 'Мрамор' },
+  { id: 'silk', kk: 'Жібек', ru: 'Шёлк' },
+  { id: 'classic', kk: 'Классика', ru: 'Классика' },
 ];
 
 const ACCENT_OPTIONS: Array<{ id: AccentChoice; kk: string; ru: string; color: string }> = [
@@ -50,6 +60,7 @@ function ThemePreview({ swatch, accent }: { swatch: Swatch; accent: string }) {
   return (
     <span className="ap-preview" style={{ background: swatch.bg }} aria-hidden="true">
       {swatch.stars && <span className="ap-preview-stars" />}
+      {swatch.torn && <span className="ap-preview-torn" />}
       <span className="ap-preview-rail" style={{ background: swatch.rail }}>
         <i style={{ background: accent }} />
         <i style={{ background: swatch.muted }} />
@@ -68,7 +79,7 @@ function ThemePreview({ swatch, accent }: { swatch: Swatch; accent: string }) {
 }
 
 export function AppearancePanel({ language, onClose }: { language: Lang; onClose: () => void }) {
-  const { theme, accent, setTheme, setAccent } = useAppearance();
+  const { theme, resolved, accent, bg, setTheme, setAccent, setBg } = useAppearance();
   const t = (kk: string, ru: string) => (language === 'ru' ? ru : kk);
   const dialogRef = useRef<HTMLDivElement>(null);
   const accentColor = ACCENT_OPTIONS.find((a) => a.id === accent)?.color ?? '#ffe14d';
@@ -133,6 +144,33 @@ export function AppearancePanel({ language, onClose }: { language: Lang; onClose
                   </strong>
                   <small>{t(option.noteKk, option.noteRu)}</small>
                 </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <p className="ap-label" id="ap-bg-label">{t('Ақ тақырыптың фоны', 'Фон светлой темы')}</p>
+        <div className="ap-bgs" role="radiogroup" aria-labelledby="ap-bg-label" onKeyDown={onRadioKeys}>
+          {BG_OPTIONS.map((option) => {
+            const active = resolved === 'light' && bg === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                tabIndex={active || (resolved !== 'light' && option.id === bg) ? 0 : -1}
+                className="ap-bg"
+                onClick={() => {
+                  setBg(option.id);
+                  if (resolved !== 'light') setTheme('light');
+                }}
+              >
+                <span className={`ap-bg-thumb ap-bg-thumb--${option.id}`} aria-hidden="true">
+                  {option.id === 'paper' && <span className="ap-preview-torn" />}
+                  {active && <Check />}
+                </span>
+                <span className="ap-bg-name">{t(option.kk, option.ru)}</span>
               </button>
             );
           })}

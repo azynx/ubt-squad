@@ -228,7 +228,7 @@ body {
   position: relative;
   background: var(--b-paper);
   color: var(--b-on-paper);
-  border: var(--b-stroke) solid var(--b-on-paper);
+  border: var(--b-stroke) solid var(--b-outline);
   border-radius: var(--b-r-lg);
   box-shadow: 6px 6px 0 0 var(--b-shadow);
 }
@@ -286,7 +286,7 @@ body {
   gap: 10px;
   min-height: 52px;
   padding: 0 24px;
-  border: var(--b-stroke) solid var(--b-on-paper);
+  border: var(--b-stroke) solid var(--b-outline);
   border-radius: 999px;
   background: var(--b-btn-bg);
   color: var(--b-btn-fg);
@@ -345,7 +345,7 @@ body {
 .b-on-paper .b-btn--ghost,
 .b-sticker .b-btn--ghost {
   --b-btn-fg: var(--b-on-paper);
-  border-color: var(--b-on-paper);
+  border-color: var(--b-outline);
 }
 
 .b-btn--sm {
@@ -443,7 +443,7 @@ body {
   --b-marquee-speed: 38s;
   display: flex;
   overflow: hidden;
-  border-block: var(--b-stroke) solid var(--b-on-paper);
+  border-block: var(--b-stroke) solid var(--b-outline);
   background: var(--b-yellow);
   color: var(--b-on-paper);
   user-select: none;
@@ -576,7 +576,7 @@ body {
   z-index: 100;
   padding: 12px 16px;
   border-radius: var(--b-r);
-  border: var(--b-stroke) solid var(--b-on-paper);
+  border: var(--b-stroke) solid var(--b-outline);
   background: var(--b-yellow);
   color: var(--b-on-paper);
   font-weight: 800;

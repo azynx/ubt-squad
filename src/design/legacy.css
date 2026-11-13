@@ -42,7 +42,7 @@
     [class*="bg-rose-500 "], [class*="bg-sky-500 "], [class*="bg-blue-600 "],
     [class*="from-rose-500 "], [class*="from-indigo-500 "], [class*="from-emerald-500 "]
   ) {
-  border: 2px solid var(--b-on-paper);
+  border: 2px solid var(--b-outline);
   box-shadow: 3px 3px 0 0 var(--b-paper);
   transition: transform var(--b-t-fast) var(--b-ease), box-shadow var(--b-t-fast) var(--b-ease), background-color var(--b-t-fast);
 }

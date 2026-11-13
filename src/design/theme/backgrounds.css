@@ -1,0 +1,165 @@
+/*
+ * Light theme backgrounds (<html data-theme="light" data-bg="…">).
+ *   paper   — crumpled paper with torn navy edges (paper.css)
+ *   clouds  — two layers of cumulus drifting at different speeds
+ *   marble  — white marble with grey veins and a polished-stone glint
+ *   silk    — glossy white liquid that slowly flows (two cross-fading layers)
+ *   classic — a white-marble triumphal arch in soft light
+ *
+ * Textures are SVG filters in ./textures (rasterised once per tile). Each
+ * background is one or two fixed layers behind the page; motion is
+ * transform/opacity only and stops under prefers-reduced-motion. Text sits on
+ * cards or directly on the lightest tones: >= 4.5:1 for muted text over the
+ * darkest 0.5% of every texture.
+ */
+
+:root[data-theme="light"]:not([data-bg="paper"]) body {
+  background-color: transparent;
+  background-image: none;
+}
+
+:root[data-theme="light"]:not([data-bg="paper"]) body::before,
+:root[data-theme="light"]:not([data-bg="paper"]) body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Glass frame instead of the navy paper strips */
+:root[data-theme="light"]:not([data-bg="paper"]) .sq-topbar {
+  background: color-mix(in srgb, #ffffff 82%, transparent);
+  border-bottom: 1px solid rgb(37 35 31 / 0.08);
+  box-shadow: 0 12px 30px -26px rgb(40 50 80 / 0.5);
+}
+:root[data-theme="light"]:not([data-bg="paper"]) .sq-rail {
+  background: color-mix(in srgb, #ffffff 64%, transparent);
+  box-shadow: 1px 0 0 rgb(37 35 31 / 0.06), 10px 0 30px -24px rgb(40 50 80 / 0.4);
+}
+:root[data-theme="light"]:not([data-bg="paper"]) .sq-tabbar {
+  background: color-mix(in srgb, #ffffff 90%, transparent);
+  border-top: 1px solid rgb(37 35 31 / 0.08);
+  box-shadow: 0 -12px 30px -26px rgb(40 50 80 / 0.5);
+}
+
+/* ---------- Clouds ----------------------------------------------------- */
+:root[data-theme="light"][data-bg="clouds"] {
+  background: linear-gradient(180deg, #bccadc 0%, #d4dde9 50%, #e9eef4 100%) fixed;
+}
+:root[data-theme="light"][data-bg="clouds"] body::before {
+  inset: 0 auto 0 0;
+  width: calc(100% + 1200px);
+  background: url("./textures/clouds-far.svg") 0 0 / 1200px 760px repeat;
+  opacity: 0.8;
+}
+:root[data-theme="light"][data-bg="clouds"] body::after {
+  inset: 0 auto 0 0;
+  width: calc(100% + 1600px);
+  background: url("./textures/clouds-near.svg") 0 100% / 1600px 900px repeat;
+}
+
+/* ---------- Marble ----------------------------------------------------- */
+:root[data-theme="light"][data-bg="marble"] { background: #f7f7f6; }
+:root[data-theme="light"][data-bg="marble"] body::before {
+  inset: -50%;
+  background: url("./textures/marble.svg") 0 0 / 900px 900px repeat;
+  transform: rotate(-24deg);
+}
+/* polished glint that passes over the stone */
+:root[data-theme="light"][data-bg="marble"] body::after {
+  inset: -30% -100%;
+  background: linear-gradient(112deg, transparent 40%, rgb(255 255 255 / 0.62) 49%, rgb(255 255 255 / 0.18) 53%, transparent 60%);
+  opacity: 0;
+}
+
+/* ---------- Silk / liquid ---------------------------------------------- */
+:root[data-theme="light"][data-bg="silk"] { background: #eef0f3; }
+:root[data-theme="light"][data-bg="silk"] body::before,
+:root[data-theme="light"][data-bg="silk"] body::after { inset: -12%; }
+:root[data-theme="light"][data-bg="silk"] body::before {
+  background: url("./textures/silk-a.svg") 0 0 / 1000px 1000px repeat;
+}
+:root[data-theme="light"][data-bg="silk"] body::after {
+  background: url("./textures/silk-b.svg") 0 0 / 1000px 1000px repeat;
+  opacity: 0.5;
+}
+
+/* ---------- Classic arch ----------------------------------------------- */
+:root[data-theme="light"][data-bg="classic"] {
+  background:
+    repeating-conic-gradient(from 200deg at 0% 0%, rgb(255 255 255 / 0.5) 0deg 4deg, transparent 4deg 11deg),
+    radial-gradient(120% 90% at 0% 0%, #ffffff, transparent 60%),
+    linear-gradient(180deg, #ecedef, #f6f6f5);
+  background-attachment: fixed;
+}
+:root[data-theme="light"][data-bg="classic"] body::before {
+  inset: -50%;
+  background: url("./textures/marble.svg") 0 0 / 900px 900px repeat;
+  transform: rotate(-24deg);
+  opacity: 0.32;
+}
+:root[data-theme="light"][data-bg="classic"] body::after {
+  inset: 0;
+  background: url("./textures/arch.svg") right -40px bottom -20px / auto 96vh no-repeat;
+  opacity: 0.92;
+}
+@media (max-width: 1023px) {
+  :root[data-theme="light"][data-bg="classic"] body::after {
+    background-size: auto 72vh;
+    background-position: right -90px bottom 40px;
+    opacity: 0.5;
+  }
+}
+
+/* ---------- Motion ----------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="light"][data-bg="clouds"] body::before {
+    will-change: transform;
+    animation: bg-drift-far 150s linear infinite;
+  }
+  :root[data-theme="light"][data-bg="clouds"] body::after {
+    will-change: transform;
+    animation: bg-drift-near 90s linear infinite;
+  }
+
+  :root[data-theme="light"][data-bg="marble"] body::after {
+    will-change: transform, opacity;
+    animation: bg-glint 16s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  }
+
+  :root[data-theme="light"][data-bg="silk"] body::before {
+    will-change: transform;
+    animation: bg-flow-a 46s ease-in-out infinite alternate;
+  }
+  :root[data-theme="light"][data-bg="silk"] body::after {
+    will-change: transform, opacity;
+    animation: bg-flow-b 34s ease-in-out infinite alternate;
+  }
+
+  :root[data-theme="light"][data-bg="classic"] body::after {
+    will-change: transform;
+    animation: bg-float 11s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes bg-drift-far { to { transform: translate3d(-1200px, 0, 0); } }
+@keyframes bg-drift-near { to { transform: translate3d(-1600px, 0, 0); } }
+@keyframes bg-glint {
+  0% { transform: translateX(-40%); opacity: 0; }
+  12% { opacity: 1; }
+  55% { transform: translateX(40%); opacity: 1; }
+  62%, 100% { transform: translateX(40%); opacity: 0; }
+}
+@keyframes bg-flow-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-4%, -3%, 0) scale(1.08) rotate(-1.5deg); }
+}
+@keyframes bg-flow-b {
+  0% { transform: translate3d(0, 0, 0) scale(1.05); opacity: 0; }
+  50% { opacity: 0.85; }
+  100% { transform: translate3d(5%, 3%, 0) scale(1) rotate(2deg); opacity: 0.15; }
+}
+@keyframes bg-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-14px); }
+}
