@@ -4,6 +4,7 @@ import type { LessonBlock, LessonStep, VideoLesson } from '../../data/subjects/t
 import { Visual } from './Visual';
 import { AskAi, explainPrompt, whyPrompt } from './AskAi';
 import { VideoCard } from './VideoCard';
+import { ReportFlag } from '../feedback/ReportFlag';
 
 /** The question text of an exercise step, for the «Неге?» explanation. */
 const promptOf = (s: LessonStep) =>
@@ -91,6 +92,9 @@ export function LessonPlayer({ block, mode = 'lesson', videos = [], onDone, onAn
           <button type="button" className="gm-video-btn" onClick={() => setVideo(true)} aria-label="Тақырып бойынша видеосабақ">
             <PlayCircle size={18} aria-hidden="true" /><span>Видео</span>
           </button>
+        )}
+        {!finished && step && (
+          <ReportFlag context={{ itemType: 'lesson', itemId: `${block.id}#${queue[pos] + 1}`, topic: block.title, text: promptOf(step) }} />
         )}
         <span className="ln-hearts" aria-label={`${mistakes} қате`}><Heart size={20} fill="currentColor" aria-hidden="true" />{mistakes}</span>
       </header>

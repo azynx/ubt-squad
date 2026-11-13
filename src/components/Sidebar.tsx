@@ -5,6 +5,7 @@ import { useApp } from '../context/AppContext';
 import { UserAvatar } from './common/UserAvatar';
 import { NAV_GROUPS, TAB_BAR, isNavItemActive, useShellLanguage, type NavItem } from './shell/navigation';
 import { BrandMark } from './shell/BrandMark';
+import { FeedbackNavGroup, WhatsNewTabDot } from '../features/feedback/FeedbackNavGroup';
 
 const CreatorProfileModal = React.lazy(() => import('./flow/CreatorProfileModal').then(m => ({ default: m.CreatorProfileModal })));
 const FollowersListModal = React.lazy(() => import('./flow/FollowersListModal').then(m => ({ default: m.FollowersListModal })));
@@ -84,13 +85,15 @@ export const Sidebar: React.FC = () => {
     );
   };
 
-  const groups = (variant: 'rail' | 'sheet') =>
-    NAV_GROUPS.map((group) => (
+  const groups = (variant: 'rail' | 'sheet') => [
+    ...NAV_GROUPS.map((group) => (
       <div className="sq-nav-group" key={group.id}>
         {group.kk && <p className="sq-nav-heading">{t(group.kk, group.ru)}</p>}
         <ul>{group.items.map((item) => renderItem(item, variant))}</ul>
       </div>
-    ));
+    )),
+    <FeedbackNavGroup key="feedback" variant={variant} t={t} onPick={() => setIsMenuOpen(false)} />,
+  ];
 
   return (
     <>
@@ -143,6 +146,7 @@ export const Sidebar: React.FC = () => {
         >
           <Menu aria-hidden="true" />
           <span>{t('Мәзір', 'Меню')}</span>
+          <WhatsNewTabDot />
         </button>
       </nav>
 

@@ -19,6 +19,8 @@ import { Difficulty, SubjectType } from '../types';
 import { AliAdminModal } from './aliCourse/AliAdminModal';
 import { AdminVerificationModal } from './admin/AdminVerificationModal';
 
+const AdminFeedback = React.lazy(() => import('../features/feedback/AdminFeedback').then(m => ({ default: m.AdminFeedback })));
+
 export const AdminPanel: React.FC = () => {
   const {
     currentGroup,
@@ -121,6 +123,10 @@ export const AdminPanel: React.FC = () => {
           <span>Сұрақтар қоры: <strong>{questions.length}</strong></span>
         </div>
       </div>
+
+      {firebaseUser?.email === 'dalelhanali517@gmail.com' && firebaseUser.emailVerified && (
+        <React.Suspense fallback={null}><AdminFeedback /></React.Suspense>
+      )}
 
       {currentUser?.email === 'dalelhanali517@gmail.com' && (
         <>
