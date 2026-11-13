@@ -97,7 +97,7 @@
   display: none;
   flex-direction: column;
   align-items: flex-end;
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
   font-size: 24px;
   rotate: -4deg;
 }
@@ -649,7 +649,8 @@
   --b-btn-shadow: var(--b-on-paper);
 }
 
-.db-squad .b-btn--ghost {
+.db-squad .b-btn--ghost,
+.db-mock .b-btn--ghost {
   --b-btn-fg: var(--b-on-paper);
   border-color: var(--b-on-paper);
 }

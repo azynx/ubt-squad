@@ -190,7 +190,7 @@ function ListeningSession({ set, progress, update, onExit }: { set: ListeningSet
                 )}
                 {submitted && (
                   <p className="il-q-why">
-                    {ok ? <Check size={15} aria-hidden="true" style={{ verticalAlign: -2, color: 'var(--b-green)' }} /> : <X size={15} aria-hidden="true" style={{ verticalAlign: -2, color: 'var(--b-coral)' }} />}{' '}
+                    {ok ? <Check size={15} aria-hidden="true" style={{ verticalAlign: -2, color: 'var(--b-green-fg)' }} /> : <X size={15} aria-hidden="true" style={{ verticalAlign: -2, color: 'var(--b-coral-fg)' }} />}{' '}
                     {!ok && question.kind === 'gap' && (
                       <>
                         {t(['Ответ:', 'Жауап:'])} <b lang="en">{question.accept[0]}</b>.{' '}
@@ -232,7 +232,7 @@ function ListeningSession({ set, progress, update, onExit }: { set: ListeningSet
           {showScript ? (
             <div className="il-script" lang="en">
               {set.lines.map((item, index) => (
-                <p key={index} style={playing && index === line ? { color: 'var(--b-yellow)' } : undefined}>
+                <p key={index} style={playing && index === line ? { color: 'var(--b-yellow-fg)' } : undefined}>
                   <b>{item.who === 'N' ? '—' : item.who}</b>
                   <span>{item.text}</span>
                 </p>

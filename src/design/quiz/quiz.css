@@ -83,7 +83,7 @@
 
 .qz-hud-title .b-kicker {
   display: block;
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -130,7 +130,7 @@
 
 .qz-pill[data-tone="warn"] {
   border-color: var(--b-coral);
-  color: var(--b-coral);
+  color: var(--b-coral-fg);
 }
 
 .qz-icon-btn {
@@ -218,7 +218,7 @@ button.qz-dot {
 
 .qz-dot[data-state="current"] {
   border-color: var(--b-yellow);
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
   box-shadow: 0 0 0 3px rgb(255 225 77 / 0.25);
 }
 
@@ -243,7 +243,7 @@ button.qz-dot {
 .qz-dot[data-state="skipped"] {
   border-style: dashed;
   border-color: var(--b-orange);
-  color: var(--b-orange);
+  color: var(--b-orange-fg);
 }
 
 /* ------------------------------------------------------------------ */
@@ -329,7 +329,7 @@ button.qz-dot {
 .qz-chip[data-tone="boss"] {
   background: var(--b-on-paper);
   border-color: var(--b-on-paper);
-  color: var(--b-yellow) !important;
+  color: var(--b-yellow-fg) !important;
 }
 
 .qz-question {
@@ -530,7 +530,7 @@ button.qz-dot {
 }
 
 .qz-block-head .b-kicker {
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
 }
 
 .qz-block .qz-question {
@@ -596,13 +596,13 @@ button.qz-dot {
 
 .qz-tool:not(:disabled):hover {
   border-color: var(--b-yellow);
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
 }
 
 .qz-tool[aria-pressed="true"] {
   border-style: solid;
   border-color: var(--b-yellow);
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
 }
 
 .qz-tool:disabled {
@@ -759,7 +759,7 @@ button.qz-dot {
   align-items: center;
   gap: 8px;
   margin: 0 0 6px;
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
   font: 800 12px/1.2 var(--b-font-text);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -798,7 +798,7 @@ button.qz-dot {
   height: 18px;
   flex: none;
   margin-top: 1px;
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
 }
 
 /* Discussion / social drawer */
@@ -823,7 +823,7 @@ button.qz-dot {
 .qz-social h4 svg {
   width: 16px;
   height: 16px;
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
 }
 
 .qz-social-row {
@@ -1020,7 +1020,7 @@ button.qz-dot {
   width: 20px;
   height: 20px;
   flex: none;
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
 }
 
 .qz-rules strong {
@@ -1140,10 +1140,10 @@ button.qz-dot {
   font-variant-numeric: tabular-nums;
 }
 
-.qz-stat[data-tone="ok"] strong { color: var(--b-green); }
-.qz-stat[data-tone="bad"] strong { color: var(--b-coral); }
-.qz-stat[data-tone="hot"] strong { color: var(--b-pink); }
-.qz-stat[data-tone="xp"] strong { color: var(--b-yellow); }
+.qz-stat[data-tone="ok"] strong { color: var(--b-green-fg); }
+.qz-stat[data-tone="bad"] strong { color: var(--b-coral-fg); }
+.qz-stat[data-tone="hot"] strong { color: var(--b-pink-fg); }
+.qz-stat[data-tone="xp"] strong { color: var(--b-yellow-fg); }
 
 .qz-section-title {
   display: flex;
@@ -1414,7 +1414,7 @@ button.qz-dot {
 }
 
 .qz-exam-hud .b-kicker {
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
 }
 
 .qz-exam-hud h2 {
@@ -1449,7 +1449,7 @@ button.qz-dot {
 .qz-clock[data-tone="warn"] {
   --qz-clock-color: var(--b-coral);
   border-color: var(--b-coral);
-  color: var(--b-coral);
+  color: var(--b-coral-fg);
 }
 
 .qz-sections {
@@ -1759,7 +1759,7 @@ button.qz-dot {
 .qz-weak small {
   display: block;
   margin-top: 4px;
-  color: var(--b-coral);
+  color: var(--b-coral-fg);
   font-size: 13px;
   font-weight: 700;
 }
@@ -1775,7 +1775,7 @@ button.qz-dot {
   width: 22px;
   height: 22px;
   flex: none;
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
 }
 
 .qz-weak-copy small {

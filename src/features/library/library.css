@@ -1389,7 +1389,7 @@
   padding: 4px 12px;
   border-radius: 10px;
   background: var(--b-on-paper);
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
   font: 700 clamp(16px, 2.4vw, 22px) / 1.1 var(--b-font-display);
   font-variant-numeric: tabular-nums;
 }

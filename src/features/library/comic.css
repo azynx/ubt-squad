@@ -288,7 +288,7 @@
   padding: 3px 7px;
   border-radius: 6px;
   background: var(--cm-ink);
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
   font: 800 10px/1.2 var(--b-font-display);
   text-transform: uppercase;
   vertical-align: 1px;
@@ -384,7 +384,7 @@
   z-index: 2;
   max-width: 92%;
   margin: 20px auto 0;
-  color: var(--b-yellow);
+  color: var(--b-yellow-fg);
   font: 900 clamp(26px, 7cqw, 54px)/1.05 var(--b-font-display);
   text-align: center;
   -webkit-text-stroke: 2.5px var(--cm-ink);

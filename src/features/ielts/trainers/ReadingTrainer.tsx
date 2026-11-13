@@ -179,7 +179,7 @@ function ReadingSession({ set, progress, update, onExit }: { set: ReadingSet; on
                 {submitted && (
                   <div className="il-stack" style={{ gap: 8 }}>
                     <p className="il-q-why">
-                      {ok ? <Check size={15} aria-hidden="true" style={{ verticalAlign: -2, color: 'var(--b-green)' }} /> : <X size={15} aria-hidden="true" style={{ verticalAlign: -2, color: 'var(--b-coral)' }} />}{' '}
+                      {ok ? <Check size={15} aria-hidden="true" style={{ verticalAlign: -2, color: 'var(--b-green-fg)' }} /> : <X size={15} aria-hidden="true" style={{ verticalAlign: -2, color: 'var(--b-coral-fg)' }} />}{' '}
                       {!ok && question.kind === 'gap' && (
                         <>
                           {t(['Ответ:', 'Жауап:'])} <b lang="en">{question.accept[0]}</b>.{' '}
