@@ -108,7 +108,7 @@
 .fb-done .fb-btn, .fb-empty .fb-btn { width: 100%; }
 
 /* Referral options */
-.fb-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fb-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .fb-option {
   display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 12px; border-radius: 14px; text-align: left;
   border: 1px solid var(--fb-line); background: var(--fb-card); color: var(--fb-text); font: 700 14px/1.25 var(--b-font-text, inherit); cursor: pointer;

@@ -304,10 +304,10 @@ button.qz-dot {
   font: 800 11px/1 var(--b-font-text);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  white-space: nowrap;
+  line-height: 1.25;
+  padding-block: 4px;
   max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .qz-plate .qz-chip {

@@ -1109,7 +1109,7 @@ a.il-set { text-decoration: none; color: inherit; }
 
 /* playlist header */
 .sp-hero { display: flex; gap: 22px; align-items: flex-end; flex-wrap: wrap; padding-top: 8px; }
-.sp-mosaic { display: grid; grid-template-columns: 1fr 1fr; width: min(220px, 56vw); aspect-ratio: 1; border-radius: 6px; overflow: hidden; box-shadow: 0 12px 34px rgba(0,0,0,.5); }
+.sp-mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(220px, 56vw); aspect-ratio: 1; border-radius: 6px; overflow: hidden; box-shadow: 0 12px 34px rgba(0,0,0,.5); }
 .sp-mosaic .sp-cover { width: 100%; border-radius: 0; box-shadow: none; padding: 10%; }
 .sp-mosaic .sp-cover strong { font-size: clamp(11px, 2.4vw, 15px); }
 .sp-hero-text { display: grid; gap: 8px; flex: 1 1 260px; min-width: 0; }
