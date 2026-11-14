@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Check, X } from 'lucide-react';
-import { useAppearance, type AccentChoice, type LightBg, type ThemeChoice } from './theme';
+import { useAppearance, type AccentChoice, type LightBg, type RevealOrigin, type ThemeChoice } from './theme';
 import './appearance.css';
 
 type Lang = 'kk' | 'ru';
@@ -38,6 +38,12 @@ const THEME_OPTIONS: Array<{ id: ThemeChoice; kk: string; ru: string; noteKk: st
     swatch: { bg: 'radial-gradient(120% 90% at 90% 0%, #3b2a8c, transparent 60%), #0b0d26', rail: '#121539', card: '#1a1d48', text: '#eef0ff', muted: '#a2a7d6', stars: true },
   },
 ];
+
+/** Centre of the pressed option: the new look grows from there. */
+const originOf = (e: React.MouseEvent<HTMLElement>): RevealOrigin => {
+  const r = e.currentTarget.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+};
 
 const BG_OPTIONS: Array<{ id: LightBg; kk: string; ru: string }> = [
   { id: 'paper', kk: 'Қағаз', ru: 'Бумага' },
@@ -79,7 +85,7 @@ function ThemePreview({ swatch, accent }: { swatch: Swatch; accent: string }) {
 }
 
 export function AppearancePanel({ language, onClose }: { language: Lang; onClose: () => void }) {
-  const { theme, resolved, accent, bg, setTheme, setAccent, setBg } = useAppearance();
+  const { theme, resolved, accent, bg, setTheme, setAccent, update } = useAppearance();
   const t = (kk: string, ru: string) => (language === 'ru' ? ru : kk);
   const dialogRef = useRef<HTMLDivElement>(null);
   const accentColor = ACCENT_OPTIONS.find((a) => a.id === accent)?.color ?? '#ffe14d';
@@ -134,7 +140,7 @@ export function AppearancePanel({ language, onClose }: { language: Lang; onClose
                 aria-checked={active}
                 tabIndex={active ? 0 : -1}
                 className="ap-theme"
-                onClick={() => setTheme(option.id)}
+                onClick={(e) => setTheme(option.id, originOf(e))}
               >
                 <ThemePreview swatch={option.swatch} accent={accentColor} />
                 <span className="ap-theme-copy">
@@ -161,10 +167,7 @@ export function AppearancePanel({ language, onClose }: { language: Lang; onClose
                 aria-checked={active}
                 tabIndex={active || (resolved !== 'light' && option.id === bg) ? 0 : -1}
                 className="ap-bg"
-                onClick={() => {
-                  setBg(option.id);
-                  if (resolved !== 'light') setTheme('light');
-                }}
+                onClick={(e) => update({ bg: option.id, theme: resolved !== 'light' ? 'light' : undefined }, originOf(e))}
               >
                 <span className={`ap-bg-thumb ap-bg-thumb--${option.id}`} aria-hidden="true">
                   {option.id === 'paper' && <span className="ap-preview-torn" />}
@@ -189,7 +192,7 @@ export function AppearancePanel({ language, onClose }: { language: Lang; onClose
                 tabIndex={active ? 0 : -1}
                 className="ap-accent"
                 title={t(option.kk, option.ru)}
-                onClick={() => setAccent(option.id)}
+                onClick={(e) => setAccent(option.id, originOf(e))}
               >
                 <span className="ap-accent-dot" style={{ background: option.color }} aria-hidden="true">
                   {active && <Check />}

@@ -6,7 +6,9 @@
  *   silk    — glossy white liquid that slowly flows (two cross-fading layers)
  *   classic — a white-marble triumphal arch in soft light
  *
- * Textures are SVG filters in ./textures (rasterised once per tile). Each
+ * Textures are SVG filters in ./textures, pre-rendered to WebP by
+ * scripts/render-theme-textures.mjs (live filters froze the page for
+ * 200–500 ms on every switch). Each
  * background is one or two fixed layers behind the page; motion is
  * transform/opacity only and stops under prefers-reduced-motion. Text sits on
  * cards or directly on the lightest tones: >= 4.5:1 for muted text over the
@@ -49,21 +51,20 @@
 :root[data-theme="light"][data-bg="clouds"] body::before {
   inset: 0 auto 0 0;
   width: calc(100% + 1200px);
-  background: url("./textures/clouds-far.svg") 0 0 / 1200px 760px repeat;
+  background: url("./textures/clouds-far.webp") 0 0 / 1200px 760px repeat;
   opacity: 0.8;
 }
 :root[data-theme="light"][data-bg="clouds"] body::after {
   inset: 0 auto 0 0;
   width: calc(100% + 1600px);
-  background: url("./textures/clouds-near.svg") 0 100% / 1600px 900px repeat;
+  background: url("./textures/clouds-near.webp") 0 100% / 1600px 900px repeat;
 }
 
 /* ---------- Marble ----------------------------------------------------- */
 :root[data-theme="light"][data-bg="marble"] { background: #f7f7f6; }
 :root[data-theme="light"][data-bg="marble"] body::before {
-  inset: -50%;
-  background: url("./textures/marble.svg") 0 0 / 900px 900px repeat;
-  transform: rotate(-24deg);
+  inset: 0;
+  background: url("./textures/marble.webp") center / cover no-repeat;
 }
 /* polished glint that passes over the stone */
 :root[data-theme="light"][data-bg="marble"] body::after {
@@ -77,10 +78,10 @@
 :root[data-theme="light"][data-bg="silk"] body::before,
 :root[data-theme="light"][data-bg="silk"] body::after { inset: -12%; }
 :root[data-theme="light"][data-bg="silk"] body::before {
-  background: url("./textures/silk-a.svg") 0 0 / 1000px 1000px repeat;
+  background: url("./textures/silk-a.webp") 0 0 / 1000px 1000px repeat;
 }
 :root[data-theme="light"][data-bg="silk"] body::after {
-  background: url("./textures/silk-b.svg") 0 0 / 1000px 1000px repeat;
+  background: url("./textures/silk-b.webp") 0 0 / 1000px 1000px repeat;
   opacity: 0.5;
 }
 
@@ -93,14 +94,13 @@
   background-attachment: fixed;
 }
 :root[data-theme="light"][data-bg="classic"] body::before {
-  inset: -50%;
-  background: url("./textures/marble.svg") 0 0 / 900px 900px repeat;
-  transform: rotate(-24deg);
+  inset: 0;
+  background: url("./textures/marble.webp") center / cover no-repeat;
   opacity: 0.32;
 }
 :root[data-theme="light"][data-bg="classic"] body::after {
   inset: 0;
-  background: url("./textures/arch.svg") right -40px bottom -20px / auto 96vh no-repeat;
+  background: url("./textures/arch.webp") right -40px bottom -20px / auto 96vh no-repeat;
   opacity: 0.92;
 }
 @media (max-width: 1023px) {

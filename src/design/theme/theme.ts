@@ -77,49 +77,90 @@ export function resolveTheme(choice: ThemeChoice): ResolvedTheme {
   return prefersLight() ? 'light' : 'dark';
 }
 
-export function applyAppearance(choice: ThemeChoice, accent: AccentChoice, animate = false) {
+export function applyAppearance(choice: ThemeChoice, accent: AccentChoice) {
   const root = document.documentElement;
   const theme = resolveTheme(choice);
-  if (animate) {
-    root.setAttribute('data-theme-switching', '');
-    window.setTimeout(() => root.removeAttribute('data-theme-switching'), 400);
-  }
-  root.setAttribute('data-theme', theme);
-  root.setAttribute('data-accent', accent);
   const bg = getLightBg();
-  root.setAttribute('data-bg', bg);
+  // Skip untouched attributes: each write restyles the whole page.
+  if (root.getAttribute('data-theme') !== theme) root.setAttribute('data-theme', theme);
+  if (root.getAttribute('data-accent') !== accent) root.setAttribute('data-accent', accent);
+  if (root.getAttribute('data-bg') !== bg) root.setAttribute('data-bg', bg);
   const scheme = theme === 'light' || theme === 'focus' ? 'light' : 'dark';
   const chrome = theme === 'light' ? LIGHT_BG_CHROME[bg] : THEME_CHROME[theme];
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', chrome));
   document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', scheme);
 }
 
-export function setThemeChoice(choice: ThemeChoice) {
-  write(THEME_KEY, choice);
-  applyAppearance(choice, getAccentChoice(), true);
-  window.dispatchEvent(new Event(THEME_EVENT));
+/** Screen point the new look grows from (centre of the pressed control). */
+export type RevealOrigin = { x: number; y: number };
+
+type ViewTransitionDoc = Document & { startViewTransition?: (update: () => void) => unknown };
+let switching = false;
+
+/**
+ * Applies a change with a View Transition: the new look is revealed as a
+ * circle growing from `origin` (or a short cross-fade). The browser swaps two
+ * snapshots on the compositor, so the reveal stays smooth while the page
+ * restyles underneath. Instant with prefers-reduced-motion or without
+ * View Transitions support.
+ */
+function transition(update: () => void, origin?: RevealOrigin) {
+  const doc = document as ViewTransitionDoc;
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || switching || typeof doc.startViewTransition !== 'function') {
+    update();
+    return;
+  }
+  const root = document.documentElement;
+  const x = origin?.x ?? window.innerWidth / 2;
+  const y = origin?.y ?? window.innerHeight / 2;
+  const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+  root.style.setProperty('--vt-x', `${Math.round(x)}px`);
+  root.style.setProperty('--vt-y', `${Math.round(y)}px`);
+  root.style.setProperty('--vt-r', `${Math.ceil(r)}px`);
+  root.toggleAttribute('data-vt-reveal', Boolean(origin));
+  switching = true;
+  const vt = doc.startViewTransition(update) as { finished?: Promise<void> };
+  const done = () => {
+    switching = false;
+    root.removeAttribute('data-vt-reveal');
+  };
+  if (vt?.finished) vt.finished.then(done, done);
+  else done();
+  // A hidden tab can pause the transition forever; never block later switches.
+  window.setTimeout(done, 1200);
 }
 
-export function setAccentChoice(accent: AccentChoice) {
-  write(ACCENT_KEY, accent);
-  applyAppearance(getThemeChoice(), accent, true);
-  window.dispatchEvent(new Event(THEME_EVENT));
+/** Saves any of theme / accent / light background and applies them in one go. */
+export function updateAppearance(
+  patch: { theme?: ThemeChoice; accent?: AccentChoice; bg?: LightBg },
+  origin?: RevealOrigin,
+) {
+  if (patch.theme) write(THEME_KEY, patch.theme);
+  if (patch.accent) write(ACCENT_KEY, patch.accent);
+  if (patch.bg) write(LIGHT_BG_KEY, patch.bg);
+  transition(() => {
+    applyAppearance(getThemeChoice(), getAccentChoice());
+    window.dispatchEvent(new Event(THEME_EVENT));
+  }, origin);
 }
 
-export function setLightBg(bg: LightBg) {
-  write(LIGHT_BG_KEY, bg);
-  applyAppearance(getThemeChoice(), getAccentChoice(), true);
-  window.dispatchEvent(new Event(THEME_EVENT));
-}
+export const setThemeChoice = (theme: ThemeChoice, origin?: RevealOrigin) => updateAppearance({ theme }, origin);
+export const setAccentChoice = (accent: AccentChoice, origin?: RevealOrigin) => updateAppearance({ accent }, origin);
+export const setLightBg = (bg: LightBg, origin?: RevealOrigin) => updateAppearance({ bg }, origin);
 
 /** Keeps "auto" in step with the OS and other tabs. Call once at startup. */
 export function initAppearance() {
   applyAppearance(getThemeChoice(), getAccentChoice());
+  // Entrance animations run on first load only (see paper.css).
+  window.setTimeout(() => document.documentElement.removeAttribute('data-booting'), 2500);
   const media = window.matchMedia?.('(prefers-color-scheme: light)');
   const onSystem = () => {
     if (getThemeChoice() === 'auto') {
-      applyAppearance('auto', getAccentChoice(), true);
-      window.dispatchEvent(new Event(THEME_EVENT));
+      transition(() => {
+        applyAppearance('auto', getAccentChoice());
+        window.dispatchEvent(new Event(THEME_EVENT));
+      });
     }
   };
   media?.addEventListener?.('change', onSystem);
@@ -137,8 +178,12 @@ export function useAppearance() {
     window.addEventListener(THEME_EVENT, sync);
     return () => window.removeEventListener(THEME_EVENT, sync);
   }, []);
-  const setTheme = useCallback((t: ThemeChoice) => setThemeChoice(t), []);
-  const setAccent = useCallback((a: AccentChoice) => setAccentChoice(a), []);
-  const setBg = useCallback((b: LightBg) => setLightBg(b), []);
-  return { theme: state.theme, resolved: resolveTheme(state.theme), accent: state.accent, bg: state.bg, setTheme, setAccent, setBg };
+  const setTheme = useCallback((t: ThemeChoice, origin?: RevealOrigin) => setThemeChoice(t, origin), []);
+  const setAccent = useCallback((a: AccentChoice, origin?: RevealOrigin) => setAccentChoice(a, origin), []);
+  const setBg = useCallback((b: LightBg, origin?: RevealOrigin) => setLightBg(b, origin), []);
+  const update = useCallback(
+    (patch: { theme?: ThemeChoice; accent?: AccentChoice; bg?: LightBg }, origin?: RevealOrigin) => updateAppearance(patch, origin),
+    [],
+  );
+  return { theme: state.theme, resolved: resolveTheme(state.theme), accent: state.accent, bg: state.bg, setTheme, setAccent, setBg, update };
 }

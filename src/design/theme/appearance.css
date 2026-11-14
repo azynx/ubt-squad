@@ -175,20 +175,11 @@
   color: #ffffff;
   stroke-width: 3;
 }
-.ap-bg-thumb--paper { background: #f1f1ee; }
-.ap-bg-thumb--clouds {
-  background:
-    url("./textures/clouds-near.svg") -120px -150px / 560px 315px,
-    url("./textures/clouds-far.svg") 0 0 / 300px 190px,
-    linear-gradient(180deg, #bccadc, #e9eef4);
-}
-.ap-bg-thumb--marble { background: url("./textures/marble.svg") 0 0 / 260px 260px, #f7f7f6; }
-.ap-bg-thumb--silk { background: url("./textures/silk-a.svg") 0 0 / 300px 300px, #eef0f3; }
-.ap-bg-thumb--classic {
-  background:
-    url("./textures/arch.svg") right -6px bottom -8px / auto 120% no-repeat,
-    linear-gradient(180deg, #ecedef, #f6f6f5);
-}
+.ap-bg-thumb--paper { background: url("./textures/thumb-paper.webp") center / cover; }
+.ap-bg-thumb--clouds { background: url("./textures/thumb-clouds.webp") center / cover; }
+.ap-bg-thumb--marble { background: url("./textures/thumb-marble.webp") center / cover; }
+.ap-bg-thumb--silk { background: url("./textures/thumb-silk.webp") center / cover; }
+.ap-bg-thumb--classic { background: url("./textures/thumb-classic.webp") center / cover; }
 .ap-bg-name { font: 700 11px/1.2 var(--b-font-text); text-align: center; }
 
 .ap-accents {
