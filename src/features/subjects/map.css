@@ -35,7 +35,8 @@
 .gm-btn:hover:not(:disabled) { filter: brightness(1.07); }
 .gm-btn:active:not(:disabled) { transform: translateY(2px) scale(.99); }
 .gm-btn:disabled { filter: grayscale(1) brightness(.6); cursor: not-allowed; }
-.gm-btn span { display: grid; gap: 3px; min-width: 0; }
+.gm-btn span { display: grid; gap: 3px; min-width: 0; flex: 1; }
+.gm-btn > * { min-width: 0; }
 .gm-btn small { font: 700 12px/1.2 var(--ln-font); opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gm-btn--glass { background: var(--gl-fill); border: 1px solid var(--gl-line); box-shadow: var(--gl-hi), var(--gl-shadow); }
 .gm-btn--glass::before { display: none; }
@@ -93,7 +94,7 @@
 .gm-stats span { padding: 7px 12px; border-radius: 999px; background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .1);
   font: 700 12.5px/1 var(--ln-font); color: var(--ln-muted); }
 .gm-stats b { color: var(--ln-text); font-weight: 800; }
-.gm-hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gm-hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .gm-hero-actions .gm-btn { justify-content: flex-start; min-width: 0; }
 .gm-hero-actions .gm-btn:only-child { grid-column: 1 / -1; }
 

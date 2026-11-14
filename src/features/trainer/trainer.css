@@ -224,7 +224,7 @@
   .tr-mode, .tr-btn, .tr-option { transition: none; }
 }
 @media (max-width: 560px) {
-  .tr-stats { grid-template-columns: 1fr 1fr; }
+  .tr-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tr-stats .tr-stat:last-child { grid-column: 1 / -1; }
   .tr-tabs { width: 100%; }
   .tr-tab { flex: 1; justify-content: center; padding: 8px 10px; font-size: 13px; }

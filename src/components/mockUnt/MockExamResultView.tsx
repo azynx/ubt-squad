@@ -85,7 +85,7 @@ export const MockExamResultView: React.FC<MockExamResultViewProps> = ({ attempt,
   const reviewList = showAll ? questions : wrongQuestions;
 
   return (
-    <div className="qz" style={{ display: 'grid', gap: 22, maxWidth: 980, margin: '0 auto' }}>
+    <div className="qz" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 22, maxWidth: 980, margin: '0 auto' }}>
       <section
         className="qz-board qz-enter"
         style={{ ['--qz-board-shadow' as string]: verdict.color } as React.CSSProperties}

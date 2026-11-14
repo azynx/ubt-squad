@@ -254,7 +254,7 @@ export const FriendBattle: React.FC = () => {
 
           {/* Active Question Box */}
           {battleQuestions[currentIndex] && (
-            <div className="qz" style={{ display: 'grid', gap: 18 }}>
+            <div className="qz" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 18 }}>
               <QzPlate
                 key={currentIndex}
                 className="qz-enter"

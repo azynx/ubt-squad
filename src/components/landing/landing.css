@@ -844,7 +844,7 @@
 
 @media (min-width: 960px) {
   .lp-steps-list {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 48px;
   }
 }
@@ -1062,7 +1062,7 @@
 
 @media (min-width: 900px) {
   .lp-lab-inner {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 80px;
   }
 }
@@ -1316,7 +1316,7 @@
 }
 
 @media (min-width: 760px) {
-  .lp-authors-grid { grid-template-columns: 1fr 1fr; }
+  .lp-authors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .lp-author {
@@ -1571,6 +1571,6 @@
 .lpf-legal p { margin: 0; max-width: 90ch; }
 .lpf-legal p:first-child { color: var(--b-text-2); font-weight: 700; }
 @media (max-width: 640px) {
-  .lpf-cols { grid-template-columns: 1fr 1fr; }
+  .lpf-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .lpf-bubble::after { transition: none; } }

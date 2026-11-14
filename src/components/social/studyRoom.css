@@ -456,7 +456,7 @@
 .sr-roster-faces i { display: grid; place-items: center; width: 32px; height: 32px; margin-left: -8px; border-radius: 50%; font-style: normal; font-weight: 800; background: var(--sr-pink); color: var(--sr-ink); border: 2px solid var(--sr-panel); }
 .sr-roster-faces i:first-child { margin-left: 0; background: var(--sr-green); }
 .sr-roster-faces i:nth-child(3) { background: var(--sr-blue); }
-.sr-prejoin-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sr-prejoin-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .sr-prejoin-actions button {
   display: flex; align-items: center; gap: 12px; text-align: left;
   min-height: 60px; padding: 10px 14px; border-radius: 16px;
@@ -467,7 +467,7 @@
 .sr-prejoin-actions strong, .sr-prejoin-actions small { display: block; }
 .sr-prejoin-actions strong { font-size: 13px; }
 .sr-prejoin-actions small { font-size: 11px; color: var(--sr-muted); margin-top: 1px; }
-.sr-device-selectors { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 16px; color: var(--sr-muted); font-size: 12px; font-weight: 600; }
+.sr-device-selectors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0 16px; color: var(--sr-muted); font-size: 12px; font-weight: 600; }
 .sr-device-selectors select { display: block; width: 100%; min-width: 0; min-height: 44px; margin-top: 6px; padding: 0 10px; border: 1px solid var(--sr-line); border-radius: 12px; background: var(--sr-bg); color: var(--sr-text); font-size: 13px; }
 .sr-primary {
   display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
