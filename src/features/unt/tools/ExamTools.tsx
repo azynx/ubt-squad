@@ -1,15 +1,24 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Atom, Calculator as CalcIcon, Delete, X } from 'lucide-react';
+import { Atom, Calculator as CalcIcon, Delete, HeartPulse, X } from 'lucide-react';
 import { CATEGORY_NAMES, ELEMENTS, type ChemElement } from './elements';
 import { evaluate, formatNumber } from './calc';
+import { ExamPulse, type PulseCheck } from '../pulse/ExamPulse';
+import { usePulseText } from '../pulse/i18n';
 import './tools.css';
 
-type Tool = 'calc' | 'table' | null;
-
-/** Floating exam tools: a calculator and the periodic table, each one tap away and never covering the timer. */
+type Tool = 'calc' | 'table' | 'pulse' | null;
+/** Floating exam tools: calculator, periodic table and a pulse check, each one tap away and never covering the timer. */
 export function ExamTools() {
+  const [pt] = usePulseText();
+  const TITLES: Record<Exclude<Tool, null>, [string, string]> = {
+    calc: ['Калькулятор', 'Калькулятор'],
+    table: ['Периодтық кесте', 'Менделеевтің периодтық кестесі'],
+    pulse: [pt.exam.title, pt.exam.title],
+  };
   const [open, setOpen] = useState<Tool>(null);
+  const [pulse, setPulse] = useState<PulseCheck | null>(null);
+  const closePanel = useCallback(() => setOpen(null), []);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(null); } };
@@ -25,14 +34,18 @@ export function ExamTools() {
         <button type="button" className="et-fab" aria-pressed={open === 'table'} onClick={() => setOpen(open === 'table' ? null : 'table')} title="Менделеев кестесі">
           <Atom size={20} aria-hidden="true" /><span>Менделеев</span>
         </button>
+        <button type="button" className="et-fab et-fab--pulse" data-level={pulse?.level} aria-pressed={open === 'pulse'} onClick={() => setOpen(open === 'pulse' ? null : 'pulse')}
+          title={pulse ? pt.exam.fabLast(pulse.bpm) : pt.exam.fabCheck}>
+          <HeartPulse size={20} aria-hidden="true" /><span>{pulse ? pulse.bpm : pt.exam.fab}</span>
+        </button>
       </div>
       {open && createPortal(
-        <div className="et-panel" data-tool={open} role="dialog" aria-label={open === 'calc' ? 'Калькулятор' : 'Менделеевтің периодтық кестесі'}>
+        <div className="et-panel" data-tool={open} role="dialog" aria-label={TITLES[open][1]}>
           <header className="et-head">
-            <strong>{open === 'calc' ? 'Калькулятор' : 'Периодтық кесте'}</strong>
+            <strong>{TITLES[open][0]}</strong>
             <button type="button" className="et-x" onClick={() => setOpen(null)} aria-label="Жабу"><X size={18} /></button>
           </header>
-          {open === 'calc' ? <Calculator /> : <PeriodicTable />}
+          {open === 'calc' ? <Calculator /> : open === 'table' ? <PeriodicTable /> : <ExamPulse onResult={setPulse} onClose={closePanel} />}
         </div>,
         document.body,
       )}
