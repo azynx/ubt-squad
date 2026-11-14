@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { CalendarDays, CheckCircle2, Crown, GraduationCap, Lock, MessageCircle, Play, RotateCcw, Target } from 'lucide-react';
+import { CalendarDays, CheckCircle2, Crown, GraduationCap, HeartPulse, Lock, MessageCircle, Play, RotateCcw, Target } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { subjectMeta } from '../../data/subjects/registry';
 import { ExamPlayer } from './ExamPlayer';
@@ -15,7 +15,8 @@ import '../subjects/learn.css';
 import './unt.css';
 import './sheet.css';
 
-type Tab = 'tests' | 'chance' | 'chat';
+type Tab = 'tests' | 'chance' | 'pulse' | 'chat';
+const PulseLab = React.lazy(() => import('./pulse/PulseLab').then((m) => ({ default: m.PulseLab })));
 const MONTHS = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
 const day = (d: Date) => `${d.getDate()} ${MONTHS[d.getMonth()]}`;
 const pairName = (id: string) => PAIRS.find((p) => p.id === id)?.subjects.map((s) => subjectMeta(s)?.kk ?? s).join(' + ') ?? id;
@@ -135,7 +136,7 @@ export function UntHub() {
       </div>
 
       <div className="ln-filter ux-tabbar" role="tablist" aria-label="ҰБТ бөлімдері">
-        {([['tests', 'Сынақ кестесі', CalendarDays], ['chance', 'Түсу мүмкіндігі', Target], ['chat', 'SQUAD көмекші', MessageCircle]] as const).map(([id, label, Icon]) => (
+        {([['tests', 'Сынақ кестесі', CalendarDays], ['chance', 'Түсу мүмкіндігі', Target], ['pulse', 'Стресс-тест', HeartPulse], ['chat', 'SQUAD көмекші', MessageCircle]] as const).map(([id, label, Icon]) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} aria-pressed={tab === id} onClick={() => setTab(id)}><Icon size={16} aria-hidden="true" /> {label}</button>
         ))}
       </div>
@@ -189,6 +190,8 @@ export function UntHub() {
           )}
         </section>
       )}
+
+      {tab === 'pulse' && <React.Suspense fallback={<p className="ln-empty">Жүктелуде…</p>}><PulseLab /></React.Suspense>}
 
       {tab === 'chat' && <SquadChat onUpgrade={() => setActiveTab('subscription')} />}
 
