@@ -3,9 +3,9 @@
 import type { Express, RequestHandler } from 'express';
 import { FieldValue, type DocumentReference, type Transaction } from 'firebase-admin/firestore';
 import { serverDb } from './firebaseServer';
-import type { AuthenticatedRequest } from './apiAuth';
+import { isFounder, type AuthenticatedRequest } from './apiAuth';
 import {
-  CLAN_PRICE, COLORS, EMBLEMS, FOCUSES, LIMITS, PERKS, PROMOTE_SHARE, REGIONS, TAG_RE, TIERS,
+  CLAN_PRICE, COLORS, LOGO_MAX_BYTES, EMBLEMS, FOCUSES, LIMITS, PERKS, PROMOTE_SHARE, REGIONS, TAG_RE, TIERS,
   altynBalance, clanLevel, clanScore, founderChecks, previousWeekKey, weekKey,
   type ClanFocus, type ClanPath, type ClanRole, type LeagueTier,
 } from '../src/features/clans/model';
@@ -268,6 +268,38 @@ async function buyPerk(uid: string, body: any) {
   });
 }
 
+/* ---------------- logo: a small square image, stored in its own doc and served by GET */
+const logos = (clanId: string) => serverDb.doc(`clanLogos/${clanId}`);
+const SIGNATURES: Record<string, (b: Buffer) => boolean> = {
+  'image/webp': (b) => b.subarray(0, 4).toString('ascii') === 'RIFF' && b.subarray(8, 12).toString('ascii') === 'WEBP',
+  'image/jpeg': (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff,
+  'image/png': (b) => b.subarray(1, 4).toString('ascii') === 'PNG',
+};
+
+async function setLogo(uid: string, body: any, founder: boolean) {
+  if (body.remove === true) {
+    const clanId = founder && typeof body.clanId === 'string' ? docId(body.clanId) : null;
+    return serverDb.runTransaction(async (tx) => {
+      const id = clanId ?? (await requireRole(tx, uid, ['leader'])).clanId;
+      tx.delete(logos(id));
+      tx.update(clans(id), { logoV: FieldValue.delete() });
+      return { ok: true };
+    });
+  }
+  const m = typeof body.data === 'string' ? /^data:(image\/(?:webp|jpeg|png));base64,([A-Za-z0-9+/=]+)$/.exec(body.data) : null;
+  if (!m) throw new ClanError('Сурет пішімі қолдау көрмейді.');
+  const bytes = Buffer.from(m[2], 'base64');
+  if (bytes.length < 64 || bytes.length > LOGO_MAX_BYTES) throw new ClanError('Сурет тым үлкен.');
+  if (!SIGNATURES[m[1]](bytes)) throw new ClanError('Файл сурет емес сияқты.');
+  return serverDb.runTransaction(async (tx) => {
+    const { clanId } = await requireRole(tx, uid, ['leader']);
+    const v = Date.now();
+    tx.set(logos(clanId), { type: m[1], data: m[2], by: uid, updatedAt: v });
+    tx.update(clans(clanId), { logoV: v });
+    return { ok: true, logoV: v };
+  });
+}
+
 /* ---------------- XP from studying → clan, called inside the reward transaction */
 /** Reads first (Firestore transactions need all reads before writes); returns the writer. */
 export async function clanRewardHook(tx: Transaction, uid: string, user: Record<string, any>): Promise<((xp: number) => void) | null> {
@@ -345,6 +377,7 @@ async function standings(_uid: string, query: any) {
     return {
       clanId: d.id, name: c.name, tag: c.tag, emblem: c.emblem, color: c.color, region: c.region,
       memberCount: num(c.memberCount), points: p, score: clanScore(p, num(c.memberCount)), rank: 0,
+      ...(typeof c.logoV === 'number' ? { logoV: c.logoV } : {}),
     };
   });
   rows.sort((a, b) => b.score - a.score || b.points - a.points || a.name.localeCompare(b.name));
@@ -377,4 +410,38 @@ export function registerClans(app: Express): void {
   app.post('/api/clans/donate', wrap(donate));
   app.post('/api/clans/perk', wrap(buyPerk));
   app.get('/api/clans/standings', wrap(standings, 'query'));
+  app.post('/api/clans/logo', async (req: AuthenticatedRequest, res) => {
+    const token = req.firebaseUser;
+    if (!token?.uid) return res.status(401).json({ error: 'Кіру қажет.' });
+    try {
+      res.json(await setLogo(token.uid, req.body || {}, isFounder(token)));
+    } catch (error) {
+      const status = error instanceof ClanError ? error.status : 500;
+      if (status === 500) console.error('[clans] logo', error);
+      res.status(status).json({ error: error instanceof ClanError ? error.message : 'Қате шықты. Қайта көр.' });
+    }
+  });
+  // Public: <img> tags cannot send a token. Only already-moderated clan logos are served.
+  // Small in-memory cache so a public URL does not cost a Firestore read per request.
+  const logoCache = new Map<string, { at: number; type: string; body: Buffer } | null>();
+  app.get('/api/clans/logo/:clanId', async (req, res) => {
+    try {
+      const id = docId(req.params.clanId);
+      const key = `${id}:${String(req.query.v ?? '')}`;
+      let hit = logoCache.get(key);
+      if (hit === undefined || (hit && Date.now() - hit.at > 10 * 60_000) || (hit === null && Math.random() < 0.05)) {
+        const snap = await logos(id).get();
+        hit = snap.exists ? { at: Date.now(), type: String(snap.data()!.type), body: Buffer.from(String(snap.data()!.data), 'base64') } : null;
+        if (logoCache.size > 500) logoCache.delete(logoCache.keys().next().value!);
+        logoCache.set(key, hit);
+      }
+      if (!hit) return res.status(404).end();
+      res.setHeader('Content-Type', hit.type);
+      res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.send(hit.body);
+    } catch {
+      res.status(404).end();
+    }
+  });
 }

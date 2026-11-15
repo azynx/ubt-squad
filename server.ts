@@ -48,6 +48,8 @@ const PORT = process.env.PORT && process.env.PORT !== '8080' ? Number(process.en
 app.use('/api', (req, res, next) => {
   if (req.method === 'GET' && req.path === '/health') return next();
   if (req.method === 'GET' && req.path === '/webrtc/ice-servers') return next();
+  // Clan logos are public images; <img> cannot send a token.
+  if (req.method === 'GET' && /^\/clans\/logo\/[A-Za-z0-9_-]{4,64}$/.test(req.path)) return next();
   if (req.method === 'POST' && req.path === '/telegram-webhook') return requireTelegramWebhookSecret(req, res, next);
   return requireFirebaseAuth(req, res, next);
 });
@@ -56,7 +58,9 @@ app.use(['/api/ai', '/api/question-bank', '/api/mock-unt'], createUserRateLimit(
 // Daily ceiling per account across every AI route, so one script cannot drain the Gemini quota.
 app.use('/api/ai', createUserRateLimit(400, 24 * 60 * 60 * 1000));
 app.use('/api/groups/join', createUserRateLimit(10));
-app.use('/api/clans', createUserRateLimit(60));
+const clanLimit = createUserRateLimit(60);
+// Logo images are cached GETs (a list shows many); every other clan route is limited.
+app.use('/api/clans', (req, res, next) => (req.method === 'GET' && req.path.startsWith('/logo/') ? next() : clanLimit(req, res, next)));
 // XP, Flow, story and payment writes: generous for people, too slow for a script.
 app.use(['/api/learning', '/api/flow', '/api/story'], createUserRateLimit(90));
 app.use('/api/payments', createUserRateLimit(15));

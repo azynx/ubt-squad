@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Copy, LogIn, Users } from 'lucide-react';
+import { Check, Copy, LogIn, MessageSquare, Users } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { AvatarFace } from './common/AvatarFace';
 import { ChatPanel } from '../features/chat/ChatPanel';
@@ -9,8 +9,8 @@ import '../features/chat/chat.css';
 const DEFAULT_GROUP_ID = 'group-koktuma';
 
 const QUICK = {
-  kk: ['Бүгін кім 20 есеп шығарады? 🔥', 'Тарихтан бірге тест тапсырайық 🇰🇿', 'Пайызды кім түсіндіреді? 🤔', 'Бірге оқу бөлмесіне кел ⏱'],
-  ru: ['Кто сегодня решит 20 задач? 🔥', 'Давайте вместе тест по истории 🇰🇿', 'Кто объяснит проценты? 🤔', 'Заходи в комнату, учимся вместе ⏱'],
+  kk: ['Бүгін кім 20 есеп шығарады?', 'Тарихтан бірге тест тапсырайық', 'Пайызды кім түсіндіреді?', 'Бірге оқу бөлмесіне кел'],
+  ru: ['Кто сегодня решит 20 задач?', 'Давайте вместе тест по истории', 'Кто объяснит проценты?', 'Заходи в комнату, учимся вместе'],
 };
 
 export const SquadChat: React.FC = () => {
@@ -23,7 +23,7 @@ export const SquadChat: React.FC = () => {
     return (
       <div className="chp">
         <div className="chp-gate">
-          <span aria-hidden>💬</span>
+          <MessageSquare size={44} aria-hidden />
           <h1>{ru ? 'Чат сквада' : 'Сквад чаты'}</h1>
           <p>{ru ? 'Войди, чтобы писать своему скваду.' : 'Сквадыңа жазу үшін жүйеге кір.'}</p>
           <LogIn size={18} />

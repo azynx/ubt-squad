@@ -1,6 +1,6 @@
 // Live chat for a squad or a clan: date dividers, replies, optimistic sending, retry states.
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, CornerUpLeft, Loader2, RotateCw, Send, Trash2, WifiOff, X } from 'lucide-react';
+import { ArrowDown, CornerUpLeft, GraduationCap, Loader2, MessageSquare, RotateCw, Send, Trash2, WifiOff, X } from 'lucide-react';
 import { AvatarFace } from '../../components/common/AvatarFace';
 import { CHAT_MAX_LENGTH, deleteChat, newMessageId, sendChat, watchChat, type ChatItem, type ChatPath } from './chatStore';
 import './chat.css';
@@ -211,7 +211,7 @@ export function ChatPanel({ path, me, lang = 'kk', canModerate, quickPrompts, on
           )}
           {code ? (
             <div className="ch-invite">
-              <span className="ch-invite-emoji" aria-hidden>🎓</span>
+              <span className="ch-invite-emoji" aria-hidden><GraduationCap size={24} /></span>
               <div>
                 <strong>{m.senderName}</strong>
                 <small>
@@ -276,7 +276,7 @@ export function ChatPanel({ path, me, lang = 'kk', canModerate, quickPrompts, on
           </div>
         ) : all.length === 0 ? (
           <div className="ch-empty">
-            <span className="ch-empty-emoji" aria-hidden>💬</span>
+            <span className="ch-empty-emoji" aria-hidden><MessageSquare size={36} /></span>
             {t.empty}
           </div>
         ) : (

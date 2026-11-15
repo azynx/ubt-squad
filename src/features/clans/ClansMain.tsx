@@ -1,6 +1,6 @@
 // «Кландар»: wallet, find or found a clan, or your clan's home. Writes go through /api/clans.
 import React, { useCallback, useState } from 'react';
-import { Compass, LogIn, PlusCircle, Swords } from 'lucide-react';
+import { Compass, LogIn, PlusCircle, Shield, Swords, Trophy, Users } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useShellLanguage } from '../../components/shell/navigation';
 import { useClan, useClanList, useMeDoc, walletOf } from './data';
@@ -8,8 +8,9 @@ import { ClanBrowse } from './ClanBrowse';
 import { ClanCreate } from './ClanCreate';
 import { ClanHome } from './ClanHome';
 import { LeagueTable } from './LeagueTable';
+import { TierCrest } from './icons';
 import { Coin, Num, Toast, pick } from './ui';
-import type { ClanRole } from './model';
+import { TIERS, type ClanRole } from './model';
 import './clans.css';
 
 type View = 'browse' | 'create' | 'league';
@@ -31,7 +32,7 @@ export default function ClansMain() {
     return (
       <div className="cl">
         <div className="cl-gate">
-          <span aria-hidden>⚔️</span>
+          <Shield size={44} />
           <h1>{L('Кландар', 'Кланы')}</h1>
           <p>{L('Кланға кіру немесе клан құру үшін жүйеге кір.', 'Войди, чтобы вступить в клан или создать свой.')}</p>
           <LogIn size={18} />
@@ -46,20 +47,20 @@ export default function ClansMain() {
     <div className="cl">
       <header className="cl-top">
         <div>
-          <span className="cl-kicker">SQUAD · {L('Кландар мен лигалар', 'Кланы и лиги')}</span>
+          <span className="cl-label">SQUAD · {L('Кландар мен лигалар', 'Кланы и лиги')}</span>
           <h1 className="cl-h1">{inClan ? L('Менің кланым', 'Мой клан') : L('Кландар', 'Кланы')}</h1>
         </div>
-        <div className="cl-wallet" title={L('Алтын — тек оқу арқылы табылады: әр 10 XP = 1 алтын', 'Алтын зарабатывается только учёбой: каждые 10 XP = 1 алтын')}>
-          <Coin size={26} />
+        <div className="cl-wallet" title={L('Алтын тек оқу арқылы табылады: әр 10 XP = 1 алтын', 'Алтын зарабатывается только учёбой: каждые 10 XP = 1 алтын')}>
+          <Coin size={28} />
           <span>
             <b><Num value={wallet.balance} /></b>
-            <small>{L('алтын', 'алтын')}</small>
+            <small>{L('Алтын', 'Алтын')}</small>
           </span>
         </div>
       </header>
 
       {!me.loaded || (me.clanId && clan === undefined) ? (
-        <div className="cl-loading"><span className="cl-skel cl-skel--banner" /><span className="cl-skel" /><span className="cl-skel" /></div>
+        <div className="cl-loading"><span className="cl-skel cl-skel--cover" /><span className="cl-skel" /><span className="cl-skel" /></div>
       ) : inClan ? (
         <ClanHome
           clan={clan}
@@ -71,13 +72,27 @@ export default function ClansMain() {
         />
       ) : (
         <>
-          <section className="cl-intro">
-            <p>
-              {L(
-                'Клан — бірге жарысатын үлкен команда. Әр XP кланға ұпай әкеледі, апта сайын лигада жоғары көтерілесіңдер. Сквад — күнделікті бірге оқу үшін, ал клан — жеңіс үшін!',
-                'Клан — большая команда, которая соревнуется. Каждый твой XP приносит клану очки, каждую неделю вы поднимаетесь в лиге. Сквад — чтобы учиться каждый день, клан — чтобы побеждать!',
-              )}
-            </p>
+          <section className="cl-hero">
+            <div className="cl-hero-text">
+              <span className="cl-label">{L('Командамен жарыс', 'Соревнуйся командой')}</span>
+              <h2>{L('Кланыңды тап. Лигада көтеріл.', 'Найди свой клан. Поднимись в лиге.')}</h2>
+              <p>
+                {L(
+                  'Әр XP кланыңа ұпай әкеледі. Апта сайын үздік кландар жоғары лигаға көтеріледі. Сквад — күнделікті бірге оқу үшін, клан — жеңіс үшін.',
+                  'Каждый твой XP приносит клану очки. Каждую неделю лучшие кланы поднимаются в лиге. Сквад — чтобы учиться каждый день, клан — чтобы побеждать.',
+                )}
+              </p>
+              <div className="cl-hero-facts">
+                <span><Users size={15} /> {L('15–50 мүше', '15–50 участников')}</span>
+                <span><Trophy size={15} /> {L('5 лига', '5 лиг')}</span>
+                <span><Coin size={15} /> {L('10 XP = 1 алтын', '10 XP = 1 алтын')}</span>
+              </div>
+            </div>
+            <div className="cl-hero-crests" aria-hidden>
+              {TIERS.map((t, i) => (
+                <span key={t} style={{ animationDelay: `${i * 120}ms` }}><TierCrest tier={t} size={i === TIERS.length - 1 ? 84 : 46 + i * 8} /></span>
+              ))}
+            </div>
           </section>
           <nav className="cl-tabs" role="tablist">
             <button type="button" role="tab" aria-selected={view === 'browse'} data-on={view === 'browse' || undefined} onClick={() => setView('browse')}><Compass size={16} /> <span>{L('Клан табу', 'Найти клан')}</span></button>

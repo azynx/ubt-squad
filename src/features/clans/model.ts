@@ -24,6 +24,8 @@ export interface Clan {
   perks: string[];
   tier: LeagueTier;
   createdAt: number;
+  /** Set when the leader uploaded a logo; used to bust the image cache. */
+  logoV?: number;
   lastWeek?: { week: string; rank: number; of: number; tier: LeagueTier; moved: 'up' | 'down' | 'stay' };
 }
 
@@ -57,6 +59,7 @@ export interface Standing {
   points: number;
   score: number;
   rank: number;
+  logoV?: number;
 }
 
 /* ---------- Levels: clan XP is the sum of what members earn while in the clan. */
@@ -109,12 +112,12 @@ export function founderChecks(path: ClanPath, s: FounderStats, balance: number) 
 
 /* ---------- Leagues: weekly, by points per member so small clans can win. */
 export const TIERS: LeagueTier[] = ['bronze', 'silver', 'gold', 'diamond', 'batyr'];
-export const TIER_LABEL: Record<LeagueTier, { kk: string; ru: string; emoji: string }> = {
-  bronze: { kk: 'Қола', ru: 'Бронза', emoji: '🥉' },
-  silver: { kk: 'Күміс', ru: 'Серебро', emoji: '🥈' },
-  gold: { kk: 'Алтын', ru: 'Золото', emoji: '🥇' },
-  diamond: { kk: 'Алмас', ru: 'Алмаз', emoji: '💎' },
-  batyr: { kk: 'Батыр', ru: 'Батыр', emoji: '🦅' },
+export const TIER_LABEL: Record<LeagueTier, { kk: string; ru: string }> = {
+  bronze: { kk: 'Қола', ru: 'Бронза' },
+  silver: { kk: 'Күміс', ru: 'Серебро' },
+  gold: { kk: 'Алтын', ru: 'Золото' },
+  diamond: { kk: 'Алмас', ru: 'Алмаз' },
+  batyr: { kk: 'Батыр', ru: 'Батыр' },
 };
 /** A clan with fewer than this many members is scored as if it had this many. */
 export const SCORE_FLOOR = 5;
@@ -145,7 +148,8 @@ export function msToWeekEnd(at: Date = new Date()): number {
 }
 
 /* ---------- Looks. */
-export const EMBLEMS = ['🦅', '🐺', '🐆', '🦁', '🐉', '🦄', '🔥', '⚡', '🌙', '⭐', '🏔️', '🌊', '📚', '🧠', '🚀', '🎯', '👑', '🛡️'] as const;
+export const EMBLEMS = ['shield', 'swords', 'crown', 'flame', 'zap', 'star', 'rocket', 'target', 'brain', 'book', 'trophy', 'gem', 'moon', 'mountain', 'waves', 'atom', 'feather', 'compass'] as const;
+export type EmblemId = (typeof EMBLEMS)[number];
 export const COLORS = ['#ffe14d', '#ff7ac6', '#5ee38f', '#7cb7ff', '#ff8a3d', '#b89cff', '#ff5c6c', '#3fd6c8'] as const;
 
 export const REGIONS = [
@@ -155,29 +159,33 @@ export const REGIONS = [
   'Түркістан облысы', 'Ұлытау облысы', 'Шығыс Қазақстан облысы',
 ] as const;
 
-export const FOCUS_LABEL: Record<ClanFocus, { kk: string; ru: string; emoji: string }> = {
-  unt: { kk: 'ҰБТ', ru: 'ЕНТ', emoji: '🎓' },
-  ielts: { kk: 'IELTS', ru: 'IELTS', emoji: '🇬🇧' },
-  math: { kk: 'Математика', ru: 'Математика', emoji: '📐' },
-  history: { kk: 'Тарих', ru: 'История', emoji: '🏛️' },
-  physics: { kk: 'Физика', ru: 'Физика', emoji: '⚛️' },
-  chemistry: { kk: 'Химия', ru: 'Химия', emoji: '🧪' },
-  biology: { kk: 'Биология', ru: 'Биология', emoji: '🧬' },
-  geography: { kk: 'География', ru: 'География', emoji: '🌍' },
-  english: { kk: 'Ағылшын', ru: 'Английский', emoji: '💬' },
-  informatics: { kk: 'Информатика', ru: 'Информатика', emoji: '💻' },
+export const FOCUS_LABEL: Record<ClanFocus, { kk: string; ru: string }> = {
+  unt: { kk: 'ҰБТ', ru: 'ЕНТ' },
+  ielts: { kk: 'IELTS', ru: 'IELTS' },
+  math: { kk: 'Математика', ru: 'Математика' },
+  history: { kk: 'Тарих', ru: 'История' },
+  physics: { kk: 'Физика', ru: 'Физика' },
+  chemistry: { kk: 'Химия', ru: 'Химия' },
+  biology: { kk: 'Биология', ru: 'Биология' },
+  geography: { kk: 'География', ru: 'География' },
+  english: { kk: 'Ағылшын', ru: 'Английский' },
+  informatics: { kk: 'Информатика', ru: 'Информатика' },
 };
 export const FOCUSES = Object.keys(FOCUS_LABEL) as ClanFocus[];
 
 /** Treasury upgrades: looks and comfort only, never points or answers. */
 export const PERKS = [
-  { id: 'banner-gold', cost: 300, minLevel: 1, kk: 'Алтын жиек', ru: 'Золотая рамка', emoji: '🖼' },
-  { id: 'ornament', cost: 500, minLevel: 2, kk: 'Ою-өрнек фоны', ru: 'Фон с орнаментом', emoji: '🌀' },
-  { id: 'aurora', cost: 800, minLevel: 3, kk: 'Аврора баннері', ru: 'Баннер «Аврора»', emoji: '🌌' },
-  { id: 'anthem', cost: 1200, minLevel: 4, kk: 'Клан әнұраны', ru: 'Гимн клана', emoji: '🎵' },
-  { id: 'crown', cost: 2000, minLevel: 5, kk: 'Тәж белгісі', ru: 'Значок «Корона»', emoji: '👑' },
+  { id: 'banner-gold', cost: 300, minLevel: 1, kk: 'Алтын жиек', ru: 'Золотая рамка' },
+  { id: 'ornament', cost: 500, minLevel: 2, kk: 'Ою-өрнек фоны', ru: 'Фон с орнаментом' },
+  { id: 'aurora', cost: 800, minLevel: 3, kk: 'Аврора баннері', ru: 'Баннер «Аврора»' },
+  { id: 'anthem', cost: 1200, minLevel: 4, kk: 'Клан әнұраны', ru: 'Гимн клана' },
+  { id: 'crown', cost: 2000, minLevel: 5, kk: 'Тәж белгісі', ru: 'Значок «Корона»' },
 ] as const;
 export type PerkId = (typeof PERKS)[number]['id'];
 
 export const LIMITS = { name: [3, 24], tag: [2, 5], motto: [0, 80], note: [0, 120] } as const;
 export const TAG_RE = /^[A-Za-zА-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІі0-9]+$/u;
+
+/** Uploaded clan logos: square WebP/JPEG/PNG, small enough to store in one Firestore doc. */
+export const LOGO_MAX_BYTES = 160_000;
+export const LOGO_SIZE = 256;

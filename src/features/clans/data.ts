@@ -54,7 +54,7 @@ function toClan(id: string, d: Record<string, any>): Clan {
     name: String(d.name ?? ''),
     tag: String(d.tag ?? ''),
     motto: String(d.motto ?? ''),
-    emblem: String(d.emblem ?? '🦅'),
+    emblem: String(d.emblem ?? 'shield'),
     color: String(d.color ?? '#ffe14d'),
     region: String(d.region ?? ''),
     focus: d.focus ?? 'unt',
@@ -68,6 +68,7 @@ function toClan(id: string, d: Record<string, any>): Clan {
     perks: Array.isArray(d.perks) ? d.perks : [],
     tier: d.tier ?? 'bronze',
     createdAt: n(d.createdAt),
+    logoV: typeof d.logoV === 'number' ? d.logoV : undefined,
     lastWeek: d.lastWeek,
   };
 }
@@ -154,5 +155,34 @@ export const clanApi = {
   edit: (patch: Record<string, unknown>) => call('edit', patch),
   donate: (amount: number) => call('donate', { amount }),
   perk: (perkId: string) => call('perk', { perkId }),
+  logo: (data: string) => call<{ ok: boolean; logoV: number }>('logo', { data }),
+  removeLogo: () => call('logo', { remove: true }),
   standings: (tier: LeagueTier) => call<{ week: string; tier: LeagueTier; rows: Standing[]; total: number }>(`standings?tier=${tier}`, undefined, 'GET'),
 };
+
+export const logoUrl = (clanId: string, v?: number) => (v ? `/api/clans/logo/${clanId}?v=${v}` : null);
+
+/** Square-crops and shrinks a picked image to a small WebP (JPEG fallback) data URL. */
+export async function prepareLogo(file: File): Promise<string> {
+  if (!/^image\/(png|jpe?g|webp|gif|heic|heif)$/i.test(file.type)) throw new Error('bad-type');
+  if (file.size > 12 * 1024 * 1024) throw new Error('too-big');
+  const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const el = new Image();
+    el.onload = () => { URL.revokeObjectURL(url); resolve(el); };
+    el.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bad-image')); };
+    el.src = url;
+  });
+  const side = Math.min(img.naturalWidth, img.naturalHeight);
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('no-canvas');
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, 256, 256);
+  for (const [type, q] of [['image/webp', 0.86], ['image/webp', 0.7], ['image/jpeg', 0.82], ['image/jpeg', 0.65]] as const) {
+    const out = canvas.toDataURL(type, q);
+    if (out.startsWith(`data:${type}`) && out.length * 0.75 < 150_000) return out;
+  }
+  throw new Error('too-big');
+}

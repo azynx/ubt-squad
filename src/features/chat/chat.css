@@ -36,7 +36,7 @@
   scrollbar-width: thin;
 }
 .ch-empty { margin: auto; display: grid; justify-items: center; gap: 10px; max-width: 260px; text-align: center; font-size: 14px; color: var(--b-text-3, #a09a90); }
-.ch-empty-emoji { font-size: 40px; animation: ch-float 3s ease-in-out infinite; }
+.ch-empty-emoji { display: grid; place-items: center; opacity: .6; animation: ch-float 3s ease-in-out infinite; }
 
 .ch-day { align-self: center; margin: 10px 0 6px; }
 .ch-day span {
@@ -94,7 +94,7 @@
 @media (hover: none) { .ch-actions button { width: 26px; height: 26px; background: transparent; border-color: transparent; color: inherit; opacity: .7; } }
 
 .ch-invite { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.ch-invite-emoji { font-size: 26px; }
+.ch-invite-emoji { display: grid; place-items: center; }
 .ch-invite strong { display: block; font-size: 13px; }
 .ch-invite small { font-size: 12px; opacity: .8; }
 .ch-invite code { font-weight: 900; }
@@ -169,7 +169,6 @@
   border: var(--b-stroke, 2.5px) solid #000; box-shadow: 5px 5px 0 var(--b-pink, #ff7ac6);
   animation: ch-pop .4s var(--b-spring) both;
 }
-.chp-head::after { content: '💬'; position: absolute; right: -6px; bottom: -18px; font-size: 92px; opacity: .1; transform: rotate(-12deg); pointer-events: none; }
 .chp-title { flex: 1 1 220px; min-width: 0; }
 .chp-kicker { font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--b-on-paper-2, #4b463e); }
 .chp-title h1 { margin: 2px 0 4px; font-family: var(--b-font-display); font-size: clamp(20px, 3.4vw, 28px); line-height: 1.1; letter-spacing: -.02em; overflow-wrap: anywhere; }
@@ -193,7 +192,7 @@
 }
 .chp-hint span { color: var(--b-blue, #7cb7ff); font-weight: 800; }
 .chp-gate { display: grid; justify-items: center; gap: 8px; padding: 48px 20px; text-align: center; border-radius: 24px; background: var(--b-ink-2); border: 1px solid var(--b-line); }
-.chp-gate > span { font-size: 48px; }
+.chp-gate > svg:first-child { color: var(--b-yellow, #ffe14d); }
 .chp-gate h1 { margin: 0; font-family: var(--b-font-display); font-size: 24px; }
 .chp-gate p { margin: 0; color: var(--b-text-2); }
 @keyframes chp-pulse { 50% { box-shadow: 0 0 0 6px #5ee38f00; } }
