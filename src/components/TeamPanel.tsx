@@ -53,6 +53,20 @@ export const TeamPanel: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-12 animate-in fade-in duration-300">
+      {/* Clans & leagues entry */}
+      <button
+        type="button"
+        onClick={() => setActiveTab('clans')}
+        className="w-full flex items-center gap-4 p-4 sm:p-5 rounded-3xl text-left text-white transition-transform hover:-translate-y-0.5 active:translate-y-0.5"
+        style={{ background: 'linear-gradient(120deg, #2a1f73, #5b3df5 55%, #1c6f6a)', border: '1px solid rgba(150,160,255,.35)', boxShadow: '0 18px 40px -20px #7b5cff' }}
+      >
+        <span className="shrink-0 grid place-items-center w-12 h-12 rounded-2xl" style={{ background: 'rgba(255,255,255,.12)' }} aria-hidden><Swords className="w-6 h-6" /></span>
+        <span className="min-w-0">
+          <b className="block text-lg sm:text-xl font-black tracking-tight">Кландар мен лига</b>
+          <small className="block text-sm font-semibold opacity-80">Кланға кір, апта сайын лигада жарыс, алтын жина</small>
+        </span>
+      </button>
+
       {/* Header */}
       <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-slate-900 to-amber-950/30 border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>

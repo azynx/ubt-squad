@@ -6,6 +6,7 @@ import { apiFetch } from '../lib/apiFetch';
 import { removeUndefined } from '../utils/firestorePayload';
 const memberProfile = (user: SquadMember) => Object.fromEntries(Object.entries(user).filter(([key]) => ['id', 'email', 'name', 'displayName', 'avatar', 'username', 'bio', 'selectedSubjects', 'status', 'statusText', 'lastSeen', 'targetToday', 'strongestSubject', 'weakestSubject', 'isCurrentUser', 'xp', 'weeklyXp', 'streak', 'questionsToday', 'totalQuestions', 'correctQuestions', 'accuracy', 'studyMinutes'].includes(key)));
 import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
+import { newMessageId, sendChat, watchChat } from '../features/chat/chatStore';
 import confetti from 'canvas-confetti';
 import {
   User as FirebaseUser,
@@ -713,39 +714,30 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   }, [currentGroup?.id, firebaseUser?.uid]);
 
   // 4. Real-time Chat Messages Listener
+  // Waits for sign-in and retries: a listener started before the membership existed
+  // used to fail once and stay dead, so sent messages never showed up.
   useEffect(() => {
-    if (!currentGroup?.id) return;
-
-    const messagesRef = collection(db, 'groups', currentGroup.id, 'messages');
-    const unsubscribe = onSnapshot(
-      messagesRef,
-      (snapshot) => {
-        const msgs: ChatMessage[] = [];
-        snapshot.forEach((docSnap) => {
-          const d = docSnap.data();
-          msgs.push({
-            id: docSnap.id,
-            groupId: currentGroup.id,
-            senderId: d.senderId,
-            senderName: d.senderName,
-            senderAvatar: d.senderAvatar,
-            text: d.text,
-            timestamp: d.timestamp || 'Жаңа ғана',
-            replyToId: d.replyToId,
-            replyToText: d.replyToText
-          });
-        });
-        // Sort chronologically
-        msgs.sort((a, b) => a.timestamp.localeCompare(b.timestamp));
-        setChatMessages(msgs);
-      },
-      (error) => {
-        console.warn('Chat listener note:', error.message);
-      }
+    if (!currentGroup?.id || !firebaseUser?.uid) {
+      setChatMessages([]);
+      return;
+    }
+    const groupId = currentGroup.id;
+    return watchChat(
+      { kind: 'group', id: groupId },
+      (items) => setChatMessages(items.map((m) => ({
+        id: m.id,
+        groupId,
+        senderId: m.senderId,
+        senderName: m.senderName,
+        senderAvatar: m.senderAvatar,
+        text: m.text,
+        timestamp: m.sentAt ? new Date(m.sentAt).toLocaleTimeString('kk-KZ', { hour: '2-digit', minute: '2-digit' }) : 'Жаңа ғана',
+        replyToId: m.replyToId,
+        replyToText: m.replyToText,
+      } as ChatMessage))),
+      () => {},
     );
-
-    return () => unsubscribe();
-  }, [currentGroup?.id]);
+  }, [currentGroup?.id, firebaseUser?.uid]);
 
   // 5. Unified Questions loader via questionRepository (deduplicated canonical + legacy)
   useEffect(() => {
@@ -1510,22 +1502,18 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   // Chat Actions
   const sendChatMessage = async (text: string, replyToId?: string, replyToText?: string) => {
-    if (!currentGroup?.id) return;
-    const msgId = `msg-${Date.now()}`;
-    const newMsg: ChatMessage = {
-      id: msgId,
-      groupId: currentGroup.id,
-      senderId: firebaseUser?.uid || currentUser.id,
-      senderName: currentUser.name,
-      senderAvatar: currentUser.avatar,
-      text: text.trim(),
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      replyToId,
-      replyToText
-    };
-
+    if (!currentGroup?.id || !firebaseUser?.uid || !text.trim()) return;
+    // Firestore rejects `undefined` fields, and every message without a reply had
+    // `replyToId: undefined`, so sending always failed. sendChat writes only set fields.
+    const msgId = newMessageId();
     try {
-      await setDoc(doc(db, 'groups', currentGroup.id, 'messages', msgId), newMsg);
+      await sendChat(
+        { kind: 'group', id: currentGroup.id },
+        { uid: firebaseUser.uid, name: currentUser.name || 'Студент', avatar: currentUser.avatar },
+        text,
+        replyToId ? { id: replyToId, text: replyToText || '' } : undefined,
+        msgId,
+      );
     } catch (err) {
       handleFirestoreError(err, OperationType.CREATE, `groups/${currentGroup.id}/messages/${msgId}`);
     }

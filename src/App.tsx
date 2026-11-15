@@ -43,6 +43,7 @@ const PublicLanding = React.lazy(() => import('./components/landing/PublicLandin
 const SquadStoryMain = React.lazy(() => import('./components/story/SquadStoryMain').then(module => ({ default: module.SquadStoryMain })));
 const SquadPlannerMain = React.lazy(() => import('./features/planner/SquadPlannerMain').then(module => ({default:module.SquadPlannerMain})));
 const VisualLab = React.lazy(() => import('./features/subjects/visual/VisualLab'));
+const ClansMain = React.lazy(() => import('./features/clans/ClansMain'));
 const KnowledgeMapMain = React.lazy(() => import('./features/knowledgeMap/KnowledgeMapMain').then(module => ({default:module.KnowledgeMapMain})));
 const ContentFactoryAdmin = React.lazy(() => import('./features/contentFactory/ContentFactoryAdmin').then(module => ({default:module.ContentFactoryAdmin})));
 const UntHub = React.lazy(() => import('./features/unt/UntHub').then(module => ({ default: module.UntHub })));
@@ -237,6 +238,8 @@ const AppContent: React.FC = () => {
         return <WeeklyChampionship />;
       case 'chat':
         return <SquadChat />;
+      case 'clans':
+        return <ClansMain />;
       case 'admin':
         return <AdminPanel />;
       case 'content_factory':
