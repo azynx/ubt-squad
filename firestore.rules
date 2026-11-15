@@ -301,6 +301,43 @@ service cloud.firestore {
       }
     }
 
+    // Clans and leagues: the server (/api/clans) writes everything except chat messages,
+    // so points, treasury, roles and membership cannot be changed from the browser.
+    function isClanMember(clanId) {
+      return isSignedIn() && exists(/databases/$(database)/documents/clans/$(clanId)/members/$(request.auth.uid));
+    }
+    function isClanStaff(clanId) {
+      return isClanMember(clanId) &&
+        get(/databases/$(database)/documents/clans/$(clanId)/members/$(request.auth.uid)).data.role in ['leader', 'officer'];
+    }
+    match /clans/{clanId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+      match /members/{memberId} {
+        allow read: if isSignedIn();
+        allow write: if false;
+      }
+      match /requests/{requesterId} {
+        allow read: if isOwner(requesterId) || isClanStaff(clanId) || isFounderAdmin();
+        allow write: if false;
+      }
+      match /messages/{messageId} {
+        allow read: if isClanMember(clanId) || isFounderAdmin();
+        allow create: if isClanMember(clanId) &&
+          request.resource.data.senderId == request.auth.uid &&
+          request.resource.data.keys().hasOnly(['id', 'senderId', 'senderName', 'senderAvatar', 'text', 'createdAt', 'timestamp', 'replyToId', 'replyToText']) &&
+          request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000 &&
+          request.resource.data.senderName is string && request.resource.data.senderName.size() <= 60 &&
+          request.resource.data.createdAt is number;
+        allow update: if false;
+        allow delete: if isSignedIn() && (resource.data.senderId == request.auth.uid || isClanStaff(clanId) || isFounderAdmin());
+      }
+    }
+    match /clanWeeks/{weekId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
     // Questions bank
     match /questions/{questionId} {
       allow read: if isSignedIn();

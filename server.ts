@@ -4,6 +4,7 @@ import { askAliTutor, askAliVisual, parseTutorRequest, takeTutorRequest } from '
 import type { AuthenticatedRequest } from './server/apiAuth';
 import { requireFirebaseAuth, requireFounder, requireTelegramWebhookSecret, createUserRateLimit } from './server/apiAuth';
 import { registerTrustedMutations } from './server/trustedMutations';
+import { registerClans } from './server/clans';
 import { registerSquadChat, takeAiQuota } from './server/squadChat';
 import { registerPayments } from './server/payments';
 import { registerContentFactory } from './server/contentFactory/routes';
@@ -55,6 +56,7 @@ app.use(['/api/ai', '/api/question-bank', '/api/mock-unt'], createUserRateLimit(
 // Daily ceiling per account across every AI route, so one script cannot drain the Gemini quota.
 app.use('/api/ai', createUserRateLimit(400, 24 * 60 * 60 * 1000));
 app.use('/api/groups/join', createUserRateLimit(10));
+app.use('/api/clans', createUserRateLimit(60));
 // XP, Flow, story and payment writes: generous for people, too slow for a script.
 app.use(['/api/learning', '/api/flow', '/api/story'], createUserRateLimit(90));
 app.use('/api/payments', createUserRateLimit(15));
@@ -69,6 +71,7 @@ app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
 registerTrustedMutations(app);
+registerClans(app);
 registerSquadChat(app);
 registerPayments(app);
 registerContentFactory(app);

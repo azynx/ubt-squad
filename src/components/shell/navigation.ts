@@ -20,6 +20,7 @@ import {
   MessageSquare,
   Send,
   Settings2,
+  Shield,
   Swords,
   Trophy,
   Users,
@@ -100,6 +101,7 @@ export const NAV_GROUPS: NavGroup[] = [
     ru: 'SQUAD',
     items: [
       { id: 'team', kk: 'Біздің сквад', ru: 'Наш сквад', icon: Users },
+      { id: 'clans', kk: 'Кландар мен лига', ru: 'Кланы и лига', icon: Shield },
       { id: 'study', kk: 'Бірге оқу', ru: 'Учиться вместе', icon: Video },
       { id: 'chat', kk: 'Сквад чаты', ru: 'Чат сквада', icon: MessageSquare },
       { id: 'battle', kk: 'Достар шайқасы', ru: 'Битва друзей', icon: Swords },
@@ -121,7 +123,7 @@ export const TAB_BAR: NavItem[] = [
   NAV_GROUPS[0].items[0],
   { id: 'courses', kk: 'Оқу', ru: 'Учёба', icon: GraduationCap, aliases: NAV_GROUPS[1].items.flatMap(item => [item.id, ...(item.aliases || [])]) },
   { id: 'study', kk: 'Бірге', ru: 'Вместе', icon: Video },
-  { id: 'team', kk: 'Сквад', ru: 'Сквад', icon: Users, aliases: ['chat', 'battle', 'challenges', 'championship'] },
+  { id: 'team', kk: 'Сквад', ru: 'Сквад', icon: Users, aliases: ['chat', 'battle', 'challenges', 'championship', 'clans'] },
 ];
 
 export function isNavItemActive(item: NavItem, activeTab: string) {

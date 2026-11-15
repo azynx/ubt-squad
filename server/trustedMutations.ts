@@ -12,6 +12,7 @@ import type { Express, RequestHandler } from 'express';
 import { createHash } from 'node:crypto';
 import { FieldValue } from 'firebase-admin/firestore';
 import { serverDb } from './firebaseServer';
+import { clanRewardHook } from './clans';
 import { AuthenticatedRequest } from './apiAuth';
 import { ALL_COMBINED_STARTER_QUESTIONS } from '../src/data/questionBank';
 import { HISTORY_DRILL_QUESTIONS } from '../src/data/questionBank/historyDrill/all';
@@ -167,7 +168,10 @@ async function reward(uid: string, body: any): Promise<any> {
     const member = memberRef ? await tx.get(memberRef) : null;
     const groupRef = member?.exists ? serverDb.doc(`groups/${groupId}`) : null;
     const group = groupRef ? await tx.get(groupRef) : null;
+    // Clan points and the weekly league: read inside the same transaction, written below.
+    const addClanXp = await clanRewardHook(tx, uid, user);
     tx.update(userRef, stats);
+    addClanXp?.(xp);
     if (memberRef && member?.exists) tx.update(memberRef, stats);
     if (groupRef && group?.exists) tx.update(groupRef, { currentXp: FieldValue.increment(xp) });
     tx.set(marker, { uid, kind, key, xp, awardedAt: new Date().toISOString() });
