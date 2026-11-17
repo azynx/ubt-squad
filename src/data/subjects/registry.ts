@@ -1,4 +1,4 @@
-import type { QuestionModule, SubjectContent, SubjectQuestion } from './types';
+import type { KonspektModule, KonspektTopic, QuestionModule, SubjectContent, SubjectQuestion } from './types';
 
 export { SUBJECTS, subjectMeta, type SubjectMeta } from './meta';
 
@@ -28,6 +28,21 @@ export function loadSubjectQuestions(subjectId: string): Promise<SubjectQuestion
     p = Promise.all(files.map(([, load]) => load())).then((mods) => mods.flatMap((m) => m.questions));
     p.catch(() => questionCache.delete(subjectId));
     questionCache.set(subjectId, p);
+  }
+  return p;
+}
+
+const konspektLoaders = import.meta.glob<KonspektModule>('./*/konspekt/*.ts');
+const konspektCache = new Map<string, Promise<Record<string, KonspektTopic>>>();
+/** The written notes of a subject, keyed by official topic id (empty until notes are added). */
+export function loadSubjectKonspekt(subjectId: string): Promise<Record<string, KonspektTopic>> {
+  let p = konspektCache.get(subjectId);
+  if (!p) {
+    const files = Object.entries(konspektLoaders).filter(([path]) => path.startsWith(`./${subjectId}/konspekt/`));
+    p = Promise.all(files.map(([, load]) => load())).then((mods) =>
+      Object.fromEntries(mods.flatMap((m) => m.konspekt ?? []).map((t) => [t.topicId, t])));
+    p.catch(() => konspektCache.delete(subjectId));
+    konspektCache.set(subjectId, p);
   }
   return p;
 }

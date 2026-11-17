@@ -25,7 +25,23 @@ import { isPublicPublishedQuestion } from '../src/utils/questionPublication';
 import { normalizeLegacyQuestion } from '../src/types/canonicalQuestion';
 
 const hash = (value: string) => createHash('sha256').update(value).digest('hex');
-const day = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Almaty' }).format(new Date());
+const day = (offsetDays = 0) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Almaty' }).format(new Date(Date.now() + offsetDays * 86_400_000));
+
+/**
+ * Day streak (the flame): any rewarded study on a new Almaty day extends it if the last study day
+ * was yesterday, otherwise it starts again at 1. Returns only the fields that change.
+ */
+export function streakFields(user: Record<string, unknown>): Record<string, unknown> {
+  const today = day();
+  const last = typeof user.lastStudyDate === 'string' ? user.lastStudyDate : '';
+  if (last === today) return {};
+  const streak = last === day(-1) ? Math.max(1, number(user.streak)) + 1 : 1;
+  return { streak, lastStudyDate: today, longestStreak: Math.max(number(user.longestStreak), streak) };
+}
+const slug = (value: unknown): string => {
+  if (typeof value !== 'string' || !/^[A-Za-z0-9_@.:-]{1,160}$/.test(value)) throw new Error('Invalid id');
+  return value;
+};
 const id = (value: unknown): string => {
   if (typeof value !== 'string' || !value || value.length > 240 || value.includes('/')) throw new Error('Invalid document ID');
   return value;
@@ -107,6 +123,17 @@ async function reward(uid: string, body: any): Promise<any> {
     } else xp = 35;
     key = `${kind}:${sessionId}`;
   } else if (kind === 'daily') { key = `${today}:daily`; xp = 300; }
+  else if (kind === 'lesson') {
+    // A one-minute lesson of «Пәндер»: paid once per lesson, ever.
+    key = `lesson:${slug(body.subjectId)}/${slug(body.blockId)}`;
+    xp = 15;
+  } else if (kind === 'subjectTest') {
+    // A topic, section or subject test of «Пәндер»: 3 XP per right answer, once per test a day.
+    const total = Math.min(20, Math.max(1, Math.floor(number(body.total))));
+    const right = Math.min(total, Math.max(0, Math.floor(number(body.correct))));
+    key = `${today}:stest:${slug(body.subjectId)}/${slug(body.testId)}`;
+    xp = Math.max(5, right * 3);
+  }
   else throw new Error('Unknown reward');
   const userRef = serverDb.doc(`users/${uid}`);
   const marker = serverDb.doc(`learningRewards/${hash(`${uid}:${key}`)}`);
@@ -118,7 +145,7 @@ async function reward(uid: string, body: any): Promise<any> {
     if (!userSnap.exists) throw new Error('User profile not found');
     const user = userSnap.data()!;
     if (paid.exists) return { xpAwarded: 0, stats: user };
-    const daily = { history: 0, math: 0, questions: 0, minutes: 0, feynman: 0, lastStudyAt: 0, ...dailySnap.data() };
+    const daily = { history: 0, math: 0, questions: 0, minutes: 0, feynman: 0, lessons: 0, tests: 0, lastStudyAt: 0, ...dailySnap.data() };
     // A session of N minutes cannot be claimed sooner than ~N minutes after the previous one.
     if (kind === 'study' && Date.now() - number(daily.lastStudyAt) < minutes * 48_000) throw new Error('Study session was submitted too soon');
     if (kind === 'daily') {
@@ -148,8 +175,11 @@ async function reward(uid: string, body: any): Promise<any> {
       }
     }
     // Bound self-reported practice rewards; no client-controlled numeric grant.
-    if ((kind === 'question' && daily.questions >= 100) || (kind === 'study' && daily.minutes + minutes > 240) || (kind === 'feynman' && daily.feynman >= 10)) throw new Error('Daily reward limit reached');
-    const stats: any = { xp: number(user.xp) + xp, weeklyXp: number(user.weeklyXp) + xp };
+    if ((kind === 'question' && daily.questions >= 100) || (kind === 'study' && daily.minutes + minutes > 240) || (kind === 'feynman' && daily.feynman >= 10)
+      || (kind === 'lesson' && daily.lessons >= 60) || (kind === 'subjectTest' && daily.tests >= 20)) throw new Error('Daily reward limit reached');
+    const stats: any = { xp: number(user.xp) + xp, weeklyXp: number(user.weeklyXp) + xp, ...streakFields(user) };
+    if (kind === 'lesson') daily.lessons++;
+    if (kind === 'subjectTest') daily.tests++;
     if (kind === 'question') {
       stats.totalQuestions = number(user.totalQuestions) + 1;
       stats.correctQuestions = number(user.correctQuestions) + (correct ? 1 : 0);
@@ -200,7 +230,7 @@ async function flowAnswer(uid: string, body: any): Promise<any> {
     const aggregate = { postId, answerCount: number(stats.answerCount) + 1, correctCount: number(stats.correctCount) + (correct ? 1 : 0), optionCounts: { A: 0, B: 0, C: 0, D: 0, ...stats.optionCounts, [body.selectedAnswer]: number(stats.optionCounts?.[body.selectedAnswer]) + 1 }, updatedAt: response.answeredAt };
     tx.create(ref, response); tx.set(statRef, aggregate);
     if (!post.virtual) tx.update(serverDb.doc(`flowPosts/${postId}`), { answerCount: aggregate.answerCount, correctCount: aggregate.correctCount, optionCounts: aggregate.optionCounts });
-    if (userSnap.exists) tx.update(userRef, { totalFlowAnswers: number(user.totalFlowAnswers) + 1, totalFlowCorrect: number(user.totalFlowCorrect) + (correct ? 1 : 0), flowCurrentCombo: combo, bestCombo: Math.max(number(user.bestCombo), combo), bossesDefeated: number(user.bossesDefeated) + (correct && number(stats.answerCount) >= 20 && number(stats.correctCount) / number(stats.answerCount) <= 0.35 ? 1 : 0) });
+    if (userSnap.exists) tx.update(userRef, { ...streakFields(user), totalFlowAnswers: number(user.totalFlowAnswers) + 1, totalFlowCorrect: number(user.totalFlowCorrect) + (correct ? 1 : 0), flowCurrentCombo: combo, bestCombo: Math.max(number(user.bestCombo), combo), bossesDefeated: number(user.bossesDefeated) + (correct && number(stats.answerCount) >= 20 && number(stats.correctCount) / number(stats.answerCount) <= 0.35 ? 1 : 0) });
     return { isFirstAnswer: true, response };
   });
 }

@@ -28,6 +28,7 @@ import { SquadVerificationBadge } from '../common/SquadVerificationBadge';
 import { UserAvatar } from '../common/UserAvatar';
 import { RankCard } from '../../features/rank/RankCard';
 import { ANIME_AVATARS } from '../../features/avatars/animeAvatars';
+import { AccountSection } from './AccountSection';
 import { CreatorProfileData } from '../../types/flow';
 
 interface UserProfileModalProps {
@@ -347,7 +348,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             {/* Mascot Emojis Row */}
             <div className="pt-1">
               <div className="text-[10px] text-slate-400 font-semibold mb-1.5">
-                Немесе сквад талисмандарынан таңдаңыз:
+                Немесе аниме аватарлардан таңда:
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {POPULAR_MASCOTS.map((emoji) => (
@@ -497,6 +498,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               })}
             </div>
           </div>
+
+          {!isOnboarding && <AccountSection />}
 
           {/* Error Message */}
           {saveError && (

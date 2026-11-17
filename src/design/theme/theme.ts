@@ -56,7 +56,8 @@ function write(key: string, value: string) {
 
 export function getThemeChoice(): ThemeChoice {
   const v = read(THEME_KEY) as ThemeChoice | null;
-  return v && THEMES.includes(v) ? v : 'auto';
+  // New visitors start on the dark look; «Жүйе бойынша» stays one tap away in Appearance.
+  return v && THEMES.includes(v) ? v : 'dark';
 }
 
 export function getAccentChoice(): AccentChoice {

@@ -4,6 +4,7 @@ import { usePersonalStudy } from '../hooks/usePersonalStudy';
 import {recordSubjectStudySession} from '../services/personalStudyService';
 import { apiFetch } from '../lib/apiFetch';
 import { removeUndefined } from '../utils/firestorePayload';
+import { almatyDay, liveStreak } from '../utils/streak';
 const memberProfile = (user: SquadMember) => Object.fromEntries(Object.entries(user).filter(([key]) => ['id', 'email', 'name', 'displayName', 'avatar', 'username', 'bio', 'selectedSubjects', 'status', 'statusText', 'lastSeen', 'targetToday', 'strongestSubject', 'weakestSubject', 'isCurrentUser', 'xp', 'weeklyXp', 'streak', 'questionsToday', 'totalQuestions', 'correctQuestions', 'accuracy', 'studyMinutes'].includes(key)));
 import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
 import { newMessageId, sendChat, watchChat } from '../features/chat/chatStore';
@@ -16,7 +17,8 @@ import {
   signInWithPopup,
   signInWithRedirect,
   signOut,
-  sendPasswordResetEmail
+  sendPasswordResetEmail,
+  sendEmailVerification,
 } from 'firebase/auth';
 import {
   doc,
@@ -206,6 +208,9 @@ interface AppContextType extends Omit<ReturnType<typeof usePersonalStudy>, 'dail
   triggerCelebration: () => void;
   addXpNotification: (amount: number, message: string) => void;
   completeDailyMission: () => Promise<void>;
+  /** XP for a finished one-minute lesson of «Пәндер» (paid once per lesson) and for its tests. */
+  rewardSubjectLesson: (subjectId: string, blockId: string) => void;
+  rewardSubjectTest: (subjectId: string, testId: string, correct: number, total: number) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -335,7 +340,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         statusText: data.statusText || 'Оқуға дайын',
         xp: data.xp || 0,
         weeklyXp: data.weeklyXp || 0,
-        streak: data.streak || 1,
+        streak: liveStreak(data),
         questionsToday: data.questionsToday || 0,
         targetToday: data.targetToday || 30,
         totalQuestions: data.totalQuestions || 0,
@@ -367,6 +372,25 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         updates.username = data.username || 'ali';
         updates.verifiedAt = data.verifiedAt || new Date().toISOString();
         updates.verifiedBy = 'System';
+      }
+      // The founder tries every locked feature: plenty of XP (so plenty of Алтын: 1 per 10 XP),
+      // a long day streak and solid test stats. Total XP only, so weekly leaderboards stay fair.
+      if (isFounder) {
+        const FOUNDER_XP = 1_000_000;
+        const FOUNDER_STREAK = 365;
+        if (!(Number(data.xp) >= FOUNDER_XP)) { updates.xp = FOUNDER_XP; userProfile.xp = FOUNDER_XP; }
+        if (!(Number(data.streak) >= FOUNDER_STREAK) || data.lastStudyDate !== almatyDay()) {
+          updates.streak = Math.max(FOUNDER_STREAK, Number(data.streak) || 0);
+          updates.lastStudyDate = almatyDay();
+          updates.longestStreak = Math.max(Number(data.longestStreak) || 0, updates.streak);
+          userProfile.streak = updates.streak;
+        }
+        if (!(Number(data.totalQuestions) >= 1_000)) {
+          updates.totalQuestions = 1_000;
+          updates.correctQuestions = 950;
+          updates.accuracy = 95;
+          Object.assign(userProfile, { totalQuestions: 1_000, correctQuestions: 950, accuracy: 95 });
+        }
       }
       updates.status = 'online';
       updates.lastSeen = new Date().toISOString();
@@ -686,7 +710,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
               statusText: data.statusText || '',
               xp: data.xp || 0,
               weeklyXp: data.weeklyXp || 0,
-              streak: data.streak || 1,
+              streak: liveStreak(data),
               questionsToday: data.questionsToday || 0,
               targetToday: data.targetToday || 30,
               totalQuestions: data.totalQuestions || 0,
@@ -905,6 +929,9 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     }
 
     const user = cred.user;
+    // The address must be real: the app waits for its confirmation (src/features/auth/VerifyEmailGate.tsx).
+    try { if (localStorage.getItem('ubt_landing_language') === 'ru') auth.languageCode = 'ru'; } catch { /* default language */ }
+    sendEmailVerification(user).catch((e) => console.warn('[auth:verify] Verification e-mail note:', e?.code || e));
 
     // Stage 2: [auth:profile]
     // Registration must distinguish AUTH ACCOUNT CREATED vs PROFILE SETUP FAILED
@@ -1206,8 +1233,25 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     const response = await apiFetch('/api/learning/reward', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...params, groupId: currentGroup?.id }) });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || 'XP could not be saved');
-    setCurrentUser(prev => ({ ...prev, ...result.stats }));
+    setCurrentUser(prev => ({ ...prev, ...result.stats, streak: liveStreak(result.stats || prev) }));
     return result.xpAwarded as number;
+  };
+
+  const rewardNote = (err: unknown) => {
+    const message = err instanceof Error ? err.message : '';
+    addXpNotification(0, /limit/i.test(message) ? 'Бүгінгі XP лимиті толды — ертең жалғастыр!' : 'XP сақталмады. Интернетті тексер.');
+  };
+  const rewardSubjectLesson = (subjectId: string, blockId: string) => {
+    if (!firebaseUser) return;
+    requestReward({ kind: 'lesson', subjectId, blockId })
+      .then(awarded => { if (awarded > 0) addXpNotification(awarded, `Сабақ өтілді! +${awarded} XP`); })
+      .catch(rewardNote);
+  };
+  const rewardSubjectTest = (subjectId: string, testId: string, correct: number, total: number) => {
+    if (!firebaseUser) return;
+    requestReward({ kind: 'subjectTest', subjectId, testId, correct, total })
+      .then(awarded => { if (awarded > 0) addXpNotification(awarded, `Тест аяқталды! +${awarded} XP`); })
+      .catch(rewardNote);
   };
 
   // 9. Answer Question & XP System
@@ -1642,7 +1686,9 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         resolveChallenge,
         triggerCelebration,
         addXpNotification,
-        completeDailyMission
+        completeDailyMission,
+        rewardSubjectLesson,
+        rewardSubjectTest
       }}
     >
       {children}
