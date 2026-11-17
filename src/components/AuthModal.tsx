@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useApp, normalizeEmail } from '../context/AppContext';
 import { inAppBrowserName } from '../lib/inAppBrowser';
+import { useShellLanguage } from './shell/navigation';
 import { getFriendlyAuthErrorMessage, AuthStage, AuthStageError } from '../lib/firebase';
 import { AuthArt } from '../features/auth/AuthArt';
 import { HERO_SETUP_PENDING } from '../features/auth/HeroSetup';
@@ -50,6 +51,8 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
     profileSetupError,
     isAuthenticated
   } = useApp();
+  const [language] = useShellLanguage();
+  const t = (kk: string, ru: string) => (language === 'ru' ? ru : kk);
 
   const [mode, setMode] = useState<'login' | 'register' | 'forgot'>(initialMode);
   const [inApp] = useState(() => inAppBrowserName());
@@ -95,7 +98,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (mode === 'register' && !agreed) {
-      setErrorMessage('Тіркелу үшін Пайдаланушы келісімі мен Құпиялылық саясатына келісуің керек');
+      setErrorMessage(t('Тіркелу үшін Пайдаланушы келісімі мен Құпиялылық саясатына келісуің керек', 'Для регистрации нужно согласиться с Пользовательским соглашением и Политикой конфиденциальности'));
       return;
     }
     setErrorMessage('');
@@ -140,7 +143,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
           });
         }
         await resetPassword(cleanEmail);
-        setSuccessMessage('Құпиясөзді қалпына келтіру сілтемесі email-ге жіберілді!');
+        setSuccessMessage(t('Құпиясөзді қалпына келтіру сілтемесі email-ге жіберілді!', 'Ссылка для восстановления пароля отправлена на email!'));
       }
     } catch (err: unknown) {
       sessionStorage.removeItem(HERO_SETUP_PENDING);
@@ -158,7 +161,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
     try {
       await retryProfileSetup();
       setStageError(null);
-      setSuccessMessage('Профиль сәтті бапталды! Штабқа қош келдіңіз.');
+      setSuccessMessage(t('Профиль сәтті бапталды! Қош келдің.', 'Профиль настроен! Добро пожаловать.'));
     } catch (err: unknown) {
       const friendly = getFriendlyAuthErrorMessage(err);
       setStageError(friendly);
@@ -177,7 +180,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
     } catch (err: unknown) {
       const friendly = getFriendlyAuthErrorMessage(err);
       setStageError(friendly);
-      setErrorMessage(friendly.message.includes('popup-closed-by-user') ? 'Кіру терезесі жабылды' : friendly.message);
+      setErrorMessage(friendly.message);
     } finally {
       setLoading(false);
     }
@@ -189,13 +192,13 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
       <div className="ax-panel">
       <div className="ax-card space-y-4">
         <div className="relative">
-          <h2 className="ax-title">{mode === 'register' ? 'Жаңа батыр, қош келдің!' : mode === 'forgot' ? 'Құпиясөзді қалпына келтір' : 'Қайта оралдың, батыр!'}</h2>
-          <p className="ax-sub">{mode === 'register' ? 'Аккаунт аш, поштаңды раста, сосын аватар мен атыңды таңдайсың.' : 'Сквадың сені күтіп тұр. Жолыңды жалғастыр.'}</p>
+          <h2 className="ax-title">{mode === 'register' ? t('Жаңа батыр, қош келдің!', 'Добро пожаловать, новый герой!') : mode === 'forgot' ? t('Құпиясөзді қалпына келтір', 'Восстанови пароль') : t('Қайта оралдың, батыр!', 'С возвращением, герой!')}</h2>
+          <p className="ax-sub">{mode === 'register' ? t('Аккаунт аш, поштаңды раста, сосын аватар мен атыңды таңдайсың.', 'Создай аккаунт, подтверди почту, потом выбери аватар и имя.') : t('Сквадың сені күтіп тұр. Жолыңды жалғастыр.', 'Твой сквад ждёт. Продолжай путь.')}</p>
 
           {invitedFromCode && (
             <div className="mt-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-sm font-bold flex items-center justify-center gap-2">
               <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>Досыңыз сізді «{invitedFromCode}» сквадына шақырды! Тіркеліп, бірге оқуды бастаңыз.</span>
+              <span>{t(`Досың сені «${invitedFromCode}» сквадына шақырды! Тіркеліп, бірге оқуды баста.`, `Друг пригласил тебя в сквад «${invitedFromCode}»! Зарегистрируйся и учитесь вместе.`)}</span>
             </div>
           )}
         </div>
@@ -209,14 +212,14 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
               className="w-full min-h-[52px] px-4 bg-white text-slate-900 hover:bg-slate-100 rounded-2xl text-base font-extrabold flex items-center justify-center gap-3 shadow-lg transition-colors active:scale-[0.98] disabled:opacity-50"
             >
               <GoogleMark />
-              Google арқылы жалғастыру
+              {t('Google арқылы жалғастыру', 'Продолжить через Google')}
             </button>
             <p className="text-xs text-slate-400 text-center leading-snug">
-              Бір батырма: жаңа болсаң — аккаунт бірден ашылады, бұрын тіркелсең — кіресің.
+              {t('Бір батырма: жаңа болсаң — аккаунт бірден ашылады, бұрын тіркелсең — кіресің.', 'Одна кнопка: если ты новый — аккаунт создастся сразу, если уже зарегистрирован — войдёшь.')}
             </p>
             <div className="flex items-center gap-3" aria-hidden="true">
               <div className="flex-1 border-t border-slate-700/70" />
-              <span className="text-xs text-slate-500 shrink-0">немесе пошта арқылы</span>
+              <span className="text-xs text-slate-500 shrink-0">{t('немесе пошта арқылы', 'или по почте')}</span>
               <div className="flex-1 border-t border-slate-700/70" />
             </div>
           </div>
@@ -236,7 +239,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
               mode === 'login' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-white'
             }`}
           >
-            Кіру
+            {t('Кіру', 'Вход')}
           </button>
           <button
             type="button"
@@ -250,7 +253,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
               mode === 'register' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-white'
             }`}
           >
-            Тіркелу
+            {t('Тіркелу', 'Регистрация')}
           </button>
         </div>
 
@@ -259,10 +262,10 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
           <div className="p-4 bg-amber-500/10 border border-amber-500/40 rounded-2xl space-y-3">
             <div className="flex items-center gap-2 text-amber-300 font-bold text-sm uppercase tracking-wide">
               <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>AUTH ACCOUNT CREATED</span>
+              <span>{t('Аккаунт ашылды', 'Аккаунт создан')}</span>
             </div>
             <p className="text-sm text-amber-200/90 leading-relaxed">
-              {stageError?.message || profileSetupError || 'Аккаунт Firebase жүйесінде ашылды, бірақ оқушы профилін сақтау кезінде кідіріс болды [auth:profile].'}
+              {stageError?.message || profileSetupError || t('Аккаунт ашылды, бірақ профиль сақталмады.', 'Аккаунт создан, но профиль не сохранился.')}
             </p>
             <button
               type="button"
@@ -273,12 +276,12 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
               {loading ? (
                 <>
                   <RefreshCw className="w-4 h-4 animate-spin" />
-                  Бапталуда...
+                  {t('Бапталуда...', 'Настраиваем...')}
                 </>
               ) : (
                 <>
                   <RefreshCw className="w-4 h-4" />
-                  Профильді қайта баптау (Retry)
+                  {t('Профильді қайта баптау', 'Настроить профиль заново')}
                 </>
               )}
             </button>
@@ -289,7 +292,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
         {inApp && (
           <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl text-sm text-amber-200 space-y-2">
             <p>
-              {inApp} ішінде Google арқылы кіру жұмыс істемейді. Пошта арқылы кір немесе сілтемені Safari не Chrome-да аш.
+              {t(`${inApp} ішінде Google арқылы кіру жұмыс істемейді. Пошта арқылы кір немесе сілтемені Safari не Chrome-да аш.`, `В ${inApp} вход через Google не работает. Войди по почте или открой ссылку в Safari или Chrome.`)}
             </p>
             <button
               type="button"
@@ -299,7 +302,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
               }}
               className="min-h-11 px-3 rounded-lg bg-amber-500 text-slate-950 font-bold"
             >
-              {linkCopied ? 'Көшірілді' : 'Сілтемені көшіру'}
+              {linkCopied ? t('Көшірілді', 'Скопировано') : t('Сілтемені көшіру', 'Скопировать ссылку')}
             </button>
           </div>
         )}
@@ -321,10 +324,10 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
           {mode === 'register' && (
             <>
               <details className="ax-invite">
-                <summary>Шақыру коды бар ма?</summary>
+                <summary>{t('Шақыру коды бар ма?', 'Есть код приглашения?')}</summary>
               <div>
                 <label className="block text-sm font-semibold text-slate-300 mb-1">
-                  Сквад шақыру коды (Қосылу үшін)
+                  {t('Сквадқа шақыру коды', 'Код приглашения в сквад')}
                 </label>
                 <div className="relative">
                   <KeyRound className="w-4 h-4 text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -341,7 +344,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
                   />
                 </div>
                 <p className="text-xs text-slate-500 mt-1">
-                  Достарыңыздың тобына автоматты қосыласыз (мысалы: {currentGroup?.inviteCode || 'KOKTUMA-26'})
+                  {t('Достарыңның тобына автоматты қосыласың', 'Ты автоматически попадёшь в группу друзей')} ({t('мысалы', 'например')}: {currentGroup?.inviteCode || 'KOKTUMA-26'})
                 </p>
               </div>
               </details>
@@ -350,7 +353,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
 
           <div>
             <label className="block text-sm font-semibold text-slate-300 mb-1">
-              Email пошта
+              {t('Email пошта', 'Email')}
             </label>
             <div className="relative">
               <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -373,7 +376,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
             <div>
               <div className="flex items-center justify-between mb-1">
                 <label className="text-sm font-semibold text-slate-300">
-                  Құпиясөз
+                  {t('Құпиясөз', 'Пароль')}
                 </label>
                 {mode === 'login' && (
                   <button
@@ -385,7 +388,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
                     }}
                     className="text-xs text-amber-400 hover:underline"
                   >
-                    Құпиясөзді ұмыттыңыз ба?
+                    {t('Құпиясөзді ұмыттың ба?', 'Забыл пароль?')}
                   </button>
                 )}
               </div>
@@ -411,7 +414,11 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
             <label className="flex items-start gap-2.5 text-xs leading-snug text-slate-300 cursor-pointer">
               <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} required className="mt-0.5 w-4 h-4 accent-amber-500 shrink-0" />
               <span>
-                <a href="/legal/terms.html" target="_blank" rel="noreferrer" className="underline text-amber-300">Пайдаланушы келісімін</a> оқыдым және қабылдаймын, дербес деректерімді <a href="/legal/privacy.html" target="_blank" rel="noreferrer" className="underline text-amber-300">Құпиялылық саясатына</a> сәйкес өңдеуге келісемін. 18-ге толмасам, ата-анамның (заңды өкілімнің) келісімі бар.
+                {language === 'ru' ? (
+                  <>Я прочитал(а) и принимаю <a href="/legal/terms.html" target="_blank" rel="noreferrer" className="underline text-amber-300">Пользовательское соглашение</a> и согласен(на) на обработку персональных данных по <a href="/legal/privacy.html" target="_blank" rel="noreferrer" className="underline text-amber-300">Политике конфиденциальности</a>. Если мне нет 18 лет, у меня есть согласие родителей (законного представителя).</>
+                ) : (
+                  <><a href="/legal/terms.html" target="_blank" rel="noreferrer" className="underline text-amber-300">Пайдаланушы келісімін</a> оқыдым және қабылдаймын, дербес деректерімді <a href="/legal/privacy.html" target="_blank" rel="noreferrer" className="underline text-amber-300">Құпиялылық саясатына</a> сәйкес өңдеуге келісемін. 18-ге толмасам, ата-анамның (заңды өкілімнің) келісімі бар.</>
+                )}
               </span>
             </label>
           )}
@@ -424,18 +431,18 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
             {loading ? (
               <>
                 <RefreshCw className="w-4 h-4 animate-spin" />
-                Жүктелуде...
+                {t('Жүктелуде...', 'Загрузка...')}
               </>
             ) : mode === 'login' ? (
               <>
-                Штабқа кіру <ArrowRight className="w-4 h-4" />
+                {t('Штабқа кіру', 'Войти')} <ArrowRight className="w-4 h-4" />
               </>
             ) : mode === 'register' ? (
               <>
-                Аккаунт ашу және қосылу <Sparkles className="w-4 h-4" />
+                {t('Аккаунт ашу', 'Создать аккаунт')} <Sparkles className="w-4 h-4" />
               </>
             ) : (
-              <>Сілтеме жіберу</>
+              <>{t('Сілтеме жіберу', 'Отправить ссылку')}</>
             )}
           </button>
         </form>
@@ -443,7 +450,11 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
         {mode !== 'forgot' && (
           <div className="pt-2">
             <p className="text-[11px] leading-snug text-slate-400 text-center mt-2">
-              Жалғастыру арқылы <a href="/legal/terms.html" target="_blank" rel="noreferrer" className="underline text-slate-300">Пайдаланушы келісімі</a> мен <a href="/legal/privacy.html" target="_blank" rel="noreferrer" className="underline text-slate-300">Құпиялылық саясатын</a> қабылдайсың.
+              {language === 'ru' ? (
+                <>Продолжая, ты принимаешь <a href="/legal/terms.html" target="_blank" rel="noreferrer" className="underline text-slate-300">Пользовательское соглашение</a> и <a href="/legal/privacy.html" target="_blank" rel="noreferrer" className="underline text-slate-300">Политику конфиденциальности</a>.</>
+              ) : (
+                <>Жалғастыру арқылы <a href="/legal/terms.html" target="_blank" rel="noreferrer" className="underline text-slate-300">Пайдаланушы келісімі</a> мен <a href="/legal/privacy.html" target="_blank" rel="noreferrer" className="underline text-slate-300">Құпиялылық саясатын</a> қабылдайсың.</>
+              )}
             </p>
           </div>
         )}
@@ -460,14 +471,14 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
               }}
               className="text-sm text-slate-400 hover:text-white"
             >
-              ← Кіру бөліміне қайту
+              {t('← Кіру бөліміне қайту', '← Назад ко входу')}
             </button>
           </div>
         )}
 
         <div className="p-3 bg-slate-950/60 rounded-xl border border-slate-800/80 flex items-center gap-2.5 text-xs text-slate-400">
           <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-          <span>Firebase Authentication арқылы әрбір оқушының мәліметтері шифрланып, қауіпсіз сақталады.</span>
+          <span>{t('Әр оқушының деректері Firebase Authentication арқылы шифрланып, қауіпсіз сақталады.', 'Данные каждого ученика хранятся зашифрованно и безопасно в Firebase Authentication.')}</span>
         </div>
       </div>
       </div>
