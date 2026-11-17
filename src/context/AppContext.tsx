@@ -17,7 +17,8 @@ import {
   signInWithPopup,
   signInWithRedirect,
   signOut,
-  sendPasswordResetEmail
+  sendPasswordResetEmail,
+  sendEmailVerification,
 } from 'firebase/auth';
 import {
   doc,
@@ -928,6 +929,8 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     }
 
     const user = cred.user;
+    // The address must be real: the app waits for its confirmation (src/features/auth/VerifyEmailGate.tsx).
+    sendEmailVerification(user).catch((e) => console.warn('[auth:verify] Verification e-mail note:', e?.code || e));
 
     // Stage 2: [auth:profile]
     // Registration must distinguish AUTH ACCOUNT CREATED vs PROFILE SETUP FAILED

@@ -2,46 +2,59 @@ import React from 'react';
 import { BrandGlyph } from '../../components/shell/BrandMark';
 import { ANIME_AVATARS } from '../avatars/animeAvatars';
 
-/** Steppe at dusk with a hero in front: the anime half of the sign-in screen. */
+/** Where each avatar card floats: left and top in %, size in % of the art's width, tilt. */
+const SPOTS: { x: number; y: number; s: number; r: number }[] = [
+  { x: 30, y: 28, s: 42, r: -4 },
+  { x: 6, y: 12, s: 26, r: -10 },
+  { x: 70, y: 10, s: 24, r: 9 },
+  { x: 4, y: 58, s: 28, r: 7 },
+  { x: 70, y: 52, s: 27, r: -8 },
+  { x: 36, y: 74, s: 22, r: 5 },
+  { x: 80, y: 82, s: 17, r: 12 },
+];
+
+/** Night sky with the avatars a student can pick: the picture half of the sign-in screen. */
 export function AuthArt({ registering }: { registering: boolean }) {
-  const hero = ANIME_AVATARS[registering ? 2 : 0];
+  const order = registering ? [...ANIME_AVATARS.slice(2), ...ANIME_AVATARS.slice(0, 2)] : ANIME_AVATARS;
   return (
     <aside className="ax-art" aria-hidden="true">
       <svg className="ax-sky" viewBox="0 0 800 900" preserveAspectRatio="xMidYMax slice">
         <defs>
-          <linearGradient id="ax-dusk" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#120a2e" />
-            <stop offset="0.45" stopColor="#3f1c86" />
-            <stop offset="0.72" stopColor="#ff5fa2" />
-            <stop offset="0.9" stopColor="#ffc46b" />
+          <linearGradient id="ax-night" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#07060f" />
+            <stop offset="0.55" stopColor="#140d2e" />
+            <stop offset="1" stopColor="#2a1450" />
           </linearGradient>
+          <radialGradient id="ax-glow" cx="50%" cy="45%" r="50%">
+            <stop offset="0" stopColor="#6d4bff" stopOpacity="0.35" />
+            <stop offset="1" stopColor="#6d4bff" stopOpacity="0" />
+          </radialGradient>
         </defs>
-        <rect width="800" height="900" fill="url(#ax-dusk)" />
-        <circle cx="560" cy="430" r="170" fill="#ffe9a8" opacity="0.92" />
+        <rect width="800" height="900" fill="url(#ax-night)" />
+        <circle cx="400" cy="420" r="380" fill="url(#ax-glow)" />
         <g fill="#fff">
-          {[[80, 90, 3], [190, 170, 2], [300, 60, 2.5], [430, 140, 2], [620, 80, 3], [720, 190, 2], [130, 280, 2], [700, 300, 2.5], [360, 240, 1.8]].map(([x, y, r], i) => (
+          {[[80, 90, 3], [190, 170, 2], [300, 60, 2.5], [430, 140, 2], [620, 80, 3], [720, 190, 2], [130, 280, 2], [700, 300, 2.5], [360, 240, 1.8], [520, 780, 2], [90, 820, 2.5]].map(([x, y, r], i) => (
             <circle key={i} className="ax-star" style={{ animationDelay: `${i * 0.4}s` }} cx={x} cy={y} r={r} />
           ))}
         </g>
-        <path d="M0 640 L140 500 L230 580 L340 450 L470 590 L590 490 L800 650 V900 H0Z" fill="#5a2a9c" opacity="0.75" />
-        <path d="M0 700 L180 590 L320 680 L500 570 L660 690 L800 620 V900 H0Z" fill="#33166e" />
-        <path d="M0 780 C200 720 420 800 800 730 V900 H0Z" fill="#180c3a" />
-        <g fill="#0e0824">
-          <path d="M90 770 C94 736 150 736 154 770 Z M150 770 C152 748 190 748 192 770Z" />
-          <path d="M116 742 l6 -12 l6 12Z" />
-        </g>
       </svg>
       <div className="ax-lines" />
-      <img className="ax-hero" key={hero.id} src={hero.cutout} alt="" />
+      <div className="ax-gallery">
+        {order.map((a, i) => {
+          const spot = SPOTS[i % SPOTS.length];
+          return (
+            <span key={a.id} className={`ax-pic${i === 0 ? ' ax-pic--main' : ''}`}
+              style={{ '--x': `${spot.x}%`, '--y': `${spot.y}%`, '--s': `${spot.s}%`, '--r': `${spot.r}deg`, '--d': `${i * 80}ms` } as React.CSSProperties}>
+              <img src={a.src} alt="" />
+            </span>
+          );
+        })}
+      </div>
       <div className="ax-brand">
         <BrandGlyph size={28} />
         <span>
           ҰБТ <b>SQUAD</b>
         </span>
-      </div>
-      <div className="ax-tag">
-        <b>{hero.name}</b>
-        <span>{hero.hero}</span>
       </div>
     </aside>
   );

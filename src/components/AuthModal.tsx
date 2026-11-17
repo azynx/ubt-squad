@@ -190,7 +190,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
       <div className="ax-card space-y-4">
         <div className="relative">
           <h2 className="ax-title">{mode === 'register' ? 'Жаңа батыр, қош келдің!' : mode === 'forgot' ? 'Құпиясөзді қалпына келтір' : 'Қайта оралдың, батыр!'}</h2>
-          <p className="ax-sub">{mode === 'register' ? 'Аккаунт аш, сосын кейіпкеріңді таңдайсың.' : 'Сквадың сені күтіп тұр. Жолыңды жалғастыр.'}</p>
+          <p className="ax-sub">{mode === 'register' ? 'Аккаунт аш, поштаңды раста, сосын аватар мен атыңды таңдайсың.' : 'Сквадың сені күтіп тұр. Жолыңды жалғастыр.'}</p>
 
           {invitedFromCode && (
             <div className="mt-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-sm font-bold flex items-center justify-center gap-2">

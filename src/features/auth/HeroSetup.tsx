@@ -74,7 +74,7 @@ export function HeroSetup() {
   const chosen = ANIME_AVATARS.find((a) => a.src === avatar);
 
   return (
-    <div className="hs" role="dialog" aria-modal="true" aria-label="Кейіпкеріңді жаса">
+    <div className="hs" role="dialog" aria-modal="true" aria-label="Аватар мен атыңды таңда">
       <div className="ax-lines" aria-hidden="true" />
       <div className="hs-card">
         <div className="hs-top">
@@ -88,14 +88,12 @@ export function HeroSetup() {
 
         {step === 0 && (
           <>
-            <h2>Кейіпкеріңді таңда</h2>
+            <h2>Аватарыңды таңда</h2>
             <p>Ол сенімен бірге ҰБТ жолынан өтеді.</p>
             <div className="hs-grid">
-              {ANIME_AVATARS.map((a) => (
-                <button key={a.id} type="button" className="hs-pick" data-on={avatar === a.src} onClick={() => setAvatar(a.src)}>
+              {ANIME_AVATARS.map((a, i) => (
+                <button key={a.id} type="button" className="hs-pick" data-on={avatar === a.src} aria-label={`${i + 1}-аватар`} onClick={() => setAvatar(a.src)}>
                   <img src={a.src} alt="" />
-                  <b>{a.name}</b>
-                  <small>{a.hero}</small>
                   {avatar === a.src && <Check className="hs-tick" size={18} />}
                 </button>
               ))}
