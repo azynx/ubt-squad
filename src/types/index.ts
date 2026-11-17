@@ -42,6 +42,9 @@ export interface SquadMember {
   xp?: number;
   weeklyXp?: number;
   streak?: number;
+  /** Almaty day of the last rewarded study (YYYY-MM-DD), written by the server. */
+  lastStudyDate?: string;
+  longestStreak?: number;
   questionsToday?: number;
   totalQuestions?: number;
   correctQuestions?: number;

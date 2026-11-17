@@ -124,3 +124,41 @@ export interface SubjectQuestion {
 export interface QuestionModule {
   questions: SubjectQuestion[];
 }
+
+/* ------------------------------------------------------------------------------------------
+ * Конспект: the full reading notes of a topic, written from the official textbooks.
+ * Lives in src/data/subjects/<subject>/konspekt/*.ts (any file names), each file exporting
+ * `export const konspekt: KonspektTopic[] = [...]`. Format and the AI Studio brief: docs/konspekt.md
+ * ------------------------------------------------------------------------------------------ */
+
+export interface KonspektSection {
+  /** Short heading of this part of the topic. */
+  heading: string;
+  /** The explanation. Paragraphs are separated by an empty line; a line starting with "- " is a bullet. */
+  text: string;
+  /** «Есте сақта»: the facts of this part a student must know for ҰБТ. */
+  remember?: string[];
+  /** Term and its meaning. */
+  terms?: [string, string][];
+  /** Year or date and what happened, in time order. */
+  dates?: [string, string][];
+  /** Formulas or rules in plain Unicode, e.g. "v = s / t". */
+  formulas?: string[];
+  /** A worked example: the task and its solution. */
+  example?: { problem: string; solution: string };
+  visual?: Visual;
+}
+
+export interface KonspektTopic {
+  /** Official topic id from src/curriculum/specifications/2026/<subject>.json, e.g. "history@2026/topic/01". */
+  topicId: string;
+  /** «ҰБТ-да жиі сұралады»: what the exam asks most often on this topic. */
+  examTips?: string[];
+  sections: KonspektSection[];
+  /** Textbook, grade, publisher, year and pages the notes follow. */
+  sources: string[];
+}
+
+export interface KonspektModule {
+  konspekt: KonspektTopic[];
+}

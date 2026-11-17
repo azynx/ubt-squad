@@ -7,6 +7,8 @@ const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0
 export const auth = getAuth(app);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId || '(default)');
 export const googleProvider = new GoogleAuthProvider();
+// Always show the account list, so a student on a shared phone picks their own Google account.
+googleProvider.setCustomParameters({ prompt: 'select_account' });
 
 export enum OperationType {
   READ = 'read',

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   BarChart3, BookOpen, Bot, CreditCard, Dumbbell, Flag, Gauge, Languages, LayoutGrid,
-  School, ShieldCheck, UserRound, Zap, ArrowRight, type LucideIcon,
+  Palette, School, ShieldCheck, UserRound, Users, Zap, ArrowRight, type LucideIcon,
 } from 'lucide-react';
 import { CHANGELOG, markAllSeen, readSeenId, type ChangelogSection } from './changelog';
 import { onWhatsNewOpen, openReport } from './bus';
@@ -21,6 +21,8 @@ export const SECTION_ICONS: Record<ChangelogSection, LucideIcon> = {
   flow: Zap,
   account: UserRound,
   feedback: Flag,
+  squad: Users,
+  appearance: Palette,
 };
 
 const MONTHS = {

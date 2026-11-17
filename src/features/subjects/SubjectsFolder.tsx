@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, BookOpen, Check, ChevronRight, ClipboardList, FileText, Lock, PlayCircle, Star, Video, X } from 'lucide-react';
+import { ArrowLeft, BookOpen, Check, ChevronRight, ClipboardList, FileText, Layers, Lock, PlayCircle, Star, Video, X } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
 import { OFFICIAL_SPECIFICATIONS } from '../../curriculum/specifications';
-import { SUBJECTS, loadSubjectContent, loadSubjectQuestions, subjectMeta, type SubjectMeta } from '../../data/subjects/registry';
-import type { LessonBlock, SubjectContent, SubjectQuestion } from '../../data/subjects/types';
+import { SUBJECTS, loadSubjectContent, loadSubjectKonspekt, loadSubjectQuestions, subjectMeta, type SubjectMeta } from '../../data/subjects/registry';
+import type { KonspektTopic, LessonBlock, SubjectContent, SubjectQuestion } from '../../data/subjects/types';
+import { KonspektView, MODE_LABEL, ModePicker, NotesBook, markTopicRead, readStudyMode, saveStudyMode, type StudyMode } from './StudyMode';
 import { LessonPlayer } from './LessonPlayer';
 import { Visual } from './Visual';
 import { VideoCard } from './VideoCard';
@@ -29,6 +31,8 @@ const specOf = (id: string) => OFFICIAL_SPECIFICATIONS.find((s) => s.subjectId =
 const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
 const topicCount = (id: string) => specOf(id)?.sections.reduce((n, s) => n + s.topics.length, 0) ?? 0;
 const starsOf = (score: number) => (score >= 90 ? 3 : score >= 70 ? 2 : 1);
+/** Ids sent to the XP endpoint may hold only these characters. */
+const rewardId = (id: string) => id.replace(/[^A-Za-z0-9_@.:-]/g, '_').slice(0, 160);
 
 function shuffle<T>(xs: readonly T[]): T[] {
   const a = [...xs];
@@ -112,10 +116,17 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
   const [openTopic, setOpenTopic] = useState<string | null>(() => takeOpenTopic(subjectId));
   const [run, setRun] = useState<Run | null>(null);
   const [version, setVersion] = useState(0);
+  const [mode, setMode] = useState<StudyMode | null>(readStudyMode);
+  const [picking, setPicking] = useState(() => readStudyMode() === null);
+  const [konspekt, setKonspekt] = useState<Record<string, KonspektTopic>>({});
+  const { rewardSubjectLesson, rewardSubjectTest } = useApp();
+  const shown: StudyMode = mode ?? 'mix';
+  const pick = (m: StudyMode) => { saveStudyMode(m); setMode(m); setPicking(false); };
 
   useEffect(() => {
     let alive = true;
     loadSubjectContent(subjectId).then((c) => alive && setContent(c));
+    loadSubjectKonspekt(subjectId).then((k) => alive && setKonspekt(k)).catch(() => {});
     loadSubjectQuestions(subjectId).then((q) => alive && setQuestions(q)).catch(() => alive && setQuestions([]));
     window.scrollTo({ top: 0 });
     return () => { alive = false; };
@@ -160,6 +171,9 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
           <span><b>{done.size}/{allBlocks.length}</b> сабақ</span>
           <span><b>{questions ? questions.length : '…'}</b> сұрақ</span>
         </div>
+        <button type="button" className="gm-mode-chip" onClick={() => setPicking(true)}>
+          <Layers size={16} aria-hidden="true" />{MODE_LABEL[shown]}<small>· ауыстыру</small>
+        </button>
         <div className="gm-hero-actions">
           {nextTopic && (
             <button type="button" className="gm-btn" onClick={() => setOpenTopic(nextTopic)}>
@@ -173,6 +187,22 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
         </div>
       </header>
 
+      {shown === 'notes' ? (
+        <NotesBook
+          sections={(spec?.sections ?? []).map((sec) => ({
+            id: sec.id,
+            name: clean(sec.officialName),
+            topics: sec.topics.map((t) => ({ id: t.id, name: clean(t.officialName) })),
+            testCount: questions?.filter((q) => sec.topics.some((t) => t.id === q.topicId)).length ?? 0,
+          }))}
+          hasNotes={(id) => !!konspekt[id] || blocksOf(id).some((b) => b.steps.some((st) => st.kind === 'card'))}
+          onOpen={setOpenTopic}
+          onSectionTest={(si) => {
+            const sec = spec!.sections[si];
+            startTest(clean(sec.officialName), questions?.filter((q) => sec.topics.some((t) => t.id === q.topicId)) ?? [], 10, `test-${sec.id}`);
+          }}
+        />
+      ) : (
       <div className="gm-world">
         {spec?.sections.map((sec, si) => {
           const pool = questions?.filter((q) => sec.topics.some((t) => t.id === q.topicId)) ?? [];
@@ -239,10 +269,14 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
           </a>
         )}
       </div>
+      )}
 
       {openTopic && !run && (
         <TopicSheet
           name={topicName(openTopic)}
+          mode={shown}
+          konspekt={konspekt[openTopic]}
+          onRead={() => markTopicRead(openTopic)}
           topic={content?.topics[openTopic]}
           done={done}
           questions={questions?.filter((q) => q.topicId === openTopic) ?? []}
@@ -252,9 +286,16 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
         />
       )}
       {gate && <ProGate reason={gate} onClose={() => setGate(null)} />}
+      {picking && <ModePicker current={mode} subject={meta.kk} onPick={pick} onClose={() => (mode ? setPicking(false) : pick('mix'))} />}
       {run && (
         <LessonPlayer block={run.block} mode={run.mode} videos={run.topicId ? content?.topics[run.topicId]?.videos : undefined}
-          onDone={(score) => { if (run.save) saveBlock(subjectId, run.save, score); }}
+          onDone={(score) => {
+            if (run.save) { saveBlock(subjectId, run.save, score); rewardSubjectLesson(subjectId, rewardId(run.save)); }
+            if (run.mode === 'test') {
+              const total = run.block.steps.length;
+              rewardSubjectTest(subjectId, rewardId(run.block.id), Math.round((score / 100) * total), total);
+            }
+          }}
           onAnswer={run.topics ? (step, ok) => recordTopicAnswers([{ topicId: run.topics![step], ok }]) : undefined}
           onClose={() => { setRun(null); setVersion((v) => v + 1); }} />
       )}
@@ -263,11 +304,15 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
 }
 
 /**
- * One topic as a clear four-step route: watch → learn in one-minute lessons → read the notes → test.
- * «Конспект» puts every explanation of the topic on one page, for those who learn by reading.
+ * One topic as a clear route. The steps follow the student's study mode:
+ * «Конспект + Duolingo» reads the notes first, then lessons and the test; «Duolingo» skips the notes;
+ * «Конспект» opens straight on the notes, with the test after them.
  */
-function TopicSheet({ name, topic, done, questions, onLesson, onTest, onClose }: {
+function TopicSheet({ name, mode, konspekt, onRead, topic, done, questions, onLesson, onTest, onClose }: {
   name: string;
+  mode: StudyMode;
+  konspekt?: KonspektTopic;
+  onRead: () => void;
   topic: SubjectContent['topics'][string] | undefined;
   done: Set<string>;
   questions: SubjectQuestion[];
@@ -275,7 +320,7 @@ function TopicSheet({ name, topic, done, questions, onLesson, onTest, onClose }:
   onTest: (qs: SubjectQuestion[]) => void;
   onClose: () => void;
 }) {
-  const [view, setView] = useState<'route' | 'notes' | 'video'>('route');
+  const [view, setView] = useState<'route' | 'notes' | 'video'>(mode === 'notes' ? 'notes' : 'route');
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
@@ -283,11 +328,67 @@ function TopicSheet({ name, topic, done, questions, onLesson, onTest, onClose }:
     document.body.style.overflow = 'hidden';
     return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = overflow; };
   }, [onClose]);
+  useEffect(() => { if (view === 'notes') onRead(); }, [view]); // eslint-disable-line react-hooks/exhaustive-deps
   const blocks = topic?.blocks ?? [];
   const videos = topic?.videos ?? [];
   const passed = blocks.filter((b) => done.has(b.id)).length;
   const next = blocks.find((b) => !done.has(b.id)) ?? blocks[0];
   const cards = blocks.flatMap((b) => b.steps.flatMap((s) => (s.kind === 'card' ? [{ block: b.title, ...s }] : [])));
+  const hasNotes = !!konspekt || cards.length > 0;
+  const testCount = Math.min(10, questions.length);
+  const sources = view === 'notes' && konspekt ? konspekt.sources : topic?.sources;
+
+  const notesStep = (n: number) => (
+    <li key="notes" data-off={!hasNotes || undefined}>
+      <span className="gm-route-dot"><FileText size={18} aria-hidden="true" /></span>
+      <button type="button" className="gm-route-card" disabled={!hasNotes} onClick={() => setView('notes')}>
+        <strong>{n}. Конспект</strong>
+        <small>{konspekt ? 'Толық теория: анықтамалар, даталар, формулалар, мысалдар' : cards.length ? 'Сабақтардағы теория бір бетте' : 'Конспект дайындалуда'}</small>
+        <ChevronRight size={18} aria-hidden="true" />
+      </button>
+    </li>
+  );
+  const videoStep = (n: number) => (
+    <li key="video" data-off={!videos.length || undefined}>
+      <span className="gm-route-dot"><Video size={18} aria-hidden="true" /></span>
+      <button type="button" className="gm-route-card" disabled={!videos.length} onClick={() => setView('video')}>
+        <strong>{n}. Видео қара</strong>
+        <small>{videos.length ? `Тақырыпты мұғалім түсіндіреді · ${videos.length} видео` : 'Бұл тақырыпқа видео әлі жоқ'}</small>
+        <ChevronRight size={18} aria-hidden="true" />
+      </button>
+    </li>
+  );
+  const lessonsStep = (n: number) => (
+    <li key="lessons" data-off={!blocks.length || undefined}>
+      <span className="gm-route-dot"><PlayCircle size={18} aria-hidden="true" /></span>
+      <div className="gm-route-card gm-route-card--open">
+        <strong>{n}. Минуттық сабақтар</strong>
+        <small>{blocks.length ? 'Қысқа түсіндіру + тапсырма. Қате кетсе, ИИ қарапайым түсіндіреді.' : 'Сабақтар дайындалуда'}</small>
+        {blocks.length > 0 && (
+          <div className="gm-lessons">
+            {blocks.map((b, i) => (
+              <button key={b.id} type="button" className="gm-lesson" data-done={done.has(b.id) || undefined} data-next={b === next || undefined} onClick={() => onLesson(b)}>
+                <span className="gm-lesson-dot">{done.has(b.id) ? <Check size={16} strokeWidth={3} aria-hidden="true" /> : i + 1}</span>
+                <span className="gm-lesson-text"><strong>{b.title}</strong><small>{b.goal}</small></span>
+                <span className="gm-lesson-go">{done.has(b.id) ? 'Қайталау' : b === next ? 'Бастау' : '~1 мин'}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </li>
+  );
+  const testStep = (n: number) => (
+    <li key="test" data-off={!questions.length || undefined}>
+      <span className="gm-route-dot">{questions.length ? <ClipboardList size={18} aria-hidden="true" /> : <Lock size={16} aria-hidden="true" />}</span>
+      <button type="button" className="gm-route-card" disabled={!questions.length} onClick={() => onTest(questions)}>
+        <strong>{n}. Тақырып тесті</strong>
+        <small>{questions.length ? `${testCount} сұрақ · ҰБТ форматында` : 'Сұрақтар дайындалуда'}</small>
+        <ChevronRight size={18} aria-hidden="true" />
+      </button>
+    </li>
+  );
+  const route = mode === 'duo' ? [videoStep, lessonsStep, testStep] : mode === 'notes' ? [notesStep, videoStep, testStep] : [notesStep, videoStep, lessonsStep, testStep];
 
   return (
     <div className="gm-sheet-wrap" onClick={(e) => e.target === e.currentTarget && onClose()}>
@@ -296,60 +397,20 @@ function TopicSheet({ name, topic, done, questions, onLesson, onTest, onClose }:
         <div className="gm-sheet-head">
           {view !== 'route' && <button type="button" className="ln-x" onClick={() => setView('route')} aria-label="Артқа"><ArrowLeft /></button>}
           <div>
-            <span className="ln-kicker">{view === 'notes' ? 'Конспект' : view === 'video' ? 'Видеосабақ' : blocks.length ? `${passed}/${blocks.length} сабақ өтілді` : 'Тақырып'}</span>
+            <span className="ln-kicker">{view === 'notes' ? 'Конспект' : view === 'video' ? 'Видеосабақ' : blocks.length && mode !== 'notes' ? `${passed}/${blocks.length} сабақ өтілді` : 'Тақырып'}</span>
             <h2>{name}</h2>
           </div>
           <button type="button" className="ln-x" onClick={onClose} aria-label="Жабу"><X /></button>
         </div>
 
-        {view === 'route' && (
-          <ol className="gm-route">
-            <li data-off={!videos.length || undefined}>
-              <span className="gm-route-dot"><Video size={18} aria-hidden="true" /></span>
-              <button type="button" className="gm-route-card" disabled={!videos.length} onClick={() => setView('video')}>
-                <strong>1. Видео қара</strong>
-                <small>{videos.length ? `Тақырыпты мұғалім түсіндіреді · ${videos.length} видео` : 'Бұл тақырыпқа видео әлі жоқ'}</small>
-                <ChevronRight size={18} aria-hidden="true" />
-              </button>
-            </li>
-            <li data-off={!blocks.length || undefined}>
-              <span className="gm-route-dot"><PlayCircle size={18} aria-hidden="true" /></span>
-              <div className="gm-route-card gm-route-card--open">
-                <strong>2. Минуттық сабақтар</strong>
-                <small>{blocks.length ? 'Қысқа түсіндіру + тапсырма. Қате кетсе, ИИ қарапайым түсіндіреді.' : 'Сабақтар дайындалуда'}</small>
-                {blocks.length > 0 && (
-                  <div className="gm-lessons">
-                    {blocks.map((b, i) => (
-                      <button key={b.id} type="button" className="gm-lesson" data-done={done.has(b.id) || undefined} data-next={b === next || undefined} onClick={() => onLesson(b)}>
-                        <span className="gm-lesson-dot">{done.has(b.id) ? <Check size={16} strokeWidth={3} aria-hidden="true" /> : i + 1}</span>
-                        <span className="gm-lesson-text"><strong>{b.title}</strong><small>{b.goal}</small></span>
-                        <span className="gm-lesson-go">{done.has(b.id) ? 'Қайталау' : b === next ? 'Бастау' : '~1 мин'}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </li>
-            <li data-off={!cards.length || undefined}>
-              <span className="gm-route-dot"><FileText size={18} aria-hidden="true" /></span>
-              <button type="button" className="gm-route-card" disabled={!cards.length} onClick={() => setView('notes')}>
-                <strong>3. Конспект</strong>
-                <small>{cards.length ? 'Барлық теория мен формулалар бір бетте' : 'Конспект сабақтармен бірге шығады'}</small>
-                <ChevronRight size={18} aria-hidden="true" />
-              </button>
-            </li>
-            <li data-off={!questions.length || undefined}>
-              <span className="gm-route-dot">{questions.length ? <ClipboardList size={18} aria-hidden="true" /> : <Lock size={16} aria-hidden="true" />}</span>
-              <button type="button" className="gm-route-card" disabled={!questions.length} onClick={() => onTest(questions)}>
-                <strong>4. Тақырып тесті</strong>
-                <small>{questions.length ? `${Math.min(10, questions.length)} сұрақ · ҰБТ форматында` : 'Сұрақтар дайындалуда'}</small>
-                <ChevronRight size={18} aria-hidden="true" />
-              </button>
-            </li>
-          </ol>
-        )}
+        {view === 'route' && <ol className="gm-route">{route.map((step, i) => step(i + 1))}</ol>}
 
-        {view === 'route' && next && (
+        {view === 'route' && mode !== 'duo' && hasNotes && (
+          <button type="button" className="gm-btn gm-btn--wide" onClick={() => setView('notes')}>
+            <FileText size={20} aria-hidden="true" />{mode === 'mix' ? 'Конспектті оқып баста' : 'Конспектті оқу'}
+          </button>
+        )}
+        {view === 'route' && next && (mode === 'duo' || (mode === 'mix' && !hasNotes)) && (
           <button type="button" className="gm-btn gm-btn--wide" onClick={() => onLesson(next)}>
             <PlayCircle size={20} aria-hidden="true" />{done.has(next.id) ? 'Қайталау' : passed ? 'Жалғастыру' : 'Сабақты бастау'}
           </button>
@@ -359,19 +420,29 @@ function TopicSheet({ name, topic, done, questions, onLesson, onTest, onClose }:
 
         {view === 'notes' && (
           <article className="gm-notes">
-            {cards.map((c, i) => (
+            {konspekt ? <KonspektView topic={konspekt} /> : cards.length ? cards.map((c, i) => (
               <section key={i}>
                 {(i === 0 || cards[i - 1].block !== c.block) && <span className="ln-kicker">{c.block}</span>}
                 {c.title && <h3>{c.title}</h3>}
                 <p>{c.text}</p>
                 {c.visual && <Visual visual={c.visual} />}
               </section>
-            ))}
-            {next && <button type="button" className="gm-btn gm-btn--wide" onClick={() => onLesson(next)}><PlayCircle size={20} aria-hidden="true" />Енді тапсырмамен бекіт</button>}
+            )) : (
+              <div className="sm-empty">
+                <strong>Конспект дайындалуда</strong>
+                <p>Бұл тақырыптың толық конспекті жақында қосылады. Әзірге видео мен тестті қолдан.</p>
+              </div>
+            )}
+            {mode !== 'notes' && next && (
+              <button type="button" className="gm-btn gm-btn--wide" onClick={() => onLesson(next)}><PlayCircle size={20} aria-hidden="true" />Енді тапсырмамен бекіт</button>
+            )}
+            {(mode === 'notes' || !next) && questions.length > 0 && (
+              <button type="button" className="gm-btn gm-btn--wide" onClick={() => onTest(questions)}><ClipboardList size={20} aria-hidden="true" />Тақырып тесті · {testCount} сұрақ</button>
+            )}
           </article>
         )}
 
-        {!!topic?.sources?.length && view !== 'video' && <p className="ln-sources">Дереккөз: {topic.sources.join('; ')}</p>}
+        {!!sources?.length && view !== 'video' && <p className="ln-sources">Дереккөз: {sources.join('; ')}</p>}
       </div>
     </div>
   );

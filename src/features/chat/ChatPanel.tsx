@@ -225,7 +225,7 @@ export function ChatPanel({ path, me, lang = 'kk', canModerate, quickPrompts, on
               )}
             </div>
           ) : (
-            <p className="ch-text">{m.text}</p>
+            <p className="ch-text" translate="no">{m.text}</p>
           )}
           <span className="ch-meta">
             {failed ? (

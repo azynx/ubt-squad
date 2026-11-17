@@ -18,6 +18,27 @@ import { HERO_SETUP_PENDING } from '../features/auth/HeroSetup';
 import { DEFAULT_ANIME_AVATAR } from '../features/avatars/animeAvatars';
 import '../features/auth/auth.css';
 
+const GoogleMark = () => (
+  <svg className="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24">
+    <path
+      fill="#EA4335"
+      d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.9C6.2 7.1 8.9 5 12 5z"
+    />
+    <path
+      fill="#4285F4"
+      d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.9z"
+    />
+    <path
+      fill="#FBBC05"
+      d="M5.3 14.7c-.2-.7-.4-1.5-.4-2.4s.2-1.7.4-2.4L1.6 7.1C.6 9.1 0 10.5 0 12s.6 2.9 1.6 4.9l3.7-2.2z"
+    />
+    <path
+      fill="#34A853"
+      d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5L1.6 16.2C3.5 20.1 7.4 23 12 23z"
+    />
+  </svg>
+);
+
 export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialMode='login'}) => {
   const {
     currentGroup,
@@ -178,6 +199,28 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
             </div>
           )}
         </div>
+
+        {mode !== 'forgot' && !inApp && (
+          <div className="space-y-3">
+            <button
+              type="button"
+              disabled={loading}
+              onClick={handleGoogleSignIn}
+              className="w-full min-h-[52px] px-4 bg-white text-slate-900 hover:bg-slate-100 rounded-2xl text-base font-extrabold flex items-center justify-center gap-3 shadow-lg transition-colors active:scale-[0.98] disabled:opacity-50"
+            >
+              <GoogleMark />
+              Google арқылы жалғастыру
+            </button>
+            <p className="text-xs text-slate-400 text-center leading-snug">
+              Бір батырма: жаңа болсаң — аккаунт бірден ашылады, бұрын тіркелсең — кіресің.
+            </p>
+            <div className="flex items-center gap-3" aria-hidden="true">
+              <div className="flex-1 border-t border-slate-700/70" />
+              <span className="text-xs text-slate-500 shrink-0">немесе пошта арқылы</span>
+              <div className="flex-1 border-t border-slate-700/70" />
+            </div>
+          </div>
+        )}
 
         {/* Mode Selector */}
         <div className="grid grid-cols-2 gap-1 p-1 bg-slate-800 rounded-2xl">
@@ -398,41 +441,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
         </form>
 
         {mode !== 'forgot' && (
-          <div className="space-y-3 pt-2">
-            <div className="relative flex items-center justify-center">
-              <div className="border-t border-slate-800 w-full" />
-              <span className="bg-slate-900 px-3 text-xs text-slate-500 shrink-0">
-                немесе
-              </span>
-            </div>
-
-            {/* Google Sign In */}
-            <button
-              type="button"
-              disabled={loading || !!inApp}
-              onClick={handleGoogleSignIn}
-              className="w-full py-2.5 bg-slate-800 hover:bg-slate-750 border border-slate-700 hover:border-slate-600 text-white rounded-xl text-sm font-semibold flex items-center justify-center gap-3 transition-colors active:scale-95 disabled:opacity-50"
-            >
-              <svg className="w-4 h-4" viewBox="0 0 24 24">
-                <path
-                  fill="#EA4335"
-                  d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.9C6.2 7.1 8.9 5 12 5z"
-                />
-                <path
-                  fill="#4285F4"
-                  d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.9z"
-                />
-                <path
-                  fill="#FBBC05"
-                  d="M5.3 14.7c-.2-.7-.4-1.5-.4-2.4s.2-1.7.4-2.4L1.6 7.1C.6 9.1 0 10.5 0 12s.6 2.9 1.6 4.9l3.7-2.2z"
-                />
-                <path
-                  fill="#34A853"
-                  d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5L1.6 16.2C3.5 20.1 7.4 23 12 23z"
-                />
-              </svg>
-              Google арқылы кіру
-            </button>
+          <div className="pt-2">
             <p className="text-[11px] leading-snug text-slate-400 text-center mt-2">
               Жалғастыру арқылы <a href="/legal/terms.html" target="_blank" rel="noreferrer" className="underline text-slate-300">Пайдаланушы келісімі</a> мен <a href="/legal/privacy.html" target="_blank" rel="noreferrer" className="underline text-slate-300">Құпиялылық саясатын</a> қабылдайсың.
             </p>

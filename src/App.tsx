@@ -1,5 +1,6 @@
 import {StudyOnboardingGate} from './components/study/StudyOnboarding';
 import { HeroSetup } from './features/auth/HeroSetup';
+import { AutoTranslate } from './features/i18n/AutoTranslate';
 import React from 'react';
 import { AppProvider, useApp, hasRememberedSession } from './context/AppContext';
 import { Navbar } from './components/Navbar';
@@ -340,6 +341,7 @@ export default function App() {
       <AppContent />
       <StudyOnboardingGate />
       <HeroSetup />
+      <AutoTranslate />
       <React.Suspense fallback={null}><FeedbackHost /></React.Suspense>
     </AppProvider>
   );

@@ -2,16 +2,22 @@ import React, { useState } from 'react';
 import { ArrowRight, Camera, Check } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { validateAndCompressAvatar } from '../../services/flowService';
-import { ANIME_AVATARS, DEFAULT_ANIME_AVATAR, isImageAvatar } from '../avatars/animeAvatars';
+import { doc, updateDoc } from 'firebase/firestore';
+import { db } from '../../lib/firebase';
+import { ANIME_AVATARS, DEFAULT_ANIME_AVATAR, animeFallback, isImageAvatar } from '../avatars/animeAvatars';
 import { RankCard } from '../rank/RankCard';
 import './auth.css';
 
 export const HERO_SETUP_PENDING = 'hero_setup_pending';
 const doneKey = (uid: string) => `hero_setup_done_${uid}`;
 
-/** Three short steps after sign-up, and once for anyone still on an emoji avatar. */
+/**
+ * Three short steps after sign-up, and once for anyone still on an old emoji avatar.
+ * «Done» lives in the profile itself: finishing or skipping saves a picture avatar, so the
+ * question never comes back on another phone or after the browser's storage is cleared.
+ */
 export function HeroSetup() {
-  const { isAuthenticated, currentUser, updateMyProfile } = useApp();
+  const { isAuthenticated, authLoading, currentUser, updateMyProfile } = useApp();
   const uid = currentUser?.id;
   const [closed, setClosed] = useState(false);
   const [step, setStep] = useState(0);
@@ -20,13 +26,21 @@ export function HeroSetup() {
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
 
-  if (!isAuthenticated || !uid || closed) return null;
+  if (!isAuthenticated || authLoading || !uid || closed) return null;
   const pending = sessionStorage.getItem(HERO_SETUP_PENDING) === '1';
   if (localStorage.getItem(doneKey(uid)) || !(pending || !isImageAvatar(currentUser.avatar))) return null;
 
   const finish = () => {
-    localStorage.setItem(doneKey(uid), '1');
-    sessionStorage.removeItem(HERO_SETUP_PENDING);
+    try {
+      localStorage.setItem(doneKey(uid), '1');
+      sessionStorage.removeItem(HERO_SETUP_PENDING);
+    } catch {
+      /* storage blocked: the saved avatar below is what keeps this closed */
+    }
+    // Skipped on an emoji avatar: keep the hero they already see (picked from the name) for good.
+    if (!isImageAvatar(currentUser.avatar) && step === 0) {
+      void updateDoc(doc(db, 'users', uid), { avatar: animeFallback(currentUser.name || currentUser.avatar || uid) }).catch(() => {});
+    }
     setClosed(true);
   };
 
