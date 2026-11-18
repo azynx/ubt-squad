@@ -11,9 +11,6 @@ import { EnergyCore } from './EnergyCore';
 import { energySolved } from '../../utils/energyCore';
 import { FallingBridge } from './FallingBridge';
 import { bridgeSolved } from '../../utils/fallingBridge';
-import { ChronicleInteractionView, ChronicleLandscape } from './chronicle/ChroniclePrimitives';
-import { evaluateChronicle } from '../../utils/chronicle';
-import './chronicle/chronicle.css';
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { StoryChapter, StoryChoiceMemory, StorySceneState, UserStoryProgress } from '../../types/story';
@@ -42,7 +39,6 @@ const saveFailureMessage = (stage: string, error: unknown) => import.meta.env.DE
 export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, initialSceneId, initialState, initialMemory = {}, historyStates = {}, onExitToMap, onStartNextChapter }: Props) {
   const { addXpNotification, currentUser } = useApp();
   const isEpisodeZero = courseId === 'physics_project_zero' && chapter.id === 'ch_00_prologue' && !!chapter.scenes[0]?.episodeZero;
-  const isChronicle = courseId === 'history_chronicle';
   const playerRef = useRef<HTMLDivElement>(null);
   const replay = initialState?.status === 'completed' && !hasPendingStoryCompletion(courseId, chapter.id);
   const initialIndex = replay ? 0 : Math.max(0, chapter.scenes.findIndex(s => s.id === initialSceneId));
@@ -71,7 +67,7 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
   const values = { ...scene.simulation?.values, ...state.values };
   // An energy transfer slider changes both forms together in the ideal closed model.
   if (values.conserve) values.v = Math.sqrt(Math.max(0, 20 * ((values.initialHeight || 10) - (values.h || 0))));
-  const proofScenes = chapter.scenes.filter(s => s.proof || s.question || s.chronicle || (s.episodeZero && s.episodeZero !== 'zero') || (s.lostDrone && !['signal', 'recording', 'complete'].includes(s.lostDrone)) || s.runawayTrain || s.theChase || s.forceCollision || s.fallingBridge || s.energyCore || s.momentum);
+  const proofScenes = chapter.scenes.filter(s => s.proof || s.question || (s.episodeZero && s.episodeZero !== 'zero') || (s.lostDrone && !['signal', 'recording', 'complete'].includes(s.lostDrone)) || s.runawayTrain || s.theChase || s.forceCollision || s.fallingBridge || s.energyCore || s.momentum);
   const proofs = proofScenes.length;
   const solved = proofScenes.filter(s => journal[s.id]?.resolved).length;
   const mistakes = proofScenes.reduce((sum, s) => sum + (journal[s.id]?.mistakes || 0), 0);
@@ -110,8 +106,7 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
   }, []);
   useEffect(() => {
     setFeedback(null); setHint(false); setChoiceReaction(null); started.current = performance.now();
-    if (isChronicle) playerRef.current?.scrollTo({ top: 0 });
-    if (!scene.theChase && !scene.forceCollision && !scene.fallingBridge && !scene.energyCore && !scene.momentum && !muted && !paused) startStoryAmbient(isChronicle ? 'steppe' : scene.world || scene.simulation?.world || 'academy');
+    if (!scene.theChase && !scene.forceCollision && !scene.fallingBridge && !scene.energyCore && !scene.momentum && !muted && !paused) startStoryAmbient(scene.world || scene.simulation?.world || 'academy');
     else stopStoryAmbient();
     return stopStoryAmbient;
   }, [scene.id, muted, paused]);
@@ -119,7 +114,7 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
     if (completion) return;
     void save();
   }, [scene.id, journal, memory, completion]);
-  const gesture = () => { unlockStoryAudio(); if (!scene.theChase && !scene.forceCollision && !scene.fallingBridge && !scene.energyCore && !scene.momentum && !muted && !paused) startStoryAmbient(isChronicle ? 'steppe' : scene.world || 'academy'); };
+  const gesture = () => { unlockStoryAudio(); if (!scene.theChase && !scene.forceCollision && !scene.fallingBridge && !scene.energyCore && !scene.momentum && !muted && !paused) startStoryAmbient(scene.world || 'academy'); };
   const advance = async (target?: string) => {
     if (navigationBusy.current) return;
     navigationBusy.current = true;
@@ -127,15 +122,6 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
     const next = target ? chapter.scenes.findIndex(s => s.id === target) : index + 1;
     if (next >= 0 && next < chapter.scenes.length) { const saved = await save(chapter.scenes[next].id); if (saved) setIndex(next); }
     navigationBusy.current = false;
-  };
-  const submitChronicle = () => {
-    if (!scene.chronicle || state.resolved || feedback) return;
-    gesture();
-    const correct = evaluateChronicle(scene.chronicle, state);
-    const attempts = (state.attempts || 0) + 1;
-    update({ resolved: correct, attempts, mistakes: (state.mistakes || 0) + (correct ? 0 : 1) });
-    setFeedback(correct ? 'correct' : 'wrong'); playStoryEvent(correct ? 'success' : 'warning');
-    void recordStoryQuestionAttempt({ courseId, seasonId, subjectId: 'history', sectionId: 'hist_medieval', chapterId: chapter.id, questionId: scene.id, topicId: chapter.topicId, skillIds: mission?.skillIds, selectedOptionId: (state.order || []).join(' > '), correctOptionId: scene.chronicle.answer.join(' > '), isCorrect: correct, attemptNumber: attempts, hintUsed: (state.hintLevel || 0) > 0, responseTimeMs: performance.now() - started.current });
   };
   const submit = () => {
     if (!scene.proof || state.resolved || feedback) return;
@@ -239,38 +225,34 @@ export function StoryChapterPlayer({ courseId, seasonId, chapter, nextChapter, i
       onNext={completion && nextChapter?.isPlayable && onStartNextChapter ? () => { stopStoryAmbient(); onStartNextChapter(nextChapter); } : undefined}
       onAttempt={(answer, correct, expected) => { playStoryEvent(correct ? 'success' : 'warning'); void recordStoryQuestionAttempt({ chapterId: chapter.id, questionId: scene.id, topicId: chapter.topicId, skillIds: mission?.skillIds, selectedOptionId: answer, correctOptionId: expected, isCorrect: correct, attemptNumber: (state.attempts || 0) + 1, responseTimeMs: performance.now() - started.current }); }}/>
   </div>, document.body);
-  return createPortal(<div ref={playerRef} className={'story-player ' + (isChronicle ? 'chronicle ' : '') + (scene.goldenTrain ? 'story-golden ' : '') + (paused ? 'story-paused' : '')} role="dialog" aria-modal="true" aria-label="SQUAD STORY">
+  return createPortal(<div ref={playerRef} className={'story-player ' + (scene.goldenTrain ? 'story-golden ' : '') + (paused ? 'story-paused' : '')} role="dialog" aria-modal="true" aria-label="SQUAD STORY">
     <div className="story-shell">
       <header className="story-hud">
         <button className="story-button" onClick={() => void exit()}>← Карта</button>
-        <div><h1>{chapter.code} · {chapter.title}</h1><small>{mission ? 'МИССИЯ ' + mission.id : (isChronicle ? 'ҰЛЫ ДАЛА ХРОНИКАСЫ' : 'PROJECT ZERO')} · {index + 1}/{chapter.scenes.length}</small></div>
+        <div><h1>{chapter.code} · {chapter.title}</h1><small>{mission ? 'МИССИЯ ' + mission.id : 'PROJECT ZERO'} · {index + 1}/{chapter.scenes.length}</small></div>
         <div className="story-progress"><span style={{ width: ((index + 1) / chapter.scenes.length * 100) + '%' }} /></div>
         <button className="story-button" aria-label="Пауза" onClick={() => { gesture(); setPaused(!paused); }}> {paused ? '▶' : 'Ⅱ'} </button>
-        <button className="story-button" aria-label="Дыбыс баптаулары" onClick={() => setAudioPanel(!audioPanel)}>{isChronicle ? (muted ? 'Дыбыс: өшірулі' : 'Дыбыс: қосулы') : (muted ? 'Дыбыс: off' : 'Дыбыс: on')}</button>
+        <button className="story-button" aria-label="Дыбыс баптаулары" onClick={() => setAudioPanel(!audioPanel)}>{muted ? 'Дыбыс: off' : 'Дыбыс: on'}</button>
       </header>
       {audioPanel && <div className="story-audio">
-        <button className="story-button" onClick={() => { gesture(); setStoryAudioMuted(!muted); setMuted(!muted); if (muted) { startStoryAmbient(isChronicle ? 'steppe' : scene.world || 'academy'); playStoryEvent('chapter'); } }}>{muted ? 'Дыбысты қосу' : 'Өшіру'}</button>
-        {(['ambient', 'sfx'] as const).map(kind => <label key={kind}>{kind === 'ambient' ? 'Атмосфера' : 'Эффект'}<input aria-label={isChronicle ? (kind === 'ambient' ? 'Атмосфера дыбысы' : 'Әсер дыбысы') : kind + ' volume'} type="range" min="0" max="1" step=".05" value={volumes[kind]} onChange={e => { gesture(); const value = Number(e.target.value); setStoryVolume(kind, value); setVolumes({ ...volumes, [kind]: value }); }} /></label>)}
+        <button className="story-button" onClick={() => { gesture(); setStoryAudioMuted(!muted); setMuted(!muted); if (muted) { startStoryAmbient(scene.world || 'academy'); playStoryEvent('chapter'); } }}>{muted ? 'Дыбысты қосу' : 'Өшіру'}</button>
+        {(['ambient', 'sfx'] as const).map(kind => <label key={kind}>{kind === 'ambient' ? 'Атмосфера' : 'Эффект'}<input aria-label={kind + ' volume'} type="range" min="0" max="1" step=".05" value={volumes[kind]} onChange={e => { gesture(); const value = Number(e.target.value); setStoryVolume(kind, value); setVolumes({ ...volumes, [kind]: value }); }} /></label>)}
       </div>}
       {saveError && <div className="story-save-error" role="alert">{saveError} <button disabled={finishing} onClick={() => void (hasPendingStoryCompletion(courseId, chapter.id) ? finish() : save())}>Қайта сақтау</button></div>}
-      {isChronicle && !isResult ? <>
-        {paused ? <section className="chronicle-intro"><h2>Пауза</h2><button onClick={() => setPaused(false)}>Жалғастыру</button></section> : <>
-          {scene.chronicle ? <><div className="chronicle-label">ЗЕРДЕ · МҰРАҒАТ КӨМЕКШІСІ · {mission?.title}</div><h2>{scene.title}</h2><ChronicleInteractionView key={scene.id} task={scene.chronicle} state={state} feedback={feedback} onPatch={patch => { gesture(); update(patch); }} onSubmit={submitChronicle} onRetry={() => { setFeedback(null); update({ order: [] }); }} onContinue={() => void advance()}/></> : <><ChronicleLandscape/><section className="chronicle-intro"><span className="chronicle-label">ЗЕРДЕ · МҰРАҒАТ КӨМЕКШІСІ</span><h2>{scene.title}</h2>{scene.narration?.map(line => <p key={line}>{line}</p>)}<p>{scene.speakerText}</p><button className="chronicle-primary" onClick={() => void advance()}>Дәлелдерді зерттеу →</button></section></>}
-        </>}
-      </> : scene.goldenTrain ? <GoldenTrainMission key={scene.id} mode={scene.goldenTrain} state={state} paused={paused} onPatch={update} onGesture={gesture} onContinue={() => void advance()} onAttempt={(step, answer, correct) => {
+      {scene.goldenTrain ?<GoldenTrainMission key={scene.id} mode={scene.goldenTrain} state={state} paused={paused} onPatch={update} onGesture={gesture} onContinue={() => void advance()} onAttempt={(step, answer, correct) => {
         gesture(); playStoryEvent(correct ? 'success' : 'warning');
         const questionId = step === 8 ? scene.id : scene.id + '_step_' + step;
         setLastEvent(questionId + ':' + (correct ? 'correct' : 'retry'));
         void recordStoryQuestionAttempt({ chapterId: chapter.id, questionId, topicId: chapter.topicId, skillIds: mission?.skillIds, selectedOptionId: answer, correctOptionId: step === 0 ? '60' : step === 5 ? '9' : step === 6 ? 'one_second_margin' : '20', isCorrect: correct, attemptNumber: (state.attempts || 0) + 1, responseTimeMs: performance.now() - started.current });
       }} debug={import.meta.env.DEV && new URLSearchParams(location.search).get('storyDebug') === '1' ? { chapter: chapter.id, scene: scene.id, save: finishing ? 'saving completion' : saveStatus, auth: currentUser ? 'signed-in' : 'guest', audio: muted ? 'off' : 'on', event: lastEvent } : undefined} /> : <>
-      <div className="story-location">{chapter.locationName} {mission?.checkpoint ? (isChronicle ? ' / БАҚЫЛАУ НҮКТЕСІ' : ' / CHECKPOINT') : ''}</div>
-      {!isChronicle && <StoryStage scene={scene} values={values} memory={memory} running={!paused && !completion} failed={feedback === 'wrong'} onInteract={next => { if (paused || resolved || feedback) return; gesture(); update({ values: next, explored: true }); }} />}
+      <div className="story-location">{chapter.locationName} {mission?.checkpoint ? ' / CHECKPOINT' : ''}</div>
+      <StoryStage scene={scene} values={values} memory={memory} running={!paused && !completion} failed={feedback === 'wrong'} onInteract={next => { if (paused || resolved || feedback) return; gesture(); update({ values: next, explored: true }); }} />
       {paused ? <div className="story-dialogue"><h2>Пауза</h2><p>Миссия осы жерден жалғасады.</p><button className="story-button story-button-primary" onClick={() => { gesture(); setPaused(false); }}>Жалғастыру</button></div> :
       isResult ? <section className="story-result">
-        <span className="story-speaker">{isChronicle ? 'МҰРАҒАТ ҚАЛПЫНА КЕЛДІ' : 'MISSION COMPLETE'}</span><h2>{chapter.title}</h2><p>{scene.speakerText}</p>
+        <span className="story-speaker">MISSION COMPLETE</span><h2>{chapter.title}</h2><p>{scene.speakerText}</p>
         <ul className="story-summary"><li>Дәлелденген шешімдер: {solved}/{proofs}</li><li>Бірінші әрекетте дұрыс: {solved - repaired}</li><li>Түзетілген тапсырмалар: {repaired} · қате әрекеттер: {mistakes}</li><li>Түйіндер: {chapter.missions?.map(m => m.title).join(' · ')}</li></ul>
-        <p className="story-values">{isChronicle ? 'Тарих өзгермеді. Мұрағаттағы байланыстар қалпына келді.' : 'Бұл миссия нәтижесі. Меңгеру деңгейін SQUAD PROOF бөлек тексереді.'}</p>
-        {completion ? <div className="story-actions"><strong>{isChronicle ? '✓ Мұрағат сақталды' : <>+{completion.xp} XP {completion.xp === 0 ? '· қайта ойнау' : ''}</>}</strong>{nextChapter?.isPlayable && onStartNextChapter && <button className="story-button story-button-primary" onClick={() => { stopStoryAmbient(); onStartNextChapter(nextChapter); }}>Келесі тарау →</button>}<button className="story-button" onClick={onExitToMap}>{isChronicle ? 'Хроника картасы' : 'NEXUS картасы'}</button></div> : <button className="story-button story-button-primary" disabled={finishing} onClick={() => void finish()}>{finishing ? 'Сақталуда…' : 'Тарауды сақтау'}</button>}
+        <p className="story-values">Бұл миссия нәтижесі. Меңгеру деңгейін SQUAD PROOF бөлек тексереді.</p>
+        {completion ? <div className="story-actions"><strong>+{completion.xp} XP {completion.xp === 0 ? '· қайта ойнау' : ''}</strong>{nextChapter?.isPlayable && onStartNextChapter && <button className="story-button story-button-primary" onClick={() => { stopStoryAmbient(); onStartNextChapter(nextChapter); }}>Келесі тарау →</button>}<button className="story-button" onClick={onExitToMap}>NEXUS картасы</button></div> : <button className="story-button story-button-primary" disabled={finishing} onClick={() => void finish()}>{finishing ? 'Сақталуда…' : 'Тарауды сақтау'}</button>}
       </section> :
       <section className="story-dialogue" key={scene.id}>
         <div className="story-speaker">{scene.characterId?.toUpperCase() || 'ARIA'} {mission ? ' / ' + mission.title : ''}</div>

@@ -63,7 +63,7 @@ export const NAV_GROUPS: NavGroup[] = [
     ru: 'Учёба',
     items: [
       { id: 'library', kk: 'Кітапхана', ru: 'Библиотека', icon: Library },
-      { id: 'courses', kk: 'Курстар', ru: 'Курсы', icon: GraduationCap, aliases: ['squad_story', 'story', 'history_chronicle', 'squad_english'] },
+      { id: 'courses', kk: 'Курстар', ru: 'Курсы', icon: GraduationCap, aliases: ['squad_story', 'story'] },
       { id: 'subjects', kk: 'Оқу орталығы', ru: 'Учебный центр', icon: LayoutGrid },
       { id: 'trainer', kk: 'Тренажер', ru: 'Тренажёр', icon: Dumbbell },
       { id: 'history', kk: 'Қазақстан тарихы', ru: 'История Казахстана', icon: BookOpen },
