@@ -1,8 +1,6 @@
 import type { ForceBeat } from '../utils/forceCollision';
 import type { EpisodeZeroBeat } from '../utils/episodeZero';
-// utils/lostDrone is still a stub without this type; switch back to
-// `import type { LostDroneBeat } from '../utils/lostDrone'` once it is restored.
-type LostDroneBeat = 'signal' | 'search' | 'coordinate' | 'moved' | 'trail' | 'routes' | 'displacement' | 'platform' | 'track' | 'repair' | 'recording' | 'complete';
+import type { LostDroneBeat } from '../utils/lostDrone';
 import type { RunawayBeat } from '../utils/runawayTrain';
 import type { ChaseBeat } from '../utils/theChase';
 import type { BridgeBeat } from '../utils/fallingBridge';
