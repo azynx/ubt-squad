@@ -1,49 +1,66 @@
-export interface PlannerCopy {
-  minutes: string;
-  hours: string;
-  diagnostic: string;
-  pending: string;
-  hours50: string;
-  timeEvidence: string;
-  mock: string;
-  score100: string;
-  score120: string;
-  finalWeek: string;
-  calendarEvidence: string;
-  unt: string;
-  [key: string]: string;
-}
-
-export const PLANNER_COPY_KK: PlannerCopy = {
-  minutes: 'мин',
-  hours: 'сағ',
-  diagnostic: 'Диагностика',
-  pending: 'Күтілуде',
-  hours50: '50 сағат оқу',
-  timeEvidence: 'Уақыт дерегі',
-  mock: 'Байқау сынағы',
-  score100: '100+ балл',
-  score120: '120+ балл',
-  finalWeek: 'Соңғы апта',
-  calendarEvidence: 'Күнтізбе дерегі',
-  unt: 'ҰБТ күні'
+export const plannerCopy = {
+ kk: {
+  locale:'kk-KZ',months:['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'],weekdays:['жексенбі','дүйсенбі','сейсенбі','сәрсенбі','бейсенбі','жұма','сенбі'],today:'Бүгін',calendar:'Күнтізбе',map:'Дайындық жолы',todayLabel:'TODAY',calendarLabel:'CALENDAR',mapLabel:'QUEST MAP',
+  kicker:'Өз ырғағың. Нақты бағыт.',title:'Дайындықты өзің басқар.',subtitle:'Мақсат, уақыт және бүгінгі қадам — бір кеңістікте.',
+  goal:'Жеке мақсат',editGoal:'Мақсатты өзгерту',setGoal:'Мақсатты белгілеу',score:'Мақсатты балл',exam:'ҰБТ күні',personalGoal:'Өзің үшін маңызды мақсат',
+  days:'күн қалды',examPast:'Белгіленген күн өтті',examToday:'Бүгін — ҰБТ күні',noDate:'ҰБТ күнін белгіле',noGoal:'Бағытыңды өзің анықта.',
+  minutes:'мин',hours:'сағ',todayNeed:'Бүгінгі жоспарыңа',needed:'минут бөлінген.',ready:'Бүгінгі дайындық',start:'Дайындықты бастау',
+  noTasks:'Бүгінгі қадамды жоспарла.',emptyText:'Өзіңе ыңғайлы уақытты таңда. Жоспарың осы жерден басталады.',addTask:'Оқу блогын қосу',addEvent:'Оқиға қосу',
+  focusBlocks:'Назардағы оқу блоктары',moreTasks:'Қалған блоктарды күнтізбеден көр',allDone:'Бүгінгі оқу блоктары белгіленді.',completed:'Орындалды',complete:'Орындалды деп белгілеу',reopen:'Белгіні алып тастау',
+  userSource:'Өзің жоспарлаған',systemSource:'Жүйе ұсынған',questions:'сұрақ',plannedTarget:'жоспарланған',reason:'Негізі',
+  weekAllocated:'Осы аптада жоспарланған',tracked:'Таймер бойынша',local:'Осы браузерде сақталады',saved:'Сақталды',storageError:'Сақтау қолжетімсіз. Өзгерістер әзірге осы бетте ғана.',
+  corrupt:'Сақталған файл оқылмады. Бұрынғы дерек қайта жазылмайды. Резерв көшірмені жүктеп ал.',retry:'Қайта тексеру',backup:'Резерв көшірме',
+  thinks:'SQUAD THINKS',thinksTitle:'Уақытқа сай қадам.',insufficient:'Әзірге ұсыныс жасауға дерек жеткіліксіз.',free:'Жоспарға бөлінбеген уақыт',
+  capacity:'Бүгінгі бос уақытың',capacityHelp:'Нақты дайындауға бөле алатын минут саны. Жоспар осы шектен аспайды.',setCapacity:'Уақытты белгілеу',
+  available:'Бос уақыт шегі',overBudget:'Жоспар уақыт шегінен асып тұр. Блоктарды өзің қысқарт немесе ауыстыр.',
+  review:'Қайталау ұсынысы',acceptSuggestion:'Оқу блогын жоспарлау',result:'Соңғы тіркелген нәтиже',
+  day:'Күн',week:'Апта',prev:'Алдыңғы',next:'Келесі',backToday:'Бүгінге',timeline:'Күн жоспары',calendarHint:'Блокты жылжыт. Төменгі тұтқамен ұзақтығын өзгерт. Сенсорда «Өзгерту» батырмасын қолдан.',
+  edit:'Өзгерту',delete:'Жою',titleLabel:'Атауы',category:'Санаты',date:'Күні',time:'Басталу уақыты',duration:'Ұзақтығы, минут',subject:'Пән',topic:'Тақырып',targetQuestions:'Сұрақ саны (міндетті емес)',
+  blocksStudy:'Осы уақытта оқу жоспарланбасын',reasonLabel:'Неге осы блокты таңдадың? (міндетті емес)',save:'Сақтау',cancel:'Бас тарту',close:'Жабу',
+  categories:{study:'ҰБТ дайындығы',school:'Мектеп',homework:'Үй тапсырмасы',tutoring:'Репетитор',sport:'Спорт',rest:'Демалыс',personal:'Жеке іс',unavailable:'Бос емес уақыт'},
+  invalid:'Мәліметтерді тексер: күн, уақыт, тақырып және ұзақтық дұрыс болуы керек.',unavailable:'Бұл уақытта бос емес оқиға бар.',overlap:'Оқу блоктары бір-бірімен қабаттасады.',budget:'Осы күнге белгіленген бос уақыт шегі асып кетеді.',
+  moveTitle:'Жоспарды өзгертеміз бе?',load:'Осы күнгі оқу жүктемесі',apply:'Қолдану',manual:'Өзім жоспарлаймын',slot:'Басқа бос уақыт',useSlot:'Осы уақытты таңдау',resize:'Ұзақтығын өзгерту',
+  deleteTitle:'Оқиғаны жою керек пе?',deleteHelp:'Тек осы жоспардан жойылады.',
+  diagnostic:'Диагностика',hours50:'50 сағат оқу',mock:'Пробный ҰБТ #1',score100:'100+ балл',score120:'120+ балл',finalWeek:'Соңғы апта',unt:'ҰБТ',
+  pathTitle:'Кішкентай қадамдар. Айқын бағыт.',pathText:'Нәтиже тіркелгенде ғана белгі ашылады. XP баллға айналмайды.',
+  done:'Дерекпен расталған',pending:'Растайтын дерек күтіледі',timeEvidence:'Оқу таймері бойынша',calendarEvidence:'Емтихан күні бойынша',now:'Қазір',
+  focus:'Назар уақыты',focusHint:'Таймер тек бет ашық әрі көрініп тұрғанда санайды. Белгі қойғаның сұрақ нәтижесін немесе XP-ді өзгертпейді.',pause:'Үзіліс',resume:'Жалғастыру',finish:'Блокты аяқтау',exitFocus:'Таймерді жабу',
+  adapterError:'Дайындық дерегі жүктелмеді. Өз жоспарыңды қолдана аласың.',download:'Жоспарды жүктеу',
+ },
+ ru: {
+  locale:'ru-RU',months:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],weekdays:['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'],today:'Сегодня',calendar:'Календарь',map:'Маршрут подготовки',todayLabel:'TODAY',calendarLabel:'CALENDAR',mapLabel:'QUEST MAP',
+  kicker:'Свой ритм. Точное направление.',title:'Управляй своей подготовкой.',subtitle:'Цель, время и следующий шаг — в одном пространстве.',
+  goal:'Личная цель',editGoal:'Изменить цель',setGoal:'Выбрать цель',score:'Целевой балл',exam:'Дата ЕНТ',personalGoal:'Что важно лично тебе',
+  days:'дней осталось',examPast:'Выбранная дата прошла',examToday:'Сегодня — ЕНТ',noDate:'Выбери дату ЕНТ',noGoal:'Определи своё направление.',
+  minutes:'мин',hours:'ч',todayNeed:'В сегодняшнем плане',needed:'минут подготовки.',ready:'Подготовка сегодня',start:'Начать подготовку',
+  noTasks:'Спланируй первый шаг.',emptyText:'Выбери удобное время. Твоя подготовка начинается здесь.',addTask:'Добавить учебный блок',addEvent:'Добавить событие',
+  focusBlocks:'Учебные блоки в фокусе',moreTasks:'Остальные блоки — в календаре',allDone:'Учебные блоки сегодня отмечены.',completed:'Выполнено',complete:'Отметить выполненным',reopen:'Снять отметку',
+  userSource:'Твой план',systemSource:'Предложено системой',questions:'вопросов',plannedTarget:'в плане',reason:'Основание',
+  weekAllocated:'Запланировано на этой неделе',tracked:'По учебному таймеру',local:'Сохраняется в этом браузере',saved:'Сохранено',storageError:'Сохранение недоступно. Изменения пока остаются только на этой странице.',
+  corrupt:'Сохранённые данные не удалось прочитать. Они не будут перезаписаны. Скачай резервную копию.',retry:'Проверить ещё раз',backup:'Резервная копия',
+  thinks:'SQUAD THINKS',thinksTitle:'Шаг по твоему времени.',insufficient:'Пока недостаточно данных для рекомендации.',free:'Время без учебного плана',
+  capacity:'Свободное время сегодня',capacityHelp:'Сколько минут действительно можешь выделить на подготовку. План не превысит этот предел.',setCapacity:'Указать время',
+  available:'Лимит свободного времени',overBudget:'План превышает лимит. Сократи или перенеси блоки самостоятельно.',
+  review:'Предложение повторить',acceptSuggestion:'Запланировать учебный блок',result:'Последний записанный результат',
+  day:'День',week:'Неделя',prev:'Назад',next:'Вперёд',backToday:'К сегодня',timeline:'План дня',calendarHint:'Перетащи блок. Нижняя ручка меняет длительность. На сенсорном экране используй «Изменить».',
+  edit:'Изменить',delete:'Удалить',titleLabel:'Название',category:'Категория',date:'Дата',time:'Время начала',duration:'Длительность, минут',subject:'Предмет',topic:'Тема',targetQuestions:'Число вопросов (необязательно)',
+  blocksStudy:'Не планировать учёбу в это время',reasonLabel:'Почему выбран этот блок? (необязательно)',save:'Сохранить',cancel:'Отмена',close:'Закрыть',
+  categories:{study:'Подготовка к ЕНТ',school:'Школа',homework:'Домашняя работа',tutoring:'Репетитор',sport:'Спорт',rest:'Отдых',personal:'Личное',unavailable:'Недоступное время'},
+  invalid:'Проверь дату, время, тему и длительность.',unavailable:'В это время уже есть недоступное событие.',overlap:'Учебные блоки пересекаются.',budget:'Превышен лимит свободного времени на этот день.',
+  moveTitle:'Изменим план?',load:'Учебная нагрузка на этот день',apply:'Применить',manual:'Спланирую сам',slot:'Другое свободное время',useSlot:'Выбрать это время',resize:'Изменить длительность',
+  deleteTitle:'Удалить событие?',deleteHelp:'Событие удалится только из этого плана.',
+  diagnostic:'Диагностика',hours50:'50 часов учёбы',mock:'Пробный ЕНТ #1',score100:'100+ баллов',score120:'120+ баллов',finalWeek:'Последняя неделя',unt:'ЕНТ',
+  pathTitle:'Небольшие шаги. Ясный маршрут.',pathText:'Этап отмечается только по записанным данным. XP не превращается в баллы.',
+  done:'Подтверждено данными',pending:'Ожидаются подтверждающие данные',timeEvidence:'По учебному таймеру',calendarEvidence:'По дате экзамена',now:'Сейчас',
+  focus:'Время в фокусе',focusHint:'Таймер считает только когда страница открыта и видима. Отметка не меняет результаты вопросов или XP.',pause:'Пауза',resume:'Продолжить',finish:'Завершить блок',exitFocus:'Закрыть таймер',
+  adapterError:'Данные подготовки не загрузились. Можно пользоваться своим планом.',download:'Скачать план',
+ },
 };
+export type PlannerCopy = typeof plannerCopy.kk | typeof plannerCopy.ru;
 
-export const PLANNER_COPY_RU: PlannerCopy = {
-  minutes: 'мин',
-  hours: 'ч',
-  diagnostic: 'Диагностика',
-  pending: 'Ожидается',
-  hours50: '50 часов учёбы',
-  timeEvidence: 'Данные времени',
-  mock: 'Пробный тест',
-  score100: '100+ баллов',
-  score120: '120+ баллов',
-  finalWeek: 'Последняя неделя',
-  calendarEvidence: 'Данные календаря',
-  unt: 'День ЕНТ'
-};
-
-export function plannerDate(dateStr: string, t: PlannerCopy): string {
-  return dateStr;
+// Explicit copy avoids missing ICU locales producing M10 / WED in some browsers.
+export function plannerDate(key:string,t:PlannerCopy,mode:"full"|"date"|"month"|"weekday"="date"){
+ const [year,month,day]=key.split("-").map(Number);const weekday=t.weekdays[new Date(year,month-1,day,12).getDay()];
+ if(mode==="weekday")return weekday.slice(0,2);if(mode==="month")return `${t.months[month-1]} ${year}`;
+ const label=`${day} ${t.months[month-1]} ${year}`;return mode==="full"?`${weekday}, ${label}`:label;
 }
