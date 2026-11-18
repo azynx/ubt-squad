@@ -1,18 +1,8 @@
+export const TRAIN_SPEED = 20;
+export const TRAIN_GATE_DISTANCE = 180;
 export const TRAIN_GATE_OPEN_TIME = 8;
-
-export function isTrainPredictionCorrect(step: number, answer: string): boolean {
-  if (step === 1) return answer === '60';
-  if (step === 5) return answer === '9';
-  if (step === 6) return answer === 'yes' || answer === 'true';
-  return true;
+export function trainTelemetry(time: number) {
+  const t = Math.max(0, Math.min(9, time));
+  return { time: t, position: TRAIN_SPEED * t, remaining: TRAIN_GATE_DISTANCE - TRAIN_SPEED * t, speed: TRAIN_SPEED, arrival: TRAIN_GATE_DISTANCE / TRAIN_SPEED };
 }
-
-export function trainTelemetry(seconds: number) {
-  const speed = 20;
-  return {
-    time: seconds,
-    position: seconds * speed,
-    speed,
-    gatePosition: 180,
-  };
-}
+export const isTrainPredictionCorrect = (position: number) => Number.isFinite(position) && Math.abs(position - trainTelemetry(3).position) < .01;
