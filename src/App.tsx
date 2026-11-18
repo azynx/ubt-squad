@@ -74,6 +74,8 @@ const SessionRestoreShell: React.FC = () => (
   </div>
 );
 
+const REMOVED_STORY_TABS = ['squad_english', 'history_chronicle'];
+
 const AppContent: React.FC = () => {
   const { activeTab, setActiveTab, isAuthenticated, profileSetupError, authLoading } = useApp();
   const restoringSession = authLoading && rememberedSession;
@@ -91,6 +93,10 @@ const AppContent: React.FC = () => {
   const [questionManagerSubject, setQuestionManagerSubject] = React.useState<'history' | 'math_literacy'>('math_literacy');
   const [urlCreatorId, setUrlCreatorId] = React.useState<string | null>(null);
   useSubjectHubRouting(activeTab, setActiveTab);
+  // A tab saved before the English/Chronicle story courses were removed opens Courses.
+  React.useEffect(() => {
+    if (REMOVED_STORY_TABS.includes(activeTab)) setActiveTab('courses');
+  }, [activeTab, setActiveTab]);
 
   React.useEffect(() => {
     (window as any).__openAdminQuestionManager = (
@@ -154,10 +160,8 @@ const AppContent: React.FC = () => {
           setActiveTab('unt_class');
         } else if (tabParam === 'subscription' || tabParam === 'zhazylym') {
           setActiveTab('subscription');
-        } else if (tabParam === 'squad_english') {
-          setActiveTab('squad_english');
-        } else if (tabParam === 'history_chronicle') {
-          setActiveTab('history_chronicle');
+        } else if (REMOVED_STORY_TABS.includes(tabParam)) {
+          setActiveTab('courses'); // English and Chronicle story courses were removed
         } else if (tabParam === 'history' || tabParam === 'math') {
           setActiveTab(tabParam as any);
         }
@@ -208,9 +212,8 @@ const AppContent: React.FC = () => {
       case 'ielts_course':
         return <IeltsCourseMain />;
       case 'history_chronicle':
-        return <SquadStoryMain key="history_chronicle" courseId="history_chronicle" />;
       case 'squad_english':
-        return <SquadStoryMain key="squad_english" courseId="squad_english" />;
+        return <CoursesHub />; // removed courses; the effect above also resets the tab
       case 'squad_story':
       case 'story':
         return <SquadStoryMain />;

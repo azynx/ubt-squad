@@ -36,8 +36,6 @@ export const CoursesHub: React.FC = () => {
   const [language] = useShellLanguage();
   const tr = (kk: string, ru: string) => (language === 'ru' ? ru : kk);
   const [storyProgress, setStoryProgress] = useState<UserStoryProgress | null>(null);
-  const [chronicleProgress, setChronicleProgress] = useState<UserStoryProgress | null>(null);
-  const [englishProgress, setEnglishProgress] = useState<UserStoryProgress | null>(null);
   const [activeFilter, setActiveFilter] = useState<CourseFilterCategory>('all');
   const [loadingAccess, setLoadingAccess] = useState(true);
 
@@ -46,17 +44,13 @@ export const CoursesHub: React.FC = () => {
     Promise.all([
       checkAliCourseAccess(currentUser).catch(() => ({ hasAccess: false })),
       checkDjtCourseAccess(currentUser).catch(() => ({ hasAccess: false })),
-      loadStoryProgress('physics_project_zero').catch(() => null),
-      loadStoryProgress('history_chronicle').catch(() => null),
-      loadStoryProgress('squad_english').catch(() => null)
+      loadStoryProgress('physics_project_zero').catch(() => null)
     ])
-      .then(([aliRes, djtRes, storyRes, chronicleRes, englishRes]) => {
+      .then(([aliRes, djtRes, storyRes]) => {
         if (isMounted) {
           setHasAliAccess(aliRes?.hasAccess || false);
           setHasDjtAccess(djtRes?.hasAccess || false);
           setStoryProgress(storyRes);
-          setChronicleProgress(chronicleRes);
-          setEnglishProgress(englishRes);
           setLoadingAccess(false);
         }
       })
@@ -74,13 +68,6 @@ export const CoursesHub: React.FC = () => {
       isMounted = false;
     };
   }, [currentUser]);
-
-  // Chronicle started state
-  const isChronicleStarted = Boolean(
-    chronicleProgress &&
-      (chronicleProgress.completedChapterIds.length > 0 ||
-        Object.values(chronicleProgress.chapterStates).some((state) => !!state.sceneStates))
-  );
 
   // 1. Unified Free Courses Definitions
   const freeCourses: FreeCourse[] = [
@@ -115,71 +102,6 @@ export const CoursesHub: React.FC = () => {
       category: 'story',
       isFeatured: true,
       onAction: () => setActiveTab('squad_story')
-    },
-    {
-      id: 'squad_english',
-      title: 'SQUAD ENGLISH',
-      subtitle: 'Episode 00 — No Words',
-      theme: 'teal',
-      coverImage: '/story/english/ep00/art/city-day-768.webp',
-      coverAlt: 'SQUAD ENGLISH — Episode 00 No Words',
-      badges: [
-        { label: 'ТЕГІН', variant: 'free' },
-        { label: 'STORY COURSE', variant: 'type' },
-        { label: 'A1', variant: 'level' },
-        { label: 'Ағылшын тілі', variant: 'highlight' }
-      ],
-      description:
-        'Чужой город. Один ребёнок. Первые слова, которые помогут найти путь домой. Интерактивная история с кинематографичным звуком.',
-      lessonCount: '1 эпизод · 11 сөз',
-      estimatedTime: '7–10 мин',
-      difficulty: 'A1 · Бастапқы',
-      progress: {
-        completed: englishProgress?.completedChapterIds.length || 0,
-        total: 1,
-        percent: (englishProgress?.completedChapterIds.length || 0) > 0 ? 100 : 0,
-        hasStarted: (englishProgress?.completedChapterIds.length || 0) > 0,
-        label:
-          (englishProgress?.completedChapterIds.length || 0) > 0
-            ? 'Аяқталды · 100%'
-            : '0% · Жаңа'
-      },
-      ctaText: 'Оқиғаны бастау',
-      ctaContinueText: 'Жалғастыру',
-      secondaryInfo: 'Контекст арқылы үйрену · Дыбыстық сүйемелдеу',
-      category: 'story',
-      onAction: () => setActiveTab('squad_english')
-    },
-    {
-      id: 'history_chronicle',
-      title: 'ҰЛЫ ДАЛА ХРОНИКАСЫ',
-      subtitle: 'Қазақстан тарихы · Түркі әлемі',
-      theme: 'crimson',
-      coverImage: KAZAKHSTAN_HISTORY_COVER,
-      coverAlt: 'Ұлы дала хроникасы — Түркі қағанаты',
-      badges: [
-        { label: 'ТЕГІН', variant: 'free' },
-        { label: 'STORY COURSE', variant: 'type' },
-        { label: 'VI–VIII ғғ.', variant: 'level' },
-        { label: 'Тарих мұрағаты', variant: 'highlight' }
-      ],
-      description:
-        'Тарихты өзгертпе. Жоғалған байланысын дәлелмен қалпына келтір. Дәуірлер, интерактивті карталар, даталар және хронология.',
-      lessonCount: '2 мұрағат · 6 миссия',
-      estimatedTime: '~25 мин',
-      difficulty: 'Базалық & Орта',
-      progress: {
-        completed: chronicleProgress?.completedChapterIds.length || 0,
-        total: 2,
-        percent: Math.round(((chronicleProgress?.completedChapterIds.length || 0) / 2) * 100),
-        hasStarted: isChronicleStarted,
-        label: `${chronicleProgress?.completedChapterIds.length || 0} / 2 мұрағат`
-      },
-      ctaText: 'Хрониканы бастау',
-      ctaContinueText: 'Жалғастыру',
-      secondaryInfo: 'Дәлелдер · Интерактивті карта · Хронология',
-      category: 'story',
-      onAction: () => setActiveTab('history_chronicle')
     },
     {
       id: 'history_trainer',

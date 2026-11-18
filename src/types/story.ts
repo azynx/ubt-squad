@@ -6,8 +6,6 @@ import type { ChaseBeat } from '../utils/theChase';
 import type { BridgeBeat } from '../utils/fallingBridge';
 import type { MomentumBeat } from '../utils/momentum';
 import type { EnergyBeat } from '../utils/energyCore';
-import type { ChronicleInteraction } from './chronicle';
-import type { EnglishScene } from './englishStory';
 export type ChapterStatus = 'locked' | 'available' | 'in_progress' | 'completed' | 'proven' | 'mastered';
 
 export type SceneType =
@@ -116,14 +114,12 @@ export interface StoryQuestion {
 export interface StoryScene {
   momentum?: MomentumBeat;
   energyCore?: EnergyBeat;
-  english?: EnglishScene;
   fallingBridge?: BridgeBeat;
   forceCollision?: ForceBeat;
   theChase?: ChaseBeat;
   runawayTrain?: RunawayBeat;
   lostDrone?: LostDroneBeat;
   episodeZero?: EpisodeZeroBeat;
-  chronicle?: ChronicleInteraction;
   goldenTrain?: 'intro' | 'learn' | 'consequence';
   id: string;
   type: SceneType;
