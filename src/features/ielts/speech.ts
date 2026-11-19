@@ -1,6 +1,8 @@
-// Browser text-to-speech for the listening tasks and the examiner's voice.
-// No audio files: every device with an English system voice can play them.
+// Voice for the listening tasks, books, vocabulary and the examiner.
+// First choice: a natural Gemini voice from /api/tts (each phrase is generated once and cached
+// on the server). Fallback: the browser's own English voice, so audio never just stops.
 import type { ListeningLine } from './types';
+import { apiFetch } from '../../lib/apiFetch';
 import { EXAMINER_VOICE } from './data/examinerVoice';
 import { voiceKey } from './voiceKey';
 
@@ -52,9 +54,94 @@ export interface SpeakHandle {
  * Speaks the lines in order. Resolves `onEnd(true)` when everything was
  * spoken, `onEnd(false)` when it was cancelled or the device has no English voice.
  */
-export function speakLines(
+type SpeakOptions = { rate?: number; onLine?: (index: number) => void; onEnd?: (completed: boolean) => void };
+type Speaker = ListeningLine['who'] | 'E';
+
+/* ---------- Natural voice from the server ---------- */
+const TTS_MAX = 700;
+const voiceUrls = new Map<string, Promise<string | null>>();
+/** After the server says the voice is unavailable, stop asking for this page session. */
+let neuralOff = false;
+
+function neuralVoice(text: string, who: Speaker): Promise<string | null> {
+  if (neuralOff || typeof Audio === 'undefined') return Promise.resolve(null);
+  const key = `${who}|${text}`;
+  let p = voiceUrls.get(key);
+  if (!p) {
+    p = apiFetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, voice: who }) })
+      .then(async (r) => {
+        if (!r.ok) { if (r.status === 503 || r.status === 401) neuralOff = true; return null; }
+        return URL.createObjectURL(await r.blob());
+      })
+      .catch(() => { neuralOff = true; return null; });
+    p.then((url) => { if (!url) voiceUrls.delete(key); });
+    voiceUrls.set(key, p);
+  }
+  return p;
+}
+
+/** Splits long lines at sentence ends so each request stays short. */
+function chunks(text: string): string[] {
+  if (text.length <= TTS_MAX) return [text];
+  const out: string[] = [];
+  let cur = '';
+  for (const s of sentences(text)) {
+    if (cur && (cur + ' ' + s).length > TTS_MAX) { out.push(cur); cur = s; } else cur = cur ? `${cur} ${s}` : s;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+/**
+ * Speaks the lines in order with the natural voice, prefetching the next line while one plays.
+ * If the natural voice is unavailable, the rest continues with the browser voice.
+ */
+export function speakLines(lines: Array<{ who: Speaker; text: string }>, options: SpeakOptions = {}): SpeakHandle {
+  if (typeof Audio === 'undefined' || neuralOff) return speakLinesBrowser(lines as ListeningLine[], options);
+  const queue = lines.flatMap((line, index) => chunks(line.text).map((text) => ({ text, who: line.who, index })));
+  let cancelled = false;
+  let done = false;
+  let audio: HTMLAudioElement | null = null;
+  let fallback: SpeakHandle | null = null;
+  let lastIndex = -1;
+  const finish = (completed: boolean) => { if (done) return; done = true; options.onEnd?.(completed); };
+  const toBrowser = (from: number) => {
+    if (cancelled || fallback) return;
+    const rest = lines.slice(queue[from]?.index ?? lines.length) as ListeningLine[];
+    const offset = queue[from]?.index ?? lines.length;
+    fallback = speakLinesBrowser(rest, { ...options, onLine: (k) => options.onLine?.(k + offset), onEnd: finish });
+  };
+  const play = async (i: number) => {
+    if (cancelled) return;
+    if (i >= queue.length) return finish(true);
+    const item = queue[i];
+    const url = await neuralVoice(item.text, item.who);
+    if (cancelled) return;
+    if (!url) return toBrowser(i);
+    if (i + 1 < queue.length) neuralVoice(queue[i + 1].text, queue[i + 1].who);
+    if (item.index !== lastIndex) { lastIndex = item.index; options.onLine?.(item.index); }
+    audio = new Audio(url);
+    audio.playbackRate = Math.max(0.6, Math.min(1.4, (options.rate ?? 0.95) / 0.95));
+    audio.onended = () => play(i + 1);
+    audio.onerror = () => toBrowser(i);
+    audio.play().catch(() => toBrowser(i));
+  };
+  play(0);
+  return {
+    cancel: () => {
+      if (cancelled) return;
+      cancelled = true;
+      audio?.pause();
+      fallback?.cancel();
+      finish(false);
+    },
+  };
+}
+
+/* ---------- Browser voice (fallback) ---------- */
+function speakLinesBrowser(
   lines: ListeningLine[],
-  options: { rate?: number; onLine?: (index: number) => void; onEnd?: (completed: boolean) => void } = {},
+  options: SpeakOptions = {},
 ): SpeakHandle {
   const engine = synth();
   let cancelled = false;
@@ -112,11 +199,12 @@ export const canSpeak = () => synth() !== null;
 
 /**
  * The examiner's voice: a pre-recorded British neural voice (Kokoro, Apache-2.0) when the
- * line has a recording in /ielts/voice, otherwise the browser voice. No cost per play.
+ * line has a recording in /ielts/voice, otherwise the natural server voice, then the browser voice.
  */
 export function speakExaminer(text: string, options: { onEnd?: (completed: boolean) => void } = {}): SpeakHandle {
   const key = voiceKey(text);
-  if (typeof Audio === 'undefined' || !EXAMINER_VOICE.has(key)) return speakText(text, { rate: 0.95, ...options });
+  // No recording for this line: the natural examiner voice (browser voice as the last resort).
+  if (typeof Audio === 'undefined' || !EXAMINER_VOICE.has(key)) return speakLines([{ who: 'E', text }], { rate: 0.95, ...options });
   let finished = false;
   let fallback: SpeakHandle | null = null;
   const end = (completed: boolean) => {
@@ -127,7 +215,7 @@ export function speakExaminer(text: string, options: { onEnd?: (completed: boole
   const audio = new Audio(`/ielts/voice/${key}.mp3`);
   const useBrowserVoice = () => {
     if (finished || fallback) return;
-    fallback = speakText(text, { rate: 0.95, onEnd: end });
+    fallback = speakLines([{ who: 'E', text }], { rate: 0.95, onEnd: end });
   };
   audio.onended = () => end(true);
   audio.onerror = useBrowserVoice;

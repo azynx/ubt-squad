@@ -12,6 +12,7 @@ import { registerPayments } from './server/payments';
 import { registerContentFactory } from './server/contentFactory/routes';
 import { registerIeltsAi } from './server/ieltsAiService';
 import { registerIeltsVoice } from './server/ieltsVoice';
+import { registerTts } from './server/tts';
 import { registerPaidContent } from './server/paidContent';
 import { blockPrivateArtifacts } from './server/privateArtifacts';
 import path from 'path';
@@ -68,6 +69,9 @@ app.use('/api/clans', (req, res, next) => (req.method === 'GET' && req.path.star
 app.use(['/api/learning', '/api/flow', '/api/story'], createUserRateLimit(90));
 app.use('/api/payments', createUserRateLimit(15));
 app.use('/api/school', createUserRateLimit(30));
+// Course voice: cached phrases are cheap, new ones cost; generous per minute, capped per day.
+app.use('/api/tts', createUserRateLimit(150));
+app.use('/api/tts', createUserRateLimit(3000, 24 * 60 * 60 * 1000));
 // Paid lessons are fetched one at a time; this is plenty for a person, slow for a scraper.
 app.use('/api/content', createUserRateLimit(60));
 
@@ -87,6 +91,7 @@ registerPayments(app);
 registerContentFactory(app);
 registerIeltsAi(app);
 registerIeltsVoice(app);
+registerTts(app);
 registerPaidContent(app);
 
 // 1. Health check
