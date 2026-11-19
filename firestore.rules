@@ -300,6 +300,25 @@ service cloud.firestore {
         allow delete: if isFounderAdmin() || isGroupOwner(groupId);
       }
     }
+    // SQUAD School: where each student stands in the 2D school. Everyone signed in can see
+    // who is online; each student writes only their own row, with checked fields.
+    match /schoolPresence/{userId} {
+      allow read: if isSignedIn();
+      allow delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.keys().hasOnly(['name', 'look', 'x', 'y', 'dir', 'room', 'state', 'clanId', 'groupId', 'updatedAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.look in ['boy', 'girl']
+        && request.resource.data.x is number && request.resource.data.x >= 0 && request.resource.data.x <= 2400
+        && request.resource.data.y is number && request.resource.data.y >= 0 && request.resource.data.y <= 1500
+        && request.resource.data.dir in ['down', 'up', 'left', 'right']
+        && request.resource.data.room is string && request.resource.data.room.size() <= 20
+        && request.resource.data.state in ['walk', 'study', 'rest', 'eat']
+        && (request.resource.data.clanId == null || (request.resource.data.clanId is string && request.resource.data.clanId.size() <= 64))
+        && (request.resource.data.groupId == null || (request.resource.data.groupId is string && request.resource.data.groupId.size() <= 128))
+        && request.resource.data.updatedAt == request.time;
+    }
+
 
     // Clans and leagues: the server (/api/clans) writes everything except chat messages,
     // so points, treasury, roles and membership cannot be changed from the browser.

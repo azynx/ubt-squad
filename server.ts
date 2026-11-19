@@ -5,6 +5,7 @@ import type { AuthenticatedRequest } from './server/apiAuth';
 import { requireFirebaseAuth, requireFounder, requireTelegramWebhookSecret, createUserRateLimit } from './server/apiAuth';
 import { registerTrustedMutations } from './server/trustedMutations';
 import { registerClans } from './server/clans';
+import { registerSchool } from './server/school';
 import { registerI18n } from './server/i18n';
 import { registerSquadChat, takeAiQuota } from './server/squadChat';
 import { registerPayments } from './server/payments';
@@ -65,6 +66,7 @@ app.use('/api/clans', (req, res, next) => (req.method === 'GET' && req.path.star
 // XP, Flow, story and payment writes: generous for people, too slow for a script.
 app.use(['/api/learning', '/api/flow', '/api/story'], createUserRateLimit(90));
 app.use('/api/payments', createUserRateLimit(15));
+app.use('/api/school', createUserRateLimit(30));
 // Paid lessons are fetched one at a time; this is plenty for a person, slow for a scraper.
 app.use('/api/content', createUserRateLimit(60));
 
@@ -77,6 +79,7 @@ app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
 registerTrustedMutations(app);
 registerClans(app);
+registerSchool(app);
 registerSquadChat(app);
 registerI18n(app);
 registerPayments(app);
