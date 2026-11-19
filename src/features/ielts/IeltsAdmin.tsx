@@ -5,6 +5,7 @@ import { auth, db } from '../../lib/firebase';
 import { accessKey, IELTS_ACCESS_COLLECTION } from './access';
 import { useIeltsLang } from './i18n';
 import { TopBar } from './ui';
+import { VoiceAdmin } from './VoiceAdmin';
 
 interface Grant {
   id: string;
@@ -115,6 +116,8 @@ export function IeltsAdmin({ onBack }: { onBack: () => void }) {
             </div>
           ))}
         </section>
+
+        <VoiceAdmin />
       </div>
     </div>
   );

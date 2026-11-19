@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { onAuthStateChanged } from 'firebase/auth';
 import {
   ArrowRight, BookMarked, BookOpenText, Bot, Calculator, Check, Flame, Headphones, Languages, Lock, MessagesSquare, PenLine,
-  Music, Play, Radio, ShieldCheck, Sparkles, Target,
+  Music, PhoneCall, Play, Radio, ShieldCheck, Sparkles, Target,
 } from 'lucide-react';
 import { Annot, Doodle, Marquee } from '../../design/Doodle';
 import { auth } from '../../lib/firebase';
@@ -53,10 +53,11 @@ const MockTest = React.lazy(() => import('./trainers/MockTest').then((m) => ({ d
 const BookReader = React.lazy(() => import('./trainers/BookReader').then((m) => ({ default: m.BookReader })));
 const SongsPlayer = React.lazy(() => import('./trainers/SongsPlayer').then((m) => ({ default: m.SongsPlayer })));
 const PodcastPlayer = React.lazy(() => import('./trainers/PodcastPlayer').then((m) => ({ default: m.PodcastPlayer })));
+const VoiceCall = React.lazy(() => import('./trainers/VoiceCall').then((m) => ({ default: m.VoiceCall })));
 const BandCalculator = React.lazy(() => import('./trainers/BandCalculator').then((m) => ({ default: m.BandCalculator })));
 const IeltsAdmin = React.lazy(() => import('./IeltsAdmin').then((m) => ({ default: m.IeltsAdmin })));
 
-type ToolId = 'textbook' | 'mock' | 'reading' | 'listening' | 'writing' | 'speaking' | 'vocab' | 'book' | 'podcast' | 'songs' | 'calc';
+type ToolId = 'textbook' | 'mock' | 'reading' | 'listening' | 'writing' | 'speaking' | 'call' | 'vocab' | 'book' | 'podcast' | 'songs' | 'calc';
 type View = { name: 'home' | 'diagnostic' | 'offer' | 'admin' | ToolId } | { name: 'lesson'; id: string };
 
 const RUNG_NAMES: Record<Cefr, Bi> = {
@@ -315,6 +316,7 @@ export function IeltsCourseMain() {
       : view.name === 'listening' ? <ListeningTrainer {...trainerProps} />
         : view.name === 'writing' ? <WritingLab {...trainerProps} />
           : view.name === 'speaking' ? <SpeakingSim {...trainerProps} />
+          : view.name === 'call' ? <VoiceCall {...trainerProps} />
             : view.name === 'vocab' ? <VocabTrainer {...trainerProps} />
               : view.name === 'book' ? <BookReader {...trainerProps} />
               : view.name === 'podcast' ? <PodcastPlayer {...trainerProps} />
@@ -368,6 +370,11 @@ export function IeltsCourseMain() {
       id: 'speaking', icon: <MessagesSquare />, tone: 'green', title: 'Speaking',
       text: ['Экзаменатор спрашивает голосом, ты отвечаешь в микрофон.', 'Емтихан алушы дауыспен сұрайды, сен микрофонға жауап бересің.'],
       meta: [`${SPEAKING_TOPICS.length} ${t([ruForm(SPEAKING_TOPICS.length, RU_TOPIC), 'тақырып'])}`, lastBand(progress.speaking) ? `band ${formatBand(lastBand(progress.speaking)!)}` : 'AI'],
+    },
+    {
+      id: 'call', icon: <PhoneCall />, tone: 'pink', title: t(['AI-звонок', 'AI-қоңырау']),
+      text: ['Живой разговор голосом в реальном времени: нежная Мия, экзаменатор Грант или жёсткий Рекс 18+.', 'Нақты уақытта дауыспен тірі әңгіме: нәзік Мия, емтихан алушы Грант немесе қатал Рекс 18+.'],
+      meta: [t(['3 собеседника', '3 әңгімелесуші']), 'Gemini Live', '18+'],
     },
     {
       id: 'vocab', icon: <Languages />, tone: 'blue', title: t(['Словарь', 'Сөздік']),

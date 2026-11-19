@@ -1,0 +1,91 @@
+/* IELTS AI call: persona cards and a full-screen call that breathes with the partner's voice. */
+
+.il-call-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.il-call-card {
+  position: relative; display: grid; gap: 10px; justify-items: start; text-align: left; padding: 22px; border-radius: 24px; cursor: pointer;
+  border: 2px solid var(--b-ink, #111); color: var(--b-ink, #111); font: inherit; overflow: hidden;
+  background: linear-gradient(150deg, var(--c2), #fff 70%);
+  box-shadow: 5px 5px 0 var(--b-ink, #111);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.il-call-card::after { content: ''; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, var(--c1), transparent 70%); opacity: 0.45; pointer-events: none; }
+.il-call-card:hover:not(:disabled) { transform: translate(-2px, -3px); box-shadow: 8px 8px 0 var(--b-ink, #111); }
+.il-call-card:disabled { opacity: 0.55; cursor: not-allowed; }
+.il-call-card__face { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 34px; background: radial-gradient(circle at 35% 30%, #fff, var(--c1)); border: 2px solid var(--b-ink, #111); animation: il-bob 3s ease-in-out infinite; }
+.il-call-card__18 { position: absolute; top: 16px; right: 16px; z-index: 1; padding: 4px 10px; border-radius: 999px; background: #111; color: #ffd24a; font-weight: 900; font-size: 13px; }
+.il-call-card strong { font-size: 18px; line-height: 1.2; }
+.il-call-card p { margin: 0; font-size: 14px; line-height: 1.45; opacity: 0.85; }
+.il-call-card__go { margin-top: 4px; padding: 9px 16px; border-radius: 999px; background: var(--b-ink, #111); color: #fff; font-weight: 800; font-size: 14px; }
+@keyframes il-bob { 50% { transform: translateY(-4px) rotate(-3deg); } }
+
+.il-call__err { margin: 0; font-weight: 700; color: #c0392b; }
+.il-call__note { font-size: 13px; }
+
+.il-call-modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgba(10, 10, 20, 0.55); backdrop-filter: blur(4px); }
+.il-call-modal > div { max-width: 440px; animation: il-pop 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
+.il-call-modal__check { display: flex; gap: 10px; align-items: flex-start; font-weight: 700; cursor: pointer; }
+.il-call-modal__check input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
+@keyframes il-pop { from { opacity: 0; transform: translateY(16px) scale(0.96); } }
+
+/* ---------- The call ---------- */
+.il-call {
+  --lvl: 0;
+  position: fixed; inset: 0; z-index: 70; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; color: #fff;
+  background: radial-gradient(120% 80% at 50% 0%, var(--c1), #120a1f 62%);
+  animation: il-call-in 0.5s ease both;
+}
+.il-call::before, .il-call::after {
+  content: ''; position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(70px); opacity: 0.35; pointer-events: none;
+  background: var(--c1); left: -25vmax; bottom: -35vmax; animation: il-drift 14s ease-in-out infinite alternate;
+}
+.il-call::after { background: var(--c2); left: auto; right: -30vmax; top: -30vmax; bottom: auto; animation-duration: 18s; opacity: 0.25; }
+@keyframes il-drift { to { transform: translate(8vmax, -6vmax) scale(1.15); } }
+@keyframes il-call-in { from { opacity: 0; transform: scale(1.03); } }
+
+.il-call__stage { position: relative; z-index: 1; display: grid; justify-items: center; gap: 6px; padding: calc(56px + env(safe-area-inset-top)) 16px 8px; }
+.il-call__stage h2 { margin: 14px 0 0; font: 900 clamp(26px, 5vw, 38px)/1 Unbounded, Manrope, sans-serif; letter-spacing: 0.02em; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35); }
+.il-call__state { margin: 0; font-weight: 700; opacity: 0.85; min-height: 1.4em; }
+.il-call__time { margin: 0; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); font: 800 15px/1.4 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+
+.il-call__orb {
+  position: relative; width: clamp(150px, 34vmin, 220px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #fff 0%, var(--c2) 28%, var(--c1) 70%);
+  box-shadow: 0 0 calc(30px + var(--lvl) * 90px) calc(var(--lvl) * 24px) var(--c1), inset 0 -12px 30px rgba(0, 0, 0, 0.18);
+  transform: scale(calc(1 + var(--lvl) * 0.12));
+  transition: transform 0.08s linear, box-shadow 0.08s linear;
+  animation: il-breathe 4s ease-in-out infinite;
+}
+.il-call__orb span { font-size: clamp(64px, 15vmin, 96px); filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25)); }
+.il-call__orb::before, .il-call__orb::after {
+  content: ''; position: absolute; inset: -14px; border-radius: 50%; border: 2px solid var(--c2); opacity: 0; pointer-events: none;
+}
+.il-call__orb.is-speaking::before { animation: il-ring 1.6s ease-out infinite; }
+.il-call__orb.is-speaking::after { animation: il-ring 1.6s 0.8s ease-out infinite; }
+@keyframes il-ring { from { opacity: 0.8; transform: scale(0.95); } to { opacity: 0; transform: scale(1.5); } }
+@keyframes il-breathe { 50% { filter: brightness(1.08); } }
+
+.il-call__log {
+  position: relative; z-index: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; width: min(680px, 100%); margin: 0 auto; padding: 12px 16px;
+  mask-image: linear-gradient(transparent, #000 18%);
+}
+.il-call__line { margin: 0; max-width: 82%; padding: 10px 14px; border-radius: 18px; font-size: 15px; line-height: 1.4; backdrop-filter: blur(10px); animation: il-pop 0.25s ease both; }
+.il-call__line--bot { align-self: flex-start; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.22); border-bottom-left-radius: 6px; }
+.il-call__line--me { align-self: flex-end; background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(255, 255, 255, 0.12); border-bottom-right-radius: 6px; }
+
+.il-call__bar { position: relative; z-index: 1; display: flex; justify-content: center; gap: 28px; padding: 18px 16px calc(26px + env(safe-area-inset-bottom)); }
+.il-call__btn { display: grid; justify-items: center; gap: 8px; border: 0; padding: 0; background: none; color: #fff; cursor: pointer; font: 700 12px Manrope, sans-serif; }
+.il-call__ico {
+  width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; font-size: 28px;
+  background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.3); backdrop-filter: blur(10px);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.il-call__btn:hover:not(:disabled) .il-call__ico { transform: scale(1.07); }
+.il-call__btn.is-on .il-call__ico { background: #fff; }
+.il-call__btn--end .il-call__ico { background: #ff3b4e; border-color: #ff3b4e; box-shadow: 0 10px 30px rgba(255, 59, 78, 0.45); transform: rotate(135deg); }
+.il-call__btn--end:hover .il-call__ico { transform: rotate(135deg) scale(1.07); }
+.il-call__btn small { opacity: 0.85; }
+.il-call__btn:disabled { opacity: 0.5; cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  .il-call, .il-call::before, .il-call::after, .il-call__orb, .il-call__orb::before, .il-call__orb::after, .il-call-card__face { animation: none; }
+}

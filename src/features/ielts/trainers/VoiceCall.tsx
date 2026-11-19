@@ -1,0 +1,171 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { apiFetch } from '../../../lib/apiFetch';
+import { useIeltsLang } from '../i18n';
+import { TopBar, formatClock } from '../ui';
+import { PERSONAS, type Persona } from '../voicePersonas';
+import { startLiveCall, type LiveCall } from '../voiceLive';
+import type { TrainerProps } from './shared';
+import './voiceCall.css';
+
+interface Status { tier: 'free' | 'tester' | 'paid' | 'founder'; limit: number; used: number; adult: boolean; ready: boolean }
+interface Line { who: 'me' | 'bot'; text: string }
+
+const API = '/api/ai/ielts/voice';
+
+async function getJson(path: string, init?: RequestInit) {
+  const res = await apiFetch(path, init);
+  const data = await res.json().catch(() => ({}));
+  return { ok: res.ok, status: res.status, data };
+}
+const post = (path: string, body: unknown) => getJson(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+/** Live voice partner: three characters, real-time talk with Gemini, minutes counted on the server. */
+export function VoiceCall({ onBack, onLocked }: TrainerProps) {
+  const { t } = useIeltsLang();
+  const [status, setStatus] = useState<Status | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [ask18, setAsk18] = useState(false);
+  const [agree, setAgree] = useState(false);
+  const [call, setCall] = useState<{ persona: Persona; session: string; seconds: number; started: number } | null>(null);
+  const [phase, setPhase] = useState<'idle' | 'connecting' | 'live'>('idle');
+  const [lines, setLines] = useState<Line[]>([]);
+  const [muted, setMuted] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
+  const [left, setLeft] = useState(0);
+  const live = useRef<LiveCall | null>(null);
+  const orb = useRef<HTMLDivElement>(null);
+  const logRef = useRef<HTMLDivElement>(null);
+  const newTurn = useRef({ me: true, bot: true });
+
+  const load = () => getJson(`${API}/status`).then((r) => { if (r.ok) setStatus(r.data); else setError(t(['Не удалось загрузить статус.', 'Күйді жүктеу мүмкін болмады.'])); }).catch(() => setError(t(['Не удалось загрузить. Войди в аккаунт и попробуй снова.', 'Жүктеу мүмкін болмады. Аккаунтқа кіріп, қайта көр.'])));
+  useEffect(() => { load(); return () => live.current?.stop(); }, []);
+  useEffect(() => { logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: 'smooth' }); }, [lines]);
+  useEffect(() => {
+    if (!call || phase !== 'live') return;
+    const id = window.setInterval(() => setLeft(Math.max(0, call.seconds - Math.floor((Date.now() - call.started) / 1000))), 250);
+    return () => window.clearInterval(id);
+  }, [call, phase]);
+
+  const add = (who: 'me' | 'bot', text: string) => setLines((ls) => {
+    const fresh = newTurn.current[who];
+    newTurn.current[who] = false;
+    if (!fresh && ls.length && ls[ls.length - 1].who === who) return [...ls.slice(0, -1), { who, text: ls[ls.length - 1].text + text }];
+    return [...ls.slice(-40), { who, text: text.trimStart() }];
+  });
+
+  const start = async (p: Persona) => {
+    setError(null);
+    if (p.adult && !status?.adult) { setAsk18(true); return; }
+    setPhase('connecting'); setLines([]); newTurn.current = { me: true, bot: true };
+    const r = await post(`${API}/token`, { persona: p.id }).catch(() => null);
+    if (!r || !r.ok) {
+      setPhase('idle');
+      if (r?.data?.code === 'paywall') { onLocked(); return; }
+      setError(r?.data?.code === 'quota' ? t(['Минуты на сегодня закончились. Приходи завтра!', 'Бүгінгі минуттар бітті. Ертең кел!']) : t(['Не удалось начать звонок.', 'Қоңырауды бастау мүмкін болмады.']));
+      return;
+    }
+    const meta = { persona: p, session: r.data.session as string, seconds: r.data.seconds as number, started: Date.now() };
+    setCall(meta); setLeft(meta.seconds);
+    try {
+      live.current = await startLiveCall({ token: r.data.token, model: r.data.model, seconds: meta.seconds }, {
+        onUser: (x) => { newTurn.current.bot = true; add('me', x); },
+        onBot: (x) => { newTurn.current.me = true; add('bot', x); },
+        onTurn: () => { newTurn.current = { me: true, bot: true }; },
+        onLevel: (v) => orb.current?.style.setProperty('--lvl', v.toFixed(3)),
+        onSpeaking: (w) => setSpeaking(w === 'bot'),
+        onClose: (reason) => {
+          live.current = null;
+          setPhase('idle'); setCall(null); setMuted(false);
+          if (reason === 'time') setError(t(['Время звонка вышло. До встречи!', 'Қоңырау уақыты бітті. Кездескенше!']));
+          if (reason === 'error') setError(t(['Связь прервалась.', 'Байланыс үзілді.']));
+          post(`${API}/end`, { session: meta.session }).finally(load);
+        },
+      });
+      setPhase('live');
+    } catch (e: any) {
+      setPhase('idle'); setCall(null);
+      post(`${API}/end`, { session: meta.session }).finally(load);
+      setError(e?.name === 'NotAllowedError' ? t(['Разреши доступ к микрофону в браузере.', 'Браузерде микрофонға рұқсат бер.']) : t(['Не удалось подключиться.', 'Қосылу мүмкін болмады.']));
+    }
+  };
+
+  const confirm18 = async () => {
+    const r = await post(`${API}/adult`, { confirm: true }).catch(() => null);
+    setAsk18(false); setAgree(false);
+    if (r?.ok) { setStatus((s) => (s ? { ...s, adult: true } : s)); start(PERSONAS.find((p) => p.adult)!); }
+  };
+
+  if (call) {
+    const p = call.persona;
+    return (
+      <div className="il-call" style={{ ['--c1' as any]: p.colors[0], ['--c2' as any]: p.colors[1] }}>
+        <div className="il-call__stage">
+          <div ref={orb} className={`il-call__orb${speaking ? ' is-speaking' : ''}`}><span>{p.emoji}</span></div>
+          <h2>{p.name}</h2>
+          <p className="il-call__state">
+            {phase === 'connecting' ? t(['Соединяю…', 'Қосылуда…']) : speaking ? t(['Говорит…', 'Сөйлеп тұр…']) : muted ? t(['Микрофон выключен', 'Микрофон өшірулі']) : t(['Слушает тебя…', 'Сені тыңдап тұр…'])}
+          </p>
+          <p className="il-call__time">{formatClock(left)}</p>
+        </div>
+        <div className="il-call__log" ref={logRef} aria-live="polite">
+          {lines.map((l, i) => <p key={i} className={`il-call__line il-call__line--${l.who}`}>{l.text}</p>)}
+        </div>
+        <div className="il-call__bar">
+          <button type="button" className={`il-call__btn${muted ? ' is-on' : ''}`} disabled={phase !== 'live'} onClick={() => { const m = !muted; setMuted(m); live.current?.setMuted(m); }}>
+            <span className="il-call__ico">{muted ? '🔇' : '🎙️'}</span><small>{muted ? t(['Включить', 'Қосу']) : t(['Без звука', 'Дыбыссыз'])}</small>
+          </button>
+          <button type="button" className="il-call__btn il-call__btn--end" onClick={() => live.current?.stop()}><span className="il-call__ico">📞</span><small>{t(['Завершить', 'Аяқтау'])}</small></button>
+        </div>
+      </div>
+    );
+  }
+
+  const leftToday = status ? Math.max(0, status.limit - status.used) : 0;
+  return (
+    <div className="il-stack--lg">
+      <TopBar onBack={onBack} label={t(['AI-звонок', 'AI-қоңырау'])} />
+      <div className="il-stack">
+        <h2 className="il-h2">{t(['Поговори с AI вживую', 'AI-мен тікелей сөйлес'])}</h2>
+        <p className="il-muted">{t(['Настоящий разговор голосом в реальном времени. Выбери собеседника — он сам начнёт разговор.', 'Нақты уақытта дауыспен шын сөйлесу. Әңгімелесушіні таңда — ол әңгімені өзі бастайды.'])}</p>
+        {status && status.tier !== 'free' && (
+          <p className="il-chip il-chip--ink">{t(['Сегодня осталось', 'Бүгін қалды'])}: {formatClock(leftToday)} / {formatClock(status.limit)}{status.tier === 'tester' ? ` · ${t(['тестировщик', 'тестілеуші'])}` : ''}</p>
+        )}
+      </div>
+      {status?.tier === 'free' && (
+        <div className="il-paper il-stack" data-tone="yellow">
+          <strong>{t(['AI-звонки — платная функция', 'AI-қоңырау — ақылы мүмкіндік'])}</strong>
+          <p className="il-muted">{t(['Каждый звонок — это живой собеседник, который слышит тебя и отвечает голосом. Подключи доступ, чтобы звонить каждый день.', 'Әр қоңырау — сені естіп, дауыспен жауап беретін тірі әңгімелесуші. Күн сайын қоңырау шалу үшін қолжетімділікті қос.'])}</p>
+          <button type="button" className="b-btn" onClick={onLocked}>{t(['Подключить доступ', 'Қолжетімділікті қосу'])}</button>
+        </div>
+      )}
+      <div className="il-call-cards">
+        {PERSONAS.map((p) => (
+          <button key={p.id} type="button" className="il-call-card" style={{ ['--c1' as any]: p.colors[0], ['--c2' as any]: p.colors[1] }}
+            disabled={!status || status.tier === 'free' || leftToday < 10 || phase !== 'idle'} onClick={() => start(p)}>
+            <span className="il-call-card__face">{p.emoji}</span>
+            {p.adult && <span className="il-call-card__18">18+</span>}
+            <strong>{t(p.title)}</strong>
+            <p>{t(p.text)}</p>
+            <span className="il-call-card__go">📞 {phase === 'connecting' ? t(['Соединяю…', 'Қосылуда…']) : t(['Позвонить', 'Қоңырау шалу'])}</span>
+          </button>
+        ))}
+      </div>
+      {error && <p className="il-call__err" role="alert">{error}</p>}
+      <p className="il-muted il-call__note">{t(['Нужны микрофон и наушники — так собеседник не услышит сам себя. Голос обрабатывает Google Gemini.', 'Микрофон мен құлаққап керек — сонда әңгімелесуші өз дауысын естімейді. Дауысты Google Gemini өңдейді.'])}</p>
+
+      {ask18 && (
+        <div className="il-call-modal" role="dialog" aria-modal="true">
+          <div className="il-paper il-stack" data-tone="pink">
+            <strong>🔞 {t(['Только для взрослых', 'Тек ересектерге'])}</strong>
+            <p>{t(['Рекс говорит грубо и использует ненормативную лексику (мат). Этот режим только для тех, кому исполнилось 18 лет.', 'Рекс дөрекі сөйлейді және балағат сөздерді қолданады. Бұл режим тек 18 жасқа толғандарға арналған.'])}</p>
+            <label className="il-call-modal__check"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /> {t(['Мне есть 18 лет, и я согласен(на) на мат в разговоре', 'Маған 18 жас толды, әңгімедегі балағатқа келісемін'])}</label>
+            <div className="il-call__bar">
+              <button type="button" className="b-btn b-btn--ghost" onClick={() => { setAsk18(false); setAgree(false); }}>{t(['Отмена', 'Болдырмау'])}</button>
+              <button type="button" className="b-btn" disabled={!agree} onClick={confirm18}>{t(['Подтвердить', 'Растау'])}</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

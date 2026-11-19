@@ -11,6 +11,7 @@ import { registerSquadChat, takeAiQuota } from './server/squadChat';
 import { registerPayments } from './server/payments';
 import { registerContentFactory } from './server/contentFactory/routes';
 import { registerIeltsAi } from './server/ieltsAiService';
+import { registerIeltsVoice } from './server/ieltsVoice';
 import { registerPaidContent } from './server/paidContent';
 import { blockPrivateArtifacts } from './server/privateArtifacts';
 import path from 'path';
@@ -85,6 +86,7 @@ registerI18n(app);
 registerPayments(app);
 registerContentFactory(app);
 registerIeltsAi(app);
+registerIeltsVoice(app);
 registerPaidContent(app);
 
 // 1. Health check
