@@ -103,3 +103,42 @@
   .sch-canvas, .sch-hud, .sch-panel, .sch-card, .sch-rank li, .sch-toast { animation: none; }
   .sch-intro { animation-duration: 0.01s; }
 }
+
+/* Chess */
+.sch-chess { width: min(520px, 100%); }
+.sch-chess__status { margin: 0 0 8px; font-weight: 800; text-align: center; }
+.sch-chess__status.is-end { color: var(--gold); font-size: 18px; animation: sch-pop 0.4s both; }
+.sch-chess__lost { min-height: 22px; display: flex; gap: 2px; flex-wrap: wrap; font-size: 18px; }
+.sch-board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); aspect-ratio: 1; border: 6px solid #6b4423; outline: 2px solid var(--gold-2); border-radius: 4px; overflow: hidden; margin: 4px 0; image-rendering: pixelated; }
+.sch-board .sq { position: relative; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; font-size: clamp(24px, 6.4vw, 42px); line-height: 1; }
+.sq--l { background: #f0d9b5; } .sq--d { background: #b58863; }
+.sq.is-last { box-shadow: inset 0 0 0 100px rgba(232, 201, 122, 0.45); }
+.sq.is-sel { box-shadow: inset 0 0 0 100px rgba(94, 227, 143, 0.5); }
+.sq.is-check { box-shadow: inset 0 0 0 100px rgba(255, 70, 70, 0.6); }
+.sq.is-dot::after { content: ''; width: 28%; height: 28%; border-radius: 50%; background: rgba(20, 30, 20, 0.35); }
+.sq.is-hit::after { content: ''; position: absolute; inset: 4%; border-radius: 50%; border: 4px solid rgba(20, 30, 20, 0.35); }
+.pc { transition: transform 0.15s ease; user-select: none; }
+.pc--w { color: #fffaf0; text-shadow: 0 0 1px #000, 0 0 1px #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 3px 4px rgba(0, 0, 0, 0.35); }
+.pc--b { color: #1d1712; text-shadow: 0 0 1px #fff4, 0 3px 4px rgba(0, 0, 0, 0.35); }
+.sch-chess__lost .pc { font-size: 18px; }
+.sq:hover .pc { transform: translateY(-2px) scale(1.05); }
+.sq__rank, .sq__file { position: absolute; font: 700 9px Manrope, sans-serif; font-style: normal; color: rgba(60, 40, 20, 0.7); }
+.sq__rank { left: 3px; top: 2px; } .sq__file { right: 3px; bottom: 1px; }
+.sch-chess__bar { display: flex; gap: 8px; margin-top: 8px; }
+.sch-btn--ghost { background: transparent; border: 1px solid var(--gold-2); color: var(--ink); }
+.sch-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Piano */
+.sch-piano { width: min(720px, 100%); }
+.sch-piano__notes { position: relative; height: 34px; pointer-events: none; }
+.sch-piano__notes span { position: absolute; bottom: 0; transform: translateX(-50%); color: var(--gold); font-size: 22px; animation: sch-note 1.4s ease-out forwards; }
+@keyframes sch-note { to { opacity: 0; transform: translate(-50%, -34px) rotate(-12deg); } }
+.sch-piano__keys { position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); height: 180px; margin-bottom: 12px; padding: 10px 10px 0; background: linear-gradient(#1a1a1a, #0d0d0d); border-radius: 12px 12px 6px 6px; border-top: 6px solid #2a2a2a; box-shadow: inset 0 -4px 0 #7a1426; touch-action: none; }
+.sch-piano__keys .wk { position: relative; border: 1px solid #999; border-top: 0; border-radius: 0 0 6px 6px; background: linear-gradient(#fff, #ececec); display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 6px; cursor: pointer; transition: transform 0.06s, background 0.06s; }
+.sch-piano__keys .wk.is-down { background: linear-gradient(#ffe9a8, #e8c97a); transform: translateY(2px); }
+.sch-piano__keys .wk i { font: 700 10px Manrope, sans-serif; font-style: normal; color: #888; }
+.sch-piano__keys .wk b { font: 800 11px Manrope, sans-serif; color: #444; }
+.sch-piano__keys .bk { position: absolute; top: 10px; width: calc(100% / var(--n) * 0.62); height: 58%; transform: translateX(-50%); margin-left: 5px; border: 0; border-radius: 0 0 5px 5px; background: linear-gradient(#333, #000); box-shadow: 0 3px 4px rgba(0, 0, 0, 0.5); cursor: pointer; z-index: 1; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; }
+.sch-piano__keys .bk.is-down { background: linear-gradient(#5a4a20, #2a2008); transform: translateX(-50%) translateY(2px); }
+.sch-piano__keys .bk i { font: 700 9px Manrope, sans-serif; font-style: normal; color: #aaa; }
+@media (max-width: 640px) { .sch-piano__keys { height: 140px; } .sch-piano__keys i { display: none; } }

@@ -24,7 +24,7 @@ export type FurnitureKind = 'shelf' | 'wallShelf' | 'longTable' | 'desk' | 'teac
 
 export interface Furniture { kind: FurnitureKind; x: number; y: number; w: number; h: number; solid: boolean }
 
-export type SpotKind = 'study' | 'eat' | 'rest' | 'board' | 'lab';
+export type SpotKind = 'study' | 'eat' | 'rest' | 'board' | 'lab' | 'piano' | 'chess';
 export interface Spot {
   id: string;
   kind: SpotKind;
@@ -114,6 +114,7 @@ export const SPOTS: Spot[] = [
   ...deskSpots(ROOMS[2], 'history'), ...deskSpots(ROOMS[3], 'math'), ...deskSpots(ROOMS[4], 'physics'),
   { id: 'sofa-1', kind: 'rest', room: 'lounge', x: 230, y: 965 }, { id: 'sofa-2', kind: 'rest', room: 'lounge', x: 570, y: 965 },
   { id: 'sofa-3', kind: 'rest', room: 'lounge', x: 230, y: 1100 }, { id: 'sofa-4', kind: 'rest', room: 'lounge', x: 570, y: 1100 },
+  { id: 'piano', kind: 'piano', room: 'lounge', x: 390, y: 1112 }, { id: 'chess', kind: 'chess', room: 'lounge', x: 616, y: 1028 },
   { id: 'board', kind: 'board', room: 'hall', x: 1360, y: 690 },
   { id: 'counter', kind: 'eat', room: 'canteen', x: 2130, y: 740 },
   { id: 'lab-door', kind: 'lab', room: 'lab', x: 2130, y: 500 },

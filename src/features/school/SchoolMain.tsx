@@ -7,7 +7,7 @@ import { apiFetch } from '../../lib/apiFetch';
 import { useMeDoc } from '../clans/data';
 import { altynBalance } from '../clans/model';
 import { OPEN_SUBJECT_KEY } from '../subjectHub/routing';
-import { FACE, PIX, ROOMS, WORLD, roomName, type Spot } from './map';
+import { FACE, PIX, ROOMS, WORLD, roomAt, roomName, type Spot } from './map';
 import { ENERGY_LOW, ENERGY_MAX, nearestSpot, newMe, step, type Me } from './engine';
 import { WINDOWS, paintWorld } from './paint';
 import { TREE, TREES, treeSprite } from './yard';
@@ -15,10 +15,12 @@ import { drawStudent, drawTag, type Look } from './sprites';
 import { usePresence, type Other, type PresenceState } from './presence';
 import { RESULT_KEY, loadSave, startSession, storeSave, fmtMinutes, type SchoolSave } from './session';
 import { Canteen, LabSoon, Leaderboard, LookPicker, StudyPicker, type StudyChoice } from './SchoolPanels';
+import { ChessPanel } from './ChessPanel';
+import { PianoPanel } from './PianoPanel';
 import type { MenuItem } from './menu';
 import './school.css';
 
-type PanelKind = 'study' | 'eat' | 'board' | 'lab';
+type PanelKind = 'study' | 'eat' | 'board' | 'lab' | 'piano' | 'chess';
 const POS_KEY = 'squad-school-pos';
 const STEP = 1 / 60;
 
@@ -30,6 +32,7 @@ const world = () => (worldCache ||= paintWorld());
 const HINT: Record<Spot['kind'], [string, string]> = {
   study: ['Оқу үшін E', 'E — учиться'], eat: ['Асхана · E', 'Столовая · E'], rest: ['Демалу · E', 'Отдохнуть · E'],
   board: ['Көшбасшылар · E', 'Лидеры · E'], lab: ['Зертхана · E', 'Лаборатория · E'],
+  piano: ['Пианино ойнау · E', 'Играть на пианино · E'], chess: ['Шахмат ойнау · E', 'Играть в шахматы · E'],
 };
 
 export default function SchoolMain() {
@@ -69,7 +72,7 @@ export default function SchoolMain() {
   useEffect(() => {
     try {
       const pos = JSON.parse(sessionStorage.getItem(POS_KEY) || 'null');
-      if (pos && Number.isFinite(pos.x) && Number.isFinite(pos.y)) { meRef.current.x = pos.x; meRef.current.y = pos.y; }
+      if (pos && Number.isFinite(pos.x) && Number.isFinite(pos.y)) { meRef.current.x = pos.x; meRef.current.y = pos.y; meRef.current.room = roomAt(pos.x, pos.y); }
       sessionStorage.removeItem(POS_KEY);
       const res = JSON.parse(sessionStorage.getItem(RESULT_KEY) || 'null');
       sessionStorage.removeItem(RESULT_KEY);
@@ -103,7 +106,7 @@ export default function SchoolMain() {
       flash(L('Демалып жатырсың… энергия толады ⚡', 'Отдыхаешь… энергия восполняется ⚡'));
       return;
     }
-    setPanel({ kind: spot.kind === 'eat' ? 'eat' : spot.kind === 'board' ? 'board' : spot.kind === 'lab' ? 'lab' : 'study', spot });
+    setPanel({ kind: spot.kind, spot });
   };
   const actRef = useRef(act); actRef.current = act;
 
@@ -180,9 +183,12 @@ export default function SchoolMain() {
       const dt = Math.min(0.1, (now - last) / 1000); last = now; acc += dt;
       const [ix, iy] = input();
       while (acc >= STEP) { step(me, ix, iy, STEP); acc -= STEP; }
+      // Music and chess are a break: energy comes back slowly while playing.
+      const playing = panelRef.current?.kind === 'piano' || panelRef.current?.kind === 'chess';
+      if (playing) me.energy = Math.min(ENERGY_MAX, me.energy + dt * 0.35);
       const p = presenceRef.current;
       p.advance(dt);
-      const state: PresenceState = me.resting ? 'rest' : panelRef.current?.kind === 'eat' ? 'eat' : 'walk';
+      const state: PresenceState = me.resting || playing ? 'rest' : panelRef.current?.kind === 'eat' ? 'eat' : 'walk';
       p.publish(me, state);
 
       // Camera: smooth follow (frame-rate independent), clamped to the school.
@@ -379,6 +385,8 @@ export default function SchoolMain() {
       {panel?.kind === 'eat' && <Canteen lang={lang} balance={balance} busy={buying} onBuy={buy} onClose={() => setPanel(null)} />}
       {panel?.kind === 'board' && <Leaderboard lang={lang} others={onlineList} todayMin={save.todayMin} onClose={() => setPanel(null)} />}
       {panel?.kind === 'lab' && <LabSoon lang={lang} onClose={() => setPanel(null)} />}
+      {panel?.kind === 'piano' && <PianoPanel lang={lang} onClose={() => setPanel(null)} />}
+      {panel?.kind === 'chess' && <ChessPanel lang={lang} onClose={() => setPanel(null)} />}
     </div>
   );
 }
