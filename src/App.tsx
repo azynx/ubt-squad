@@ -14,6 +14,7 @@ import './components/shell/shell.css';
 import { RouteFallback } from './components/shell/RouteFallback';
 import { shouldShowPublicLanding } from './components/landing/landingRoute';
 import { learnSubjectFromPath, useSubjectHubRouting } from './features/subjectHub/routing';
+import { SchoolReturnPill } from './features/school/SchoolReturnPill';
 
 // Every tab is its own chunk: guests on the landing page and students opening
 // one section no longer download every course bank up front.
@@ -46,6 +47,7 @@ const SquadStoryMain = React.lazy(() => import('./components/story/SquadStoryMai
 const SquadPlannerMain = React.lazy(() => import('./features/planner/SquadPlannerMain').then(module => ({default:module.SquadPlannerMain})));
 const VisualLab = React.lazy(() => import('./features/subjects/visual/VisualLab'));
 const ClansMain = React.lazy(() => import('./features/clans/ClansMain'));
+const SchoolMain = React.lazy(() => import('./features/school/SchoolMain'));
 const KnowledgeMapMain = React.lazy(() => import('./features/knowledgeMap/KnowledgeMapMain').then(module => ({default:module.KnowledgeMapMain})));
 const ContentFactoryAdmin = React.lazy(() => import('./features/contentFactory/ContentFactoryAdmin').then(module => ({default:module.ContentFactoryAdmin})));
 const UntHub = React.lazy(() => import('./features/unt/UntHub').then(module => ({ default: module.UntHub })));
@@ -245,6 +247,8 @@ const AppContent: React.FC = () => {
         return <SquadChat />;
       case 'clans':
         return <ClansMain />;
+      case 'school':
+        return <SchoolMain />;
       case 'admin':
         return <AdminPanel />;
       case 'content_factory':
@@ -322,7 +326,7 @@ const AppContent: React.FC = () => {
 
       <React.Suspense fallback={null}>
         {/* Floating curator widget (Ali); hidden where it would cover a composer, call controls or exam answers */}
-        {activeTab !== 'chat' && activeTab !== 'study' && activeTab !== 'mock_unt' && (
+        {activeTab !== 'chat' && activeTab !== 'study' && activeTab !== 'mock_unt' && activeTab !== 'school' && (
           <div className="squad-study-widget"><AliCuratorWidget /></div>
         )}
 
@@ -336,6 +340,7 @@ const AppContent: React.FC = () => {
 
         {creatorModal}
       </React.Suspense>
+      <SchoolReturnPill />
     </div>
   );
 };

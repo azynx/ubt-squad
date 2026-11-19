@@ -100,6 +100,7 @@ export const NAV_GROUPS: NavGroup[] = [
     kk: 'SQUAD',
     ru: 'SQUAD',
     items: [
+      { id: 'school', kk: 'SQUAD мектебі · 2D', ru: 'Школа SQUAD · 2D', icon: School },
       { id: 'team', kk: 'Біздің сквад', ru: 'Наш сквад', icon: Users },
       { id: 'clans', kk: 'Кландар мен лига', ru: 'Кланы и лига', icon: Shield },
       { id: 'study', kk: 'Бірге оқу', ru: 'Учиться вместе', icon: Video },
