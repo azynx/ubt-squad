@@ -21,7 +21,11 @@ const post = (path: string, body: unknown) => getJson(path, { method: 'POST', he
 
 /** Live voice partner: three characters, real-time talk with Gemini, minutes counted on the server. */
 export function VoiceCall({ onBack, onLocked }: TrainerProps) {
-  const { t } = useIeltsLang();
+  const { t, lang: uiLang } = useIeltsLang();
+  // How the partner explains, and the student's level; remembered in this browser.
+  const [lang, setLang] = useState<'ru' | 'kk' | 'en'>(() => { try { const v = localStorage.getItem('il-call-lang'); return v === 'ru' || v === 'kk' || v === 'en' ? v : uiLang; } catch { return uiLang; } });
+  const [level, setLevel] = useState<'zero' | 'mid' | 'pro'>(() => { try { const v = localStorage.getItem('il-call-level'); return v === 'zero' || v === 'pro' ? v : 'mid'; } catch { return 'mid'; } });
+  useEffect(() => { try { localStorage.setItem('il-call-lang', lang); localStorage.setItem('il-call-level', level); } catch { /* not saved */ } }, [lang, level]);
   const [status, setStatus] = useState<Status | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [ask18, setAsk18] = useState(false);
@@ -57,7 +61,7 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
     setError(null);
     if (p.adult && !status?.adult) { setAsk18(true); return; }
     setPhase('connecting'); setLines([]); newTurn.current = { me: true, bot: true };
-    const r = await post(`${API}/token`, { persona: p.id }).catch(() => null);
+    const r = await post(`${API}/token`, { persona: p.id, lang, level }).catch(() => null);
     if (!r || !r.ok) {
       setPhase('idle');
       if (r?.data?.code === 'paywall') { onLocked(); return; }
@@ -126,7 +130,19 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
       <TopBar onBack={onBack} label={t(['AI-звонок', 'AI-қоңырау'])} />
       <div className="il-stack">
         <h2 className="il-h2">{t(['Поговори с AI вживую', 'AI-мен тікелей сөйлес'])}</h2>
-        <p className="il-muted">{t(['Настоящий разговор голосом в реальном времени. Выбери собеседника — он сам начнёт разговор.', 'Нақты уақытта дауыспен шын сөйлесу. Әңгімелесушіні таңда — ол әңгімені өзі бастайды.'])}</p>
+        <p className="il-muted">{t(['Живой репетитор английского голосом: с нуля, для разговора и для IELTS. Выбери, на каком языке объяснять, свой уровень и собеседника — он сам начнёт разговор.', 'Ағылшын тілінің дауыстық тірі репетиторы: нөлден бастап, сөйлесуге және IELTS-ке. Түсіндіру тілін, деңгейіңді және әңгімелесушіні таңда — ол әңгімені өзі бастайды.'])}</p>
+        <div className="il-call-pick">
+          <span>{t(['Объяснять на', 'Түсіндіру тілі'])}</span>
+          {([['ru', 'Русский'], ['kk', 'Қазақша'], ['en', 'English']] as const).map(([id, label]) => (
+            <button key={id} type="button" className={lang === id ? 'is-on' : ''} aria-pressed={lang === id} onClick={() => setLang(id)}>{label}</button>
+          ))}
+        </div>
+        <div className="il-call-pick">
+          <span>{t(['Мой уровень', 'Менің деңгейім'])}</span>
+          {([['zero', ['С нуля', 'Нөлден']], ['mid', ['Средний', 'Орташа']], ['pro', ['Продвинутый', 'Жоғары']]] as const).map(([id, label]) => (
+            <button key={id} type="button" className={level === id ? 'is-on' : ''} aria-pressed={level === id} onClick={() => setLevel(id)}>{t(label)}</button>
+          ))}
+        </div>
         {status && status.tier !== 'free' && (
           <p className="il-chip il-chip--ink">{t(['Сегодня осталось', 'Бүгін қалды'])}: {formatClock(leftToday)} / {formatClock(status.limit)}{status.tier === 'tester' ? ` · ${t(['тестировщик', 'тестілеуші'])}` : ''}</p>
         )}

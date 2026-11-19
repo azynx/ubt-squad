@@ -23,8 +23,8 @@ export const PERSONAS: Persona[] = [
     id: 'sweet', name: 'Mia', emoji: '🌸', voice: 'Leda', adult: false,
     title: ['Мия — нежная и спокойная', 'Мия — нәзік әрі сабырлы'],
     text: [
-      'Говорит мягко и тепло, хвалит за каждую попытку и аккуратно поправляет. Идеально, если страшно начать говорить.',
-      'Жұмсақ әрі жылы сөйлейді, әр талпынысты мақтап, қатені абайлап түзетеді. Сөйлеуге қорқатындарға таптырмайды.',
+      'Говорит мягко и тепло, учит английскому с нуля и до свободной речи, хвалит за каждую попытку и аккуратно поправляет. Идеально, если страшно начать говорить.',
+      'Жұмсақ әрі жылы сөйлейді, ағылшын тілін нөлден еркін сөйлегенге дейін үйретеді, әр талпынысты мақтап, қатені абайлап түзетеді. Сөйлеуге қорқатындарға таптырмайды.',
     ],
     colors: ['#ff9ac9', '#ffd6e8'],
   },
@@ -51,8 +51,8 @@ export const PERSONAS: Persona[] = [
 export const personaById = (id: unknown) => PERSONAS.find((p) => p.id === id) || null;
 
 /**
- * Daily minutes of live talk by tier. Calls are paid: no free minutes. Testers (added by the
- * founder) and everyone who already bought the IELTS course get the tester tier.
+ * Daily minutes of live talk by tier. Calls are paid: no free minutes, and the IELTS course
+ * alone does not include them. Testers and paid callers are added by the founder.
  */
 export const VOICE_MINUTES = { free: 0, tester: 3, paid: 10, founder: 60 } as const;
 export type VoiceTier = keyof typeof VOICE_MINUTES;

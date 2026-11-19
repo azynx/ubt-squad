@@ -37,8 +37,8 @@ export function VoiceAdmin() {
       <h2 className="il-h3">📞 {t(['AI-звонки: доступ', 'AI-қоңырау: қолжетімділік'])}</h2>
       <p className="il-muted">
         {t([
-          `Без доступа звонить нельзя. Тестировщики и все, кто купил курс: ${VOICE_MINUTES.tester} мин в день. Оплатившие звонки: ${VOICE_MINUTES.paid} мин в день.`,
-          `Қолжетімділіксіз қоңырау шалуға болмайды. Тестілеушілер мен курсты сатып алғандардың бәрі: күніне ${VOICE_MINUTES.tester} мин. Қоңырауға төлегендер: күніне ${VOICE_MINUTES.paid} мин.`,
+          `Звонки не входят в курс: звонить могут только те, кого ты добавишь здесь. Тестировщики: ${VOICE_MINUTES.tester} мин в день. Оплатившие звонки: ${VOICE_MINUTES.paid} мин в день.`,
+          `Қоңырау курсқа кірмейді: тек осында қосқан адамдар ғана қоңырау шала алады. Тестілеушілер: күніне ${VOICE_MINUTES.tester} мин. Қоңырауға төлегендер: күніне ${VOICE_MINUTES.paid} мин.`,
         ])}
       </p>
       <form className="il-stack" onSubmit={(e) => { e.preventDefault(); if (email.trim()) write(list, email.trim()); }}>
