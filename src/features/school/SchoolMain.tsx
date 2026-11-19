@@ -17,6 +17,7 @@ import { RESULT_KEY, loadSave, startSession, storeSave, fmtMinutes, type SchoolS
 import { Canteen, LabSoon, Leaderboard, LookPicker, StudyPicker, type StudyChoice } from './SchoolPanels';
 import { ChessPanel } from './ChessPanel';
 import { PianoPanel } from './PianoPanel';
+import { useMyChessGames } from './chessGames';
 import type { MenuItem } from './menu';
 import './school.css';
 
@@ -63,6 +64,7 @@ export default function SchoolMain() {
     clanId: meDoc.clanId, groupId: currentGroup?.id && currentGroup.id !== 'group-koktuma' ? currentGroup.id : null,
   } : null;
   const presence = usePresence(profile);
+  const chessGames = useMyChessGames(firebaseUser?.uid);
   const presenceRef = useRef(presence); presenceRef.current = presence;
   const profileRef = useRef(profile); profileRef.current = profile;
 
@@ -188,7 +190,7 @@ export default function SchoolMain() {
       if (playing) me.energy = Math.min(ENERGY_MAX, me.energy + dt * 0.35);
       const p = presenceRef.current;
       p.advance(dt);
-      const state: PresenceState = me.resting || playing ? 'rest' : panelRef.current?.kind === 'eat' ? 'eat' : 'walk';
+      const state: PresenceState = playing ? 'play' : me.resting ? 'rest' : panelRef.current?.kind === 'eat' ? 'eat' : 'walk';
       p.publish(me, state);
 
       // Camera: smooth follow (frame-rate independent), clamped to the school.
@@ -262,7 +264,7 @@ export default function SchoolMain() {
         const ring = myGroup && o.groupId === myGroup ? '#5ee38f' : myClan && o.clanId === myClan ? '#ffe14d' : undefined;
         people.push({ y: o.y, draw: () => {
           drawStudent(ctx, o.look, o.dir, o.walk, o.moving, o.x, o.y, ring);
-          drawTag(ctx, `${o.state === 'study' ? '📖 ' : o.state === 'rest' ? '💤 ' : ''}${o.name}`, o.x, o.y, ring || '#fff');
+          drawTag(ctx, `${o.state === 'study' ? '📖 ' : o.state === 'rest' ? '💤 ' : o.state === 'play' ? '🎮 ' : ''}${o.name}`, o.x, o.y, ring || '#fff');
         } });
       }
       for (const [tx, ty] of TREES) {
@@ -318,7 +320,7 @@ export default function SchoolMain() {
 
   // Refresh the "now in school" list only while the board is open.
   useEffect(() => {
-    if (panel?.kind !== 'board') return;
+    if (panel?.kind !== 'board' && panel?.kind !== 'chess') return;
     const pull = () => setOnlineList([...presence.others.current.values()]);
     pull();
     const id = window.setInterval(pull, 3000);
@@ -379,6 +381,13 @@ export default function SchoolMain() {
       )}
       <div className="sch-intro" aria-hidden><b>SQUAD ACADEMY</b><span>{L('Ақылдылар мектебі', 'Школа умных')}</span></div>
       {toast && <div className="sch-toast" role="status">{toast}</div>}
+      {save.look && panel?.kind !== 'chess' && (chessGames.incoming[0] || chessGames.active) && (
+        <button className="sch-chess-call" onClick={() => setPanel({ kind: 'chess' })}>
+          {chessGames.active
+            ? <>♞ {L('Шахмат ойыны жүріп жатыр', 'Идёт партия в шахматы')} · <b>{L('Ашу', 'Открыть')}</b></>
+            : <>♞ <b>{chessGames.incoming[0].whiteName}</b> {L('шахматқа шақырады', 'зовёт в шахматы')} · <b>{L('Ашу', 'Открыть')}</b></>}
+        </button>
+      )}
 
       {!save.look && <LookPicker lang={lang} onPick={pickLook} />}
       {panel?.kind === 'study' && <StudyPicker lang={lang} open={panel.spot?.open || 'pick'} tired={meRef.current.energy < ENERGY_LOW} onStart={startStudy} onClose={() => setPanel(null)} />}
@@ -386,7 +395,7 @@ export default function SchoolMain() {
       {panel?.kind === 'board' && <Leaderboard lang={lang} others={onlineList} todayMin={save.todayMin} onClose={() => setPanel(null)} />}
       {panel?.kind === 'lab' && <LabSoon lang={lang} onClose={() => setPanel(null)} />}
       {panel?.kind === 'piano' && <PianoPanel lang={lang} onClose={() => setPanel(null)} />}
-      {panel?.kind === 'chess' && <ChessPanel lang={lang} onClose={() => setPanel(null)} />}
+      {panel?.kind === 'chess' && <ChessPanel lang={lang} onClose={() => setPanel(null)} uid={firebaseUser?.uid || null} others={onlineList} games={chessGames} online={!panel.spot} />}
     </div>
   );
 }

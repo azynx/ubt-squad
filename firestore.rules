@@ -302,6 +302,13 @@ service cloud.firestore {
     }
     // SQUAD School: where each student stands in the 2D school. Everyone signed in can see
     // who is online; each student writes only their own row, with checked fields.
+    // SQUAD School chess: only the two players can see a game; every move goes through
+    // the server (/api/school/chess), which checks the turn and the rules.
+    match /chessGames/{gameId} {
+      allow read: if isSignedIn() && request.auth.uid in resource.data.players;
+      allow write: if false;
+    }
+
     match /schoolPresence/{userId} {
       allow read: if isSignedIn();
       allow delete: if isOwner(userId);
@@ -313,7 +320,7 @@ service cloud.firestore {
         && request.resource.data.y is number && request.resource.data.y >= 0 && request.resource.data.y <= 2100
         && request.resource.data.dir in ['down', 'up', 'left', 'right']
         && request.resource.data.room is string && request.resource.data.room.size() <= 20
-        && request.resource.data.state in ['walk', 'study', 'rest', 'eat']
+        && request.resource.data.state in ['walk', 'study', 'rest', 'eat', 'play']
         && (request.resource.data.clanId == null || (request.resource.data.clanId is string && request.resource.data.clanId.size() <= 64))
         && (request.resource.data.groupId == null || (request.resource.data.groupId is string && request.resource.data.groupId.size() <= 128))
         && request.resource.data.updatedAt == request.time;

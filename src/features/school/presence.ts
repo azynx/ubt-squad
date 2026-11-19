@@ -10,7 +10,7 @@ import type { Look } from './sprites';
  * on screen between updates.
  */
 
-export type PresenceState = 'walk' | 'study' | 'rest' | 'eat';
+export type PresenceState = 'walk' | 'study' | 'rest' | 'eat' | 'play';
 
 export interface Other {
   uid: string; name: string; look: Look;
@@ -54,7 +54,7 @@ export function usePresence(profile: PresenceProfile | null) {
             uid: d.id, name: String(v.name || '').slice(0, 40), look: v.look === 'girl' ? 'girl' : 'boy',
             x: prev ? prev.x : x, y: prev ? prev.y : y, tx: x, ty: y,
             dir: ['down', 'up', 'left', 'right'].includes(v.dir) ? v.dir : 'down', room: String(v.room || ''),
-            state: ['walk', 'study', 'rest', 'eat'].includes(v.state) ? v.state : 'walk',
+            state: ['walk', 'study', 'rest', 'eat', 'play'].includes(v.state) ? v.state : 'walk',
             clanId: typeof v.clanId === 'string' ? v.clanId : null, groupId: typeof v.groupId === 'string' ? v.groupId : null,
             seen: now, walk: prev?.walk || 0, moving: false,
           });
