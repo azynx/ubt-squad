@@ -80,7 +80,7 @@ export function usePresence(profile: PresenceProfile | null) {
     last.current = { at: now, x: me.x, y: me.y, state, room: me.room };
     setDoc(doc(db, 'schoolPresence', profile.uid), {
       name: profile.name.slice(0, 40), look: profile.look,
-      x: Math.round(Math.max(0, Math.min(2400, me.x))), y: Math.round(Math.max(0, Math.min(1500, me.y))),
+      x: Math.round(Math.max(0, Math.min(2400, me.x))), y: Math.round(Math.max(0, Math.min(2100, me.y))),
       dir: me.dir, room: me.room.slice(0, 20), state,
       clanId: profile.clanId, groupId: profile.groupId, updatedAt: serverTimestamp(),
     }).catch(() => {});

@@ -310,7 +310,7 @@ service cloud.firestore {
         && request.resource.data.name is string && request.resource.data.name.size() <= 40
         && request.resource.data.look in ['boy', 'girl']
         && request.resource.data.x is number && request.resource.data.x >= 0 && request.resource.data.x <= 2400
-        && request.resource.data.y is number && request.resource.data.y >= 0 && request.resource.data.y <= 1500
+        && request.resource.data.y is number && request.resource.data.y >= 0 && request.resource.data.y <= 2100
         && request.resource.data.dir in ['down', 'up', 'left', 'right']
         && request.resource.data.room is string && request.resource.data.room.size() <= 20
         && request.resource.data.state in ['walk', 'study', 'rest', 'eat']

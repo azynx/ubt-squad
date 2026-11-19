@@ -7,9 +7,10 @@ import { apiFetch } from '../../lib/apiFetch';
 import { useMeDoc } from '../clans/data';
 import { altynBalance } from '../clans/model';
 import { OPEN_SUBJECT_KEY } from '../subjectHub/routing';
-import { ROOMS, WORLD, roomName, type Spot } from './map';
+import { FACE, PIX, ROOMS, WORLD, roomName, type Spot } from './map';
 import { ENERGY_LOW, ENERGY_MAX, nearestSpot, newMe, step, type Me } from './engine';
-import { paintWorld } from './paint';
+import { WINDOWS, paintWorld } from './paint';
+import { TREE, TREES, treeSprite } from './yard';
 import { drawStudent, drawTag, type Look } from './sprites';
 import { usePresence, type Other, type PresenceState } from './presence';
 import { RESULT_KEY, loadSave, startSession, storeSave, fmtMinutes, type SchoolSave } from './session';
@@ -22,6 +23,8 @@ const POS_KEY = 'squad-school-pos';
 const STEP = 1 / 60;
 
 let worldCache: HTMLCanvasElement | null = null;
+// Dust in the daylight beams under each window (same spacing as the painted windows).
+const MOTES = WINDOWS.flatMap((w) => [0, 1, 2, 3, 4].map((k) => ({ x: w.x + 10 + k * (w.w / 5), y: w.y + FACE + 40 + k * 26, p: k * 1.7 + w.x })));
 const world = () => (worldCache ||= paintWorld());
 
 const HINT: Record<Spot['kind'], [string, string]> = {
@@ -38,6 +41,7 @@ export default function SchoolMain() {
   const balance = meDoc.loaded ? altynBalance(meDoc.xp, meDoc.altynSpent) : null;
 
   const [save, setSave] = useState<SchoolSave>(() => loadSave(uid));
+  const saveRef = useRef(save); saveRef.current = save;
   const [panel, setPanel] = useState<{ kind: PanelKind; spot?: Spot } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [buying, setBuying] = useState<string | null>(null);
@@ -83,7 +87,8 @@ export default function SchoolMain() {
 
   // Keep energy saved (a reload or a crash does not refill it).
   useEffect(() => {
-    const keep = () => setSave((s) => { const next = { ...s, energy: meRef.current.energy }; storeSave(uid, next); return next; });
+    // Save outside the state updater: storing notifies other components (the return pill).
+    const keep = () => { const next = { ...saveRef.current, energy: meRef.current.energy }; storeSave(uid, next); setSave(next); };
     const id = window.setInterval(keep, 5000);
     return () => { window.clearInterval(id); keep(); };
   }, [uid]);
@@ -118,12 +123,14 @@ export default function SchoolMain() {
       dpr = Math.min(2, window.devicePixelRatio || 1);
       vw = r.width; vh = r.height;
       canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
-      zoom = Math.max(0.7, Math.min(1.2, Math.min(vw, vh) / 620));
+      // Whole screen pixels per art pixel keep the pixel art crisp.
+      const target = Math.max(0.7, Math.min(1.2, Math.min(vw, vh) / 620));
+      zoom = Math.max(2, Math.round(PIX * target * dpr)) / (PIX * dpr);
     };
     resize();
     const ro = new ResizeObserver(resize); ro.observe(canvas);
     // Intro: the camera glides from the great hall down to the entrance.
-    const cam = { x: 1360, y: 760 };
+    const cam = { x: 1360, y: 1300 };
     const born = performance.now();
 
     const down = (e: KeyboardEvent) => {
@@ -183,24 +190,56 @@ export default function SchoolMain() {
       const f = intro < 1 ? 0.02 + intro * 0.08 : 1 - Math.exp(-dt * 7);
       cam.x += (me.x - cam.x) * f; cam.y += (me.y - 20 - cam.y) * f;
       const ww = vw / zoom, wh = vh / zoom;
-      const sx = ww >= WORLD.w ? (WORLD.w - ww) / 2 : Math.max(0, Math.min(WORLD.w - ww, cam.x - ww / 2));
-      const sy = wh >= WORLD.h ? (WORLD.h - wh) / 2 : Math.max(0, Math.min(WORLD.h - wh, cam.y - wh / 2));
+      let sx = ww >= WORLD.w ? (WORLD.w - ww) / 2 : Math.max(0, Math.min(WORLD.w - ww, cam.x - ww / 2));
+      let sy = wh >= WORLD.h ? (WORLD.h - wh) / 2 : Math.max(0, Math.min(WORLD.h - wh, cam.y - wh / 2));
+      // Snap the view to the art-pixel grid so pixels never shimmer while walking.
+      sx = Math.round(sx / PIX) * PIX; sy = Math.round(sy / PIX) * PIX;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = '#070b18'; ctx.fillRect(0, 0, vw, vh);
       ctx.setTransform(dpr * zoom, 0, 0, dpr * zoom, -sx * dpr * zoom, -sy * dpr * zoom);
       const x0 = Math.max(0, sx), y0 = Math.max(0, sy), x1 = Math.min(WORLD.w, sx + ww), y1 = Math.min(WORLD.h, sy + wh);
-      ctx.drawImage(world(), x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(world(), x0 / PIX, y0 / PIX, (x1 - x0) / PIX, (y1 - y0) / PIX, x0, y0, x1 - x0, y1 - y0);
 
       const t = now / 1000;
       // Fountain water ripples.
       ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1.5;
       for (let i = 0; i < 3; i++) { const r = 16 + ((t * 18 + i * 14) % 42); ctx.globalAlpha = 1 - r / 58; ctx.beginPath(); ctx.arc(1360, 850, r, 0, Math.PI * 2); ctx.stroke(); }
+      // Sparkles on the fountain jet.
+      for (let i = 0; i < 6; i++) {
+        const a = t * 1.3 + i * 1.05, r = 6 + ((t * 30 + i * 9) % 12);
+        ctx.globalAlpha = 0.9 - r / 20; ctx.fillStyle = '#ffffff';
+        ctx.fillRect(1360 + Math.cos(a) * r - 1, 850 + Math.sin(a) * r - 1, 2, 2);
+      }
+      const inView = (x: number, y: number, m = 120) => x > sx - m && x < sx + ww + m && y > sy - m && y < sy + wh + m;
+      // Dust drifting in the window light.
+      ctx.fillStyle = '#fff6d8';
+      for (const d of MOTES) {
+        if (!inView(d.x, d.y)) continue;
+        ctx.globalAlpha = 0.25 + Math.sin(t * 1.5 + d.p) * 0.2;
+        ctx.fillRect(d.x + Math.sin(t * 0.4 + d.p) * 14, d.y + Math.cos(t * 0.3 + d.p) * 10, 2, 2);
+      }
+      // Steam over the canteen counter.
+      if (inView(2130, 600, 200)) {
+        for (let i = 0; i < 5; i++) {
+          const k = (t * 0.5 + i * 0.2) % 1;
+          ctx.globalAlpha = (1 - k) * 0.35; ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(2020 + i * 55 + Math.sin(t * 2 + i) * 4, 615 - k * 40, 5 + k * 8, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      // The fireplace flickers.
+      if (inView(126, 1030, 200)) {
+        const f = 0.22 + Math.sin(t * 9) * 0.04 + Math.sin(t * 23) * 0.03;
+        const g = ctx.createRadialGradient(130, 1030, 4, 130, 1030, 110);
+        g.addColorStop(0, `rgba(255,150,60,${f})`); g.addColorStop(1, 'rgba(255,150,60,0)');
+        ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(130, 1030, 110, 0, Math.PI * 2); ctx.fill();
+      }
       ctx.globalAlpha = 1;
       // Live top three on the hall board.
       if (topRef.current.length) {
         ctx.font = '700 10px Manrope, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#f4e3b0';
-        ctx.fillText(topRef.current.map((n, i) => `${['🥇', '🥈', '🥉'][i]} ${n}`).join('   '), 1360, 613, 336);
+        ctx.fillText(topRef.current.map((n, i) => `${['🥇', '🥈', '🥉'][i]} ${n}`).join('   '), 1360, 636, 336);
       }
       // The spot within reach pulses.
       const spot = panelRef.current ? null : nearestSpot(me);
@@ -219,6 +258,10 @@ export default function SchoolMain() {
           drawStudent(ctx, o.look, o.dir, o.walk, o.moving, o.x, o.y, ring);
           drawTag(ctx, `${o.state === 'study' ? '📖 ' : o.state === 'rest' ? '💤 ' : ''}${o.name}`, o.x, o.y, ring || '#fff');
         } });
+      }
+      for (const [tx, ty] of TREES) {
+        if (tx < sx - 80 || tx > sx + ww + 80 || ty < sy - 20 || ty > sy + wh + 160) continue;
+        people.push({ y: ty, draw: () => ctx.drawImage(treeSprite(), tx - TREE.ax, ty - TREE.ay, TREE.w, TREE.h) });
       }
       people.push({ y: me.y, draw: () => {
         drawStudent(ctx, look, me.dir, me.walk, me.moving, me.x, me.y, '#7cb7ff');
@@ -242,8 +285,10 @@ export default function SchoolMain() {
       if (mini && now - miniAt > 400) {
         miniAt = now;
         const k = 150 / WORLD.w;
-        mini.setTransform(1, 0, 0, 1, 0, 0); mini.clearRect(0, 0, 150, 94);
-        mini.fillStyle = 'rgba(30,40,70,0.9)'; mini.fillRect(0, 0, 150, 94);
+        mini.setTransform(1, 0, 0, 1, 0, 0); mini.clearRect(0, 0, 150, 131);
+        mini.fillStyle = 'rgba(30,40,70,0.9)'; mini.fillRect(0, 0, 150, 131);
+        mini.fillStyle = 'rgba(95,158,79,0.8)'; mini.fillRect(0, 1640 * k, 150, 131 - 1640 * k);
+        mini.fillStyle = 'rgba(230,214,184,0.8)'; mini.fillRect(0, 1480 * k, 150, 160 * k);
         mini.fillStyle = 'rgba(201,162,74,0.35)';
         for (const r of ROOMS) mini.fillRect(r.x * k, r.y * k, r.w * k, r.h * k);
         mini.fillStyle = '#5ee38f';
@@ -321,7 +366,7 @@ export default function SchoolMain() {
             <div className="sch-chip">📖 {fmtMinutes(save.todayMin, lang)}</div>
             <div className="sch-chip">🟢 <span ref={hud.online}>1</span></div>
           </div>
-          <canvas ref={miniRef} width={150} height={94} className="sch-mini" aria-hidden />
+          <canvas ref={miniRef} width={150} height={131} className="sch-mini" aria-hidden />
           <button ref={hud.hint} className="sch-act" data-on="false" onClick={act} />
           <p className="sch-help">{L('WASD / көрсеткілер — жүру · E — әрекет', 'WASD / стрелки — ходить · E — действие')}</p>
         </>

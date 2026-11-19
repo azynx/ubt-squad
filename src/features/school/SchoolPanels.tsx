@@ -28,6 +28,7 @@ function Portrait({ look }: { look: Look }) {
     if (!c) return;
     let frame = 0;
     const id = window.setInterval(() => {
+      c.imageSmoothingEnabled = false;
       c.clearRect(0, 0, 88, 120);
       c.drawImage(sprite(look, 'down', frame++, true), 0, 0, 88, 120);
     }, 160);
