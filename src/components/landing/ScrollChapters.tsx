@@ -6,7 +6,6 @@ import { SQUAD_AVATARS } from "./landingStory";
 const TONES: Record<ChapterArt, { disk: string; accent: string; ground: string }> = {
   history: { disk: "var(--b-orange)", accent: "var(--b-orange)", ground: "#1b1410" },
   math: { disk: "var(--b-yellow)", accent: "var(--b-yellow)", ground: "#17160f" },
-  physics: { disk: "var(--b-blue)", accent: "var(--b-blue)", ground: "#0f1420" },
   squad: { disk: "var(--b-pink)", accent: "var(--b-pink)", ground: "#1d1018" },
 };
 
@@ -22,18 +21,6 @@ function ChapterArtwork({ art, caption }: { art: ChapterArt; caption?: string })
         decoding="async"
         width="480"
         height="600"
-      />
-    );
-  }
-  if (art === "physics") {
-    return (
-      <img
-        src="/story/project-zero/ch01/nexus-transit-platform-768.webp"
-        alt={caption || ""}
-        loading="lazy"
-        decoding="async"
-        width="768"
-        height="432"
       />
     );
   }

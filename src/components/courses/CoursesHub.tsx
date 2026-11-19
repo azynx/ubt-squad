@@ -17,8 +17,6 @@ import { checkAliCourseAccess, checkDjtCourseAccess } from '../../utils/courseAc
 import { checkIeltsAccess } from '../../features/ielts/access';
 import { formatPrice, IELTS_PRICE_KZT } from '../../features/ielts/config';
 import { useShellLanguage } from '../shell/navigation';
-import { loadStoryProgress } from '../../services/storyProgressService';
-import { UserStoryProgress } from '../../types/story';
 import { FreeCourse, CourseFilterCategory } from './types';
 import { FreeCourseCard } from './FreeCourseCard';
 import { FreeCourseFeatured } from './FreeCourseFeatured';
@@ -35,7 +33,6 @@ export const CoursesHub: React.FC = () => {
   const [hasIeltsAccess, setHasIeltsAccess] = useState(false);
   const [language] = useShellLanguage();
   const tr = (kk: string, ru: string) => (language === 'ru' ? ru : kk);
-  const [storyProgress, setStoryProgress] = useState<UserStoryProgress | null>(null);
   const [activeFilter, setActiveFilter] = useState<CourseFilterCategory>('all');
   const [loadingAccess, setLoadingAccess] = useState(true);
 
@@ -44,13 +41,11 @@ export const CoursesHub: React.FC = () => {
     Promise.all([
       checkAliCourseAccess(currentUser).catch(() => ({ hasAccess: false })),
       checkDjtCourseAccess(currentUser).catch(() => ({ hasAccess: false })),
-      loadStoryProgress('physics_project_zero').catch(() => null)
     ])
-      .then(([aliRes, djtRes, storyRes]) => {
+      .then(([aliRes, djtRes]) => {
         if (isMounted) {
           setHasAliAccess(aliRes?.hasAccess || false);
           setHasDjtAccess(djtRes?.hasAccess || false);
-          setStoryProgress(storyRes);
           setLoadingAccess(false);
         }
       })
@@ -71,38 +66,6 @@ export const CoursesHub: React.FC = () => {
 
   // 1. Unified Free Courses Definitions
   const freeCourses: FreeCourse[] = [
-    {
-      id: 'physics_project_zero',
-      title: 'PHYSICS: PROJECT ZERO',
-      subtitle: 'Сезон 1 — Механика',
-      theme: 'amber',
-      coverImage: '/story/project-zero/ch01/nexus-city-route-768.webp',
-      coverAlt: 'PHYSICS: PROJECT ZERO — NEXUS қаласының заңдары',
-      badges: [
-        { label: 'ТЕГІН', variant: 'free' },
-        { label: 'STORY COURSE', variant: 'type' },
-        { label: 'Сезон 1', variant: 'level' },
-        { label: 'ҰБТ Физика', variant: 'highlight' }
-      ],
-      description:
-        '2147 жыл. Қозғалысын жоғалтқан NEXUS қаласының физика заңдарын дәлелдеп, қаланы апаттан құтқарыңыз. Интерактивті симуляциялар мен сынақтар.',
-      lessonCount: '10 тарау',
-      estimatedTime: '~90 мин',
-      difficulty: 'Орта / Күрделі',
-      progress: {
-        completed: storyProgress?.completedChapterIds.length || 0,
-        total: 10,
-        percent: Math.round(((storyProgress?.completedChapterIds.length || 0) / 10) * 100),
-        hasStarted: (storyProgress?.completedChapterIds.length || 0) > 0,
-        label: `${storyProgress?.completedChapterIds.length || 0} / 10 аяқталды`
-      },
-      ctaText: 'Оқиғаны бастау',
-      ctaContinueText: 'Жалғастыру',
-      secondaryInfo: 'Кинематика · Ньютон заңдары · Импульс',
-      category: 'story',
-      isFeatured: true,
-      onAction: () => setActiveTab('squad_story')
-    },
     {
       id: 'history_trainer',
       title: 'Қазақстан тарихы',
@@ -170,7 +133,7 @@ export const CoursesHub: React.FC = () => {
       title: 'Пробный ҰБТ тренажері',
       subtitle: '120 сұрақ нақты сынақ',
       theme: 'emerald',
-      coverImage: '/story/project-zero/ch02/train-safe-platform-768.webp',
+      coverImage: '/history-media/foundation-hero-768.webp',
       coverAlt: 'Пробный ҰБТ симуляторы',
       badges: [
         { label: 'ТЕГІН', variant: 'free' },
@@ -201,7 +164,7 @@ export const CoursesHub: React.FC = () => {
       title: 'Фейнман зертханасы',
       subtitle: 'Түсіндіру арқылы меңгеру',
       theme: 'purple',
-      coverImage: '/story/project-zero/episode-00/research-module-main-768.webp',
+      coverImage: MATH_LITERACY_COVER,
       coverAlt: 'Фейнман зертханасы',
       badges: [
         { label: 'ТЕГІН', variant: 'free' },
@@ -326,16 +289,6 @@ export const CoursesHub: React.FC = () => {
               }`}
             >
               Барлығы ({freeCourses.length})
-            </button>
-            <button
-              onClick={() => setActiveFilter('story')}
-              className={`px-3.5 py-1.5 text-xs font-bold rounded-xl transition-all whitespace-nowrap cursor-pointer ${
-                activeFilter === 'story'
-                  ? 'bg-slate-800 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              Story оқиғалар (3)
             </button>
             <button
               onClick={() => setActiveFilter('trainer')}

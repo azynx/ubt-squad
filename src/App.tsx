@@ -43,7 +43,6 @@ const SquadFlowMain = named(() => import('./components/flow/SquadFlowMain'), 'Sq
 const CreatorProfileModal = named(() => import('./components/flow/CreatorProfileModal'), 'CreatorProfileModal');
 const CoursesHub = named(() => import('./components/courses/CoursesHub'), 'CoursesHub');
 const PublicLanding = React.lazy(() => import('./components/landing/PublicLanding').then(module => ({ default: module.PublicLanding })));
-const SquadStoryMain = React.lazy(() => import('./components/story/SquadStoryMain').then(module => ({ default: module.SquadStoryMain })));
 const SquadPlannerMain = React.lazy(() => import('./features/planner/SquadPlannerMain').then(module => ({default:module.SquadPlannerMain})));
 const VisualLab = React.lazy(() => import('./features/subjects/visual/VisualLab'));
 const ClansMain = React.lazy(() => import('./features/clans/ClansMain'));
@@ -76,7 +75,7 @@ const SessionRestoreShell: React.FC = () => (
   </div>
 );
 
-const REMOVED_STORY_TABS = ['squad_english', 'history_chronicle'];
+const REMOVED_STORY_TABS = ['squad_english', 'history_chronicle', 'squad_story', 'story'];
 
 const AppContent: React.FC = () => {
   const { activeTab, setActiveTab, isAuthenticated, profileSetupError, authLoading } = useApp();
@@ -95,7 +94,7 @@ const AppContent: React.FC = () => {
   const [questionManagerSubject, setQuestionManagerSubject] = React.useState<'history' | 'math_literacy'>('math_literacy');
   const [urlCreatorId, setUrlCreatorId] = React.useState<string | null>(null);
   useSubjectHubRouting(activeTab, setActiveTab);
-  // A tab saved before the English/Chronicle story courses were removed opens Courses.
+  // A tab saved before the story courses (English, Chronicle, Physics) were removed opens Courses.
   React.useEffect(() => {
     if (REMOVED_STORY_TABS.includes(activeTab)) setActiveTab('courses');
   }, [activeTab, setActiveTab]);
@@ -157,7 +156,7 @@ const AppContent: React.FC = () => {
         } else if (tabParam === 'ielts' || tabParam === 'ielts-course' || tabParam === 'ielts_course') {
           setActiveTab('ielts_course');
         } else if (tabParam === 'squad-story' || tabParam === 'squad_story' || tabParam === 'story') {
-          setActiveTab('squad_story');
+          setActiveTab('courses'); // the physics story course was removed
         } else if (tabParam === 'mock-unt' || tabParam === 'mock_unt') {
           setActiveTab('unt_class');
         } else if (tabParam === 'subscription' || tabParam === 'zhazylym') {
@@ -215,10 +214,9 @@ const AppContent: React.FC = () => {
         return <IeltsCourseMain />;
       case 'history_chronicle':
       case 'squad_english':
-        return <CoursesHub />; // removed courses; the effect above also resets the tab
       case 'squad_story':
       case 'story':
-        return <SquadStoryMain />;
+        return <CoursesHub />; // removed courses; the effect above also resets the tab
       case 'history':
         return <HistorySection />;
       case 'math':

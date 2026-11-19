@@ -1,6 +1,6 @@
 import type { LandingLanguage } from "./landingCopy";
 
-export type ChapterArt = "history" | "math" | "physics" | "squad";
+export type ChapterArt = "history" | "math" | "squad";
 
 export interface Chapter {
   art: ChapterArt;
@@ -69,14 +69,6 @@ export const landingStory: Record<
         cta: "Есеп шығару",
       },
       {
-        art: "physics",
-        title: ["Физика", "оқиғада"],
-        body: "PROJECT ZERO: NEXUS қаласын механика заңдарымен құтқар. Әр тарауда түсіндірме мен тексеру бар.",
-        hud: ["STORY // MECHANICS", "p = m · v"],
-        cta: "Story-ге кіру",
-        caption: "PROJECT ZERO · NEXUS",
-      },
-      {
         art: "squad",
         title: ["Бірге", "дайындал"],
         body: "Сквад аш, кодпен достарыңды шақыр. Бейне бөлмеде бірге отыр, чатта талда, досыңа сұрақ жібер.",
@@ -130,14 +122,6 @@ export const landingStory: Record<
         body: "Проценты, диаграммы, последовательности, вероятность. У каждой задачи пошаговое объяснение — не зубри, а понимай.",
         hud: ["ПРЕДМЕТ // 02", "15% × 240 = 36"],
         cta: "Решать задачи",
-      },
-      {
-        art: "physics",
-        title: ["Физика", "в истории"],
-        body: "PROJECT ZERO: спаси город NEXUS законами механики. В каждой главе есть объяснение и проверка.",
-        hud: ["STORY // MECHANICS", "p = m · v"],
-        cta: "Открыть Story",
-        caption: "PROJECT ZERO · NEXUS",
       },
       {
         art: "squad",
