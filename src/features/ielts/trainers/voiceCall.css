@@ -27,6 +27,13 @@
 .il-call-modal__check input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
 @keyframes il-pop { from { opacity: 0; transform: translateY(16px) scale(0.96); } }
 
+/* Language and level pickers */
+.il-call-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.il-call-pick > span { font-weight: 800; margin-right: 4px; }
+.il-call-pick button { padding: 8px 14px; border-radius: 999px; border: 2px solid currentColor; background: transparent; color: inherit; font: 700 14px Manrope, sans-serif; cursor: pointer; opacity: 0.8; transition: transform 0.15s ease, opacity 0.15s ease; }
+.il-call-pick button:hover { transform: translateY(-1px); opacity: 1; }
+.il-call-pick button.is-on { opacity: 1; background: #ffd24a; border-color: #111; color: #111; box-shadow: 3px 3px 0 #111; }
+
 /* ---------- The call ---------- */
 .il-call {
   --lvl: 0;
