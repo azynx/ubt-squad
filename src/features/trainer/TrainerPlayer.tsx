@@ -5,6 +5,7 @@ import { canonicalToQuizQuestion } from '../../types/canonicalQuestion';
 import type { QuestionBankItem } from '../../data/questionBank/types';
 import { markAnswer, saveBest, shuffle, type TrainerSubject } from './pools';
 import { ReportFlag } from '../feedback/ReportFlag';
+import { memeReaction } from '../memes/memeBus';
 
 /**
  * practice: feedback after each answer.
@@ -74,6 +75,7 @@ export function TrainerPlayer({ title, mode, questions, seconds, bestKey, xp = t
     setPicked(optionId);
     setAnswers((a) => [...a, { id: q.id, picked: optionId, correct }]);
     onAnswer?.(q, correct);
+    memeReaction(correct ? 'right' : 'wrong');
     const secs = Math.max(1, Math.round((Date.now() - shownAt.current) / 1000));
     if (xp) try {
       markAnswer(subjectOf(q), q.id, correct);

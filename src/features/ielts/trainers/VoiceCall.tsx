@@ -6,6 +6,7 @@ import { PERSONAS, type Persona } from '../voicePersonas';
 import { startLiveCall, type LiveCall } from '../voiceLive';
 import type { TrainerProps } from './shared';
 import './voiceCall.css';
+import { markAdult } from '../../memes/memeBus';
 
 interface Status { tier: 'free' | 'tester' | 'paid' | 'founder'; limit: number; used: number; adult: boolean; ready: boolean }
 interface Line { who: 'me' | 'bot'; text: string }
@@ -96,7 +97,7 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
   const confirm18 = async () => {
     const r = await post(`${API}/adult`, { confirm: true }).catch(() => null);
     setAsk18(false); setAgree(false);
-    if (r?.ok) { setStatus((s) => (s ? { ...s, adult: true } : s)); start(PERSONAS.find((p) => p.adult)!); }
+    if (r?.ok) { markAdult(); setStatus((s) => (s ? { ...s, adult: true } : s)); start(PERSONAS.find((p) => p.adult)!); }
   };
 
   if (call) {

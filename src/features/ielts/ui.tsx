@@ -4,6 +4,7 @@ import { ArrowLeft, Check, Lock, X } from 'lucide-react';
 import { isAccepted } from './data/build';
 import { useIeltsLang, type Translate } from './i18n';
 import type { Exercise, Text } from './types';
+import { memeReaction } from '../memes/memeBus';
 
 /** {curly} marks an English phrase. */
 function inline(text: string) {
@@ -180,6 +181,7 @@ export function ExerciseView({ exercise, onResult }: { exercise: Exercise; onRes
     if (done) return;
     setResult(correct);
     onResult(correct);
+    memeReaction(correct ? 'right' : 'wrong');
   };
 
   let body: React.ReactNode;

@@ -3,7 +3,8 @@ import { Check, Headphones, BookOpenText, Lock, Play, Timer, X } from 'lucide-re
 import { formatBand, LISTENING_BANDS, rawToBand, READING_ACADEMIC_BANDS } from '../band';
 import { isAccepted } from '../data/build';
 import { MOCK_TESTS } from '../data/mocks';
-import { pickMeme } from '../data/memes';
+import { adultMemesOk } from '../../memes/memeBus';
+import type { MemeImage } from '../../memes/types';
 import { useIeltsLang } from '../i18n';
 import { speakLines, type SpeakHandle } from '../speech';
 import type { ListeningQuestion, ListeningSet, ReadingQuestion, ReadingSet } from '../types';
@@ -19,15 +20,21 @@ type Saved = Partial<Record<Part, { raw: number; band: number; at: string }>>;
 const readSaved = (n: number): Saved => { try { return JSON.parse(localStorage.getItem(keyOf(n)) ?? '{}'); } catch { return {}; } };
 const writeSaved = (n: number, s: Saved) => { try { localStorage.setItem(keyOf(n), JSON.stringify(s)); } catch { /* storage blocked */ } };
 
-/** A meme of our own after the test: a good one for a high band, a tough one otherwise. */
+/** One of the owner's memes after the test: a happy one for a high band, a "pain" one otherwise. */
 function MemeCard({ good }: { good: boolean }) {
-  const m = useMemo(() => pickMeme(good ? 'good' : 'bad'), [good]);
-  const line = { fontSize: 15, textTransform: 'uppercase' as const, letterSpacing: '.02em' };
+  const [m, setM] = useState<MemeImage | null>(null);
+  useEffect(() => {
+    let alive = true;
+    import('../../memes/memeImages').then(({ MEME_IMAGES }) => {
+      const pool = MEME_IMAGES.filter((x) => (x.mood === (good ? 'right' : 'wrong') || x.mood === 'any') && (!x.adult || adultMemesOk()));
+      if (alive && pool.length) setM(pool[Math.floor(Math.random() * pool.length)]);
+    });
+    return () => { alive = false; };
+  }, [good]);
+  if (!m) return null;
   return (
-    <figure className="il-paper" data-tone={good ? 'green' : 'pink'} style={{ margin: 0, textAlign: 'center', display: 'grid', gap: 8, padding: '18px 16px' }} lang={m.lang}>
-      <b style={line}>{m.top}</b>
-      <span style={{ fontSize: 72, lineHeight: 1 }} aria-hidden="true">{m.face}</span>
-      <b style={line}>{m.bottom}</b>
+    <figure className="il-paper" data-tone={good ? 'green' : 'pink'} style={{ margin: 0, display: 'grid', placeItems: 'center', padding: 14 }}>
+      <img src={m.src} width={m.w} height={m.h} alt={m.alt} style={{ maxWidth: 'min(360px, 100%)', height: 'auto', borderRadius: 12 }} />
     </figure>
   );
 }

@@ -5,6 +5,7 @@ import { Visual } from './Visual';
 import { AskAi, explainPrompt, whyPrompt } from './AskAi';
 import { VideoCard } from './VideoCard';
 import { ReportFlag } from '../feedback/ReportFlag';
+import { memeReaction } from '../memes/memeBus';
 
 /** The question text of an exercise step, for the «Неге?» explanation. */
 const promptOf = (s: LessonStep) =>
@@ -70,6 +71,7 @@ export function LessonPlayer({ block, mode = 'lesson', videos = [], onDone, onAn
     if (step.kind === 'card') return advance();
     const v = answer();
     if (!v) return;
+    memeReaction(v.ok ? 'right' : 'wrong');
     if (mode === 'test') onAnswer?.(queue[pos], v.ok);
     if (!v.ok) {
       setMistakes((m) => m + 1);

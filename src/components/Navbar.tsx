@@ -6,6 +6,7 @@ import { SquadVerificationBadge } from './common/SquadVerificationBadge';
 import { UserAvatar } from './common/UserAvatar';
 import { BrandMark } from './shell/BrandMark';
 import { useShellLanguage } from './shell/navigation';
+import { useMemesEnabled } from '../features/memes/memeBus';
 
 const UserProfileModal = React.lazy(() => import('./profile/UserProfileModal').then(m => ({ default: m.UserProfileModal })));
 const CreatorProfileModal = React.lazy(() => import('./flow/CreatorProfileModal').then(m => ({ default: m.CreatorProfileModal })));
@@ -22,6 +23,7 @@ const STATUS_COPY: Record<'online' | 'studying' | 'resting', { kk: string; ru: s
 export const Navbar: React.FC = () => {
   const { currentGroup, currentUser, isAuthenticated, updateMyStatus, logout, setActiveTab, addXpNotification } = useApp();
   const [language, setLanguage] = useShellLanguage();
+  const [memesOn, setMemesOn] = useMemesEnabled();
   const t = (kk: string, ru: string) => (language === 'ru' ? ru : kk);
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -177,6 +179,16 @@ export const Navbar: React.FC = () => {
                     <button key={lang} type="button" lang={lang} aria-pressed={language === lang} onClick={() => setLanguage(lang)}>
                       <span className="b-bubble" data-state={language === lang ? 'filled' : 'empty'} aria-hidden="true" />
                       {lang === 'kk' ? 'Қазақша' : 'Русский'}
+                    </button>
+                  ))}
+                </div>
+
+                <p className="sq-account-label">{t('Мемдер', 'Мемы')}</p>
+                <div className="sq-segment" role="group" aria-label={t('Мемдер', 'Мемы')}>
+                  {([true, false] as const).map((on) => (
+                    <button key={String(on)} type="button" aria-pressed={memesOn === on} onClick={() => setMemesOn(on)}>
+                      <span className="b-bubble" data-state={memesOn === on ? 'filled' : 'empty'} aria-hidden="true" />
+                      {on ? t('Қосулы', 'Вкл') : t('Өшірулі', 'Выкл')}
                     </button>
                   ))}
                 </div>
