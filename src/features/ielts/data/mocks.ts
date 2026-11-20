@@ -14,5 +14,6 @@ export const MOCK_TESTS: MockTestDef[] = [
   { n: 2, load: async () => ({ reading: (await import('./mockReading2')).MOCK_READING_2, listening: (await import('./mockListening2')).MOCK_LISTENING_2 }) },
   { n: 3, load: async () => { const m = await import('./mockTest3'); return { reading: m.MOCK_READING_3, listening: m.MOCK_LISTENING_3 }; } },
   { n: 4, load: async () => { const m = await import('./mockTest4'); return { reading: m.MOCK_READING_4, listening: m.MOCK_LISTENING_4 }; } },
-  { n: 5 }, { n: 6 }, { n: 7 }, { n: 8 }, { n: 9 }, { n: 10 },
+  { n: 5, load: async () => { const m = await import('./mockTest5'); return { reading: m.MOCK_READING_5, listening: m.MOCK_LISTENING_5 }; } },
+  { n: 6, load: async () => { const m = await import('./mockTest6'); return { reading: m.MOCK_READING_6, listening: m.MOCK_LISTENING_6 }; } }, { n: 7 }, { n: 8 }, { n: 9 }, { n: 10 },
 ];
