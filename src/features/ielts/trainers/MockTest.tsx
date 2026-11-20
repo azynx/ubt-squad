@@ -3,7 +3,7 @@ import { Check, Headphones, BookOpenText, Lock, Play, Timer, X } from 'lucide-re
 import { formatBand, LISTENING_BANDS, rawToBand, READING_ACADEMIC_BANDS } from '../band';
 import { isAccepted } from '../data/build';
 import { MOCK_TESTS } from '../data/mocks';
-import { adultMemesOk } from '../../memes/memeBus';
+import { adultMemesOk, memeFinale } from '../../memes/memeBus';
 import type { MemeImage } from '../../memes/types';
 import { useIeltsLang } from '../i18n';
 import { speakLines, type SpeakHandle } from '../speech';
@@ -96,7 +96,7 @@ function MockSession({ part, sets, testN, onExit, onDone }: { part: Part; sets: 
   const band = rawToBand(raw, part === 'reading' ? READING_ACADEMIC_BANDS : LISTENING_BANDS);
   const filled = all.filter((x) => answers[x.key] !== undefined && answers[x.key] !== '').length;
 
-  const submit = () => { if (submitted) return; voice.current?.cancel(); setSubmitted(true); onDone(raw); window.scrollTo({ top: 0 }); };
+  const submit = () => { if (submitted) return; voice.current?.cancel(); setSubmitted(true); onDone(raw); memeFinale(raw / Math.max(1, all.length)); window.scrollTo({ top: 0 }); };
   useEffect(() => { if (left === 0 && !submitted) submit(); }); // time is up
   useEffect(() => () => voice.current?.cancel(), []);
 
