@@ -7,6 +7,7 @@ import { ResultView } from './ResultView';
 import { ProGate, usePro } from './gate';
 import { SquadChat } from './SquadChat';
 import { recordTopicAnswers } from '../subjects/progress';
+import { memeFinale } from '../memes/memeBus';
 import {
   EXAM_MINUTES, PAIRS, buildExam, chance, loadDraft, loadResults, saveDraft, saveResult, score, weeklyTests,
   type ExamDraft, type ExamResult, type ExamSection, type ExamState,
@@ -64,6 +65,7 @@ export function UntHub() {
     const r: ExamResult = { id: `r${Date.now()}`, kind: run.kind, testNo: run.testNo, pairId: run.pairId, at: new Date().toISOString(), sections: sec,
       total: sec.reduce((n, s) => n + s.points, 0), maxTotal: sec.reduce((n, s) => n + s.maxPoints, 0), seconds };
     saveResult(r); saveDraft(null); setDraft(null);
+    memeFinale(r.total / Math.max(1, r.maxTotal));
     // Every answered question also counts for its official topic on the knowledge map.
     recordTopicAnswers(run.sections.flatMap((s) => s.questions
       .filter((q) => st.answers[q.id] !== undefined && !Array.isArray(q.answer))

@@ -15,6 +15,7 @@ import { RouteFallback } from './components/shell/RouteFallback';
 import { shouldShowPublicLanding } from './components/landing/landingRoute';
 import { learnSubjectFromPath, useSubjectHubRouting } from './features/subjectHub/routing';
 import { SchoolReturnPill } from './features/school/SchoolReturnPill';
+import { MemePopup } from './features/memes/MemePopup';
 
 // Every tab is its own chunk: guests on the landing page and students opening
 // one section no longer download every course bank up front.
@@ -339,6 +340,7 @@ const AppContent: React.FC = () => {
         {creatorModal}
       </React.Suspense>
       <SchoolReturnPill />
+      <MemePopup />
     </div>
   );
 };

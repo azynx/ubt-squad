@@ -5,6 +5,7 @@ import { canonicalToQuizQuestion } from '../../types/canonicalQuestion';
 import type { QuestionBankItem } from '../../data/questionBank/types';
 import { markAnswer, saveBest, shuffle, type TrainerSubject } from './pools';
 import { ReportFlag } from '../feedback/ReportFlag';
+import { memeFinale, memeReaction } from '../memes/memeBus';
 
 /**
  * practice: feedback after each answer.
@@ -65,6 +66,7 @@ export function TrainerPlayer({ title, mode, questions, seconds, bestKey, xp = t
   const finish = () => setDone(true);
   // Runs after the last answer has reached state, so the saved score is complete.
   useEffect(() => {
+    if (done && mode !== 'blitz') memeFinale(score / Math.max(1, queue.length));
     if (done && bestKey) setRecord(saveBest(bestKey, mode === 'blitz' ? score : Math.round((score / Math.max(1, queue.length)) * 100)));
   }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -74,6 +76,7 @@ export function TrainerPlayer({ title, mode, questions, seconds, bestKey, xp = t
     setPicked(optionId);
     setAnswers((a) => [...a, { id: q.id, picked: optionId, correct }]);
     onAnswer?.(q, correct);
+    if (mode !== 'exam') memeReaction(correct ? 'right' : 'wrong', mode === 'blitz' ? 'toast' : 'full');
     const secs = Math.max(1, Math.round((Date.now() - shownAt.current) / 1000));
     if (xp) try {
       markAnswer(subjectOf(q), q.id, correct);
