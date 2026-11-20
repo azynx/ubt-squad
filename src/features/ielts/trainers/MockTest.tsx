@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Headphones, BookOpenText, Play, Timer, X } from 'lucide-react';
+import { Check, Headphones, BookOpenText, Lock, Play, Timer, X } from 'lucide-react';
 import { formatBand, LISTENING_BANDS, rawToBand, READING_ACADEMIC_BANDS } from '../band';
 import { isAccepted } from '../data/build';
-import { MOCK_LISTENING_1 } from '../data/mockListening1';
-import { MOCK_READING_1 } from '../data/mockReading1';
+import { MOCK_TESTS } from '../data/mocks';
+import { pickMeme } from '../data/memes';
 import { useIeltsLang } from '../i18n';
 import { speakLines, type SpeakHandle } from '../speech';
 import type { ListeningQuestion, ListeningSet, ReadingQuestion, ReadingSet } from '../types';
@@ -13,11 +13,24 @@ import type { TrainerProps } from './shared';
 type Part = 'reading' | 'listening';
 type Answer = string | number;
 const TFNG = ['TRUE', 'FALSE', 'NOT GIVEN'] as const;
-const KEY = 'ielts-mock-v1';
+const keyOf = (n: number) => (n === 1 ? 'ielts-mock-v1' : `ielts-mock-t${n}`);
 type Saved = Partial<Record<Part, { raw: number; band: number; at: string }>>;
 
-const readSaved = (): Saved => { try { return JSON.parse(localStorage.getItem(KEY) ?? '{}'); } catch { return {}; } };
-const writeSaved = (s: Saved) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* storage blocked */ } };
+const readSaved = (n: number): Saved => { try { return JSON.parse(localStorage.getItem(keyOf(n)) ?? '{}'); } catch { return {}; } };
+const writeSaved = (n: number, s: Saved) => { try { localStorage.setItem(keyOf(n), JSON.stringify(s)); } catch { /* storage blocked */ } };
+
+/** A meme of our own after the test: a good one for a high band, a tough one otherwise. */
+function MemeCard({ good }: { good: boolean }) {
+  const m = useMemo(() => pickMeme(good ? 'good' : 'bad'), [good]);
+  const line = { fontSize: 15, textTransform: 'uppercase' as const, letterSpacing: '.02em' };
+  return (
+    <figure className="il-paper" data-tone={good ? 'green' : 'pink'} style={{ margin: 0, textAlign: 'center', display: 'grid', gap: 8, padding: '18px 16px' }} lang={m.lang}>
+      <b style={line}>{m.top}</b>
+      <span style={{ fontSize: 72, lineHeight: 1 }} aria-hidden="true">{m.face}</span>
+      <b style={line}>{m.bottom}</b>
+    </figure>
+  );
+}
 
 const right = (q: ReadingQuestion | ListeningQuestion, v: Answer | undefined) => {
   if (v === undefined || v === '') return false;
@@ -61,9 +74,8 @@ function Question({ q, n, value, submitted, onChange, t }: {
   );
 }
 
-function MockSession({ part, onExit, onDone }: { part: Part; onExit: () => void; onDone: (raw: number) => void }) {
+function MockSession({ part, sets, testN, onExit, onDone }: { part: Part; sets: Array<ReadingSet | ListeningSet>; testN: number; onExit: () => void; onDone: (raw: number) => void }) {
   const { t } = useIeltsLang();
-  const sets: Array<ReadingSet | ListeningSet> = part === 'reading' ? MOCK_READING_1 : MOCK_LISTENING_1;
   const limit = part === 'reading' ? 60 * 60 : 30 * 60;
   const [tab, setTab] = useState(0);
   const [answers, setAnswers] = useState<Record<string, Answer>>({});
@@ -94,7 +106,7 @@ function MockSession({ part, onExit, onDone }: { part: Part; onExit: () => void;
 
   return (
     <div className="il-view">
-      <TopBar onBack={() => { voice.current?.cancel(); onExit(); }} label={t(['Пробный тест', 'Сынақ тест'])}>
+      <TopBar onBack={() => { voice.current?.cancel(); onExit(); }} label={`${t(['Пробный тест', 'Сынақ тест'])} №${testN}`}>
         <span className="il-timer" data-over={!submitted && left < 300}><Timer aria-hidden="true" /> {submitted ? formatClock(elapsed) : formatClock(left)}</span>
       </TopBar>
 
@@ -112,6 +124,7 @@ function MockSession({ part, onExit, onDone }: { part: Part; onExit: () => void;
           </div>
         </section>
       )}
+      {submitted && <MemeCard good={band >= 6.5} />}
 
       <div className="il-seg" role="tablist" aria-label={part === 'reading' ? 'Passages' : 'Sections'}>
         {sets.map((s, i) => (
@@ -173,17 +186,37 @@ function MockSession({ part, onExit, onDone }: { part: Part; onExit: () => void;
   );
 }
 
-/** «Пробный тест»: full Listening (40 questions, 30 min) and Reading (40 questions, 60 min) in exam format. */
-export function MockTest({ onBack }: TrainerProps) {
+/** «Пробный тест»: 10 full tests, each with Listening (40 Q, 30 min) and Reading (40 Q, 60 min). */
+export function MockTest({ onBack, access, onLocked }: TrainerProps) {
   const { t } = useIeltsLang();
+  const [testN, setTestN] = useState(1);
   const [active, setActive] = useState<Part | null>(null);
-  const [saved, setSaved] = useState<Saved>(readSaved);
-  if (active) {
-    return <MockSession key={active} part={active} onExit={() => setActive(null)}
+  const [data, setData] = useState<{ n: number; reading: ReadingSet[]; listening: ListeningSet[] } | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [saved, setSaved] = useState<Saved>(() => readSaved(1));
+  const def = MOCK_TESTS.find((m) => m.n === testN)!;
+
+  const pick = (n: number) => {
+    const d = MOCK_TESTS.find((m) => m.n === n)!;
+    if (!d.load) return;
+    if (!d.free && !access) { onLocked(); return; }
+    setTestN(n); setSaved(readSaved(n));
+  };
+  const open = async (part: Part) => {
+    if (!def.load) return;
+    if (!data || data.n !== testN) {
+      setLoading(true);
+      try { const d = await def.load(); setData({ n: testN, ...d }); } finally { setLoading(false); }
+    }
+    setActive(part);
+  };
+
+  if (active && data && data.n === testN) {
+    return <MockSession key={`${testN}-${active}`} part={active} testN={testN} sets={active === 'reading' ? data.reading : data.listening} onExit={() => setActive(null)}
       onDone={(raw) => {
         const band = rawToBand(raw, active === 'reading' ? READING_ACADEMIC_BANDS : LISTENING_BANDS);
         const next = { ...saved, [active]: { raw, band, at: new Date().toISOString() } };
-        setSaved(next); writeSaved(next);
+        setSaved(next); writeSaved(testN, next);
       }} />;
   }
   const cards: Array<{ id: Part; icon: React.ReactNode; title: string; meta: string; tone: string; text: [string, string] }> = [
@@ -197,18 +230,25 @@ export function MockTest({ onBack }: TrainerProps) {
       <TopBar onBack={onBack} label="IELTS" />
       <div className="il-stack">
         <p className="b-kicker">{t(['Как на настоящем экзамене', 'Нағыз емтихандағыдай'])}</p>
-        <h1 className="il-h2">{t(['Пробный тест №1', '№1 сынақ тест'])}</h1>
+        <h1 className="il-h2">{t(['Пробный тест', 'Сынақ тест'])} №{testN}</h1>
         <p className="il-lead">{t([
-          'Полные части экзамена: 40 вопросов, таймер, перевод в band по официальной шкале и разбор каждой ошибки. Тексты и записи написаны для курса в формате IELTS; тексты Reading пока немного короче экзаменационных.',
-          'Емтиханның толық бөлімдері: 40 сұрақ, таймер, ресми шкала бойынша band және әр қатенің талдауы. Мәтіндер мен жазбалар курс үшін IELTS форматында жазылған; Reading мәтіндері әзірге емтихандағыдан сәл қысқа.',
+          'Полные части экзамена: 40 вопросов, таймер, перевод в band по официальной шкале, разбор каждой ошибки и мем в конце. Тексты и записи написаны для курса в формате IELTS.',
+          'Емтиханның толық бөлімдері: 40 сұрақ, таймер, ресми шкала бойынша band, әр қатенің талдауы және соңында мем. Мәтіндер мен жазбалар курс үшін IELTS форматында жазылған.',
         ])}</p>
+      </div>
+      <div className="il-seg" role="tablist" aria-label={t(['Номер теста', 'Тест нөмірі'])} style={{ flexWrap: 'wrap' }}>
+        {MOCK_TESTS.map((m) => (
+          <button key={m.n} type="button" role="tab" aria-pressed={testN === m.n} disabled={!m.load} onClick={() => pick(m.n)}>
+            №{m.n}{!m.load ? ` · ${t(['скоро', 'жақында'])}` : !m.free && !access ? ' 🔒' : ''}
+          </button>
+        ))}
       </div>
       <div className="il-setlist">
         {cards.map((c) => (
-          <button key={c.id} type="button" className="il-set" data-tone={c.tone} onClick={() => setActive(c.id)}>
-            <div className="il-row"><span className="il-chip il-chip--tone">{c.meta}</span><FreeChip t={t} /></div>
+          <button key={c.id} type="button" className="il-set" data-tone={c.tone} disabled={loading} onClick={() => open(c.id)}>
+            <div className="il-row"><span className="il-chip il-chip--tone">{c.meta}</span>{def.free ? <FreeChip t={t} /> : !access ? <span className="il-chip"><Lock size={13} aria-hidden="true" /></span> : null}</div>
             <strong>{c.title}</strong>
-            <span className="il-muted">{t(c.text)}</span>
+            <span className="il-muted">{loading ? t(['Загрузка…', 'Жүктелуде…']) : t(c.text)}</span>
             {saved[c.id] && <span className="il-chip il-chip--paper">{t(['Последний результат', 'Соңғы нәтиже'])}: {saved[c.id]!.raw}/40 · band {formatBand(saved[c.id]!.band)}</span>}
           </button>
         ))}

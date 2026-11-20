@@ -1,0 +1,16 @@
+// Full IELTS mock tests (Listening 40 Q + Reading 40 Q each). Every test is a separate lazy chunk,
+// so the course bundle does not grow with each new test. Written for the course in the exam format.
+import type { ListeningSet, ReadingSet } from '../types';
+
+export interface MockTestDef {
+  n: number;
+  /** Open without the paid course. */
+  free?: boolean;
+  load?: () => Promise<{ reading: ReadingSet[]; listening: ListeningSet[] }>;
+}
+
+export const MOCK_TESTS: MockTestDef[] = [
+  { n: 1, free: true, load: async () => ({ reading: (await import('./mockReading1')).MOCK_READING_1, listening: (await import('./mockListening1')).MOCK_LISTENING_1 }) },
+  { n: 2, load: async () => ({ reading: (await import('./mockReading2')).MOCK_READING_2, listening: (await import('./mockListening2')).MOCK_LISTENING_2 }) },
+  { n: 3 }, { n: 4 }, { n: 5 }, { n: 6 }, { n: 7 }, { n: 8 }, { n: 9 }, { n: 10 },
+];
