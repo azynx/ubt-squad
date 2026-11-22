@@ -260,3 +260,23 @@ test('Study Hall lets normal study talk through', () => {
   assert.equal(publicName('Aigerim Serikova'), 'Aigerim');
   assert.equal(publicName('@handle_here'), 'Student');
 });
+
+test('a public name never carries an e-mail, cut or whole', () => {
+  for (const name of [
+    'al@example.com', 'verylongname2009@example.com', 'averyveryverylongname@example.com', 'verylongname2009@exa',
+    'VeryLongName2009＠example.com', 'verylongname\u200b2009@example.com', 'someone[at]example.com',
+    'averyveryverylongname[at]example.com', 'aliya @ example.com', 'Aliya (aliya@example.com)',
+  ]) assert.equal(publicName(name), 'Student', name);
+
+  for (const [name, shown] of [
+    ['Aigerim Serikova', 'Aigerim'], ['Әлия', 'Әлия'], ['Сквад мүшесі', 'Сквад'],
+    ['Abdurakhmanberdievbekov', 'Abdurakhmanberdievbe'],
+  ]) {
+    assert.equal(publicName(name), shown);
+    assert.equal(publicName(shown), shown, 'showing a stored name again must not change it');
+  }
+
+  const started = Date.now();
+  assert.equal(typeof publicName('a'.repeat(1_000_000)), 'string');
+  assert.ok(Date.now() - started < 500, 'a huge profile name must not stall the server');
+});

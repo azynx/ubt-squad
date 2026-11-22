@@ -69,7 +69,7 @@ async function readBoard(uid: string) {
   const [all, mine] = await Promise.all([base.orderBy('rankKey').limit(BOARD_SIZE).get(), base.doc(uid).get()]);
   const rows: BoardRow[] = all.docs.map((doc, i) => ({
     rank: i + 1,
-    name: String(doc.data().name ?? 'Student'),
+    name: publicName(doc.data().name),
     correct: Number(doc.data().correct ?? 0),
     mine: doc.id === uid,
   }));

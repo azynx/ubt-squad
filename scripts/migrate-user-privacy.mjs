@@ -14,6 +14,8 @@ import { initializeApp } from 'firebase-admin/app';
 import { FieldPath, FieldValue, getFirestore } from 'firebase-admin/firestore';
 
 const DEFAULT_NAME = 'Сквад мүшесі';
+const SAT_DEFAULT_NAME = 'Student';
+const SAT_NAME_LENGTH = 20; // publicName in src/features/sat/community.ts cuts here
 const FOUNDER_EMAIL = 'dalelhanali517@gmail.com'; // public already: it is in the rules and the client
 const PAGE = 300;
 
@@ -169,6 +171,39 @@ async function cleanMembers(emailByUid) {
   }
 }
 
+/** Study Hall posts, replies and daily boards keep a copy of the name; older code stored cut e-mails. */
+async function cleanSat(emailByUid) {
+  const sources = [
+    [db.collection('satPosts'), 'satPosts'],
+    [db.collectionGroup('replies'), 'satPosts'],
+    [db.collectionGroup('results'), 'satDaily'],
+  ];
+  for (const [source, root] of sources) {
+    for await (const docs of pages(source.select('uid', 'name'))) {
+      const changes = [];
+      for (const snap of docs) {
+        if (snap.ref.path.split('/')[0] !== root) continue; // other features may use the same collection names
+        const { uid, name } = snap.data();
+        if (typeof name !== 'string') continue;
+        // A board row has no uid field: its document id is the uid.
+        const email = emailByUid.get(root === 'satDaily' ? snap.id : uid) ?? '';
+        // A cut e-mail either still has "@" or is exactly the first 20 characters of the address.
+        const cut = name.includes('@') ||
+          (name.length === SAT_NAME_LENGTH && email.toLowerCase().startsWith(name.toLowerCase()));
+        let set;
+        if (cut) {
+          report.namesWithFullEmail++;
+          set = [['name', SAT_DEFAULT_NAME]];
+        } else {
+          set = nameFixes({ name }, email ? [email] : []).map(([field]) => [field, SAT_DEFAULT_NAME]);
+        }
+        if (set.length) changes.push({ snap, set });
+      }
+      await write(changes);
+    }
+  }
+}
+
 async function cleanShared() {
   for (const name of SHARED) {
     for await (const docs of pages(db.collection(name).select(...AUTHOR_FIELDS))) {
@@ -187,7 +222,9 @@ async function cleanShared() {
 }
 
 try {
-  await cleanMembers(await scanUsers());
+  const emailByUid = await scanUsers();
+  await cleanMembers(emailByUid);
+  await cleanSat(emailByUid);
   await cleanShared();
   console.log(JSON.stringify(report, null, 2));
   if (report.writesFailed) process.exitCode = 2;

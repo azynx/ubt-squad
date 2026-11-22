@@ -232,8 +232,62 @@ test('user privacy on the Firestore emulator', { skip: !process.env.FIRESTORE_EM
       assert.equal('email' in copy, false);
     });
 
+    await t.test('SAT shows no e-mail on writing or on reading older copies', async () => {
+      const { registerSat } = await import('../server/sat');
+      const { dailyKey } = await import('../src/features/sat/practice');
+      const api = express();
+      api.use((req: any, _res, next) => { req.firebaseUser = { uid: req.get('x-test-uid') || 'bob' }; next(); });
+      registerSat(api);
+      const server = await new Promise<Server>((resolve) => {
+        const listening = api.listen(0, '127.0.0.1', () => resolve(listening));
+      });
+      try {
+        const base = `http://127.0.0.1:${(server.address() as any).port}/api/sat`;
+        const call = async (path: string, uid = 'bob', body?: unknown) => {
+          const response = await fetch(base + path, {
+            method: body ? 'POST' : 'GET',
+            headers: { 'Content-Type': 'application/json', 'x-test-uid': uid },
+            body: body && JSON.stringify(body),
+          });
+          assert.equal(response.status, 200, path);
+          return response.json() as Promise<any>;
+        };
+        const day = dailyKey();
+        const address = mail('verylongname2009');
+        const cut = address.slice(0, 20); // what the old filter stored
+        await admin.doc('users/satwriter').set({ email: address, name: address, displayName: address });
+        const { post } = await call('/hall', 'satwriter', { kind: 'question', text: 'How do I solve linear equations faster?' });
+        await call(`/hall/${post.id}/replies`, 'satwriter', { text: 'Use substitution first' });
+        await call('/daily', 'satwriter', { day, answers: {} });
+        for (const path of [`satPosts/${post.id}`, `satDaily/${day}/results/satwriter`]) {
+          assert.equal((await admin.doc(path).get()).data()!.name, 'Student', path);
+        }
+        assert.equal((await admin.collection(`satPosts/${post.id}/replies`).get()).docs[0].data().name, 'Student');
+
+        await Promise.all([
+          admin.doc('satPosts/oldpost00001').set({ uid: 'satold', name: cut, text: 'An older post', kind: 'win', at: 1, hidden: false }),
+          admin.doc('satPosts/oldpost00001/replies/oldreply0001').set({ uid: 'satold', name: cut, text: 'An older reply', at: 1 }),
+          admin.doc(`satDaily/${day}/results/satold`).set({ name: cut, correct: 5, at: 1, rankKey: '0-1' }),
+        ]);
+        const seen = JSON.stringify([await call('/hall'), await call('/hall/oldpost00001/replies'), await call('/daily')]);
+        assert.doesNotMatch(seen, /verylongname2009|@exa/i);
+      } finally {
+        await new Promise((resolve) => server.close(resolve));
+      }
+    });
+
     await t.test('the migration is a dry run by default, complete and idempotent', async () => {
+      // A cut e-mail can lose the "@", so only the migration, which knows the address, can spot it.
+      const longAddress = mail('averyveryverylongname');
       await Promise.all([
+        admin.doc('users/satlong').set({ id: 'satlong', email: longAddress, name: 'Renamed' }),
+        admin.doc('satPosts/longpost0001').set({ uid: 'satlong', name: longAddress.slice(0, 20), text: 'kept', at: 2 }),
+        admin.doc('satPosts/longpost0001/replies/longreply001').set({ uid: 'satlong', name: longAddress.slice(0, 20), at: 2 }),
+        admin.doc('satDaily/2026-11-22/results/satlong').set({ name: longAddress.slice(0, 20), correct: 4 }),
+        admin.doc('satPosts/localpost001').set({ uid: 'legacy', name: 'legacy', at: 3 }),
+        admin.doc('satPosts/goodpost0001').set({ uid: 'alice', name: 'Alice', at: 4 }),
+        admin.doc('elsewhere/x/replies/r').set({ uid: 'satlong', name: longAddress.slice(0, 20) }),
+        admin.doc('elsewhere/x/results/satlong').set({ name: longAddress.slice(0, 20) }),
         admin.doc('users/legacy').set({ id: 'legacy', email: mail('legacy'), name: 'legacy', displayName: 'legacy' }),
         // The parent group document does not exist, as is possible for the default squad.
         admin.doc('groups/orphan/members/legacy').set(member('legacy', {
@@ -262,7 +316,7 @@ test('user privacy on the Firestore emulator', { skip: !process.env.FIRESTORE_EM
       assert.equal(plan.mode, 'dry-run');
       assert.ok(plan.docsToChange >= 4);
       assert.equal(plan.docsChanged, 0);
-      assert.equal(plan.namesFromEmailLocalPart, 2);
+      assert.equal(plan.namesFromEmailLocalPart, 3);
       assert.deepEqual(await snapshot(), before);
 
       assert.equal(migrate('--apply').docsChanged, plan.docsToChange);
@@ -278,9 +332,20 @@ test('user privacy on the Firestore emulator', { skip: !process.env.FIRESTORE_EM
       assert.equal(variant!.createdBy, 'redacted');
       assert.equal((await admin.doc('examVariants/official').get()).data()!.createdBy, FOUNDER);
       assert.equal((await admin.doc('questions/own').get()).data()!.createdBy, 'bob');
+      const satName = async (path: string) => (await admin.doc(path).get()).data()!.name;
+      for (const path of ['satPosts/longpost0001', 'satPosts/longpost0001/replies/longreply001', 'satDaily/2026-11-22/results/satlong', 'satPosts/oldpost00001']) {
+        assert.equal(await satName(path), 'Student', path);
+      }
+      assert.equal((await admin.doc('satPosts/longpost0001').get()).data()!.text, 'kept');
+      assert.equal(await satName('satPosts/goodpost0001'), 'Alice');
+      assert.equal(await satName('satPosts/localpost001'), 'legacy', 'local-part names stay opt-in');
+      for (const path of ['elsewhere/x/replies/r', 'elsewhere/x/results/satlong']) {
+        assert.equal(await satName(path), longAddress.slice(0, 20), 'only SAT collections are touched');
+      }
       assert.equal(migrate('--apply').docsToChange, 0);
 
-      assert.equal(migrate('--apply', '--mask-email-names').docsChanged, 2);
+      assert.equal(migrate('--apply', '--mask-email-names').docsChanged, 3);
+      assert.equal(await satName('satPosts/localpost001'), 'Student');
       const [renamed, , renamedCopy] = await snapshot();
       assert.equal(renamed!.name, 'Сквад мүшесі');
       assert.equal(renamedCopy!.name, 'Сквад мүшесі');
