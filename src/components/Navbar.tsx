@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, ChevronDown, Copy, Crown, Flame, LogOut, Palette, Settings, User, Users } from 'lucide-react';
+import { Check, ChevronDown, Copy, Crown, Flame, LogOut, Palette, Settings, Sparkles, User, Users } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { FriendStatus } from '../types';
 import { SquadVerificationBadge } from './common/SquadVerificationBadge';
@@ -7,11 +7,14 @@ import { UserAvatar } from './common/UserAvatar';
 import { BrandMark } from './shell/BrandMark';
 import { useShellLanguage } from './shell/navigation';
 import { useMemesEnabled } from '../features/memes/memeBus';
+import { hasUnreadUpdate, markLatestUpdateSeen } from '../features/changelog/updates';
+import '../features/changelog/whatsNew.css';
 
 const UserProfileModal = React.lazy(() => import('./profile/UserProfileModal').then(m => ({ default: m.UserProfileModal })));
 const CreatorProfileModal = React.lazy(() => import('./flow/CreatorProfileModal').then(m => ({ default: m.CreatorProfileModal })));
 const AppearancePanel = React.lazy(() => import('../design/theme/AppearancePanel'));
 const AdminVerificationModal = React.lazy(() => import('./admin/AdminVerificationModal').then(m => ({ default: m.AdminVerificationModal })));
+const WhatsNewModal = React.lazy(() => import('../features/changelog/WhatsNewModal').then(m => ({ default: m.WhatsNewModal })));
 
 // 'resting' is written at runtime although FriendStatus does not list it (pre-existing type drift).
 const STATUS_COPY: Record<'online' | 'studying' | 'resting', { kk: string; ru: string; text: string }> = {
@@ -32,10 +35,28 @@ export const Navbar: React.FC = () => {
   const [isViewProfileOpen, setIsViewProfileOpen] = useState(false);
   const [isAdminVerificationOpen, setIsAdminVerificationOpen] = useState(false);
   const [isAppearanceOpen, setIsAppearanceOpen] = useState(false);
+  const [isWhatsNewOpen, setIsWhatsNewOpen] = useState(false);
+  const [hasNewUpdate, setHasNewUpdate] = useState(() => hasUnreadUpdate());
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   const isAdmin = currentUser.email === 'dalelhanali517@gmail.com';
+
+  // Auto-show the latest platform release spotlight once per browser after sign-in.
+  useEffect(() => {
+    if (!isAuthenticated || !hasUnreadUpdate()) return;
+    const timer = window.setTimeout(() => {
+      setIsWhatsNewOpen(true);
+      setHasNewUpdate(false);
+    }, 900);
+    return () => window.clearTimeout(timer);
+  }, [isAuthenticated]);
+
+  const openWhatsNew = () => {
+    markLatestUpdateSeen();
+    setHasNewUpdate(false);
+    setIsWhatsNewOpen(true);
+  };
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -106,6 +127,17 @@ export const Navbar: React.FC = () => {
               <span className="sq-meta sq-meta--xp">
                 <strong className="b-num">{(currentUser.xp ?? 0).toLocaleString()}</strong> XP
               </span>
+              <button
+                type="button"
+                className="sq-whatsnew-btn"
+                onClick={openWhatsNew}
+                title={t('Платформадағы жаңартулар', 'Что нового на платформе')}
+                aria-label={t('Жаңартулар', 'Что нового')}
+              >
+                <Sparkles size={15} aria-hidden="true" />
+                <span>{t('Жаңа', 'Новое')}</span>
+                {hasNewUpdate && <span className="sq-whatsnew-dot" aria-hidden="true" />}
+              </button>
             </>
           )}
 
@@ -147,6 +179,9 @@ export const Navbar: React.FC = () => {
                   </button>
                   <button type="button" role="menuitem" onClick={closeAnd(() => setIsAppearanceOpen(true))}>
                     <Palette aria-hidden="true" /> {t('Безендіру: тақырып, түс', 'Оформление: тема и цвет')}
+                  </button>
+                  <button type="button" role="menuitem" onClick={closeAnd(openWhatsNew)}>
+                    <Sparkles aria-hidden="true" /> {t('Жаңартулар (Не жаңа?)', 'Что нового (обновления)')}
                   </button>
                   <button type="button" role="menuitem" onClick={closeAnd(() => setActiveTab('admin'))}>
                     <Users aria-hidden="true" /> {t('Сквад және мүшелер', 'Сквад и участники')}
@@ -218,6 +253,17 @@ export const Navbar: React.FC = () => {
         {isAppearanceOpen && <AppearancePanel language={language} onClose={() => setIsAppearanceOpen(false)} />}
         {isAdminVerificationOpen && (
           <AdminVerificationModal isOpen={isAdminVerificationOpen} onClose={() => setIsAdminVerificationOpen(false)} />
+        )}
+        {isWhatsNewOpen && (
+          <WhatsNewModal
+            language={language}
+            onNavigate={(tab) => setActiveTab(tab)}
+            onClose={() => {
+              markLatestUpdateSeen();
+              setHasNewUpdate(false);
+              setIsWhatsNewOpen(false);
+            }}
+          />
         )}
       </React.Suspense>
     </>
