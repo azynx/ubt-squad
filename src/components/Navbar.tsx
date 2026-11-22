@@ -6,12 +6,15 @@ import { SquadVerificationBadge } from './common/SquadVerificationBadge';
 import { UserAvatar } from './common/UserAvatar';
 import { BrandMark } from './shell/BrandMark';
 import { useShellLanguage } from './shell/navigation';
+import { useUiLocale, type UiLocale } from '../features/i18n/locale';
 import { useMemesEnabled } from '../features/memes/memeBus';
 
 const UserProfileModal = React.lazy(() => import('./profile/UserProfileModal').then(m => ({ default: m.UserProfileModal })));
 const CreatorProfileModal = React.lazy(() => import('./flow/CreatorProfileModal').then(m => ({ default: m.CreatorProfileModal })));
 const AppearancePanel = React.lazy(() => import('../design/theme/AppearancePanel'));
 const AdminVerificationModal = React.lazy(() => import('./admin/AdminVerificationModal').then(m => ({ default: m.AdminVerificationModal })));
+
+const LOCALES: ReadonlyArray<[UiLocale, string]> = [['kk', 'Қазақша'], ['ru', 'Русский'], ['en', 'English']];
 
 // 'resting' is written at runtime although FriendStatus does not list it (pre-existing type drift).
 const STATUS_COPY: Record<'online' | 'studying' | 'resting', { kk: string; ru: string; text: string }> = {
@@ -22,7 +25,8 @@ const STATUS_COPY: Record<'online' | 'studying' | 'resting', { kk: string; ru: s
 
 export const Navbar: React.FC = () => {
   const { currentGroup, currentUser, isAuthenticated, updateMyStatus, logout, setActiveTab, addXpNotification } = useApp();
-  const [language, setLanguage] = useShellLanguage();
+  const [language] = useShellLanguage();
+  const [locale, setLocale] = useUiLocale();
   const [memesOn, setMemesOn] = useMemesEnabled();
   const t = (kk: string, ru: string) => (language === 'ru' ? ru : kk);
 
@@ -174,11 +178,11 @@ export const Navbar: React.FC = () => {
                 </div>
 
                 <p className="sq-account-label">{t('Интерфейс тілі', 'Язык интерфейса')}</p>
-                <div className="sq-segment" role="group" aria-label={t('Интерфейс тілі', 'Язык интерфейса')}>
-                  {(['kk', 'ru'] as const).map((lang) => (
-                    <button key={lang} type="button" lang={lang} aria-pressed={language === lang} onClick={() => setLanguage(lang)}>
-                      <span className="b-bubble" data-state={language === lang ? 'filled' : 'empty'} aria-hidden="true" />
-                      {lang === 'kk' ? 'Қазақша' : 'Русский'}
+                <div className="sq-segment sq-segment--langs" role="group" aria-label={t('Интерфейс тілі', 'Язык интерфейса')}>
+                  {LOCALES.map(([lang, label]) => (
+                    <button key={lang} type="button" lang={lang} translate="no" aria-pressed={locale === lang} onClick={() => setLocale(lang)}>
+                      <span className="b-bubble" data-state={locale === lang ? 'filled' : 'empty'} aria-hidden="true" />
+                      {label}
                     </button>
                   ))}
                 </div>

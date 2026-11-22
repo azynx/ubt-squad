@@ -171,8 +171,21 @@
 }
 
 @media (max-width: 420px) {
-  .lp-lang button { min-width: 38px; }
+  .lp-lang button { min-width: 31px; padding: 0 5px; letter-spacing: 0; }
   .lp-nav-inner { gap: 8px; }
+  .lp-nav-actions { gap: 4px; }
+  .lp-login { padding: 0 4px; font-size: 13px; white-space: nowrap; }
+}
+
+/* Three languages leave no room to spare in the bar. */
+@media (max-width: 400px) {
+  .lp-nav-inner { padding-inline: 12px; }
+  .lp-nav-brand .sq-brand-word { font-size: 13px; }
+  .lp-lang button { padding: 0 2px; }
+}
+
+@media (max-width: 374px) {
+  .lp-nav-brand .sq-brand-word { display: none; }
 }
 
 .lp-mobile-nav {
@@ -251,6 +264,13 @@
   .lp-hero-title { font-size: clamp(84px, 8.6vw, 138px); }
 }
 
+/* "Understand." is twice as long as «Түсін.» */
+.lp[lang="en"] .lp-hero-title { font-size: clamp(36px, 10.8vw, 104px); }
+
+@media (min-width: 1000px) {
+  .lp[lang="en"] .lp-hero-title { font-size: clamp(58px, 5.8vw, 78px); }
+}
+
 .lp-hero-line {
   display: block;
 }
@@ -307,6 +327,9 @@
 @media (max-width: 999px) {
   .lp-note--mark { display: none; }
 }
+
+/* The English first line reaches where this note sits. */
+.lp[lang="en"] .lp-note--mark { display: none; }
 
 .lp-hero-sub {
   max-width: 34em;

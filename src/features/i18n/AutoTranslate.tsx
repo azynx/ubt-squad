@@ -1,10 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { useShellLanguage } from '../../components/shell/navigation';
+import { useUiLocale } from './locale';
 import { apiFetch } from '../../lib/apiFetch';
 
 /**
- * Russian interface for the whole platform, lessons included.
+ * Russian and English interface for the whole platform, lessons included.
  *
  * Most screens and all lessons are written in Kazakh. With the language set to Russian this
  * watches the page, sends the Kazakh text it sees to /api/i18n/translate (server/i18n.ts,
@@ -12,16 +12,22 @@ import { apiFetch } from '../../lib/apiFetch';
  * attributes change, never the elements, so React keeps working as usual; switching back to
  * Kazakh restores every original.
  *
+ * English works the same way, with one step first: english.ts translates the shell, sign-in and
+ * landing offline (also for guests); only the rest goes to the server.
+ *
  * Opt out: put `translate="no"` or `data-no-translate` on a container (chat messages, names).
  */
 
+const CYRILLIC = /[\u0400-\u04FF]/;
 const KAZAKH = /[ӘәҒғҚқҢңӨөҰұҮүҺһІі]/;
 /** Common Kazakh words without a letter Russian lacks. */
 const PLAIN_KK = new Set(['Жабу', 'Бастау', 'Бастау!', 'Тамаша', 'Тамаша!', 'Жаңарту', 'Жіберу', 'Барлығы', 'Кіру', 'Шығу', 'Жалғастыру', 'Келесі', 'Иә', 'Жоқ', 'Тексеру', 'Бағыт', 'Пәндер', 'Іздеу']);
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'CODE', 'PRE', 'SVG', 'MATH']);
 const ATTRS = ['placeholder', 'title', 'aria-label'] as const;
 const NUM = /\d+(?:[.,:]\d+)*/g;
-const CACHE_KEY = 'ubt-ru-cache-v1';
+const CACHE_KEYS = { ru: 'ubt-ru-cache-v1', en: 'ubt-en-cache-v1' } as const;
+type Target = keyof typeof CACHE_KEYS;
+type Lookup = (core: string) => string | null;
 const CACHE_MAX = 6_000;
 const BATCH = 40;
 
@@ -35,21 +41,21 @@ const needsTranslation = (s: string) => {
 const toTemplate = (core: string) => ({ template: core.replace(NUM, '{#}'), nums: core.match(NUM) || [] });
 const fromTemplate = (ru: string, nums: string[]) => { let i = 0; return ru.replace(/\{#\}/g, () => nums[i++] ?? ''); };
 
-function loadCache(): Map<string, string> {
+function loadCache(target: Target): Map<string, string> {
   try {
-    const raw = localStorage.getItem(CACHE_KEY);
+    const raw = localStorage.getItem(CACHE_KEYS[target]);
     return new Map(raw ? (JSON.parse(raw) as [string, string][]) : []);
   } catch {
     return new Map();
   }
 }
 let saveTimer = 0;
-function saveCache(cache: Map<string, string>) {
+function saveCache(target: Target, cache: Map<string, string>) {
   window.clearTimeout(saveTimer);
   saveTimer = window.setTimeout(() => {
     try {
       const entries = [...cache.entries()];
-      localStorage.setItem(CACHE_KEY, JSON.stringify(entries.slice(-CACHE_MAX)));
+      localStorage.setItem(CACHE_KEYS[target], JSON.stringify(entries.slice(-CACHE_MAX)));
     } catch {
       /* storage full or blocked: the server cache still answers quickly */
     }
@@ -57,13 +63,22 @@ function saveCache(cache: Map<string, string>) {
 }
 
 export function AutoTranslate() {
-  const [language] = useShellLanguage();
+  const [locale] = useUiLocale();
   const { isAuthenticated } = useApp();
-  const on = language === 'ru' && isAuthenticated;
+  const [english, setEnglish] = useState<Lookup | null>(null);
+  useEffect(() => {
+    if (locale !== 'en' || english) return;
+    let alive = true;
+    void import('./english').then((module) => { if (alive) setEnglish(() => module.toEnglish); }).catch(() => {});
+    return () => { alive = false; };
+  }, [locale, english]);
+  const target: Target | null = locale === 'ru' && isAuthenticated ? 'ru' : locale === 'en' && english ? 'en' : null;
 
   useEffect(() => {
-    if (!on) return;
-    const cache = loadCache();
+    if (!target) return;
+    const cache = loadCache(target);
+    const offline = target === 'en' ? english : null;
+    const wanted = (value: string) => needsTranslation(value) || (!!offline && CYRILLIC.test(value) && offline(value.trim()) !== null);
     const texts = new Map<Text, Entry>();
     const attrs = new Map<Element, Map<string, Entry>>();
     const waiting = new Set<string>();
@@ -80,14 +95,17 @@ export function AutoTranslate() {
     };
     const translated = (value: string): string | null => {
       const core = value.trim();
+      const lead = value.slice(0, value.indexOf(core));
+      const tail = value.slice(value.indexOf(core) + core.length);
+      const known = offline?.(core);
+      if (known) return lead + known + tail;
+      if (!isAuthenticated) return null; // guests only get the offline dictionary
       const { template, nums } = toTemplate(core);
       const ru = cache.get(template);
       if (ru === undefined) {
         if (!inFlight.has(template)) waiting.add(template);
         return null;
       }
-      const lead = value.slice(0, value.indexOf(core));
-      const tail = value.slice(value.indexOf(core) + core.length);
       return lead + fromTemplate(ru, nums) + tail;
     };
 
@@ -95,7 +113,7 @@ export function AutoTranslate() {
       const value = node.nodeValue || '';
       const known = texts.get(node);
       if (known && value === known.shown && known.shown !== known.orig) return; // already Russian
-      if (!needsTranslation(value) || skipped(node.parentElement)) { texts.delete(node); return; }
+      if (!wanted(value) || skipped(node.parentElement)) { texts.delete(node); return; }
       const ru = translated(value);
       if (ru === null || ru === value) { texts.set(node, { orig: value, shown: value }); return; }
       texts.set(node, { orig: value, shown: ru });
@@ -107,7 +125,7 @@ export function AutoTranslate() {
         if (!value) continue;
         const known = attrs.get(el)?.get(name);
         if (known && value === known.shown && known.shown !== known.orig) continue;
-        if (!needsTranslation(value) || skipped(el)) continue;
+        if (!wanted(value) || skipped(el)) continue;
         const ru = translated(value);
         const map = attrs.get(el) ?? new Map<string, Entry>();
         attrs.set(el, map);
@@ -144,13 +162,13 @@ export function AutoTranslate() {
         const res = await apiFetch('/api/i18n/translate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ texts: batch }),
+          body: JSON.stringify({ texts: batch, target }),
         });
         if (res.status === 429) { backoffUntil = Date.now() + 20_000; batch.forEach((t) => waiting.add(t)); return; }
         const data = await res.json();
         if (!res.ok || !Array.isArray(data.translations)) throw new Error(data.error || 'translate failed');
         batch.forEach((t, i) => cache.set(t, typeof data.translations[i] === 'string' ? data.translations[i] : t));
-        saveCache(cache);
+        saveCache(target, cache);
         if (!stopped) applyAll();
       } catch {
         backoffUntil = Date.now() + 8_000; // the Kazakh text stays; try again a little later
@@ -172,7 +190,7 @@ export function AutoTranslate() {
       }
       schedule();
     });
-    document.documentElement.setAttribute('lang', 'ru');
+    document.documentElement.setAttribute('lang', target);
     scan(document.body);
     observer.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [...ATTRS] });
 
@@ -184,7 +202,7 @@ export function AutoTranslate() {
       for (const [el, map] of attrs) for (const [name, e] of map) if (el.isConnected && el.getAttribute(name) === e.shown) el.setAttribute(name, e.orig);
       document.documentElement.setAttribute('lang', 'kk');
     };
-  }, [on]);
+  }, [target, english, isAuthenticated]);
 
   return null;
 }

@@ -81,6 +81,7 @@
     "test:course-pipeline:browser": "tsx tests/course-pipeline-browser.test.ts",
     "lint:course-pipeline": "tsc --noEmit -p tsconfig.course-pipeline.json",
     "check:imports": "node scripts/check-imports.mjs",
+    "test:sat": "tsx --test tests/sat.test.ts tests/sat-lab.test.ts",
     "test:ielts": "tsx --test tests/ielts.test.ts"
   },
   "dependencies": {

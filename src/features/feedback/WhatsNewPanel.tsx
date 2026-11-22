@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
-  BarChart3, BookOpen, Bot, CreditCard, Dumbbell, Flag, Gauge, Languages, LayoutGrid,
+  BarChart3, BookOpen, Bot, CreditCard, Dumbbell, Flag, Gauge, Languages, LayoutGrid, NotebookPen,
   Palette, School, ShieldCheck, UserRound, Users, Zap, ArrowRight, type LucideIcon,
 } from 'lucide-react';
 import { CHANGELOG, markAllSeen, readSeenId, type ChangelogSection } from './changelog';
@@ -10,6 +10,7 @@ import { Sheet } from './Sheet';
 export const SECTION_ICONS: Record<ChangelogSection, LucideIcon> = {
   subjects: LayoutGrid,
   ielts: Languages,
+  sat: NotebookPen,
   unt: School,
   progress: BarChart3,
   library: BookOpen,

@@ -931,7 +931,10 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
     const user = cred.user;
     // The address must be real: the app waits for its confirmation (src/features/auth/VerifyEmailGate.tsx).
-    try { if (localStorage.getItem('ubt_landing_language') === 'ru') auth.languageCode = 'ru'; } catch { /* default language */ }
+    try {
+      if (localStorage.getItem('ubt_ui_locale') === 'en') auth.languageCode = 'en';
+      else if (localStorage.getItem('ubt_landing_language') === 'ru') auth.languageCode = 'ru';
+    } catch { /* default language */ }
     sendEmailVerification(user).catch((e) => console.warn('[auth:verify] Verification e-mail note:', e?.code || e));
 
     // Stage 2: [auth:profile]

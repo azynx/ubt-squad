@@ -1,0 +1,382 @@
+/* SAT prep: the pages inside the notebook. */
+
+.st-page {
+  display: grid;
+  gap: calc(var(--st-line) * 1.25);
+  min-width: 0;
+}
+
+.st-page > * {
+  min-width: 0;
+}
+
+.st-page h2 {
+  color: var(--st-ink);
+  font: 700 clamp(21px, 2.6vw, 28px) / 1.2 var(--st-display);
+}
+
+.st-page h3 {
+  color: var(--st-ink);
+  font: 700 16px / 1.3 var(--st-text);
+}
+
+.st-page-head {
+  display: grid;
+  gap: 10px;
+  max-width: 60ch;
+}
+
+.st-page-head p {
+  color: var(--st-ink-2);
+}
+
+.st-block {
+  display: grid;
+  gap: 14px;
+}
+
+/* ---------- Today ---------- */
+
+.st-today-main,
+.st-today-side {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+  min-width: 0;
+}
+
+.st-warmup {
+  display: grid;
+  gap: 16px;
+  padding: 18px 16px;
+  border: 2px solid var(--st-edge);
+  border-radius: 4px 16px 4px 4px;
+  background: var(--st-page);
+}
+
+.st-warmup .st-passage {
+  font-size: 18px;
+}
+
+.st-warmup-done {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.st-endless {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.st-endless p {
+  max-width: 48ch;
+  color: var(--st-ink-2);
+  font-size: 14px;
+}
+
+.st-todo {
+  display: grid;
+  gap: 12px;
+}
+
+.st-todo header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.st-streak {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.st-streak svg {
+  width: 17px;
+  height: 17px;
+  color: var(--st-red);
+}
+
+.st-goal {
+  display: grid;
+  gap: 6px;
+  color: var(--st-ink-2);
+  font-size: 14px;
+}
+
+/* The daily goal is a pencil line being drawn. */
+.st-goal progress {
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 2px;
+  background: var(--st-page-2);
+  appearance: none;
+}
+
+.st-goal progress::-webkit-progress-bar {
+  background: var(--st-page-2);
+}
+
+.st-goal progress::-webkit-progress-value {
+  background: var(--st-pencil);
+}
+
+.st-goal progress::-moz-progress-bar {
+  background: var(--st-pencil);
+}
+
+.st-goal select {
+  min-height: 32px;
+  border: 0;
+  border-bottom: 1.5px dashed var(--st-edge);
+  background-color: var(--st-page);
+}
+
+.st-todo li {
+  border-bottom: 1.5px solid var(--st-rule);
+}
+
+.st-todo li button {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 0;
+  text-align: left;
+}
+
+.st-checkbox {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--st-ink-2);
+  border-radius: 3px;
+}
+
+.st-checkbox svg {
+  width: 20px;
+  height: 20px;
+  color: var(--st-green);
+}
+
+.st-todo-text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.st-todo-text small {
+  color: var(--st-ink-2);
+  font-size: 13px;
+}
+
+.st-todo li[data-done="true"] .st-todo-text b {
+  text-decoration: line-through;
+}
+
+.st-todo-go {
+  color: var(--st-blue);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+@media (min-width: 900px) {
+  .st-today {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: 44px;
+  }
+
+  .st-today > .st-block {
+    grid-column: 1 / -1;
+  }
+
+  .st-warmup {
+    padding: 24px;
+  }
+}
+
+/* ---------- Score ruler ---------- */
+
+.st-ruler-score {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+}
+
+.st-ruler-score b {
+  font: 700 clamp(44px, 7vw, 64px) / 1 var(--st-display);
+}
+
+.st-ruler-score span {
+  color: var(--st-ink-2);
+}
+
+.st-ruler {
+  position: relative;
+  height: 84px;
+  margin: 26px 18px 0;
+  border: solid var(--st-on-label);
+  border-width: 2px 0;
+  background: #e9c47c;
+  box-shadow: -18px 0 0 #e9c47c, 18px 0 0 #e9c47c;
+  color: var(--st-on-label);
+}
+
+.st-ruler i {
+  position: absolute;
+  top: 0;
+  width: 1.5px;
+  height: 14px;
+  background: currentColor;
+  font-style: normal;
+}
+
+.st-ruler i[data-major="true"] {
+  height: 26px;
+}
+
+.st-ruler i span {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  translate: -50% 0;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.st-ruler-range {
+  position: absolute;
+  bottom: 8px;
+  height: 14px;
+  border: 2px solid currentColor;
+  background: var(--st-pencil);
+}
+
+.st-ruler-now {
+  position: absolute;
+  bottom: 2px;
+  width: 4px;
+  height: 26px;
+  background: currentColor;
+  translate: -50% 0;
+}
+
+.st-ruler-target {
+  position: absolute;
+  top: -22px;
+  bottom: 0;
+  border-left: 3px dashed #bd2433;
+}
+
+.st-ruler-target em {
+  position: absolute;
+  top: -8px;
+  right: 6px;
+  color: var(--st-red);
+  font-size: 22px;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.st-ruler-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px 32px;
+}
+
+.st-ruler-sections p {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid var(--st-rule);
+}
+
+.st-ruler-sections b {
+  font: 700 22px var(--st-display);
+}
+
+.st-ruler-sections small {
+  color: var(--st-ink-2);
+  font-size: 12px;
+}
+
+/* ---------- Skill map: answer-sheet rows ---------- */
+
+.st-domains {
+  display: grid;
+  gap: 22px 44px;
+}
+
+@media (min-width: 820px) {
+  .st-domains {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.st-domain {
+  min-width: 0;
+}
+
+.st-domain h3 {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--st-blue);
+}
+
+.st-domain[data-section="math"] h3 {
+  border-color: var(--st-red);
+}
+
+.st-domain h3 small {
+  color: var(--st-ink-2);
+  font-size: 13px;
+}
+
+.st-domain li button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--st-rule);
+  font-size: 14px;
+  text-align: left;
+}
+
+.st-domain li button:hover > span:first-child {
+  text-decoration: underline;
+}
+
+.st-fill {
+  display: inline-flex;
+  flex: none;
+  gap: 4px;
+}
+
+.st-fill i {
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid var(--st-ink-2);
+  border-radius: 50%;
+}
+
+.st-fill i[data-on="true"] {
+  border-color: var(--st-ink);
+  background: var(--st-ink);
+}
