@@ -454,7 +454,7 @@ function SpeakingSession({ topic, access, update, onExit, onLocked }: { topic: S
               <div className="il-note il-note--warn" role="status">
                 {t(AI_FAILURE_TEXT[ai.reason])}{' '}
                 {ai.reason === 'paywall' && (
-                  <button type="button" className="il-link" onClick={onLocked}>{t(['Открыть полный курс', 'Толық курсты ашу'])}</button>
+                  <button type="button" className="il-link" onClick={() => onLocked('AI-экзаменатор Speaking')}>{t(['Открыть полный курс', 'Толық курсты ашу'])}</button>
                 )}
               </div>
             )}

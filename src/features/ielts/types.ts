@@ -206,6 +206,29 @@ export interface AttemptLog {
   band?: number;
 }
 
+export interface ShadowingProgress {
+  best: number;
+  attempts: number;
+  at: string;
+}
+
+export interface MockSectionScore {
+  raw?: number;
+  total?: number;
+  words?: number;
+  band: number;
+  at: string;
+}
+
+export interface MockTestProgress {
+  listening?: MockSectionScore;
+  reading?: MockSectionScore;
+  writing?: MockSectionScore;
+  speaking?: MockSectionScore;
+  overall?: number;
+  at: string;
+}
+
 export interface IeltsProgress {
   v: 1;
   updatedAt: string;
@@ -217,6 +240,9 @@ export interface IeltsProgress {
   speaking: AttemptLog[];
   /** Leitner box 1–5 and next due date (YYYY-MM-DD). */
   vocab: Record<string, { box: number; due: string }>;
+  shadowing: Record<string, ShadowingProgress>;
+  mocks: Record<string, MockTestProgress>;
+  vaultSaved: string[];
   streak: { last: string; days: number };
   xp: number;
 }

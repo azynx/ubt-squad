@@ -152,7 +152,7 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
         <div className="il-paper il-stack" data-tone="yellow">
           <strong>{t(['AI-звонки — платная функция', 'AI-қоңырау — ақылы мүмкіндік'])}</strong>
           <p className="il-muted">{t(['Каждый звонок — это живой собеседник, который слышит тебя и отвечает голосом. Подключи доступ, чтобы звонить каждый день.', 'Әр қоңырау — сені естіп, дауыспен жауап беретін тірі әңгімелесуші. Күн сайын қоңырау шалу үшін қолжетімділікті қос.'])}</p>
-          <button type="button" className="b-btn" onClick={onLocked}>{t(['Подключить доступ', 'Қолжетімділікті қосу'])}</button>
+          <button type="button" className="b-btn" onClick={() => onLocked('Живой AI-звонок')}>{t(['Подключить доступ', 'Қолжетімділікті қосу'])}</button>
         </div>
       )}
       <div className="il-call-cards">
