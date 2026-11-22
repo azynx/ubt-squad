@@ -14,6 +14,9 @@ export const emptyProgress = (): IeltsProgress => ({
   writing: [],
   speaking: [],
   vocab: {},
+  shadowing: {},
+  mocks: {},
+  vaultSaved: [],
   streak: { last: '', days: 0 },
   xp: 0,
 });
@@ -50,6 +53,9 @@ export function normalizeProgress(raw: unknown): IeltsProgress {
     writing: Array.isArray(data.writing) ? data.writing.slice(-30) : [],
     speaking: Array.isArray(data.speaking) ? data.speaking.slice(-30) : [],
     vocab: record(data.vocab),
+    shadowing: record(data.shadowing),
+    mocks: record(data.mocks),
+    vaultSaved: Array.isArray(data.vaultSaved) ? data.vaultSaved.filter((x): x is string => typeof x === 'string').slice(0, 200) : [],
     streak: data.streak && typeof data.streak.days === 'number' && typeof data.streak.last === 'string'
       ? data.streak
       : base.streak,

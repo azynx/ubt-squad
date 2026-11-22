@@ -24,6 +24,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: '2026-11-22-ielts-pro-studio',
+    date: '2026-11-22',
+    section: 'ielts',
+    tab: 'ielts_course',
+    kk: {
+      title: 'IELTS PRO Studio 2.0: Shadowing, толық Cambridge Mock (4 бөлім) және Band 8–9 сейфі 🚀',
+      text: 'IELTS курсында ірі жаңарту! Жаңа Shadowing Studio қосылды (диктор ырғағымен қайталау, әр сөз дәлдігі, A/B дауыс салыстыру, Live-ағын). Барлық 10 Mock-тест енді нағыз Cambridge форматында 4 бөлімнен тұрады: Listening, Reading (мәтінді сары маркерлеу және 1–40 навигаторы), Writing Task 1+2 және Speaking 1–3 + TRF-сертификат. Сондай-ақ Band 8–9 сейфі, Band болжам панелі және күнделікті квест ашылды.',
+    },
+    ru: {
+      title: 'IELTS PRO Studio 2.0: Shadowing, полные Cambridge Mock (4 секции) и Сейф Band 8–9 🚀',
+      text: 'Крупное обновление курса IELTS! Добавлена Shadowing Studio (синхронный повтор за носителем, подсветка точности каждого слова, A/B сравнение голоса и Live-поток). Все 10 Mock-тестов теперь в полном формате Cambridge 4-в-1: Listening, Reading (жёлтый маркер текста, флаги и навигатор 1–40), Writing Task 1+2, Speaking 1–3 и сертификат Band Score TRF. Также появились Сейф Band 8–9, прогноз балла, дневной квест и обновлённая витрина курса.',
+    },
+  },
+  {
     id: '2026-11-22-all-subjects-konspekt',
     date: '2026-11-22',
     section: 'subjects',

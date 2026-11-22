@@ -8,5 +8,5 @@ export interface TrainerProps {
   update: UpdateProgress;
   onBack: () => void;
   /** Called when the learner taps something that needs the full course. */
-  onLocked: () => void;
+  onLocked: (reason?: string) => void;
 }

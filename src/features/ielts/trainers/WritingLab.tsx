@@ -212,7 +212,7 @@ function WritingSession({ task, access, update, onExit, onLocked }: { task: Writ
           <AlertTriangle size={16} aria-hidden="true" style={{ verticalAlign: -3, marginRight: 8 }} />
           {t(AI_FAILURE_TEXT[ai.reason])}{' '}
           {ai.reason === 'paywall' && (
-            <button type="button" className="il-link" onClick={onLocked}>{t(['Открыть полный курс', 'Толық курсты ашу'])}</button>
+            <button type="button" className="il-link" onClick={() => onLocked('AI-экзаменатор Writing')}>{t(['Открыть полный курс', 'Толық курсты ашу'])}</button>
           )}
         </div>
       )}

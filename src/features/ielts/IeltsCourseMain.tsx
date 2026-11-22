@@ -1,28 +1,35 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import {
-  ArrowRight, BookMarked, BookOpenText, Bot, Calculator, Check, Flame, Headphones, Languages, Lock, MessagesSquare, PenLine,
-  Music, PhoneCall, Play, Radio, ShieldCheck, Sparkles, Target,
+  ArrowRight, Award, BookMarked, BookOpenText, Bot, Calculator, Check, CheckCircle2,
+  Flame, Headphones, Languages, Lock, MessagesSquare, Music, PenLine, PhoneCall,
+  Play, Radio, ShieldCheck, Sparkles, Target, X,
 } from 'lucide-react';
 import { Annot, Doodle, Marquee } from '../../design/Doodle';
 import { auth } from '../../lib/firebase';
 import { checkIeltsAccess, type IeltsAccess } from './access';
-import { CEFR_BANDS, CEFR_LEVELS, cefrIndex, cefrOfBand, formatBand, LISTENING_BANDS, READING_ACADEMIC_BANDS, scoreToBand } from './band';
-import { IELTS_FREE_AI_CHECKS } from './config';
+import {
+  CEFR_BANDS, CEFR_LEVELS, cefrIndex, cefrOfBand, formatBand, LISTENING_BANDS,
+  overallBand, READING_ACADEMIC_BANDS, scoreToBand,
+} from './band';
+import { formatPrice, IELTS_FREE_AI_CHECKS, IELTS_PRICE_KZT } from './config';
+import { EXAM_TRAPS, PARAPHRASE_UPGRADES } from './data/bandVault';
+import { BOOK } from './data/book';
 import { LESSON_BY_ID, LESSONS, lessonsOf, MODULES } from './data/course';
 import { LISTENING_SETS } from './data/listening';
+import { MOCK_TESTS } from './data/mocks';
+import { PODCASTS } from './data/podcasts';
 import { READING_SETS } from './data/reading';
+import { SHADOWING_TRACKS } from './data/shadowing';
+import { SONGS } from './data/songs';
 import { SPEAKING_TOPICS } from './data/speaking';
 import { VOCAB_DECKS } from './data/vocab';
 import { WRITING_TASKS } from './data/writing';
-import { BOOK } from './data/book';
-import { PODCASTS } from './data/podcasts';
-import { SONGS } from './data/songs';
 import { RU_CHECK, RU_LESSON, RU_TASK, RU_TOPIC, RU_WORD, ruForm, useIeltsLang } from './i18n';
 import { IeltsDiagnostic } from './IeltsDiagnostic';
 import { IeltsLessonPlayer } from './IeltsLessonPlayer';
-import { PaidItem } from './PaidItem';
 import { IeltsOffer } from './IeltsOffer';
+import { PaidItem } from './PaidItem';
 import { buildPlan, focusSkill, nextLesson, planWeeks } from './plan';
 import { useIeltsProgress } from './progress';
 import type { Bi, Cefr, IeltsProgress, Lesson, PlanItem, Skill, Tone } from './types';
@@ -50,6 +57,8 @@ const SpeakingSim = React.lazy(() => import('./trainers/SpeakingSim').then((m) =
 const VocabTrainer = React.lazy(() => import('./trainers/VocabTrainer').then((m) => ({ default: m.VocabTrainer })));
 const TextbookReader = React.lazy(() => import('./trainers/TextbookReader').then((m) => ({ default: m.TextbookReader })));
 const MockTest = React.lazy(() => import('./trainers/MockTest').then((m) => ({ default: m.MockTest })));
+const ShadowingStudio = React.lazy(() => import('./trainers/ShadowingStudio').then((m) => ({ default: m.ShadowingStudio })));
+const BandVault = React.lazy(() => import('./trainers/BandVault').then((m) => ({ default: m.BandVault })));
 const BookReader = React.lazy(() => import('./trainers/BookReader').then((m) => ({ default: m.BookReader })));
 const SongsPlayer = React.lazy(() => import('./trainers/SongsPlayer').then((m) => ({ default: m.SongsPlayer })));
 const PodcastPlayer = React.lazy(() => import('./trainers/PodcastPlayer').then((m) => ({ default: m.PodcastPlayer })));
@@ -57,7 +66,12 @@ const VoiceCall = React.lazy(() => import('./trainers/VoiceCall').then((m) => ({
 const BandCalculator = React.lazy(() => import('./trainers/BandCalculator').then((m) => ({ default: m.BandCalculator })));
 const IeltsAdmin = React.lazy(() => import('./IeltsAdmin').then((m) => ({ default: m.IeltsAdmin })));
 
-type ToolId = 'textbook' | 'mock' | 'reading' | 'listening' | 'writing' | 'speaking' | 'call' | 'vocab' | 'book' | 'podcast' | 'songs' | 'calc';
+type ToolId =
+  | 'mock' | 'shadowing' | 'vault' | 'textbook'
+  | 'reading' | 'listening' | 'writing' | 'speaking'
+  | 'call' | 'vocab' | 'book' | 'podcast' | 'songs' | 'calc';
+
+type ToolCategory = 'all' | 'exam' | 'voice' | 'readwrite' | 'media';
 type View = { name: 'home' | 'diagnostic' | 'offer' | 'admin' | ToolId } | { name: 'lesson'; id: string };
 
 const RUNG_NAMES: Record<Cefr, Bi> = {
@@ -75,6 +89,14 @@ const REASONS: Record<PlanItem['reason'], Bi | null> = {
   weak: ['Твоё слабое место', 'Әлсіз тұсың'],
   target: ['Для твоей цели', 'Мақсатың үшін'],
 };
+
+const TOOL_CATS: Array<{ id: ToolCategory; label: Bi }> = [
+  { id: 'all', label: ['Все тренажёры', 'Барлық тренажёр'] },
+  { id: 'exam', label: ['Экзамен и Моки', 'Емтихан және Мок'] },
+  { id: 'voice', label: ['Речь и Shadowing', 'Сөйлеу және Shadowing'] },
+  { id: 'readwrite', label: ['Чтение, Письмо и Сейф', 'Оқу, Жазу және Сейф'] },
+  { id: 'media', label: ['Словарь, Книга и Медиа', 'Сөздік, Кітап және Медиа'] },
+];
 
 const SKILL_TOOL: Record<Skill, ToolId> = { listening: 'listening', reading: 'reading', writing: 'writing', speaking: 'speaking' };
 
@@ -166,13 +188,26 @@ const bestBand = (results: IeltsProgress['reading'], table: typeof LISTENING_BAN
 
 const lastBand = (attempts: IeltsProgress['writing']) => [...attempts].reverse().find((item) => item.band)?.band ?? null;
 
+function latestMockBand(mocks: IeltsProgress['mocks'] | undefined, part: 'listening' | 'reading' | 'writing' | 'speaking'): number | null {
+  if (!mocks) return null;
+  const entries = Object.values(mocks)
+    .map((m) => m[part])
+    .filter((x): x is NonNullable<typeof x> => !!x && typeof x.band === 'number');
+  if (!entries.length) return null;
+  entries.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  return entries[0].band;
+}
+
 export function IeltsCourseMain() {
   const { t } = useIeltsLang();
   const [uid, setUid] = useState<string | null>(auth.currentUser?.uid ?? null);
   const [access, setAccess] = useState<IeltsAccess>({ hasAccess: false, isAdmin: false, signedIn: false });
   const [checking, setChecking] = useState(false);
   const [view, setView] = useState<View>({ name: 'home' });
+  const [lockReason, setLockReason] = useState<string | null>(null);
   const [mode, setMode] = useState<'plan' | 'all'>('plan');
+  const [toolCat, setToolCat] = useState<ToolCategory>('all');
+  const [stickyDismissed, setStickyDismissed] = useState(false);
   const [toast, showToast] = useToast();
   const programRef = useRef<HTMLElement>(null);
 
@@ -198,7 +233,6 @@ export function IeltsCourseMain() {
 
   useEffect(() => {
     refreshAccess();
-    // Access depends on who is signed in, not on the interface language.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uid]);
 
@@ -209,8 +243,12 @@ export function IeltsCourseMain() {
       window.scrollTo({ top: 0 });
     });
   }, []);
+
   const home = useCallback(() => go({ name: 'home' }), [go]);
-  const locked = useCallback(() => go({ name: 'offer' }), [go]);
+  const locked = useCallback((reason?: string) => {
+    setLockReason(reason ?? null);
+    go({ name: 'offer' });
+  }, [go]);
 
   const plan = useMemo(() => (progress.diagnostic ? buildPlan(progress.diagnostic, LESSONS) : null), [progress.diagnostic]);
   const order = useMemo(() => (plan ? plan.map((item) => LESSON_BY_ID.get(item.lessonId)!).filter(Boolean) : LESSONS), [plan]);
@@ -227,7 +265,7 @@ export function IeltsCourseMain() {
   const next = nextId ? LESSON_BY_ID.get(nextId) : undefined;
   const planNextId = plan ? nextLesson(plan, progress) : null;
 
-  const openLesson = (lesson: Lesson) => (canOpen(lesson) ? go({ name: 'lesson', id: lesson.id }) : locked());
+  const openLesson = (lesson: Lesson) => (canOpen(lesson) ? go({ name: 'lesson', id: lesson.id }) : locked(t(lesson.title)));
 
   const completeLesson = useCallback(
     (id: string, score: number) =>
@@ -242,6 +280,29 @@ export function IeltsCourseMain() {
     [update],
   );
 
+  // ---------------- Readiness Metrics ----------------
+  const diagnostic = progress.diagnostic;
+  const skillBands = useMemo(() => {
+    const l = latestMockBand(progress.mocks, 'listening') ?? bestBand(progress.listening, LISTENING_BANDS) ?? (diagnostic?.estimate ?? null);
+    const r = latestMockBand(progress.mocks, 'reading') ?? bestBand(progress.reading, READING_ACADEMIC_BANDS) ?? (diagnostic?.estimate ?? null);
+    const w = latestMockBand(progress.mocks, 'writing') ?? lastBand(progress.writing) ?? (diagnostic?.estimate ?? null);
+    const s = latestMockBand(progress.mocks, 'speaking') ?? lastBand(progress.speaking) ?? (diagnostic?.estimate ?? null);
+    return { l, r, w, s };
+  }, [progress, diagnostic]);
+
+  const estimatedOverall = useMemo(() => {
+    const vals = [skillBands.l, skillBands.r, skillBands.w, skillBands.s].filter((x): x is number => x !== null);
+    if (!vals.length) return null;
+    if (vals.length === 4) return overallBand(vals[0], vals[1], vals[2], vals[3]);
+    return Math.floor((vals.reduce((a, b) => a + b, 0) / vals.length) * 2 + 0.5) / 2;
+  }, [skillBands]);
+
+  const targetBand = diagnostic?.target ?? 7.5;
+  const shadowingPracticed = Object.keys(progress.shadowing ?? {}).length;
+  const mocksDoneCount = Object.values(progress.mocks ?? {}).filter(
+    (m) => m.listening || m.reading || m.writing || m.speaking,
+  ).length;
+
   // ---------------- Sub-views ----------------
 
   if (view.name === 'lesson') {
@@ -251,7 +312,7 @@ export function IeltsCourseMain() {
       const after = position >= 0 ? order[position + 1] : undefined;
       return (
         <div className="il">
-          <PaidItem key={lesson.id} pack="lessons" item={lesson} onBack={home} onLocked={locked}>
+          <PaidItem key={lesson.id} pack="lessons" item={lesson} onBack={home} onLocked={() => locked(t(lesson.title))}>
             {(full) => (
               <IeltsLessonPlayer
                 lesson={full}
@@ -300,7 +361,7 @@ export function IeltsCourseMain() {
               </div>
             </section>
           ) : (
-            <IeltsOffer access={access} checking={checking} onCheck={() => refreshAccess(true)} />
+            <IeltsOffer access={access} checking={checking} onCheck={() => refreshAccess(true)} reason={lockReason} />
           )}
         </div>
         {toast}
@@ -312,18 +373,21 @@ export function IeltsCourseMain() {
   const trainer =
     view.name === 'textbook' ? <TextbookReader {...trainerProps} />
     : view.name === 'mock' ? <MockTest {...trainerProps} />
+    : view.name === 'shadowing' ? <ShadowingStudio {...trainerProps} />
+    : view.name === 'vault' ? <BandVault {...trainerProps} />
     : view.name === 'reading' ? <ReadingTrainer {...trainerProps} />
-      : view.name === 'listening' ? <ListeningTrainer {...trainerProps} />
-        : view.name === 'writing' ? <WritingLab {...trainerProps} />
-          : view.name === 'speaking' ? <SpeakingSim {...trainerProps} />
-          : view.name === 'call' ? <VoiceCall {...trainerProps} />
-            : view.name === 'vocab' ? <VocabTrainer {...trainerProps} />
-              : view.name === 'book' ? <BookReader {...trainerProps} />
-              : view.name === 'podcast' ? <PodcastPlayer {...trainerProps} />
-              : view.name === 'songs' ? <SongsPlayer {...trainerProps} />
-              : view.name === 'calc' ? <BandCalculator {...trainerProps} />
-                : view.name === 'admin' && access.isAdmin ? <IeltsAdmin onBack={home} />
-                  : null;
+    : view.name === 'listening' ? <ListeningTrainer {...trainerProps} />
+    : view.name === 'writing' ? <WritingLab {...trainerProps} />
+    : view.name === 'speaking' ? <SpeakingSim {...trainerProps} />
+    : view.name === 'call' ? <VoiceCall {...trainerProps} />
+    : view.name === 'vocab' ? <VocabTrainer {...trainerProps} />
+    : view.name === 'book' ? <BookReader {...trainerProps} />
+    : view.name === 'podcast' ? <PodcastPlayer {...trainerProps} />
+    : view.name === 'songs' ? <SongsPlayer {...trainerProps} />
+    : view.name === 'calc' ? <BandCalculator {...trainerProps} />
+    : view.name === 'admin' && access.isAdmin ? <IeltsAdmin onBack={home} />
+    : null;
+
   if (trainer) {
     return (
       <div className="il">
@@ -334,72 +398,130 @@ export function IeltsCourseMain() {
 
   // ---------------- Home ----------------
 
-  const diagnostic = progress.diagnostic;
   const weeks = plan && diagnostic ? planWeeks(plan.filter((item) => !isDone(item.lessonId)), LESSONS, diagnostic.minutes) : 0;
   const focus = diagnostic ? focusSkill(diagnostic) : null;
   const vocabTotal = VOCAB_DECKS.reduce((sum, deck) => sum + deck.cards.length, 0);
   const vocabLearned = Object.values(progress.vocab).filter((item) => item.box >= 3).length;
 
-  const tools: Array<{ id: ToolId; icon: React.ReactNode; tone: Tone; title: string; text: Bi; meta: string[] }> = [
+  const tools: Array<{
+    id: ToolId; category: Exclude<ToolCategory, 'all'>; badge?: string; featured?: boolean;
+    icon: React.ReactNode; tone: Tone; title: string; text: Bi; meta: string[];
+  }> = [
     {
-      id: 'textbook', icon: <BookMarked />, tone: 'green', title: t(['Учебник A1 → C2', 'A1 → C2 оқулығы']),
-      text: ['Книга на каждый уровень: текст, слова, грамматика с разбором ошибок, упражнения.', 'Әр деңгейге кітап: мәтін, сөздер, қателер талданған грамматика, жаттығулар.'],
-      meta: [t(['A1–B1 готовы', 'A1–B1 дайын']), t(['B2–C2 пишутся', 'B2–C2 жазылуда'])],
+      id: 'mock', category: 'exam', badge: 'CAMBRIDGE 4-IN-1', featured: true,
+      icon: <Target />, tone: 'blue', title: t(['Полные Mock-тесты', 'Толық Mock-тесттер']),
+      text: [
+        'Как на настоящем экзамене: Listening + Reading (маркер и навигатор 1–40) + Writing + Speaking и TRF-сертификат.',
+        'Нағыз емтихандағыдай: Listening + Reading (маркер, 1–40 навигатор) + Writing + Speaking және TRF-сертификат.',
+      ],
+      meta: [`${MOCK_TESTS.length} тестов · L+R+W+S`, mocksDoneCount ? `${t(['пройдено', 'өтілді'])} ${mocksDoneCount}` : t(['№1 Бесплатно', '№1 Тегін'])],
     },
     {
-      id: 'mock', icon: <Target />, tone: 'blue', title: t(['Пробный тест', 'Сынақ тест']),
-      text: ['Полный Listening и Reading как на экзамене: 40 вопросов, таймер, band.', 'Емтихандағыдай толық Listening пен Reading: 40 сұрақ, таймер, band.'],
-      meta: ['40 + 40', t(['Бесплатно', 'Тегін'])],
+      id: 'shadowing', category: 'voice', badge: 'NEW · SHADOWING', featured: true,
+      icon: <Headphones />, tone: 'pink', title: 'Shadowing Studio',
+      text: [
+        'Повторяй за диктором в реальном времени: подсветка каждого слова, режим потока и A/B сравнение твоего голоса.',
+        'Диктор ізімен нақты уақытта қайтала: әр сөз дәлдігі, ағын режимі және өз дауысыңды A/B салыстыру.',
+      ],
+      meta: [`${SHADOWING_TRACKS.length} ${t(['треков', 'трек'])}`, shadowingPracticed ? `${t(['освоено', 'өтілді'])} ${shadowingPracticed}` : t(['3 бесплатно', '3 тегін'])],
     },
     {
-      id: 'reading', icon: <BookOpenText />, tone: 'orange', title: 'Reading',
-      text: ['Тексты с таймером. Каждая ошибка подсвечивается в тексте.', 'Таймері бар мәтіндер. Әр қате мәтінде белгіленеді.'],
-      meta: [`${READING_SETS.length} ${t([ruForm(READING_SETS.length, ['текст', 'текста', 'текстов']), 'мәтін'])}`, bestBand(progress.reading, READING_ACADEMIC_BANDS) !== null ? `≈ ${formatBand(bestBand(progress.reading, READING_ACADEMIC_BANDS)!)}` : ''],
+      id: 'vault', category: 'readwrite', badge: 'NEW · BAND 8–9', featured: true,
+      icon: <Award />, tone: 'yellow', title: t(['Сейф Band 8–9', 'Band 8–9 сейфі']),
+      text: [
+        'Апгрейд фраз Band 5 → Band 9, пошаговые схемы Writing Task 1/2, Speaking-клише и 14 ловушек экзамена.',
+        'Band 5 → Band 9 тіркес жақсарту, Writing Task 1/2 қаңқасы, Speaking орамдары және 14 емтихан тұзағы.',
+      ],
+      meta: [`${PARAPHRASE_UPGRADES.length + EXAM_TRAPS.length}+ материалов`, t(['превью бесплатно', 'үлгі тегін'])],
     },
     {
-      id: 'listening', icon: <Headphones />, tone: 'pink', title: 'Listening',
-      text: ['Четыре секции экзамена с ловушками и расшифровкой.', 'Тұзақтары мен мәтіні бар емтиханның төрт секциясы.'],
-      meta: [`${LISTENING_SETS.length} ${t([ruForm(LISTENING_SETS.length, ['запись', 'записи', 'записей']), 'жазба'])}`, bestBand(progress.listening, LISTENING_BANDS) !== null ? `≈ ${formatBand(bestBand(progress.listening, LISTENING_BANDS)!)}` : ''],
-    },
-    {
-      id: 'writing', icon: <PenLine />, tone: 'yellow', title: 'Writing',
-      text: ['Эссе и графики на время. Разбор и оценка AI-экзаменатора.', 'Уақытпен жазылатын эссе мен графиктер. Талдау және AI-емтихан алушының бағасы.'],
-      meta: [`${WRITING_TASKS.length} ${t([ruForm(WRITING_TASKS.length, RU_TASK), 'тапсырма'])}`, lastBand(progress.writing) ? `band ${formatBand(lastBand(progress.writing)!)}` : 'AI'],
-    },
-    {
-      id: 'speaking', icon: <MessagesSquare />, tone: 'green', title: 'Speaking',
-      text: ['Экзаменатор спрашивает голосом, ты отвечаешь в микрофон.', 'Емтихан алушы дауыспен сұрайды, сен микрофонға жауап бересің.'],
-      meta: [`${SPEAKING_TOPICS.length} ${t([ruForm(SPEAKING_TOPICS.length, RU_TOPIC), 'тақырып'])}`, lastBand(progress.speaking) ? `band ${formatBand(lastBand(progress.speaking)!)}` : 'AI'],
-    },
-    {
-      id: 'call', icon: <PhoneCall />, tone: 'pink', title: t(['AI-звонок', 'AI-қоңырау']),
+      id: 'call', category: 'voice', badge: 'LIVE AI',
+      icon: <PhoneCall />, tone: 'pink', title: t(['AI-звонок', 'AI-қоңырау']),
       text: ['Живой репетитор английского голосом — с нуля до IELTS, объясняет по-русски или по-казахски. Мия, экзаменатор Грант или жёсткий Рекс 18+.', 'Ағылшын тілінің дауыстық тірі репетиторы — нөлден IELTS-ке дейін, орысша не қазақша түсіндіреді. Мия, емтихан алушы Грант немесе қатал Рекс 18+.'],
       meta: [t(['3 собеседника', '3 әңгімелесуші']), 'RU · KZ · EN', '18+'],
     },
     {
-      id: 'vocab', icon: <Languages />, tone: 'blue', title: t(['Словарь', 'Сөздік']),
+      id: 'textbook', category: 'readwrite',
+      icon: <BookMarked />, tone: 'green', title: t(['Учебник A1 → C2', 'A1 → C2 оқулығы']),
+      text: ['Книга на каждый уровень: текст, слова, грамматика с разбором ошибок, упражнения.', 'Әр деңгейге кітап: мәтін, сөздер, қателер талданған грамматика, жаттығулар.'],
+      meta: [t(['A1–B1 готовы', 'A1–B1 дайын']), t(['B2–C2 пишутся', 'B2–C2 жазылуда'])],
+    },
+    {
+      id: 'reading', category: 'readwrite',
+      icon: <BookOpenText />, tone: 'orange', title: 'Reading',
+      text: ['Тексты с таймером. Каждая ошибка подсвечивается в тексте.', 'Таймері бар мәтіндер. Әр қате мәтінде белгіленеді.'],
+      meta: [`${READING_SETS.length} ${t([ruForm(READING_SETS.length, ['текст', 'текста', 'текстов']), 'мәтін'])}`, bestBand(progress.reading, READING_ACADEMIC_BANDS) !== null ? `≈ ${formatBand(bestBand(progress.reading, READING_ACADEMIC_BANDS)!)}` : ''],
+    },
+    {
+      id: 'listening', category: 'exam',
+      icon: <Headphones />, tone: 'pink', title: 'Listening',
+      text: ['Четыре секции экзамена с ловушками и расшифровкой.', 'Тұзақтары мен мәтіні бар емтиханның төрт секциясы.'],
+      meta: [`${LISTENING_SETS.length} ${t([ruForm(LISTENING_SETS.length, ['запись', 'записи', 'записей']), 'жазба'])}`, bestBand(progress.listening, LISTENING_BANDS) !== null ? `≈ ${formatBand(bestBand(progress.listening, LISTENING_BANDS)!)}` : ''],
+    },
+    {
+      id: 'writing', category: 'readwrite',
+      icon: <PenLine />, tone: 'yellow', title: 'Writing Lab',
+      text: ['Эссе и графики на время. Разбор и оценка AI-экзаменатора.', 'Уақытпен жазылатын эссе мен графиктер. Талдау және AI-емтихан алушының бағасы.'],
+      meta: [`${WRITING_TASKS.length} ${t([ruForm(WRITING_TASKS.length, RU_TASK), 'тапсырма'])}`, lastBand(progress.writing) ? `band ${formatBand(lastBand(progress.writing)!)}` : 'AI'],
+    },
+    {
+      id: 'speaking', category: 'voice',
+      icon: <MessagesSquare />, tone: 'green', title: 'Speaking Sim',
+      text: ['Экзаменатор спрашивает голосом, ты отвечаешь в микрофон.', 'Емтихан алушы дауыспен сұрайды, сен микрофонға жауап бересің.'],
+      meta: [`${SPEAKING_TOPICS.length} ${t([ruForm(SPEAKING_TOPICS.length, RU_TOPIC), 'тақырып'])}`, lastBand(progress.speaking) ? `band ${formatBand(lastBand(progress.speaking)!)}` : 'AI'],
+    },
+    {
+      id: 'vocab', category: 'media',
+      icon: <Languages />, tone: 'blue', title: t(['Словарь', 'Сөздік']),
       text: ['Карточки A1–C2 с переводом. Повтор тогда, когда слово забывается.', 'Аудармасы бар A1–C2 карточкалары. Сөз ұмытыла бастағанда қайталау.'],
       meta: [`${vocabTotal} ${t([ruForm(vocabTotal, RU_WORD), 'сөз'])}`, vocabLearned ? `${t(['выучено', 'жатталды'])} ${vocabLearned}` : ''],
     },
     {
-      id: 'book', icon: <BookMarked />, tone: 'orange', title: t(['Книга', 'Кітап']),
+      id: 'book', category: 'media',
+      icon: <BookMarked />, tone: 'orange', title: t(['Книга', 'Кітап']),
       text: ['Повесть на английском: одна глава в день, озвучка, словарик и вопросы.', 'Ағылшынша повесть: күніне бір тарау, дыбыстау, сөздік және сұрақтар.'],
       meta: [`${BOOK.chapters.length} ${t([ruForm(BOOK.chapters.length, ['глава', 'главы', 'глав']), 'тарау'])}`, 'B1 → B2'],
     },
     {
-      id: 'podcast', icon: <Radio />, tone: 'pink', title: 'SQUAD Radio',
+      id: 'podcast', category: 'media',
+      icon: <Radio />, tone: 'pink', title: 'SQUAD Radio',
       text: ['Подкасты как радио-эфир: два ведущих, британское произношение, живые субтитры и вопросы.', 'Радио эфир сияқты подкастер: екі жүргізуші, британ айтылымы, тірі субтитрлер және сұрақтар.'],
       meta: [`${PODCASTS.length} ${t([ruForm(PODCASTS.length, ['выпуск', 'выпуска', 'выпусков']), 'шығарылым'])}`, t(['Бесплатно', 'Тегін'])],
     },
     {
-      id: 'songs', icon: <Music />, tone: 'yellow', title: 'SQUAD Songs',
+      id: 'songs', category: 'media',
+      icon: <Music />, tone: 'yellow', title: 'SQUAD Songs',
       text: ['Английский через песни: караоке, игра «впиши слово на слух» и «спой сам» в микрофон.', 'Ән арқылы ағылшын: караоке, «тыңдап сөзді жаз» ойыны және микрофонға «өзің айт».'],
       meta: [`${SONGS.length} ${t([ruForm(SONGS.length, ['песня', 'песни', 'песен']), 'ән'])}`, t(['Бесплатно', 'Тегін'])],
     },
     {
-      id: 'calc', icon: <Calculator />, tone: 'yellow', title: t(['Калькулятор баллов', 'Балл калькуляторы']),
+      id: 'calc', category: 'exam',
+      icon: <Calculator />, tone: 'yellow', title: t(['Калькулятор баллов', 'Балл калькуляторы']),
       text: ['Общий балл по четырём секциям и сколько не хватает до цели.', 'Төрт бөлім бойынша жалпы балл және мақсатқа қанша жетпейтіні.'],
       meta: [t(['Бесплатно', 'Тегін'])],
+    },
+  ];
+
+  const visibleTools = toolCat === 'all' ? tools : tools.filter((tool) => tool.category === toolCat);
+
+  const quests: Array<{ done: boolean; label: Bi; cta: Bi; action: () => void }> = [
+    {
+      done: doneTotal > 0,
+      label: ['Пройди 1 урок стратегии или грамматики', 'Стратегия не грамматикадан 1 сабақ өт'],
+      cta: next ? ['Урок', 'Сабақ'] : ['Программа', 'Бағдарлама'],
+      action: () => (next ? openLesson(next) : programRef.current?.scrollIntoView({ behavior: 'smooth' })),
+    },
+    {
+      done: shadowingPracticed > 0 || vocabLearned > 0,
+      label: ['Сделай 1 трек Shadowing или словарь', '1 Shadowing трегін не сөздік жаса'],
+      cta: ['Shadowing', 'Shadowing'],
+      action: () => go({ name: 'shadowing' }),
+    },
+    {
+      done: mocksDoneCount > 0 || Object.keys(progress.reading).length + Object.keys(progress.listening).length > 0,
+      label: ['Реши часть Cambridge Mock №1 (бесплатно)', 'Тегін Cambridge Mock №1 бөлімін шеш'],
+      cta: ['Mock тест', 'Mock тест'],
+      action: () => go({ name: 'mock' }),
     },
   ];
 
@@ -422,36 +544,36 @@ export function IeltsCourseMain() {
     [
       ['Я совсем не знаю английский. Мне подойдёт?', 'Мен ағылшынша мүлде білмеймін. Маған келе ме?'],
       [
-        'Да. Блок «Английский с нуля» начинается с порядка слов и глагола to be, а все объяснения идут на русском и казахском. Диагностика поставит тебя на ступень A1 и соберёт план. Путь с нуля до высокого балла занимает много месяцев регулярных занятий — курс даёт маршрут, но проходить его нужно тебе.',
-        'Иә. «Ағылшын тілі нөлден» блогы сөз тәртібі мен to be етістігінен басталады, ал барлық түсіндірме қазақ және орыс тілдерінде беріледі. Диагностика сені A1 сатысына қойып, жоспар құрады. Нөлден жоғары балға дейінгі жол көп айлық тұрақты дайындықты қажет етеді — курс бағытты береді, бірақ оны өтетін өзіңсің.',
+        'Да. Блок «Английский с нуля» начинается с порядка слов и глагола to be, а все объяснения идут на русском и казахском. Диагностика поставит тебя на ступень A1 и соберёт план.',
+        'Иә. «Ағылшын тілі нөлден» блогы сөз тәртібі мен to be етістігінен басталады, ал барлық түсіндірме қазақ және орыс тілдерінде беріледі.',
+      ],
+    ],
+    [
+      ['Чем ваши Mock-тесты похожи на реальный Cambridge IELTS?', 'Mock-тесттеріңіз нағыз Cambridge IELTS-ке несімен ұқсайды?'],
+      [
+        'Каждый из 10 тестов включает все 4 части (Listening, Reading Academic, Writing 1+2, Speaking 1–3), компьютерный жёлтый маркер текста, навигатор 1–40, таймеры по секциям и итоговый Band Score Report.',
+        '10 тесттің әрқайсысы барлық 4 бөлімді, мәтін маркерін, 1–40 сұрақ навигаторын, секция таймерлерін және қорытынды Band Score Report сертификатын қамтиды.',
+      ],
+    ],
+    [
+      ['Как работает Shadowing Studio?', 'Shadowing Studio қалай жұмыс істейді?'],
+      [
+        'Ты слушаешь фразу в ритме носителя (от 0.75x до 1.15x), повторяешь в микрофон, а студия подсвечивает совпавшие слова зелёным и позволяет сравнить твой голос с оригиналом в режиме A/B.',
+        'Дикторды 0.75x–1.15x жылдамдықта тыңдап, микрофонға қайталайсың — студия дәл айтылған сөздерді жасылмен көрсетіп, A/B салыстыруға мүмкіндік береді.',
       ],
     ],
     [
       ['Как работает AI-экзаменатор?', 'AI-емтихан алушы қалай жұмыс істейді?'],
       [
-        `Он читает твоё эссе или текст устного ответа и оценивает по официальным критериям IELTS, показывает ошибки и исправленный вариант. Это ориентир для подготовки, а не официальный балл. Бесплатно после входа в аккаунт: ${IELTS_FREE_AI_CHECKS} ${ruForm(IELTS_FREE_AI_CHECKS, RU_CHECK)}.`,
-        `Ол эссеңді немесе ауызша жауабыңның мәтінін оқып, IELTS-тің ресми критерийлері бойынша бағалайды, қателерді және түзетілген нұсқаны көрсетеді. Бұл — ресми балл емес, дайындыққа арналған бағдар. Аккаунтқа кіргеннен кейін ${IELTS_FREE_AI_CHECKS} тексеру тегін.`,
-      ],
-    ],
-    [
-      ['Задания взяты из настоящего экзамена?', 'Тапсырмалар нағыз емтиханнан алынған ба?'],
-      [
-        'Нет: экзаменационные материалы защищены авторским правом. Все тексты, записи и вопросы написаны для этого курса в точном формате IELTS. Для полных пробных тестов используй официальные сборники Cambridge IELTS и материалы на ielts.org.',
-        'Жоқ: емтихан материалдары авторлық құқықпен қорғалған. Барлық мәтін, жазба және сұрақ осы курс үшін IELTS-тің дәл форматында жазылған. Толық сынақ тесттері үшін Cambridge IELTS ресми жинақтары мен ielts.org материалдарын пайдалан.',
+        `Он читает твоё эссе или транскрипт устного ответа и оценивает по официальным критериям IELTS, показывает ошибки и исправленный вариант. Бесплатно после входа: ${IELTS_FREE_AI_CHECKS} ${ruForm(IELTS_FREE_AI_CHECKS, RU_CHECK)}.`,
+        `Эссеңді немесе ауызша жауабыңды IELTS-тің ресми критерийлері бойынша бағалап, қателерді түзетеді. Аккаунтқа кіргеннен кейін ${IELTS_FREE_AI_CHECKS} тексеру тегін.`,
       ],
     ],
     [
       ['Как оплатить и когда откроется доступ?', 'Қалай төлеймін және қолжетімділік қашан ашылады?'],
       [
-        'Перевод на Kaspi, затем чек в WhatsApp с e-mail из приложения. Доступ открывает куратор вручную, поэтому это происходит не мгновенно. Оплата разовая, без подписки.',
-        'Kaspi-ге аударым, содан кейін қолданбадағы e-mail көрсетілген чекті WhatsApp-қа жібересің. Қолжетімділікті куратор қолмен ашады, сондықтан бұл бірден болмайды. Төлем бір реттік, жазылымсыз.',
-      ],
-    ],
-    [
-      ['Сохраняется ли прогресс?', 'Прогресс сақтала ма?'],
-      [
-        'Да: на устройстве сразу, а после входа в аккаунт — и в облаке, так что можно продолжить с другого телефона или компьютера.',
-        'Иә: құрылғыда бірден, ал аккаунтқа кіргеннен кейін бұлтта да сақталады, сондықтан басқа телефоннан немесе компьютерден жалғастыруға болады.',
+        'Перевод на Kaspi, затем чек в WhatsApp с e-mail из приложения. Доступ открывается навсегда по разовой оплате, без подписок и скрытых доплат за обновления.',
+        'Kaspi-ге аударым, содан кейін қолданбадағы e-mail көрсетілген чекті WhatsApp-қа жібересің. Қолжетімділік бір реттік төлеммен мәңгілікке ашылады.',
       ],
     ],
   ];
@@ -463,9 +585,12 @@ export function IeltsCourseMain() {
         <header className="il-hero">
           <div className="il-hero-copy">
             <div className="il-between" style={{ width: '100%' }}>
-              <span className="il-chip il-chip--tone" data-tone="yellow">
-                <Sparkles aria-hidden="true" /> IELTS · A1 → C2
-              </span>
+              <div className="il-row" style={{ gap: 8 }}>
+                <span className="il-chip il-chip--tone" data-tone="yellow">
+                  <Sparkles aria-hidden="true" /> IELTS · A1 → C2
+                </span>
+                <span className="il-chip il-chip--ok">PRO STUDIO 2.0</span>
+              </div>
               <LangToggle />
             </div>
             <h1 className="il-h1">
@@ -475,8 +600,8 @@ export function IeltsCourseMain() {
             </h1>
             <p className="il-lead">
               {t([
-                'Диагностика ставит тебя на нужную ступень. Уроки объясняют стратегию на русском и казахском. Тренажёры дают практику на время, а AI-экзаменатор проверяет письмо и речь по критериям IELTS.',
-                'Диагностика сені қажет сатыға қояды. Сабақтар стратегияны қазақ және орыс тілдерінде түсіндіреді. Тренажёрлар уақытпен жаттықтырады, ал AI-емтихан алушы жазуың мен сөйлеуіңді IELTS критерийлері бойынша тексереді.',
+                '10 полных Cambridge Mock-тестов (L+R+W+S), новая Shadowing Studio с проверкой ритма речи, Сейф лексики Band 8–9 и живой AI-экзаменатор. Всё в одной студии на русском и казахском.',
+                '10 толық Cambridge Mock-тест (L+R+W+S), сөйлеу ырғағын тексеретін жаңа Shadowing Studio, Band 8–9 лексика сейфі және тірі AI-емтихан алушы. Бәрі қазақ және орыс тілдерінде.',
               ])}
             </p>
             <div className="il-btn-row" style={{ position: 'relative' }}>
@@ -489,9 +614,16 @@ export function IeltsCourseMain() {
                   <Target size={18} aria-hidden="true" /> {t(['Узнать свой уровень · 7 минут', 'Деңгейімді білу · 7 минут'])}
                 </button>
               )}
-              <button type="button" className="b-btn b-btn--ghost" onClick={() => programRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
-                {t(['Программа курса', 'Курс бағдарламасы'])}
-              </button>
+              {!access.hasAccess ? (
+                <button type="button" className="b-btn b-btn--pink" onClick={() => locked()}>
+                  <Sparkles size={17} aria-hidden="true" />
+                  {t([`Открыть полный курс · ${formatPrice(IELTS_PRICE_KZT)}`, `Толық курс · ${formatPrice(IELTS_PRICE_KZT)}`])}
+                </button>
+              ) : (
+                <button type="button" className="b-btn b-btn--ghost" onClick={() => programRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+                  {t(['Программа курса', 'Курс бағдарламасы'])}
+                </button>
+              )}
               {!diagnostic && (
                 <span className="b-note" style={{ position: 'absolute', left: 8, top: '100%', marginTop: 14, color: 'var(--b-yellow-fg)' }} aria-hidden="true">
                   <Doodle shape="arrow-curl" size={54} style={{ transform: 'scaleY(-1) rotate(20deg)' }} />
@@ -501,7 +633,9 @@ export function IeltsCourseMain() {
             </div>
             <div className="il-chips" style={{ marginTop: diagnostic ? 0 : 44 }}>
               <span className="il-chip">{LESSONS.length} {t([ruForm(LESSONS.length, RU_LESSON), 'сабақ'])}</span>
-              <span className="il-chip">6 {t(['тренажёров', 'тренажёр'])}</span>
+              <span className="il-chip">{tools.length} {t(['тренажёров', 'тренажёр'])}</span>
+              <span className="il-chip">{MOCK_TESTS.length} Cambridge Mock</span>
+              <span className="il-chip">Shadowing</span>
               <span className="il-chip"><Bot aria-hidden="true" /> {t(['AI-экзаменатор', 'AI-емтихан алушы'])}</span>
               <span className="il-chip">ҚАЗ · РУС</span>
               {access.hasAccess && <span className="il-chip il-chip--ok"><ShieldCheck aria-hidden="true" /> {t(['Полный курс открыт', 'Толық курс ашық'])}</span>}
@@ -509,6 +643,72 @@ export function IeltsCourseMain() {
           </div>
           <Ladder progress={progress} />
         </header>
+
+        {/* ---------- Band Readiness & Daily IELTS Quest ---------- */}
+        <section className="il-readiness" aria-label={t(['Готовность к IELTS', 'IELTS дайындығы'])}>
+          <div className="il-paper il-stack--lg" data-tone="green">
+            <div className="il-between">
+              <div className="il-stack" style={{ gap: 4 }}>
+                <p className="b-kicker">{t(['Прогноз результата', 'Нәтиже болжамы'])}</p>
+                <h2 className="il-h3">
+                  {estimatedOverall !== null
+                    ? t([`Твой текущий ориентир: Band ${formatBand(estimatedOverall)} → Цель ${formatBand(targetBand)}`, `Қазіргі бағдарың: Band ${formatBand(estimatedOverall)} → Мақсат ${formatBand(targetBand)}`])
+                    : t(['Пройди диагностику или Mock №1, чтобы увидеть прогноз Band', 'Band болжамын көру үшін диагностика не Mock №1 өт'])}
+                </h2>
+              </div>
+              <div className="il-trf-overall" style={{ minWidth: 94 }}>
+                <span>PREDICTED</span>
+                <strong>{estimatedOverall !== null ? formatBand(estimatedOverall) : '—'}</strong>
+                <small>{estimatedOverall !== null ? cefrOfBand(estimatedOverall) : t(['СТАРТ', 'СТАРТ'])}</small>
+              </div>
+            </div>
+
+            <div className="il-skill-grid">
+              {([
+                ['Listening', skillBands.l],
+                ['Reading', skillBands.r],
+                ['Writing', skillBands.w],
+                ['Speaking', skillBands.s],
+              ] as const).map(([label, val]) => (
+                <div key={label} className="il-skill-item">
+                  <div className="il-between">
+                    <strong>{label}</strong>
+                    <span>{val !== null ? formatBand(val) : '—'}</span>
+                  </div>
+                  <div className="il-bar">
+                    <i style={{ width: `${val !== null ? Math.min(100, (val / 9) * 100) : 8}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="il-sheet il-stack--lg">
+            <div className="il-between">
+              <div className="il-stack" style={{ gap: 2 }}>
+                <p className="b-kicker">{t(['Ежедневный квест', 'Күнделікті квест'])}</p>
+                <h2 className="il-h3">{t(['3 шага к росту на +0.5 Band', '+0.5 Band өсімге 3 қадам'])}</h2>
+              </div>
+              <span className="il-chip il-chip--paper">
+                <Flame size={14} aria-hidden="true" style={{ color: 'var(--b-orange-fg)' }} /> {progress.streak.days} {t(['дн.', 'күн'])}
+              </span>
+            </div>
+
+            <div className="il-quest">
+              {quests.map((q, idx) => (
+                <div key={idx} className="il-quest-item" data-done={q.done ? 'true' : undefined}>
+                  <span className="il-row" style={{ gap: 10 }}>
+                    <CheckCircle2 size={18} aria-hidden="true" />
+                    <span>{t(q.label)}</span>
+                  </span>
+                  <button type="button" className="b-btn b-btn--sm b-btn--paper" onClick={q.action}>
+                    {t(q.cta)} →
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* ---------- Today ---------- */}
         {diagnostic && (
@@ -584,19 +784,39 @@ export function IeltsCourseMain() {
           </section>
         )}
 
-        {/* ---------- Trainers ---------- */}
+        {/* ---------- Trainers & Studios ---------- */}
         <section className="il-stack--lg" aria-labelledby="il-tools-title">
-          <div className="il-stack">
-            <h2 className="il-h2" id="il-tools-title">
-              {t(['Тренажёры: ', 'Тренажёрлар: '])}
-              <Annot mark="underline" color="var(--b-pink)">{t(['практика на время', 'уақытпен практика'])}</Annot>
-            </h2>
-            <p className="il-muted">{t(['Первое задание каждого тренажёра открыто бесплатно.', 'Әр тренажёрдің алғашқы тапсырмасы тегін ашық.'])}</p>
+          <div className="il-between">
+            <div className="il-stack">
+              <h2 className="il-h2" id="il-tools-title">
+                {t(['Студия и тренажёры: ', 'Студия мен тренажёрлар: '])}
+                <Annot mark="underline" color="var(--b-pink)">{t(['полная подготовка', 'толық дайындық'])}</Annot>
+              </h2>
+              <p className="il-muted">{t(['Первое задание, Mock №1 и 3 трека Shadowing открыты бесплатно.', 'Алғашқы тапсырма, Mock №1 және 3 Shadowing трегі тегін ашық.'])}</p>
+            </div>
           </div>
+
+          <div className="il-seg" role="tablist" aria-label={t(['Фильтр тренажёров', 'Тренажёр сүзгісі'])}>
+            {TOOL_CATS.map((c) => (
+              <button key={c.id} type="button" role="tab" aria-pressed={toolCat === c.id} onClick={() => setToolCat(c.id)}>
+                {t(c.label)}
+              </button>
+            ))}
+          </div>
+
           <div className="il-tools">
-            {tools.map((tool) => (
-              <button key={tool.id} type="button" className="il-tool" data-tone={tool.tone} onClick={() => go({ name: tool.id })}>
-                <span className="il-tool-icon" aria-hidden="true">{tool.icon}</span>
+            {visibleTools.map((tool) => (
+              <button
+                key={tool.id}
+                type="button"
+                className={`il-tool${tool.featured ? ' il-tool--featured' : ''}`}
+                data-tone={tool.tone}
+                onClick={() => go({ name: tool.id })}
+              >
+                <div className="il-between" style={{ width: '100%' }}>
+                  <span className="il-tool-icon" aria-hidden="true">{tool.icon}</span>
+                  {tool.badge && <span className="il-tool-badge">{tool.badge}</span>}
+                </div>
                 <strong>{tool.title}</strong>
                 <p>{t(tool.text)}</p>
                 <span className="il-tool-meta">
@@ -630,7 +850,13 @@ export function IeltsCourseMain() {
       <Marquee
         tone="pink"
         label={t(['Метод курса', 'Курс әдісі'])}
-        items={[t(['ДИАГНОСТИКА', 'ДИАГНОСТИКА']), t(['СТРАТЕГИЯ', 'СТРАТЕГИЯ']), t(['ТРЕНАЖЁР', 'ТРЕНАЖЁР']), t(['РАЗБОР ОШИБОК', 'ҚАТЕЛЕРДІ ТАЛДАУ']), t(['ПОВТОР', 'ҚАЙТАЛАУ'])]}
+        items={[
+          t(['CAMBRIDGE MOCK', 'CAMBRIDGE MOCK']),
+          'SHADOWING STUDIO',
+          'BAND 8–9 VAULT',
+          t(['AI-ЭКЗАМЕНАТОР', 'AI-ЕМТИХАН АЛУШЫ']),
+          t(['РАЗБОР ОШИБОК', 'ҚАТЕЛЕРДІ ТАЛДАУ']),
+        ]}
       />
 
       {/* ---------- Program ---------- */}
@@ -717,22 +943,22 @@ export function IeltsCourseMain() {
             <p>{t(['20 вопросов определяют ступень от A1 до C2 и слабые навыки.', '20 сұрақ A1-ден C2-ге дейінгі сатыны және әлсіз дағдыларды анықтайды.'])}</p>
           </div>
           <div data-tone="pink">
-            <strong>{t(['Стратегия', 'Стратегия'])}</strong>
-            <p>{t(['Короткий урок: как решать этот тип заданий и где ловушки.', 'Қысқа сабақ: осы тапсырма түрін қалай шешу керек және тұзақтар қайда.'])}</p>
+            <strong>{t(['Стратегия и Shadowing', 'Стратегия және Shadowing'])}</strong>
+            <p>{t(['Короткие уроки на родном языке + синхронная отработка беглой речи.', 'Ана тіліндегі қысқа сабақтар + еркін сөйлеуді синхронды жаттықтыру.'])}</p>
           </div>
           <div data-tone="green">
-            <strong>{t(['Тренажёр на время', 'Уақытпен тренажёр'])}</strong>
-            <p>{t(['Задание в формате экзамена с таймером сразу после урока.', 'Сабақтан кейін бірден таймері бар емтихан форматындағы тапсырма.'])}</p>
+            <strong>{t(['Cambridge Mock 4-в-1', 'Cambridge Mock 4-і 1-де'])}</strong>
+            <p>{t(['10 полных экзаменов: Listening, Reading, Writing и Speaking с сертификатом Band.', '10 толық емтихан: Listening, Reading, Writing және Speaking сертификатпен.'])}</p>
           </div>
           <div data-tone="blue">
-            <strong>{t(['Разбор ошибок', 'Қателерді талдау'])}</strong>
-            <p>{t(['Объяснение каждого ответа и оценка письма и речи по критериям.', 'Әр жауаптың түсіндірмесі және жазу мен сөйлеуді критерий бойынша бағалау.'])}</p>
+            <strong>{t(['Разбор и Сейф Band 9', 'Талдау және Band 9 сейфі'])}</strong>
+            <p>{t(['Подсветка доказательств, оценка AI по критериям и апгрейд фраз до C2.', 'Дәлелдерді көрсету, AI критерий бағасы және C2 деңгейіндегі сөз орамдары.'])}</p>
           </div>
         </div>
       </section>
 
       {/* ---------- Offer ---------- */}
-      {!access.hasAccess && <IeltsOffer access={access} checking={checking} onCheck={() => refreshAccess(true)} />}
+      {!access.hasAccess && <IeltsOffer access={access} checking={checking} onCheck={() => refreshAccess(true)} reason={lockReason} />}
 
       {/* ---------- FAQ ---------- */}
       <section className="il-stack--lg" aria-labelledby="il-faq-title">
@@ -754,11 +980,39 @@ export function IeltsCourseMain() {
         )}
         <p className="il-muted">
           {t([
-            `В полном курсе дополнительно — уроков: ${paidCount(LESSONS)}, заданий Reading и Listening: ${paidCount(READING_SETS) + paidCount(LISTENING_SETS)}, заданий Writing: ${paidCount(WRITING_TASKS)}, тем Speaking: ${paidCount(SPEAKING_TOPICS)}.`,
-            `Толық курста қосымша — сабақ: ${paidCount(LESSONS)}, Reading мен Listening тапсырмасы: ${paidCount(READING_SETS) + paidCount(LISTENING_SETS)}, Writing тапсырмасы: ${paidCount(WRITING_TASKS)}, Speaking тақырыбы: ${paidCount(SPEAKING_TOPICS)}.`,
+            `В полном курсе дополнительно — уроков: ${paidCount(LESSONS)}, Cambridge Mock-тестов: ${MOCK_TESTS.length - 1}, треков Shadowing: ${paidCount(SHADOWING_TRACKS)}, заданий Reading и Listening: ${paidCount(READING_SETS) + paidCount(LISTENING_SETS)}, Writing: ${paidCount(WRITING_TASKS)}, Speaking: ${paidCount(SPEAKING_TOPICS)}.`,
+            `Толық курста қосымша — сабақ: ${paidCount(LESSONS)}, Cambridge Mock-тест: ${MOCK_TESTS.length - 1}, Shadowing тректері: ${paidCount(SHADOWING_TRACKS)}, Reading пен Listening тапсырмасы: ${paidCount(READING_SETS) + paidCount(LISTENING_SETS)}, Writing: ${paidCount(WRITING_TASKS)}, Speaking: ${paidCount(SPEAKING_TOPICS)}.`,
           ])}
         </p>
       </section>
+
+      {/* ---------- Sticky Bottom Conversion Bar ---------- */}
+      {!access.hasAccess && !stickyDismissed && (
+        <aside className="il-sticky-cta" aria-label={t(['Открыть полный доступ', 'Толық курсқа өту'])}>
+          <div className="il-row" style={{ gap: 10 }}>
+            <span className="il-chip il-chip--ok">PRO</span>
+            <div className="il-stack" style={{ gap: 1 }}>
+              <strong>{t([`IELTS PRO · ${formatPrice(IELTS_PRICE_KZT)} один раз навсегда`, `IELTS PRO · ${formatPrice(IELTS_PRICE_KZT)} бір рет мәңгіге`])}</strong>
+              <span className="il-muted" style={{ fontSize: 12 }}>
+                {t(['10 полных Mock-тестов + Shadowing + Безлимитный AI', '10 толық Mock + Shadowing + Шектеусіз AI'])}
+              </span>
+            </div>
+          </div>
+          <div className="il-row" style={{ gap: 8 }}>
+            <button type="button" className="b-btn b-btn--sm" onClick={() => locked()}>
+              {t(['Открыть курс →', 'Курсты ашу →'])}
+            </button>
+            <button
+              type="button"
+              className="il-icon-btn"
+              onClick={() => setStickyDismissed(true)}
+              aria-label={t(['Скрыть панель', 'Жасыру'])}
+            >
+              <X size={15} aria-hidden="true" />
+            </button>
+          </div>
+        </aside>
+      )}
 
       {toast}
     </div>
