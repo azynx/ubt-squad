@@ -10,6 +10,8 @@ export interface LiveHandlers {
   onTurn: () => void;
   /** 0..1 loudness of the partner's voice, for the avatar. */
   onLevel: (level: number) => void;
+  /** 0..1 loudness of the student's microphone, for live listening rings. */
+  onMicLevel?: (level: number) => void;
   onSpeaking: (who: 'bot' | 'none') => void;
   onClose: (reason: 'ended' | 'error' | 'time') => void;
 }
@@ -71,6 +73,9 @@ export async function startLiveCall(opts: { token: string; model: string; second
   await inCtx.audioWorklet.addModule(url);
   URL.revokeObjectURL(url);
   const source = inCtx.createMediaStreamSource(mic);
+  const micAnalyser = inCtx.createAnalyser();
+  micAnalyser.fftSize = 256;
+  source.connect(micAnalyser);
   const node = new AudioWorkletNode(inCtx, 'pcm16');
   source.connect(node);
   // The worklet must be pulled by the graph; a muted gain keeps it silent.
@@ -122,12 +127,27 @@ export async function startLiveCall(opts: { token: string; model: string; second
   session.sendClientContent({ turns: [{ role: 'user', parts: [{ text: 'Hi! I am ready, please start.' }] }], turnComplete: true });
 
   const levels = new Uint8Array(analyser.frequencyBinCount);
+  const micLevels = new Uint8Array(micAnalyser.frequencyBinCount);
+  let smoothOut = 0;
+  let smoothMic = 0;
   let raf = 0;
   const meter = () => {
     analyser.getByteTimeDomainData(levels);
     let peak = 0;
     for (const v of levels) peak = Math.max(peak, Math.abs(v - 128));
-    h.onLevel(Math.min(1, peak / 64));
+    const rawOut = Math.min(1, peak / 56);
+    smoothOut += (rawOut - smoothOut) * 0.34;
+    h.onLevel(smoothOut < 0.004 ? 0 : smoothOut);
+
+    let micPeak = 0;
+    if (!muted) {
+      micAnalyser.getByteTimeDomainData(micLevels);
+      for (const v of micLevels) micPeak = Math.max(micPeak, Math.abs(v - 128));
+    }
+    const rawMic = muted ? 0 : Math.min(1, micPeak / 52);
+    smoothMic += (rawMic - smoothMic) * 0.34;
+    h.onMicLevel?.(smoothMic < 0.004 ? 0 : smoothMic);
+
     raf = requestAnimationFrame(meter);
   };
   meter();
@@ -137,6 +157,8 @@ export async function startLiveCall(opts: { token: string; model: string; second
     if (closed) return;
     closed = true;
     window.clearTimeout(timer); cancelAnimationFrame(raf);
+    h.onLevel(0);
+    h.onMicLevel?.(0);
     try { session.close(); } catch { /* already closed */ }
     flush();
     mic.getTracks().forEach((t) => t.stop());
