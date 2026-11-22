@@ -8,7 +8,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { SUBJECTS } from '../src/data/subjects/meta';
-import type { LessonStep, SubjectContent, SubjectQuestion } from '../src/data/subjects/types';
+import type { KonspektTopic, LessonStep, SubjectContent, SubjectQuestion } from '../src/data/subjects/types';
 
 const root = resolve('src/data/subjects');
 const only = process.argv[2];
@@ -25,6 +25,11 @@ function checkStep(where: string, s: LessonStep) {
       if (s.options.length < 2 || s.options.length > 5) bad('choice needs 2–5 options');
       if (!distinct(s.options)) bad('choice options repeat');
       if (!(s.answer >= 0 && s.answer < s.options.length)) bad('choice answer out of range');
+      break;
+    case 'multi':
+      if (s.options.length < 3 || s.options.length > 6) bad('multi needs 3–6 options');
+      if (!distinct(s.options)) bad('multi options repeat');
+      if (s.answers.length < 2 || s.answers.some((a) => !(a >= 0 && a < s.options.length))) bad('multi answers out of range');
       break;
     case 'truefalse': if (typeof s.answer !== 'boolean' || !s.statement.trim()) bad('bad true/false'); break;
     case 'match':
@@ -95,10 +100,31 @@ for (const meta of SUBJECTS.filter((s) => !only || s.id === only)) {
     texts.set(t, q.id);
     perTopic.set(q.topicId, (perTopic.get(q.topicId) ?? 0) + 1);
   }
+  const kDir = resolve(root, meta.id, 'konspekt');
+  const konspektIds = new Set<string>();
+  if (existsSync(kDir)) {
+    for (const f of readdirSync(kDir).filter((f) => f.endsWith('.ts')).sort()) {
+      const mod = await import(pathToFileURL(resolve(kDir, f)).href);
+      const list = (mod.konspekt ?? []) as KonspektTopic[];
+      for (const kt of list) {
+        const where = `${meta.id}/konspekt/${f}#${kt.topicId}`;
+        if (!topicIds.has(kt.topicId)) errors.push(`${where}: topicId not in 2026 spec`);
+        if (konspektIds.has(kt.topicId)) errors.push(`${where}: duplicate konspekt topicId`);
+        konspektIds.add(kt.topicId);
+        if (!kt.sections?.length) errors.push(`${where}: empty sections`);
+        if (!kt.sources?.length) errors.push(`${where}: missing sources`);
+        kt.sections?.forEach((sec, si) => {
+          if (!sec.heading?.trim()) errors.push(`${where}[${si}]: empty heading`);
+          if (!sec.text?.trim()) errors.push(`${where}[${si}]: empty text`);
+        });
+      }
+    }
+  }
+
   grandQ += questions.length;
   const covered = [...topicIds].filter((t) => content.topics[t]?.blocks.length).length;
   const tested = [...topicIds].filter((t) => perTopic.get(t)).length;
-  rows.push(`${meta.kk.padEnd(26)} тақырып ${String(covered).padStart(2)}/${String(topicIds.size).padEnd(2)}  блок ${String(blocks).padStart(4)}  қадам ${String(steps).padStart(5)}  видео ${String(videos).padStart(3)}  сұрақ ${String(questions.length).padStart(5)} (${tested}/${topicIds.size} тақырыпта)`);
+  rows.push(`${meta.kk.padEnd(26)} тақырып ${String(covered).padStart(2)}/${String(topicIds.size).padEnd(2)}  конспект ${String(konspektIds.size).padStart(2)}/${String(topicIds.size).padEnd(2)}  блок ${String(blocks).padStart(4)}  қадам ${String(steps).padStart(5)}  видео ${String(videos).padStart(3)}  сұрақ ${String(questions.length).padStart(5)} (${tested}/${topicIds.size} тақырыпта)`);
 }
 
 console.log(rows.join('\n'));

@@ -33,8 +33,8 @@ export type Visual =
   | { kind: 'formula'; text: string; caption?: string }
   /** Up to six big symbols or emoji with labels, e.g. a mini diagram. */
   | { kind: 'icons'; items: { icon: string; label: string }[] }
-  /** A small key/value table. */
-  | { kind: 'table'; rows: [string, string][] }
+  /** A compact comparison or key/value table (2+ columns per row). */
+  | { kind: 'table'; rows: string[][] }
   /** Rotatable 3D solid. dims: a, b, c (box), r, h, r2 (frustum top). labels: short marks shown beside it, e.g. ['r = 3', 'h = 5']. */
   | { kind: 'solid'; shape: SolidShape; dims?: Record<string, number>; labels?: string[]; caption?: string }
   /** Rotatable 3D molecule model. */
@@ -55,6 +55,8 @@ export type LessonStep =
   | { kind: 'card'; title?: string; text: string; visual?: Visual }
   /** Quick check with one right option (index into options). */
   | { kind: 'choice'; prompt: string; options: string[]; answer: number; explain?: string }
+  /** Multiple-answer UNT check (two or more right indices into options). */
+  | { kind: 'multi'; prompt: string; options: string[]; answers: number[]; explain?: string }
   | { kind: 'truefalse'; statement: string; answer: boolean; explain?: string }
   /** Tap pairs: left[i] belongs with right[i]; the player shuffles the right column. */
   | { kind: 'match'; prompt: string; pairs: [string, string][] }
