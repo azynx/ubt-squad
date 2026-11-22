@@ -10,7 +10,7 @@
  */
 
 export type ChangelogSection =
-  | 'subjects' | 'ielts' | 'unt' | 'progress' | 'library' | 'trainer'
+  | 'subjects' | 'ielts' | 'sat' | 'unt' | 'progress' | 'library' | 'trainer'
   | 'ai' | 'security' | 'speed' | 'pro' | 'flow' | 'account' | 'feedback' | 'squad' | 'appearance';
 
 export interface ChangelogEntry {
@@ -23,6 +23,20 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    id: '2026-11-22-sat-prep-visual-lab',
+    date: '2026-11-22',
+    section: 'sat',
+    tab: 'sat_prep',
+    kk: {
+      title: 'SAT дайындығы ашылды: қозғалатын графиктер, миссиялар, пробник 📓',
+      text: 'Жаңа SAT бөлімі ағылшын тілінде: Digital SAT құрылымындағы бейімді пробник, шексіз математика жаттығуы, Reading and Writing сұрақтары, 12 қозғалатын график, 3D фигуралар, Рекс-батырдың миссиялары, қате қайталау, сөздер және Study Hall қауымдастығы. Кеңестерді орысша не қазақша қоюға болады. Енді бүкіл интерфейсті де ағылшыншаға ауыстыруға болады: аккаунт мәзірі → English.',
+    },
+    ru: {
+      title: 'Открылась подготовка к SAT: живые графики, миссии, пробник 📓',
+      text: 'Новый раздел SAT на английском: адаптивный пробник по структуре Digital SAT, бесконечная математика, вопросы Reading and Writing, 12 подвижных графиков, 3D-фигуры, миссии Рекса-героя, повторение ошибок, слова и комьюнити Study Hall. Подсказки можно включить на русском или казахском. А весь интерфейс теперь переключается на английский: меню аккаунта → English.',
+    },
+  },
   {
     id: '2026-11-22-ielts-voice-avatar-upgrade',
     date: '2026-11-22',

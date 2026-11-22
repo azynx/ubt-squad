@@ -1,0 +1,228 @@
+/* SAT prep. */
+
+/* ---------- Practice builder ---------- */
+
+.st-builder {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  max-width: 680px;
+}
+
+.st-builder > * {
+  max-width: 100%;
+}
+
+.st-builder legend,
+.st-field > span {
+  display: block;
+  padding: 0 0 8px;
+  font-weight: 800;
+}
+
+.st-field {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+}
+
+.st-field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--st-edge);
+  border-radius: 8px;
+  background-color: var(--st-page);
+}
+
+/* ---------- Mock test ---------- */
+
+.st-resume {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+  border: 2px dashed var(--st-pencil);
+  background: var(--st-page);
+}
+
+.st-tests {
+  display: grid;
+  gap: 22px;
+}
+
+@media (min-width: 820px) {
+  .st-tests {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.st-test {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  min-width: 0;
+  padding: 20px 16px;
+  border: 1.5px solid var(--st-edge);
+  background: var(--st-page);
+}
+
+.st-test[data-size="full"] {
+  border: 2px solid var(--st-ink);
+}
+
+.st-test-time b {
+  font: 700 44px / 1 var(--st-display);
+}
+
+.st-history li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1.5px solid var(--st-rule);
+}
+
+.st-history b {
+  grid-row: span 2;
+  font: 700 24px var(--st-display);
+}
+
+.st-history small {
+  color: var(--st-ink-2);
+}
+
+/* ---------- Mistakes ---------- */
+
+.st-review-top {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+
+.st-patterns {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.st-patterns p {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 10px;
+  font-size: 14px;
+}
+
+.st-patterns i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--st-red-soft);
+}
+
+.st-mistakes li {
+  border-bottom: 1.5px solid var(--st-rule);
+}
+
+.st-mistakes li button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 0;
+  text-align: left;
+}
+
+.st-mistake-text {
+  display: grid;
+  min-width: 0;
+}
+
+.st-mistake-text > span {
+  overflow: hidden;
+  color: var(--st-ink-2);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.st-mistakes small {
+  grid-column: 2;
+  color: var(--st-ink-2);
+  font-size: 13px;
+}
+
+.st-mistakes em {
+  margin-right: 10px;
+  color: var(--st-red);
+  font-style: normal;
+  font-weight: 800;
+}
+
+/* ---------- Flashcards: a ruled index card ---------- */
+
+.st-flash {
+  display: grid;
+  gap: 18px;
+  width: 100%;
+  max-width: 560px;
+  justify-self: center;
+}
+
+.st-flash-card {
+  position: relative;
+  min-height: 300px;
+  padding: 22px 20px 24px;
+  border-radius: 6px;
+  background:
+    linear-gradient(transparent 92px, #e4505d 92px 94px, transparent 94px),
+    repeating-linear-gradient(#fffdf8 0 31px, #d5e1f3 31px 32px);
+  color: var(--st-on-label);
+}
+
+.st-flash-card .st-icon {
+  position: absolute;
+  top: 14px;
+  right: 10px;
+}
+
+.st-flash-word {
+  padding-right: 44px;
+  overflow-wrap: anywhere;
+  font: 700 clamp(26px, 7vw, 40px) / 1.2 var(--st-display);
+}
+
+.st-flash-part {
+  color: #50566a;
+  font-size: 14px;
+}
+
+.st-flash-back {
+  display: grid;
+  gap: 8px;
+  padding-top: 26px;
+}
+
+.st-flash-meaning {
+  font: 500 21px / 1.4 var(--st-serif);
+}
+
+.st-flash-card .st-muted {
+  color: #50566a;
+}
+
+.st-flash-card .st-hand {
+  color: #2447b5;
+}
+
+.st-flash-done {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}

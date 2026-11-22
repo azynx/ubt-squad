@@ -1,0 +1,257 @@
+/* SAT prep. */
+
+/* ---------- Feedback ---------- */
+
+.st-feedback {
+  display: grid;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 3px solid var(--st-red);
+}
+
+.st-feedback[data-ok="true"] {
+  border-color: var(--st-green);
+}
+
+.st-feedback-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+}
+
+.st-feedback-head h3 {
+  color: var(--st-red);
+  font: 700 22px var(--st-display);
+}
+
+.st-feedback[data-ok="true"] h3 {
+  color: var(--st-green);
+}
+
+.st-feedback-head .sq-report-flag {
+  margin-left: auto;
+}
+
+.st-explain {
+  max-width: 62ch;
+  font: 400 16px / 1.65 var(--st-serif);
+}
+
+.st-explain--trap {
+  color: var(--st-ink-2);
+}
+
+.st-play {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--st-page-2);
+  font-size: 14px;
+}
+
+.st-play dt {
+  display: inline;
+  margin-right: 6px;
+  font-weight: 800;
+}
+
+.st-play dd {
+  display: inline;
+}
+
+.st .st-show-visual {
+  justify-self: start;
+}
+
+.st-show-visual svg {
+  width: 18px;
+  height: 18px;
+}
+
+.st-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.st-reasons legend {
+  width: 100%;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.st-reasons button {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--st-edge);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.st-reasons button[aria-pressed="true"] {
+  border-color: var(--st-red);
+  background: var(--st-red-soft);
+}
+
+.st-ai {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border: 1.5px dashed var(--st-blue);
+  white-space: pre-wrap;
+}
+
+.st-ai small {
+  color: var(--st-ink-2);
+}
+
+.st-feedback-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.st-foot {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top: 2px solid var(--st-edge);
+  background: var(--st-page);
+}
+
+.st-foot .st-btn {
+  min-width: 0;
+  padding-inline: 16px;
+}
+
+.st-foot .st-btn:last-child {
+  min-width: 140px;
+}
+
+.st-foot--exam .st-counter {
+  margin-right: auto;
+  min-width: 76px;
+  min-height: 48px;
+  border-radius: 8px;
+  background: var(--st-marble);
+  color: var(--st-label);
+  font-weight: 800;
+}
+
+/* ---------- Centre screens ---------- */
+
+.st-centre {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 36px 18px;
+  text-align: center;
+}
+
+.st-centre h2 {
+  color: var(--st-ink);
+  font: 700 26px / 1.2 var(--st-display);
+}
+
+.st-summary-score b {
+  margin-right: 8px;
+  font: 700 72px / 1 var(--st-display);
+}
+
+.st-summary-sheet,
+.st-map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.st-summary-sheet span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--st-red);
+  color: var(--st-page);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.st-summary-sheet [data-state="right"] {
+  background: var(--st-green);
+}
+
+.st-summary-list {
+  width: 100%;
+  text-align: left;
+}
+
+.st-summary-list li,
+.st-answer {
+  border-bottom: 1.5px solid var(--st-rule);
+}
+
+.st-summary-list summary,
+.st-answer summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+.st-summary-list details > p,
+.st-answer > :not(summary) {
+  margin-bottom: 12px;
+}
+
+.st-answer summary b {
+  margin-left: auto;
+}
+
+.st-tick {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--st-red);
+  border-radius: 50%;
+}
+
+.st-tick[data-ok="true"] {
+  border-color: var(--st-green);
+  background: var(--st-green);
+}
+
+.st-map button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 1.5px dashed var(--st-ink-2);
+  font-weight: 800;
+}
+
+.st-map button[data-answered="true"] {
+  border-style: solid;
+  border-color: var(--st-blue);
+  background: var(--st-blue);
+  color: var(--st-page);
+}
+
+.st-map button[data-flag="true"]::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: -4px;
+  width: 11px;
+  height: 14px;
+  background: #e4505d;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 70%, 0 100%);
+}
