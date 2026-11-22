@@ -1,0 +1,312 @@
+/*
+ * SAT prep: an American composition book.
+ *
+ * The one loud thing is the marbled cover with its sticker label. Every page inside is quiet
+ * ruled paper. The paper follows the platform theme (night paper on dark themes, so long
+ * sessions do not glare); the cover and the label stay the same in all of them.
+ */
+
+.st {
+  /* Book */
+  --st-marble: #17191f;
+  --st-label: #fbf8f0;
+  --st-on-label: #17191f;
+  --st-pencil: #ffd23f;
+  --st-eraser: #f39ab7;
+
+  /* Night paper */
+  --st-page: #1c2029;
+  --st-page-2: #252a35;
+  --st-ink: #efebe1;
+  --st-ink-2: #b7bac4;
+  --st-rule: rgb(150 178 222 / 0.13);
+  --st-edge: rgb(239 235 225 / 0.22);
+  --st-red: #ff6b76;
+  --st-red-soft: rgb(255 107 118 / 0.14);
+  --st-green: #5ee38f;
+  --st-green-soft: rgb(94 227 143 / 0.13);
+  --st-blue: #86aaff;
+  --st-mark: rgb(255 210 63 / 0.34);
+
+  --st-display: var(--b-font-display);
+  --st-text: var(--b-font-text);
+  --st-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --st-script: var(--b-font-hand);
+  --st-line: 32px;
+
+  color: var(--st-ink);
+  font-family: var(--st-text);
+  line-height: 1.5;
+}
+
+:root[data-theme="light"] .st,
+:root[data-theme="focus"] .st {
+  --st-page: #fdfcf8;
+  --st-page-2: #f0f2f6;
+  --st-ink: #1b1e27;
+  --st-ink-2: #50566a;
+  --st-rule: rgb(80 122 190 / 0.14);
+  --st-edge: rgb(27 30 39 / 0.22);
+  --st-red: #bd2433;
+  --st-red-soft: rgb(228 80 93 / 0.12);
+  --st-green: #14734a;
+  --st-green-soft: rgb(31 157 99 / 0.12);
+  --st-blue: #2447b5;
+  --st-mark: rgb(255 210 63 / 0.6);
+}
+
+.st *,
+.st *::before,
+.st *::after {
+  box-sizing: border-box;
+}
+
+:where(.st) :is(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(.st) :is(ul, ol) {
+  list-style: none;
+}
+
+:where(.st) fieldset {
+  min-width: 0;
+  border: 0;
+}
+
+:where(.st) :is(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(.st) button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.st button:disabled {
+  cursor: default;
+}
+
+.st :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--st-pencil);
+  outline-offset: 2px;
+}
+
+.st-hand {
+  font-family: var(--st-script);
+  font-size: 1.45em;
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.st-muted {
+  color: var(--st-ink-2);
+  font-size: 14px;
+}
+
+.st-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.st-book {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ---------- Index tabs and ruled paper ---------- */
+
+.st-tabs {
+  position: relative;
+  display: flex;
+  gap: 3px;
+  overflow-x: auto;
+  padding: 10px 8px 0;
+  background: var(--st-marble);
+  scrollbar-width: none;
+}
+
+.st-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.st-tabs button {
+  flex: 0 0 auto;
+  min-height: 46px;
+  padding: 10px 15px;
+  border-radius: 8px 8px 0 0;
+  background: var(--tab, var(--st-pencil));
+  color: var(--st-on-label);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.st-tabs [data-page="lab"] { --tab: #74d5ff; }
+.st-tabs [data-page="practice"] { --tab: #a9c1ea; }
+.st-tabs [data-page="mock"] { --tab: #f39ab7; }
+.st-tabs [data-page="review"] { --tab: #ff9d8f; }
+.st-tabs [data-page="words"] { --tab: #a5e6bf; }
+.st-tabs [data-page="hall"] { --tab: #c9b6f5; }
+
+.st-tabs button[aria-current="page"] {
+  background: var(--st-page);
+  color: var(--st-ink);
+}
+
+.st-paper {
+  position: relative;
+  padding: calc(var(--st-line) * 1.1) 16px 28px 26px;
+  border-radius: 0 0 22px 6px;
+  background-color: var(--st-page);
+  background-image:
+    linear-gradient(90deg, transparent 14px, var(--st-red-soft) 14px 16px, transparent 16px),
+    repeating-linear-gradient(transparent 0 calc(var(--st-line) - 1px), var(--st-rule) calc(var(--st-line) - 1px) var(--st-line));
+}
+
+@media (min-width: 900px) {
+  .st-paper {
+    padding: calc(var(--st-line) * 1.5) 40px 36px 84px;
+    background-image:
+      linear-gradient(90deg, transparent 56px, var(--st-red-soft) 56px 58px, transparent 58px),
+      repeating-linear-gradient(transparent 0 calc(var(--st-line) - 1px), var(--st-rule) calc(var(--st-line) - 1px) var(--st-line));
+  }
+}
+
+/* ---------- Shared controls ---------- */
+
+.st .st-btn {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 2px solid var(--st-marble);
+  border-radius: 10px;
+  background: var(--st-pencil);
+  color: var(--st-on-label);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.st .st-btn--plain {
+  border-color: var(--st-edge);
+  background: var(--st-page);
+  color: var(--st-ink);
+}
+
+.st .st-btn--big {
+  min-height: 60px;
+  padding: 14px 28px;
+  font-size: 18px;
+}
+
+.st .st-btn:disabled {
+  opacity: 0.42;
+}
+
+.st .st-btn:not(:disabled):active {
+  translate: 0 1px;
+}
+
+.st .st-link {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--st-blue);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.st .st-link svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+
+.st .st-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  color: inherit;
+}
+
+.st .st-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.st .st-icon[aria-pressed="true"] {
+  background: var(--st-pencil);
+  color: var(--st-on-label);
+}
+
+.st-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.st-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.st-choice button:not(.st-link) {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--st-edge);
+  border-radius: 8px;
+  background: var(--st-page);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.st-choice button:not(.st-link)[aria-pressed="true"] {
+  border-color: var(--st-marble);
+  background: var(--st-pencil);
+  color: var(--st-on-label);
+}
+
+.st-margin {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.st-margin .st-rex {
+  flex: none;
+}
+
+.st-margin p {
+  max-width: 18em;
+  color: var(--st-blue);
+  rotate: -2deg;
+}
+
+.st-legal {
+  display: grid;
+  gap: 4px;
+  max-width: 78ch;
+  margin-top: 56px;
+  color: var(--st-ink-2);
+  font-size: 12px;
+}

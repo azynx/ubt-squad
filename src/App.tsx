@@ -58,6 +58,8 @@ const LibraryMain = React.lazy(() => import('./features/library/LibraryMain').th
 const FeedbackHost = React.lazy(() => import('./features/feedback/FeedbackHost').then(module => ({default:module.FeedbackHost})));
 const IeltsCourseMain = React.lazy(() => import('./features/ielts/IeltsCourseMain').then(module => ({default:module.IeltsCourseMain})));
 
+const SatMain = React.lazy(() => import('./features/sat/SatMain'));
+
 // A student who signed in on this device before skips the guest landing: the
 // cabinet frame shows at once while Firebase restores the session, and the
 // home chunk starts downloading in parallel instead of after auth.
@@ -156,6 +158,8 @@ const AppContent: React.FC = () => {
           setActiveTab('djt_course');
         } else if (tabParam === 'ielts' || tabParam === 'ielts-course' || tabParam === 'ielts_course') {
           setActiveTab('ielts_course');
+        } else if (tabParam === 'sat' || tabParam === 'sat-prep' || tabParam === 'sat_prep') {
+          setActiveTab('sat_prep');
         } else if (tabParam === 'squad-story' || tabParam === 'squad_story' || tabParam === 'story') {
           setActiveTab('courses'); // the physics story course was removed
         } else if (tabParam === 'mock-unt' || tabParam === 'mock_unt') {
@@ -213,6 +217,8 @@ const AppContent: React.FC = () => {
         return <AlinurDjtCourseMain />;
       case 'ielts_course':
         return <IeltsCourseMain />;
+      case 'sat_prep':
+        return <SatMain />;
       case 'history_chronicle':
       case 'squad_english':
       case 'squad_story':
@@ -325,7 +331,7 @@ const AppContent: React.FC = () => {
 
       <React.Suspense fallback={null}>
         {/* Floating curator widget (Ali); hidden where it would cover a composer, call controls or exam answers */}
-        {activeTab !== 'chat' && activeTab !== 'study' && activeTab !== 'mock_unt' && activeTab !== 'school' && (
+        {activeTab !== 'chat' && activeTab !== 'study' && activeTab !== 'mock_unt' && activeTab !== 'school' && activeTab !== 'sat_prep' && (
           <div className="squad-study-widget"><AliCuratorWidget /></div>
         )}
 
