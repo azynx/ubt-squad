@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { collection, getDocs, limit, orderBy, query } from 'firebase/firestore';
-import { db } from '../../lib/firebase';
+import { fetchWeeklyTop } from '../../services/publicProfiles';
 import { useApp } from '../../context/AppContext';
 import { useShellLanguage } from '../../components/shell/navigation';
 import { apiFetch } from '../../lib/apiFetch';
@@ -83,8 +82,8 @@ export default function SchoolMain() {
         flash(res.minutes > 0 ? L(`+${res.minutes} мин оқу есептелді 📚`, `+${res.minutes} мин учёбы засчитано 📚`) : L('1 минуттан аз: есептелмеді', 'Меньше минуты: не засчитано'));
       }
     } catch { /* nothing saved */ }
-    getDocs(query(collection(db, 'users'), orderBy('weeklyXp', 'desc'), limit(3)))
-      .then((s) => { topRef.current = s.docs.map((d) => String(d.data().displayName || d.data().name || '—').slice(0, 18)); })
+    fetchWeeklyTop(3)
+      .then((top) => { topRef.current = top.map((u) => u.name.slice(0, 18)); })
       .catch(() => {});
   }, []);
 

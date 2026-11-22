@@ -114,7 +114,7 @@ export const MockUntMain: React.FC = () => {
         blueprint,
         profileSlot1: currentPair.slot1,
         profileSlot2: currentPair.slot2,
-        createdBy: currentUser?.email || 'student'
+        createdBy: currentUser?.id || 'student' // variants are readable by every student: no e-mail
       });
 
       let finalQuestions = questions;

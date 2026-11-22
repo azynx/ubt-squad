@@ -51,7 +51,7 @@ function postView(id: string, data: DocumentData, uid: string): HallPost {
     kind: POST_KINDS.includes(data.kind) ? data.kind : 'question',
     text: String(data.text ?? ''),
     ...(typeof data.questionId === 'string' ? { questionId: data.questionId } : {}),
-    name: String(data.name ?? 'Student'),
+    name: publicName(data.name),
     author: authorKey(String(data.uid)),
     mine: data.uid === uid,
     at: Number(data.at ?? 0),
@@ -66,7 +66,7 @@ function replyView(id: string, data: DocumentData, uid: string): HallReply {
   return {
     id,
     text: String(data.text ?? ''),
-    name: String(data.name ?? 'Student'),
+    name: publicName(data.name),
     author: authorKey(String(data.uid)),
     mine: data.uid === uid,
     at: Number(data.at ?? 0),

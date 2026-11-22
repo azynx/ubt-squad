@@ -84,8 +84,15 @@ export function checkText(text: string, min: number, max: number): Blocked | nul
   return null;
 }
 
-/** First name only: other students never need a surname. */
+/**
+ * First name only: other students never need a surname. Used on writing and again on reading,
+ * because older records may hold a cut e-mail.
+ */
 export function publicName(raw: unknown): string {
-  const first = cleanText(raw).split(/\s+/)[0]?.slice(0, 20) ?? '';
-  return first && !checkText(first, 1, 20) ? first : 'Student';
+  // Profile names have no length limit, and the e-mail check is slow on huge strings.
+  const name = cleanText(typeof raw === 'string' ? raw.slice(0, 200) : raw);
+  const first = name.split(/\s+/)[0] ?? '';
+  // Check before cutting: a cut e-mail no longer looks like one.
+  if (!first || first.includes('@') || EMAIL.test(name) || checkText(first, 1, first.length)) return 'Student';
+  return first.slice(0, 20);
 }
