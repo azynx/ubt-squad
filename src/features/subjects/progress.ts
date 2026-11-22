@@ -62,6 +62,30 @@ export function topicAnswers(): Record<string, TopicAnswers> {
   }
 }
 
+const BOOKMARKS_KEY = 'ubt-topic-bookmarks-v1';
+
+export function bookmarkedTopics(): Set<string> {
+  try {
+    const raw = localStorage.getItem(BOOKMARKS_KEY);
+    return new Set(raw ? (JSON.parse(raw) as string[]) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+export function toggleBookmark(topicId: string): boolean {
+  const set = bookmarkedTopics();
+  const added = !set.has(topicId);
+  if (added) set.add(topicId);
+  else set.delete(topicId);
+  try {
+    localStorage.setItem(BOOKMARKS_KEY, JSON.stringify([...set].slice(-1000)));
+  } catch {
+    /* storage unavailable */
+  }
+  return added;
+}
+
 export function recordTopicAnswers(items: { topicId: string; ok: boolean }[]) {
   if (!items.length) return;
   const all = topicAnswers();

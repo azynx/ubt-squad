@@ -222,8 +222,10 @@ export function Visual({ visual }: { visual: VisualData }) {
     <figure className="ln-visual">
       <table className="ln-table">
         <tbody>
-          {visual.rows.map(([a, b], i) => (
-            <tr key={i}><th scope="row">{a}</th><td>{b}</td></tr>
+          {visual.rows.map((row, i) => (
+            <tr key={i}>
+              {row.map((cell, j) => (j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>))}
+            </tr>
           ))}
         </tbody>
       </table>

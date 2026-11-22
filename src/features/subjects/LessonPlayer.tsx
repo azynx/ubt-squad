@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Check, Heart, PlayCircle, X } from 'lucide-react';
-import type { LessonBlock, LessonStep, VideoLesson } from '../../data/subjects/types';
+import { ArrowRight, BookOpen, Check, Flame, Heart, PlayCircle, X } from 'lucide-react';
+import type { KonspektTopic, LessonBlock, LessonStep, VideoLesson } from '../../data/subjects/types';
 import { Visual } from './Visual';
 import { AskAi, explainPrompt, whyPrompt } from './AskAi';
 import { VideoCard } from './VideoCard';
+import { KonspektView } from './StudyMode';
 import { ReportFlag } from '../feedback/ReportFlag';
 import { memeReaction } from '../memes/memeBus';
 
@@ -24,24 +25,28 @@ type Verdict = { ok: boolean; explain?: string; right?: string } | null;
 
 /**
  * Full-screen player for a one-minute micro-lesson or a topic test.
- * lesson: a missed exercise comes back at the end, so the block ends with everything answered right.
- * test: one pass, the score is the share of first answers that were right.
+ * Features combo streak tracking, in-lesson Konspekt cheat-sheet peek drawer,
+ * single- and multiple-answer UNT items, and AI mentor explanations.
  */
-export function LessonPlayer({ block, mode = 'lesson', videos = [], onDone, onAnswer, onClose }: {
+export function LessonPlayer({ block, mode = 'lesson', videos = [], konspekt, onDone, onAnswer, onClose }: {
   block: LessonBlock;
   mode?: 'lesson' | 'test';
   /** The topic's video lessons: one tap away while learning. */
   videos?: VideoLesson[];
+  /** Optional topic konspekt: one tap away as a cheat-sheet during lessons. */
+  konspekt?: KonspektTopic;
   onDone: (score: number) => void;
   /** Test mode: called once per answered question with its step index and whether it was right. */
   onAnswer?: (step: number, ok: boolean) => void;
   onClose: () => void;
 }) {
   const [video, setVideo] = useState(false);
+  const [peekNotes, setPeekNotes] = useState(false);
   const [queue, setQueue] = useState<number[]>(() => block.steps.map((_, i) => i));
   const [pos, setPos] = useState(0);
   const [verdict, setVerdict] = useState<Verdict>(null);
   const [mistakes, setMistakes] = useState(0);
+  const [combo, setCombo] = useState(0);
   const [finished, setFinished] = useState(false);
   const [ready, setReady] = useState(false);
   const [answer, setAnswer] = useState<() => Verdict>(() => () => null);
@@ -52,14 +57,20 @@ export function LessonPlayer({ block, mode = 'lesson', videos = [], onDone, onAn
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { if (video) setVideo(false); else onClose(); }
-      if (e.key === 'Enter' && !finished && !video) (document.querySelector('.ln-foot-inner .ln-btn') as HTMLButtonElement | null)?.click();
+      if (e.key === 'Escape') {
+        if (peekNotes) setPeekNotes(false);
+        else if (video) setVideo(false);
+        else onClose();
+      }
+      if (e.key === 'Enter' && !finished && !video && !peekNotes) {
+        (document.querySelector('.ln-foot-inner .ln-btn') as HTMLButtonElement | null)?.click();
+      }
     };
     window.addEventListener('keydown', onKey);
     const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = overflow; };
-  }, [onClose, finished, video]);
+  }, [onClose, finished, video, peekNotes]);
 
   const advance = () => {
     setVerdict(null);
@@ -73,7 +84,10 @@ export function LessonPlayer({ block, mode = 'lesson', videos = [], onDone, onAn
     if (!v) return;
     memeReaction(v.ok ? 'right' : 'wrong');
     if (mode === 'test') onAnswer?.(queue[pos], v.ok);
-    if (!v.ok) {
+    if (v.ok) {
+      setCombo((c) => c + 1);
+    } else {
+      setCombo(0);
       setMistakes((m) => m + 1);
       if (mode === 'lesson') setQueue((q) => [...q, queue[pos]]);
     }
@@ -81,7 +95,6 @@ export function LessonPlayer({ block, mode = 'lesson', videos = [], onDone, onAn
   };
 
   const seconds = Math.round((Date.now() - startedAt) / 1000);
-  // What the lesson taught, shown once more at the end: card titles and their formulas.
   const recap = mode === 'lesson'
     ? block.steps.flatMap((s) => s.kind === 'card' ? [{ title: s.title ?? s.text.split('.')[0], formula: s.visual?.kind === 'formula' ? s.visual.text : undefined }] : [])
     : [];
@@ -90,6 +103,16 @@ export function LessonPlayer({ block, mode = 'lesson', videos = [], onDone, onAn
       <header className="ln-player-top">
         <button type="button" className="ln-x" onClick={onClose} aria-label="Жабу"><X /></button>
         <div className="ln-bar" aria-hidden="true"><i style={{ width: `${finished ? 100 : (pos / queue.length) * 100}%` }} /></div>
+        {combo >= 2 && !finished && (
+          <span className="lp-combo" key={combo} aria-label={`${combo} қатар дұрыс`}>
+            <Flame size={15} fill="currentColor" aria-hidden="true" />x{combo}
+          </span>
+        )}
+        {mode === 'lesson' && konspekt && !finished && (
+          <button type="button" className="gm-video-btn" onClick={() => setPeekNotes(true)} aria-label="Конспектті ашу">
+            <BookOpen size={17} aria-hidden="true" /><span>Конспект</span>
+          </button>
+        )}
         {videos.length > 0 && (
           <button type="button" className="gm-video-btn" onClick={() => setVideo(true)} aria-label="Тақырып бойынша видеосабақ">
             <PlayCircle size={18} aria-hidden="true" /><span>Видео</span>
@@ -134,6 +157,18 @@ export function LessonPlayer({ block, mode = 'lesson', videos = [], onDone, onAn
           </div>
         )}
       </div>
+
+      {peekNotes && konspekt && (
+        <div className="gm-video-wrap" onClick={(e) => e.target === e.currentTarget && setPeekNotes(false)}>
+          <div className="gm-video-sheet lp-notes-drawer" role="dialog" aria-modal="true" aria-label="Конспект көмегі">
+            <div className="ln-sheet-head">
+              <div><span className="ln-kicker">Конспект көмегі</span><h2>{block.title}</h2></div>
+              <button type="button" className="ln-x" onClick={() => setPeekNotes(false)} aria-label="Жабу"><X /></button>
+            </div>
+            <KonspektView topic={konspekt} compact />
+          </div>
+        </div>
+      )}
 
       {video && (
         <div className="gm-video-wrap" onClick={(e) => e.target === e.currentTarget && setVideo(false)}>
@@ -199,6 +234,7 @@ function StepView({ step, locked, onReady, onUnready }: {
         </>
       );
     case 'choice': return <Choice step={step} locked={locked} onReady={onReady} />;
+    case 'multi': return <MultiChoice step={step} locked={locked} onReady={onReady} onUnready={onUnready} />;
     case 'truefalse': return <TrueFalse step={step} locked={locked} onReady={onReady} />;
     case 'fill': return <Fill step={step} locked={locked} onReady={onReady} />;
     case 'order': return <Order step={step} locked={locked} onReady={onReady} onUnready={onUnready} />;
@@ -233,6 +269,51 @@ function Choice({ step, locked, onReady }: ReadyProps & { step: Extract<LessonSt
             <kbd>{n + 1}</kbd><span>{step.options[i]}</span>
           </button>
         ))}
+      </div>
+    </>
+  );
+}
+
+function MultiChoice({ step, locked, onReady, onUnready }: ReadyProps & { onUnready: () => void; step: Extract<LessonStep, { kind: 'multi' }> }) {
+  const order = useMemo(() => shuffle(step.options.map((_, i) => i)), [step]);
+  const [picked, setPicked] = useState<number[]>([]);
+  const rightSet = useMemo(() => new Set(step.answers), [step]);
+
+  const toggle = (i: number) => {
+    if (locked) return;
+    const next = picked.includes(i) ? picked.filter((x) => x !== i) : [...picked, i];
+    setPicked(next);
+    if (next.length > 0) {
+      onReady(() => {
+        const ok = next.length === rightSet.size && next.every((x) => rightSet.has(x));
+        const right = step.answers.map((idx) => step.options[idx]).join('; ');
+        return { ok, explain: step.explain, right };
+      });
+    } else {
+      onUnready();
+    }
+  };
+
+  return (
+    <>
+      <span className="ln-tag">Бірнеше дұрыс жауапты таңда ({step.answers.length} жауап)</span>
+      <h2>{step.prompt}</h2>
+      <div className="ln-options">
+        {order.map((i) => {
+          const isPicked = picked.includes(i);
+          return (
+            <button
+              key={i}
+              type="button"
+              className="ln-option"
+              data-state={stateOf(locked, isPicked, rightSet.has(i))}
+              onClick={() => toggle(i)}
+              disabled={locked}
+            >
+              <kbd>{isPicked ? '✓' : '·'}</kbd><span>{step.options[i]}</span>
+            </button>
+          );
+        })}
       </div>
     </>
   );
@@ -274,7 +355,7 @@ function Fill({ step, locked, onReady }: ReadyProps & { step: Extract<LessonStep
       <span className="ln-tag">Бос орынды толтыр</span>
       <h2 className="ln-fill">
         {before}
-        <span className="ln-gap" data-state={locked ? (picked === step.answer ? 'right' : 'wrong') : undefined}>{picked ?? ' '}</span>
+        <span className="ln-gap" data-state={locked ? (picked === step.answer ? 'right' : 'wrong') : undefined}>{picked ?? ' '}</span>
         {after}
       </h2>
       <div className="ln-chips">
