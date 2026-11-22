@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Mic, MicOff, Phone, PhoneOff } from 'lucide-react';
 import { apiFetch } from '../../../lib/apiFetch';
 import { useIeltsLang } from '../i18n';
 import { TopBar, formatClock } from '../ui';
 import { PERSONAS, type Persona } from '../voicePersonas';
 import { startLiveCall, type LiveCall } from '../voiceLive';
 import type { TrainerProps } from './shared';
+import { VoiceAvatar, VoiceWave, type AvatarState } from './VoiceAvatar';
 import './voiceCall.css';
 import { markAdult } from '../../memes/memeBus';
 
@@ -38,7 +40,7 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
   const [speaking, setSpeaking] = useState(false);
   const [left, setLeft] = useState(0);
   const live = useRef<LiveCall | null>(null);
-  const orb = useRef<HTMLDivElement>(null);
+  const callRoot = useRef<HTMLDivElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const newTurn = useRef({ me: true, bot: true });
 
@@ -76,11 +78,14 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
         onUser: (x) => { newTurn.current.bot = true; add('me', x); },
         onBot: (x) => { newTurn.current.me = true; add('bot', x); },
         onTurn: () => { newTurn.current = { me: true, bot: true }; },
-        onLevel: (v) => orb.current?.style.setProperty('--lvl', v.toFixed(3)),
+        onLevel: (v) => callRoot.current?.style.setProperty('--lvl', v.toFixed(3)),
+        onMicLevel: (v) => callRoot.current?.style.setProperty('--mic', v.toFixed(3)),
         onSpeaking: (w) => setSpeaking(w === 'bot'),
         onClose: (reason) => {
           live.current = null;
-          setPhase('idle'); setCall(null); setMuted(false);
+          callRoot.current?.style.setProperty('--lvl', '0');
+          callRoot.current?.style.setProperty('--mic', '0');
+          setPhase('idle'); setCall(null); setMuted(false); setSpeaking(false);
           if (reason === 'time') setError(t(['Время звонка вышло. До встречи!', 'Қоңырау уақыты бітті. Кездескенше!']));
           if (reason === 'error') setError(t(['Связь прервалась.', 'Байланыс үзілді.']));
           post(`${API}/end`, { session: meta.session }).finally(load);
@@ -102,24 +107,62 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
 
   if (call) {
     const p = call.persona;
+    const avatarState: AvatarState =
+      phase === 'connecting' ? 'connecting' : speaking ? 'speaking' : muted ? 'muted' : 'listening';
+    const levelLabel =
+      level === 'zero' ? t(['С нуля', 'Нөлден']) : level === 'pro' ? 'Pro' : t(['Средний', 'Орташа']);
+
     return (
-      <div className="il-call" style={{ ['--c1' as any]: p.colors[0], ['--c2' as any]: p.colors[1] }}>
+      <div ref={callRoot} className={`il-call il-call--${p.id}`} style={{ ['--c1' as any]: p.colors[0], ['--c2' as any]: p.colors[1] }}>
+        <div className="il-call__top">
+          <span className="il-call__live-pill">
+            <span className={`il-call__dot${phase === 'live' ? ' is-live' : ''}`} />
+            {formatClock(left)}
+          </span>
+          <span className="il-call__meta-pill">{lang.toUpperCase()} · {levelLabel}</span>
+        </div>
+
         <div className="il-call__stage">
-          <div ref={orb} className={`il-call__orb${speaking ? ' is-speaking' : ''}`}><span>{p.emoji}</span></div>
+          <VoiceAvatar persona={p.id} state={avatarState} size="lg" />
           <h2>{p.name}</h2>
-          <p className="il-call__state">
-            {phase === 'connecting' ? t(['Соединяю…', 'Қосылуда…']) : speaking ? t(['Говорит…', 'Сөйлеп тұр…']) : muted ? t(['Микрофон выключен', 'Микрофон өшірулі']) : t(['Слушает тебя…', 'Сені тыңдап тұр…'])}
+          <p className="il-call__state" data-state={avatarState}>
+            {phase === 'connecting'
+              ? t(['Соединяю…', 'Қосылуда…'])
+              : speaking
+                ? t(['Говорит…', 'Сөйлеп тұр…'])
+                : muted
+                  ? t(['Микрофон выключен', 'Микрофон өшірулі'])
+                  : t(['Слушает тебя…', 'Сені тыңдап тұр…'])}
           </p>
-          <p className="il-call__time">{formatClock(left)}</p>
+          <VoiceWave active={phase === 'live' && (speaking || !muted)} mode={speaking ? 'bot' : 'mic'} />
         </div>
+
         <div className="il-call__log" ref={logRef} aria-live="polite">
-          {lines.map((l, i) => <p key={i} className={`il-call__line il-call__line--${l.who}`}>{l.text}</p>)}
+          {lines.length === 0 ? (
+            <p className="il-call__empty">
+              {phase === 'connecting'
+                ? t(['Настраиваю голос…', 'Дауысты баптап жатырмын…'])
+                : t(['Разговор начался — слушай или говори', 'Әңгіме басталды — тыңда немесе сөйле'])}
+            </p>
+          ) : (
+            lines.map((l, i) => (
+              <div key={i} className={`il-call__line il-call__line--${l.who}`}>
+                <span className="il-call__who">{l.who === 'bot' ? p.name : t(['Ты', 'Сен'])}</span>
+                <p className="il-call__msg">{l.text}</p>
+              </div>
+            ))
+          )}
         </div>
+
         <div className="il-call__bar">
           <button type="button" className={`il-call__btn${muted ? ' is-on' : ''}`} disabled={phase !== 'live'} onClick={() => { const m = !muted; setMuted(m); live.current?.setMuted(m); }}>
-            <span className="il-call__ico">{muted ? '🔇' : '🎙️'}</span><small>{muted ? t(['Включить', 'Қосу']) : t(['Без звука', 'Дыбыссыз'])}</small>
+            <span className="il-call__ico">{muted ? <MicOff size={24} aria-hidden="true" /> : <Mic size={24} aria-hidden="true" />}</span>
+            <small>{muted ? t(['Включить', 'Қосу']) : t(['Без звука', 'Дыбыссыз'])}</small>
           </button>
-          <button type="button" className="il-call__btn il-call__btn--end" onClick={() => live.current?.stop()}><span className="il-call__ico">📞</span><small>{t(['Завершить', 'Аяқтау'])}</small></button>
+          <button type="button" className="il-call__btn il-call__btn--end" onClick={() => live.current?.stop()}>
+            <span className="il-call__ico"><PhoneOff size={24} aria-hidden="true" /></span>
+            <small>{t(['Завершить', 'Аяқтау'])}</small>
+          </button>
         </div>
       </div>
     );
@@ -159,11 +202,11 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
         {PERSONAS.map((p) => (
           <button key={p.id} type="button" className="il-call-card" style={{ ['--c1' as any]: p.colors[0], ['--c2' as any]: p.colors[1] }}
             disabled={!status || status.tier === 'free' || leftToday < 10 || phase !== 'idle'} onClick={() => start(p)}>
-            <span className="il-call-card__face">{p.emoji}</span>
+            <span className="il-call-card__face"><VoiceAvatar persona={p.id} state="idle" size="sm" /></span>
             {p.adult && <span className="il-call-card__18">18+</span>}
             <strong>{t(p.title)}</strong>
             <p>{t(p.text)}</p>
-            <span className="il-call-card__go">📞 {phase === 'connecting' ? t(['Соединяю…', 'Қосылуда…']) : t(['Позвонить', 'Қоңырау шалу'])}</span>
+            <span className="il-call-card__go"><Phone size={15} aria-hidden="true" /> {phase === 'connecting' ? t(['Соединяю…', 'Қосылуда…']) : t(['Позвонить', 'Қоңырау шалу'])}</span>
           </button>
         ))}
       </div>
