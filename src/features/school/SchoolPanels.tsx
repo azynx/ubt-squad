@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { collection, getDocs, limit, orderBy, query } from 'firebase/firestore';
 import { db } from '../../lib/firebase';
+import { fetchWeeklyTop } from '../../services/publicProfiles';
 import { MENU, type MenuItem } from './menu';
 import { sprite, type Look } from './sprites';
 import type { Other } from './presence';
@@ -125,8 +126,8 @@ export function Leaderboard({ lang, others, todayMin, onClose }: { lang: Lang; o
   const [clans, setClans] = useState<Row[] | null>(null);
   const [tab, setTab] = useState<'week' | 'clans' | 'online'>('week');
   useEffect(() => {
-    getDocs(query(collection(db, 'users'), orderBy('weeklyXp', 'desc'), limit(10)))
-      .then((s) => setUsers(s.docs.map((d) => ({ id: d.id, name: String(d.data().displayName || d.data().name || '—').slice(0, 30), value: Number(d.data().weeklyXp) || 0 }))))
+    fetchWeeklyTop(10)
+      .then((top) => setUsers(top.map((u) => ({ id: u.id, name: u.name, value: u.weeklyXp }))))
       .catch(() => setUsers([]));
     getDocs(query(collection(db, 'clans'), orderBy('xpTotal', 'desc'), limit(10)))
       .then((s) => setClans(s.docs.map((d) => ({ id: d.id, name: `${d.data().name || '—'}${d.data().tag ? ` [${d.data().tag}]` : ''}`, value: Number(d.data().xpTotal) || 0 }))))

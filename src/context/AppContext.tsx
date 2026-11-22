@@ -5,7 +5,7 @@ import {recordSubjectStudySession} from '../services/personalStudyService';
 import { apiFetch } from '../lib/apiFetch';
 import { removeUndefined } from '../utils/firestorePayload';
 import { almatyDay, liveStreak } from '../utils/streak';
-const memberProfile = (user: SquadMember) => Object.fromEntries(Object.entries(user).filter(([key]) => ['id', 'email', 'name', 'displayName', 'avatar', 'username', 'bio', 'selectedSubjects', 'status', 'statusText', 'lastSeen', 'targetToday', 'strongestSubject', 'weakestSubject', 'isCurrentUser', 'xp', 'weeklyXp', 'streak', 'questionsToday', 'totalQuestions', 'correctQuestions', 'accuracy', 'studyMinutes'].includes(key)));
+const memberProfile = (user: SquadMember) => Object.fromEntries(Object.entries(user).filter(([key]) => ['id', 'name', 'displayName', 'avatar', 'username', 'bio', 'selectedSubjects', 'status', 'statusText', 'lastSeen', 'targetToday', 'strongestSubject', 'weakestSubject', 'isCurrentUser', 'xp', 'weeklyXp', 'streak', 'questionsToday', 'totalQuestions', 'correctQuestions', 'accuracy', 'studyMinutes'].includes(key)));
 import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
 import { newMessageId, sendChat, watchChat } from '../features/chat/chatStore';
 import confetti from 'canvas-confetti';
@@ -407,7 +407,8 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     }
 
     // Initialize document adhering strictly to firestore.rules
-    const preferredName = initialRegistrationData?.name?.trim() || user.displayName?.trim() || (userEmail ? userEmail.split('@')[0] : 'Сквад мүшесі');
+    // Never made from the e-mail: the name is public.
+    const preferredName = initialRegistrationData?.name?.trim() || user.displayName?.trim() || 'Сквад мүшесі';
     const preferredAvatar = initialRegistrationData?.avatar || '🐺';
 
     const initialProfile: SquadMember = {

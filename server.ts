@@ -6,6 +6,7 @@ import { requireFirebaseAuth, requireFounder, requireTelegramWebhookSecret, crea
 import { registerTrustedMutations } from './server/trustedMutations';
 import { registerClans } from './server/clans';
 import { registerSchool } from './server/school';
+import { registerPublicProfiles } from './server/publicProfiles';
 import { registerI18n } from './server/i18n';
 import { registerSquadChat, takeAiQuota } from './server/squadChat';
 import { registerPayments } from './server/payments';
@@ -85,6 +86,7 @@ app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 registerTrustedMutations(app);
 registerClans(app);
 registerSchool(app);
+registerPublicProfiles(app);
 registerSquadChat(app);
 registerI18n(app);
 registerPayments(app);

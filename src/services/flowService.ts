@@ -11,10 +11,10 @@ import {
   query,
   where,
   orderBy,
-  limit as firestoreLimit,
   increment
 } from 'firebase/firestore';
 import { db, auth } from '../lib/firebase';
+import { fetchPublicProfile, fetchPublicProfileByUsername, type PublicProfile } from './publicProfiles';
 import {
   FlowPost,
   FlowResponse,
@@ -1145,18 +1145,10 @@ export async function checkUsernameAvailableInDb(
       }
     }
 
-    // Additional check in users collection
-    const usersQ = query(
-      collection(db, 'users'),
-      where('username', '==', cleanUsername),
-      firestoreLimit(1)
-    );
-    const usersSnap = await getDocs(usersQ);
-    if (!usersSnap.empty) {
-      const docU = usersSnap.docs[0];
-      if (docU.id !== currentUserId) {
-        return { available: false, error: 'Бұл username бос емес.' };
-      }
+    // Profiles saved before username reservations existed
+    const holder = await fetchPublicProfileByUsername(cleanUsername);
+    if (holder && holder.id !== currentUserId) {
+      return { available: false, error: 'Бұл username бос емес.' };
     }
 
     return { available: true };
@@ -1380,11 +1372,8 @@ export async function toggleFollowCreator(
       if (uResSnap.exists() && uResSnap.data().userId) {
         canonicalFollowingId = uResSnap.data().userId;
       } else {
-        const qUsers = query(collection(db, 'users'), where('username', '==', cleanUser), firestoreLimit(1));
-        const qSnap = await getDocs(qUsers);
-        if (!qSnap.empty) {
-          canonicalFollowingId = qSnap.docs[0].id;
-        }
+        const found = await fetchPublicProfileByUsername(cleanUser);
+        if (found) canonicalFollowingId = found.id;
       }
     } catch (e) {}
   }
@@ -1452,38 +1441,26 @@ export async function fetchCreatorProfile(
 
   try {
     let targetUid = creatorIdOrUsername.trim();
-    let userSnap = null;
+    let uData: PublicProfile | null = null;
 
-    // Check if directly a user ID in the users collection
+    // Check if directly a user ID
     if (!targetUid.startsWith('@')) {
-      const directDoc = await getDoc(doc(db, 'users', targetUid));
-      if (directDoc.exists()) {
-        userSnap = directDoc;
-        targetUid = directDoc.id;
-      }
+      uData = await fetchPublicProfile(targetUid);
     }
 
     // If not found as direct user ID, look up by username
-    if (!userSnap) {
+    if (!uData) {
       const cleanUser = targetUid.replace(/^@/, '').toLowerCase();
       // Look up in usernames collection
       const uResSnap = await getDoc(doc(db, 'usernames', cleanUser));
       if (uResSnap.exists() && uResSnap.data().userId) {
         targetUid = uResSnap.data().userId;
-        userSnap = await getDoc(doc(db, 'users', targetUid));
+        uData = await fetchPublicProfile(targetUid);
       } else {
-        // Query users collection by username field
-        const qUsers = query(collection(db, 'users'), where('username', '==', cleanUser), firestoreLimit(1));
-        const qSnap = await getDocs(qUsers);
-        if (!qSnap.empty) {
-          targetUid = qSnap.docs[0].id;
-          userSnap = qSnap.docs[0];
-        }
+        // Profiles saved before username reservations existed
+        uData = await fetchPublicProfileByUsername(cleanUser);
+        if (uData) targetUid = uData.id;
       }
-    }
-
-    if (!userSnap) {
-      userSnap = await getDoc(doc(db, 'users', targetUid));
     }
 
     // Default student identity
@@ -1499,8 +1476,7 @@ export async function fetchCreatorProfile(
     let bestCombo = 0;
     let createdAt = '2026-01-01T00:00:00Z';
 
-    if (userSnap && userSnap.exists()) {
-      const uData = userSnap.data();
+    if (uData) {
       name = uData.displayName || uData.name || name;
       avatar = uData.avatar || avatar;
       bio = uData.bio || uData.statusText || bio;
@@ -1518,7 +1494,7 @@ export async function fetchCreatorProfile(
         if (!rawUsername) rawUsername = 'ali';
       } else if (uData.isVerified) {
         isVerified = true;
-        verificationType = uData.verificationType || 'official';
+        verificationType = (uData.verificationType || 'official') as 'official' | 'admin' | 'creator';
         verifiedAt = uData.verifiedAt;
       }
     }
@@ -1613,11 +1589,8 @@ export async function fetchCreatorPosts(
         if (uResSnap.exists() && uResSnap.data().userId) {
           targetAuthorId = uResSnap.data().userId;
         } else {
-          const qUsers = query(collection(db, 'users'), where('username', '==', cleanUser), firestoreLimit(1));
-          const qSnap = await getDocs(qUsers);
-          if (!qSnap.empty) {
-            targetAuthorId = qSnap.docs[0].id;
-          }
+          const found = await fetchPublicProfileByUsername(cleanUser);
+          if (found) targetAuthorId = found.id;
         }
       } catch (e) {}
     }
@@ -1676,11 +1649,8 @@ export async function fetchFollowersList(
         if (uResSnap.exists() && uResSnap.data().userId) {
           canonicalUid = uResSnap.data().userId;
         } else {
-          const qUsers = query(collection(db, 'users'), where('username', '==', cleanUser), firestoreLimit(1));
-          const qSnap = await getDocs(qUsers);
-          if (!qSnap.empty) {
-            canonicalUid = qSnap.docs[0].id;
-          }
+          const found = await fetchPublicProfileByUsername(cleanUser);
+          if (found) canonicalUid = found.id;
         }
       } catch (e) {}
     }
@@ -1724,11 +1694,8 @@ export async function fetchFollowingList(
         if (uResSnap.exists() && uResSnap.data().userId) {
           canonicalUid = uResSnap.data().userId;
         } else {
-          const qUsers = query(collection(db, 'users'), where('username', '==', cleanUser), firestoreLimit(1));
-          const qSnap = await getDocs(qUsers);
-          if (!qSnap.empty) {
-            canonicalUid = qSnap.docs[0].id;
-          }
+          const found = await fetchPublicProfileByUsername(cleanUser);
+          if (found) canonicalUid = found.id;
         }
       } catch (e) {}
     }

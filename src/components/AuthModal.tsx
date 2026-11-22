@@ -134,7 +134,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
         }
         // The hero name and avatar are chosen right after this, in HeroSetup.
         sessionStorage.setItem(HERO_SETUP_PENDING, '1');
-        await registerWithEmail(cleanEmail, password, displayName.trim() || cleanEmail.split('@')[0], selectedAvatar, inviteCode.trim());
+        await registerWithEmail(cleanEmail, password, displayName.trim(), selectedAvatar, inviteCode.trim());
       } else if (mode === 'forgot') {
         if (!cleanEmail) {
           throw new AuthStageError('firebase', 'Email поштаңызды жазыңыз', {

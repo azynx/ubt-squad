@@ -326,7 +326,8 @@ async function joinGroup(uid: string, body: any): Promise<any> {
     const group = groupSnap.data();
     if (!group || group.inviteCode !== code || !userSnap.exists) throw new Error('Invitation is no longer valid');
     if (!member.exists) {
-      const fields = ['id', 'email', 'name', 'displayName', 'avatar', 'username', 'bio', 'selectedSubjects', 'status', 'statusText', 'lastSeen', 'targetToday', 'strongestSubject', 'weakestSubject', 'isCurrentUser', 'xp', 'weeklyXp', 'streak', 'questionsToday', 'totalQuestions', 'correctQuestions', 'accuracy', 'studyMinutes'];
+      // Squad mates read this copy: never add the e-mail or another private profile field.
+      const fields = ['id', 'name', 'displayName', 'avatar', 'username', 'bio', 'selectedSubjects', 'status', 'statusText', 'lastSeen', 'targetToday', 'strongestSubject', 'weakestSubject', 'isCurrentUser', 'xp', 'weeklyXp', 'streak', 'questionsToday', 'totalQuestions', 'correctQuestions', 'accuracy', 'studyMinutes'];
       const profile = Object.fromEntries(Object.entries(userSnap.data()!).filter(([key]) => fields.includes(key)));
       tx.create(memberRef, { ...profile, id: uid, role: group.ownerId === uid ? 'owner' : 'member', joinedAt: new Date().toISOString() });
     }
