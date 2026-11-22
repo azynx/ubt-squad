@@ -1,6 +1,10 @@
 import React, { useMemo, useState } from 'react';
-import { CalendarDays, CheckCircle2, Crown, GraduationCap, HeartPulse, Lock, MessageCircle, Play, RotateCcw, Target } from 'lucide-react';
+import {
+  CalendarDays, CheckCircle2, Crown, Flame, GraduationCap, HeartPulse,
+  Lock, MessageCircle, Play, RotateCcw, Target,
+} from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { SUBJECTS } from '../../data/subjects/meta';
 import { subjectMeta } from '../../data/subjects/registry';
 import { ExamPlayer } from './ExamPlayer';
 import { ResultView } from './ResultView';
@@ -9,20 +13,33 @@ import { SquadChat } from './SquadChat';
 import { recordTopicAnswers } from '../subjects/progress';
 import { memeFinale } from '../memes/memeBus';
 import {
-  EXAM_MINUTES, PAIRS, buildExam, chance, loadDraft, loadResults, saveDraft, saveResult, score, weeklyTests,
+  EXAM_MINUTES, HARD_VARIANTS, PAIRS, SUBJECT_VARIANT_COUNT,
+  buildExam, buildHardExam, buildSubjectHardExam, chance, isExactRight,
+  loadDraft, loadResults, saveDraft, saveResult, score, subjectExamSpec, weeklyTests,
   type ExamDraft, type ExamResult, type ExamSection, type ExamState,
 } from './exam';
 import '../subjects/learn.css';
 import './unt.css';
 import './sheet.css';
 
-type Tab = 'tests' | 'chance' | 'pulse' | 'chat';
+type Tab = 'tests' | 'hard' | 'chance' | 'pulse' | 'chat';
 const PulseLab = React.lazy(() => import('./pulse/PulseLab').then((m) => ({ default: m.PulseLab })));
 const MONTHS = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
 const day = (d: Date) => `${d.getDate()} ${MONTHS[d.getMonth()]}`;
 const pairName = (id: string) => PAIRS.find((p) => p.id === id)?.subjects.map((s) => subjectMeta(s)?.kk ?? s).join(' + ') ?? id;
 
-interface Run { title: string; kind: ExamResult['kind']; testNo?: number; seed: string; pairId: string; sections: ExamSection[]; initial?: ExamState }
+interface Run {
+  title: string;
+  kind: ExamResult['kind'];
+  testNo?: number;
+  variantNo?: number;
+  subjectId?: string;
+  minutes: number;
+  seed: string;
+  pairId: string;
+  sections: ExamSection[];
+  initial?: ExamState;
+}
 
 export function UntHub() {
   const { setActiveTab } = useApp();
@@ -44,32 +61,86 @@ export function UntHub() {
   const p = chance(totals, target);
 
   const choosePair = (id: string) => { setPairId(id); try { localStorage.setItem('ubt-pair', id); } catch { /* not remembered */ } };
+
   const open = async (kind: ExamResult['kind'], testNo?: number, resume?: ExamDraft) => {
     const usePair = resume?.pairId ?? pairId;
+    const useVar = resume?.variantNo;
+    const useSubj = resume?.subjectId;
     const seed = resume?.seed ?? (kind === 'weekly' ? `weekly-${testNo}-${usePair}` : `mock-${Date.now()}`);
-    setLoading(kind + (testNo ?? ''));
+    setLoading(kind + (testNo ?? useVar ?? ''));
+
+    if (kind === 'hard' && useVar !== undefined) {
+      const sections = await buildHardExam(usePair, useVar);
+      setLoading(null);
+      setRun({
+        title: resume?.title ?? `№${useVar} Күрделі ҰБТ · 2026`,
+        kind, variantNo: useVar, minutes: resume?.minutes ?? EXAM_MINUTES, seed, pairId: usePair, sections, initial: resume,
+      });
+      return;
+    }
+    if (kind === 'subject' && useSubj && useVar !== undefined) {
+      const { section, minutes } = await buildSubjectHardExam(useSubj, useVar);
+      setLoading(null);
+      setRun({
+        title: resume?.title ?? `${subjectMeta(useSubj)?.kk ?? useSubj} · Нұсқа №${useVar}`,
+        kind, variantNo: useVar, subjectId: useSubj, minutes: resume?.minutes ?? minutes, seed, pairId: usePair, sections: [section], initial: resume,
+      });
+      return;
+    }
+
     const sections = await buildExam(usePair, seed);
     setLoading(null);
-    setRun({ title: resume?.title ?? (kind === 'weekly' ? `№${testNo} сынақ тест` : 'Пробный ҰБТ'), kind, testNo, seed, pairId: usePair, sections, initial: resume });
+    setRun({
+      title: resume?.title ?? (kind === 'weekly' ? `№${testNo} сынақ тест` : 'Пробный ҰБТ'),
+      kind, testNo, minutes: resume?.minutes ?? EXAM_MINUTES, seed, pairId: usePair, sections, initial: resume,
+    });
   };
+
+  const openHard = async (variantNo: number) => {
+    setLoading(`hard-${variantNo}`);
+    const sections = await buildHardExam(pairId, variantNo);
+    setLoading(null);
+    setRun({
+      title: `№${variantNo} Күрделі ҰБТ · 2026`,
+      kind: 'hard', variantNo, minutes: EXAM_MINUTES, seed: `hard-${variantNo}-${pairId}`, pairId, sections,
+    });
+  };
+
+  const openSubjectHard = async (subjectId: string, variantNo: number) => {
+    setLoading(`subj-${subjectId}-${variantNo}`);
+    const { section, minutes } = await buildSubjectHardExam(subjectId, variantNo);
+    setLoading(null);
+    setRun({
+      title: `${subjectMeta(subjectId)?.kk ?? subjectId} · Нұсқа №${variantNo}`,
+      kind: 'subject', variantNo, subjectId, minutes, seed: `subj-${subjectId}-${variantNo}`, pairId, sections: [section],
+    });
+  };
+
   const persist = (st: ExamState) => {
     if (!run) return;
-    const d: ExamDraft = { ...st, seed: run.seed, pairId: run.pairId, kind: run.kind, testNo: run.testNo, title: run.title, savedAt: new Date().toISOString() };
+    const d: ExamDraft = {
+      ...st, seed: run.seed, pairId: run.pairId, kind: run.kind, testNo: run.testNo,
+      variantNo: run.variantNo, subjectId: run.subjectId, minutes: run.minutes, title: run.title, savedAt: new Date().toISOString(),
+    };
     saveDraft(d); setDraft(d);
   };
+
   const finish = (st: ExamState) => {
     if (!run) return;
     const sec = score(run.sections, st.answers);
-    const seconds = EXAM_MINUTES * 60 - Math.max(0, st.left);
-    const previous = results.find((r) => r.kind === run.kind);
-    const r: ExamResult = { id: `r${Date.now()}`, kind: run.kind, testNo: run.testNo, pairId: run.pairId, at: new Date().toISOString(), sections: sec,
-      total: sec.reduce((n, s) => n + s.points, 0), maxTotal: sec.reduce((n, s) => n + s.maxPoints, 0), seconds };
+    const seconds = run.minutes * 60 - Math.max(0, st.left);
+    const previous = results.find((r) => r.kind === run.kind && (run.kind !== 'subject' || r.subjectId === run.subjectId));
+    const r: ExamResult = {
+      id: `r${Date.now()}`, kind: run.kind, testNo: run.testNo, variantNo: run.variantNo, subjectId: run.subjectId,
+      pairId: run.pairId, at: new Date().toISOString(), sections: sec,
+      total: sec.reduce((n, s) => n + s.points, 0), maxTotal: sec.reduce((n, s) => n + s.maxPoints, 0), seconds,
+    };
     saveResult(r); saveDraft(null); setDraft(null);
     memeFinale(r.total / Math.max(1, r.maxTotal));
     // Every answered question also counts for its official topic on the knowledge map.
     recordTopicAnswers(run.sections.flatMap((s) => s.questions
-      .filter((q) => st.answers[q.id] !== undefined && !Array.isArray(q.answer))
-      .map((q) => ({ topicId: q.topicId, ok: st.answers[q.id] === q.answer }))));
+      .filter((q) => st.answers[q.id] !== undefined)
+      .map((q) => ({ topicId: q.topicId, ok: isExactRight(q, st.answers[q.id]) }))));
     setResults(loadResults());
     setResult({ r, sections: run.sections, st, previous });
     setRun(null);
@@ -131,14 +202,25 @@ export function UntHub() {
               ))}
             </div>
           ) : <p className="ux-muted">Алғашқы сынақты тапсырсаң, мұнда әр нәтиже бланктегі белгі сияқты толады: бір дөңгелек — 20 балл.</p>}
-          <button type="button" className="ln-btn ln-btn--ghost ux-paper-btn" onClick={() => (pro ? open('mock') : setGate('Жаңа сұрақтармен пробный ҰБТ-ны шексіз тапсыру Pro-да. Тегін тарифте осы аптаның сынақ тесті ашық.'))} disabled={!!loading}>
-            <GraduationCap size={18} aria-hidden="true" />{loading === 'mock' ? 'Дайындалуда…' : 'Пробный ҰБТ (жаңа сұрақтар)'}
-          </button>
+          <div className="ux-paper-actions">
+            <button type="button" className="ln-btn ln-btn--ghost ux-paper-btn" onClick={() => (pro ? open('mock') : setGate('Жаңа сұрақтармен пробный ҰБТ-ны шексіз тапсыру Pro-да. Тегін тарифте осы аптаның сынақ тесті ашық.'))} disabled={!!loading}>
+              <GraduationCap size={18} aria-hidden="true" />{loading === 'mock' ? 'Дайындалуда…' : 'Пробный ҰБТ (жаңа сұрақтар)'}
+            </button>
+            <button type="button" className="ln-btn ux-paper-btn" onClick={() => setTab('hard')}>
+              <Flame size={18} aria-hidden="true" />Күрделі нұсқалар · 2026
+            </button>
+          </div>
         </article>
       </div>
 
       <div className="ln-filter ux-tabbar" role="tablist" aria-label="ҰБТ бөлімдері">
-        {([['tests', 'Сынақ кестесі', CalendarDays], ['chance', 'Түсу мүмкіндігі', Target], ['pulse', 'Стресс-тест', HeartPulse], ['chat', 'SQUAD көмекші', MessageCircle]] as const).map(([id, label, Icon]) => (
+        {([
+          ['tests', 'Сынақ кестесі', CalendarDays],
+          ['hard', 'Күрделі нұсқалар 2026', Flame],
+          ['chance', 'Түсу мүмкіндігі', Target],
+          ['pulse', 'Стресс-тест', HeartPulse],
+          ['chat', 'SQUAD көмекші', MessageCircle],
+        ] as const).map(([id, label, Icon]) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} aria-pressed={tab === id} onClick={() => setTab(id)}><Icon size={16} aria-hidden="true" /> {label}</button>
         ))}
       </div>
@@ -158,6 +240,102 @@ export function UntHub() {
             );
           })}
         </ol>
+      )}
+
+      {tab === 'hard' && (
+        <div className="ux-hard-wrap">
+          <section className="ux-paper ux-hard-head">
+            <div>
+              <h2>Нағыз ҰТО-2026 күрделі нұсқалары (120 сұрақ · 140 балл)</h2>
+              <p className="ux-muted">Бейіндік пәндердің соңғы 31–40 тапсырмалары — 2 баллдық көпжауапты сұрақтар (1 қате = 1 балл, толық дұрыс = 2 балл).</p>
+            </div>
+            <label className="ux-ticket-pair">Бейіндік пәндер жұбы
+              <select value={pairId} onChange={(e) => choosePair(e.target.value)}>
+                {PAIRS.map((pp) => <option key={pp.id} value={pp.id}>{pairName(pp.id)}</option>)}
+              </select>
+            </label>
+          </section>
+
+          <div className="ux-hard-grid">
+            {HARD_VARIANTS.map((v) => {
+              const unlocked = !!v.free || pro;
+              const best = results
+                .filter((r) => r.kind === 'hard' && r.variantNo === v.no && r.pairId === pairId)
+                .reduce((m, r) => Math.max(m, r.total), -1);
+              return (
+                <article key={v.no} className="ux-hard-card" data-free={v.free || undefined}>
+                  <div className="ux-hard-top">
+                    <span className="ux-hard-code">{v.code}</span>
+                    <span className="ux-hard-tag">{v.free ? 'Тегін' : v.tag}</span>
+                  </div>
+                  <h3>{v.title}</h3>
+                  <p>{v.subtitle}</p>
+                  <div className="ux-hard-foot">
+                    <span>120 сұрақ · 140 балл{best >= 0 ? ` · Үздік: ${best}` : ''}</span>
+                    <button
+                      type="button"
+                      className="ln-btn"
+                      disabled={!!loading}
+                      onClick={() => (unlocked ? openHard(v.no) : setGate(`«${v.title}» және барлық күрделі ҰТО-2026 нұсқалары Pro-да ашық. Тегін тарифте №101–№103 нұсқалары толық қолжетімді.`))}
+                    >
+                      {!unlocked && <Lock size={14} aria-hidden="true" />}
+                      {loading === `hard-${v.no}` ? 'Жүктелуде…' : 'Бастау'}
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <section className="ux-subj-bank-head">
+            <h2>Барлық 16 пән бойынша күрделі сынақтар</h2>
+            <p className="ux-stub-sub">Әр пәннен 3 күрделі нұсқа (№1 тегін барлығына ашық). 13 бейіндік пәнде 2 баллдық көпжауапты блок қосылған.</p>
+          </section>
+
+          <div className="ux-subj-grid">
+            {SUBJECTS.map((subj) => {
+              const spec = subjectExamSpec(subj.id);
+              const totalQ = spec.single + spec.multi;
+              return (
+                <article key={subj.id} className="ux-subj-card">
+                  <div className="ux-subj-card-top">
+                    <span className="ux-subj-emoji" aria-hidden="true">{subj.emoji}</span>
+                    <div>
+                      <strong>{subj.kk}</strong>
+                      <small>
+                        {totalQ} сұрақ · {spec.maxPoints} балл · {spec.minutes} мин
+                        {spec.multi > 0 ? ' · Көпжауапты (2 балл)' : ' · Міндетті пән'}
+                      </small>
+                    </div>
+                  </div>
+                  <div className="ux-subj-vars">
+                    {Array.from({ length: SUBJECT_VARIANT_COUNT }, (_, idx) => {
+                      const vNo = idx + 1;
+                      const unlocked = vNo === 1 || pro;
+                      const bestSubj = results
+                        .filter((r) => r.kind === 'subject' && r.subjectId === subj.id && r.variantNo === vNo)
+                        .reduce((m, r) => Math.max(m, r.total), -1);
+                      return (
+                        <button
+                          key={vNo}
+                          type="button"
+                          className="ux-var-btn"
+                          data-done={bestSubj >= 0 || undefined}
+                          disabled={!!loading}
+                          onClick={() => (unlocked ? openSubjectHard(subj.id, vNo) : setGate(`«${subj.kk} · Күрделі нұсқа №${vNo}» Pro тарифінде ашылады. Барлық 16 пәннің №1 нұсқасы тегін.`))}
+                        >
+                          {!unlocked && <Lock size={12} aria-hidden="true" />}
+                          <span>{loading === `subj-${subj.id}-${vNo}` ? '…' : `Нұсқа №${vNo}`}</span>
+                          {bestSubj >= 0 && <small>{bestSubj}/{spec.maxPoints}</small>}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
       )}
 
       {tab === 'chance' && !pro && (
@@ -197,7 +375,7 @@ export function UntHub() {
 
       {tab === 'chat' && <SquadChat onUpgrade={() => setActiveTab('subscription')} />}
 
-      {run && <ExamPlayer title={run.title} sections={run.sections} minutes={EXAM_MINUTES} initial={run.initial}
+      {run && <ExamPlayer title={run.title} sections={run.sections} minutes={run.minutes} initial={run.initial}
         onChange={persist} onFinish={finish} onClose={() => setRun(null)} />}
       {gate && <ProGate reason={gate} onClose={() => setGate(null)} />}
       {result && <ResultView {...result} full={pro} onUpgrade={() => setActiveTab('subscription')} onStudy={() => setActiveTab('subjects')} onClose={() => setResult(null)} />}

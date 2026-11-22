@@ -1,5 +1,5 @@
 import { PROFILE_COMBINATIONS } from '../../curriculum/registry';
-import { loadSubjectQuestions, subjectMeta } from '../../data/subjects/registry';
+import { subjectMeta } from '../../data/subjects/meta';
 import type { SubjectQuestion } from '../../data/subjects/types';
 
 /** Full ҰБТ: three mandatory subjects and a profile pair (2026 format). */
@@ -15,11 +15,15 @@ export const EXAM_MINUTES = 240;
 /** Profile pairs from the official list, without German and French. */
 export const PAIRS = PROFILE_COMBINATIONS.filter((p) => !p.subjects.some((s) => s === 'german' || s === 'french'));
 
+export type AnswerValue = number | number[];
+
 export interface ExamSection { subjectId: string; name: string; questions: SubjectQuestion[]; maxPoints: number; wanted: number }
 export interface ExamResult {
   id: string;
-  kind: 'mock' | 'weekly';
+  kind: 'mock' | 'weekly' | 'hard' | 'subject';
   testNo?: number;
+  variantNo?: number;
+  subjectId?: string;
   pairId: string;
   at: string;
   sections: { subjectId: string; correct: number; total: number; points: number; maxPoints: number; seconds?: number }[];
@@ -31,13 +35,51 @@ export interface ExamResult {
 
 /** What the learner did during a run; kept in a draft so a reload can resume. */
 export interface ExamState {
-  answers: Record<string, number>;
+  answers: Record<string, AnswerValue>;
   flags: string[];
   struck: Record<string, number[]>;
   times: Record<string, number>;
   left: number;
 }
-export interface ExamDraft extends ExamState { seed: string; pairId: string; kind: ExamResult['kind']; testNo?: number; title: string; savedAt: string }
+export interface ExamDraft extends ExamState {
+  seed: string;
+  pairId: string;
+  kind: ExamResult['kind'];
+  testNo?: number;
+  variantNo?: number;
+  subjectId?: string;
+  minutes?: number;
+  title: string;
+  savedAt: string;
+}
+
+export const isMultiQuestion = (q: SubjectQuestion): q is SubjectQuestion & { answer: number[] } => Array.isArray(q.answer);
+export const questionMaxPoints = (q: SubjectQuestion): number => (Array.isArray(q.answer) ? 2 : 1);
+export const isAnswered = (v: AnswerValue | undefined): boolean =>
+  typeof v === 'number' || (Array.isArray(v) && v.length > 0);
+
+/**
+ * Official ҰТО rubric:
+ * - Single-answer item: 1 pt for exact match, 0 otherwise.
+ * - Multi-answer item (up to 3 options, max 2 pts): 2 pts for exact set,
+ *   1 pt when total missing+extra mistakes equal 1, 0 pts otherwise.
+ */
+export function scoreQuestion(q: SubjectQuestion, given: AnswerValue | undefined): number {
+  const ans = q.answer;
+  if (!Array.isArray(ans)) {
+    return typeof given === 'number' && given === ans ? 1 : 0;
+  }
+  const picked = Array.isArray(given) ? [...new Set(given)] : [];
+  if (picked.length === 0) return 0;
+  const missing = ans.filter((k) => !picked.includes(k)).length;
+  const extra = picked.filter((k) => !ans.includes(k)).length;
+  const diff = missing + extra;
+  return diff === 0 ? 2 : diff === 1 ? 1 : 0;
+}
+
+export function isExactRight(q: SubjectQuestion, given: AnswerValue | undefined): boolean {
+  return scoreQuestion(q, given) === questionMaxPoints(q);
+}
 
 const DRAFT_KEY = 'ubt-exam-draft-v1';
 export function loadDraft(): ExamDraft | null {
@@ -55,7 +97,7 @@ export function analyse(sections: ExamSection[], st: ExamState) {
   const timed: { id: string; subjectId: string; text: string; seconds: number; right: boolean }[] = [];
   for (const s of sections) {
     for (const q of s.questions) {
-      const right = st.answers[q.id] === q.answer;
+      const right = isExactRight(q, st.answers[q.id]);
       const k = `${s.subjectId}|${q.topicId}`;
       const t = topics.get(k) ?? { subjectId: s.subjectId, topicId: q.topicId, right: 0, total: 0 };
       t.total++; if (right) t.right++; topics.set(k, t);
@@ -79,15 +121,18 @@ function rng(seedText: string) {
   };
 }
 
-/** Picks `count` single-answer questions spread over all topics (round robin), shuffled by seed. */
-export function pick(pool: SubjectQuestion[], count: number, seed: string): SubjectQuestion[] {
+function roundRobin(pool: SubjectQuestion[], count: number, seed: string): SubjectQuestion[] {
+  if (count <= 0 || !pool.length) return [];
   const r = rng(seed);
   const byTopic = new Map<string, SubjectQuestion[]>();
   for (const q of pool) {
-    if (Array.isArray(q.answer)) continue;
     (byTopic.get(q.topicId) ?? byTopic.set(q.topicId, []).get(q.topicId)!).push(q);
   }
-  const lists = [...byTopic.values()].map((l) => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; });
+  const lists = [...byTopic.values()].map((l) => {
+    const a = [...l];
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  });
   for (let i = lists.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [lists[i], lists[j]] = [lists[j], lists[i]]; }
   const out: SubjectQuestion[] = [];
   for (let round = 0; out.length < count && lists.some((l) => l.length > round); round++) {
@@ -96,7 +141,74 @@ export function pick(pool: SubjectQuestion[], count: number, seed: string): Subj
   return out;
 }
 
+function rankedPick(pool: SubjectQuestion[], count: number, seed: string): SubjectQuestion[] {
+  if (count <= 0 || !pool.length) return [];
+  const out: SubjectQuestion[] = [];
+  const used = new Set<string>();
+  for (const tier of ['hard', 'medium', 'easy'] as const) {
+    if (out.length >= count) break;
+    const candidates = pool.filter((q) => q.difficulty === tier && !used.has(q.id));
+    for (const q of roundRobin(candidates, count - out.length, `${seed}|${tier}`)) {
+      if (out.length >= count) break;
+      used.add(q.id);
+      out.push(q);
+    }
+  }
+  return out;
+}
+
+/** Picks `count` single-answer questions spread over all topics (round robin), shuffled by seed. */
+export function pick(pool: SubjectQuestion[], count: number, seed: string): SubjectQuestion[] {
+  return roundRobin(pool.filter((q) => !Array.isArray(q.answer)), count, seed);
+}
+
+/**
+ * Picks hard official-style questions prioritized by difficulty (`hard` → `medium` → `easy`)
+ * across all topics: single-answer items first, followed by 2-point multi-answer items.
+ */
+export function pickHard(pool: SubjectQuestion[], singleCount: number, multiCount: number, seed: string): SubjectQuestion[] {
+  const singlesPool = pool.filter((q) => !Array.isArray(q.answer));
+  const multiPool = pool.filter((q) => Array.isArray(q.answer));
+  const selectedMulti = multiCount > 0 ? rankedPick(multiPool, multiCount, `${seed}|multi`) : [];
+  const topUp = Math.max(0, multiCount - selectedMulti.length);
+  const selectedSingle = rankedPick(singlesPool, singleCount + topUp, `${seed}|single`);
+  return [...selectedSingle, ...selectedMulti];
+}
+
+export interface HardVariantSpec {
+  no: number;
+  code: string;
+  title: string;
+  subtitle: string;
+  tag: string;
+  free?: boolean;
+}
+
+export const HARD_VARIANTS: HardVariantSpec[] = [
+  { no: 101, code: 'NTC-2026 · 01', title: 'Нұсқа №101 · Қаңтар легі', subtitle: 'ҰТО-2026 күрделілік деңгейі: 2-баллды көпжауапты сұрақтар, контекст және логикалық тұзақтар', tag: 'Хит · Тегін', free: true },
+  { no: 102, code: 'NTC-2026 · 02', title: 'Нұсқа №102 · Наурыз легі', subtitle: 'Бейіндік пәндердің күрделі есептері, дереккөздер мен нормативтік актілер', tag: 'Тегін', free: true },
+  { no: 103, code: 'NTC-2026 · 03', title: 'Нұсқа №103 · Грант шегі 115+', subtitle: 'Талдамалы мәтіндер, аралас теңдеулер мен хронологиялық салыстыру', tag: 'Тегін', free: true },
+  { no: 104, code: 'NTC-2026 · 04', title: 'Нұсқа №104 · Мамыр-1', subtitle: 'Жоғары күрделіліктегі іріктеу: көпсалалы комбинаторика және реакция тізбектері', tag: 'Hard 2026' },
+  { no: 105, code: 'NTC-2026 · 05', title: 'Нұсқа №105 · Мамыр-2', subtitle: 'Қиын контекстік тапсырмалар, параметрлер және ғылыми салыстырулар', tag: 'Hard 2026' },
+  { no: 106, code: 'NTC-2026 · 06', title: 'Нұсқа №106 · Маусым легі', subtitle: 'Негізгі грант байқауы форматы: жылдамдық пен дәлдікке арналған күрделі жинақ', tag: 'Hard 2026' },
+  { no: 107, code: 'NTC-2026 · 07', title: 'Нұсқа №107 · Олимпиада қоры', subtitle: 'Ең жиі қате жіберілетін тақырыптар мен күрделі тұжырымдамалар', tag: 'Ultra Hard' },
+  { no: 108, code: 'NTC-2026 · 08', title: 'Нұсқа №108 · Апелляция сүзгісі', subtitle: 'Айлакер дистракторлары бар 31–40 көпжауапты блоктарға екпін', tag: 'Ultra Hard' },
+  { no: 109, code: 'NTC-2026 · 09', title: 'Нұсқа №109 · 125+ мақсат', subtitle: 'Кешенді аралас нұсқа: барлық міндетті + терең бейіндік блоктар', tag: 'Ultra Hard' },
+  { no: 110, code: 'NTC-2026 · 10', title: 'Нұсқа №110 · Финалдық емтихан', subtitle: '2026 жылғы басты грант сынағына теңестірілген қорытынды нұсқа', tag: 'Финал' },
+];
+
+export const SUBJECT_VARIANT_COUNT = 3;
+
+export function subjectExamSpec(subjectId: string) {
+  if (subjectId === 'history') return { single: 20, multi: 0, maxPoints: 20, minutes: 35 };
+  if (subjectId === 'math_literacy' || subjectId === 'reading_literacy') {
+    return { single: 10, multi: 0, maxPoints: 10, minutes: 25 };
+  }
+  return { single: 30, multi: 10, maxPoints: 50, minutes: 90 };
+}
+
 export async function buildExam(pairId: string, seed: string): Promise<ExamSection[]> {
+  const { loadSubjectQuestions } = await import('../../data/subjects/registry');
   const pair = PAIRS.find((p) => p.id === pairId) ?? PAIRS[0];
   const plan = [
     ...MANDATORY.map((m) => ({ id: m.id as string, count: m.count as number, maxPoints: m.maxPoints as number })),
@@ -108,16 +220,54 @@ export async function buildExam(pairId: string, seed: string): Promise<ExamSecti
   }));
 }
 
+/** Builds a full 120-task / exact 140-point hard authentic 2026 UNT variant (with 2-pt multi-answer items). */
+export async function buildHardExam(pairId: string, variantNo: number): Promise<ExamSection[]> {
+  const { loadSubjectQuestions } = await import('../../data/subjects/registry');
+  const pair = PAIRS.find((p) => p.id === pairId) ?? PAIRS[0];
+  const plan = [
+    ...MANDATORY.map((m) => ({ id: m.id as string, single: m.count as number, multi: 0, maxPoints: m.maxPoints as number })),
+    ...pair.subjects.map((id) => ({ id, single: 30, multi: 10, maxPoints: PROFILE_POINTS })),
+  ];
+  return Promise.all(plan.map(async (p) => {
+    const pool = await loadSubjectQuestions(p.id).catch(() => [] as SubjectQuestion[]);
+    const questions = pickHard(pool, p.single, p.multi, `hard-2026-v${variantNo}|${p.id}`);
+    return { subjectId: p.id, name: subjectMeta(p.id)?.kk ?? p.id, questions, maxPoints: p.maxPoints, wanted: p.single + p.multi };
+  }));
+}
+
+/** Builds a standalone hard practice variant for any of the 16 subjects. */
+export async function buildSubjectHardExam(subjectId: string, variantNo: number): Promise<{ section: ExamSection; minutes: number }> {
+  const { loadSubjectQuestions } = await import('../../data/subjects/registry');
+  const spec = subjectExamSpec(subjectId);
+  const pool = await loadSubjectQuestions(subjectId).catch(() => [] as SubjectQuestion[]);
+  const questions = pickHard(pool, spec.single, spec.multi, `subj-hard-2026-v${variantNo}|${subjectId}`);
+  return {
+    minutes: spec.minutes,
+    section: {
+      subjectId,
+      name: subjectMeta(subjectId)?.kk ?? subjectId,
+      questions,
+      maxPoints: spec.maxPoints,
+      wanted: spec.single + spec.multi,
+    },
+  };
+}
+
 /**
- * Points: one per right answer in mandatory subjects. Profile subjects have 50 points for 40 tasks
- * in the real test (matching and multiple-answer items are worth 2); our bank is single-answer,
- * so profile points are scaled to 50 and the result is shown as an estimate.
+ * Points: uses exact ҰТО rubric (1 pt single, 2/1/0 pts multi) when section items sum to
+ * `s.maxPoints` (e.g. 30×1 + 10×2 = 50), or scales proportionally for single-only mocks.
  */
-export function score(sections: ExamSection[], answers: Record<string, number>): ExamResult['sections'] {
+export function score(sections: ExamSection[], answers: Record<string, AnswerValue>): ExamResult['sections'] {
   return sections.map((s) => {
-    const correct = s.questions.filter((q) => answers[q.id] === q.answer).length;
+    const rawPoints = s.questions.reduce((sum, q) => sum + scoreQuestion(q, answers[q.id]), 0);
+    const rawMax = s.questions.reduce((sum, q) => sum + questionMaxPoints(q), 0);
+    const correct = s.questions.filter((q) => isExactRight(q, answers[q.id])).length;
     const total = s.questions.length;
-    const points = total ? Math.round((correct / s.wanted) * s.maxPoints) : 0;
+    const points = !total
+      ? 0
+      : rawMax === s.maxPoints
+        ? rawPoints
+        : Math.round((rawPoints / Math.max(1, rawMax)) * s.maxPoints);
     return { subjectId: s.subjectId, correct, total, points, maxPoints: total ? s.maxPoints : 0 };
   });
 }

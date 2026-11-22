@@ -15,6 +15,7 @@ import {
 import { formatPrice, IELTS_FREE_AI_CHECKS, IELTS_PRICE_KZT } from './config';
 import { EXAM_TRAPS, PARAPHRASE_UPGRADES } from './data/bandVault';
 import { BOOK } from './data/book';
+import { IDIOMS } from './data/idioms';
 import { LESSON_BY_ID, LESSONS, lessonsOf, MODULES } from './data/course';
 import { LISTENING_SETS } from './data/listening';
 import { MOCK_TESTS } from './data/mocks';
@@ -55,6 +56,7 @@ const ListeningTrainer = React.lazy(() => import('./trainers/ListeningTrainer').
 const WritingLab = React.lazy(() => import('./trainers/WritingLab').then((m) => ({ default: m.WritingLab })));
 const SpeakingSim = React.lazy(() => import('./trainers/SpeakingSim').then((m) => ({ default: m.SpeakingSim })));
 const VocabTrainer = React.lazy(() => import('./trainers/VocabTrainer').then((m) => ({ default: m.VocabTrainer })));
+const IdiomsLab = React.lazy(() => import('./trainers/IdiomsLab').then((m) => ({ default: m.IdiomsLab })));
 const TextbookReader = React.lazy(() => import('./trainers/TextbookReader').then((m) => ({ default: m.TextbookReader })));
 const MockTest = React.lazy(() => import('./trainers/MockTest').then((m) => ({ default: m.MockTest })));
 const ShadowingStudio = React.lazy(() => import('./trainers/ShadowingStudio').then((m) => ({ default: m.ShadowingStudio })));
@@ -67,7 +69,7 @@ const BandCalculator = React.lazy(() => import('./trainers/BandCalculator').then
 const IeltsAdmin = React.lazy(() => import('./IeltsAdmin').then((m) => ({ default: m.IeltsAdmin })));
 
 type ToolId =
-  | 'mock' | 'shadowing' | 'vault' | 'textbook'
+  | 'mock' | 'shadowing' | 'vault' | 'idioms' | 'textbook'
   | 'reading' | 'listening' | 'writing' | 'speaking'
   | 'call' | 'vocab' | 'book' | 'podcast' | 'songs' | 'calc';
 
@@ -375,6 +377,7 @@ export function IeltsCourseMain() {
     : view.name === 'mock' ? <MockTest {...trainerProps} />
     : view.name === 'shadowing' ? <ShadowingStudio {...trainerProps} />
     : view.name === 'vault' ? <BandVault {...trainerProps} />
+    : view.name === 'idioms' ? <IdiomsLab onBack={home} />
     : view.name === 'reading' ? <ReadingTrainer {...trainerProps} />
     : view.name === 'listening' ? <ListeningTrainer {...trainerProps} />
     : view.name === 'writing' ? <WritingLab {...trainerProps} />
@@ -475,6 +478,15 @@ export function IeltsCourseMain() {
       icon: <Languages />, tone: 'blue', title: t(['Словарь', 'Сөздік']),
       text: ['Карточки A1–C2 с переводом. Повтор тогда, когда слово забывается.', 'Аудармасы бар A1–C2 карточкалары. Сөз ұмытыла бастағанда қайталау.'],
       meta: [`${vocabTotal} ${t([ruForm(vocabTotal, RU_WORD), 'сөз'])}`, vocabLearned ? `${t(['выучено', 'жатталды'])} ${vocabLearned}` : ''],
+    },
+    {
+      id: 'idioms', category: 'media', badge: `NEW · ${IDIOMS.length} ИДИОМ`, featured: true,
+      icon: <Sparkles />, tone: 'pink', title: t([`${IDIOMS.length}+ полезных идиом`, `${IDIOMS.length}+ пайдалы идиома`]),
+      text: [
+        'Живые идиомы для ҰБТ, IELTS Speaking и реального общения: перевод на RU/KZ, дословный смысл, карточки, озвучка и квиз.',
+        'ҰБТ, IELTS Speaking және еркін сөйлеуге арналған тірі идиомалар: RU/KZ аударма, сөзбе-сөз мәні, карточкалар, дыбыстау және квиз.',
+      ],
+      meta: [`${IDIOMS.length} ${t(['идиом', 'идиома'])}`, '10 тем · Quiz'],
     },
     {
       id: 'book', category: 'media',

@@ -57,6 +57,7 @@ const TrainerMain = React.lazy(() => import('./features/trainer/TrainerMain').th
 const LibraryMain = React.lazy(() => import('./features/library/LibraryMain').then(module => ({default:module.LibraryMain})));
 const FeedbackHost = React.lazy(() => import('./features/feedback/FeedbackHost').then(module => ({default:module.FeedbackHost})));
 const IeltsCourseMain = React.lazy(() => import('./features/ielts/IeltsCourseMain').then(module => ({default:module.IeltsCourseMain})));
+const IdiomsLab = React.lazy(() => import('./features/ielts/trainers/IdiomsLab').then(module => ({default:module.IdiomsLab})));
 
 // A student who signed in on this device before skips the guest landing: the
 // cabinet frame shows at once while Firebase restores the session, and the
@@ -156,6 +157,8 @@ const AppContent: React.FC = () => {
           setActiveTab('djt_course');
         } else if (tabParam === 'ielts' || tabParam === 'ielts-course' || tabParam === 'ielts_course') {
           setActiveTab('ielts_course');
+        } else if (tabParam === 'idioms' || tabParam === 'idiom') {
+          setActiveTab('idioms');
         } else if (tabParam === 'squad-story' || tabParam === 'squad_story' || tabParam === 'story') {
           setActiveTab('courses'); // the physics story course was removed
         } else if (tabParam === 'mock-unt' || tabParam === 'mock_unt') {
@@ -213,6 +216,8 @@ const AppContent: React.FC = () => {
         return <AlinurDjtCourseMain />;
       case 'ielts_course':
         return <IeltsCourseMain />;
+      case 'idioms':
+        return <IdiomsLab standalone />;
       case 'history_chronicle':
       case 'squad_english':
       case 'squad_story':
