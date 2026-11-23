@@ -2,7 +2,10 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, BookOpen, Clock, Crown, X } from 'lucide-react';
 import { OFFICIAL_SPECIFICATIONS } from '../../curriculum/specifications';
 import { subjectMeta } from '../../data/subjects/registry';
-import { analyse, type ExamResult, type ExamSection, type ExamState } from './exam';
+import {
+  analyse, isAnswered, isExactRight, isMultiQuestion, questionMaxPoints, scoreQuestion,
+  type ExamResult, type ExamSection, type ExamState,
+} from './exam';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const topicName = (id: string) =>
@@ -34,11 +37,16 @@ export function ResultView({ r, sections, st, previous, full = true, onUpgrade, 
   const { weak, diff, slow } = useMemo(() => analyse(sections, st), [sections, st]);
   const [filter, setFilter] = useState<Filter>('wrong');
   const all = sections.flatMap((s) => s.questions.map((q) => ({ s, q })));
-  const items = all.filter(({ q }) => filter === 'all' ? true : filter === 'wrong' ? st.answers[q.id] !== undefined && st.answers[q.id] !== q.answer
-    : filter === 'flag' ? st.flags.includes(q.id) : st.answers[q.id] === undefined);
+  const items = all.filter(({ q }) => filter === 'all'
+    ? true
+    : filter === 'wrong'
+      ? isAnswered(st.answers[q.id]) && !isExactRight(q, st.answers[q.id])
+      : filter === 'flag'
+        ? st.flags.includes(q.id)
+        : !isAnswered(st.answers[q.id]));
   const delta = previous ? r.total - previous.total : null;
   const used = r.seconds ?? 0;
-  const counted = Math.max(1, Object.keys(st.answers).length);
+  const counted = Math.max(1, Object.values(st.answers).filter((v) => isAnswered(v)).length);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
@@ -56,7 +64,15 @@ export function ResultView({ r, sections, st, previous, full = true, onUpgrade, 
             <strong>{shown}</strong><span>/ {r.maxTotal}</span>
           </div>
           <div className="ux-score-side">
-            <h2>{r.kind === 'weekly' ? `№${r.testNo} сынақ тест` : 'Пробный ҰБТ'}</h2>
+            <h2>
+              {r.kind === 'weekly'
+                ? `№${r.testNo} сынақ тест`
+                : r.kind === 'hard'
+                  ? `№${r.variantNo} Күрделі ҰБТ · 2026`
+                  : r.kind === 'subject'
+                    ? `${subjectMeta(r.subjectId ?? '')?.kk ?? r.subjectId} · Күрделі нұсқа №${r.variantNo}`
+                    : 'Пробный ҰБТ'}
+            </h2>
             <p>Болжамды балл. {delta === null ? 'Бұл сенің алғашқы нәтижең.' : delta === 0 ? 'Алдыңғы нәтижеңмен бірдей.' : null}</p>
             {delta !== null && delta !== 0 && (
               <p className="ux-delta" data-up={delta > 0 || undefined}>
@@ -146,16 +162,29 @@ export function ResultView({ r, sections, st, previous, full = true, onUpgrade, 
             <ol className="ux-review-list">
               {items.slice(0, 150).map(({ s, q }) => {
                 const mine = st.answers[q.id];
+                const pts = scoreQuestion(q, mine);
+                const maxPts = questionMaxPoints(q);
                 return (
                   <li key={q.id}>
-                    <small>{s.name}</small>
+                    <div className="ux-review-item-meta">
+                      <small>{s.name}</small>
+                      {isMultiQuestion(q) && (
+                        <span className="ux-review-pts" data-full={pts === maxPts || undefined} data-half={pts === 1 || undefined}>
+                          {pts}/{maxPts} балл
+                        </span>
+                      )}
+                    </div>
                     <p className="ux-review-q">{q.text}</p>
                     <div className="ux-review-opts">
-                      {q.options.map((o, i) => (
-                        <span key={i} data-right={i === q.answer || undefined} data-mine={i === mine && i !== q.answer || undefined}>
-                          <i>{LETTERS[i]}</i>{o}
-                        </span>
-                      ))}
+                      {q.options.map((o, i) => {
+                        const isRightOpt = Array.isArray(q.answer) ? q.answer.includes(i) : q.answer === i;
+                        const isMineOpt = Array.isArray(mine) ? mine.includes(i) : mine === i;
+                        return (
+                          <span key={i} data-right={isRightOpt || undefined} data-mine={(isMineOpt && !isRightOpt) || undefined}>
+                            <i>{LETTERS[i]}</i>{o}
+                          </span>
+                        );
+                      })}
                     </div>
                     <p className="ux-muted">{q.explanation}</p>
                   </li>

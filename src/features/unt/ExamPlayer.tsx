@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Bookmark, ClipboardList, Clock, Keyboard, X } from 'lucide-react';
-import type { ExamSection, ExamState } from './exam';
+import type { SubjectQuestion } from '../../data/subjects/types';
+import { isAnswered, isMultiQuestion, type AnswerValue, type ExamSection, type ExamState } from './exam';
 import { ReportFlag } from '../feedback/ReportFlag';
 import { ExamTools } from './tools/ExamTools';
 
@@ -23,7 +24,7 @@ export function ExamPlayer({ title, sections, minutes, initial, onChange, onFini
   const live = useMemo(() => sections.filter((s) => s.questions.length), [sections]);
   const flat = useMemo(() => live.flatMap((s, si) => s.questions.map((q, qi) => ({ s, si, q, qi }))), [live]);
   const [at, setAt] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, number>>(initial?.answers ?? {});
+  const [answers, setAnswers] = useState<Record<string, AnswerValue>>(initial?.answers ?? {});
   const [flags, setFlags] = useState<string[]>(initial?.flags ?? []);
   const [struck, setStruck] = useState<Record<string, number[]>>(initial?.struck ?? {});
   const [left, setLeft] = useState(initial?.left ?? minutes * 60);
@@ -53,9 +54,29 @@ export function ExamPlayer({ title, sections, minutes, initial, onChange, onFini
     return () => { document.body.style.overflow = overflow; };
   }, []);
 
-  const answer = (id: string, i: number) => setAnswers((a) => {
-    if (a[id] !== i) return { ...a, [id]: i };
-    const { [id]: _, ...rest } = a;
+  const isPicked = (id: string, i: number) => {
+    const v = answers[id];
+    return Array.isArray(v) ? v.includes(i) : v === i;
+  };
+  const answer = (q: SubjectQuestion, i: number) => setAnswers((a) => {
+    const curVal = a[q.id];
+    if (Array.isArray(q.answer)) {
+      const prev = Array.isArray(curVal) ? curVal : [];
+      let next: number[];
+      if (prev.includes(i)) {
+        next = prev.filter((x) => x !== i);
+      } else {
+        if (prev.length >= 3) return a;
+        next = [...prev, i].sort((x, y) => x - y);
+      }
+      if (!next.length) {
+        const { [q.id]: _, ...rest } = a;
+        return rest;
+      }
+      return { ...a, [q.id]: next };
+    }
+    if (curVal !== i) return { ...a, [q.id]: i };
+    const { [q.id]: _, ...rest } = a;
     return rest;
   });
   const flag = (id: string) => setFlags((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id]));
@@ -71,7 +92,7 @@ export function ExamPlayer({ title, sections, minutes, initial, onChange, onFini
       const k = e.key.toLowerCase();
       const letter = 'abcdef'.indexOf(k);
       const n = letter >= 0 ? letter : Number(k) - 1;
-      if (n >= 0 && n < cur.q.options.length) { answer(cur.q.id, n); e.preventDefault(); }
+      if (n >= 0 && n < cur.q.options.length) { answer(cur.q, n); e.preventDefault(); }
       else if (k === 'arrowright') go(at + 1);
       else if (k === 'arrowleft') go(at - 1);
       else if (k === 'f') flag(cur.q.id);
@@ -81,8 +102,8 @@ export function ExamPlayer({ title, sections, minutes, initial, onChange, onFini
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  const answered = Object.keys(answers).length;
-  const flaggedLeft = flags.filter((f) => answers[f] === undefined).length;
+  const answered = flat.filter(({ q }) => isAnswered(answers[q.id])).length;
+  const flaggedLeft = flags.filter((f) => !isAnswered(answers[f])).length;
 
   const sheet = (
     <aside className="ux-sheet" aria-label="Жауап парағы">
@@ -103,9 +124,9 @@ export function ExamPlayer({ title, sections, minutes, initial, onChange, onFini
                   <div key={q.id} className="ux-row" data-current={idx === at || undefined} data-flag={flags.includes(q.id) || undefined}>
                     <button type="button" className="ux-row-no" onClick={() => { go(idx); setSheetOpen(false); }} aria-label={`${qi + 1}-сұраққа өту`}>{qi + 1}</button>
                     {q.options.map((_, i) => (
-                      <button key={i} type="button" className="ux-bubble" data-filled={answers[q.id] === i || undefined}
-                        aria-pressed={answers[q.id] === i} aria-label={`${qi + 1}-сұрақ, ${LETTERS[i]} нұсқасы`}
-                        onClick={() => { answer(q.id, i); go(idx); }}>{LETTERS[i]}</button>
+                      <button key={i} type="button" className="ux-bubble" data-filled={isPicked(q.id, i) || undefined}
+                        aria-pressed={isPicked(q.id, i)} aria-label={`${qi + 1}-сұрақ, ${LETTERS[i]} нұсқасы`}
+                        onClick={() => { answer(q, i); go(idx); }}>{LETTERS[i]}</button>
                     ))}
                   </div>
                 );
@@ -136,6 +157,12 @@ export function ExamPlayer({ title, sections, minutes, initial, onChange, onFini
               <div className="ux-q-meta">
                 <span>{cur.s.name}</span>
                 <span>{cur.qi + 1} / {cur.s.questions.length}</span>
+                <span className="ux-chip-diff" data-diff={cur.q.difficulty}>
+                  {cur.q.difficulty === 'hard' ? 'Қиын' : cur.q.difficulty === 'medium' ? 'Орта' : 'Жеңіл'}
+                </span>
+                {isMultiQuestion(cur.q) && (
+                  <span className="ux-chip-multi">Бірнеше жауап · 2 балл (3-ке дейін)</span>
+                )}
                 <button type="button" className="ux-flag" aria-pressed={flags.includes(cur.q.id)} onClick={() => flag(cur.q.id)}>
                   <Bookmark size={16} aria-hidden="true" fill={flags.includes(cur.q.id) ? 'currentColor' : 'none'} />{flags.includes(cur.q.id) ? 'Белгіленді' : 'Кейін қайту'}
                 </button>
@@ -145,10 +172,11 @@ export function ExamPlayer({ title, sections, minutes, initial, onChange, onFini
               <div className="ux-options">
                 {cur.q.options.map((o, i) => {
                   const off = struck[cur.q.id]?.includes(i);
+                  const picked = isPicked(cur.q.id, i);
                   return (
-                    <div key={i} className="ux-option" data-picked={answers[cur.q.id] === i || undefined} data-struck={off || undefined}>
-                      <button type="button" className="ux-option-main" onClick={() => answer(cur.q.id, i)} aria-pressed={answers[cur.q.id] === i}>
-                        <span className="ux-bubble" data-filled={answers[cur.q.id] === i || undefined} aria-hidden="true">{LETTERS[i]}</span>
+                    <div key={i} className="ux-option" data-picked={picked || undefined} data-struck={off || undefined}>
+                      <button type="button" className="ux-option-main" onClick={() => answer(cur.q, i)} aria-pressed={picked}>
+                        <span className="ux-bubble" data-filled={picked || undefined} aria-hidden="true">{LETTERS[i]}</span>
                         <span>{o}</span>
                       </button>
                       <button type="button" className="ux-strike" onClick={() => strike(cur.q.id, i)} aria-pressed={!!off}
@@ -175,7 +203,7 @@ export function ExamPlayer({ title, sections, minutes, initial, onChange, onFini
       {help && (
         <div className="ux-help" role="note">
           <strong>Пернелер</strong>
-          <span><kbd>1</kbd>–<kbd>5</kbd> не <kbd>A</kbd>–<kbd>E</kbd> жауап белгілеу</span>
+          <span><kbd>1</kbd>–<kbd>6</kbd> не <kbd>A</kbd>–<kbd>F</kbd> жауап белгілеу</span>
           <span><kbd>←</kbd> <kbd>→</kbd> сұрақтар арасында жүру</span>
           <span><kbd>F</kbd> кейін қайту белгісі</span>
           <span><kbd>×</kbd> қате деп ойлаған нұсқаны сызып тастау</span>
