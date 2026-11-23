@@ -241,6 +241,14 @@ export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } 
             </span>
             <ArrowRight aria-hidden="true" />
           </button>
+          <button type="button" className="db-author" onClick={() => app.setActiveTab('sat_prep')}>
+            <NotebookPen aria-hidden="true" />
+            <span>
+              <strong>SAT prep</strong>
+              <small>{t('Графиктер, миссиялар, пробник', 'Графики, миссии, пробник')}</small>
+            </span>
+            <ArrowRight aria-hidden="true" />
+          </button>
           <button type="button" className="db-author" onClick={() => app.setActiveTab('ielts_course')}>
             <Languages aria-hidden="true" />
             <span>

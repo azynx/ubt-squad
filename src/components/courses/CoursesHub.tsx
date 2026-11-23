@@ -10,7 +10,8 @@ import {
   Lock,
   ArrowRight,
   ShieldAlert,
-  Languages
+  Languages,
+  NotebookPen
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { checkAliCourseAccess, checkDjtCourseAccess } from '../../utils/courseAccess';
@@ -337,6 +338,34 @@ export const CoursesHub: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          {/* SAT: the notebook with the Visual Lab */}
+          <div className="group relative md:col-span-2 rounded-3xl bg-slate-900 border border-amber-500/40 hover:border-amber-400 p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-all shadow-xl">
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="w-13 h-13 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center font-black">
+                  <NotebookPen className="w-7 h-7 stroke-[2.5]" />
+                </div>
+                <span className="inline-flex items-center px-3 py-1 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-black uppercase tracking-wider">
+                  {tr('Жаңа курс', 'Новый курс')}
+                </span>
+              </div>
+              <h4 className="text-xl sm:text-2xl font-black text-white group-hover:text-amber-300 transition-colors">SAT prep</h4>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium">
+                {tr(
+                  'SAT-қа ағылшынша дайындық: бейімді пробник, шексіз жаттығу, қозғалатын графиктер, 3D фигуралар, миссиялар және қауымдастық.',
+                  'Подготовка к SAT на английском: адаптивный пробник, бесконечная практика, подвижные графики, 3D-фигуры, миссии и комьюнити.'
+                )}
+              </p>
+            </div>
+            <button
+              onClick={() => setActiveTab('sat_prep')}
+              className="shrink-0 py-3.5 px-6 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-lg cursor-pointer bg-amber-400 hover:bg-amber-300 text-slate-950"
+            >
+              <span>{tr('SAT дайындығын ашу', 'Открыть подготовку к SAT')}</span>
+              <ArrowRight className="w-4 h-4 stroke-[3]" />
+            </button>
+          </div>
+
           {/* IELTS: A1 → C2 (free diagnostic and first lessons, paid full course) */}
           <div className="group relative md:col-span-2 rounded-3xl bg-slate-900 border border-pink-500/40 hover:border-pink-400 p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-all shadow-xl">
             <div className="space-y-3 max-w-2xl">

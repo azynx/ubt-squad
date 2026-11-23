@@ -59,6 +59,8 @@ const FeedbackHost = React.lazy(() => import('./features/feedback/FeedbackHost')
 const IeltsCourseMain = React.lazy(() => import('./features/ielts/IeltsCourseMain').then(module => ({default:module.IeltsCourseMain})));
 const IdiomsLab = React.lazy(() => import('./features/ielts/trainers/IdiomsLab').then(module => ({default:module.IdiomsLab})));
 
+const SatMain = React.lazy(() => import('./features/sat/SatMain'));
+
 // A student who signed in on this device before skips the guest landing: the
 // cabinet frame shows at once while Firebase restores the session, and the
 // home chunk starts downloading in parallel instead of after auth.
@@ -157,6 +159,8 @@ const AppContent: React.FC = () => {
           setActiveTab('djt_course');
         } else if (tabParam === 'ielts' || tabParam === 'ielts-course' || tabParam === 'ielts_course') {
           setActiveTab('ielts_course');
+        } else if (tabParam === 'sat' || tabParam === 'sat-prep' || tabParam === 'sat_prep') {
+          setActiveTab('sat_prep');
         } else if (tabParam === 'idioms' || tabParam === 'idiom') {
           setActiveTab('idioms');
         } else if (tabParam === 'squad-story' || tabParam === 'squad_story' || tabParam === 'story') {
@@ -216,6 +220,8 @@ const AppContent: React.FC = () => {
         return <AlinurDjtCourseMain />;
       case 'ielts_course':
         return <IeltsCourseMain />;
+      case 'sat_prep':
+        return <SatMain />;
       case 'idioms':
         return <IdiomsLab standalone />;
       case 'history_chronicle':
@@ -330,7 +336,7 @@ const AppContent: React.FC = () => {
 
       <React.Suspense fallback={null}>
         {/* Floating curator widget (Ali); hidden where it would cover a composer, call controls or exam answers */}
-        {activeTab !== 'chat' && activeTab !== 'study' && activeTab !== 'mock_unt' && activeTab !== 'school' && (
+        {activeTab !== 'chat' && activeTab !== 'study' && activeTab !== 'mock_unt' && activeTab !== 'school' && activeTab !== 'sat_prep' && (
           <div className="squad-study-widget"><AliCuratorWidget /></div>
         )}
 

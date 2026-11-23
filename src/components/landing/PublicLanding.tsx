@@ -8,6 +8,7 @@ import { AnswerSheetDemo, PercentLab } from "./AnswerSheetDemo";
 import { ScrollChapters } from "./ScrollChapters";
 import { BrandMark } from "../shell/BrandMark";
 import { Annot, Doodle, Marquee } from "../../design/Doodle";
+import { useUiLocale } from "../../features/i18n/locale";
 import "./landing.css";
 
 const LANG_KEY = "ubt_landing_language";
@@ -69,6 +70,8 @@ export function PublicLanding() {
   const t = landingCopy[language];
   const s = landingStory[language];
   const menuTrigger = useRef<HTMLButtonElement>(null);
+  const [locale, setLocale] = useUiLocale();
+  const english = locale === "en";
 
   useEffect(() => {
     const previous = document.documentElement.lang;
@@ -85,14 +88,15 @@ export function PublicLanding() {
   useEffect(() => {
     const previous = document.title;
     // Kazakh title matches the static SEO title in index.html.
-    document.title =
-      language === "kk"
+    document.title = english
+      ? "UBT SQUAD — UNT and SAT prep platform"
+      : language === "kk"
         ? "UBT SQUAD — ҰБТ-ға дайындық платформасы"
         : `ҰБТ SQUAD — ${t.headline.join(" ")}`;
     return () => {
       document.title = previous;
     };
-  }, [language, t.headline]);
+  }, [language, english, t.headline]);
 
   const go = (id: string) => {
     setMenu(false);
@@ -121,7 +125,7 @@ export function PublicLanding() {
     ));
 
   return (
-    <div className="lp" lang={language} id="landing-top">
+    <div className="lp" lang={english ? "en" : language} id="landing-top">
       <a className="b-skip" href="#landing-main">
         {t.skip}
       </a>
@@ -137,9 +141,18 @@ export function PublicLanding() {
           </nav>
           <div className="lp-nav-actions">
             <div className="lp-lang" role="group" aria-label={t.lang}>
-              {(["kk", "ru"] as const).map((lang) => (
-                <button key={lang} type="button" aria-pressed={lang === language} onClick={() => setLanguage(lang)} lang={lang}>
-                  {lang === "kk" ? "KAZ" : "RU"}
+              {(["kk", "ru", "en"] as const).map((lang) => (
+                <button
+                  key={lang}
+                  type="button"
+                  aria-pressed={lang === locale}
+                  onClick={() => {
+                    setLanguage(lang === "ru" ? "ru" : "kk");
+                    setLocale(lang);
+                  }}
+                  lang={lang}
+                >
+                  {lang === "kk" ? "KAZ" : lang === "ru" ? "RU" : "EN"}
                 </button>
               ))}
             </div>

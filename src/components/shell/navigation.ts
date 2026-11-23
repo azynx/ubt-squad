@@ -19,6 +19,7 @@ import {
   LayoutGrid,
   MessageSquare,
   Send,
+  NotebookPen,
   Settings2,
   Shield,
   Sparkles,
@@ -30,7 +31,9 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { readUiLocale, setUiLocale } from '../../features/i18n/locale';
 
+/** The content language. English is a layer over Kazakh, see features/i18n/locale.ts. */
 export type ShellLanguage = 'kk' | 'ru';
 
 export interface NavItem {
@@ -98,6 +101,12 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
+    id: 'world',
+    kk: 'Халықаралық емтихандар',
+    ru: 'Международные экзамены',
+    items: [{ id: 'sat_prep', kk: 'SAT · дайындық', ru: 'SAT · подготовка', icon: NotebookPen }],
+  },
+  {
     id: 'squad',
     kk: 'SQUAD',
     ru: 'SQUAD',
@@ -124,7 +133,7 @@ export const NAV_GROUPS: NavGroup[] = [
 /** Mobile tab bar: four destinations plus the full menu. */
 export const TAB_BAR: NavItem[] = [
   NAV_GROUPS[0].items[0],
-  { id: 'courses', kk: 'Оқу', ru: 'Учёба', icon: GraduationCap, aliases: NAV_GROUPS[1].items.flatMap(item => [item.id, ...(item.aliases || [])]) },
+  { id: 'courses', kk: 'Оқу', ru: 'Учёба', icon: GraduationCap, aliases: [...NAV_GROUPS[1].items.flatMap(item => [item.id, ...(item.aliases || [])]), 'sat_prep'] },
   { id: 'study', kk: 'Бірге', ru: 'Вместе', icon: Video },
   { id: 'team', kk: 'Сквад', ru: 'Сквад', icon: Users, aliases: ['chat', 'battle', 'challenges', 'championship', 'clans'] },
 ];
@@ -133,15 +142,10 @@ export function isNavItemActive(item: NavItem, activeTab: string) {
   return activeTab === item.id || !!item.aliases?.includes(activeTab) || (item.id === 'courses' && activeTab.startsWith('learn:'));
 }
 
-const LANGUAGE_KEY = 'ubt_landing_language';
 const LANGUAGE_EVENT = 'ubt-language-change';
 
 function readLanguage(): ShellLanguage {
-  try {
-    return localStorage.getItem(LANGUAGE_KEY) === 'ru' ? 'ru' : 'kk';
-  } catch {
-    return 'kk';
-  }
+  return readUiLocale() === 'ru' ? 'ru' : 'kk';
 }
 
 /** Interface language for the shell, shared with the public landing preference. */
@@ -157,10 +161,7 @@ export function useShellLanguage(): [ShellLanguage, (next: ShellLanguage) => voi
     };
   }, []);
   const setLanguage = (next: ShellLanguage) => {
-    try {
-      localStorage.setItem(LANGUAGE_KEY, next);
-    } catch {}
-    window.dispatchEvent(new Event(LANGUAGE_EVENT));
+    setUiLocale(next);
   };
   return [language, setLanguage];
 }

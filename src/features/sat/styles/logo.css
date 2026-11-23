@@ -1,0 +1,185 @@
+/* SAT prep: the hanging emblem on top of the notebook. */
+
+.st-logo {
+  --card: clamp(80px, 22vw, 138px);
+  position: relative;
+  grid-column: 1 / -1;
+  height: calc(var(--card) * 1.22 + 92px);
+  user-select: none;
+}
+
+.st-logo-rail {
+  position: absolute;
+  top: 14px;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(#f4f1e8, #8c919d 55%, #3a3e48);
+}
+
+/* Spiral-binding rings. */
+.st-logo-rail i {
+  width: 9px;
+  height: 25px;
+  margin-top: -12px;
+  border: 2.5px solid #b9bec9;
+  border-bottom-color: #5b606b;
+  border-radius: 50%;
+}
+
+.st-logo-row {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  display: flex;
+  gap: clamp(4px, 2vw, 22px);
+  translate: -50% 0;
+}
+
+.st-logo-slot {
+  position: relative;
+  width: var(--card);
+}
+
+.st-hanger {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.st-hanger-swing {
+  position: absolute;
+  top: 0;
+  left: calc(var(--card) / -2);
+  width: var(--card);
+  transform: rotate(var(--swing, 0deg));
+  transform-origin: 50% 0;
+  perspective: 600px;
+  will-change: transform;
+}
+
+.st-rope {
+  display: block;
+  width: 3px;
+  height: var(--rope, 40px);
+  margin: 0 auto -8px;
+  background: repeating-linear-gradient(160deg, #fbf8f0 0 4px, #b9b3a4 4px 7px);
+}
+
+.st-foil {
+  --a: #fff2b3;
+  --b: #ffd23f;
+  --c: #b07a12;
+  --ink: #17191f;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6%;
+  height: calc(var(--card) * 1.2);
+  overflow: hidden;
+  /* Clears the punched hole at every size. */
+  padding-top: calc(var(--card) * 0.2);
+  border: 3px solid #17191f;
+  border-radius: 22px 22px 14px 14px;
+  background: linear-gradient(150deg, var(--a), var(--b) 48%, var(--c));
+  color: var(--ink);
+  cursor: grab;
+  touch-action: none;
+  transform: rotateY(var(--turn, 0deg));
+}
+
+.st-foil:active {
+  cursor: grabbing;
+}
+
+.st-foil[data-foil="pearl"] {
+  --a: #ffffff;
+  --b: #e6ecf6;
+  --c: #9daccb;
+}
+
+.st-foil[data-foil="rose"] {
+  --a: #ffe0ea;
+  --b: #f39ab7;
+  --c: #b3436c;
+}
+
+.st-foil-hole {
+  position: absolute;
+  top: calc(var(--card) * 0.06);
+  left: 50%;
+  width: calc(var(--card) * 0.1);
+  height: calc(var(--card) * 0.1);
+  border: 3px solid rgb(23 25 31 / 0.65);
+  border-radius: 50%;
+  background: #17191f;
+  translate: -50% 0;
+}
+
+.st-foil-letter {
+  font: 700 calc(var(--card) * 0.6) / 0.95 var(--st-display);
+  /* Pressed into the foil. */
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.65), 0 -1px 0 rgb(0 0 0 / 0.25);
+}
+
+.st-foil-bubbles {
+  display: flex;
+  gap: 5px;
+}
+
+.st-foil-bubbles i {
+  width: clamp(10px, 2.6vw, 15px);
+  height: clamp(10px, 2.6vw, 15px);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+.st-foil-bubbles i[data-on="true"] {
+  background: var(--ink);
+}
+
+.st-foil-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 36%, rgb(255 255 255 / 0.8) 48%, rgb(170 220 255 / 0.35) 54%, transparent 64%);
+  background-position: var(--shine, 50%) 0;
+  background-size: 260% 100%;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+/* On a phone the emblem gives way to the first question. */
+@media (max-width: 519px) {
+  .st-logo {
+    --card: clamp(64px, 20.5vw, 80px);
+    height: calc(var(--card) * 1.2 + 66px);
+  }
+
+  .st-rope {
+    height: calc(var(--rope, 40px) * 0.7);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .st-logo {
+    animation: st-logo-drop 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+  }
+
+  .st-foil-bubbles i[data-on="true"] {
+    animation: st-logo-fill 0.35s ease-out both;
+  }
+}
+
+@keyframes st-logo-drop {
+  from { translate: 0 -70%; }
+}
+
+@keyframes st-logo-fill {
+  from { background: transparent; scale: 0.6; }
+}

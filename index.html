@@ -69,7 +69,9 @@
             !/[?&](tab|join|code|u|creator|shell-preview)=?/.test(l.search) &&
             !/tgWebApp/.test(l.hash) &&
             localStorage.getItem("ubt_auth_hint") !== "1";
-          if (guest) mode = localStorage.getItem("ubt_landing_language") === "ru" ? "ru" : "kk";
+          // English is translated by the app, so it gets the neutral splash, not a Kazakh hero.
+          var english = localStorage.getItem("ubt_ui_locale") === "en" || /[?&]lang=en(&|$)/.test(l.search);
+          if (guest && !english) mode = localStorage.getItem("ubt_landing_language") === "ru" ? "ru" : "kk";
         } catch (e) {}
         document.documentElement.setAttribute("data-boot", mode);
       })();
