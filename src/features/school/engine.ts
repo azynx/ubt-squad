@@ -72,7 +72,7 @@ export function step(me: Me, ix: number, iy: number, dt: number) {
   }
 }
 
-/** The spot within reach, closest first. */
+/** The spot within reach, closest first; otherwise a big place (zone) you are standing in. */
 export function nearestSpot(me: Me, reach = 46): Spot | null {
   let best: Spot | null = null;
   let bestD = reach * reach;
@@ -80,7 +80,12 @@ export function nearestSpot(me: Me, reach = 46): Spot | null {
     const d = (s.x - me.x) ** 2 + (s.y - me.y) ** 2;
     if (d < bestD) { bestD = d; best = s; }
   }
-  return best;
+  if (best) return best;
+  for (const s of SPOTS) {
+    const z = s.zone;
+    if (z && me.x >= z.x && me.x <= z.x + z.w && me.y >= z.y && me.y <= z.y + z.h) return s;
+  }
+  return null;
 }
 
 /** Studying for `minutes` costs energy: a full bar lasts about two and a half hours. */
