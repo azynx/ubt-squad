@@ -7,21 +7,34 @@ import { apiFetch } from '../../lib/apiFetch';
 import { useMeDoc } from '../clans/data';
 import { altynBalance } from '../clans/model';
 import { OPEN_SUBJECT_KEY } from '../subjectHub/routing';
-import { FACE, PIX, ROOMS, WORLD, roomAt, roomName, type Spot } from './map';
+import { FACE, PIX, ROOMS, SPOTS, WORLD, roomAt, roomName, type Spot } from './map';
 import { ENERGY_LOW, ENERGY_MAX, nearestSpot, newMe, step, type Me } from './engine';
 import { WINDOWS, paintWorld } from './paint';
 import { TREE, TREES, treeSprite } from './yard';
+import { PARK_TREES, drawParkLive } from './park';
 import { drawStudent, drawTag, type Look } from './sprites';
 import { usePresence, type Other, type PresenceState } from './presence';
 import { RESULT_KEY, loadSave, startSession, storeSave, fmtMinutes, type SchoolSave } from './session';
-import { Canteen, LabSoon, Leaderboard, LookPicker, StudyPicker, type StudyChoice } from './SchoolPanels';
+import { Canteen, Leaderboard, LookPicker, StudyPicker, type StudyChoice } from './SchoolPanels';
 import { ChessPanel } from './ChessPanel';
+import { MapPanel } from './MapPanel';
 import { PianoPanel } from './PianoPanel';
 import { useMyChessGames } from './chessGames';
 import type { MenuItem } from './menu';
 import './school.css';
 
-type PanelKind = 'study' | 'eat' | 'board' | 'lab' | 'piano' | 'chess';
+// Mini-games load only when opened, so the school itself stays light.
+const RunnerGame = React.lazy(() => import('./games/RunnerGame').then((m) => ({ default: m.RunnerGame })));
+const DanceGame = React.lazy(() => import('./games/DanceGame').then((m) => ({ default: m.DanceGame })));
+const CalmGame = React.lazy(() => import('./games/CalmGame').then((m) => ({ default: m.CalmGame })));
+const PartyGames = React.lazy(() => import('./games/PartyGames').then((m) => ({ default: m.PartyGames })));
+const LabGame = React.lazy(() => import('./games/LabGame').then((m) => ({ default: m.LabGame })));
+
+type PanelKind = Spot['kind'];
+/** Panels that are a break from studying: energy slowly comes back while they are open. */
+const BREAK: PanelKind[] = ['piano', 'chess', 'dance', 'runner', 'calm', 'party', 'lab'];
+const ALL_TREES = [...TREES, ...PARK_TREES];
+const MINI_W = 150, MINI_H = Math.round((WORLD.h * MINI_W) / WORLD.w);
 const POS_KEY = 'squad-school-pos';
 const STEP = 1 / 60;
 
@@ -34,7 +47,14 @@ const HINT: Record<Spot['kind'], [string, string]> = {
   study: ['Оқу үшін E', 'E — учиться'], eat: ['Асхана · E', 'Столовая · E'], rest: ['Демалу · E', 'Отдохнуть · E'],
   board: ['Көшбасшылар · E', 'Лидеры · E'], lab: ['Зертхана · E', 'Лаборатория · E'],
   piano: ['Пианино ойнау · E', 'Играть на пианино · E'], chess: ['Шахмат ойнау · E', 'Играть в шахматы · E'],
+  shop: ['🛒 Дүкенге кіру · E', '🛒 Зайти в магазин · E'], dance: ['🪩 Билеу! · E', '🪩 Танцевать! · E'], runner: ['🏃 Жүгіруді бастау · E', '🏃 Начать забег · E'],
+  calm: ['🌿 Антистресс · E', '🌿 Антистресс · E'], party: ['🎲 Сынып ойындары · E', '🎲 Игры для класса · E'],
 };
+/** Places that open a game: their button is bigger and pulses, and entering them says so once. */
+const GAME_KINDS: PanelKind[] = ['dance', 'runner', 'calm', 'party', 'shop', 'lab'];
+const SIGNS = SPOTS.filter((s) => s.sign);
+const TOUCH = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches;
+const hintText = (kind: PanelKind, lang: 'kk' | 'ru') => { const h = HINT[kind][lang === 'ru' ? 1 : 0]; return TOUCH ? h.replace(' · E', ' ▶') : h; };
 
 export default function SchoolMain() {
   const { firebaseUser, currentUser, currentGroup, setActiveTab } = useApp();
@@ -50,6 +70,7 @@ export default function SchoolMain() {
   const [toast, setToast] = useState<string | null>(null);
   const [buying, setBuying] = useState<string | null>(null);
   const [onlineList, setOnlineList] = useState<Other[]>([]);
+  const [map, setMap] = useState<{ me: { x: number; y: number }; others: Other[] } | null>(null);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const miniRef = useRef<HTMLCanvasElement>(null);
@@ -58,6 +79,7 @@ export default function SchoolMain() {
   const meRef = useRef<Me>(newMe(save.energy));
   const panelRef = useRef(panel); panelRef.current = panel;
   const topRef = useRef<string[]>([]);
+  const greeted = useRef(new Set<string>());
 
   const profile = save.look && firebaseUser ? {
     uid: firebaseUser.uid, name: String(currentUser.displayName || currentUser.name || 'Студент'), look: save.look,
@@ -140,7 +162,8 @@ export default function SchoolMain() {
 
     const down = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement | null)?.closest?.('input,textarea')) return;
-      if (e.key === 'Escape') { setPanel(null); return; }
+      if (e.key === 'Escape') { setPanel(null); setMap(null); return; }
+      if (e.key === 'm' || e.key === 'M' || e.key === 'ь' || e.key === 'Ь') { openMapRef.current(); return; }
       if (panelRef.current) return;
       if (['e', 'E', 'у', 'У', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); actRef.current(); return; }
       keys.add(e.code);
@@ -186,7 +209,7 @@ export default function SchoolMain() {
       const [ix, iy] = input();
       while (acc >= STEP) { step(me, ix, iy, STEP); acc -= STEP; }
       // Music and chess are a break: energy comes back slowly while playing.
-      const playing = panelRef.current?.kind === 'piano' || panelRef.current?.kind === 'chess';
+      const playing = !!panelRef.current && BREAK.includes(panelRef.current.kind);
       if (playing) me.energy = Math.min(ENERGY_MAX, me.energy + dt * 0.35);
       const p = presenceRef.current;
       p.advance(dt);
@@ -244,6 +267,7 @@ export default function SchoolMain() {
         ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(130, 1030, 110, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalAlpha = 1;
+      drawParkLive(ctx, t, inView);
       // Live top three on the hall board.
       if (topRef.current.length) {
         ctx.font = '700 10px Manrope, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#f4e3b0';
@@ -267,7 +291,7 @@ export default function SchoolMain() {
           drawTag(ctx, `${o.state === 'study' ? '📖 ' : o.state === 'rest' ? '💤 ' : o.state === 'play' ? '🎮 ' : ''}${o.name}`, o.x, o.y, ring || '#fff');
         } });
       }
-      for (const [tx, ty] of TREES) {
+      for (const [tx, ty] of ALL_TREES) {
         if (tx < sx - 80 || tx > sx + ww + 80 || ty < sy - 20 || ty > sy + wh + 160) continue;
         people.push({ y: ty, draw: () => ctx.drawImage(treeSprite(), tx - TREE.ax, ty - TREE.ay, TREE.w, TREE.h) });
       }
@@ -276,6 +300,21 @@ export default function SchoolMain() {
         drawTag(ctx, `${me.resting ? '💤 ' : ''}${L('Сен', 'Ты')}`, me.x, me.y, '#bcd7ff');
       } });
       people.sort((a, b) => a.y - b.y).forEach((q) => q.draw());
+
+      // Floating signs over the game places, so they can be found from afar.
+      if (!panelRef.current) for (const s of SIGNS) {
+        const g = s.sign!;
+        if (!inView(g.x, g.y, 160)) continue;
+        const here = spot?.id === s.id;
+        const label = `${g.icon} ${lang === 'ru' ? g.ru : g.kk}${here ? (TOUCH ? ' ▶' : ' · E') : ''}`;
+        const y = g.y + Math.sin(t * 3 + g.x * 0.01) * 4;
+        ctx.font = '800 14px Manrope, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        const w = ctx.measureText(label).width + 24;
+        ctx.fillStyle = here ? '#ffd24a' : 'rgba(11,18,38,0.9)'; ctx.strokeStyle = '#ffd24a'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(g.x - w / 2, y - 14, w, 28, 14); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(g.x - 7, y + 13); ctx.lineTo(g.x + 7, y + 13); ctx.lineTo(g.x, y + 22); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = here ? '#1a1406' : '#fff'; ctx.fillText(label, g.x, y + 1);
+      }
 
       // HUD through refs, a few times a second (no React re-render per frame).
       if (now - hudAt > 200) {
@@ -286,19 +325,30 @@ export default function SchoolMain() {
         if (hud.room.current) hud.room.current.textContent = roomName(me.room, lang);
         if (hud.online.current) hud.online.current.textContent = String(p.others.current.size + 1);
         if (hud.hint.current) {
-          hud.hint.current.textContent = spot ? HINT[spot.kind][lang === 'ru' ? 1 : 0] : '';
+          hud.hint.current.textContent = spot ? hintText(spot.kind, lang) : '';
           hud.hint.current.dataset.on = String(!!spot);
+          hud.hint.current.dataset.big = String(!!spot && GAME_KINDS.includes(spot.kind));
+        }
+        // The first time you walk into a game place, say what it is and how to start.
+        if (spot && GAME_KINDS.includes(spot.kind) && !greeted.current.has(spot.id)) {
+          greeted.current.add(spot.id);
+          const name = spot.sign ? `${spot.sign.icon} ${lang === 'ru' ? spot.sign.ru : spot.sign.kk}` : '';
+          flash(TOUCH ? L(`${name}! Бастау үшін төмендегі батырманы бас`, `${name}! Нажми кнопку внизу, чтобы начать`) : L(`${name}! Бастау үшін E бас`, `${name}! Нажми E, чтобы начать`));
         }
       }
       if (mini && now - miniAt > 400) {
         miniAt = now;
-        const k = 150 / WORLD.w;
-        mini.setTransform(1, 0, 0, 1, 0, 0); mini.clearRect(0, 0, 150, 131);
-        mini.fillStyle = 'rgba(30,40,70,0.9)'; mini.fillRect(0, 0, 150, 131);
-        mini.fillStyle = 'rgba(95,158,79,0.8)'; mini.fillRect(0, 1640 * k, 150, 131 - 1640 * k);
+        const k = MINI_W / WORLD.w;
+        mini.setTransform(1, 0, 0, 1, 0, 0); mini.clearRect(0, 0, MINI_W, MINI_H);
+        mini.fillStyle = 'rgba(30,40,70,0.9)'; mini.fillRect(0, 0, MINI_W, MINI_H);
+        mini.fillStyle = 'rgba(95,158,79,0.8)'; mini.fillRect(0, 1640 * k, MINI_W, MINI_H - 1640 * k);
+        mini.fillStyle = 'rgba(255,79,216,0.6)'; mini.fillRect(260 * k, 2220 * k, 520 * k, 360 * k);
+        mini.fillStyle = 'rgba(232,65,79,0.8)'; mini.fillRect(1760 * k, 2160 * k, 320 * k, 170 * k);
         mini.fillStyle = 'rgba(230,214,184,0.8)'; mini.fillRect(0, 1480 * k, 150, 160 * k);
         mini.fillStyle = 'rgba(201,162,74,0.35)';
         for (const r of ROOMS) mini.fillRect(r.x * k, r.y * k, r.w * k, r.h * k);
+        mini.font = '9px sans-serif'; mini.textAlign = 'center'; mini.textBaseline = 'middle';
+        for (const s of SIGNS) mini.fillText(s.sign!.icon, s.sign!.x * k, (s.zone ? s.zone.y + s.zone.h / 2 : s.y) * k);
         mini.fillStyle = '#5ee38f';
         for (const o of p.others.current.values()) mini.fillRect(o.x * k - 1.5, o.y * k - 1.5, 3, 3);
         mini.fillStyle = '#fff'; mini.beginPath(); mini.arc(me.x * k, me.y * k, 3, 0, Math.PI * 2); mini.fill();
@@ -326,6 +376,9 @@ export default function SchoolMain() {
     const id = window.setInterval(pull, 3000);
     return () => window.clearInterval(id);
   }, [panel?.kind]);
+
+  const openMap = () => setMap({ me: { x: meRef.current.x, y: meRef.current.y }, others: [...presence.others.current.values()] });
+  const openMapRef = useRef(openMap); openMapRef.current = openMap;
 
   const pickLook = (look: Look) => {
     const next = { ...save, look };
@@ -374,9 +427,9 @@ export default function SchoolMain() {
             <div className="sch-chip">📖 {fmtMinutes(save.todayMin, lang)}</div>
             <div className="sch-chip">🟢 <span ref={hud.online}>1</span></div>
           </div>
-          <canvas ref={miniRef} width={150} height={131} className="sch-mini" aria-hidden />
+          <canvas ref={miniRef} width={MINI_W} height={MINI_H} className="sch-mini" role="button" title={L('Картаны ашу (M)', 'Открыть карту (M)')} onClick={openMap} />
           <button ref={hud.hint} className="sch-act" data-on="false" onClick={act} />
-          <p className="sch-help">{L('WASD / көрсеткілер — жүру · E — әрекет', 'WASD / стрелки — ходить · E — действие')}</p>
+          <p className="sch-help">{TOUCH ? L('Картаны ашу үшін оң жақтағы кішкентай картаны бас', 'Нажми на маленькую карту справа, чтобы открыть большую') : L('WASD / көрсеткілер — жүру · E — әрекет · M — карта', 'WASD / стрелки — ходить · E — действие · M — карта')}</p>
         </>
       )}
       <div className="sch-intro" aria-hidden><b>SQUAD ACADEMY</b><span>{L('Ақылдылар мектебі', 'Школа умных')}</span></div>
@@ -389,11 +442,18 @@ export default function SchoolMain() {
         </button>
       )}
 
+      {map && <MapPanel lang={lang} world={world()} me={map.me} others={map.others} onClose={() => setMap(null)} />}
       {!save.look && <LookPicker lang={lang} onPick={pickLook} />}
       {panel?.kind === 'study' && <StudyPicker lang={lang} open={panel.spot?.open || 'pick'} tired={meRef.current.energy < ENERGY_LOW} onStart={startStudy} onClose={() => setPanel(null)} />}
-      {panel?.kind === 'eat' && <Canteen lang={lang} balance={balance} busy={buying} onBuy={buy} onClose={() => setPanel(null)} />}
+      {(panel?.kind === 'eat' || panel?.kind === 'shop') && <Canteen lang={lang} shop={panel.kind === 'shop'} balance={balance} busy={buying} onBuy={buy} onClose={() => setPanel(null)} />}
       {panel?.kind === 'board' && <Leaderboard lang={lang} others={onlineList} todayMin={save.todayMin} onClose={() => setPanel(null)} />}
-      {panel?.kind === 'lab' && <LabSoon lang={lang} onClose={() => setPanel(null)} />}
+      <React.Suspense fallback={<div className="sch-toast" role="status">{L('Жүктелуде…', 'Загрузка…')}</div>}>
+        {panel?.kind === 'lab' && <LabGame lang={lang} onClose={() => setPanel(null)} />}
+        {panel?.kind === 'runner' && save.look && <RunnerGame lang={lang} look={save.look} onClose={() => setPanel(null)} />}
+        {panel?.kind === 'dance' && save.look && <DanceGame lang={lang} look={save.look} onClose={() => setPanel(null)} />}
+        {panel?.kind === 'calm' && <CalmGame lang={lang} onClose={() => setPanel(null)} />}
+        {panel?.kind === 'party' && <PartyGames lang={lang} onClose={() => setPanel(null)} />}
+      </React.Suspense>
       {panel?.kind === 'piano' && <PianoPanel lang={lang} onClose={() => setPanel(null)} />}
       {panel?.kind === 'chess' && <ChessPanel lang={lang} onClose={() => setPanel(null)} uid={firebaseUser?.uid || null} others={onlineList} games={chessGames} online={!panel.spot} />}
     </div>

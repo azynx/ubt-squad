@@ -1,4 +1,4 @@
-import { FACADE, PIX, WORLD, type Rect } from './map';
+import { FACADE, PARK_Y, PIX, WORLD, type Rect } from './map';
 import { hardEdges } from './sprites';
 
 /**
@@ -10,7 +10,7 @@ import { hardEdges } from './sprites';
 const GOLD = '#c9a24a';
 const GOLD_LIGHT = '#e8c97a';
 const TOP = FACADE.y + FACADE.h; // where the yard begins
-const FENCE_Y = WORLD.h - 50;
+const FENCE_Y = PARK_Y - 50;
 const GATE = { x: 1290, w: 140 };
 
 const BEDS: [number, number][] = [[40, 1050], [1160, 1240], [1480, 1560], [1650, 2360]];
@@ -91,9 +91,9 @@ function facade(c: CanvasRenderingContext2D) {
 function ground(c: CanvasRenderingContext2D) {
   const rand = rng(7);
   // Grass.
-  c.fillStyle = '#5f9e4f'; c.fillRect(0, TOP, WORLD.w, WORLD.h - TOP);
+  c.fillStyle = '#5f9e4f'; c.fillRect(0, TOP, WORLD.w, PARK_Y - TOP);
   for (let i = 0; i < 900; i++) {
-    const x = rand() * WORLD.w, y = TOP + rand() * (WORLD.h - TOP);
+    const x = rand() * WORLD.w, y = TOP + rand() * (PARK_Y - TOP);
     c.fillStyle = rand() > 0.5 ? '#6fb15c' : '#538c45'; c.fillRect(x, y, 4, 6);
   }
   // Paved plaza in front of the school and the path to the gate.
@@ -102,11 +102,11 @@ function ground(c: CanvasRenderingContext2D) {
       c.fillStyle = (((x + y) / 32) | 0) % 3 ? a : b; c.fillRect(x, y, Math.min(30, x0 + w - x), Math.min(30, y0 + h - y));
     }
   };
-  c.fillStyle = '#a8977a'; c.fillRect(960, TOP, 840, 190); c.fillRect(1240, TOP, 240, WORLD.h - TOP);
+  c.fillStyle = '#a8977a'; c.fillRect(960, TOP, 840, 190); c.fillRect(1240, TOP, 240, PARK_Y - TOP);
   pave(960, TOP, 840, 190, '#d6c5a6', '#cbb898');
-  pave(1240, TOP + 190, 240, WORLD.h - TOP - 190, '#d6c5a6', '#cbb898');
-  c.fillStyle = '#7a1426'; c.fillRect(1310, TOP, 100, WORLD.h - TOP);
-  c.fillStyle = GOLD; c.fillRect(1310, TOP, 3, WORLD.h - TOP); c.fillRect(1407, TOP, 3, WORLD.h - TOP);
+  pave(1240, TOP + 190, 240, PARK_Y - TOP - 190, '#d6c5a6', '#cbb898');
+  c.fillStyle = '#7a1426'; c.fillRect(1310, TOP, 100, PARK_Y - TOP);
+  c.fillStyle = GOLD; c.fillRect(1310, TOP, 3, PARK_Y - TOP); c.fillRect(1407, TOP, 3, PARK_Y - TOP);
   // Entrance steps.
   for (let k = 0; k < 3; k++) { c.fillStyle = k % 2 ? '#e2d5bc' : '#efe5d2'; c.fillRect(FACADE.doorX - 20 + k * 6, TOP + k * 10, FACADE.doorW + 40 - k * 12, 10); }
   // Sports court.

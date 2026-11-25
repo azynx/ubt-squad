@@ -24,7 +24,7 @@ export type FurnitureKind = 'shelf' | 'wallShelf' | 'longTable' | 'desk' | 'teac
 
 export interface Furniture { kind: FurnitureKind; x: number; y: number; w: number; h: number; solid: boolean }
 
-export type SpotKind = 'study' | 'eat' | 'rest' | 'board' | 'lab' | 'piano' | 'chess';
+export type SpotKind = 'study' | 'eat' | 'rest' | 'board' | 'lab' | 'piano' | 'chess' | 'shop' | 'dance' | 'runner' | 'calm' | 'party';
 export interface Spot {
   id: string;
   kind: SpotKind;
@@ -32,11 +32,17 @@ export interface Spot {
   room: string;
   /** For study spots: what the desk opens. 'pick' lets the student choose. */
   open?: 'pick' | 'history' | 'math' | 'physics';
+  /** A big place (a dance floor, a garden): standing anywhere inside it is enough to start. */
+  zone?: Rect;
+  /** A sign floating over the place so it can be found from afar. */
+  sign?: { icon: string; kk: string; ru: string; x: number; y: number };
 }
 
 /** World pixels per art pixel: the school is drawn at half resolution and scaled up crisply. */
 export const PIX = 2;
-export const WORLD = { w: 2400, h: 2100 };
+export const WORLD = { w: 2400, h: 3000 };
+/** The yard ends at the fence; the park lies beyond the gate. */
+export const PARK_Y = 2100;
 export const WALL = 16;
 /** Height of a back wall's visible face. */
 export const FACE = 70;
@@ -51,7 +57,7 @@ export const ROOMS: Room[] = [
   { id: 'math', kk: 'Математика кабинеті', ru: 'Кабинет математики', x: 1210, y: 80, w: 300, h: 390, floor: 'wood', paper: '#a9c4d9', doors: [{ side: 's', at: 110, width: 80 }] },
   { id: 'physics', kk: 'Физика кабинеті', ru: 'Кабинет физики', x: 1540, y: 80, w: 300, h: 390, floor: 'wood', paper: '#b9d3b0', doors: [{ side: 's', at: 110, width: 80 }] },
   { id: 'hall', kk: 'Үлкен зал', ru: 'Большой зал', x: 880, y: 570, w: 960, h: 560, floor: 'marble', paper: '#e9dcc3', doors: [{ side: 'n', at: 150, width: 100 }, { side: 's', at: 420, width: 120 }, { side: 'w', at: 230, width: 100 }, { side: 'e', at: 230, width: 100 }] },
-  { id: 'lab', kk: 'Зертхана', ru: 'Лаборатория', x: 1940, y: 80, w: 380, h: 390, floor: 'lab', paper: '#8fa3b8', doors: [{ side: 's', at: 150, width: 80, locked: true }] },
+  { id: 'lab', kk: 'Зертхана', ru: 'Лаборатория', x: 1940, y: 80, w: 380, h: 390, floor: 'lab', paper: '#8fa3b8', doors: [{ side: 's', at: 150, width: 80 }] },
   { id: 'canteen', kk: 'Асхана', ru: 'Столовая', x: 1940, y: 570, w: 380, h: 730, floor: 'tile', paper: '#f2d9a6', doors: [{ side: 'w', at: 230, width: 100 }] },
 ];
 
@@ -59,6 +65,7 @@ export const roomName = (id: string, lang: 'kk' | 'ru') => {
   const r = ROOMS.find((x) => x.id === id);
   if (r) return r[lang];
   if (id === 'yard') return lang === 'ru' ? 'Школьный двор' : 'Мектеп ауласы';
+  if (id === 'park') return lang === 'ru' ? 'Парк' : 'Саябақ';
   return lang === 'ru' ? 'Коридор' : 'Дәліз';
 };
 
@@ -91,7 +98,7 @@ export const FURNITURE: Furniture[] = [
   F('leaderboard', 1180, 594, 360, 58, false), F('fountain', 1300, 790, 120, 120),
   F('statue', 960, 680, 50, 50), F('statue', 1730, 680, 50, 50),
   F('plant', 900, 1080, 34, 34), F('plant', 1786, 1080, 34, 34),
-  // Lab (closed for now): benches.
+  // Lab: two benches for experiments.
   F('labBench', 1980, 196, 300, 44), F('labBench', 1980, 316, 300, 44),
   // Canteen: counter and tables.
   F('counter', 1990, 670, 280, 50),
@@ -117,11 +124,19 @@ export const SPOTS: Spot[] = [
   { id: 'piano', kind: 'piano', room: 'lounge', x: 390, y: 1112 }, { id: 'chess', kind: 'chess', room: 'lounge', x: 616, y: 1028 },
   { id: 'board', kind: 'board', room: 'hall', x: 1360, y: 690 },
   { id: 'counter', kind: 'eat', room: 'canteen', x: 2130, y: 740 },
-  { id: 'lab-door', kind: 'lab', room: 'lab', x: 2130, y: 500 },
+  { id: 'lab-1', kind: 'lab', room: 'lab', x: 2060, y: 272, zone: { x: 1956, y: 166, w: 348, h: 288 }, sign: { icon: '🔬', kk: 'Зертхана ашық', ru: 'Лаборатория открыта', x: 2130, y: 520 } }, { id: 'lab-2', kind: 'lab', room: 'lab', x: 2200, y: 272 },
+  { id: 'lab-3', kind: 'lab', room: 'lab', x: 2060, y: 392 }, { id: 'lab-4', kind: 'lab', room: 'lab', x: 2200, y: 392 },
   // The yard: benches to rest, a drinks machine, the notice board with the leaders.
   { id: 'bench-y1', kind: 'rest', room: 'yard', x: 1850, y: 1790 }, { id: 'bench-y2', kind: 'rest', room: 'yard', x: 2090, y: 1790 },
   { id: 'vending-y', kind: 'eat', room: 'yard', x: 1600, y: 1720 },
   { id: 'notice-y', kind: 'board', room: 'yard', x: 1110, y: 1720 },
+  // The park: a shop, an open-air disco, the running track, a quiet garden and a games table.
+  { id: 'shop', kind: 'shop', room: 'park', x: 1920, y: 2372, zone: { x: 1740, y: 2330, w: 360, h: 110 }, sign: { icon: '🛒', kk: 'Дүкен', ru: 'Магазин', x: 1920, y: 2112 } },
+  { id: 'disco', kind: 'dance', room: 'park', x: 520, y: 2420, zone: { x: 250, y: 2215, w: 540, h: 375 }, sign: { icon: '🪩', kk: 'Дискотека', ru: 'Дискотека', x: 520, y: 2118 } },
+  { id: 'run', kind: 'runner', room: 'park', x: 680, y: 2700, zone: { x: 210, y: 2640, w: 940, h: 150 }, sign: { icon: '🏃', kk: 'SQUAD Run', ru: 'SQUAD Run', x: 680, y: 2580 } },
+  { id: 'calm', kind: 'calm', room: 'park', x: 2200, y: 2800, zone: { x: 2030, y: 2660, w: 340, h: 260 }, sign: { icon: '🌿', kk: 'Антистресс', ru: 'Антистресс', x: 2200, y: 2690 } },
+  { id: 'party', kind: 'party', room: 'park', x: 1910, y: 2612, zone: { x: 1790, y: 2450, w: 240, h: 220 }, sign: { icon: '🎲', kk: 'Сынып ойындары', ru: 'Игры для класса', x: 1910, y: 2455 } },
+  { id: 'bench-p1', kind: 'rest', room: 'park', x: 1180, y: 2338 }, { id: 'bench-p2', kind: 'rest', room: 'park', x: 1540, y: 2338 },
 ];
 
 export interface Rect { x: number; y: number; w: number; h: number }
@@ -149,6 +164,7 @@ export function buildSolids(): Rect[] {
 }
 
 export function roomAt(x: number, y: number): string {
+  if (y > PARK_Y) return 'park';
   if (y > FACADE.y + FACADE.h) return 'yard';
   const r = ROOMS.find((q) => x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h);
   return r ? r.id : 'corridor';
