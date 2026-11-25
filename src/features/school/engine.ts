@@ -1,6 +1,7 @@
 import { SPOTS, SPAWN, WORLD, buildSolids, roomAt, type Rect, type Spot } from './map';
 import { DECOR_SOLIDS } from './decor';
 import { YARD_SOLIDS } from './yard';
+import { PARK_SOLIDS } from './park';
 
 /**
  * Rules of the school with no drawing: movement with wall sliding, energy, and the nearest spot.
@@ -26,7 +27,7 @@ export interface Me {
 
 export const newMe = (energy = ENERGY_MAX): Me => ({ x: SPAWN.x, y: SPAWN.y, dir: 'up', moving: false, walk: 0, energy, room: roomAt(SPAWN.x, SPAWN.y), resting: false });
 
-const SOLIDS: Rect[] = [...buildSolids(), ...DECOR_SOLIDS, ...YARD_SOLIDS];
+const SOLIDS: Rect[] = [...buildSolids(), ...DECOR_SOLIDS, ...YARD_SOLIDS, ...PARK_SOLIDS];
 
 /** Pushes a circle out of every rect it overlaps (one pass is enough at this speed). */
 function resolve(x: number, y: number): [number, number] {

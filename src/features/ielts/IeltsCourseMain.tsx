@@ -33,6 +33,7 @@ import { IeltsOffer } from './IeltsOffer';
 import { PaidItem } from './PaidItem';
 import { buildPlan, focusSkill, nextLesson, planWeeks } from './plan';
 import { useIeltsProgress } from './progress';
+import { stopAllSpeech } from './speech';
 import type { Bi, Cefr, IeltsProgress, Lesson, PlanItem, Skill, Tone } from './types';
 import { LangToggle, useToast } from './ui';
 import './ielts.css';
@@ -214,6 +215,9 @@ export function IeltsCourseMain() {
   const programRef = useRef<HTMLElement>(null);
 
   useEffect(() => onAuthStateChanged(auth, (user) => setUid(user?.uid ?? null)), []);
+  // Leaving a screen (or the course) silences it: a voice that was still loading must not start later.
+  const viewKey = JSON.stringify(view);
+  useEffect(() => () => stopAllSpeech(), [viewKey]);
   const { progress, update } = useIeltsProgress(uid);
 
   const refreshAccess = useCallback(async (announce = false) => {

@@ -11,17 +11,29 @@ import { FACE, PIX, ROOMS, WORLD, roomAt, roomName, type Spot } from './map';
 import { ENERGY_LOW, ENERGY_MAX, nearestSpot, newMe, step, type Me } from './engine';
 import { WINDOWS, paintWorld } from './paint';
 import { TREE, TREES, treeSprite } from './yard';
+import { PARK_TREES, drawParkLive } from './park';
 import { drawStudent, drawTag, type Look } from './sprites';
 import { usePresence, type Other, type PresenceState } from './presence';
 import { RESULT_KEY, loadSave, startSession, storeSave, fmtMinutes, type SchoolSave } from './session';
-import { Canteen, LabSoon, Leaderboard, LookPicker, StudyPicker, type StudyChoice } from './SchoolPanels';
+import { Canteen, Leaderboard, LookPicker, StudyPicker, type StudyChoice } from './SchoolPanels';
 import { ChessPanel } from './ChessPanel';
 import { PianoPanel } from './PianoPanel';
 import { useMyChessGames } from './chessGames';
 import type { MenuItem } from './menu';
 import './school.css';
 
-type PanelKind = 'study' | 'eat' | 'board' | 'lab' | 'piano' | 'chess';
+// Mini-games load only when opened, so the school itself stays light.
+const RunnerGame = React.lazy(() => import('./games/RunnerGame').then((m) => ({ default: m.RunnerGame })));
+const DanceGame = React.lazy(() => import('./games/DanceGame').then((m) => ({ default: m.DanceGame })));
+const CalmGame = React.lazy(() => import('./games/CalmGame').then((m) => ({ default: m.CalmGame })));
+const PartyGames = React.lazy(() => import('./games/PartyGames').then((m) => ({ default: m.PartyGames })));
+const LabGame = React.lazy(() => import('./games/LabGame').then((m) => ({ default: m.LabGame })));
+
+type PanelKind = Spot['kind'];
+/** Panels that are a break from studying: energy slowly comes back while they are open. */
+const BREAK: PanelKind[] = ['piano', 'chess', 'dance', 'runner', 'calm', 'party', 'lab'];
+const ALL_TREES = [...TREES, ...PARK_TREES];
+const MINI_W = 150, MINI_H = Math.round((WORLD.h * MINI_W) / WORLD.w);
 const POS_KEY = 'squad-school-pos';
 const STEP = 1 / 60;
 
@@ -34,6 +46,8 @@ const HINT: Record<Spot['kind'], [string, string]> = {
   study: ['Оқу үшін E', 'E — учиться'], eat: ['Асхана · E', 'Столовая · E'], rest: ['Демалу · E', 'Отдохнуть · E'],
   board: ['Көшбасшылар · E', 'Лидеры · E'], lab: ['Зертхана · E', 'Лаборатория · E'],
   piano: ['Пианино ойнау · E', 'Играть на пианино · E'], chess: ['Шахмат ойнау · E', 'Играть в шахматы · E'],
+  shop: ['Дүкен · E', 'Магазин · E'], dance: ['Дискотека · E', 'Дискотека · E'], runner: ['SQUAD Run · E', 'SQUAD Run · E'],
+  calm: ['Антистресс · E', 'Антистресс · E'], party: ['Сынып ойындары · E', 'Игры для класса · E'],
 };
 
 export default function SchoolMain() {
@@ -186,7 +200,7 @@ export default function SchoolMain() {
       const [ix, iy] = input();
       while (acc >= STEP) { step(me, ix, iy, STEP); acc -= STEP; }
       // Music and chess are a break: energy comes back slowly while playing.
-      const playing = panelRef.current?.kind === 'piano' || panelRef.current?.kind === 'chess';
+      const playing = !!panelRef.current && BREAK.includes(panelRef.current.kind);
       if (playing) me.energy = Math.min(ENERGY_MAX, me.energy + dt * 0.35);
       const p = presenceRef.current;
       p.advance(dt);
@@ -244,6 +258,7 @@ export default function SchoolMain() {
         ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(130, 1030, 110, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalAlpha = 1;
+      drawParkLive(ctx, t, inView);
       // Live top three on the hall board.
       if (topRef.current.length) {
         ctx.font = '700 10px Manrope, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#f4e3b0';
@@ -267,7 +282,7 @@ export default function SchoolMain() {
           drawTag(ctx, `${o.state === 'study' ? '📖 ' : o.state === 'rest' ? '💤 ' : o.state === 'play' ? '🎮 ' : ''}${o.name}`, o.x, o.y, ring || '#fff');
         } });
       }
-      for (const [tx, ty] of TREES) {
+      for (const [tx, ty] of ALL_TREES) {
         if (tx < sx - 80 || tx > sx + ww + 80 || ty < sy - 20 || ty > sy + wh + 160) continue;
         people.push({ y: ty, draw: () => ctx.drawImage(treeSprite(), tx - TREE.ax, ty - TREE.ay, TREE.w, TREE.h) });
       }
@@ -292,10 +307,12 @@ export default function SchoolMain() {
       }
       if (mini && now - miniAt > 400) {
         miniAt = now;
-        const k = 150 / WORLD.w;
-        mini.setTransform(1, 0, 0, 1, 0, 0); mini.clearRect(0, 0, 150, 131);
-        mini.fillStyle = 'rgba(30,40,70,0.9)'; mini.fillRect(0, 0, 150, 131);
-        mini.fillStyle = 'rgba(95,158,79,0.8)'; mini.fillRect(0, 1640 * k, 150, 131 - 1640 * k);
+        const k = MINI_W / WORLD.w;
+        mini.setTransform(1, 0, 0, 1, 0, 0); mini.clearRect(0, 0, MINI_W, MINI_H);
+        mini.fillStyle = 'rgba(30,40,70,0.9)'; mini.fillRect(0, 0, MINI_W, MINI_H);
+        mini.fillStyle = 'rgba(95,158,79,0.8)'; mini.fillRect(0, 1640 * k, MINI_W, MINI_H - 1640 * k);
+        mini.fillStyle = 'rgba(255,79,216,0.6)'; mini.fillRect(260 * k, 2220 * k, 520 * k, 360 * k);
+        mini.fillStyle = 'rgba(232,65,79,0.8)'; mini.fillRect(1760 * k, 2160 * k, 320 * k, 170 * k);
         mini.fillStyle = 'rgba(230,214,184,0.8)'; mini.fillRect(0, 1480 * k, 150, 160 * k);
         mini.fillStyle = 'rgba(201,162,74,0.35)';
         for (const r of ROOMS) mini.fillRect(r.x * k, r.y * k, r.w * k, r.h * k);
@@ -374,7 +391,7 @@ export default function SchoolMain() {
             <div className="sch-chip">📖 {fmtMinutes(save.todayMin, lang)}</div>
             <div className="sch-chip">🟢 <span ref={hud.online}>1</span></div>
           </div>
-          <canvas ref={miniRef} width={150} height={131} className="sch-mini" aria-hidden />
+          <canvas ref={miniRef} width={MINI_W} height={MINI_H} className="sch-mini" aria-hidden />
           <button ref={hud.hint} className="sch-act" data-on="false" onClick={act} />
           <p className="sch-help">{L('WASD / көрсеткілер — жүру · E — әрекет', 'WASD / стрелки — ходить · E — действие')}</p>
         </>
@@ -391,9 +408,15 @@ export default function SchoolMain() {
 
       {!save.look && <LookPicker lang={lang} onPick={pickLook} />}
       {panel?.kind === 'study' && <StudyPicker lang={lang} open={panel.spot?.open || 'pick'} tired={meRef.current.energy < ENERGY_LOW} onStart={startStudy} onClose={() => setPanel(null)} />}
-      {panel?.kind === 'eat' && <Canteen lang={lang} balance={balance} busy={buying} onBuy={buy} onClose={() => setPanel(null)} />}
+      {(panel?.kind === 'eat' || panel?.kind === 'shop') && <Canteen lang={lang} shop={panel.kind === 'shop'} balance={balance} busy={buying} onBuy={buy} onClose={() => setPanel(null)} />}
       {panel?.kind === 'board' && <Leaderboard lang={lang} others={onlineList} todayMin={save.todayMin} onClose={() => setPanel(null)} />}
-      {panel?.kind === 'lab' && <LabSoon lang={lang} onClose={() => setPanel(null)} />}
+      <React.Suspense fallback={<div className="sch-toast" role="status">{L('Жүктелуде…', 'Загрузка…')}</div>}>
+        {panel?.kind === 'lab' && <LabGame lang={lang} onClose={() => setPanel(null)} />}
+        {panel?.kind === 'runner' && save.look && <RunnerGame lang={lang} look={save.look} onClose={() => setPanel(null)} />}
+        {panel?.kind === 'dance' && save.look && <DanceGame lang={lang} look={save.look} onClose={() => setPanel(null)} />}
+        {panel?.kind === 'calm' && <CalmGame lang={lang} onClose={() => setPanel(null)} />}
+        {panel?.kind === 'party' && <PartyGames lang={lang} onClose={() => setPanel(null)} />}
+      </React.Suspense>
       {panel?.kind === 'piano' && <PianoPanel lang={lang} onClose={() => setPanel(null)} />}
       {panel?.kind === 'chess' && <ChessPanel lang={lang} onClose={() => setPanel(null)} uid={firebaseUser?.uid || null} others={onlineList} games={chessGames} online={!panel.spot} />}
     </div>

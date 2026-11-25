@@ -58,10 +58,9 @@ export const DECOR: Decor[] = [
   D('pillar', 1000, 720, 36, 36, 'under', { solid: true }), D('pillar', 1000, 980, 36, 36, 'under', { solid: true }),
   D('pillar', 1684, 720, 36, 36, 'under', { solid: true }), D('pillar', 1684, 980, 36, 36, 'under', { solid: true }),
   D('bench', 1100, 1040, 120, 30, 'under', { solid: true }), D('bench', 1500, 1040, 120, 30, 'under', { solid: true }),
-  // Lab (closed): flasks, periodic table, hazard tape across the door.
+  // Lab: flasks and the periodic table (the door is open now).
   D('periodic', 2000, 100, 180, 56),
   ...[2010, 2090, 2170, 2230].flatMap((x, i) => [D('flask', x, 202 + (i % 2) * 6, 14, 18, 'top'), D('flask', x + 20, 322 + ((i + 1) % 2) * 6, 14, 18, 'top')]),
-  D('tape', 2086, 450, 88, 24, 'wall'),
   // Canteen: menu board on the back wall, chairs around tables, trays, vending machine, water cooler.
   D('menuBoard', 2010, 594, 240, 44),
   ...[1990, 2160].flatMap((tx) => [800, 950, 1100].flatMap((ty) => [

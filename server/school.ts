@@ -7,11 +7,13 @@ import type { AuthenticatedRequest } from './apiAuth';
 import { altynBalance } from '../src/features/clans/model';
 import { menuItem } from '../src/features/school/menu';
 import { registerSchoolChess } from './schoolChess';
+import { registerSchoolLive } from './schoolLive';
 
 const num = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 
 export function registerSchool(app: Express): void {
   registerSchoolChess(app);
+  registerSchoolLive(app);
   app.post('/api/school/buy', async (req: AuthenticatedRequest, res) => {
     const uid = req.firebaseUser?.uid;
     if (!uid) return res.status(401).json({ error: 'Кіру қажет.' });

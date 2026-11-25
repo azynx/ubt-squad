@@ -97,7 +97,7 @@
   .sch-help { display: none; }
   .sch-chip { height: 30px; padding: 0 10px; font-size: 12px; }
   .sch-bar { width: 54px; }
-  .sch-mini { width: 100px; height: 87px; }
+  .sch-mini { width: 100px; height: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sch-canvas, .sch-hud, .sch-panel, .sch-card, .sch-rank li, .sch-toast { animation: none; }

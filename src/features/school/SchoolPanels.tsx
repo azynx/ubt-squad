@@ -101,12 +101,12 @@ export function StudyPicker({ lang, open, tired, onStart, onClose }: { lang: Lan
   );
 }
 
-export function Canteen({ lang, balance, busy, onBuy, onClose }: { lang: Lang; balance: number | null; busy: string | null; onBuy: (m: MenuItem) => void; onClose: () => void }) {
+export function Canteen({ lang, shop = false, balance, busy, onBuy, onClose }: { lang: Lang; shop?: boolean; balance: number | null; busy: string | null; onBuy: (m: MenuItem) => void; onClose: () => void }) {
   return (
-    <Panel title={t(lang, 'Асхана', 'Столовая')} onClose={onClose} wide>
+    <Panel title={shop ? t(lang, 'Саябақтағы дүкен', 'Магазин в парке') : t(lang, 'Асхана', 'Столовая')} onClose={onClose} wide>
       <p className="sch-sub">{t(lang, 'Алтынмен төле, энергияңды толтыр.', 'Плати Алтыном, восполняй энергию.')} <b className="sch-gold">🪙 {balance ?? '…'}</b></p>
       <div className="sch-grid">
-        {MENU.map((m) => (
+        {MENU.filter((m) => (m.place === 'shop') === shop).map((m) => (
           <button key={m.id} className="sch-card" disabled={!!busy || (balance !== null && balance < m.price)} onClick={() => onBuy(m)}>
             <span className="sch-card__icon">{m.emoji}</span><b>{m[lang]}</b>
             <small>⚡ +{m.energy} · 🪙 {m.price}</small>

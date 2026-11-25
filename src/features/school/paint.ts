@@ -1,6 +1,7 @@
 import { FACE, FURNITURE, PIX, ROOMS, WALL, WORLD, type Floor, type Furniture, type Room } from './map';
 import { paintDecor } from './decor';
 import { paintYard } from './yard';
+import { paintPark } from './park';
 
 /**
  * Paints the whole school once, in 3/4 view, into an offscreen canvas at art resolution
@@ -332,5 +333,6 @@ export function paintWorld(): HTMLCanvasElement {
   paintDecor(c, 'wall');
   for (const r of ROOMS) plaque(c, r);
   paintYard(c);
+  paintPark(c);
   return canvas;
 }
