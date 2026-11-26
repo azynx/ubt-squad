@@ -5,6 +5,7 @@ import {
   Bug,
   CheckCircle2,
   Copy,
+  Download,
   Eye,
   FlaskConical,
   Play,
@@ -24,6 +25,7 @@ interface Props {
   inputsText: string;
   onInputsChange: (next: string) => void;
   language: PythonLang;
+  filename?: string;
   tests?: LessonTestCase[];
   taskPrompt?: string;
   onRunResult?: (res: PyRunResult) => void;
@@ -90,6 +92,8 @@ const PY_BUILTINS = new Set([
   'ord',
   'chr',
   'type',
+  'any',
+  'all',
   'canvas',
   'game',
   'ai',
@@ -104,10 +108,27 @@ const SNIPPETS = [
   { label: 'if / else', text: 'if cond:\n    \nelse:\n    ' },
   { label: 'for range', text: 'for i in range(5):\n    ' },
   { label: 'def fn()', text: 'def solve(x):\n    return x\n' },
-  { label: 'canvas.circle', text: 'canvas.circle(200, 150, 35, "#22d3ee")' },
+  { label: 'class', text: 'class Item:\n    def __init__(self, x):\n        self.x = x\n' },
+  { label: 'canvas.circle', text: 'canvas.circle(200, 150, 35, "#5ee38f")' },
   { label: 'game.setup()', text: 'game.setup(mode="snake", title="Cyber", speed=6, win_score=8)' },
   { label: 'ai.train_linear', text: 'model = ai.train_linear([1, 2, 3], [50, 75, 100])' },
 ];
+
+export function downloadPythonFile(filename: string, content: string): void {
+  try {
+    const blob = new Blob([content], { type: 'text/x-python;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename.endsWith('.py') ? filename : `${filename}.py`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch {
+    // ignore in headless tests
+  }
+}
 
 function highlightLine(line: string, lineIdx: number): React.ReactNode {
   if (!line) return '\n';
@@ -201,6 +222,7 @@ export const PythonIde: React.FC<Props> = ({
   inputsText,
   onInputsChange,
   language,
+  filename = 'main.py',
   tests,
   taskPrompt,
   onRunResult,
@@ -390,9 +412,9 @@ export const PythonIde: React.FC<Props> = ({
   return (
     <div className="py-ide">
       <div className="py-ide-toolbar">
-        <div className="flex items-center gap-2 text-xs font-extrabold text-slate-300">
-          <Terminal size={15} className="text-cyan-400" />
-          <span>main.py · Python 3 Studio</span>
+        <div className="flex items-center gap-2 text-xs font-extrabold text-slate-200">
+          <Terminal size={15} className="text-emerald-400" />
+          <span>{filename}</span>
           {runResult && (
             <span className="text-[11px] font-normal text-slate-400">
               ({runResult.durationMs} ms · {runResult.steps} {tr('қадам', 'шагов')})
@@ -415,7 +437,17 @@ export const PythonIde: React.FC<Props> = ({
 
           <button type="button" className="py-btn py-btn--ai" onClick={handleAskMentor}>
             <Bot size={13} />
-            <span>{tr('ИИ-Ментор', 'ИИ-Ментор')}</span>
+            <span>{tr('Ментор', 'ИИ-Ментор')}</span>
+          </button>
+
+          <button
+            type="button"
+            className="py-btn"
+            onClick={() => downloadPythonFile(filename, code)}
+            title={tr('Компьютерге .py файлын жүктеу', 'Скачать файл .py на компьютер')}
+          >
+            <Download size={13} />
+            <span>.py</span>
           </button>
 
           <button type="button" className="py-btn" onClick={handleCopy} title={tr('Көшіру', 'Копировать')}>
@@ -428,7 +460,7 @@ export const PythonIde: React.FC<Props> = ({
               type="button"
               className="py-btn"
               onClick={() => onChange(starterCode)}
-              title={tr('Кодты қалпына келтіру', 'Сбросить код')}
+              title={tr('Қалпына келтіру', 'Сбросить код')}
             >
               <RotateCcw size={13} />
             </button>
@@ -508,14 +540,14 @@ export const PythonIde: React.FC<Props> = ({
         <button type="button" className="py-out-tab" data-active={tab === 'visual'} onClick={() => setTab('visual')}>
           <Eye size={13} />
           <span>
-            {tr('Ойын / Графика / ИИ', 'Игра / Графика / ИИ')}
+            {tr('Ойын / Графика / ИИ', 'Визуализация / Игра')}
             {hasVisuals ? ' ✨' : ''}
           </span>
         </button>
 
         <button type="button" className="py-out-tab" data-active={tab === 'mentor'} onClick={() => setTab('mentor')}>
           <Bot size={13} />
-          <span>{tr('Көмек', 'ИИ-Ментор')}</span>
+          <span>{tr('Ментор', 'ИИ-Ментор')}</span>
         </button>
       </div>
 
@@ -524,14 +556,14 @@ export const PythonIde: React.FC<Props> = ({
           <>
             <div className="flex flex-col gap-1">
               <label className="text-[11px] font-bold text-slate-400">
-                {tr('Кіріс деректер (input() — әр жолда бөлек):', 'Входные данные (stdin для input(), по строке):')}
+                {tr('Кіріс деректер (input() — "|" арқылы бөл):', 'Входные данные (stdin для input(), через "|"):')}
               </label>
               <input
                 type="text"
                 value={inputsText.replace(/\n/g, ' | ')}
                 onChange={(e) => onInputsChange(e.target.value.split('|').map((s) => s.trim()).join('\n'))}
-                placeholder={tr('Мысалы: 132', 'Например: 132 (несколько через |)')}
-                className="w-full rounded-lg bg-slate-950 border border-slate-800 px-3 py-1.5 text-xs text-cyan-200 font-mono outline-none focus:border-cyan-500"
+                placeholder={tr('Мысалы: Ali | 100 | 1.5', 'Например: Ali | 100 | 1.5')}
+                className="w-full rounded-lg bg-slate-950 border border-slate-800 px-3 py-1.5 text-xs text-amber-200 font-mono outline-none focus:border-amber-400"
               />
             </div>
 
@@ -613,7 +645,7 @@ export const PythonIde: React.FC<Props> = ({
                     max={Math.max(0, runResult.trace.length - 1)}
                     value={debugStepIdx}
                     onChange={(e) => setDebugStepIdx(Number(e.target.value))}
-                    className="w-48 accent-cyan-400"
+                    className="w-48 accent-emerald-400"
                     aria-label={tr('Қадам бойынша отладчик', 'Ползунок шагов отладчика')}
                   />
                 </div>

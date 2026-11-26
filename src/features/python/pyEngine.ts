@@ -162,7 +162,8 @@ interface ExecContext {
   nextRandom: () => number;
   traceEnv: (line: number, env: Env) => void;
   stepTick: (line: number) => void;
-  printLine: (text: string) => void;
+  printLine: (text: string, end?: string) => void;
+  stdoutBuffer: string;
 }
 
 /* ────────────────────────────── Value Helpers ────────────────────────────── */
@@ -716,7 +717,13 @@ class ExprParser {
             this.consume(); // =
             args.push({ name, expr: this.parseExpr() });
           } else {
-            args.push({ expr: this.parseExpr() });
+            const argExpr = this.parseExpr();
+            if (args.length === 0 && this.peek().kind === 'id' && this.peek().value === 'for') {
+              const clauses = this.parseCompClauses();
+              args.push({ expr: { t: 'comp', elem: argExpr, clauses } });
+            } else {
+              args.push({ expr: argExpr });
+            }
           }
           if (!this.matchOp(',')) break;
         }
@@ -1797,8 +1804,9 @@ function createBuiltinsAndModules(ctx: ExecContext): { builtins: Record<string, 
   const builtins: Record<string, PyBuiltin> = {
     print: b('print', (args, kw) => {
       const sep = kw.sep !== undefined ? pyStr(kw.sep) : ' ';
+      const end = kw.end !== undefined ? pyStr(kw.end) : '\n';
       const text = args.map((a) => pyStr(a)).join(sep);
-      ctx.printLine(text);
+      ctx.printLine(text, end);
       return null;
     }),
     input: b('input', ([prompt]) => {
@@ -1987,6 +1995,14 @@ function callMethodOnTarget(
         return target.length > 0 && /^\d+$/.test(target);
       case 'isalpha':
         return target.length > 0 && /^\p{L}+$/u.test(target);
+      case 'title':
+        return target.replace(/\b\p{L}/gu, (c) => c.toUpperCase());
+      case 'capitalize':
+        return target ? target[0].toUpperCase() + target.slice(1).toLowerCase() : '';
+      case 'format': {
+        let idx = 0;
+        return target.replace(/\{\}/g, () => (idx < args.length ? pyStr(args[idx++]) : '{}'));
+      }
     }
   }
   if (Array.isArray(target)) {
@@ -2718,11 +2734,21 @@ export function runPython(
   };
 
   const rootEnv = new Env(null);
+  const finalizeStdout = () => {
+    if (!ctx.stdoutBuffer) {
+      ctx.stdout = [];
+      return;
+    }
+    const clean = ctx.stdoutBuffer.endsWith('\n') ? ctx.stdoutBuffer.slice(0, -1) : ctx.stdoutBuffer;
+    ctx.stdout = clean.split('\n').slice(0, ctx.maxOutputLines);
+  };
+
   const ctx: ExecContext = {
     rootEnv,
     inputs: options.inputs ?? [],
     inputIdx: 0,
     stdout: [],
+    stdoutBuffer: '',
     canvasOps: [],
     gameConfig: null,
     aiVisuals: [],
@@ -2748,11 +2774,9 @@ export function runPython(
         throw new PyRuntimeError('InfiniteLoopError', `Exceeded ${ctx.maxSteps} execution steps`, line);
       }
     },
-    printLine: (text: string) => {
-      if (ctx.stdout.length < ctx.maxOutputLines) {
-        for (const sub of text.split('\n')) {
-          if (ctx.stdout.length < ctx.maxOutputLines) ctx.stdout.push(sub);
-        }
+    printLine: (text: string, end = '\n') => {
+      if (ctx.stdoutBuffer.length < 24000) {
+        ctx.stdoutBuffer += text + end;
       }
     },
   };
@@ -2773,6 +2797,7 @@ export function runPython(
     const logical = preprocessLines(code);
     const { stmts } = parseBlock(logical, 0, logical[0]?.indent ?? 0);
     execStmts(stmts, rootEnv, ctx);
+    finalizeStdout();
 
     const plainGlobals: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(rootEnv.vars)) {
@@ -2793,6 +2818,7 @@ export function runPython(
       error: null,
     };
   } catch (err) {
+    finalizeStdout();
     const plainGlobals: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(rootEnv.vars)) {
       if (k.startsWith('__mod_') || isBuiltin(v) || isModule(v)) continue;

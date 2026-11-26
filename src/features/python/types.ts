@@ -5,6 +5,27 @@ export interface BiText {
   ru: string;
 }
 
+export type WorldBiomeId =
+  | 'jungle'
+  | 'crossroads'
+  | 'clockwork'
+  | 'vault'
+  | 'citadel'
+  | 'arena'
+  | 'arcade'
+  | 'neural';
+
+export type InteractiveWidgetKind =
+  | 'path_installer'
+  | 'ram_boxes'
+  | 'if_gate'
+  | 'loop_stepper'
+  | 'slice_explorer'
+  | 'oop_blueprint'
+  | 'binary_race'
+  | 'game_loop'
+  | 'ml_line';
+
 export type CanvasCommand =
   | { type: 'clear'; color: string }
   | { type: 'rect'; x: number; y: number; w: number; h: number; color: string; fill?: boolean }
@@ -108,16 +129,30 @@ export type PythonSphere = 'core' | 'algos' | 'gamedev' | 'ai';
 export interface PythonWorld {
   id: string;
   number: number;
+  biome: WorldBiomeId;
   sphere: PythonSphere;
   title: BiText;
   subtitle: BiText;
+  lore: BiText;
+  badgeLabel: BiText;
   accent: string;
+  inkBg: string;
 }
 
 export interface PythonTheoryBlock {
   heading: BiText;
   body: BiText;
   codeExample?: string;
+  sampleOutput?: string;
+}
+
+export interface PythonTaskSpec {
+  title: BiText;
+  prompt: BiText;
+  starterCode: string;
+  solutionCode: string;
+  defaultInputs?: string[];
+  tests: LessonTestCase[];
 }
 
 export interface PythonLesson {
@@ -129,23 +164,31 @@ export interface PythonLesson {
   durationMin: number;
   sphere: PythonSphere;
   isBoss?: boolean;
+  widget: InteractiveWidgetKind;
   title: BiText;
   subtitle: BiText;
   theory: PythonTheoryBlock[];
+  pitfall: {
+    wrong: string;
+    right: string;
+    explanation: BiText;
+  };
+  cheatSheet: Array<{ syntax: string; meaning: BiText }>;
   quickQuiz: {
     question: BiText;
     options: BiText[];
     answerIndex: number;
     explanation: BiText;
   };
-  challenge: {
-    title: BiText;
-    prompt: BiText;
-    starterCode: string;
-    solutionCode: string;
-    defaultInputs?: string[];
+  warmup: PythonTaskSpec;
+  challenge: PythonTaskSpec & {
     hints: BiText[];
-    tests: LessonTestCase[];
+  };
+  desktopExport?: {
+    filename: string;
+    label: BiText;
+    runHint: string;
+    code: string;
   };
 }
 
