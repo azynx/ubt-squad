@@ -11,12 +11,14 @@ import {
   ArrowRight,
   ShieldAlert,
   Languages,
-  NotebookPen
+  NotebookPen,
+  Terminal
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { checkAliCourseAccess, checkDjtCourseAccess } from '../../utils/courseAccess';
 import { checkIeltsAccess } from '../../features/ielts/access';
 import { formatPrice, IELTS_PRICE_KZT } from '../../features/ielts/config';
+import { usePro } from '../../features/unt/gate';
 import { useShellLanguage } from '../shell/navigation';
 import { FreeCourse, CourseFilterCategory } from './types';
 import { FreeCourseCard } from './FreeCourseCard';
@@ -28,6 +30,7 @@ const MATH_LITERACY_COVER = '/story/covers/math-literacy-cover.jpg';
 
 export const CoursesHub: React.FC = () => {
   const { currentUser, setActiveTab } = useApp();
+  const { pro: hasPro } = usePro();
 
   const [hasAliAccess, setHasAliAccess] = useState(false);
   const [hasDjtAccess, setHasDjtAccess] = useState(false);
@@ -338,6 +341,43 @@ export const CoursesHub: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          {/* Python Studio: 0 -> GameDev & AI (first 2 lessons free, full course in Pro) */}
+          <div className="group relative md:col-span-2 rounded-3xl bg-slate-900 border border-cyan-500/45 hover:border-cyan-400 p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-all shadow-xl">
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="w-13 h-13 rounded-2xl bg-gradient-to-tr from-cyan-400 to-purple-500 text-slate-950 flex items-center justify-center font-black">
+                  <Terminal className="w-7 h-7 stroke-[2.5]" />
+                </div>
+                <span className="inline-flex items-center px-3 py-1 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-xs font-black uppercase tracking-wider">
+                  {tr('Ірі жаңарту · Python Studio', 'Крупное обновление · Python Studio')}
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-black">
+                  {hasPro ? (
+                    <><CheckCircle2 className="w-3.5 h-3.5" /> {tr('Pro ашық · 15 сабақ', 'Открыто в Pro · 15 уроков')}</>
+                  ) : (
+                    tr('1–2 сабақ тегін · Толық курс Pro-да', 'Уроки 1–2 бесплатно · Полный курс в Pro')
+                  )}
+                </span>
+              </div>
+              <h4 className="text-xl sm:text-2xl font-black text-white group-hover:text-cyan-300 transition-colors">
+                {tr('Python бағдарламалау: 0 → Ойындар & ИИ', 'Программирование на Python: 0 → Игры и ИИ')}
+              </h4>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium">
+                {tr(
+                  'Платформа ішіндегі тікелей код редакторы (IDE), жады отладчигі, авто-тесттер, ҰБТ Информатика алгоритмдері, Canvas + Snake/Pong ойындарын жасау және Machine Learning / NLP ИИ зертханасы.',
+                  'Живая Python IDE прямо на платформе: подсветка кода, пошаговый отладчик, авто-тесты, алгоритмы ЕНТ, создание игр (Canvas / Snake / Pong) и ИИ-лаборатория ML/NLP.',
+                )}
+              </p>
+            </div>
+            <button
+              onClick={() => setActiveTab('python_course')}
+              className="shrink-0 py-3.5 px-6 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-lg cursor-pointer bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950"
+            >
+              <span>{hasPro ? tr('Python Studio-ға кіру', 'Открыть Python Studio') : tr('Тегін бастау (1–2 сабақ)', 'Начать бесплатно (1–2 урок)')}</span>
+              <ArrowRight className="w-4 h-4 stroke-[3]" />
+            </button>
+          </div>
+
           {/* SAT: the notebook with the Visual Lab */}
           <div className="group relative md:col-span-2 rounded-3xl bg-slate-900 border border-amber-500/40 hover:border-amber-400 p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-all shadow-xl">
             <div className="space-y-3 max-w-2xl">

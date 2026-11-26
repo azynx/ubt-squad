@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import {
   BarChart3, BookOpen, Bot, CreditCard, Dumbbell, Flag, Gauge, Languages, LayoutGrid, NotebookPen,
-  Palette, School, ShieldCheck, UserRound, Users, Zap, ArrowRight, type LucideIcon,
+  Palette, School, ShieldCheck, Terminal, UserRound, Users, Zap, ArrowRight, type LucideIcon,
 } from 'lucide-react';
 import { CHANGELOG, markAllSeen, readSeenId, type ChangelogSection } from './changelog';
-import { onWhatsNewOpen, openReport } from './bus';
+import { onWhatsNewOpen, openMajorUpdate, openReport } from './bus';
 import { Sheet } from './Sheet';
 
 export const SECTION_ICONS: Record<ChangelogSection, LucideIcon> = {
@@ -24,6 +24,7 @@ export const SECTION_ICONS: Record<ChangelogSection, LucideIcon> = {
   feedback: Flag,
   squad: Users,
   appearance: Palette,
+  code: Terminal,
 };
 
 const MONTHS = {
@@ -57,6 +58,11 @@ export function WhatsNewPanel({ language, onGo }: { language: 'kk' | 'ru'; onGo:
     <Sheet open={open} onClose={() => setOpen(false)} labelledBy="fb-whatsnew-title" closeLabel={t('Жабу', 'Закрыть')}
       title={<>✨ {t('Не жаңа', 'Что нового')}</>}>
       <p className="fb-lead">{t('UBT SQUAD сайтының соңғы жаңартулары.', 'Последние обновления сайта UBT SQUAD.')}</p>
+      <div style={{ marginBottom: 12 }}>
+        <button type="button" className="fb-btn" onClick={() => { setOpen(false); openMajorUpdate(); }}>
+          🚀 {t('Ірі жаңарту презентациясын ашу: Python Studio', 'Шоу-презентация крупного обновления: Python Studio')}
+        </button>
+      </div>
       <ol className="fb-log">
         {CHANGELOG.map((entry) => {
           const Icon = SECTION_ICONS[entry.section] ?? Zap;

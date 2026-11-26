@@ -24,6 +24,7 @@ import {
   Shield,
   Sparkles,
   Swords,
+  Terminal,
   Trophy,
   Users,
   Video,
@@ -98,6 +99,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { id: 'ali_course', kk: 'Әли курсы · тарих', ru: 'Курс Али · история', icon: Crown },
       { id: 'djt_course', kk: 'Алинұр · ДЖТ', ru: 'Алинур · ВИ', icon: Globe2, aliases: ['alinur_djt'] },
       { id: 'ielts_course', kk: 'IELTS · A1 → C2', ru: 'IELTS · A1 → C2', icon: Languages },
+      { id: 'python_course', kk: 'Python · 0 → ИИ & Ойын', ru: 'Python · 0 → Игры и ИИ', icon: Terminal, aliases: ['python'] },
     ],
   },
   {

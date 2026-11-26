@@ -1,0 +1,771 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   UBT SQUAD · Python Studio IDE, Visual Stage & Gamified Course Styles
+   Note: avoid Tailwind backdrop-blur-* utilities (overridden in system.css)
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.py-studio {
+  --py-bg: #070b14;
+  --py-panel: #0e1628;
+  --py-panel-2: #131e36;
+  --py-border: rgba(148, 163, 184, 0.16);
+  --py-cyan: #22d3ee;
+  --py-emerald: #10b981;
+  --py-violet: #a855f7;
+  --py-amber: #fbbf24;
+  --py-rose: #fb7185;
+  color: #f1f5f9;
+  background: radial-gradient(circle at 85% -10%, rgba(34, 211, 238, 0.14), transparent 42%),
+    radial-gradient(circle at 10% 10%, rgba(168, 85, 247, 0.14), transparent 38%),
+    var(--py-bg);
+  border: 1px solid var(--py-border);
+  border-radius: 24px;
+  padding: 20px;
+  min-height: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (max-width: 768px) {
+  .py-studio {
+    padding: 12px;
+    border-radius: 18px;
+    gap: 14px;
+  }
+}
+
+/* ── Top Hero HUD ──────────────────────────────────────────────────────── */
+
+.py-hero {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 27, 75, 0.85));
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 20px;
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.py-hero-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 560px;
+}
+
+.py-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--py-cyan);
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  border-radius: 999px;
+  padding: 4px 10px;
+  width: fit-content;
+}
+
+.py-title {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #ffffff 10%, #67e8f9 60%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.py-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.py-hud-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(105px, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .py-hud-grid {
+    grid-template-columns: repeat(2, minmax(110px, 1fr));
+    width: 100%;
+  }
+}
+
+.py-hud-card {
+  background: rgba(7, 11, 20, 0.72);
+  border: 1px solid var(--py-border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.py-hud-label {
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.py-hud-val {
+  font-size: 15px;
+  font-weight: 800;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.py-xp-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+  margin-top: 3px;
+}
+
+.py-xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22d3ee, #a855f7);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* ── Navigation Bar ────────────────────────────────────────────────────── */
+
+.py-nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.py-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.py-tab-btn {
+  border: 1px solid var(--py-border);
+  background: var(--py-panel);
+  color: #cbd5e1;
+  border-radius: 12px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.py-tab-btn:hover {
+  border-color: rgba(34, 211, 238, 0.5);
+  color: #ffffff;
+}
+
+.py-tab-btn[data-active='true'] {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(168, 85, 247, 0.22));
+  border-color: var(--py-cyan);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.18);
+}
+
+.py-plan-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.12);
+  color: #fde68a;
+  cursor: pointer;
+}
+
+.py-plan-pill[data-pro='true'] {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  cursor: default;
+}
+
+/* ── Course Roadmap Worlds ─────────────────────────────────────────────── */
+
+.py-roadmap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.py-world {
+  background: var(--py-panel);
+  border: 1px solid var(--py-border);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.py-world-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.py-world-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.py-world-sub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: #94a3b8;
+}
+
+.py-lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 12px;
+}
+
+.py-lesson-card {
+  position: relative;
+  text-align: left;
+  background: var(--py-panel-2);
+  border: 1px solid var(--py-border);
+  border-radius: 15px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  color: inherit;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.py-lesson-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.45);
+}
+
+.py-lesson-card[data-done='true'] {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), var(--py-panel-2));
+}
+
+.py-lesson-card[data-locked='true'] {
+  opacity: 0.88;
+  border-style: dashed;
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.py-lesson-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.py-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.py-badge--free {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.py-badge--pro {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.py-badge--done {
+  background: rgba(34, 211, 238, 0.18);
+  color: #67e8f9;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+}
+
+.py-badge--boss {
+  background: rgba(244, 63, 94, 0.2);
+  color: #fda4af;
+  border: 1px solid rgba(244, 63, 94, 0.45);
+}
+
+/* ── Split Workspace: Lesson + Live IDE ────────────────────────────────── */
+
+.py-workspace {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.92fr) minmax(380px, 1.18fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .py-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.py-lesson-pane {
+  background: var(--py-panel);
+  border: 1px solid var(--py-border);
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.py-theory-card {
+  background: rgba(7, 11, 20, 0.58);
+  border: 1px solid var(--py-border);
+  border-radius: 14px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.py-theory-card h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: #67e8f9;
+}
+
+.py-theory-card p {
+  margin: 0;
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.py-code-sample {
+  margin: 0;
+  background: #04070e;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  color: #a5f3fc;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+.py-quiz-box {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(34, 211, 238, 0.08));
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.py-quiz-opt {
+  text-align: left;
+  border: 1px solid var(--py-border);
+  background: rgba(15, 23, 42, 0.8);
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.py-quiz-opt[data-state='correct'] {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.2);
+  color: #a7f3d0;
+}
+
+.py-quiz-opt[data-state='wrong'] {
+  border-color: #fb7185;
+  background: rgba(251, 113, 133, 0.16);
+  color: #fecdd3;
+}
+
+.py-mission-box {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(16, 185, 129, 0.08));
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── Python IDE Editor & Output ────────────────────────────────────────── */
+
+.py-ide {
+  background: var(--py-panel);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.py-ide-toolbar {
+  background: #0b1120;
+  border-bottom: 1px solid var(--py-border);
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.py-ide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.py-btn {
+  border: 1px solid var(--py-border);
+  background: var(--py-panel-2);
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.12s ease, border-color 0.12s ease;
+}
+
+.py-btn:hover:not(:disabled) {
+  border-color: rgba(34, 211, 238, 0.5);
+}
+
+.py-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.py-btn--run {
+  background: linear-gradient(135deg, #06b6d4, #2563eb);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.py-btn--test {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border-color: transparent;
+  color: #03261a;
+}
+
+.py-btn--ai {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(236, 72, 153, 0.24));
+  border-color: rgba(192, 132, 252, 0.5);
+  color: #f3e8ff;
+}
+
+.py-snippets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 14px;
+  background: #090e1c;
+  border-bottom: 1px solid var(--py-border);
+}
+
+.py-chip {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.9);
+  color: #7dd3fc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.py-chip:hover {
+  border-color: var(--py-cyan);
+  color: #ffffff;
+}
+
+.py-editor-shell {
+  position: relative;
+  display: flex;
+  height: 295px;
+  background: #050811;
+  border-bottom: 1px solid var(--py-border);
+  overflow: hidden;
+}
+
+.py-gutter {
+  width: 44px;
+  flex-shrink: 0;
+  padding: 12px 6px 12px 0;
+  background: #070b17;
+  border-right: 1px solid rgba(148, 163, 184, 0.1);
+  color: #475569;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 21px;
+  text-align: right;
+  user-select: none;
+  overflow: hidden;
+}
+
+.py-gutter-line {
+  height: 21px;
+  padding-right: 6px;
+}
+
+.py-gutter-line[data-debug='true'] {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.16);
+  font-weight: 800;
+}
+
+.py-gutter-line[data-err='true'] {
+  color: #fb7185;
+  background: rgba(251, 113, 133, 0.2);
+  font-weight: 800;
+}
+
+.py-editor-area {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.py-editor-highlight,
+.py-editor-input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 12px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 21px;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+  border: 0;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.py-editor-highlight {
+  pointer-events: none;
+  color: #e2e8f0;
+}
+
+.py-editor-input {
+  background: transparent;
+  color: transparent;
+  caret-color: #22d3ee;
+  resize: none;
+  width: 100%;
+  height: 100%;
+}
+
+.py-editor-input::selection {
+  background: rgba(34, 211, 238, 0.28);
+}
+
+/* Syntax highlight tokens (keep uniform font-weight so monospace caret never drifts) */
+.py-hl-kw { color: #c084fc; }
+.py-hl-builtin { color: #38bdf8; }
+.py-hl-str { color: #86efac; }
+.py-hl-num { color: #fbbf24; }
+.py-hl-comment { color: #64748b; }
+.py-hl-fn { color: #f472b6; }
+
+/* ── IDE Output Tabs ───────────────────────────────────────────────────── */
+
+.py-out-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 9px 14px;
+  background: #0b1120;
+  border-bottom: 1px solid var(--py-border);
+}
+
+.py-out-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.py-out-tab[data-active='true'] {
+  background: rgba(34, 211, 238, 0.14);
+  border-color: rgba(34, 211, 238, 0.4);
+  color: #67e8f9;
+}
+
+.py-out-body {
+  padding: 14px;
+  min-height: 220px;
+  max-height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.py-console-pre {
+  margin: 0;
+  background: #04070e;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 12px;
+  padding: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #34d399;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.py-err-card {
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  border-radius: 12px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  color: #fecdd3;
+}
+
+.py-test-row {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--py-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+}
+
+.py-test-row[data-pass='true'] {
+  border-color: rgba(16, 185, 129, 0.48);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.py-test-row[data-pass='false'] {
+  border-color: rgba(251, 113, 133, 0.48);
+  background: rgba(251, 113, 133, 0.08);
+}
+
+.py-vars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.py-var-card {
+  background: #060a15;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+}
+
+/* ── Visual Stage (Canvas / Playable Game / AI Charts) ─────────────────── */
+
+.py-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.py-canvas-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: #04070e;
+}
+
+.py-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.py-dpad {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.py-ai-card {
+  background: #060a15;
+  border: 1px solid rgba(168, 85, 247, 0.32);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .py-lesson-card,
+  .py-xp-fill,
+  .py-tab-btn {
+    transition: none !important;
+  }
+}
