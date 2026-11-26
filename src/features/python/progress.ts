@@ -17,6 +17,7 @@ export interface PythonBadge {
 
 export interface PythonProgressState {
   completedLessons: string[];
+  completedWarmups: string[];
   quizPassed: string[];
   savedCode: Record<string, string>;
   xp: number;
@@ -28,100 +29,101 @@ export interface PythonProgressState {
   aiModelsTrained: number;
 }
 
-export const PYTHON_PROGRESS_KEY = 'ubt_python_studio_v1';
+export const PYTHON_PROGRESS_KEY = 'ubt_python_studio_v2';
 
 export const DEV_RANKS: DevRank[] = [
   {
     id: 'intern',
     minXp: 0,
-    color: '#38bdf8',
-    icon: '💻',
+    color: '#5ee38f',
+    icon: '🐍',
     title: { kk: 'Тағылымгер · Intern', ru: 'Стажёр · Intern' },
   },
   {
     id: 'junior',
-    minXp: 150,
-    color: '#34d399',
+    minXp: 180,
+    color: '#ffe14d',
     icon: '⚡',
     title: { kk: 'Junior Python Dev', ru: 'Junior Python Dev' },
   },
   {
     id: 'middle',
-    minXp: 450,
-    color: '#a78bfa',
+    minXp: 550,
+    color: '#7cb7ff',
     icon: '🛡️',
     title: { kk: 'Middle Pythonist', ru: 'Middle Pythonist' },
   },
   {
     id: 'senior',
-    minXp: 900,
-    color: '#fbbf24',
+    minXp: 1100,
+    color: '#ff8a3d',
     icon: '🚀',
     title: { kk: 'Senior Engineer', ru: 'Senior Engineer' },
   },
   {
     id: 'architect',
-    minXp: 1450,
-    color: '#f472b6',
-    icon: '🧠',
-    title: { kk: 'AI Architect', ru: 'AI Architect' },
+    minXp: 1850,
+    color: '#ff7ac6',
+    icon: '👑',
+    title: { kk: 'VIP AI Architect', ru: 'VIP AI Architect' },
   },
 ];
 
 export const PYTHON_BADGES: PythonBadge[] = [
   {
     id: 'hello_world',
-    icon: '👋',
-    title: { kk: 'Алғашқы код', ru: 'Hello, Python!' },
-    desc: { kk: 'Алғашқы сабақты сәтті аяқта', ru: 'Успешно пройди первый урок' },
+    icon: '🐍',
+    title: { kk: 'Оянған Питон', ru: 'Пробуждение Python' },
+    desc: { kk: '1-сабақты сәтті аяқта', ru: 'Пройди первый урок мира «Джунгли Синтаксиса»' },
   },
   {
     id: 'logic_gate',
     icon: '🔐',
-    title: { kk: 'Логика шебері', ru: 'Повелитель условий' },
-    desc: { kk: 'Алғашқы 2 тегін сабақты толық бітір', ru: 'Пройди оба бесплатных урока (1 и 2)' },
+    title: { kk: 'Тегін бастама шебері', ru: 'Мастер старта' },
+    desc: { kk: 'Алғашқы 2 тегін сабақты толық бітір', ru: 'Заверши оба бесплатных урока (1 и 2)' },
   },
   {
     id: 'loop_master',
     icon: '🌀',
-    title: { kk: 'Цикл генераторы', ru: 'Мастер циклов' },
-    desc: { kk: 'for және while сабақтарын меңгер', ru: 'Освой циклы for и while' },
+    title: { kk: 'Цикл генераторы', ru: 'Повелитель циклов' },
+    desc: { kk: 'for, while және ішкі циклдерді жең', ru: 'Освой мир циклов (уроки 6–8)' },
   },
   {
     id: 'first_try',
     icon: '🎯',
-    title: { kk: 'Бірінші талпыныстан', ru: 'С первой попытки' },
-    desc: { kk: 'Көмексіз бірінші тексеруде тапсыр', ru: 'Реши задачу с первого запуска тестов' },
+    title: { kk: 'Снайпер', ru: 'С первой попытки' },
+    desc: { kk: 'Көмексіз бірінші тексеруде тапсыр', ru: 'Сдай миссию с первого прогона тестов' },
   },
   {
     id: 'unt_140',
     icon: '🏛️',
-    title: { kk: 'ҰБТ Алгоритмист', ru: 'Алгоритмист ЕНТ' },
-    desc: { kk: 'ҰБТ Информатика алгоритмдерін шеш', ru: 'Пройди модуль алгоритмов ЕНТ' },
+    title: { kk: 'ҰБТ Алгоритмист', ru: 'Алгоритмист ЕНТ 140' },
+    desc: { kk: 'ЕҮОБ, бинарлық іздеу және шифрлауды шеш', ru: 'Покори Арену Алгоритмов ЕНТ (уроки 15–16)' },
   },
   {
     id: 'game_creator',
     icon: '🎮',
     title: { kk: 'GameDev жасаушы', ru: 'Создатель игр' },
-    desc: { kk: 'Python-да өз мини-ойыныңды іске қос', ru: 'Собери и запусти мини-игру на Python' },
+    desc: { kk: 'Python-да өз ойыныңды іске қос', ru: 'Создай игру на Canvas и в GameDev Arena' },
   },
   {
     id: 'ai_pioneer',
     icon: '🤖',
     title: { kk: 'AI Зерттеуші', ru: 'ИИ-Пионер' },
-    desc: { kk: 'ML моделін оқыт немесе NLP бот жаса', ru: 'Обучи ML-модель или NLP-бота' },
+    desc: { kk: 'ML моделін оқыт немесе NLP бот жаса', ru: 'Обучи ML-регрессию и NLP-анализатор' },
   },
   {
     id: 'python_architect',
     icon: '👑',
-    title: { kk: 'Python Архитекторы', ru: 'Архитектор Python' },
-    desc: { kk: 'Барлық 15 сабақ пен Финалдық Боссты жең', ru: 'Пройди все 15 уроков и Финального Босса' },
+    title: { kk: 'VIP Python Архитекторы', ru: 'VIP Архитектор Python' },
+    desc: { kk: 'Барлық 8 әлем мен 20 сабақты толық аяқта', ru: 'Покори все 8 миров и 20 уроков — открой сертификат!' },
   },
 ];
 
 export function defaultPythonProgress(): PythonProgressState {
   return {
     completedLessons: [],
+    completedWarmups: [],
     quizPassed: [],
     savedCode: {},
     xp: 0,
@@ -136,13 +138,14 @@ export function defaultPythonProgress(): PythonProgressState {
 
 export function loadPythonProgress(): PythonProgressState {
   try {
-    const raw = localStorage.getItem(PYTHON_PROGRESS_KEY);
+    const raw = localStorage.getItem(PYTHON_PROGRESS_KEY) || localStorage.getItem('ubt_python_studio_v1');
     if (!raw) return defaultPythonProgress();
     const parsed = JSON.parse(raw) as Partial<PythonProgressState>;
     return {
       ...defaultPythonProgress(),
       ...parsed,
       completedLessons: Array.isArray(parsed.completedLessons) ? parsed.completedLessons : [],
+      completedWarmups: Array.isArray(parsed.completedWarmups) ? parsed.completedWarmups : [],
       quizPassed: Array.isArray(parsed.quizPassed) ? parsed.quizPassed : [],
       savedCode: parsed.savedCode && typeof parsed.savedCode === 'object' ? parsed.savedCode : {},
       badges: Array.isArray(parsed.badges) ? parsed.badges : [],
@@ -219,15 +222,19 @@ export function recordLessonCompletion(
   };
 
   if (completedLessons.length >= 1) grant('hello_world');
-  if (completedLessons.includes('py-01-hello') && completedLessons.includes('py-02-logic')) grant('logic_gate');
-  if (completedLessons.includes('py-03-for') && completedLessons.includes('py-04-while')) grant('loop_master');
+  if (completedLessons.includes('py-01-awakening') && completedLessons.includes('py-02-memory')) grant('logic_gate');
+  if (
+    completedLessons.includes('py-06-for-range') &&
+    completedLessons.includes('py-07-while-digits') &&
+    completedLessons.includes('py-08-nested-grid')
+  ) {
+    grant('loop_master');
+  }
   if (firstTryWins >= 1) grant('first_try');
-  if (completedLessons.includes('py-09-unt-algos') && completedLessons.includes('py-10-cipher')) grant('unt_140');
+  if (completedLessons.includes('py-15-algos-search') && completedLessons.includes('py-16-unt-cipher')) grant('unt_140');
   if (gamesBuilt >= 1) grant('game_creator');
   if (aiModelsTrained >= 1) grant('ai_pioneer');
-  if (completedLessons.length >= 15 || lesson.isBoss) {
-    if (completedLessons.length >= 15) grant('python_architect');
-  }
+  if (completedLessons.length >= 20) grant('python_architect');
 
   const next: PythonProgressState = {
     ...prev,

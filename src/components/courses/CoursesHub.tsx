@@ -353,7 +353,7 @@ export const CoursesHub: React.FC = () => {
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-black">
                   {hasPro ? (
-                    <><CheckCircle2 className="w-3.5 h-3.5" /> {tr('Pro ашық · 15 сабақ', 'Открыто в Pro · 15 уроков')}</>
+                    <><CheckCircle2 className="w-3.5 h-3.5" /> {tr('Pro ашық · 8 әлем, 20 сабақ', 'Открыто в Pro · 8 миров, 20 уроков')}</>
                   ) : (
                     tr('1–2 сабақ тегін · Толық курс Pro-да', 'Уроки 1–2 бесплатно · Полный курс в Pro')
                   )}
