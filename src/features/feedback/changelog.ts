@@ -11,7 +11,7 @@
 
 export type ChangelogSection =
   | 'subjects' | 'ielts' | 'sat' | 'unt' | 'progress' | 'library' | 'trainer'
-  | 'ai' | 'security' | 'speed' | 'pro' | 'flow' | 'account' | 'feedback' | 'squad' | 'appearance';
+  | 'ai' | 'security' | 'speed' | 'pro' | 'flow' | 'account' | 'feedback' | 'squad' | 'appearance' | 'code';
 
 export interface ChangelogEntry {
   id: string;
@@ -23,6 +23,20 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    id: '2026-11-26-python-studio',
+    date: '2026-11-26',
+    section: 'code',
+    tab: 'python_course',
+    kk: {
+      title: 'Ірі жаңарту: Python бағдарламалау курсы (0 → Ойындар & ИИ) 🚀',
+      text: 'Платформа ішінде толыққанды Python Studio IDE іске қосылды! 7 әлем мен 15 интерактивті сабақ: нөлден бастап алгоритмдер, ҰБТ Информатика, Canvas графикасы, өз ойыныңды құрастыру (Snake/Catcher/Pong) және ЖИ-модельдер оқыту. Жады отладчигі, авто-тесттер және ЖИ-ментор қосылды. Алғашқы 2 сабақ тегін, толық курс Pro жазылымында!',
+    },
+    ru: {
+      title: 'Крупное обновление: Курс Python (от нуля до игр и ИИ) 🚀',
+      text: 'В UBT SQUAD появилась встроенная Python IDE! 7 миров и 15 уроков: от первого print() до алгоритмов ЕНТ, графики Canvas, собственной играбельной аркады (Snake/Catcher/Pong) и обучения ИИ-моделей. Внутри: подсветка кода, пошаговый отладчик памяти, авто-тесты и ИИ-ментор. Первые 2 урока бесплатны — полный курс открыт по подписке Pro!',
+    },
+  },
   {
     id: '2026-11-25-school-park-games',
     date: '2026-11-25',

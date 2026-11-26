@@ -58,6 +58,7 @@ const LibraryMain = React.lazy(() => import('./features/library/LibraryMain').th
 const FeedbackHost = React.lazy(() => import('./features/feedback/FeedbackHost').then(module => ({default:module.FeedbackHost})));
 const IeltsCourseMain = React.lazy(() => import('./features/ielts/IeltsCourseMain').then(module => ({default:module.IeltsCourseMain})));
 const IdiomsLab = React.lazy(() => import('./features/ielts/trainers/IdiomsLab').then(module => ({default:module.IdiomsLab})));
+const PythonCourseMain = React.lazy(() => import('./features/python/PythonCourseMain').then(module => ({ default: module.PythonCourseMain })));
 
 const SatMain = React.lazy(() => import('./features/sat/SatMain'));
 
@@ -163,6 +164,8 @@ const AppContent: React.FC = () => {
           setActiveTab('sat_prep');
         } else if (tabParam === 'idioms' || tabParam === 'idiom') {
           setActiveTab('idioms');
+        } else if (tabParam === 'python' || tabParam === 'python-course' || tabParam === 'python_course') {
+          setActiveTab('python_course');
         } else if (tabParam === 'squad-story' || tabParam === 'squad_story' || tabParam === 'story') {
           setActiveTab('courses'); // the physics story course was removed
         } else if (tabParam === 'mock-unt' || tabParam === 'mock_unt') {
@@ -222,6 +225,9 @@ const AppContent: React.FC = () => {
         return <IeltsCourseMain />;
       case 'sat_prep':
         return <SatMain />;
+      case 'python_course':
+      case 'python':
+        return <PythonCourseMain />;
       case 'idioms':
         return <IdiomsLab standalone />;
       case 'history_chronicle':
@@ -336,7 +342,7 @@ const AppContent: React.FC = () => {
 
       <React.Suspense fallback={null}>
         {/* Floating curator widget (Ali); hidden where it would cover a composer, call controls or exam answers */}
-        {activeTab !== 'chat' && activeTab !== 'study' && activeTab !== 'mock_unt' && activeTab !== 'school' && activeTab !== 'sat_prep' && (
+        {activeTab !== 'chat' && activeTab !== 'study' && activeTab !== 'mock_unt' && activeTab !== 'school' && activeTab !== 'sat_prep' && activeTab !== 'python_course' && activeTab !== 'python' && (
           <div className="squad-study-widget"><AliCuratorWidget /></div>
         )}
 

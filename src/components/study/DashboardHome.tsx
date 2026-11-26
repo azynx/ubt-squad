@@ -19,6 +19,7 @@ import {
   NotebookPen,
   School,
   Swords,
+  Terminal,
   Users,
   Video,
   Zap,
@@ -254,6 +255,14 @@ export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } 
             <span>
               <strong>IELTS · A1 → C2</strong>
               <small>{t('Нөлден band 8+ дейін', 'С нуля до band 8+')}</small>
+            </span>
+            <ArrowRight aria-hidden="true" />
+          </button>
+          <button type="button" className="db-author" onClick={() => app.setActiveTab('python_course')}>
+            <Terminal aria-hidden="true" />
+            <span>
+              <strong>Python · 0 → {t('ИИ', 'ИИ и Игры')}</strong>
+              <small>{t('Код, ойындар, ИИ · 2 сабақ тегін', 'IDE, игры, ИИ · 2 урока бесплатно')}</small>
             </span>
             <ArrowRight aria-hidden="true" />
           </button>
