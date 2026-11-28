@@ -15,6 +15,8 @@ const VALID_NAV_TABS = new Set([
   'dashboard',
   'courses',
   'python_course',
+  'squad_radio',
+  'legends_gacha',
   'ielts_course',
   'sat_prep',
   'idioms',
@@ -346,6 +348,206 @@ export function registerSquadOmni(app: express.Express): void {
             ? 'Не удалось получить ответ от SQUAD OMNI. Попробуй ещё раз.'
             : 'SQUAD OMNI жауап бере алмады. Қайта байқап көр.',
       });
+    }
+  });
+
+  app.post('/api/ai/omni/stream', async (req: AuthenticatedRequest, res) => {
+    const uid = req.firebaseUser?.uid;
+    if (!uid) return res.status(401).json({ error: 'Кіру қажет.' });
+
+    const message = String(req.body?.message ?? '').trim().slice(0, 3000);
+    const language = req.body?.language === 'kk' ? 'kk' : 'ru';
+    const persona: OmniPersona =
+      req.body?.persona === 'rex' || req.body?.persona === 'deep' ? req.body.persona : 'astra';
+    const deepThink = Boolean(req.body?.deepThink) || persona === 'deep';
+    const imageBase64 = typeof req.body?.imageBase64 === 'string' ? req.body.imageBase64.slice(0, 4_500_000) : '';
+    const imageMime =
+      typeof req.body?.imageMime === 'string' && /^image\/(jpeg|png|webp)$/.test(req.body.imageMime)
+        ? req.body.imageMime
+        : 'image/jpeg';
+
+    if (!message && !imageBase64) {
+      return res.status(400).json({ error: language === 'ru' ? 'Напиши вопрос или прикрепи фото.' : 'Сұрақ жаз немесе фото жүкте.' });
+    }
+
+    const ai = getAiClient();
+    const usingCustom = !!(process.env.OMNI_CUSTOM_BASE_URL && process.env.OMNI_CUSTOM_API_KEY);
+    if (!ai && !usingCustom) {
+      return res.status(503).json({
+        error: language === 'ru' ? 'Модуль SQUAD OMNI временно недоступен.' : 'SQUAD OMNI уақытша қолжетімсіз.',
+      });
+    }
+
+    try {
+      const planInfo = await getPlan(uid);
+      if (deepThink && planInfo.plan !== 'pro' && persona === 'deep') {
+        return res.status(403).json({
+          proRequired: true,
+          error:
+            language === 'ru'
+              ? 'Режим глубокого разбора Deep ✦ доступен на тарифе Pro.'
+              : 'Терең талдау Deep ✦ режимі Pro жазылымында ашылады.',
+        });
+      }
+
+      const quota = await takeAiQuota(uid, OMNI_KIND, FREE_OMNI_DAILY, PRO_OMNI_DAILY);
+      if (!quota.ok) {
+        return res.status(429).json({
+          limitReached: true,
+          plan: quota.plan,
+          error:
+            language === 'ru'
+              ? `На бесплатном тарифе доступно ${FREE_OMNI_DAILY} ИИ-разбора в день. На Pro — до ${PRO_OMNI_DAILY} запросов!`
+              : `Тегін тарифте күніне ${FREE_OMNI_DAILY} ЖИ-талдау ашық. Pro тарифінде күніне ${PRO_OMNI_DAILY} сұраныс!`,
+        });
+      }
+
+      res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache, no-transform');
+      res.setHeader('Connection', 'keep-alive');
+      res.setHeader('X-Accel-Buffering', 'no');
+      res.flushHeaders?.();
+
+      const writeEvent = (ev: Record<string, unknown>) => {
+        if (!res.writableEnded) {
+          res.write(`data: ${JSON.stringify(ev)}\n\n`);
+        }
+      };
+
+      const ctxInfo = req.body?.studentContext || {};
+      const ctxBlock = [
+        ctxInfo.name ? `Имя ученика: ${String(ctxInfo.name).slice(0, 60)}` : '',
+        Array.isArray(ctxInfo.subjects) && ctxInfo.subjects.length
+          ? `Профильные предметы: ${ctxInfo.subjects.slice(0, 5).join(', ')}`
+          : '',
+        ctxInfo.weakestSubject ? `Слабая зона: ${String(ctxInfo.weakestSubject).slice(0, 80)}` : '',
+        Array.isArray(ctxInfo.recentMistakes) && ctxInfo.recentMistakes.length
+          ? `Недавние ошибки:\n- ${ctxInfo.recentMistakes.slice(0, 3).map((m: any) => String(m).slice(0, 180)).join('\n- ')}`
+          : '',
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      const history: Array<{ role: string; text: string }> = Array.isArray(req.body?.history)
+        ? req.body.history
+            .slice(-8)
+            .map((h: any) => ({ role: h?.role === 'omni' ? 'omni' : 'user', text: String(h?.text ?? '').slice(0, 900) }))
+            .filter((h: any) => h.text)
+        : [];
+
+      const fullPrompt = [
+        ctxBlock ? `ПАМЯТЬ ОБ УЧЕНИКЕ:\n${ctxBlock}` : '',
+        history.length ? `КОНТЕКСТ БЕСЕДЫ:\n${history.map((h) => `${h.role === 'omni' ? 'OMNI' : 'УЧЕНИК'}: ${h.text}`).join('\n')}` : '',
+        `ЗАПРОС СЕЙЧАС:\n${message || 'Разбери прикреплённое фото/скриншот по шагам.'}`,
+      ]
+        .filter(Boolean)
+        .join('\n\n');
+
+      const streamSystem = `Ты — SQUAD OMNI 2.0, быстрый и живой наставник платформы UBT SQUAD.
+${language === 'kk' ? 'Оқушымен таза, табиғи қазақ тілінде жауап бер.' : 'Отвечай на живом, чётком, человеческом русском языке без воды и шаблонов.'}
+${persona === 'rex' ? 'Характер: бодрый, дерзкий старший друг (без мата, с юмором).' : 'Характер: умный, ясный и дружелюбный ментор.'}
+${OMNI_KB_AND_NAV}
+
+ФОРМАТ БЫСТРОГО СТРИМИНГА:
+1) ${deepThink ? 'Сначала напиши 2–3 короткие тезиса хода мыслей внутри <think>...</think>.' : 'Сразу переходи к ответу без вступлений.'}
+2) Пиши чистый, структурный Markdown (формулы, чёткие шаги, 3–7 предложений — быстро и по делу).
+3) ТОЛЬКО ЕСЛИ нужен график, таймлайн, пошаговая карта, мини-вопрос или переход в раздел — в самом конце с новой строки добавь ОДНУ строку без переносов:
+<<<OMNI_META>>>{"navigateTo":null,"visual":null,"drill":[]}
+Где visual может быть graph/timeline/steps (или не добавляй <<<OMNI_META>>> вовсе для обычного ответа).`;
+
+      let streamedText = '';
+
+      if (ai) {
+        const parts: any[] = [];
+        if (imageBase64) parts.push({ inlineData: { mimeType: imageMime, data: imageBase64 } });
+        parts.push({ text: fullPrompt });
+
+        const fastModels = imageBase64
+          ? ['gemini-flash-latest', 'gemini-3.8-flash']
+          : ['gemini-flash-lite-latest', 'gemini-3.1-flash-lite', 'gemini-flash-latest'];
+
+        let okStream = false;
+        for (const model of fastModels) {
+          try {
+            const cfg: any = {
+              systemInstruction: streamSystem,
+              temperature: persona === 'rex' ? 0.65 : 0.45,
+              maxOutputTokens: deepThink ? 1400 : 900,
+              ...(deepThink ? {} : { thinkingConfig: { thinkingBudget: 0 } }),
+            };
+            const stream = await ai.models.generateContentStream({
+              model,
+              contents: { parts },
+              config: cfg,
+            });
+            for await (const chunk of stream) {
+              const delta = typeof chunk?.text === 'string' ? chunk.text : '';
+              if (delta) {
+                streamedText += delta;
+                writeEvent({ type: 'chunk', delta });
+              }
+            }
+            okStream = true;
+            break;
+          } catch (e: any) {
+            // Retry same model once without thinkingConfig if the model tier rejects thinkingBudget
+            if (!deepThink && /thinking/i.test(String(e?.message || ''))) {
+              try {
+                const stream = await ai.models.generateContentStream({
+                  model,
+                  contents: { parts },
+                  config: { systemInstruction: streamSystem, temperature: 0.45, maxOutputTokens: 900 },
+                });
+                for await (const chunk of stream) {
+                  const delta = typeof chunk?.text === 'string' ? chunk.text : '';
+                  if (delta) {
+                    streamedText += delta;
+                    writeEvent({ type: 'chunk', delta });
+                  }
+                }
+                okStream = true;
+                break;
+              } catch {}
+            }
+          }
+        }
+
+        if (!okStream && !streamedText) {
+          const fallback = await generateContentSafe({
+            fast: !deepThink,
+            contents: { parts },
+            config: { systemInstruction: streamSystem, temperature: 0.45, maxOutputTokens: 900 },
+          });
+          streamedText = fallback.text || '';
+          if (streamedText) writeEvent({ type: 'chunk', delta: streamedText });
+        }
+      } else if (usingCustom) {
+        const customText =
+          (await callCustomOmniIfConfigured({
+            system: streamSystem,
+            userText: fullPrompt,
+            history,
+            imageDataUrl: imageBase64 ? `data:${imageMime};base64,${imageBase64}` : undefined,
+          })) || '';
+        streamedText = customText;
+        if (customText) writeEvent({ type: 'chunk', delta: customText });
+      }
+
+      const snap = await serverDb.doc(`aiUsage/${uid}_${OMNI_KIND}_${almatyDay()}`).get();
+      const used = Number(snap.data()?.count) || 0;
+      const limit = quota.plan === 'pro' ? PRO_OMNI_DAILY : FREE_OMNI_DAILY;
+
+      writeEvent({ type: 'done', plan: quota.plan, used, remaining: Math.max(0, limit - used) });
+      res.end();
+    } catch (err) {
+      console.error('[omni:stream]', err);
+      if (!res.headersSent) {
+        return res.status(502).json({
+          error: language === 'ru' ? 'Не удалось получить ответ от SQUAD OMNI.' : 'SQUAD OMNI жауап бере алмады.',
+        });
+      }
+      res.write(`data: ${JSON.stringify({ type: 'error', error: 'stream-failed' })}\n\n`);
+      res.end();
     }
   });
 

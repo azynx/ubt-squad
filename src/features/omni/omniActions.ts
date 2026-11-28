@@ -162,6 +162,20 @@ export const OMNI_DESTINATIONS: Record<string, OmniActionTarget> = {
     hintKk: 'Pro тарифтері және Kaspi арқылы белсендіру.',
     hintRu: 'Тарифы Pro и подключение полного доступа через Kaspi.',
   },
+  squad_radio: {
+    tab: 'squad_radio',
+    labelKk: 'AI Радио · 3D Подкаст',
+    labelRu: 'AI-Радио 3D и Фонк-мнемоника',
+    hintKk: 'Дамир мен Айлин 3D-студияда тақырыпты талдайды, тікелей эфирге кіру бар.',
+    hintRu: '3D подкаст с Дамиром и Айлин, кнопка «Ворваться в эфир» и фонк-биты.',
+  },
+  legends_gacha: {
+    tab: 'legends_gacha',
+    labelKk: 'Аңыздар Пагы (Gacha)',
+    labelRu: 'Паки Легенд и 3v3 Битва',
+    hintKk: 'Бустер-пактарды ашып, тарихи және ғылым аңыздарын жина.',
+    hintRu: 'Открывай 3D бустер-паки с ханами и учёными и собирай 3v3 отряд.',
+  },
 };
 
 interface NavRule {
@@ -170,6 +184,8 @@ interface NavRule {
 }
 
 const NAV_RULES: NavRule[] = [
+  { tab: 'squad_radio', patterns: ['радио', 'подкаст', 'эфир', 'фонк', 'лоуфай', 'radio', 'podcast', 'phonk'] },
+  { tab: 'legends_gacha', patterns: ['пак', 'гача', 'gacha', 'карточк', 'легенд', 'аңыздар', 'кейс', 'бустер'] },
   { tab: 'python_course', patterns: ['python', 'пайтон', 'питон', 'программир', 'бағдарламалау', 'кодинг'] },
   { tab: 'ielts_course', patterns: ['ielts', 'айлтс', 'звонок', 'рекс', 'мия', 'грант звон', 'speaking'] },
   { tab: 'sat_prep', patterns: ['sat', 'сат'] },

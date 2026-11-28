@@ -54,6 +54,9 @@ export interface OmniMessage {
   id: string;
   role: 'user' | 'omni';
   text: string;
+  thought?: string;
+  streaming?: boolean;
+  elapsedMs?: number;
   imagePreview?: string;
   persona?: OmniPersona;
   payload?: OmniReplyPayload;

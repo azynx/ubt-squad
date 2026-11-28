@@ -17,6 +17,7 @@ import {
   Languages,
   Lightbulb,
   NotebookPen,
+  Radio,
   School,
   Sparkles,
   Swords,
@@ -113,7 +114,7 @@ export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } 
             background: 'radial-gradient(circle at 85% 20%, rgba(96,165,250,0.22), transparent 50%), #05070e',
             border: '2.5px solid #111111',
             borderRadius: 20,
-            boxShadow: '6px 6px 0 0 #60a5fa',
+            boxShadow: '-8px 6px 0 0 #ff6a2b, 6px 6px 0 0 #3b82f6',
             padding: '16px 20px',
             color: '#f8fafc',
             display: 'flex',
@@ -146,6 +147,94 @@ export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } 
             <Sparkles size={16} aria-hidden="true" />
             <span>{t('OMNI-ді ашу', 'Запустить OMNI ✦')}</span>
           </button>
+        </section>
+
+        {/* VIP Launch Strip: 3D AI-Radio & Gacha Legends */}
+        <section
+          aria-label="AI Radio and Gacha Legends"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+            gap: 12,
+          }}
+        >
+          <div
+            style={{
+              background: 'linear-gradient(135deg, #0d2a26, #071210)',
+              border: '2px solid #111111',
+              borderRadius: 18,
+              boxShadow: '5px 5px 0 0 #facc15',
+              padding: '14px 16px',
+              color: '#f8fafc',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              gap: 10,
+            }}
+          >
+            <div>
+              <div style={{ fontSize: 11, fontWeight: 900, color: '#fde047', letterSpacing: '0.07em' }}>
+                🎙️ {t('3D ПОДКАСТ · 1 ТЕГІН · PRO КҮНІНЕ 3', '3D ПОДКАСТ · 1 ЭФИР FREE · PRO 3/ДЕНЬ')}
+              </div>
+              <h3 style={{ margin: '4px 0', fontSize: 17, fontWeight: 900, color: '#ffffff' }}>
+                {t('AI-Радио «Эфирге кір!» + Фонк', 'AI-Радио «Врывайся в эфир» + Фонк')}
+              </h3>
+              <p style={{ margin: 0, fontSize: 12.5, color: '#cbd5e1', lineHeight: 1.4 }}>
+                {t(
+                  'Дамир мен Айлин 3D-студияда тақырыпты талдайды. Тікелей эфирге кіріп сұрақ қой!',
+                  'Дамир и Айлин в 3D-студии + живой звонок в эфир + фонк-караоке формул.',
+                )}
+              </p>
+            </div>
+            <button
+              type="button"
+              className="b-btn"
+              style={{ background: '#facc15', color: '#111111', alignSelf: 'flex-start' }}
+              onClick={() => app.setActiveTab('squad_radio')}
+            >
+              <Radio size={15} aria-hidden="true" />
+              <span>{t('Эфирді ашу', 'Включить 3D Радио')}</span>
+            </button>
+          </div>
+
+          <div
+            style={{
+              background: 'linear-gradient(135deg, #12151e, #090a0e)',
+              border: '2px solid #111111',
+              borderRadius: 18,
+              boxShadow: '5px 5px 0 0 #ffe14d',
+              padding: '14px 16px',
+              color: '#f8fafc',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              gap: 10,
+            }}
+          >
+            <div>
+              <div style={{ fontSize: 11, fontWeight: 900, color: '#ffe14d', letterSpacing: '0.07em' }}>
+                🃏 {t('GACHA БУСТЕР-ПАКТАР · 22 АҢЫЗ', 'GACHA БУСТЕР-ПАКИ · 22 ЛЕГЕНДЫ')}
+              </div>
+              <h3 style={{ margin: '4px 0', fontSize: 17, fontWeight: 900, color: '#ffffff' }}>
+                {t('Аңыздар Пагы (Реалды кескін)', 'Паки Легенд (Реальный облик)')}
+              </h3>
+              <p style={{ margin: 0, fontSize: 12.5, color: '#e2e8f0', lineHeight: 1.4 }}>
+                {t(
+                  'Қасым хан, Томирис, Әл-Фараби, Абай, Эйнштейн карталарын ашып, 3v3 ойна!',
+                  'Выбей Касым хана, Томирис, Аль-Фараби, Эйнштейна и собери 3v3 отряд!',
+                )}
+              </p>
+            </div>
+            <button
+              type="button"
+              className="b-btn"
+              style={{ background: 'linear-gradient(90deg, #ff9f43, #ffe14d)', color: '#111111', alignSelf: 'flex-start' }}
+              onClick={() => app.setActiveTab('legends_gacha')}
+            >
+              <Sparkles size={15} aria-hidden="true" />
+              <span>{t('Пак ашу 🃏', 'Открыть паки 🃏')}</span>
+            </button>
+          </div>
         </section>
 
         {/* Subjects as lines of the sheet */}

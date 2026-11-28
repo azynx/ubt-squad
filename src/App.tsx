@@ -61,6 +61,8 @@ const IeltsCourseMain = React.lazy(() => import('./features/ielts/IeltsCourseMai
 const IdiomsLab = React.lazy(() => import('./features/ielts/trainers/IdiomsLab').then(module => ({default:module.IdiomsLab})));
 const PythonCourseMain = React.lazy(() => import('./features/python/PythonCourseMain').then(module => ({ default: module.PythonCourseMain })));
 const SquadOmniMain = React.lazy(() => import('./features/omni/SquadOmniMain').then(module => ({ default: module.SquadOmniMain })));
+const SquadRadioMain = React.lazy(() => import('./features/radio/SquadRadioMain').then(module => ({ default: module.SquadRadioMain })));
+const LegendsGachaMain = React.lazy(() => import('./features/legends/LegendsGachaMain').then(module => ({ default: module.LegendsGachaMain })));
 
 const SatMain = React.lazy(() => import('./features/sat/SatMain'));
 
@@ -170,6 +172,10 @@ const AppContent: React.FC = () => {
           setActiveTab('python_course');
         } else if (tabParam === 'omni' || tabParam === 'squad-omni' || tabParam === 'squad_omni' || tabParam === 'astra') {
           setActiveTab('omni');
+        } else if (tabParam === 'radio' || tabParam === 'squad-radio' || tabParam === 'squad_radio' || tabParam === 'podcast') {
+          setActiveTab('squad_radio');
+        } else if (tabParam === 'gacha' || tabParam === 'legends' || tabParam === 'legends_gacha' || tabParam === 'cards') {
+          setActiveTab('legends_gacha');
         } else if (tabParam === 'squad-story' || tabParam === 'squad_story' || tabParam === 'story') {
           setActiveTab('courses'); // the physics story course was removed
         } else if (tabParam === 'mock-unt' || tabParam === 'mock_unt') {
@@ -235,6 +241,13 @@ const AppContent: React.FC = () => {
       case 'omni':
       case 'squad_omni':
         return <SquadOmniMain />;
+      case 'squad_radio':
+      case 'radio':
+        return <SquadRadioMain />;
+      case 'legends_gacha':
+      case 'gacha':
+      case 'legends':
+        return <LegendsGachaMain />;
       case 'idioms':
         return <IdiomsLab standalone />;
       case 'history_chronicle':
@@ -349,7 +362,7 @@ const AppContent: React.FC = () => {
 
       <React.Suspense fallback={null}>
         {/* Floating curator widget (Ali); hidden where it would cover a composer, call controls or exam answers */}
-        {activeTab !== 'chat' && activeTab !== 'study' && activeTab !== 'mock_unt' && activeTab !== 'school' && activeTab !== 'sat_prep' && activeTab !== 'python_course' && activeTab !== 'python' && activeTab !== 'omni' && activeTab !== 'squad_omni' && (
+        {activeTab !== 'chat' && activeTab !== 'study' && activeTab !== 'mock_unt' && activeTab !== 'school' && activeTab !== 'sat_prep' && activeTab !== 'python_course' && activeTab !== 'python' && activeTab !== 'omni' && activeTab !== 'squad_omni' && activeTab !== 'squad_radio' && activeTab !== 'legends_gacha' && (
           <div className="squad-study-widget"><AliCuratorWidget /></div>
         )}
 
