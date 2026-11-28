@@ -17,6 +17,7 @@ import { registerPaidContent } from './server/paidContent';
 import { registerSat } from './server/sat';
 import { registerPythonCourseAi } from './server/pythonCourseAi';
 import { registerSquadOmni } from './server/squadOmni';
+import { registerSquadRadio } from './server/squadRadio';
 import { blockPrivateArtifacts } from './server/privateArtifacts';
 import path from 'path';
 import dotenv from 'dotenv';
@@ -99,6 +100,7 @@ registerPaidContent(app);
 registerSat(app);
 registerPythonCourseAi(app);
 registerSquadOmni(app);
+registerSquadRadio(app);
 
 // 1. Health check
 app.get('/api/health', (req, res) => {

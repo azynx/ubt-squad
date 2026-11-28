@@ -15,6 +15,8 @@ const VALID_NAV_TABS = new Set([
   'dashboard',
   'courses',
   'python_course',
+  'squad_radio',
+  'legends_gacha',
   'ielts_course',
   'sat_prep',
   'idioms',

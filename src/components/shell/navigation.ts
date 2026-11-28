@@ -12,6 +12,7 @@ import {
   Globe2,
   GraduationCap,
   Home,
+  Radio,
   School,
   Languages,
   Layers,
@@ -68,6 +69,8 @@ export const NAV_GROUPS: NavGroup[] = [
     ru: 'Учёба',
     items: [
       { id: 'omni', kk: 'SQUAD OMNI ✦', ru: 'SQUAD OMNI ✦', icon: Sparkles, aliases: ['squad_omni', 'astra'] },
+      { id: 'squad_radio', kk: 'AI Радио · 3D VIP', ru: 'AI Радио · 3D VIP', icon: Radio, aliases: ['radio', 'podcast'] },
+      { id: 'legends_gacha', kk: 'Аңыздар · Пактар 🃏', ru: 'Легенды · Паки 🃏', icon: Sparkles, aliases: ['gacha', 'cards', 'legends'] },
       { id: 'library', kk: 'Кітапхана', ru: 'Библиотека', icon: Library },
       { id: 'courses', kk: 'Курстар', ru: 'Курсы', icon: GraduationCap, aliases: ['squad_story', 'story'] },
       { id: 'subjects', kk: 'Оқу орталығы', ru: 'Учебный центр', icon: LayoutGrid },

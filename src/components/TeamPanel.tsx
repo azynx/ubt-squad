@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AvatarFace } from './common/AvatarFace';
+import { ProfileLegendShowcase } from '../features/legends/ProfileLegendShowcase';
 import {
   Users,
   Copy,
@@ -99,6 +100,9 @@ export const TeamPanel: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Top-3 Holographic Legends Showcase */}
+      <ProfileLegendShowcase />
 
       {/* Member Profile Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">

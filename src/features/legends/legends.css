@@ -1,0 +1,264 @@
+/* LEGENDS GACHA PACK OPENER & HOLOGRAPHIC FUT CARDS */
+.lg-root {
+  min-height: calc(100vh - 64px);
+  border-radius: 26px;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 0%, #1a1033 0%, #070911 68%);
+  color: #f8fafc;
+  border: 2px solid #1e293b;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lg-stage-wrap {
+  position: relative;
+  border-radius: 24px;
+  padding: 26px 20px;
+  min-height: 360px;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(139, 92, 246, 0.22), transparent 55%),
+    radial-gradient(circle at 50% 70%, rgba(250, 204, 21, 0.14), transparent 50%),
+    #04060d;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.lg-flash-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.92), rgba(250, 204, 21, 0.45), transparent 72%);
+  animation: lg-flash-fade 0.48s ease-out forwards;
+  z-index: 20;
+}
+
+@keyframes lg-flash-fade {
+  0% { opacity: 0.92; }
+  100% { opacity: 0; }
+}
+
+/* 3D Booster Pack */
+.lg-pack {
+  position: relative;
+  width: 210px;
+  height: 296px;
+  border-radius: 22px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.22) 0%, transparent 40%, rgba(255, 255, 255, 0.1) 100%),
+    linear-gradient(175deg, #1e1b4b 0%, #312e81 48%, #0f172a 100%);
+  border: 2px solid rgba(250, 204, 21, 0.65);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7), 0 0 36px rgba(139, 92, 246, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 16px;
+  user-select: none;
+  touch-action: none;
+  transition: transform 0.18s ease;
+}
+
+.lg-pack--vip_mythic {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.25) 0%, transparent 42%),
+    linear-gradient(175deg, #581c87 0%, #9f1239 55%, #1e1b4b 100%);
+  border-color: #fde047;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 46px rgba(244, 63, 94, 0.45);
+}
+
+.lg-pack-slice-zone {
+  position: relative;
+  width: 100%;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.65);
+  border: 1.5px dashed rgba(253, 224, 71, 0.85);
+  display: grid;
+  place-items: center;
+  cursor: ew-resize;
+  overflow: hidden;
+}
+
+.lg-pack-slice-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, rgba(250, 204, 21, 0.35), rgba(34, 211, 238, 0.65));
+  pointer-events: none;
+}
+
+/* FIFA × Clash Royale Realistic Portrait Card */
+.lg-card {
+  position: relative;
+  width: 190px;
+  aspect-ratio: 0.68;
+  border-radius: 20px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+  user-select: none;
+  background: #0f172a;
+}
+
+.lg-card--sm {
+  width: 146px;
+  padding: 8px;
+  border-radius: 16px;
+}
+
+.lg-card--rare {
+  background: linear-gradient(155deg, #0f172a, #1e293b 55%, #0c4a6e);
+  border: 2px solid #38bdf8;
+  box-shadow: 0 14px 30px rgba(14, 165, 233, 0.25);
+}
+
+.lg-card--epic {
+  background: linear-gradient(155deg, #1e1b4b, #4c1d95 55%, #2e1065);
+  border: 2px solid #c084fc;
+  box-shadow: 0 16px 36px rgba(168, 85, 247, 0.35);
+}
+
+.lg-card--mythic {
+  background: linear-gradient(155deg, #450a0a, #991b1b 45%, #78350f);
+  border: 2.5px solid #fbbf24;
+  box-shadow: 0 18px 42px rgba(251, 191, 36, 0.38);
+}
+
+.lg-card--galactic {
+  background:
+    linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(244, 63, 94, 0.25), rgba(250, 204, 21, 0.25)),
+    linear-gradient(160deg, #020617, #1e1b4b 55%, #3b0764);
+  border: 2.5px solid #fef08a;
+  box-shadow: 0 20px 50px rgba(250, 204, 21, 0.45), 0 0 32px rgba(56, 189, 248, 0.45);
+}
+
+.lg-card-foil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(250, 204, 21, 0.14) 28%,
+    rgba(56, 189, 248, 0.1) 52%,
+    transparent 75%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.7;
+  z-index: 4;
+}
+
+.lg-portrait-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  background-color: #090d16;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.55);
+}
+
+.lg-portrait-atlas {
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+}
+
+.lg-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.lg-ovr-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 3;
+  background: rgba(2, 6, 23, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  padding: 2px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.lg-ovr-badge strong {
+  font-size: 16px;
+  font-weight: 900;
+  color: #fef08a;
+}
+
+.lg-ovr-badge span {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #cbd5e1;
+}
+
+.lg-rarity-pill {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 3;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: rgba(2, 6, 23, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f8fafc;
+}
+
+.lg-card--locked {
+  filter: grayscale(1) brightness(0.45);
+  opacity: 0.72;
+}
+
+.lg-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  font-size: 9px;
+  text-align: center;
+  background: rgba(2, 6, 23, 0.58);
+  border-radius: 8px;
+  padding: 4px 2px;
+}
+
+.lg-stat-grid b {
+  display: block;
+  font-size: 11px;
+  color: #ffffff;
+}
+
+.lg-stat-grid span {
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-flash-overlay { animation: none; opacity: 0; }
+  .lg-card, .lg-pack { transition: none; }
+}

@@ -58,7 +58,7 @@ export function ProGate({ reason, onClose }: { reason: string; onClose: () => vo
           <button type="button" className="ln-x" onClick={onClose} aria-label="Жабу"><X /></button>
         </div>
         <p className="ln-copy">{reason}</p>
-        <p className="ln-side-text" style={{ margin: 0 }}>Pro: шексіз пробный ҰБТ, SQUAD OMNI 1.0 (фото-разбор + Deep ✦), Python курсы (8 әлем, 20 сабақ), сынақ тестер мұрағаты, толық талдау, грантқа түсу мүмкіндігі, кітапхана, Али курсы мен тренажерлер шектеусіз. 1 ай — 2 490 ₸, 3 ай — 5 990 ₸, 6 ай — 8 990 ₸.</p>
+        <p className="ln-side-text" style={{ margin: 0 }}>Pro: шексіз пробный ҰБТ, AI-Радио 3D (күніне 3 эфир), VIP Мифтік Gacha-пактар (3% Galactic), SQUAD OMNI 1.0 (фото-разбор + Deep ✦), Python курсы (8 әлем, 20 сабақ), сынақ тестер мұрағаты, кітапхана мен тренажерлер. 1 ай — 2 490 ₸, 3 ай — 5 990 ₸, 6 ай — 8 990 ₸.</p>
         <div className="ln-row">
           <button type="button" className="ln-btn" onClick={() => { onClose(); setActiveTab('subscription'); }}><Crown size={18} aria-hidden="true" />Pro-ны көру</button>
           <button type="button" className="ln-btn ln-btn--ghost" onClick={onClose}>Кейін</button>
