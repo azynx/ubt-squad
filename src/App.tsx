@@ -15,6 +15,7 @@ import { RouteFallback } from './components/shell/RouteFallback';
 import { shouldShowPublicLanding } from './components/landing/landingRoute';
 import { learnSubjectFromPath, useSubjectHubRouting } from './features/subjectHub/routing';
 import { SchoolReturnPill } from './features/school/SchoolReturnPill';
+import { OmniCopilotPill } from './features/omni/OmniCopilotPill';
 import { MemePopup } from './features/memes/MemePopup';
 
 // Every tab is its own chunk: guests on the landing page and students opening
@@ -59,6 +60,7 @@ const FeedbackHost = React.lazy(() => import('./features/feedback/FeedbackHost')
 const IeltsCourseMain = React.lazy(() => import('./features/ielts/IeltsCourseMain').then(module => ({default:module.IeltsCourseMain})));
 const IdiomsLab = React.lazy(() => import('./features/ielts/trainers/IdiomsLab').then(module => ({default:module.IdiomsLab})));
 const PythonCourseMain = React.lazy(() => import('./features/python/PythonCourseMain').then(module => ({ default: module.PythonCourseMain })));
+const SquadOmniMain = React.lazy(() => import('./features/omni/SquadOmniMain').then(module => ({ default: module.SquadOmniMain })));
 
 const SatMain = React.lazy(() => import('./features/sat/SatMain'));
 
@@ -166,6 +168,8 @@ const AppContent: React.FC = () => {
           setActiveTab('idioms');
         } else if (tabParam === 'python' || tabParam === 'python-course' || tabParam === 'python_course') {
           setActiveTab('python_course');
+        } else if (tabParam === 'omni' || tabParam === 'squad-omni' || tabParam === 'squad_omni' || tabParam === 'astra') {
+          setActiveTab('omni');
         } else if (tabParam === 'squad-story' || tabParam === 'squad_story' || tabParam === 'story') {
           setActiveTab('courses'); // the physics story course was removed
         } else if (tabParam === 'mock-unt' || tabParam === 'mock_unt') {
@@ -228,6 +232,9 @@ const AppContent: React.FC = () => {
       case 'python_course':
       case 'python':
         return <PythonCourseMain />;
+      case 'omni':
+      case 'squad_omni':
+        return <SquadOmniMain />;
       case 'idioms':
         return <IdiomsLab standalone />;
       case 'history_chronicle':
@@ -342,7 +349,7 @@ const AppContent: React.FC = () => {
 
       <React.Suspense fallback={null}>
         {/* Floating curator widget (Ali); hidden where it would cover a composer, call controls or exam answers */}
-        {activeTab !== 'chat' && activeTab !== 'study' && activeTab !== 'mock_unt' && activeTab !== 'school' && activeTab !== 'sat_prep' && activeTab !== 'python_course' && activeTab !== 'python' && (
+        {activeTab !== 'chat' && activeTab !== 'study' && activeTab !== 'mock_unt' && activeTab !== 'school' && activeTab !== 'sat_prep' && activeTab !== 'python_course' && activeTab !== 'python' && activeTab !== 'omni' && activeTab !== 'squad_omni' && (
           <div className="squad-study-widget"><AliCuratorWidget /></div>
         )}
 
@@ -357,6 +364,7 @@ const AppContent: React.FC = () => {
         {creatorModal}
       </React.Suspense>
       <SchoolReturnPill />
+      <OmniCopilotPill />
       <MemePopup />
     </div>
   );

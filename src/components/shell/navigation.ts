@@ -67,6 +67,7 @@ export const NAV_GROUPS: NavGroup[] = [
     kk: 'Оқу',
     ru: 'Учёба',
     items: [
+      { id: 'omni', kk: 'SQUAD OMNI ✦', ru: 'SQUAD OMNI ✦', icon: Sparkles, aliases: ['squad_omni', 'astra'] },
       { id: 'library', kk: 'Кітапхана', ru: 'Библиотека', icon: Library },
       { id: 'courses', kk: 'Курстар', ru: 'Курсы', icon: GraduationCap, aliases: ['squad_story', 'story'] },
       { id: 'subjects', kk: 'Оқу орталығы', ru: 'Учебный центр', icon: LayoutGrid },

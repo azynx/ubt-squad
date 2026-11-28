@@ -16,6 +16,7 @@ import { registerTts } from './server/tts';
 import { registerPaidContent } from './server/paidContent';
 import { registerSat } from './server/sat';
 import { registerPythonCourseAi } from './server/pythonCourseAi';
+import { registerSquadOmni } from './server/squadOmni';
 import { blockPrivateArtifacts } from './server/privateArtifacts';
 import path from 'path';
 import dotenv from 'dotenv';
@@ -97,6 +98,7 @@ registerTts(app);
 registerPaidContent(app);
 registerSat(app);
 registerPythonCourseAi(app);
+registerSquadOmni(app);
 
 // 1. Health check
 app.get('/api/health', (req, res) => {

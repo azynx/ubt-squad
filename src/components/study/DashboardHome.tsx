@@ -18,6 +18,7 @@ import {
   Lightbulb,
   NotebookPen,
   School,
+  Sparkles,
   Swords,
   Terminal,
   Users,
@@ -105,6 +106,48 @@ export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } 
     <div className="db-home">
       <div className="db-main">
         <TelegramPromo />
+        {/* SQUAD OMNI 1.0 Cosmic Launch Banner */}
+        <section
+          aria-label="SQUAD OMNI 1.0"
+          style={{
+            background: 'radial-gradient(circle at 85% 20%, rgba(96,165,250,0.22), transparent 50%), #05070e',
+            border: '2.5px solid #111111',
+            borderRadius: 20,
+            boxShadow: '6px 6px 0 0 #60a5fa',
+            padding: '16px 20px',
+            color: '#f8fafc',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 14,
+          }}
+        >
+          <div style={{ maxWidth: 460 }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, fontWeight: 900, letterSpacing: '0.08em', color: '#fde68a', textTransform: 'uppercase' }}>
+              <Sparkles size={13} /> {t('ЖАҢА ЖИ МОДЕЛЬ · Astra × Gemini', 'НОВАЯ ИИ-МОДЕЛЬ · Astra × Gemini')}
+            </div>
+            <h2 style={{ margin: '4px 0', fontSize: 20, fontWeight: 900, color: '#ffffff' }}>
+              SQUAD OMNI 1.0 ✦
+            </h2>
+            <p style={{ margin: 0, fontSize: 13, color: '#cbd5e1', lineHeight: 1.45 }}>
+              {t(
+                'Есепті фотодан шешеді, тірі график сызады, қатеңді біледі және экранды дауыспен басқарады.',
+                'Решает задачи по фото, строит интерактивные графики, помнит твои ошибки и управляет платформой за тебя.',
+              )}
+            </p>
+          </div>
+          <button
+            type="button"
+            className="b-btn"
+            style={{ background: 'linear-gradient(90deg, #60a5fa, #fde68a)', color: '#111111' }}
+            onClick={() => app.setActiveTab('omni')}
+          >
+            <Sparkles size={16} aria-hidden="true" />
+            <span>{t('OMNI-ді ашу', 'Запустить OMNI ✦')}</span>
+          </button>
+        </section>
+
         {/* Subjects as lines of the sheet */}
         <section className="db-section" aria-labelledby="db-subjects-title">
           <div className="db-section-head">
