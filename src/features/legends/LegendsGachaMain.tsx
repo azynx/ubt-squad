@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
-import { Crown, EyeOff, Shield, Sparkles, Swords, Trophy, Zap } from 'lucide-react';
+import { Crown, EyeOff, Moon, Shield, Sparkles, Sun, Swords, Trophy, Zap } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useShellLanguage } from '../../components/shell/navigation';
 import { ProGate, usePro } from '../unt/gate';
@@ -21,6 +21,7 @@ import {
   type LegendCollectionStore,
   type LegendRarity,
 } from './legendsData';
+import '../../design/liquidGlass.css';
 import './legends.css';
 
 function playPackRipSfx(rarity: LegendRarity): void {
@@ -30,7 +31,6 @@ function playPackRipSfx(rarity: LegendRarity): void {
   try {
     const ctx = new Ctx();
     const now = ctx.currentTime;
-    // Lightning zip
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
     osc.type = 'sawtooth';
@@ -43,7 +43,6 @@ function playPackRipSfx(rarity: LegendRarity): void {
     osc.start(now);
     osc.stop(now + 0.23);
 
-    // Chime triad
     const notes = rarity === 'galactic' ? [523.25, 659.25, 783.99, 1046.5] : rarity === 'mythic' ? [440, 554.37, 659.25] : [392, 493.88];
     notes.forEach((f, idx) => {
       const ch = ctx.createOscillator();
@@ -60,7 +59,7 @@ function playPackRipSfx(rarity: LegendRarity): void {
       ch.stop(t0 + 0.46);
     });
 
-    window.setTimeout(() => void ctx.close().catch(() => {}), 1000);
+    globalThis.setTimeout(() => void ctx.close().catch(() => {}), 1000);
   } catch {}
 }
 
@@ -70,6 +69,19 @@ export const LegendsGachaMain: React.FC = () => {
   const { pro } = usePro();
   const tr = useCallback((kk: string, ru: string) => (language === 'kk' ? kk : ru), [language]);
 
+  const [themeMode, setThemeMode] = useState<'dark' | 'light'>(() => {
+    try {
+      return localStorage.getItem('ubt_omni_theme') === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem('ubt_omni_theme', themeMode);
+    } catch {}
+  }, [themeMode]);
+
   const [tab, setTab] = useState<'packs' | 'collection' | 'clash'>('packs');
   const [store, setStore] = useState<LegendCollectionStore>(() => loadLegendStore(currentUser?.id));
   const [filterCat, setFilterCat] = useState<'all' | LegendCategory>('all');
@@ -77,7 +89,6 @@ export const LegendsGachaMain: React.FC = () => {
   const [gateReason, setGateReason] = useState<string | null>(null);
   const [reduceFlash, setReduceFlash] = useState(false);
 
-  // Pack Opener state
   const [slicePct, setSlicePct] = useState(0);
   const [pulledCards, setPulledCards] = useState<LegendCard[] | null>(null);
   const [revealFlash, setRevealFlash] = useState<LegendRarity | null>(null);
@@ -85,12 +96,10 @@ export const LegendsGachaMain: React.FC = () => {
   const draggingRef = useRef(false);
   const shakeRafRef = useRef<number | null>(null);
 
-  // Reload store if uid changes
   useEffect(() => {
     setStore(loadLegendStore(currentUser?.id));
   }, [currentUser?.id]);
 
-  // Persist helper
   const commitStore = useCallback(
     (next: LegendCollectionStore) => {
       setStore(next);
@@ -102,7 +111,6 @@ export const LegendsGachaMain: React.FC = () => {
     [currentUser?.id, updateMyProfile],
   );
 
-  // Smooth decaying trauma^2 camera shake (summed sines)
   const triggerTrauma = useCallback(
     (amount: number) => {
       if (reduceFlash) return;
@@ -173,7 +181,7 @@ export const LegendsGachaMain: React.FC = () => {
     playPackRipSfx(result.topRarity);
     if (!reduceFlash) {
       setRevealFlash(result.topRarity);
-      window.setTimeout(() => setRevealFlash(null), 500);
+      globalThis.setTimeout(() => setRevealFlash(null), 500);
     }
 
     if (result.topRarity === 'galactic') {
@@ -216,7 +224,6 @@ export const LegendsGachaMain: React.FC = () => {
     addXpNotification(15, tr('★ Легенда деңгейі көтерілді!', '★ Уровень звёзд Легенды повышен!'));
   };
 
-  // ── 3v3 Clash State ──
   const playerSquad = useMemo(() => {
     const ownedCards = Object.keys(store.owned)
       .map((id) => LEGENDS_CATALOG.find((c) => c.id === id))
@@ -256,21 +263,22 @@ export const LegendsGachaMain: React.FC = () => {
 
   return (
     <div
-      className="lg-root"
+      className="lgx-stage lg-root"
+      data-theme={themeMode}
       style={{
         transform: `translate(${shakeOffset.x.toFixed(1)}px, ${shakeOffset.y.toFixed(1)}px) rotate(${shakeOffset.rot.toFixed(2)}deg)`,
       }}
     >
-      {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* Editorial Asymmetric Hero Top Bar */}
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-amber-300">
-            <Sparkles size={14} /> SQUAD GACHA × LEGENDS ARENA
+          <div className="b-kicker flex items-center gap-1.5 text-amber-400">
+            <Sparkles size={13} /> TITANIUM VAULT × LEGENDS ARENA
           </div>
-          <h1 className="text-xl sm:text-2xl font-black m-0 mt-0.5">
-            {tr('Аңыздар Пагы & 3D Коллекция', 'Паки Легенд · Реальный облик и 3v3')}
+          <h1 className="b-display text-xl sm:text-3xl m-0 mt-1">
+            {tr('Аңыздар', 'Паки')} <span className="b-hl">{tr('Коллекциясы', 'Легенд ✦')}</span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-300 m-0 mt-0.5">
+          <p className="text-xs sm:text-sm opacity-75 m-0 mt-1">
             {tr(
               `Жиналған аңыздар: ${ownedCount}/${LEGENDS_CATALOG.length} · Ашылған пактар: ${store.totalOpened}`,
               `Собрано легенд: ${ownedCount}/${LEGENDS_CATALOG.length} · Открыто паков: ${store.totalOpened}`,
@@ -281,44 +289,52 @@ export const LegendsGachaMain: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            data-active={reduceFlash ? 'true' : undefined}
             onClick={() => setReduceFlash((v) => !v)}
-            className="px-3 py-1.5 rounded-full text-xs font-bold border border-slate-700 bg-slate-900 text-slate-300 inline-flex items-center gap-1 cursor-pointer"
+            className="lgx-pill lgx-pill--ghost lgx-pill--sm"
           >
             <EyeOff size={13} />
-            <span>{reduceFlash ? tr('Анимация бәсең', 'Вспышки ВЫКЛ') : tr('Азайту', 'Мягкий режим')}</span>
+            <span>{reduceFlash ? tr('Азайтылды', 'Вспышки ВЫКЛ') : tr('Мягкий режим', 'Мягкий режим')}</span>
           </button>
 
           {([
-            ['packs', tr(`⚡ Пак ашу (${availablePacks.length})`, `⚡ Паки (${availablePacks.length})`)],
+            ['packs', tr(`⚡ Пактар (${availablePacks.length})`, `⚡ Паки (${availablePacks.length})`)],
             ['collection', tr(`🃏 Коллекция (${ownedCount})`, `🃏 Коллекция (${ownedCount})`)],
-            ['clash', tr('⚔️ 3v3 Битва', '⚔️ 3v3 Арена')],
+            ['clash', tr('⚔️ 3v3 Арена', '⚔️ 3v3 Арена')],
           ] as ['packs' | 'collection' | 'clash', string][]).map(([id, label]) => (
             <button
               key={id}
               type="button"
+              data-active={tab === id ? 'true' : undefined}
               onClick={() => setTab(id)}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-black cursor-pointer transition ${
-                tab === id
-                  ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950'
-                  : 'bg-slate-900 border border-slate-700 text-slate-200 hover:border-amber-400/50'
-              }`}
+              className="lgx-pill lgx-pill--ghost lgx-pill--sm"
             >
               {label}
             </button>
           ))}
+
+          <button
+            type="button"
+            onClick={() => setThemeMode((m) => (m === 'dark' ? 'light' : 'dark'))}
+            className="lgx-switch"
+            aria-label="Toggle vault light/dark theme"
+          >
+            <span className="lgx-switch-knob">{themeMode === 'dark' ? <Moon size={13} /> : <Sun size={13} />}</span>
+            <span>{themeMode === 'dark' ? 'Obsidian' : 'Alabaster'}</span>
+          </button>
         </div>
       </div>
 
       {/* TAB 1: BOOSTER PACK OPENER */}
       {tab === 'packs' && (
         <>
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-slate-900/75 border border-slate-800 text-xs">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="font-bold text-amber-300">
-                ⚡ {tr(`До Mythic кепілдігі: ${store.pityToMythic}/${MYTHIC_PITY_LIMIT}`, `Гарант Mythic: ${store.pityToMythic}/${MYTHIC_PITY_LIMIT}`)}
+          <div className="lgx-surface relative z-10 flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs">
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="font-extrabold text-amber-400">
+                ⚡ {tr(`Mythic кепілдігі: ${store.pityToMythic}/${MYTHIC_PITY_LIMIT}`, `Гарант Mythic: ${store.pityToMythic}/${MYTHIC_PITY_LIMIT}`)}
               </span>
-              <span className="font-bold text-cyan-300">
-                🌌 {tr(`До Galactic (0.5%): ${store.pityToGalactic}/${GALACTIC_PITY_LIMIT}`, `Гарант Galactic: ${store.pityToGalactic}/${GALACTIC_PITY_LIMIT}`)}
+              <span className="font-extrabold text-sky-400">
+                ✦ {tr(`Galactic (0.5%): ${store.pityToGalactic}/${GALACTIC_PITY_LIMIT}`, `Гарант Galactic: ${store.pityToGalactic}/${GALACTIC_PITY_LIMIT}`)}
               </span>
             </div>
             {!pro && (
@@ -332,22 +348,22 @@ export const LegendsGachaMain: React.FC = () => {
                     ),
                   )
                 }
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/45 text-amber-200 font-black cursor-pointer"
+                className="lgx-pill lgx-pill--sm"
               >
-                <Crown size={13} /> {tr('Күн сайын Pro Мифтік пак алу', 'VIP Мифик паки с Pro')}
+                <Crown size={13} /> {tr('VIP Мифтік пак алу', 'VIP Мифик паки с Pro')}
               </button>
             )}
           </div>
 
-          <div className="lg-stage-wrap">
+          <div className="lg-stage-wrap relative z-10">
             {revealFlash && <div className="lg-flash-overlay" />}
 
             {pulledCards ? (
-              <div className="w-full flex flex-col items-center gap-4">
-                <div className="text-sm font-black uppercase tracking-wider text-amber-300">
-                  ✦ {tr('Бустер-пактан шыққан 5 аңыз:', 'Твой улов из пака (кликни на карту для лора ЕНТ):')}
+              <div className="w-full flex flex-col items-center gap-6">
+                <div className="b-kicker text-amber-400">
+                  ✦ {tr('Бустер-пактан шыққан 5 аңыз (лор оқу үшін бас):', 'Твой улов из пака (нажми карту для фактов ЕНТ):')}
                 </div>
-                <div className="flex flex-wrap justify-center gap-3">
+                <div className="lg-reveal-fan">
                   {pulledCards.map((c, idx) => {
                     const owned = store.owned[c.id];
                     return (
@@ -362,26 +378,19 @@ export const LegendsGachaMain: React.FC = () => {
                     );
                   })}
                 </div>
-                <div className="flex flex-wrap gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setPulledCards(null)}
-                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-sm cursor-pointer"
-                  >
-                    {activePack
-                      ? tr(`Келесі пакты ашу (${availablePacks.length})`, `Открыть следующий пак (${availablePacks.length})`)
-                      : tr('Коллекцияға өту', 'Закрыть и посмотреть прогресс')}
-                  </button>
-                </div>
+                <button type="button" onClick={() => setPulledCards(null)} className="lgx-pill">
+                  {activePack
+                    ? tr(`Келесі пакты ашу (${availablePacks.length})`, `Открыть следующий пак (${availablePacks.length})`)
+                    : tr('Коллекцияға өту', 'Закрыть и посмотреть коллекцию')}
+                </button>
               </div>
             ) : (
-              <div className="flex flex-col items-center gap-4">
+              <div className="flex flex-col items-center gap-5">
                 <div className={`lg-pack lg-pack--${activePack?.tier || 'starter'}`}>
-                  <div className="text-[11px] font-black tracking-[0.18em] text-amber-200 uppercase">
-                    {activePack?.tier === 'vip_mythic' ? 'VIP MYTHIC PACK' : 'LEGEND BOOSTER'}
+                  <div className="text-[11px] font-black tracking-[0.18em] text-amber-300 uppercase">
+                    {activePack?.tier === 'vip_mythic' ? 'VIP MYTHIC PACK' : 'TITANIUM BOOSTER'}
                   </div>
 
-                  {/* Interactive Drag-to-Slice Top Seal */}
                   <div
                     className="lg-pack-slice-zone"
                     onPointerDown={() => {
@@ -412,21 +421,17 @@ export const LegendsGachaMain: React.FC = () => {
                   </div>
 
                   <div className="text-center">
-                    <div className="text-4xl mb-1">✦</div>
-                    <div className="text-sm font-black text-white">
+                    <div className="text-4xl mb-1 text-amber-300">✦</div>
+                    <div className="text-sm font-black">
                       {activePack ? (language === 'kk' ? activePack.labelKk : activePack.labelRu) : tr('Пактар ашылды', 'Нет активных паков')}
                     </div>
-                    <div className="text-[11px] text-slate-300 mt-1">
-                      {tr('5 карта · Реалды кескін · +1 кепіл Epic+', '5 карточек · Реальный облик · Гарант Epic+')}
+                    <div className="text-[11px] opacity-75 mt-1">
+                      {tr('5 карта · Реалды кескін · Кепіл Epic+', '5 карточек · Реальный облик · Гарант Epic+')}
                     </div>
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={openCurrentPack}
-                  className="px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-500 text-slate-950 font-black text-sm shadow-xl cursor-pointer hover:brightness-110 transition"
-                >
+                <button type="button" onClick={openCurrentPack} className="lgx-pill">
                   {activePack
                     ? tr(`⚡ БІР БАСЫП АШУ (${availablePacks.length} дайын)`, `⚡ ВСКРЫТЬ ПАК В 1 КЛИК (${availablePacks.length} доступно)`)
                     : tr('👑 Пак алу тәсілдерін көру', '👑 Как получить новые паки')}
@@ -437,9 +442,9 @@ export const LegendsGachaMain: React.FC = () => {
         </>
       )}
 
-      {/* TAB 2: COLLECTION & PROFILE SHOWCASE */}
+      {/* TAB 2: COLLECTION & SHOWCASE */}
       {tab === 'collection' && (
-        <div className="flex flex-col gap-4">
+        <div className="relative z-10 flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap gap-1.5">
               {([
@@ -452,18 +457,15 @@ export const LegendsGachaMain: React.FC = () => {
                 <button
                   key={cat}
                   type="button"
+                  data-active={filterCat === cat ? 'true' : undefined}
                   onClick={() => setFilterCat(cat)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${
-                    filterCat === cat
-                      ? 'bg-amber-400 text-slate-950 border-amber-300'
-                      : 'bg-slate-900 border-slate-700 text-slate-300'
-                  }`}
+                  className="lgx-pill lgx-pill--ghost lgx-pill--sm"
                 >
                   {label}
                 </button>
               ))}
             </div>
-            <div className="text-xs font-bold text-slate-300">
+            <div className="text-xs font-extrabold">
               ★ {tr(`Витринада: ${store.showcaseIds.length}/3`, `На витрине профиля: ${store.showcaseIds.length}/3`)}
             </div>
           </div>
@@ -491,17 +493,17 @@ export const LegendsGachaMain: React.FC = () => {
 
       {/* TAB 3: 3v3 TACTICAL CLASH */}
       {tab === 'clash' && (
-        <div className="lg-stage-wrap">
+        <div className="lg-stage-wrap relative z-10">
           {!clash ? (
             <div className="text-center max-w-lg flex flex-col items-center gap-4">
-              <Swords size={42} className="text-amber-400" />
-              <h2 className="text-xl font-black m-0">
-                {tr('3v3 Аңыздар Дуэлі — Топ отрядты сынап көр!', '3v3 Битва Легенд — Отряд против Боссов!')}
+              <Swords size={40} className="text-amber-400" />
+              <h2 className="b-display text-xl m-0">
+                {tr('3v3 Аңыздар Дуэлі', '3v3 Битва Легенд')}
               </h2>
-              <p className="text-sm text-slate-300 m-0">
+              <p className="text-sm opacity-80 m-0">
                 {tr(
                   'Сенің ең мықты 3 легендаң шайқасқа шығады. ҰБТ сұрағына дұрыс жауап берсең — УЛЬТА x1.5 күшейеді!',
-                  'Твои 3 сильнейшие карты выходят на арену. Ответишь правильно на факт легенды — зарядишь x1.5 УЛЬТУ! Победа даёт +25 XP.',
+                  'Твои 3 сильнейшие карты выходят на арену. Верный ответ на факт легенды заряжает x1.5 УЛЬТУ! Победа даёт +25 XP.',
                 )}
               </p>
               <div className="flex flex-wrap justify-center gap-3">
@@ -516,59 +518,40 @@ export const LegendsGachaMain: React.FC = () => {
                   />
                 ))}
               </div>
-              <button
-                type="button"
-                onClick={startClash}
-                className="px-6 py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 text-slate-950 font-black text-sm cursor-pointer"
-              >
+              <button type="button" onClick={startClash} className="lgx-pill">
                 ⚔️ {tr('Шайқасты бастау!', 'Начать 3v3 Битву!')}
               </button>
             </div>
           ) : (
             <div className="w-full max-w-3xl flex flex-col gap-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-slate-900/90 border border-slate-700 text-xs font-black">
-                <span className="text-amber-300">⚡ Энергия: {clash.energy}/3 · Ход #{clash.turn}</span>
-                {quizCharged && (
-                  <span className="text-emerald-300">🌟 УЛЬТА x1.5 ЗАРЯЖЕНА!</span>
-                )}
-                <button
-                  type="button"
-                  onClick={startClash}
-                  className="px-3 py-1 rounded-lg bg-slate-800 text-slate-200 cursor-pointer"
-                >
+              <div className="lgx-surface flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs font-black">
+                <span className="text-amber-400">⚡ Энергия: {clash.energy}/3 · Ход #{clash.turn}</span>
+                {quizCharged && <span className="text-emerald-400">🌟 УЛЬТА x1.5 ЗАРЯЖЕНА!</span>}
+                <button type="button" onClick={startClash} className="lgx-pill lgx-pill--ghost lgx-pill--sm">
                   {tr('Қайта бастау', 'Реванш')}
                 </button>
               </div>
 
-              {/* Enemy Row */}
               <div>
-                <div className="text-[11px] font-black uppercase text-rose-300 mb-2">
-                  {tr('Қарсылас отряды', 'Отряд соперника')}
-                </div>
+                <div className="b-kicker mb-2 text-rose-400">{tr('Қарсылас отряды', 'Отряд соперника')}</div>
                 <div className="grid grid-cols-3 gap-2.5">
                   {clash.enemy.map((u) => (
                     <div
                       key={u.card.id}
-                      className={`p-2.5 rounded-2xl border bg-slate-950/80 ${
-                        u.hp <= 0 ? 'opacity-40 border-slate-800' : 'border-rose-500/45'
-                      }`}
+                      className={`lgx-surface p-2.5 ${u.hp <= 0 ? 'opacity-40' : ''}`}
                     >
                       <div className="text-xs font-black truncate">{u.card.name[language]}</div>
-                      <div className="text-[11px] text-rose-300 font-bold">HP {u.hp}/{u.maxHp}</div>
-                      <div className="h-2 rounded-full bg-slate-800 mt-1 overflow-hidden">
-                        <div
-                          className="h-full bg-rose-500 transition-all"
-                          style={{ width: `${Math.round((u.hp / u.maxHp) * 100)}%` }}
-                        />
+                      <div className="text-[11px] text-rose-400 font-bold">HP {u.hp}/{u.maxHp}</div>
+                      <div className="h-2 rounded-full bg-black/30 mt-1 overflow-hidden">
+                        <div className="h-full bg-rose-500 transition-all" style={{ width: `${Math.round((u.hp / u.maxHp) * 100)}%` }} />
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Player Row */}
               <div>
-                <div className="text-[11px] font-black uppercase text-cyan-300 mb-2">
+                <div className="b-kicker mb-2 text-sky-400">
                   {tr('Сенің отрядың (шабуыл жасайтын картаны таңда)', 'Твой отряд (кликни кто бьёт)')}
                 </div>
                 <div className="grid grid-cols-3 gap-2.5">
@@ -578,83 +561,56 @@ export const LegendsGachaMain: React.FC = () => {
                       type="button"
                       disabled={u.hp <= 0}
                       onClick={() => setSelectedUnitIdx(idx)}
-                      className={`p-2.5 rounded-2xl border text-left bg-slate-950/80 cursor-pointer ${
-                        u.hp <= 0
-                          ? 'opacity-40 border-slate-800'
-                          : idx === selectedUnitIdx
-                            ? 'border-amber-400 ring-2 ring-amber-400/35'
-                            : 'border-cyan-500/35'
+                      className={`lgx-surface p-2.5 text-left cursor-pointer ${
+                        u.hp <= 0 ? 'opacity-40' : idx === selectedUnitIdx ? 'ring-2 ring-amber-400' : ''
                       }`}
                     >
-                      <div className="text-xs font-black text-white truncate">{u.card.name[language]}</div>
-                      <div className="text-[11px] text-emerald-300 font-bold">
+                      <div className="text-xs font-black truncate">{u.card.name[language]}</div>
+                      <div className="text-[11px] text-emerald-400 font-bold">
                         HP {u.hp}/{u.maxHp} {u.shield > 0 ? `· 🛡️${u.shield}` : ''}
                       </div>
-                      <div className="h-2 rounded-full bg-slate-800 mt-1 overflow-hidden">
-                        <div
-                          className="h-full bg-emerald-400 transition-all"
-                          style={{ width: `${Math.round((u.hp / u.maxHp) * 100)}%` }}
-                        />
+                      <div className="h-2 rounded-full bg-black/30 mt-1 overflow-hidden">
+                        <div className="h-full bg-emerald-400 transition-all" style={{ width: `${Math.round((u.hp / u.maxHp) * 100)}%` }} />
                       </div>
                     </button>
                   ))}
                 </div>
               </div>
 
-              {/* Action Bar */}
               {clash.winner ? (
-                <div className="p-4 rounded-2xl bg-amber-400/15 border border-amber-400 text-center">
-                  <div className="text-lg font-black text-amber-200 flex items-center justify-center gap-2">
+                <div className="lgx-surface p-4 text-center border-amber-400/60">
+                  <div className="text-lg font-black text-amber-400 flex items-center justify-center gap-2">
                     <Trophy size={20} />
                     {clash.winner === 'player' ? tr('ЖЕҢІС! +25 XP!', 'ПОБЕДА ОТРЯДА! +25 XP!') : tr('Жеңіліс — қайта ойна!', 'Поражение — попробуй снова!')}
                   </div>
                 </div>
               ) : (
                 <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    disabled={clash.energy < 1}
-                    onClick={() => handleClashMove('attack')}
-                    className="px-4 py-2.5 rounded-xl bg-rose-500 text-white font-black text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-45"
-                  >
+                  <button type="button" disabled={clash.energy < 1} onClick={() => handleClashMove('attack')} className="lgx-pill lgx-pill--sm">
                     <Swords size={14} /> {tr('Соққы (1⚡)', 'Атака (1⚡)')}
                   </button>
-                  <button
-                    type="button"
-                    disabled={clash.energy < 1}
-                    onClick={() => handleClashMove('shield')}
-                    className="px-4 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-45"
-                  >
+                  <button type="button" disabled={clash.energy < 1} onClick={() => handleClashMove('shield')} className="lgx-pill lgx-pill--ghost lgx-pill--sm">
                     <Shield size={14} /> {tr('Қалқан (1⚡)', 'Щит (1⚡)')}
                   </button>
-                  <button
-                    type="button"
-                    disabled={clash.energy < 2}
-                    onClick={() => handleClashMove('ultimate')}
-                    className="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-45"
-                  >
+                  <button type="button" disabled={clash.energy < 2} onClick={() => handleClashMove('ultimate')} className="lgx-pill lgx-pill--sm">
                     <Zap size={14} /> {tr(`Ульта${quizCharged ? ' x1.5!' : ''} (2⚡)`, `Ульта${quizCharged ? ' x1.5!' : ''} (2⚡)`)}
                   </button>
                   {!quizCharged && (
                     <button
                       type="button"
                       onClick={() => setQuizBonusCard(playerSquad[selectedUnitIdx] || playerSquad[0])}
-                      className="px-4 py-2.5 rounded-xl bg-violet-600 text-white font-black text-xs cursor-pointer"
+                      className="lgx-pill lgx-pill--ghost lgx-pill--sm"
                     >
-                      🧠 {tr('ҰБТ сұрақпен x1.5 Ульта!', 'Бонус-вопрос x1.5 Ульта')}
+                      🧠 {tr('ҰБТ сұрақ (x1.5 Ульта)', 'Вопрос (x1.5 Ульта)')}
                     </button>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => handleClashMove('endTurn')}
-                    className="ml-auto px-4 py-2.5 rounded-xl bg-slate-800 text-slate-200 font-bold text-xs cursor-pointer"
-                  >
+                  <button type="button" onClick={() => handleClashMove('endTurn')} className="lgx-pill lgx-pill--ghost lgx-pill--sm ml-auto">
                     {tr('Жүрісті аяқтау', 'Конец хода')}
                   </button>
                 </div>
               )}
 
-              <div className="p-3 rounded-2xl bg-slate-950/75 border border-slate-800 text-xs text-slate-300 space-y-1">
+              <div className="lgx-surface p-3 text-xs opacity-85 space-y-1">
                 {clash.log.map((l, i) => (
                   <div key={i}>{l}</div>
                 ))}
@@ -667,11 +623,12 @@ export const LegendsGachaMain: React.FC = () => {
       {/* Inspect / Upgrade / Showcase Modal */}
       {inspectCard && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm grid place-items-center p-4"
+          className="fixed inset-0 z-50 bg-black/75 grid place-items-center p-4"
+          style={{ backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
           onClick={() => setInspectCard(null)}
         >
           <div
-            className="w-full max-w-xl rounded-3xl bg-slate-950 border border-amber-400/45 p-5 sm:p-6 text-white flex flex-col sm:flex-row gap-5"
+            className="lgx-surface w-full max-w-xl p-5 sm:p-6 flex flex-col sm:flex-row gap-5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="shrink-0 mx-auto">
@@ -687,21 +644,17 @@ export const LegendsGachaMain: React.FC = () => {
 
             <div className="flex-1 flex flex-col gap-3">
               <div>
-                <h2 className="text-xl font-black m-0">{inspectCard.name[language]}</h2>
-                <div className="text-xs font-bold text-amber-300 mt-0.5">{inspectCard.era[language]}</div>
+                <h2 className="b-display text-xl m-0">{inspectCard.name[language]}</h2>
+                <div className="text-xs font-bold text-amber-400 mt-0.5">{inspectCard.era[language]}</div>
               </div>
-              <p className="text-sm text-slate-200 leading-relaxed m-0">{inspectCard.lore[language]}</p>
-              <div className="p-2.5 rounded-xl bg-amber-400/10 border border-amber-400/30 text-xs font-bold text-amber-200">
+              <p className="text-sm leading-relaxed m-0 opacity-90">{inspectCard.lore[language]}</p>
+              <div className="p-2.5 rounded-xl bg-amber-400/10 border border-amber-400/30 text-xs font-bold text-amber-300">
                 ⚡ {inspectCard.perk[language]}
               </div>
 
               {store.owned[inspectCard.id] ? (
                 <div className="flex flex-wrap gap-2 mt-auto">
-                  <button
-                    type="button"
-                    onClick={() => handleToggleShowcase(inspectCard.id)}
-                    className="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs cursor-pointer"
-                  >
+                  <button type="button" onClick={() => handleToggleShowcase(inspectCard.id)} className="lgx-pill lgx-pill--sm">
                     {store.showcaseIds.includes(inspectCard.id)
                       ? tr('★ Витринадан алу', '★ Убрать с витрины')
                       : tr('★ Витринаға қою (Топ-3)', '★ В витрину профиля')}
@@ -711,7 +664,7 @@ export const LegendsGachaMain: React.FC = () => {
                       type="button"
                       disabled={store.owned[inspectCard.id].copies < store.owned[inspectCard.id].stars + 1}
                       onClick={() => handleUpgradeStar(inspectCard.id)}
-                      className="px-4 py-2 rounded-xl bg-violet-600 text-white font-black text-xs cursor-pointer disabled:opacity-45"
+                      className="lgx-pill lgx-pill--ghost lgx-pill--sm"
                     >
                       ⬆️ {tr('Жұлдыз көтеру', 'Апгрейд ★')} ({store.owned[inspectCard.id].copies}/
                       {store.owned[inspectCard.id].stars + 1})
@@ -719,7 +672,7 @@ export const LegendsGachaMain: React.FC = () => {
                   )}
                 </div>
               ) : (
-                <div className="text-xs font-bold text-slate-400 mt-auto">
+                <div className="text-xs font-bold opacity-65 mt-auto">
                   🔒 {tr('Бустер-пактан ашып ал!', 'Выбей эту легенду из бустер-пака!')}
                 </div>
               )}
@@ -731,15 +684,13 @@ export const LegendsGachaMain: React.FC = () => {
       {/* 3v3 Quiz Charge Modal */}
       {quizBonusCard && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm grid place-items-center p-4"
+          className="fixed inset-0 z-50 bg-black/75 grid place-items-center p-4"
+          style={{ backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
           onClick={() => setQuizBonusCard(null)}
         >
-          <div
-            className="w-full max-w-md rounded-3xl bg-slate-950 border border-violet-400 p-5 text-white space-y-3"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="text-xs font-black uppercase text-violet-300">
-              ⚡ {tr('Дұрыс жауап = x1.5 УЛЬТА!', 'Ответь правильно — заряди x1.5 УЛЬТУ!')}
+          <div className="lgx-surface w-full max-w-md p-5 space-y-3" onClick={(e) => e.stopPropagation()}>
+            <div className="b-kicker text-amber-400">
+              ⚡ {tr('Дұрыс жауап = x1.5 УЛЬТА!', 'Верный ответ — заряди x1.5 УЛЬТУ!')}
             </div>
             <h3 className="text-base font-black m-0">{quizBonusCard.examQuestion[language].q}</h3>
             <div className="grid gap-2">
@@ -748,12 +699,10 @@ export const LegendsGachaMain: React.FC = () => {
                   key={opt}
                   type="button"
                   onClick={() => {
-                    if (idx === quizBonusCard.examQuestion[language].answerIndex) {
-                      setQuizCharged(true);
-                    }
+                    if (idx === quizBonusCard.examQuestion[language].answerIndex) setQuizCharged(true);
                     setQuizBonusCard(null);
                   }}
-                  className="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-amber-400 text-left text-sm font-bold cursor-pointer"
+                  className="lgx-pill lgx-pill--ghost lgx-pill--sm w-full justify-start"
                 >
                   {opt}
                 </button>

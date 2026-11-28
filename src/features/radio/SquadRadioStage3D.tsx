@@ -63,7 +63,7 @@ export const SquadRadioStage3D: React.FC<Props> = ({
         theme === 'crimson'
           ? 'rgba(254, 240, 199, '
           : theme === 'phonk'
-            ? 'rgba(168, 85, 247, '
+            ? 'rgba(255, 106, 43, '
             : 'rgba(250, 204, 21, ';
 
       // Left spotlight cone (over Damir chair)
@@ -108,10 +108,10 @@ export const SquadRadioStage3D: React.FC<Props> = ({
         const ringAlpha = 0.25 + energy * 0.35;
         ctx.strokeStyle =
           activeSpeaker === 'caller' || isCallerOnLine
-            ? `rgba(244, 63, 94, ${ringAlpha})`
+            ? `rgba(255, 71, 87, ${ringAlpha})`
             : theme === 'phonk'
-              ? `rgba(34, 211, 238, ${ringAlpha})`
-              : `rgba(250, 204, 21, ${ringAlpha})`;
+              ? `rgba(124, 183, 255, ${ringAlpha})`
+              : `rgba(255, 225, 77, ${ringAlpha})`;
         ctx.lineWidth = 2;
         ctx.beginPath();
         const rx = 140 + (reducedMotion ? 0 : Math.sin(tick * 2) * 14 * energy);

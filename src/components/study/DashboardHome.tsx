@@ -114,7 +114,7 @@ export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } 
             background: 'radial-gradient(circle at 85% 20%, rgba(96,165,250,0.22), transparent 50%), #05070e',
             border: '2.5px solid #111111',
             borderRadius: 20,
-            boxShadow: '6px 6px 0 0 #60a5fa',
+            boxShadow: '-8px 6px 0 0 #ff6a2b, 6px 6px 0 0 #3b82f6',
             padding: '16px 20px',
             color: '#f8fafc',
             display: 'flex',
@@ -199,10 +199,10 @@ export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } 
 
           <div
             style={{
-              background: 'linear-gradient(135deg, #1e1b4b, #3b0764)',
+              background: 'linear-gradient(135deg, #12151e, #090a0e)',
               border: '2px solid #111111',
               borderRadius: 18,
-              boxShadow: '5px 5px 0 0 #c084fc',
+              boxShadow: '5px 5px 0 0 #ffe14d',
               padding: '14px 16px',
               color: '#f8fafc',
               display: 'flex',
@@ -212,7 +212,7 @@ export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } 
             }}
           >
             <div>
-              <div style={{ fontSize: 11, fontWeight: 900, color: '#e9d5ff', letterSpacing: '0.07em' }}>
+              <div style={{ fontSize: 11, fontWeight: 900, color: '#ffe14d', letterSpacing: '0.07em' }}>
                 🃏 {t('GACHA БУСТЕР-ПАКТАР · 22 АҢЫЗ', 'GACHA БУСТЕР-ПАКИ · 22 ЛЕГЕНДЫ')}
               </div>
               <h3 style={{ margin: '4px 0', fontSize: 17, fontWeight: 900, color: '#ffffff' }}>
@@ -228,7 +228,7 @@ export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } 
             <button
               type="button"
               className="b-btn"
-              style={{ background: 'linear-gradient(90deg, #fde047, #f472b6)', color: '#111111', alignSelf: 'flex-start' }}
+              style={{ background: 'linear-gradient(90deg, #ff9f43, #ffe14d)', color: '#111111', alignSelf: 'flex-start' }}
               onClick={() => app.setActiveTab('legends_gacha')}
             >
               <Sparkles size={15} aria-hidden="true" />

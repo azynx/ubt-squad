@@ -1,12 +1,15 @@
-/* LEGENDS GACHA PACK OPENER & HOLOGRAPHIC FUT CARDS */
+/* COLLECTOR'S TITANIUM VAULT & 3D HOLOGRAPHIC CARDS — Liquid Ink & Optics (ZERO purple) */
 .lg-root {
   min-height: calc(100vh - 64px);
   border-radius: 26px;
-  padding: 20px;
-  background: radial-gradient(circle at 50% 0%, #1a1033 0%, #070911 68%);
-  color: #f8fafc;
-  border: 2px solid #1e293b;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  padding: clamp(14px, 2.4vw, 24px);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 106, 43, 0.12), transparent 44%),
+    radial-gradient(circle at 88% 8%, rgba(59, 130, 246, 0.14), transparent 44%),
+    var(--lgx-void);
+  color: var(--lgx-ink);
+  border: 1px solid var(--lgx-glass-border);
+  box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.72);
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -15,26 +18,27 @@
 .lg-stage-wrap {
   position: relative;
   border-radius: 24px;
-  padding: 26px 20px;
-  min-height: 360px;
+  padding: clamp(18px, 3vw, 32px) 20px;
+  min-height: 380px;
   background:
-    radial-gradient(circle at 50% 40%, rgba(139, 92, 246, 0.22), transparent 55%),
-    radial-gradient(circle at 50% 70%, rgba(250, 204, 21, 0.14), transparent 50%),
-    #04060d;
-  border: 1.5px solid rgba(255, 255, 255, 0.14);
+    radial-gradient(circle at 50% 42%, rgba(255, 225, 77, 0.1), transparent 55%),
+    radial-gradient(circle at 18% 72%, rgba(255, 106, 43, 0.1), transparent 50%),
+    radial-gradient(circle at 82% 72%, rgba(59, 130, 246, 0.1), transparent 50%),
+    var(--lgx-elevated);
+  border: 1px solid var(--lgx-glass-border);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 20px;
 }
 
 .lg-flash-overlay {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.92), rgba(250, 204, 21, 0.45), transparent 72%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.94), rgba(255, 225, 77, 0.45), transparent 72%);
   animation: lg-flash-fade 0.48s ease-out forwards;
   z-index: 20;
 }
@@ -44,17 +48,21 @@
   100% { opacity: 0; }
 }
 
-/* 3D Booster Pack */
+/* Titanium Obsidian Booster Pack (No purple) */
 .lg-pack {
   position: relative;
-  width: 210px;
-  height: 296px;
+  width: 218px;
+  height: 304px;
   border-radius: 22px;
   background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.22) 0%, transparent 40%, rgba(255, 255, 255, 0.1) 100%),
-    linear-gradient(175deg, #1e1b4b 0%, #312e81 48%, #0f172a 100%);
-  border: 2px solid rgba(250, 204, 21, 0.65);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7), 0 0 36px rgba(139, 92, 246, 0.35);
+    linear-gradient(145deg, rgba(255, 255, 255, 0.22) 0%, transparent 38%, rgba(255, 255, 255, 0.08) 100%),
+    linear-gradient(175deg, #161922 0%, #0b0d13 55%, #1c2231 100%);
+  border: 2px solid rgba(255, 225, 77, 0.65);
+  box-shadow:
+    -14px 12px 36px -12px rgba(255, 106, 43, 0.35),
+    14px 12px 36px -12px rgba(59, 130, 246, 0.35),
+    0 24px 52px rgba(0, 0, 0, 0.72);
+  color: #f5f2ea;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -67,10 +75,10 @@
 
 .lg-pack--vip_mythic {
   background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.25) 0%, transparent 42%),
-    linear-gradient(175deg, #581c87 0%, #9f1239 55%, #1e1b4b 100%);
-  border-color: #fde047;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 46px rgba(244, 63, 94, 0.45);
+    linear-gradient(145deg, rgba(255, 255, 255, 0.28) 0%, transparent 40%),
+    linear-gradient(170deg, #42110b 0%, #7c2d12 45%, #12151e 100%);
+  border-color: #ffe14d;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 46px rgba(255, 106, 43, 0.45);
 }
 
 .lg-pack-slice-zone {
@@ -78,8 +86,8 @@
   width: 100%;
   height: 44px;
   border-radius: 12px;
-  background: rgba(2, 6, 23, 0.65);
-  border: 1.5px dashed rgba(253, 224, 71, 0.85);
+  background: rgba(9, 10, 14, 0.72);
+  border: 1.5px dashed rgba(255, 225, 77, 0.85);
   display: grid;
   place-items: center;
   cursor: ew-resize;
@@ -91,14 +99,30 @@
   left: 0;
   top: 0;
   bottom: 0;
-  background: linear-gradient(90deg, rgba(250, 204, 21, 0.35), rgba(34, 211, 238, 0.65));
+  background: linear-gradient(90deg, rgba(255, 106, 43, 0.55), rgba(124, 183, 255, 0.75));
   pointer-events: none;
 }
 
-/* FIFA × Clash Royale Realistic Portrait Card */
+/* Staggered Fan Row on Reveal */
+.lg-reveal-fan {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+@media (min-width: 1024px) {
+  .lg-reveal-fan > *:nth-child(1) { transform: rotate(-4deg) translateY(8px); }
+  .lg-reveal-fan > *:nth-child(2) { transform: rotate(-2deg) translateY(2px); }
+  .lg-reveal-fan > *:nth-child(4) { transform: rotate(2deg) translateY(2px); }
+  .lg-reveal-fan > *:nth-child(5) { transform: rotate(4deg) translateY(8px); }
+  .lg-reveal-fan > *:hover { transform: translateY(-10px) scale(1.04) rotate(0deg) !important; z-index: 10; }
+}
+
+/* Holographic Card — Titanium / Bronze / Crimson Gold / Galactic Obsidian */
 .lg-card {
   position: relative;
-  width: 190px;
+  width: 192px;
   aspect-ratio: 0.68;
   border-radius: 20px;
   padding: 10px;
@@ -110,39 +134,42 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   overflow: hidden;
   user-select: none;
-  background: #0f172a;
+  background: #0d1017;
+  color: #f8fafc;
 }
 
-.lg-card--sm {
-  width: 146px;
-  padding: 8px;
-  border-radius: 16px;
-}
+.lg-card--sm { width: 148px; padding: 8px; border-radius: 16px; }
 
+/* Rare = Smoked Steel & Cobalt Ice */
 .lg-card--rare {
-  background: linear-gradient(155deg, #0f172a, #1e293b 55%, #0c4a6e);
-  border: 2px solid #38bdf8;
-  box-shadow: 0 14px 30px rgba(14, 165, 233, 0.25);
+  background: linear-gradient(155deg, #101520, #162238 58%, #0c2d4d);
+  border: 2px solid #7cb7ff;
+  box-shadow: 0 14px 30px rgba(59, 130, 246, 0.25);
 }
 
+/* Epic = Brushed Bronze & Solar Ember (ZERO purple) */
 .lg-card--epic {
-  background: linear-gradient(155deg, #1e1b4b, #4c1d95 55%, #2e1065);
-  border: 2px solid #c084fc;
-  box-shadow: 0 16px 36px rgba(168, 85, 247, 0.35);
+  background: linear-gradient(155deg, #1c130d, #42220f 55%, #171820);
+  border: 2px solid #ff9f43;
+  box-shadow: 0 16px 36px rgba(255, 106, 43, 0.32);
 }
 
+/* Mythic = Crimson Lacquer & 24K Gold */
 .lg-card--mythic {
-  background: linear-gradient(155deg, #450a0a, #991b1b 45%, #78350f);
-  border: 2.5px solid #fbbf24;
-  box-shadow: 0 18px 42px rgba(251, 191, 36, 0.38);
+  background: linear-gradient(155deg, #3b0a0a, #7f1d1d 46%, #78350f);
+  border: 2.5px solid #ffe14d;
+  box-shadow: 0 18px 42px rgba(255, 225, 77, 0.35);
 }
 
+/* Galactic = Liquid Ink Dual-Caustic Prism (Ember × Cobalt × 24K Gold) */
 .lg-card--galactic {
   background:
-    linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(244, 63, 94, 0.25), rgba(250, 204, 21, 0.25)),
-    linear-gradient(160deg, #020617, #1e1b4b 55%, #3b0764);
-  border: 2.5px solid #fef08a;
-  box-shadow: 0 20px 50px rgba(250, 204, 21, 0.45), 0 0 32px rgba(56, 189, 248, 0.45);
+    linear-gradient(135deg, rgba(255, 106, 43, 0.22), rgba(124, 183, 255, 0.22), rgba(255, 225, 77, 0.18)),
+    linear-gradient(160deg, #07090e, #141923 55%, #090b10);
+  border: 2.5px solid #ffe14d;
+  box-shadow:
+    -10px 10px 30px -6px rgba(255, 106, 43, 0.45),
+    10px 10px 30px -6px rgba(59, 130, 246, 0.45);
 }
 
 .lg-card-foil {
@@ -152,12 +179,12 @@
   background: radial-gradient(
     circle at var(--mx, 50%) var(--my, 50%),
     rgba(255, 255, 255, 0.36) 0%,
-    rgba(250, 204, 21, 0.14) 28%,
-    rgba(56, 189, 248, 0.1) 52%,
-    transparent 75%
+    rgba(255, 225, 77, 0.14) 28%,
+    rgba(124, 183, 255, 0.12) 54%,
+    transparent 76%
   );
   mix-blend-mode: screen;
-  opacity: 0.7;
+  opacity: 0.72;
   z-index: 4;
 }
 
@@ -168,7 +195,7 @@
   border-radius: 13px;
   overflow: hidden;
   border: 1.5px solid rgba(255, 255, 255, 0.24);
-  background-color: #090d16;
+  background-color: #090a0e;
   box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.55);
 }
 
@@ -192,7 +219,7 @@
   top: 6px;
   left: 6px;
   z-index: 3;
-  background: rgba(2, 6, 23, 0.85);
+  background: rgba(9, 10, 14, 0.86);
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 10px;
   padding: 2px 7px;
@@ -202,18 +229,8 @@
   line-height: 1;
 }
 
-.lg-ovr-badge strong {
-  font-size: 16px;
-  font-weight: 900;
-  color: #fef08a;
-}
-
-.lg-ovr-badge span {
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: #cbd5e1;
-}
+.lg-ovr-badge strong { font-size: 16px; font-weight: 900; color: #ffe14d; }
+.lg-ovr-badge span { font-size: 8px; font-weight: 800; letter-spacing: 0.08em; color: #cbd5e1; }
 
 .lg-rarity-pill {
   position: absolute;
@@ -226,15 +243,12 @@
   text-transform: uppercase;
   padding: 3px 6px;
   border-radius: 999px;
-  background: rgba(2, 6, 23, 0.85);
+  background: rgba(9, 10, 14, 0.86);
   border: 1px solid rgba(255, 255, 255, 0.24);
   color: #f8fafc;
 }
 
-.lg-card--locked {
-  filter: grayscale(1) brightness(0.45);
-  opacity: 0.72;
-}
+.lg-card--locked { filter: grayscale(1) brightness(0.45); opacity: 0.72; }
 
 .lg-stat-grid {
   display: grid;
@@ -242,21 +256,13 @@
   gap: 3px;
   font-size: 9px;
   text-align: center;
-  background: rgba(2, 6, 23, 0.58);
+  background: rgba(9, 10, 14, 0.62);
   border-radius: 8px;
   padding: 4px 2px;
 }
 
-.lg-stat-grid b {
-  display: block;
-  font-size: 11px;
-  color: #ffffff;
-}
-
-.lg-stat-grid span {
-  color: #94a3b8;
-  font-weight: 700;
-}
+.lg-stat-grid b { display: block; font-size: 11px; color: #ffffff; }
+.lg-stat-grid span { color: #94a3b8; font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) {
   .lg-flash-overlay { animation: none; opacity: 0; }

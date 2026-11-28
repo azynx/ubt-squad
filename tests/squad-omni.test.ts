@@ -6,6 +6,16 @@ import {
   detectNavigationIntent,
 } from '../src/features/omni/omniActions';
 import { OMNI_SHOWCASES } from '../src/features/omni/showcases';
+import {
+  createThread,
+  deleteThread,
+  deriveThreadTitle,
+  filterAndGroupThreads,
+  renameThread,
+  togglePinThread,
+  upsertThreadMessage,
+} from '../src/features/omni/omniHistory';
+import { splitStreamAndMeta } from '../src/features/omni/omniStreamParser';
 
 test('Phone Autopilot detects Russian & Kazakh screen navigation intents across key tabs', () => {
   const cases: Array<[string, string]> = [
@@ -64,3 +74,46 @@ test('All zero-token showcases have valid visuals and drill questions in kk & ru
   }
 });
 // source of truth: main (squad-omni-1.0)
+
+test('omniHistory handles thread creation, deriving titles, pinning, renaming, deleting, and search grouping', () => {
+  const th = createThread('astra', 1000);
+  assert.equal(deriveThreadTitle('Реши пожалуйста 2x + 4 = 10?', 'ru'), 'Реши пожалуйста 2x + 4 =');
+
+  let list = upsertThreadMessage(
+    [],
+    th.id,
+    { id: 'm1', role: 'user', text: 'Касым хан годы правления?', ts: 2000 },
+    'ru',
+  );
+  assert.equal(list.length, 1);
+  assert.equal(list[0].title, 'Касым хан годы правления');
+
+  list = renameThread(list, th.id, 'Касым хан · История');
+  assert.equal(list[0].title, 'Касым хан · История');
+
+  list = togglePinThread(list, th.id);
+  assert.equal(list[0].pinned, true);
+
+  const grouped = filterAndGroupThreads(list, 'касым', 2500);
+  assert.equal(grouped.pinned.length, 1);
+  assert.equal(grouped.today.length, 0);
+
+  list = deleteThread(list, th.id);
+  assert.equal(list.length, 0);
+});
+
+test('splitStreamAndMeta separates thinking block, clean markdown text, and trailing <<<OMNI_META>>> payload', () => {
+  const raw =
+    '<think>Проверяем ОДЗ x > 0</think>\nОтвет: **x = 4**.' +
+    '\n<<<OMNI_META>>>{"navigateTo":"mock_unt","visual":{"kind":"steps","title":"Шаг","steps":[{"label":"1","detail":"x=4"}],"answer":"4"},"drill":[]}';
+  const parsed = splitStreamAndMeta(raw);
+  assert.equal(parsed.thought, 'Проверяем ОДЗ x > 0');
+  assert.equal(parsed.thoughtDone, true);
+  assert.equal(parsed.text.trim(), 'Ответ: **x = 4**.');
+  assert.equal(parsed.meta?.navigateTo, 'mock_unt');
+  assert.equal(parsed.meta?.visual?.kind, 'steps');
+
+  // Partial marker tail never leaks to UI
+  const partial = splitStreamAndMeta('Привет, ответ готов<<<OMNI_ME');
+  assert.equal(partial.text, 'Привет, ответ готов');
+});

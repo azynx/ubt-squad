@@ -9,6 +9,7 @@ import {
   loadLegendStore,
 } from './legendsData';
 import { LegendCardView } from './LegendCardView';
+import '../../design/liquidGlass.css';
 
 export const ProfileLegendShowcase: React.FC = () => {
   const { currentUser, setActiveTab } = useApp();
@@ -37,7 +38,7 @@ export const ProfileLegendShowcase: React.FC = () => {
     .slice(0, 3);
 
   return (
-    <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-slate-950 via-[#150e2b] to-slate-900 border border-violet-500/35 shadow-xl text-white">
+    <div className="lgx-surface p-5 sm:p-6 rounded-3xl" style={{ borderColor: 'rgba(255, 225, 77, 0.3)' }}>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
           <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-amber-300">
@@ -51,7 +52,7 @@ export const ProfileLegendShowcase: React.FC = () => {
         <button
           type="button"
           onClick={() => setActiveTab('legends_gacha')}
-          className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-xs sm:text-sm cursor-pointer hover:brightness-110 transition"
+          className="lgx-pill lgx-pill--sm"
         >
           {unclaimed.length > 0
             ? tr(`🃏 ${unclaimed.length} тегін пак ашу`, `🃏 Открыть паки (${unclaimed.length})`)
