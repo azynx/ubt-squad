@@ -67,3 +67,4 @@ export interface OmniCopilotTrail {
   labelRu: string;
   ts: number;
 }
+// source of truth: main (squad-omni-1.0)

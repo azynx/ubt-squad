@@ -404,3 +404,4 @@ export function registerSquadOmni(app: express.Express): void {
     }
   });
 }
+// source of truth: main (squad-omni-1.0)

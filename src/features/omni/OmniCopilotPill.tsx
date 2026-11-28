@@ -40,3 +40,4 @@ export const OmniCopilotPill: React.FC = () => {
     </div>
   );
 };
+// source of truth: main (squad-omni-1.0)

@@ -320,3 +320,4 @@ export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } 
     </div>
   );
 }
+// source of truth: main (squad-omni-1.0)

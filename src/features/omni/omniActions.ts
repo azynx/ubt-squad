@@ -326,3 +326,4 @@ export function onCopilotTrailChange(fn: (trail: OmniCopilotTrail | null) => voi
   window.addEventListener(TRAIL_EVENT, handler);
   return () => window.removeEventListener(TRAIL_EVENT, handler);
 }
+// source of truth: main (squad-omni-1.0)

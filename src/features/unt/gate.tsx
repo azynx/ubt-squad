@@ -67,3 +67,4 @@ export function ProGate({ reason, onClose }: { reason: string; onClose: () => vo
     </div>
   );
 }
+// source of truth: main (squad-omni-1.0)

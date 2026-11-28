@@ -98,3 +98,4 @@ export const OmniWaveCanvas: React.FC<Props> = ({ state }) => {
     </div>
   );
 };
+// source of truth: main (squad-omni-1.0)

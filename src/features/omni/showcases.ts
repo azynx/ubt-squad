@@ -204,3 +204,4 @@ export const OMNI_SHOWCASES: OmniShowcase[] = [
     },
   },
 ];
+// source of truth: main (squad-omni-1.0)

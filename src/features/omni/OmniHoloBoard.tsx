@@ -178,3 +178,4 @@ export const OmniHoloBoard: React.FC<Props> = ({ visual, drill, language, onDril
     </div>
   );
 };
+// source of truth: main (squad-omni-1.0)

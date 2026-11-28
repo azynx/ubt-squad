@@ -168,3 +168,4 @@ export function useShellLanguage(): [ShellLanguage, (next: ShellLanguage) => voi
   };
   return [language, setLanguage];
 }
+// source of truth: main (squad-omni-1.0)

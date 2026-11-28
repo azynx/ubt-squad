@@ -475,3 +475,4 @@ export function onSeenChange(fn: () => void) {
     window.removeEventListener('storage', fn);
   };
 }
+// source of truth: main (squad-omni-1.0)

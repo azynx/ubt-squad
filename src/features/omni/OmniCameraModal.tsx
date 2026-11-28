@@ -138,3 +138,4 @@ export const OmniCameraModal: React.FC<Props> = ({ open, language, onCapture, on
     </div>
   );
 };
+// source of truth: main (squad-omni-1.0)
