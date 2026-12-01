@@ -22,7 +22,7 @@ export const SUBJECTS: SubjectMeta[] = [
   { id: 'chemistry', kk: 'Химия', ru: 'Химия', emoji: '🧪', color: 'teal', gradeSpan: '7–11 сынып', textbookLessonCount: 42 },
   { id: 'biology', kk: 'Биология', ru: 'Биология', emoji: '🧬', color: 'mint', gradeSpan: '6–11 сынып', textbookLessonCount: 44 },
   { id: 'geography', kk: 'География', ru: 'География', emoji: '🌍', color: 'orange', gradeSpan: '7–11 сынып', textbookLessonCount: 40 },
-  { id: 'world_history', kk: 'Дүниежүзі тарихы', ru: 'Всемирная история', emoji: '🗿', color: 'coral' },
+  { id: 'world_history', kk: 'Дүниежүзі тарихы', ru: 'Всемирная история', emoji: '🗿', color: 'coral', gradeSpan: '5–11 сынып', textbookLessonCount: 40 },
   { id: 'law', kk: 'Құқық негіздері', ru: 'Основы права', emoji: '⚖️', color: 'yellow', gradeSpan: '9–11 сынып', textbookLessonCount: 32 },
   { id: 'cs', kk: 'Информатика', ru: 'Информатика', emoji: '💻', color: 'lime', gradeSpan: '5–11 сынып', textbookLessonCount: 38 },
   { id: 'english', kk: 'Ағылшын тілі', ru: 'Английский язык', emoji: '🗣️', color: 'pink' },
