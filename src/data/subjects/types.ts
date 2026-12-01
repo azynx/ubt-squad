@@ -133,11 +133,28 @@ export interface QuestionModule {
  * `export const konspekt: KonspektTopic[] = [...]`. Format and the AI Studio brief: docs/konspekt.md
  * ------------------------------------------------------------------------------------------ */
 
+export type SchoolGrade = 5 | 6 | 7 | 8 | 9 | 10 | 11;
+
+/** Exam stem / prompt on the left, exact bold textbook answer on the right (JUZ40 style 01..N). */
+export type FactRow = readonly [prompt: string, answer: string];
+
+export interface KonspektTable {
+  headers: string[];
+  rows: string[][];
+  caption?: string;
+}
+
 export interface KonspektSection {
   /** Short heading of this part of the topic. */
   heading: string;
-  /** The explanation. Paragraphs are separated by an empty line; a line starting with "- " is a bullet. */
+  /** Optional subheading displayed under the numbered section header. */
+  subheading?: string;
+  /** The explanation. Paragraphs are separated by an empty line; a line starting with "- " is a bullet. Supports **bold**. */
   text: string;
+  /** Structured comparison / reference table inside the textbook section. */
+  table?: KonspektTable;
+  /** Short textbook citation shown on the 📖 pin (e.g. "Атамұра, 7-сынып, §1–2"). */
+  sourceRef?: string;
   /** «Есте сақта»: the facts of this part a student must know for ҰБТ. */
   remember?: string[];
   /** Term and its meaning. */
@@ -154,6 +171,12 @@ export interface KonspektSection {
 export interface KonspektTopic {
   /** Official topic id from src/curriculum/specifications/2026/<subject>.json, e.g. "history@2026/topic/01". */
   topicId: string;
+  /** «Ең бастысы»: high-yield bullet takeaways at the top of the lesson. */
+  keyTakeaways?: string[];
+  /** Numbered 01..N ҰБТ Q&A fact rows. */
+  factBank?: readonly FactRow[];
+  /** Optional update date badge label (e.g. "2026 оқу бағдарламасы"). */
+  updatedAt?: string;
   /** «ҰБТ-да жиі сұралады»: what the exam asks most often on this topic. */
   examTips?: string[];
   sections: KonspektSection[];
@@ -163,4 +186,56 @@ export interface KonspektTopic {
 
 export interface KonspektModule {
   konspekt: KonspektTopic[];
+}
+
+export interface TextbookLesson {
+  /** Unique id inside the subject, e.g. "math-g08-alg-01". */
+  id: string;
+  grade: SchoolGrade;
+  /** Stream or sub-course label (e.g. "Алгебра", "Геометрия", "Жалпы тарих"). */
+  stream?: string;
+  chapterId: string;
+  chapterTitle: string;
+  /** Paragraph label from the school book, e.g. "§1–2". */
+  paragraph: string;
+  title: string;
+  /** Links to official 2026 spec topic id to inherit ЕНТ question bank & videos. */
+  officialTopicId: string;
+  /** Optional secondary official topic ids whose questions also match this paragraph. */
+  secondaryTopicIds?: string[];
+  /** Optional keywords to prioritize matching questions inside officialTopicId. */
+  questionKeywords?: string[];
+  /** High-yield «Ең бастысы» takeaways (minimum 4). */
+  keyTakeaways: string[];
+  sections: KonspektSection[];
+  /** Numbered 01..N textbook ЕНТ fact rows (minimum 10). */
+  factBank: readonly FactRow[];
+  /** Interactive micro-lesson / trainer blocks for this paragraph (minimum 1). */
+  blocks: LessonBlock[];
+  examTips?: string[];
+  sources: string[];
+  updatedAt?: string;
+}
+
+export interface TextbookChapter {
+  id: string;
+  grade: SchoolGrade;
+  stream?: string;
+  /** Chapter number / roman code, e.g. "I тарау" or "1-бөлім". */
+  code: string;
+  title: string;
+  /** Official textbook citation for the chapter card. */
+  textbook: string;
+  lessons: TextbookLesson[];
+}
+
+export interface TextbookGradePack {
+  subjectId: string;
+  grade: SchoolGrade;
+  label: string;
+  chapters: TextbookChapter[];
+}
+
+export interface TextbookGradeModule {
+  gradePacks: TextbookGradePack[];
 }

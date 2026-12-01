@@ -8,7 +8,13 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { SUBJECTS } from '../src/data/subjects/meta';
-import type { KonspektTopic, LessonStep, SubjectContent, SubjectQuestion } from '../src/data/subjects/types';
+import type {
+  KonspektTopic,
+  LessonStep,
+  SubjectContent,
+  SubjectQuestion,
+  TextbookGradePack,
+} from '../src/data/subjects/types';
 
 const root = resolve('src/data/subjects');
 const only = process.argv[2];
@@ -121,10 +127,62 @@ for (const meta of SUBJECTS.filter((s) => !only || s.id === only)) {
     }
   }
 
+  const gDir = resolve(root, meta.id, 'grades');
+  const gradeLessonIds = new Set<string>();
+  const gradeNums = new Set<number>();
+  let gradeChapters = 0;
+  let gradeLessons = 0;
+  let gradeFacts = 0;
+  if (existsSync(gDir)) {
+    for (const f of readdirSync(gDir).filter((f) => f.endsWith('.ts')).sort()) {
+      const mod = await import(pathToFileURL(resolve(gDir, f)).href);
+      const packs = (mod.gradePacks ?? []) as TextbookGradePack[];
+      for (const pack of packs) {
+        if (pack.subjectId !== meta.id) errors.push(`${meta.id}/grades/${f}: subjectId mismatch (${pack.subjectId})`);
+        if (![5, 6, 7, 8, 9, 10, 11].includes(pack.grade)) errors.push(`${meta.id}/grades/${f}: invalid grade ${pack.grade}`);
+        gradeNums.add(pack.grade);
+        for (const ch of pack.chapters ?? []) {
+          gradeChapters++;
+          if (!ch.title?.trim() || !ch.textbook?.trim()) errors.push(`${meta.id}/grades/${f}#${ch.id}: empty chapter title or textbook`);
+          for (const ls of ch.lessons ?? []) {
+            const where = `${meta.id}/grades/${f}#${ls.id}`;
+            if (gradeLessonIds.has(ls.id)) errors.push(`${where}: duplicate lesson id`);
+            gradeLessonIds.add(ls.id);
+            if (!topicIds.has(ls.officialTopicId)) errors.push(`${where}: officialTopicId ${ls.officialTopicId} not in 2026 spec`);
+            if (ls.secondaryTopicIds?.some((id) => !topicIds.has(id))) errors.push(`${where}: secondaryTopicId not in 2026 spec`);
+            if (!ls.paragraph?.trim() || !ls.title?.trim()) errors.push(`${where}: empty paragraph or title`);
+            if (!ls.keyTakeaways || ls.keyTakeaways.length < 4) errors.push(`${where}: needs >= 4 keyTakeaways`);
+            if (!ls.sections || ls.sections.length < 3) errors.push(`${where}: needs >= 3 sections`);
+            ls.sections?.forEach((sec, si) => {
+              if (!sec.heading?.trim()) errors.push(`${where}[sec ${si}]: empty heading`);
+              if (!sec.text || sec.text.trim().length < 180) errors.push(`${where}[sec ${si}]: section prose too short (< 180 chars)`);
+            });
+            if (!ls.factBank || ls.factBank.length < 10) errors.push(`${where}: needs >= 10 factBank rows`);
+            ls.factBank?.forEach((row, fi) => {
+              if (!row[0]?.trim() || !row[1]?.trim()) errors.push(`${where}[fact ${fi}]: empty fact prompt or answer`);
+            });
+            if (!ls.blocks?.length) errors.push(`${where}: needs >= 1 interactive block`);
+            for (const b of ls.blocks ?? []) {
+              if (blockIds.has(b.id)) errors.push(`${where}: duplicate block id ${b.id}`);
+              blockIds.add(b.id);
+              if (b.steps.length < 3) errors.push(`${where}/${b.id}: a block needs at least 3 steps`);
+              if (!b.steps.some((s) => s.kind !== 'card')) errors.push(`${where}/${b.id}: a block needs at least one exercise`);
+              b.steps.forEach((s, i) => checkStep(`${where}/${b.id}#${i + 1}`, s));
+            }
+            if (!ls.sources?.length) errors.push(`${where}: missing sources`);
+            gradeLessons++;
+            gradeFacts += ls.factBank?.length ?? 0;
+          }
+        }
+      }
+    }
+  }
+
   grandQ += questions.length;
   const covered = [...topicIds].filter((t) => content.topics[t]?.blocks.length).length;
   const tested = [...topicIds].filter((t) => perTopic.get(t)).length;
-  rows.push(`${meta.kk.padEnd(26)} тақырып ${String(covered).padStart(2)}/${String(topicIds.size).padEnd(2)}  конспект ${String(konspektIds.size).padStart(2)}/${String(topicIds.size).padEnd(2)}  блок ${String(blocks).padStart(4)}  қадам ${String(steps).padStart(5)}  видео ${String(videos).padStart(3)}  сұрақ ${String(questions.length).padStart(5)} (${tested}/${topicIds.size} тақырыпта)`);
+  const gradeSummary = gradeLessons ? `  сынып ${gradeNums.size} (${gradeChapters} тарау, ${gradeLessons} §, ${gradeFacts} факт)` : '';
+  rows.push(`${meta.kk.padEnd(26)} тақырып ${String(covered).padStart(2)}/${String(topicIds.size).padEnd(2)}  конспект ${String(konspektIds.size).padStart(2)}/${String(topicIds.size).padEnd(2)}  блок ${String(blocks).padStart(4)}  қадам ${String(steps).padStart(5)}  видео ${String(videos).padStart(3)}  сұрақ ${String(questions.length).padStart(5)} (${tested}/${topicIds.size} тақырыпта)${gradeSummary}`);
 }
 
 console.log(rows.join('\n'));

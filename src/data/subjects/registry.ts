@@ -1,4 +1,12 @@
-import type { KonspektModule, KonspektTopic, QuestionModule, SubjectContent, SubjectQuestion } from './types';
+import type {
+  KonspektModule,
+  KonspektTopic,
+  QuestionModule,
+  SubjectContent,
+  SubjectQuestion,
+  TextbookGradeModule,
+  TextbookGradePack,
+} from './types';
 
 export { SUBJECTS, subjectMeta, type SubjectMeta } from './meta';
 
@@ -43,6 +51,37 @@ export function loadSubjectKonspekt(subjectId: string): Promise<Record<string, K
       Object.fromEntries(mods.flatMap((m) => m.konspekt ?? []).map((t) => [t.topicId, t])));
     p.catch(() => konspektCache.delete(subjectId));
     konspektCache.set(subjectId, p);
+  }
+  return p;
+}
+
+const gradeLoaders = import.meta.glob<TextbookGradeModule>('./*/grades/*.ts');
+const gradeCache = new Map<string, Promise<TextbookGradePack[]>>();
+/** Grade 5–11 school-textbook packs (chapters & § lessons) for a subject, sorted ascending by grade. */
+export function loadSubjectGrades(subjectId: string): Promise<TextbookGradePack[]> {
+  let p = gradeCache.get(subjectId);
+  if (!p) {
+    const files = Object.entries(gradeLoaders)
+      .filter(([path]) => path.startsWith(`./${subjectId}/grades/`))
+      .sort(([a], [b]) => a.localeCompare(b));
+    p = Promise.all(files.map(([, load]) => load())).then((mods) => {
+      const byGrade = new Map<number, TextbookGradePack>();
+      for (const mod of mods) {
+        for (const pack of mod.gradePacks ?? []) {
+          const existing = byGrade.get(pack.grade);
+          if (existing) existing.chapters.push(...pack.chapters);
+          else {
+            byGrade.set(pack.grade, {
+              ...pack,
+              chapters: [...pack.chapters],
+            });
+          }
+        }
+      }
+      return [...byGrade.values()].sort((a, b) => a.grade - b.grade);
+    });
+    p.catch(() => gradeCache.delete(subjectId));
+    gradeCache.set(subjectId, p);
   }
   return p;
 }
