@@ -1,0 +1,470 @@
+/* Shared Pastel Marker, Interactive Word Translator & Personal Word Bank UI
+ * Calm editorial paper aesthetics — cozy, restful colors, zero neon glare.
+ */
+
+/* ---------- Pastel Marker Brushstrokes (Stabilo/GoodNotes style) ---------- */
+
+.ws-word {
+  display: inline;
+  padding: 1px 2.5px;
+  margin: 0;
+  border: 0;
+  border-radius: 6px 9px 5px 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  transition: background-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.ws-word:hover {
+  background: rgba(199, 168, 122, 0.22);
+}
+
+.ws-word[data-active="true"] {
+  box-shadow: 0 0 0 2px #2b2722;
+  background: rgba(255, 226, 117, 0.45);
+}
+
+.ws-word[data-saved="true"]:not([data-marker]) {
+  text-decoration: underline dotted rgba(114, 96, 70, 0.72);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+.ws-word[data-marker="butter"] {
+  background: linear-gradient(104deg, rgba(255, 236, 130, 0.55) 0%, rgba(255, 230, 110, 0.92) 96%);
+  color: #2f2600;
+}
+
+.ws-word[data-marker="rose"] {
+  background: linear-gradient(104deg, rgba(255, 198, 218, 0.58) 0%, rgba(255, 180, 206, 0.92) 96%);
+  color: #411022;
+}
+
+.ws-word[data-marker="mint"] {
+  background: linear-gradient(104deg, rgba(182, 240, 198, 0.58) 0%, rgba(158, 230, 178, 0.92) 96%);
+  color: #0e351c;
+}
+
+.ws-word[data-marker="sky"] {
+  background: linear-gradient(104deg, rgba(186, 224, 255, 0.60) 0%, rgba(162, 212, 255, 0.92) 96%);
+  color: #0c2b4a;
+}
+
+.ws-word[data-marker="apricot"] {
+  background: linear-gradient(104deg, rgba(255, 214, 176, 0.62) 0%, rgba(255, 196, 145, 0.94) 96%);
+  color: #462004;
+}
+
+/* Cozy dark surface overrides so pastel markers stay readable & soft */
+[data-cm-theme="cozy"] .ws-word:hover,
+.sp .ws-word:hover {
+  background: rgba(255, 240, 214, 0.14);
+}
+
+[data-cm-theme="cozy"] .ws-word[data-active="true"],
+.sp .ws-word[data-active="true"] {
+  box-shadow: 0 0 0 2px #f6efe4;
+}
+
+/* ---------- Marker Toolbar ---------- */
+
+.ws-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 1.5px solid var(--cm-border, #e3dacb);
+  background: var(--cm-surface-2, #f3ede2);
+  color: var(--cm-ink, #1f1d1a);
+}
+
+.ws-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ws-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--cm-border, #ddd3c2);
+  background: var(--cm-card, #ffffff);
+  color: var(--cm-ink, #1f1d1a);
+  font: 700 12.5px/1 var(--b-font-text);
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.ws-mode-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--cm-ink, #1f1d1a);
+}
+
+.ws-mode-pill[aria-pressed="true"] {
+  background: var(--cm-ink, #1f1d1a);
+  color: var(--cm-bg, #faf7f0);
+  border-color: var(--cm-ink, #1f1d1a);
+}
+
+.ws-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: var(--cm-card, #ffffff);
+  border: 1.5px solid var(--cm-border, #e3dacb);
+}
+
+.ws-swatch {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(31, 29, 26, 0.16);
+  cursor: pointer;
+  transition: transform 130ms ease, box-shadow 130ms ease;
+}
+
+.ws-swatch:hover {
+  transform: scale(1.12);
+}
+
+.ws-swatch[aria-pressed="true"] {
+  transform: scale(1.12);
+  border-color: #1f1d1a;
+  box-shadow: 0 0 0 2px var(--cm-card, #ffffff), 0 0 0 4px #1f1d1a;
+}
+
+.ws-swatch--erase {
+  background: transparent;
+  color: var(--cm-muted, #625b50);
+}
+
+.ws-bank-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--cm-ink, #1f1d1a);
+  background: #fff0a8;
+  color: #2c2400;
+  font: 800 12.5px/1 var(--b-font-text);
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.ws-bank-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(31, 29, 26, 0.12);
+}
+
+/* ---------- Word Inspector Card ---------- */
+
+.ws-inspector {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 20px;
+  border: 1.5px solid var(--cm-border, #e3dacb);
+  background: var(--cm-card, #ffffff);
+  color: var(--cm-ink, #1f1d1a);
+  box-shadow: 0 10px 28px rgba(42, 34, 22, 0.07);
+}
+
+.ws-insp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ws-insp-word {
+  font: 800 clamp(22px, 2.5vw, 28px)/1.1 var(--b-font-display);
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.ws-insp-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  font: 700 12px/1.2 var(--b-font-text);
+  color: var(--cm-muted, #676055);
+}
+
+.ws-pos-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--cm-surface-2, #f3ede2);
+  border: 1px solid var(--cm-border, #dfd6c7);
+  color: var(--cm-ink, #1f1d1a);
+  font: 800 11px/1 var(--b-font-text);
+  text-transform: lowercase;
+}
+
+.ws-audio-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.5px solid var(--cm-border, #dfd6c7);
+  background: var(--cm-surface-2, #f5efe4);
+  color: var(--cm-ink, #1f1d1a);
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 140ms ease;
+}
+
+.ws-audio-btn:hover {
+  transform: scale(1.06);
+  background: #ffe678;
+  color: #2b2300;
+}
+
+.ws-tr-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 480px) {
+  .ws-tr-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ws-tr-box {
+  display: grid;
+  gap: 4px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  border: 1px solid var(--cm-border, #e6ddce);
+  background: var(--cm-surface-2, #faf6ee);
+}
+
+.ws-tr-box--kz {
+  background: linear-gradient(135deg, rgba(169, 214, 255, 0.22), rgba(168, 232, 184, 0.16));
+}
+
+.ws-tr-box--ru {
+  background: linear-gradient(135deg, rgba(255, 230, 120, 0.22), rgba(255, 200, 150, 0.16));
+}
+
+.ws-tr-lang {
+  font: 800 10.5px/1 var(--b-font-text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cm-muted, #6a6257);
+}
+
+.ws-tr-val {
+  font: 800 15px/1.35 var(--b-font-text);
+  color: var(--cm-ink, #1f1d1a);
+}
+
+.ws-example {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border-left: 3.5px solid #e0a96d;
+  background: var(--cm-surface-2, #f7f2e8);
+}
+
+.ws-example-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: 800 11px/1 var(--b-font-text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cm-muted, #6a6257);
+}
+
+.ws-example p {
+  margin: 0;
+  font: 600 14.5px/1.5 var(--b-font-text);
+  color: var(--cm-ink, #1f1d1a);
+}
+
+.ws-ielts-tip {
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(168, 232, 184, 0.24);
+  border: 1px solid rgba(72, 148, 94, 0.26);
+  font: 700 12.5px/1.45 var(--b-font-text);
+  color: var(--cm-ink, #1d3623);
+}
+
+.ws-marker-row {
+  display: grid;
+  gap: 8px;
+}
+
+.ws-marker-row-label {
+  font: 800 11px/1 var(--b-font-text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cm-muted, #6a6257);
+}
+
+.ws-marker-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ws-marker-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(31, 29, 26, 0.14);
+  font: 800 12px/1 var(--b-font-text);
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.ws-marker-chip:hover {
+  transform: translateY(-1px);
+}
+
+.ws-marker-chip[aria-pressed="true"] {
+  border-color: #1f1d1a;
+  box-shadow: 0 0 0 2px #1f1d1a;
+}
+
+.ws-save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1.5px solid #1f1d1a;
+  background: #1f1d1a;
+  color: #faf7f0;
+  font: 800 14px/1 var(--b-font-text);
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 140ms ease;
+}
+
+.ws-save-btn:hover {
+  transform: translateY(-1px);
+  background: #332f29;
+}
+
+.ws-save-btn[data-saved="true"] {
+  background: #b9ecc5;
+  color: #123b1e;
+  border-color: #1f5c31;
+}
+
+/* ---------- Personal Word Bank View / Modal ---------- */
+
+.ws-bank-wrap {
+  display: grid;
+  gap: 18px;
+  padding: 22px;
+  border-radius: 22px;
+  border: 1.5px solid var(--cm-border, #e3dacb);
+  background: var(--cm-bg, #faf7f0);
+  color: var(--cm-ink, #1f1d1a);
+}
+
+.ws-bank-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ws-bank-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.ws-bank-card {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 15px 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--cm-border, #e2d8c7);
+  background: var(--cm-card, #ffffff);
+  color: var(--cm-ink, #1f1d1a);
+}
+
+.ws-bank-word-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font: 800 17px/1.2 var(--b-font-display);
+}
+
+.ws-bank-flash {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  min-height: 240px;
+  padding: 26px 20px;
+  border-radius: 20px;
+  border: 2px solid var(--cm-border, #d8cdba);
+  background: var(--cm-card, #ffffff);
+  color: var(--cm-ink, #1f1d1a);
+  text-align: center;
+  cursor: pointer;
+}
+
+/* ---------- Shared Split Script & Sticky Word Inspector (Cinema + SQUAD Songs) ---------- */
+
+.cm-workspace {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+
+.cm-workspace > * {
+  min-width: 0;
+}
+
+@media (min-width: 820px) {
+  .cm-workspace {
+    grid-template-columns: minmax(0, 1.32fr) minmax(290px, 0.88fr);
+  }
+  .cm-sticky-insp {
+    position: sticky;
+    top: 84px;
+  }
+}

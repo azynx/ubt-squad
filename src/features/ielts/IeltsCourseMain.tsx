@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { onAuthStateChanged } from 'firebase/auth';
 import {
   ArrowRight, Award, BookMarked, BookOpenText, Bot, Calculator, Check, CheckCircle2,
-  Flame, Headphones, Languages, Lock, MessagesSquare, Music, PenLine, PhoneCall,
+  Clapperboard, Flame, Headphones, Languages, Lock, MessagesSquare, Music, PenLine, PhoneCall,
   Play, Radio, ShieldCheck, Sparkles, Target, X,
 } from 'lucide-react';
 import { Annot, Doodle, Marquee } from '../../design/Doodle';
@@ -15,6 +15,7 @@ import {
 import { formatPrice, IELTS_FREE_AI_CHECKS, IELTS_PRICE_KZT } from './config';
 import { EXAM_TRAPS, PARAPHRASE_UPGRADES } from './data/bandVault';
 import { BOOK } from './data/book';
+import { CINEMA_ITEMS } from './data/cinema';
 import { IDIOMS } from './data/idioms';
 import { LESSON_BY_ID, LESSONS, lessonsOf, MODULES } from './data/course';
 import { LISTENING_SETS } from './data/listening';
@@ -63,6 +64,7 @@ const MockTest = React.lazy(() => import('./trainers/MockTest').then((m) => ({ d
 const ShadowingStudio = React.lazy(() => import('./trainers/ShadowingStudio').then((m) => ({ default: m.ShadowingStudio })));
 const BandVault = React.lazy(() => import('./trainers/BandVault').then((m) => ({ default: m.BandVault })));
 const BookReader = React.lazy(() => import('./trainers/BookReader').then((m) => ({ default: m.BookReader })));
+const CinemaStudio = React.lazy(() => import('./trainers/CinemaStudio').then((m) => ({ default: m.CinemaStudio })));
 const SongsPlayer = React.lazy(() => import('./trainers/SongsPlayer').then((m) => ({ default: m.SongsPlayer })));
 const PodcastPlayer = React.lazy(() => import('./trainers/PodcastPlayer').then((m) => ({ default: m.PodcastPlayer })));
 const VoiceCall = React.lazy(() => import('./trainers/VoiceCall').then((m) => ({ default: m.VoiceCall })));
@@ -72,7 +74,7 @@ const IeltsAdmin = React.lazy(() => import('./IeltsAdmin').then((m) => ({ defaul
 type ToolId =
   | 'mock' | 'shadowing' | 'vault' | 'idioms' | 'textbook'
   | 'reading' | 'listening' | 'writing' | 'speaking'
-  | 'call' | 'vocab' | 'book' | 'podcast' | 'songs' | 'calc';
+  | 'call' | 'vocab' | 'book' | 'cinema' | 'podcast' | 'songs' | 'calc';
 
 type ToolCategory = 'all' | 'exam' | 'voice' | 'readwrite' | 'media';
 type View = { name: 'home' | 'diagnostic' | 'offer' | 'admin' | ToolId } | { name: 'lesson'; id: string };
@@ -206,7 +208,12 @@ export function IeltsCourseMain() {
   const [uid, setUid] = useState<string | null>(auth.currentUser?.uid ?? null);
   const [access, setAccess] = useState<IeltsAccess>({ hasAccess: false, isAdmin: false, signedIn: false });
   const [checking, setChecking] = useState(false);
-  const [view, setView] = useState<View>({ name: 'home' });
+  const [view, setView] = useState<View>(() => {
+    if (typeof window === 'undefined') return { name: 'home' };
+    const q = new URLSearchParams(window.location.search).get('tool') as ToolId | null;
+    const valid: ToolId[] = ['mock', 'shadowing', 'vault', 'idioms', 'textbook', 'reading', 'listening', 'writing', 'speaking', 'call', 'vocab', 'book', 'cinema', 'podcast', 'songs', 'calc'];
+    return q && valid.includes(q) ? { name: q } : { name: 'home' };
+  });
   const [lockReason, setLockReason] = useState<string | null>(null);
   const [mode, setMode] = useState<'plan' | 'all'>('plan');
   const [toolCat, setToolCat] = useState<ToolCategory>('all');
@@ -389,6 +396,7 @@ export function IeltsCourseMain() {
     : view.name === 'call' ? <VoiceCall {...trainerProps} />
     : view.name === 'vocab' ? <VocabTrainer {...trainerProps} />
     : view.name === 'book' ? <BookReader {...trainerProps} />
+    : view.name === 'cinema' ? <CinemaStudio {...trainerProps} />
     : view.name === 'podcast' ? <PodcastPlayer {...trainerProps} />
     : view.name === 'songs' ? <SongsPlayer {...trainerProps} />
     : view.name === 'calc' ? <BandCalculator {...trainerProps} />
@@ -505,10 +513,22 @@ export function IeltsCourseMain() {
       meta: [`${PODCASTS.length} ${t([ruForm(PODCASTS.length, ['выпуск', 'выпуска', 'выпусков']), 'шығарылым'])}`, t(['Бесплатно', 'Тегін'])],
     },
     {
-      id: 'songs', category: 'media',
+      id: 'cinema', category: 'media', badge: `NEW · ${CINEMA_ITEMS.length} СЦЕН`, featured: true,
+      icon: <Clapperboard />, tone: 'green', title: t(['Мультфильмы, Фильмы и Дорамы', 'Мультфильм, Фильм және Дорама']),
+      text: [
+        '10 мультфильмов, 20 популярных фильмов, 5 K-дорам и 2 аниме с субтитрами. Нажми на любое слово: перевод на KZ/RU, пример, 5 пастельных маркеров и Банк Слов.',
+        '10 мультфильм, 20 танымал фильм, 5 K-дорама және 2 аниме субтитрмен. Кез келген сөзді бас: KZ/RU аударма, мысал, 5 пастель маркер және Сөздік қор.',
+      ],
+      meta: ['10 мультов · 20 фильмов', '5 дорам · 2 аниме', 'KZ · RU · Маркеры'],
+    },
+    {
+      id: 'songs', category: 'media', badge: `NEW · ${SONGS.length} ХИТОВ`, featured: true,
       icon: <Music />, tone: 'yellow', title: 'SQUAD Songs',
-      text: ['Английский через песни: караоке, игра «впиши слово на слух» и «спой сам» в микрофон.', 'Ән арқылы ағылшын: караоке, «тыңдап сөзді жаз» ойыны және микрофонға «өзің айт».'],
-      meta: [`${SONGS.length} ${t([ruForm(SONGS.length, ['песня', 'песни', 'песен']), 'ән'])}`, t(['Бесплатно', 'Тегін'])],
+      text: [
+        'Lana Del Rey, Steve Lacy, Arctic Monkeys, Sia, Michael Jackson, Akon, The Weeknd, The Neighbourhood + оригиналы. Разбор слов с маркерами, караоке и тренажёр на слух.',
+        'Lana Del Rey, Steve Lacy, Arctic Monkeys, Sia, Michael Jackson, Akon, The Weeknd, The Neighbourhood + түпнұсқалар. Маркермен сөз талдау, караоке және тыңдалым ойыны.',
+      ],
+      meta: [`${SONGS.length} ${t([ruForm(SONGS.length, ['песня', 'песни', 'песен']), 'ән'])}`, '8 артистов · KZ/RU'],
     },
     {
       id: 'calc', category: 'exam',
