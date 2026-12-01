@@ -1,12 +1,32 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, BookOpen, Check, ChevronRight, ClipboardList, PlayCircle, Search, Star, X } from 'lucide-react';
+import {
+  ArrowLeft, BookOpen, Check, ChevronRight, ClipboardList,
+  GraduationCap, PlayCircle, Search, Star, X,
+} from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { OFFICIAL_SPECIFICATIONS } from '../../curriculum/specifications';
-import { SUBJECTS, loadSubjectContent, loadSubjectKonspekt, loadSubjectQuestions, subjectMeta, type SubjectMeta } from '../../data/subjects/registry';
-import type { KonspektTopic, LessonBlock, LessonStep, SubjectContent, SubjectQuestion } from '../../data/subjects/types';
 import {
-  CourseSyllabus, MODE_TABS, estimateMinutes, markTopicRead, readStudyMode,
-  readTopics, saveStudyMode, toggleTopicRead, type StudyMode,
+  SUBJECTS,
+  loadSubjectContent,
+  loadSubjectGrades,
+  loadSubjectKonspekt,
+  loadSubjectQuestions,
+  subjectMeta,
+  type SubjectMeta,
+} from '../../data/subjects/registry';
+import type {
+  KonspektTopic,
+  LessonBlock,
+  LessonStep,
+  SubjectContent,
+  SubjectQuestion,
+  TextbookGradePack,
+  TextbookLesson,
+} from '../../data/subjects/types';
+import { exportChapterPdf } from './pdfExport';
+import {
+  CourseSyllabus, MODE_TABS, TextbookGradeSyllabus, estimateMinutes,
+  markTopicRead, readStudyMode, readTopics, saveStudyMode, toggleTopicRead, type StudyMode,
 } from './StudyMode';
 import { TopicWorkspace } from './TopicWorkspace';
 import { LessonPlayer } from './LessonPlayer';
@@ -35,7 +55,6 @@ const specOf = (id: string) => OFFICIAL_SPECIFICATIONS.find((s) => s.subjectId =
 const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
 const topicCount = (id: string) => specOf(id)?.sections.reduce((n, s) => n + s.topics.length, 0) ?? 0;
 const starsOf = (score: number) => (score >= 90 ? 3 : score >= 70 ? 2 : 1);
-/** Ids sent to the XP endpoint may hold only these characters. */
 const rewardId = (id: string) => id.replace(/[^A-Za-z0-9_@.:-]/g, '_').slice(0, 160);
 
 function shuffle<T>(xs: readonly T[]): T[] {
@@ -47,9 +66,6 @@ function shuffle<T>(xs: readonly T[]): T[] {
   return a;
 }
 
-/**
- * Builds a UNT-style test block supporting both single-answer and multiple-answer items.
- */
 function testBlock(id: string, title: string, qs: SubjectQuestion[], count: number): { block: LessonBlock; topics: string[] } {
   const picked = shuffle(qs).slice(0, count);
   const steps: LessonStep[] = picked.map((q) =>
@@ -91,9 +107,9 @@ export function SubjectsFolder({ onBack }: { onBack: () => void }) {
     <div className="ln-page gm-list-page">
       <button type="button" className="gm-chip-btn" onClick={onBack}><ArrowLeft size={18} aria-hidden="true" />Папкалар</button>
       <header className="gm-list-head">
-        <span className="ln-kicker">ҰБТ спецификациясы 2026 · 16 пән · Толық конспект</span>
+        <span className="ln-kicker">ҰБТ SQUAD · 5–11 сынып мектеп бағдарламасы · Толық оқулық курстары</span>
         <h1>Пәндер академиясы</h1>
-        <p>Ресми оқулықтар негізіндегі құрылымдалған конспектілер, интерактивті мини-сабақтар және ҰБТ тесттері.</p>
+        <p>Ресми мектеп оқулықтары бойынша 5–11 сынып конспектілері, 01–N ҰБТ факт-кестелері, тренажерлер және PDF-кітаптар.</p>
         <div className="gm-list-controls">
           <div className="gm-seg" role="group" aria-label="Пән түрі">
             {([['all', 'Барлығы (16)'], ['mandatory', 'Міндетті (3)'], ['profile', 'Бейіндік (13)']] as const).map(([id, label]) => (
@@ -118,7 +134,7 @@ export function SubjectsFolder({ onBack }: { onBack: () => void }) {
       <div className="gm-tiles">
         {list.map((s, i) => {
           const done = doneBlocks(s.id).size;
-          const total = topicCount(s.id);
+          const total = s.textbookLessonCount ?? topicCount(s.id);
           const readCount = specOf(s.id)?.sections.flatMap((sec) => sec.topics).filter((t) => readSet.has(t.id)).length ?? 0;
           const pct = total ? Math.min(100, Math.round((readCount / total) * 100)) : 0;
           return (
@@ -128,7 +144,10 @@ export function SubjectsFolder({ onBack }: { onBack: () => void }) {
                 <strong>{s.kk}</strong>
                 <small>
                   {s.mandatory && <span className="gm-tile-tag">Міндетті</span>}
-                  {total} тақырып{readCount ? ` · ${readCount} оқылды` : ''}{done ? ` · ${done} сабақ ✓` : ''}
+                  {s.gradeSpan ? `${s.gradeSpan} · ` : ''}
+                  {s.textbookLessonCount ? `${s.textbookLessonCount} параграф` : `${total} тақырып`}
+                  {readCount ? ` · ${readCount} оқылды` : ''}
+                  {done ? ` · ${done} сабақ ✓` : ''}
                 </small>
                 <span className="gm-tile-bar" aria-hidden="true"><i style={{ width: `${pct}%` }} /></span>
               </span>
@@ -151,7 +170,10 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
   const [content, setContent] = useState<SubjectContent | null>(null);
   const [questions, setQuestions] = useState<SubjectQuestion[] | null>(null);
   const [konspekt, setKonspekt] = useState<Record<string, KonspektTopic>>({});
+  const [gradePacks, setGradePacks] = useState<TextbookGradePack[]>([]);
+  const [curriculumView, setCurriculumView] = useState<'grades' | 'spec'>('grades');
   const [openTopic, setOpenTopic] = useState<string | null>(() => takeOpenTopic(subjectId));
+  const [openLessonId, setOpenLessonId] = useState<string | null>(null);
   const [run, setRun] = useState<Run | null>(null);
   const [version, setVersion] = useState(0);
   const [mode, setMode] = useState<StudyMode>(readStudyMode);
@@ -163,6 +185,11 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
     let alive = true;
     loadSubjectContent(subjectId).then((c) => alive && setContent(c));
     loadSubjectKonspekt(subjectId).then((k) => alive && setKonspekt(k)).catch(() => {});
+    loadSubjectGrades(subjectId).then((g) => {
+      if (!alive) return;
+      setGradePacks(g);
+      setCurriculumView(g.length > 0 ? 'grades' : 'spec');
+    }).catch(() => {});
     loadSubjectQuestions(subjectId).then((q) => alive && setQuestions(q)).catch(() => alive && setQuestions([]));
     window.scrollTo({ top: 0 });
     return () => { alive = false; };
@@ -180,17 +207,31 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
   );
   const topicById = useMemo(() => new Map(flatTopics.map((t, i) => [t.id, { ...t, index: i }])), [flatTopics]);
 
+  const flatLessons = useMemo(
+    () => gradePacks.flatMap((gp) => gp.chapters.flatMap((ch) => ch.lessons)),
+    [gradePacks],
+  );
+  const lessonIndexById = useMemo(
+    () => new Map(flatLessons.map((l, i) => [l.id, { lesson: l, index: i }])),
+    [flatLessons],
+  );
+
   const blocksOf = (id: string) => content?.topics[id]?.blocks ?? [];
   const isTopicDone = (id: string) => {
     const b = blocksOf(id);
     return b.length > 0 ? b.every((x) => done.has(x.id)) : readSet.has(id);
   };
   const nextTopic = flatTopics.find((t) => !isTopicDone(t.id) && (!!konspekt[t.id] || blocksOf(t.id).length > 0))?.id ?? flatTopics[0]?.id;
+  const nextLesson = flatLessons.find((l) => !readSet.has(l.id)) ?? flatLessons[0];
 
+  const hasGrades = gradePacks.length > 0;
+  const readLessonCount = flatLessons.filter((l) => readSet.has(l.id)).length;
   const readTopicCount = flatTopics.filter((t) => readSet.has(t.id)).length;
-  const totalProgressUnits = allBlocks.length + flatTopics.length;
-  const completedProgressUnits = done.size + readTopicCount;
-  const pct = totalProgressUnits ? Math.round((completedProgressUnits / totalProgressUnits) * 100) : 0;
+  const pct = hasGrades && curriculumView === 'grades' && flatLessons.length
+    ? Math.round((readLessonCount / flatLessons.length) * 100)
+    : (allBlocks.length + flatTopics.length)
+      ? Math.round(((done.size + readTopicCount) / (allBlocks.length + flatTopics.length)) * 100)
+      : 0;
 
   const { pro } = usePro();
   const [gate, setGate] = useState<string | null>(null);
@@ -212,6 +253,20 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
     }
     return map;
   }, [questions]);
+
+  const questionsForLesson = (lesson: TextbookLesson): SubjectQuestion[] => {
+    const base = [
+      ...(questionsByTopic.get(lesson.officialTopicId) ?? []),
+      ...(lesson.secondaryTopicIds ?? []).flatMap((id) => questionsByTopic.get(id) ?? []),
+    ];
+    if (!lesson.questionKeywords?.length) return base;
+    const kws = lesson.questionKeywords.map((k) => k.toLowerCase());
+    const matched = base.filter((q) => {
+      const hay = `${q.text} ${q.explanation}`.toLowerCase();
+      return kws.some((k) => hay.includes(k));
+    });
+    return matched.length >= 6 ? matched : base;
+  };
 
   const syllabusSections = useMemo(
     () =>
@@ -248,6 +303,11 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
   const prevTopic = activeMeta && activeMeta.index > 0 ? flatTopics[activeMeta.index - 1] : undefined;
   const nextTopicItem = activeMeta && activeMeta.index + 1 < flatTopics.length ? flatTopics[activeMeta.index + 1] : undefined;
 
+  const activeLessonEntry = openLessonId ? lessonIndexById.get(openLessonId) : undefined;
+  const activeLesson = activeLessonEntry?.lesson;
+  const prevLesson = activeLessonEntry && activeLessonEntry.index > 0 ? flatLessons[activeLessonEntry.index - 1] : undefined;
+  const nextLessonItem = activeLessonEntry && activeLessonEntry.index + 1 < flatLessons.length ? flatLessons[activeLessonEntry.index + 1] : undefined;
+
   let n = 0; // running index along the Duolingo road
   return (
     <div className={`ln-page gm ${mode !== 'duo' ? 'gm--academy' : ''}`} style={{ '--a': accent, '--ln-accent': accent } as React.CSSProperties}>
@@ -277,25 +337,34 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
         <div className="gm-hero-main">
           <span className="gm-orb gm-orb--big" aria-hidden="true">{meta.emoji}</span>
           <div className="gm-hero-title">
-            <span className="ln-kicker">{meta.mandatory ? 'Міндетті пән' : 'Бейіндік пән'} · ҰБТ 2026</span>
+            <span className="ln-kicker">{meta.mandatory ? 'Міндетті пән' : 'Бейіндік пән'} · {meta.gradeSpan || 'ҰБТ 2026'}</span>
             <h1>{meta.kk}</h1>
           </div>
           <div className="gm-ring" style={{ '--p': pct / 100 } as React.CSSProperties} aria-label={`${pct}% өтілді`}><strong>{pct}%</strong></div>
         </div>
 
         <div className="gm-stats">
-          <span><b>{readTopicCount}/{flatTopics.length}</b> конспект</span>
+          {hasGrades ? (
+            <span><b>{readLessonCount}/{flatLessons.length}</b> оқулық §</span>
+          ) : (
+            <span><b>{readTopicCount}/{flatTopics.length}</b> конспект</span>
+          )}
           <span><b>{done.size}/{allBlocks.length}</b> мини-сабақ</span>
           <span><b>{questions ? questions.length : '…'}</b> сұрақ</span>
         </div>
 
         <div className="gm-hero-actions">
-          {nextTopic && (
+          {hasGrades && curriculumView === 'grades' && nextLesson ? (
+            <button type="button" className="gm-btn" onClick={() => setOpenLessonId(nextLesson.id)}>
+              <PlayCircle size={20} aria-hidden="true" />
+              <span>Оқулықты жалғастыру<small>{nextLesson.grade}-сынып · {nextLesson.paragraph}: {nextLesson.title}</small></span>
+            </button>
+          ) : nextTopic ? (
             <button type="button" className="gm-btn" onClick={() => setOpenTopic(nextTopic)}>
               <PlayCircle size={20} aria-hidden="true" />
               <span>Жалғастыру<small>{topicById.get(nextTopic)?.name}</small></span>
             </button>
-          )}
+          ) : null}
           <button
             type="button"
             className="gm-btn gm-btn--glass"
@@ -308,21 +377,63 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
         </div>
       </header>
 
+      {mode !== 'duo' && hasGrades && (
+        <div className="dp-view-switch" role="tablist" aria-label="Бағдарлама құрылымы">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={curriculumView === 'grades'}
+            onClick={() => setCurriculumView('grades')}
+          >
+            <GraduationCap size={16} aria-hidden="true" />
+            <span>Мектеп оқулығы ({meta.gradeSpan || '5–11 сынып'} · {flatLessons.length} §)</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={curriculumView === 'spec'}
+            onClick={() => setCurriculumView('spec')}
+          >
+            <ClipboardList size={16} aria-hidden="true" />
+            <span>ҰБТ 2026 спецификациясы ({flatTopics.length} тақырып)</span>
+          </button>
+        </div>
+      )}
+
       {mode !== 'duo' ? (
         <>
-          <CourseSyllabus
-            sections={syllabusSections}
-            readSet={readSet}
-            bookmarks={bookmarks}
-            nextTopicId={nextTopic}
-            mode={mode}
-            onOpen={setOpenTopic}
-            onToggleBookmark={(id) => { toggleBookmark(id); setVersion((v) => v + 1); }}
-            onSectionTest={(si) => {
-              const sec = spec!.sections[si];
-              startTest(clean(sec.officialName), questions?.filter((q) => sec.topics.some((t) => t.id === q.topicId)) ?? [], 10, `test-${sec.id}`);
-            }}
-          />
+          {hasGrades && curriculumView === 'grades' ? (
+            <TextbookGradeSyllabus
+              gradePacks={gradePacks}
+              readSet={readSet}
+              doneBlocksSet={done}
+              bookmarks={bookmarks}
+              nextLessonId={nextLesson?.id}
+              questionCountOf={(l) => questionsForLesson(l).length}
+              onOpenLesson={(l) => setOpenLessonId(l.id)}
+              onToggleBookmark={(id) => { toggleBookmark(id); setVersion((v) => v + 1); }}
+              onDownloadChapterPdf={(ch) => exportChapterPdf(meta.kk, ch, questionsByTopic)}
+              onChapterTest={(ch) => {
+                const topicIds = new Set(ch.lessons.map((l) => l.officialTopicId));
+                const pool = (questions ?? []).filter((q) => topicIds.has(q.topicId));
+                startTest(`${ch.grade}-сынып · ${ch.title}`, pool, 15, `test-${ch.id}`);
+              }}
+            />
+          ) : (
+            <CourseSyllabus
+              sections={syllabusSections}
+              readSet={readSet}
+              bookmarks={bookmarks}
+              nextTopicId={nextTopic}
+              mode={mode}
+              onOpen={setOpenTopic}
+              onToggleBookmark={(id) => { toggleBookmark(id); setVersion((v) => v + 1); }}
+              onSectionTest={(si) => {
+                const sec = spec!.sections[si];
+                startTest(clean(sec.officialName), questions?.filter((q) => sec.topics.some((t) => t.id === q.topicId)) ?? [], 10, `test-${sec.id}`);
+              }}
+            />
+          )}
           {content?.textbookListUrl && (
             <a className="gm-books" href={content.textbookListUrl} target="_blank" rel="noreferrer">
               <BookOpen size={18} aria-hidden="true" /><span>Сабақтар мен конспектілер ҰТО ұсынған ресми оқулықтар бойынша<small>Оқулықтар тізімі (PDF) ↗</small></span>
@@ -399,8 +510,55 @@ function Course({ subjectId, onBack }: { subjectId: string; onBack: () => void }
         </div>
       )}
 
-      {openTopic && activeMeta && !run && (
+      {openLessonId && activeLesson && !run && (
         <TopicWorkspace
+          subjectId={subjectId}
+          subjectName={meta.kk}
+          sectionName={activeLesson.chapterTitle}
+          gradeLabel={`${activeLesson.grade}-сынып${activeLesson.stream ? ` · ${activeLesson.stream}` : ''}`}
+          paragraphLabel={activeLesson.paragraph}
+          topicId={activeLesson.id}
+          topicName={activeLesson.title}
+          topicIndex={activeLessonEntry!.index}
+          totalTopics={flatLessons.length}
+          mode={mode}
+          konspekt={{
+            topicId: activeLesson.officialTopicId,
+            keyTakeaways: activeLesson.keyTakeaways,
+            factBank: activeLesson.factBank,
+            sections: activeLesson.sections,
+            examTips: activeLesson.examTips,
+            sources: activeLesson.sources,
+            updatedAt: activeLesson.updatedAt,
+          }}
+          topic={{
+            blocks: [...activeLesson.blocks, ...(content?.topics[activeLesson.officialTopicId]?.blocks ?? []).slice(0, 2)],
+            videos: content?.topics[activeLesson.officialTopicId]?.videos,
+            sources: activeLesson.sources,
+          }}
+          done={done}
+          scores={scores}
+          isRead={readSet.has(activeLesson.id)}
+          isBookmarked={bookmarks.has(activeLesson.id)}
+          questions={questionsForLesson(activeLesson)}
+          hasPrev={!!prevLesson}
+          hasNext={!!nextLessonItem}
+          prevName={prevLesson ? `${prevLesson.paragraph} ${prevLesson.title}` : undefined}
+          nextName={nextLessonItem ? `${nextLessonItem.paragraph} ${nextLessonItem.title}` : undefined}
+          onMarkRead={() => { markTopicRead(activeLesson.id); setVersion((v) => v + 1); }}
+          onToggleRead={() => { toggleTopicRead(activeLesson.id); setVersion((v) => v + 1); }}
+          onToggleBookmark={() => { toggleBookmark(activeLesson.id); setVersion((v) => v + 1); }}
+          onLesson={(b) => setRun({ block: b, mode: 'lesson', save: b.id, topicId: activeLesson.officialTopicId })}
+          onTest={(qs) => startTest(`Тест: ${activeLesson.title}`, qs, 15, `test-${activeLesson.id}`)}
+          onPrev={() => prevLesson && setOpenLessonId(prevLesson.id)}
+          onNext={() => nextLessonItem && setOpenLessonId(nextLessonItem.id)}
+          onClose={() => setOpenLessonId(null)}
+        />
+      )}
+
+      {openTopic && activeMeta && !openLessonId && !run && (
+        <TopicWorkspace
+          subjectId={subjectId}
           subjectName={meta.kk}
           sectionName={activeMeta.sectionName}
           topicId={openTopic}
