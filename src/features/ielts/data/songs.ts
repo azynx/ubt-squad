@@ -1,30 +1,16 @@
-// «SQUAD Songs»: original songs written for this course, one grammar point each.
+// «SQUAD Songs»: 6 original course grammar tracks + 44 iconic world hits across 8 favorite artists (50 songs total).
 // Key words are marked with {curly braces}: they become the gaps in the game.
-// Audio: /ielts/songs/<id>.mp3 (made by the owner in Google Flow from the prompts in
-// ad/songs/PROMPTS.md). `times` = start second of each line; until the audio and times
-// exist the game reads every line with the browser voice.
-import type { Bi, Cefr } from '../types';
+// Original audio: /ielts/songs/<id>.mp3; hit songs stream official 30s Apple iTunes previews + YouTube full-track embed.
+import { SONGS_HITS_A } from './songsHitsA';
+import { SONGS_HITS_B } from './songsHitsB';
+import type { Song, SongLine } from './songTypes';
 
-export interface SongLine { section?: string; text: string }
-export interface Song {
-  id: string;
-  cefr: Cefr;
-  title: string;
-  grammar: Bi;
-  about: Bi;
-  /** Style line for the music generator. */
-  style: string;
-  lines: SongLine[];
-  /** Start time of each line in seconds, same length as `lines`. */
-  times?: number[];
-  /** Whether /ielts/songs/<id>.mp3 exists. */
-  audio?: boolean;
-}
+export type { Song, SongLine };
 
 const W = (ru: string, kk: string) => [ru, kk] as const;
 const L = (text: string, section?: string): SongLine => ({ text, section });
 
-export const SONGS: Song[] = [
+export const ORIGINAL_SONGS: Song[] = [
   {
     id: 'every-morning', cefr: 'A1', title: 'Every Morning',
     grammar: W('Present Simple: I wake up / she doesn\'t / Do you…?', 'Present Simple: I wake up / she doesn\'t / Do you…?'),
@@ -188,6 +174,34 @@ export const SONGS: Song[] = [
     ],
   },
 ];
+
+export const SONGS: Song[] = [
+  ...ORIGINAL_SONGS,
+  ...SONGS_HITS_A,
+  ...SONGS_HITS_B,
+];
+
+export interface SongArtistMeta {
+  id: string;
+  name: string;
+  emoji: string;
+  tag: [string, string];
+}
+
+export const SONG_ARTISTS: SongArtistMeta[] = [
+  { id: 'all', name: 'Все', emoji: '✨', tag: ['Все 50 песен', 'Барлық 50 ән'] },
+  { id: 'ҰБТ SQUAD', name: 'ҰБТ SQUAD', emoji: '🎓', tag: ['Оригиналы курса', 'Курс түпнұсқалары'] },
+  { id: 'Lana Del Rey', name: 'Lana Del Rey', emoji: '🌹', tag: ['Dream Pop', 'Dream Pop'] },
+  { id: 'Steve Lacy', name: 'Steve Lacy', emoji: '🎸', tag: ['Indie R&B', 'Indie R&B'] },
+  { id: 'Arctic Monkeys', name: 'Arctic Monkeys', emoji: '🇬🇧', tag: ['British Indie Rock', 'Британ рогы'] },
+  { id: 'Sia', name: 'Sia', emoji: '💎', tag: ['Power Pop', 'Power Pop'] },
+  { id: 'Michael Jackson', name: 'Michael Jackson', emoji: '👑', tag: ['King of Pop', 'Поп патшасы'] },
+  { id: 'Akon', name: 'Akon', emoji: '🔥', tag: ['Classic R&B', 'Классик R&B'] },
+  { id: 'The Weeknd', name: 'The Weeknd', emoji: '🌙', tag: ['Synth R&B', 'Synth R&B'] },
+  { id: 'The Neighbourhood', name: 'The Neighbourhood', emoji: '🖤', tag: ['Alt Indie', 'Альт-инди'] },
+];
+
+export const songArtistName = (song: Song) => song.artist || 'ҰБТ SQUAD';
 
 /** Plain text of a line without the gap markers. */
 export const plainLine = (text: string) => text.replace(/[{}]/g, '');

@@ -1,11 +1,13 @@
 import React, { useMemo, useState } from 'react';
-import { Check, RotateCcw, Volume2, X } from 'lucide-react';
+import { BookmarkCheck, Check, RotateCcw, Volume2, X } from 'lucide-react';
+import { WordBankPanel } from '../components/WordStudyUI';
 import { VOCAB_DECKS, VOCAB_INTERVALS } from '../data/vocab';
 import { RU_WORD, ruForm, useIeltsLang } from '../i18n';
 import { addDays, today } from '../progress';
 import { speakText } from '../speech';
 import type { Bi, Cefr, IeltsProgress, Tone, VocabCard, VocabDeck } from '../types';
 import { FreeChip, LockChip, TopBar } from '../ui';
+import { useWordBank } from '../wordBank';
 import type { TrainerProps } from './shared';
 import { PaidItem } from '../PaidItem';
 
@@ -137,10 +139,27 @@ export function VocabTrainer({ access, progress, update, onBack, onLocked }: Tra
   const { t } = useIeltsLang();
   const [active, setActive] = useState<VocabDeck | null>(null);
   const [level, setLevel] = useState<Cefr | null>(null);
+  const [showPersonalBank, setShowPersonalBank] = useState(false);
+  const wordBank = useWordBank((pts) => update((cur) => ({ ...cur, xp: cur.xp + pts })));
   const day = today();
   const total = useMemo(() => VOCAB_DECKS.reduce((sum, deck) => sum + deck.cards.length, 0), []);
   const totalLearned = VOCAB_DECKS.reduce((sum, deck) => sum + learned(progress, deck), 0);
   const wordsLabel = (n: number) => `${n} ${t([ruForm(n, RU_WORD), 'сөз'])}`;
+
+  if (showPersonalBank) {
+    return (
+      <div className="il-view">
+        <TopBar onBack={() => setShowPersonalBank(false)} label={t(['Словарь', 'Сөздік'])} />
+        <WordBankPanel
+          words={wordBank.savedList}
+          onRemove={wordBank.removeWord}
+          onUpdateMarker={wordBank.updateWordMarker}
+          onReview={wordBank.reviewWord}
+          onBack={() => setShowPersonalBank(false)}
+        />
+      </div>
+    );
+  }
 
   if (active) return (
     <PaidItem key={active.id} pack="vocab" item={active} onBack={() => setActive(null)} onLocked={onLocked}>
@@ -210,6 +229,26 @@ export function VocabTrainer({ access, progress, update, onBack, onLocked }: Tra
         </p>
       </div>
       <div className="il-setlist">
+        <button
+          type="button"
+          className="il-set il-vocab-level"
+          data-tone="green"
+          onClick={() => setShowPersonalBank(true)}
+        >
+          <div className="il-row">
+            <span className="il-chip il-chip--tone">
+              <BookmarkCheck size={13} aria-hidden="true" /> {wordBank.savedCount}
+            </span>
+            <FreeChip t={t} />
+          </div>
+          <strong>{t(['Мой Банк Слов (Кино, Мультфильмы и Песни)', 'Менің сөз қорым (Кино, Мультфильм және Әндер)'])}</strong>
+          <span className="il-muted">
+            {wordBank.savedCount > 0
+              ? t([`Сохранено слов: ${wordBank.savedCount} · Карточки с пастельными маркерами`, `Сақталған сөз: ${wordBank.savedCount} · Пастель маркерлі карточкалар`])
+              : t(['Выделяй слова в фильмах, мультфильмах и SQUAD Songs — они появятся здесь', 'Фильм, мультфильм мен SQUAD Songs-та сөз белгілесең, осында жиналады'])}
+          </span>
+        </button>
+
         {LEVELS.map((item) => {
           const decks = VOCAB_DECKS.filter((deck) => deck.cefr === item.cefr);
           if (!decks.length) return null;
