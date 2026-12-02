@@ -3,6 +3,7 @@
 // Original audio: /ielts/songs/<id>.mp3; hit songs stream official 30s Apple iTunes previews + YouTube full-track embed.
 import { SONGS_HITS_A } from './songsHitsA';
 import { SONGS_HITS_B } from './songsHitsB';
+import { SONGS_SYNCED_LRC } from './songsSyncedLrc';
 import type { Song, SongLine } from './songTypes';
 
 export type { Song, SongLine };
@@ -175,10 +176,24 @@ export const ORIGINAL_SONGS: Song[] = [
   },
 ];
 
+function hydrateWithFullLrc(song: Song): Song {
+  const synced = SONGS_SYNCED_LRC[song.id];
+  if (!synced || synced.lines.length < 10) return song;
+  return {
+    ...song,
+    durationSec: synced.durationSec,
+    times: synced.times,
+    lines: synced.lines.map((text, idx) => ({
+      section: idx === 0 ? 'Full Synced Lyrics' : undefined,
+      text,
+    })),
+  };
+}
+
 export const SONGS: Song[] = [
   ...ORIGINAL_SONGS,
-  ...SONGS_HITS_A,
-  ...SONGS_HITS_B,
+  ...SONGS_HITS_A.map(hydrateWithFullLrc),
+  ...SONGS_HITS_B.map(hydrateWithFullLrc),
 ];
 
 export interface SongArtistMeta {

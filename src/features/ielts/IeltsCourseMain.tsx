@@ -513,22 +513,22 @@ export function IeltsCourseMain() {
       meta: [`${PODCASTS.length} ${t([ruForm(PODCASTS.length, ['выпуск', 'выпуска', 'выпусков']), 'шығарылым'])}`, t(['Бесплатно', 'Тегін'])],
     },
     {
-      id: 'cinema', category: 'media', badge: `NEW · ${CINEMA_ITEMS.length} СЦЕН`, featured: true,
-      icon: <Clapperboard />, tone: 'green', title: t(['Мультфильмы, Фильмы и Дорамы', 'Мультфильм, Фильм және Дорама']),
+      id: 'cinema', category: 'media', badge: `IMAX · 16 ПОЛНЫХ HD`, featured: true,
+      icon: <Clapperboard />, tone: 'green', title: t(['SQUAD IMAX: Полные Фильмы и Мульты', 'SQUAD IMAX: Толық Фильмдер мен Мультфильмдер']),
       text: [
-        '10 мультфильмов, 20 популярных фильмов, 5 K-дорам и 2 аниме с субтитрами. Нажми на любое слово: перевод на KZ/RU, пример, 5 пастельных маркеров и Банк Слов.',
-        '10 мультфильм, 20 танымал фильм, 5 K-дорама және 2 аниме субтитрмен. Кез келген сөзді бас: KZ/RU аударма, мысал, 5 пастель маркер және Сөздік қор.',
+        '16 полных HD-фильмов и 3D-мультфильмов с живыми субтитрами + 37 популярных хитов (фильмы, K-дорамы, аниме) и загрузчик своих .MP4/.SRT. Клик по слову ставит паузу и открывает Google Переводчик (KZ/RU).',
+        '16 толық HD-фильм мен 3D-мультфильм тірі субтитрмен + 37 танымал хит (фильм, K-дорама, аниме) және өз .MP4/.SRT жүктегіші. Сөзді бассаң — пауза + Google Аудармашы (KZ/RU).',
       ],
-      meta: ['10 мультов · 20 фильмов', '5 дорам · 2 аниме', 'KZ · RU · Маркеры'],
+      meta: ['16 полных HD', `${CINEMA_ITEMS.length} лент · .MP4/.SRT`, 'Google Translate KZ/RU'],
     },
     {
-      id: 'songs', category: 'media', badge: `NEW · ${SONGS.length} ХИТОВ`, featured: true,
-      icon: <Music />, tone: 'yellow', title: 'SQUAD Songs',
+      id: 'songs', category: 'media', badge: `VINYL · ${SONGS.length} ПОЛНЫХ`, featured: true,
+      icon: <Music />, tone: 'yellow', title: 'SQUAD Vinyl Songs',
       text: [
-        'Lana Del Rey, Steve Lacy, Arctic Monkeys, Sia, Michael Jackson, Akon, The Weeknd, The Neighbourhood + оригиналы. Разбор слов с маркерами, караоке и тренажёр на слух.',
-        'Lana Del Rey, Steve Lacy, Arctic Monkeys, Sia, Michael Jackson, Akon, The Weeknd, The Neighbourhood + түпнұсқалар. Маркермен сөз талдау, караоке және тыңдалым ойыны.',
+        'Полные треки Lana Del Rey, Steve Lacy, Arctic Monkeys, Sia, Michael Jackson, Akon, The Weeknd, The Neighbourhood + оригиналы. Крутящийся винил, 100% синхронные LRC-субтитры и Google Переводчик.',
+        'Lana Del Rey, Steve Lacy, Arctic Monkeys, Sia, Michael Jackson, Akon, The Weeknd, The Neighbourhood толық тректері. Айналатын винил, 100% синхронды LRC-мәтін және Google Аудармашы.',
       ],
-      meta: [`${SONGS.length} ${t([ruForm(SONGS.length, ['песня', 'песни', 'песен']), 'ән'])}`, '8 артистов · KZ/RU'],
+      meta: [`${SONGS.length} ${t([ruForm(SONGS.length, ['полный трек', 'полных трека', 'полных треков']), 'толық ән'])}`, '100% LRC · Google KZ/RU'],
     },
     {
       id: 'calc', category: 'exam',

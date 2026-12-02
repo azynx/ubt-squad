@@ -18,6 +18,7 @@ import { registerSat } from './server/sat';
 import { registerPythonCourseAi } from './server/pythonCourseAi';
 import { registerSquadOmni } from './server/squadOmni';
 import { registerSquadRadio } from './server/squadRadio';
+import { registerIeltsTranslate } from './server/ieltsTranslate';
 import { blockPrivateArtifacts } from './server/privateArtifacts';
 import path from 'path';
 import dotenv from 'dotenv';
@@ -55,6 +56,7 @@ const PORT = process.env.PORT && process.env.PORT !== '8080' ? Number(process.en
 // Authenticate before parsing large uploads or invoking resource-consuming handlers.
 app.use('/api', (req, res, next) => {
   if (req.method === 'GET' && req.path === '/health') return next();
+  if (req.method === 'GET' && (req.path === '/ielts/translate' || req.path === '/ielts/subtitles')) return next();
   if (req.method === 'GET' && req.path === '/webrtc/ice-servers') return next();
   // Clan logos are public images; <img> cannot send a token.
   if (req.method === 'GET' && /^\/clans\/logo\/[A-Za-z0-9_-]{4,64}$/.test(req.path)) return next();
@@ -101,6 +103,7 @@ registerSat(app);
 registerPythonCourseAi(app);
 registerSquadOmni(app);
 registerSquadRadio(app);
+registerIeltsTranslate(app);
 
 // 1. Health check
 app.get('/api/health', (req, res) => {

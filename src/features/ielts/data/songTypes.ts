@@ -23,6 +23,10 @@ export interface Song {
   colors?: [string, string];
   /** Official YouTube video/audio ID for full-track playback */
   youtubeId?: string;
+  /** Backup embeddable YouTube ID (e.g. Official Audio / Topic upload) */
+  altYoutubeId?: string;
+  /** Full track duration in seconds */
+  durationSec?: number;
   /** Query for public Apple iTunes 30-second audio preview & cover */
   itunesQuery?: string;
   /** Official album/single cover artwork URL (600x600 CDN) */
