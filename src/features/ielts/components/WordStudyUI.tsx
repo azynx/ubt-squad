@@ -7,8 +7,10 @@ import {
   BookOpen,
   Check,
   Eraser,
+  Globe,
   Highlighter,
   MousePointerClick,
+  Play,
   RotateCcw,
   Search,
   Sparkles,
@@ -20,6 +22,7 @@ import type { WordGloss } from '../data/cinema/types';
 import type { ResolvedWord } from '../data/wordLexicon';
 import { useIeltsLang } from '../i18n';
 import { speakText } from '../speech';
+import type { LiveTranslationResult } from '../translateService';
 import {
   MARKER_BY_ID,
   MARKERS,
@@ -210,8 +213,9 @@ export function WordInspectorCard({
   onSaveWord,
   onRemoveWord,
   onClose,
+  onResumePlayback,
 }: {
-  resolved: ResolvedWord | null;
+  resolved: (ResolvedWord & Partial<LiveTranslationResult>) | null;
   tokenKey: string | null;
   currentMarker: MarkerColor | null;
   saved: boolean;
@@ -224,32 +228,35 @@ export function WordInspectorCard({
   onSaveWord: (entry: Omit<SavedWord, 'id' | 'addedAt' | 'box'>) => void;
   onRemoveWord: (idOrWord: string) => void;
   onClose?: () => void;
+  onResumePlayback?: () => void;
 }) {
   const { t } = useIeltsLang();
 
   if (!resolved) {
     return (
-      <aside className="ws-inspector" aria-label={t(['Переводчик слов', 'Сөз аудармашы'])}>
+      <aside className="ws-inspector" aria-label={t(['Google Переводчик слов', 'Google Сөз аудармашы'])}>
         <div className="ws-insp-head">
           <div>
-            <p className="ws-tr-lang">{t(['Интерактивный словарь · RU + KZ', 'Интерактивті сөздік · KZ + RU'])}</p>
-            <h3 style={{ margin: '4px 0 0', fontSize: 18, fontWeight: 800 }}>
-              {t(['Нажми на любое слово в тексте', 'Мәтіндегі кез келген сөзді бас'])}
+            <span className="ws-gt-badge">
+              <Globe size={12} aria-hidden="true" /> Google Translate · LIVE (KZ + RU)
+            </span>
+            <h3 style={{ margin: '8px 0 0', fontSize: 18, fontWeight: 800 }}>
+              {t(['Нажми на любое слово в субтитрах', 'Субтитрдегі кез келген сөзді бас'])}
             </h3>
           </div>
-          <Sparkles size={20} style={{ color: '#c88a2b', flex: 'none' }} aria-hidden="true" />
+          <Sparkles size={20} style={{ color: '#e8b959', flex: 'none' }} aria-hidden="true" />
         </div>
         <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.55, color: 'var(--cm-muted, #625b50)' }}>
           {t([
-            'Здесь сразу появится перевод на казахском и русском, пример предложения, озвучка, 5 пастельных маркеров и кнопка «В Банк Слов».',
-            'Мұнда бірден қазақша және орысша аударма, мысал сөйлем, дыбыстау, 5 пастель маркер және «Сөздік қорға қосу» батырмасы ашылады.',
+            'Плеер сам встанет на паузу, мгновенно переведёт слово и всю текущую фразу через Google Переводчик (қазақша + русский), покажет синонимы и сохранит в Банк Слов.',
+            'Плеер өзі кідіріп, Google Аудармашы арқылы сөзді де, бүкіл сөйлемді де қазақша және орысша аударып береді, синонимдерін көрсетіп Сөздік қорға сақтайды.',
           ])}
         </p>
 
         {glossaryHints && glossaryHints.length > 0 && (
           <div style={{ display: 'grid', gap: 8 }}>
             <span className="ws-marker-row-label">
-              {t(['Ключевые слова сцены (нажми для разбора)', 'Сахнаның басты сөздері (талдау үшін бас)'])}
+              {t(['Ключевые слова (нажми для перевода)', 'Басты сөздер (аудару үшін бас)'])}
             </span>
             <div className="ws-marker-chips">
               {glossaryHints.slice(0, 8).map((g) => (
@@ -271,9 +278,32 @@ export function WordInspectorCard({
 
   const chosenColor: MarkerColor = currentMarker ?? 'butter';
   const showLemma = normalizeWordKey(resolved.lemma) !== normalizeWordKey(resolved.surface);
+  const dictRu = resolved.dictRu?.filter((s) => s.toLowerCase() !== resolved.ru.toLowerCase()).slice(0, 5) ?? [];
+  const dictKk = resolved.dictKk?.filter((s) => s.toLowerCase() !== resolved.kk.toLowerCase()).slice(0, 4) ?? [];
 
   return (
     <aside className="ws-inspector" aria-live="polite" aria-label={t(['Карточка слова', 'Сөз карточкасы'])}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+        <span className="ws-gt-badge" data-live={resolved.provider === 'google' || undefined}>
+          <Globe size={12} aria-hidden="true" />
+          {resolved.loading
+            ? t(['Google Переводчик…', 'Google Аудармашы…'])
+            : resolved.provider === 'google'
+              ? 'Google Translate · LIVE'
+              : t(['Словарь IELTS · KZ + RU', 'IELTS Сөздік · KZ + RU'])}
+        </span>
+        {onResumePlayback && (
+          <button
+            type="button"
+            className="ws-mode-pill"
+            style={{ minHeight: 28, padding: '0 10px', fontSize: 11.5 }}
+            onClick={onResumePlayback}
+          >
+            <Play size={11} aria-hidden="true" /> {t(['Продолжить', 'Жалғастыру'])}
+          </button>
+        )}
+      </div>
+
       <div className="ws-insp-head">
         <div>
           <div className="ws-insp-word" lang="en">{resolved.surface}</div>
@@ -310,16 +340,26 @@ export function WordInspectorCard({
         <div className="ws-tr-box ws-tr-box--kz">
           <span className="ws-tr-lang">🇰🇿 Қазақша</span>
           <span className="ws-tr-val">{resolved.kk}</span>
+          {dictKk.length > 0 && (
+            <span style={{ fontSize: 11.5, color: 'var(--cm-muted, #6a6257)', fontWeight: 600 }}>
+              {dictKk.join(' · ')}
+            </span>
+          )}
         </div>
         <div className="ws-tr-box ws-tr-box--ru">
           <span className="ws-tr-lang">🇷🇺 Русский</span>
           <span className="ws-tr-val">{resolved.ru}</span>
+          {dictRu.length > 0 && (
+            <span style={{ fontSize: 11.5, color: 'var(--cm-muted, #6a6257)', fontWeight: 600 }}>
+              {dictRu.join(' · ')}
+            </span>
+          )}
         </div>
       </div>
 
       <div className="ws-example">
         <div className="ws-example-head">
-          <span>{t(['Пример использования', 'Қолдану мысалы'])}</span>
+          <span>{t(['Контекст / Пример', 'Контекст / Мысал'])}</span>
           <button
             type="button"
             className="ws-mode-pill"
@@ -330,6 +370,12 @@ export function WordInspectorCard({
           </button>
         </div>
         <p lang="en">“{resolved.example}”</p>
+        {(resolved.sentenceKk || resolved.sentenceRu) && (
+          <div style={{ display: 'grid', gap: 3, marginTop: 4, paddingTop: 6, borderTop: '1px dashed var(--cm-border, #d8cebd)', fontSize: 12.5, color: 'var(--cm-muted, #625b50)', fontWeight: 600 }}>
+            {resolved.sentenceKk && <span>🇰🇿 {resolved.sentenceKk}</span>}
+            {resolved.sentenceRu && <span>🇷🇺 {resolved.sentenceRu}</span>}
+          </div>
+        )}
       </div>
 
       {resolved.ieltsTip && (

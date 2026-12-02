@@ -1,20 +1,26 @@
+// SQUAD VINYL SYNC STUDIO — 50 Full-Length Songs (6 SQUAD Originals + 44 Iconic Hits across 8 Artists)
+// Features:
+// - Full-length playback via official YouTube IFrame JS API (YT.Player) + /ielts/songs/*.mp3 for Originals
+// - 100% real millisecond-synced .LRC lyrics (33–110 lines per hit song!) matching the exact audio
+// - Tactile spinning 3D vinyl record + animated brass tonearm (or toggleable full music video)
+// - Auto-pause on word click + LIVE Google Translate (EN -> KZ + RU + Synonyms + Full Lyric Line!) + 5 Pastel Markers + Word Bank
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BadgeCheck,
   BookOpen,
   Check,
+  Disc3,
   ExternalLink,
-  Highlighter,
+  Globe,
   Mic,
   MicOff,
-  Music,
   Pause,
   Play,
+  Repeat,
   RotateCcw,
   Search,
   SkipBack,
   SkipForward,
-  Volume2,
   Youtube,
 } from 'lucide-react';
 import {
@@ -23,6 +29,7 @@ import {
   WordBankPanel,
   WordInspectorCard,
 } from '../components/WordStudyUI';
+import { useYouTubePlayer } from '../components/YouTubeController';
 import type { WordGloss } from '../data/cinema/types';
 import {
   plainLine,
@@ -31,18 +38,23 @@ import {
   SONGS,
   type Song,
 } from '../data/songs';
-import { resolveWordForUi, type ResolvedWord } from '../data/wordLexicon';
 import { ruForm, useIeltsLang } from '../i18n';
 import { speakText, stopAllSpeech, type SpeakHandle } from '../speech';
+import { formatTimecode } from '../subtitleParser';
+import {
+  fetchLiveGoogleTranslation,
+  getInstantBaseline,
+  type LiveTranslationResult,
+} from '../translateService';
 import { TopBar } from '../ui';
 import { useWordBank, type MarkerColor } from '../wordBank';
 import type { TrainerProps } from './shared';
+import './songsVinyl.css';
 
-// ---------- words and gaps ----------
+// ---------- words & gaps ----------
 
 interface Token { raw: string; word: string; key: boolean; before: string; after: string }
 
-/** "{Have}" → key word "Have"; punctuation stays outside the gap. */
 const tokenize = (text: string): Token[] =>
   text.split(' ').filter(Boolean).map((part) => {
     const key = /\{.+\}/.test(part);
@@ -55,13 +67,12 @@ const norm = (s: string) => s.toLowerCase().replace(/’/g, "'").replace(/[^a-z'
 
 type Level = 'easy' | 'medium' | 'hard' | 'expert';
 const LEVELS: Array<{ id: Level; pct: number; name: [string, string] }> = [
-  { id: 'easy', pct: 0, name: ['Лёгкий', 'Жеңіл'] },
-  { id: 'medium', pct: 25, name: ['Средний', 'Орташа'] },
-  { id: 'hard', pct: 50, name: ['Сложный', 'Қиын'] },
+  { id: 'easy', pct: 15, name: ['Лёгкий', 'Жеңіл'] },
+  { id: 'medium', pct: 30, name: ['Средний', 'Орташа'] },
+  { id: 'hard', pct: 55, name: ['Сложный', 'Қиын'] },
   { id: 'expert', pct: 100, name: ['Эксперт', 'Сарапшы'] },
 ];
 
-/** Stable pseudo-random choice so a level always hides the same words. */
 const pick = (seed: string) => {
   let x = 2166136261;
   for (let i = 0; i < seed.length; i++) {
@@ -74,100 +85,12 @@ const pick = (seed: string) => {
 const isGap = (song: Song, line: number, index: number, token: Token, level: Level) => {
   if (token.key) return true;
   const pct = LEVELS.find((l) => l.id === level)!.pct;
-  if (!pct || token.word.length < 3) return pct === 100 && token.word.length > 0 && /[a-z]/i.test(token.word);
+  if (token.word.length < 4 && pct < 100) return false;
+  if (pct === 100) return token.word.length > 0 && /[a-z]/i.test(token.word);
   return pick(`${song.id}:${line}:${index}`) < pct;
 };
 
-// ---------- Apple iTunes public 30s AAC preview + official album cover (0 MB stored locally) ----------
-
-interface ItunesInfo {
-  previewUrl?: string;
-  artworkUrl?: string;
-  trackViewUrl?: string;
-}
-
-const ITUNES_MEM = new Map<string, ItunesInfo>();
-
-function useItunesTrack(song: Song): ItunesInfo {
-  const prebaked: ItunesInfo = useMemo(
-    () => ({ artworkUrl: song.artworkUrl, previewUrl: song.previewUrl }),
-    [song.artworkUrl, song.previewUrl],
-  );
-  const [info, setInfo] = useState<ItunesInfo>(() =>
-    prebaked.artworkUrl && prebaked.previewUrl ? prebaked : ITUNES_MEM.get(song.id) ?? prebaked,
-  );
-  const isOriginal = !song.artist || song.artist === 'ҰБТ SQUAD';
-
-  useEffect(() => {
-    if (isOriginal) return;
-    if (prebaked.artworkUrl && prebaked.previewUrl) {
-      setInfo(prebaked);
-      return;
-    }
-    if (ITUNES_MEM.has(song.id)) {
-      setInfo({ ...prebaked, ...ITUNES_MEM.get(song.id)! });
-      return;
-    }
-    const cacheKey = `sq_itunes_v1_${song.id}`;
-    try {
-      const cached = sessionStorage.getItem(cacheKey);
-      if (cached) {
-        const parsed = JSON.parse(cached) as ItunesInfo;
-        ITUNES_MEM.set(song.id, parsed);
-        setInfo(parsed);
-        return;
-      }
-    } catch {
-      /* ignore */
-    }
-
-    let alive = true;
-    const term = song.itunesQuery || `${song.artist} ${song.title}`;
-    const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=song&limit=5`;
-    fetch(url)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (!alive || !data || !Array.isArray(data.results)) return;
-        const artistLow = (song.artist || '').toLowerCase();
-        const titleLow = song.title.toLowerCase().replace(/[^a-z0-9 ]/g, '');
-        const match =
-          data.results.find(
-            (r: any) =>
-              String(r.artistName || '').toLowerCase().includes(artistLow.split(' ')[0]) &&
-              String(r.trackName || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').includes(titleLow.split(' ')[0]),
-          ) || data.results[0];
-        if (!match) return;
-        const next: ItunesInfo = {
-          previewUrl: typeof match.previewUrl === 'string' ? match.previewUrl : undefined,
-          artworkUrl:
-            typeof match.artworkUrl100 === 'string'
-              ? match.artworkUrl100.replace('100x100bb', '600x600bb')
-              : undefined,
-          trackViewUrl: typeof match.trackViewUrl === 'string' ? match.trackViewUrl : undefined,
-        };
-        ITUNES_MEM.set(song.id, next);
-        try {
-          sessionStorage.setItem(cacheKey, JSON.stringify(next));
-        } catch {
-          /* ignore */
-        }
-        setInfo(next);
-      })
-      .catch(() => {
-        /* offline or blocked: graceful fallback to custom vinyl cover + voice */
-      });
-
-    return () => {
-      alive = false;
-    };
-  }, [song, isOriginal]);
-
-  return info;
-}
-
-// ---------- playback: original mp3 / iTunes preview / browser voice ----------
-
-const hasTimes = (song: Song) => !!song.audio && !!song.times && song.times.length === song.lines.length;
+// ---------- original MP3 playback for 6 SQUAD Originals ----------
 
 function songAudio(id: string): { el: HTMLAudioElement; release: () => void } {
   const el = new Audio(`/ielts/songs/${id}.mp3`);
@@ -187,86 +110,9 @@ function songAudio(id: string): { el: HTMLAudioElement; release: () => void } {
         el.src = url;
         el.load();
       })
-      .catch(() => { /* no audio: lines fall back to the browser voice */ });
+      .catch(() => {});
   });
   return { el, release: () => { el.pause(); if (url) URL.revokeObjectURL(url); } };
-}
-
-function startWhenReady(a: HTMLAudioElement, at: number | null, onFail?: () => void): () => void {
-  let settled = false;
-  const go = () => {
-    if (settled) return;
-    settled = true;
-    a.removeEventListener('canplay', go);
-    if (at !== null) a.currentTime = at;
-    void a.play().catch(() => onFail?.());
-  };
-  if (a.readyState >= 3 && !a.error) go();
-  else {
-    a.addEventListener('canplay', go);
-    window.setTimeout(() => { if (!settled) { settled = true; a.removeEventListener('canplay', go); onFail?.(); } }, 15000);
-  }
-  return () => { settled = true; a.removeEventListener('canplay', go); };
-}
-
-function usePlayer(song: Song, previewUrl?: string) {
-  const audio = useRef<HTMLAudioElement | null>(null);
-  const voice = useRef<SpeakHandle | null>(null);
-  const stopAt = useRef<number | null>(null);
-  const onDone = useRef<(() => void) | null>(null);
-  const pending = useRef<(() => void) | null>(null);
-
-  useEffect(() => {
-    if (song.audio) {
-      const { el: a, release } = songAudio(song.id);
-      a.preload = 'auto';
-      a.ontimeupdate = () => {
-        if (stopAt.current !== null && a.currentTime >= stopAt.current) {
-          a.pause(); stopAt.current = null;
-          const cb = onDone.current; onDone.current = null; cb?.();
-        }
-      };
-      a.onended = () => { const cb = onDone.current; onDone.current = null; cb?.(); };
-      audio.current = a;
-      return () => { release(); audio.current = null; };
-    }
-    if (previewUrl) {
-      const a = new Audio(previewUrl);
-      a.preload = 'metadata';
-      a.onended = () => { const cb = onDone.current; onDone.current = null; cb?.(); };
-      audio.current = a;
-      return () => { a.pause(); audio.current = null; };
-    }
-    audio.current = null;
-    return undefined;
-  }, [song, previewUrl]);
-
-  useEffect(() => () => voice.current?.cancel(), []);
-
-  const stop = () => {
-    pending.current?.(); pending.current = null;
-    audio.current?.pause(); voice.current?.cancel(); stopAt.current = null; onDone.current = null;
-  };
-
-  const playLine = (i: number, done?: () => void) => {
-    stop();
-    if (hasTimes(song) && audio.current) {
-      stopAt.current = i + 1 < song.lines.length ? song.times![i + 1] : null;
-      onDone.current = done ?? null;
-      pending.current = startWhenReady(audio.current, song.times![i], () => {
-        voice.current = speakText(plainLine(song.lines[i].text), { rate: 0.9, onEnd: () => done?.() });
-      });
-      return;
-    }
-    voice.current = speakText(plainLine(song.lines[i].text), { rate: 0.9, onEnd: (ok) => ok && done?.() });
-  };
-
-  const playSong = (at: number | null) => {
-    stop();
-    if (audio.current) pending.current = startWhenReady(audio.current, at);
-  };
-
-  return { audio, playLine, playSong, stop };
 }
 
 // ---------- covers & colors ----------
@@ -281,14 +127,12 @@ const COLORS: Record<string, [string, string]> = {
 };
 const colorsOf = (song: Song): [string, string] => song.colors ?? COLORS[song.id] ?? ['#c97b63', '#3b322c'];
 const songVars = (song: Song) => ({ '--c1': colorsOf(song)[0], '--c2': colorsOf(song)[1] } as React.CSSProperties);
-const clock = (s: number) => (Number.isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00');
 
-function Cover({ song, size = 'md', artworkUrl }: { song: Song; size?: 'sm' | 'md' | 'lg'; artworkUrl?: string }) {
+function Cover({ song, size = 'md' }: { song: Song; size?: 'sm' | 'md' | 'lg' }) {
   const [failed, setFailed] = useState(false);
   const artist = songArtistName(song);
-  const rawArt = artworkUrl || song.artworkUrl;
-  const resolvedArt =
-    rawArt && size === 'sm' ? rawArt.replace('600x600bb', '300x300bb') : rawArt;
+  const rawArt = song.artworkUrl;
+  const resolvedArt = rawArt && size === 'sm' ? rawArt.replace('600x600bb', '300x300bb') : rawArt;
 
   if (resolvedArt && !failed) {
     return (
@@ -310,7 +154,7 @@ function Cover({ song, size = 'md', artworkUrl }: { song: Song; size?: 'sm' | 'm
     );
   }
   return (
-    <div className="sp-cover" data-size={size} style={{ ...songVars(song), borderRadius: size === 'sm' ? 8 : 10 }} aria-hidden="true">
+    <div className="sp-cover" data-size={size} style={{ ...songVars(song), ...(size === 'sm' ? { borderRadius: 8 } : {}) }} aria-hidden="true">
       <span className="sp-cover-kicker">{artist === 'ҰБТ SQUAD' ? 'ҰБТ SQUAD ORIGINAL' : artist.toUpperCase()}</span>
       <strong lang="en">{song.title}</strong>
       <span className="sp-cover-lvl">{song.cefr}</span>
@@ -318,69 +162,183 @@ function Cover({ song, size = 'md', artworkUrl }: { song: Song; size?: 'sm' | 'm
   );
 }
 
-// ---------- Mode 1: Warm Lyric Study & Pastel Marker Highlighter ----------
+// ---------- Mode 1: Spinning Vinyl + Millisecond Synced LRC + Live Google Translate ----------
 
-function LyricStudy({
+function VinylSyncStage({
   song,
-  itunes,
   wordBank,
   onOpenBank,
 }: {
   song: Song;
-  itunes: ItunesInfo;
   wordBank: ReturnType<typeof useWordBank>;
   onOpenBank: () => void;
 }) {
   const { t } = useIeltsLang();
+  const isOriginal = Boolean(song.audio);
+  const artist = songArtistName(song);
+
+  // Full YouTube playback for all 44 hit songs; native MP3 for 6 SQUAD Originals
+  const yt = useYouTubePlayer(!isOriginal ? song.youtubeId : undefined, song.altYoutubeId, { controls: 1 });
+  const mp3Ref = useRef<HTMLAudioElement | null>(null);
+  const [mp3Time, setMp3Time] = useState(0);
+  const [mp3Dur, setMp3Dur] = useState(song.durationSec ?? 0);
+  const [mp3Playing, setMp3Playing] = useState(false);
+
+  // Fallback audio preview if YouTube reports an embed error
+  const previewRef = useRef<HTMLAudioElement | null>(null);
+  const [usingPreviewFallback, setUsingPreviewFallback] = useState(false);
+
+  const [showVideo, setShowVideo] = useState(false);
+  const [syncOffset, setSyncOffset] = useState(0);
+  const [loopLine, setLoopLine] = useState(false);
+  const [rate, setRate] = useState<0.75 | 1>(1);
   const [activeMarker, setActiveMarker] = useState<MarkerColor | null>('butter');
   const [brushMode, setBrushMode] = useState(false);
-  const [showTr, setShowTr] = useState<'both' | 'kz' | 'ru' | 'none'>('both');
-  const [showVideo, setShowVideo] = useState(false);
   const [selectedTokenKey, setSelectedTokenKey] = useState<string | null>(null);
-  const [selectedWord, setSelectedWord] = useState<ResolvedWord | null>(null);
-  const [previewPlaying, setPreviewPlaying] = useState(false);
-  const previewRef = useRef<HTMLAudioElement | null>(null);
+  const [selectedWord, setSelectedWord] = useState<LiveTranslationResult | null>(null);
 
+  const liveElRef = useRef<HTMLDivElement | null>(null);
+  const scrollBoxRef = useRef<HTMLDivElement | null>(null);
+  const translateReqId = useRef(0);
+
+  // Mount MP3 for SQUAD Originals
   useEffect(() => {
+    if (!isOriginal) return;
+    const { el, release } = songAudio(song.id);
+    el.preload = 'auto';
+    el.ontimeupdate = () => setMp3Time(el.currentTime);
+    el.onloadedmetadata = () => setMp3Dur(el.duration || 0);
+    el.onplay = () => setMp3Playing(true);
+    el.onpause = () => setMp3Playing(false);
+    el.onended = () => setMp3Playing(false);
+    mp3Ref.current = el;
     return () => {
-      previewRef.current?.pause();
-      stopAllSpeech();
+      release();
+      mp3Ref.current = null;
     };
-  }, [song]);
+  }, [song, isOriginal]);
 
-  const togglePreview = () => {
-    if (!itunes.previewUrl) return;
-    if (!previewRef.current) {
-      const a = new Audio(itunes.previewUrl);
-      a.onended = () => setPreviewPlaying(false);
+  // If YouTube reports an error (101/150) and we have an iTunes previewUrl, fall back gracefully
+  useEffect(() => {
+    if (!isOriginal && yt.errorCode && song.previewUrl && !usingPreviewFallback) {
+      setUsingPreviewFallback(true);
+      const a = new Audio(song.previewUrl);
+      a.ontimeupdate = () => setMp3Time(a.currentTime);
+      a.onloadedmetadata = () => setMp3Dur(a.duration || 30);
+      a.onplay = () => setMp3Playing(true);
+      a.onpause = () => setMp3Playing(false);
+      a.onended = () => setMp3Playing(false);
       previewRef.current = a;
     }
-    if (previewPlaying) {
-      previewRef.current.pause();
-      setPreviewPlaying(false);
+    return () => {
+      previewRef.current?.pause();
+    };
+  }, [isOriginal, yt.errorCode, song.previewUrl, usingPreviewFallback]);
+
+  useEffect(() => () => stopAllSpeech(), [song]);
+
+  const useHtmlAudio = isOriginal || usingPreviewFallback;
+  const activeAudio = isOriginal ? mp3Ref.current : previewRef.current;
+  const playing = useHtmlAudio ? mp3Playing : yt.playing;
+  const currentTime = useHtmlAudio ? mp3Time : yt.currentTime;
+  const duration = useHtmlAudio ? mp3Dur : (yt.duration || song.durationSec || 210);
+
+  const times = song.times ?? [];
+  const adjustedTime = currentTime + syncOffset;
+  const activeLineIdx = useMemo(() => {
+    if (!times.length) return -1;
+    let idx = -1;
+    for (let i = 0; i < times.length; i++) {
+      if (adjustedTime >= times[i]) idx = i;
+      else break;
+    }
+    return idx;
+  }, [times, adjustedTime]);
+
+  // Auto-scroll active lyric line to vertical center
+  useEffect(() => {
+    const box = scrollBoxRef.current;
+    const el = liveElRef.current;
+    if (box && el) {
+      box.scrollTo({
+        top: Math.max(0, el.offsetTop - box.clientHeight / 2 + el.clientHeight / 2),
+        behavior: 'smooth',
+      });
+    }
+  }, [activeLineIdx]);
+
+  // Loop single lyric line
+  useEffect(() => {
+    if (!loopLine || !playing || activeLineIdx < 0 || !times.length) return;
+    const start = times[activeLineIdx];
+    const nextStart = times[activeLineIdx + 1] ?? duration;
+    if (adjustedTime >= nextStart - 0.15) {
+      seekTo(Math.max(0, start - syncOffset));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [adjustedTime, loopLine, playing, activeLineIdx]);
+
+  const play = () => {
+    if (useHtmlAudio) void activeAudio?.play().catch(() => {});
+    else yt.play();
+  };
+
+  const pause = () => {
+    if (useHtmlAudio) activeAudio?.pause();
+    else yt.pause();
+  };
+
+  const toggle = () => {
+    if (playing) pause();
+    else play();
+  };
+
+  const seekTo = (sec: number) => {
+    const safe = Math.max(0, sec);
+    if (useHtmlAudio && activeAudio) {
+      activeAudio.currentTime = safe;
+      setMp3Time(safe);
     } else {
-      stopAllSpeech();
-      void previewRef.current.play().then(() => setPreviewPlaying(true)).catch(() => setPreviewPlaying(false));
+      yt.seekTo(safe);
     }
   };
 
+  const jumpLine = (idx: number) => {
+    const clamped = Math.max(0, Math.min(song.lines.length - 1, idx));
+    const target = times[clamped];
+    if (typeof target === 'number') {
+      seekTo(Math.max(0, target - syncOffset));
+      if (!playing) play();
+    } else {
+      speakText(plainLine(song.lines[clamped].text), { rate: 0.9 });
+    }
+  };
+
+  // Click ANY word in the synced lyrics -> AUTO-PAUSE song + LIVE Google Translate (KZ + RU + Full Line)!
   const handleWordClick = (tokenKey: string, word: string, lineText: string) => {
-    const resolved = resolveWordForUi(word, lineText, song.glossary);
+    if (playing) pause();
+    const baseline = getInstantBaseline(word, lineText, song.glossary);
     setSelectedTokenKey(tokenKey);
-    setSelectedWord(resolved);
+    setSelectedWord(baseline);
 
     if (brushMode) {
-      if (activeMarker === null) {
-        wordBank.setHighlight(tokenKey, null);
-      } else {
+      if (activeMarker === null) wordBank.setHighlight(tokenKey, null);
+      else {
         const cur = wordBank.highlights[tokenKey];
         wordBank.setHighlight(tokenKey, cur === activeMarker ? null : activeMarker);
       }
     }
+
+    const req = ++translateReqId.current;
+    void fetchLiveGoogleTranslation(word, lineText, song.glossary).then((live) => {
+      if (translateReqId.current === req) setSelectedWord(live);
+    });
   };
 
   const handlePickGloss = (g: WordGloss) => {
+    if (playing) pause();
     setSelectedTokenKey(null);
+    const req = ++translateReqId.current;
     setSelectedWord({
       surface: g.en,
       lemma: g.en,
@@ -389,377 +347,265 @@ function LyricStudy({
       kk: g.kk,
       example: g.example,
       ieltsTip: g.ieltsTip,
+      provider: 'lexicon',
+      loading: true,
+    });
+    void fetchLiveGoogleTranslation(g.en, g.example, song.glossary).then((live) => {
+      if (translateReqId.current === req) setSelectedWord(live);
     });
   };
 
-  const artist = songArtistName(song);
-  const ytSearch = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${artist} ${song.title} lyrics`)}`;
-
   return (
-    <div
-      style={{
-        display: 'grid',
-        gap: 16,
-        padding: 'clamp(14px, 2.5vw, 22px)',
-        borderRadius: 20,
-        background: '#faf7f0',
-        color: '#1f1d1a',
-        border: '1.5px solid #e3dacb',
-      }}
-    >
-      {/* Top audio & full video strip */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <Cover song={song} size="sm" artworkUrl={itunes.artworkUrl} />
-          <div>
-            <strong style={{ fontSize: 17, display: 'block' }} lang="en">{song.title}</strong>
-            <span style={{ fontSize: 13, color: '#625b50', fontWeight: 600 }}>
-              {artist} · {song.cefr} · {t(song.grammar)}
+    <div style={{ display: 'grid', gap: 18 }}>
+      <div className="sp-vinyl-stage">
+        {/* Left: Spinning Vinyl Turntable + Full Track Controls */}
+        <div className="sp-turntable-card">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <span className="sp-label" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <Disc3 size={14} aria-hidden="true" />
+              {isOriginal ? 'SQUAD ORIGINAL · FULL' : `FULL TRACK · ${formatTimecode(duration)}`}
             </span>
+            {!isOriginal && song.youtubeId && (
+              <button
+                type="button"
+                className="ws-mode-pill"
+                style={{ minHeight: 30, padding: '0 10px', fontSize: 11.5, background: showVideo ? '#f3c969' : 'rgba(255,255,255,0.1)', color: showVideo ? '#16120a' : '#fff', borderColor: 'rgba(255,255,255,0.18)' }}
+                onClick={() => setShowVideo((v) => !v)}
+              >
+                {showVideo ? <Disc3 size={13} /> : <Youtube size={13} />}
+                {showVideo ? t(['Винил', 'Винил']) : t(['Клип', 'Клип'])}
+              </button>
+            )}
+          </div>
+
+          {/* Mounted YT.Player (visible when Клип is toggled, or hidden audio deck while spinning Vinyl!) */}
+          {!isOriginal && song.youtubeId && (
+            <div className="sp-yt-deck" data-hidden={!showVideo || undefined}>
+              <div ref={yt.containerRef} style={{ width: '100%', height: '100%' }} />
+            </div>
+          )}
+
+          {!showVideo && (
+            <div className="sp-platter-wrap">
+              <div className="sp-vinyl" data-spinning={playing || undefined}>
+                <div className="sp-vinyl-label">
+                  {song.artworkUrl ? (
+                    <img src={song.artworkUrl} alt={song.title} referrerPolicy="no-referrer" />
+                  ) : (
+                    <Cover song={song} size="md" />
+                  )}
+                </div>
+                <span className="sp-vinyl-spindle" aria-hidden="true" />
+              </div>
+              <div className="sp-tonearm" data-playing={playing || undefined} aria-hidden="true" />
+            </div>
+          )}
+
+          <div style={{ textAlign: 'center', display: 'grid', gap: 4 }}>
+            <h1 style={{ margin: 0, font: '800 clamp(22px, 3vw, 28px)/1.08 var(--b-font-display)', letterSpacing: '-0.03em' }} lang="en">
+              {song.title}
+            </h1>
+            <div style={{ fontSize: 13.5, color: 'rgba(255,255,255,0.78)', fontWeight: 700 }}>
+              <b className="sp-artist"><BadgeCheck size={14} aria-hidden="true" /> {artist}</b> · {song.cefr} {song.year ? `· ${song.year}` : ''}
+            </div>
+            <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.58)' }}>{t(song.grammar)}</div>
+          </div>
+
+          {/* Scrubber */}
+          <div style={{ display: 'grid', gap: 5 }}>
+            <input
+              type="range"
+              min={0}
+              max={Math.max(1, duration)}
+              step={0.25}
+              value={Math.min(currentTime, duration)}
+              onChange={(e) => seekTo(Number(e.target.value))}
+              style={{ width: '100%', accentColor: '#f3c969', cursor: 'pointer' }}
+              aria-label={t(['Позиция трека', 'Трек орны'])}
+            />
+            <div className="sp-times">
+              <span>{formatTimecode(currentTime)}</span>
+              <span>{formatTimecode(duration)}</span>
+            </div>
+          </div>
+
+          {/* Controls */}
+          <div className="sp-controls" style={{ gap: 14 }}>
+            <button type="button" className="sp-icon" aria-label={t(['Сначала', 'Басынан'])} onClick={() => seekTo(0)}>
+              <RotateCcw size={18} />
+            </button>
+            <button type="button" className="sp-icon" aria-label={t(['Предыдущая строка', 'Алдыңғы жол'])} onClick={() => jumpLine(activeLineIdx - 1)}>
+              <SkipBack size={22} />
+            </button>
+            <button
+              type="button"
+              className="sp-play"
+              style={{ background: '#f3c969', color: '#16120a' }}
+              aria-label={playing ? t(['Пауза', 'Кідіріс']) : t(['Играть', 'Ойнату'])}
+              onClick={toggle}
+            >
+              {playing ? <Pause size={26} fill="currentColor" /> : <Play size={26} fill="currentColor" style={{ marginLeft: 3 }} />}
+            </button>
+            <button type="button" className="sp-icon" aria-label={t(['Следующая строка', 'Келесі жол'])} onClick={() => jumpLine(activeLineIdx + 1)}>
+              <SkipForward size={22} />
+            </button>
+            <button
+              type="button"
+              className="sp-icon"
+              style={{ color: loopLine ? '#f3c969' : undefined }}
+              aria-label={t(['Повтор строки', 'Жолды қайталау'])}
+              onClick={() => setLoopLine((v) => !v)}
+            >
+              <Repeat size={18} />
+            </button>
+          </div>
+
+          {/* Speed + Fine Sync Offset + YouTube Direct Link */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+            <div className="sp-sync-nudge">
+              <span>{t(['Синхрон:', 'Синхрон:'])} {syncOffset >= 0 ? `+${syncOffset.toFixed(1)}s` : `${syncOffset.toFixed(1)}s`}</span>
+              <button type="button" onClick={() => setSyncOffset((s) => Math.round((s - 0.5) * 10) / 10)}>−0.5</button>
+              <button type="button" onClick={() => setSyncOffset((s) => Math.round((s + 0.5) * 10) / 10)}>+0.5</button>
+            </div>
+            <div style={{ display: 'flex', gap: 6 }}>
+              {([0.75, 1] as const).map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => {
+                    setRate(r);
+                    if (useHtmlAudio && activeAudio) activeAudio.playbackRate = r;
+                    else yt.setRate(r);
+                  }}
+                  style={{
+                    border: 0,
+                    borderRadius: 999,
+                    padding: '5px 10px',
+                    background: rate === r ? '#f3c969' : 'rgba(255,255,255,0.12)',
+                    color: rate === r ? '#16120a' : '#fff',
+                    font: '800 11px/1 var(--b-font-text)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {r}×
+                </button>
+              ))}
+              {song.youtubeId && (
+                <a
+                  href={`https://www.youtube.com/watch?v=${song.youtubeId}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4,
+                    borderRadius: 999,
+                    padding: '5px 9px',
+                    background: 'rgba(255,255,255,0.1)',
+                    color: '#fff',
+                    font: '700 11px/1 var(--b-font-text)',
+                    textDecoration: 'none',
+                  }}
+                >
+                  YT <ExternalLink size={10} />
+                </a>
+              )}
+            </div>
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          {itunes.previewUrl && (
-            <button type="button" className="ws-bank-btn" style={{ background: '#b9ecc5', color: '#103a1c', borderColor: '#1f5c31' }} onClick={togglePreview}>
-              {previewPlaying ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-              {previewPlaying ? t(['Пауза (30с)', 'Кідіріс (30с)']) : t(['Превью трека (30с)', 'Ән үзіндісі (30с)'])}
-            </button>
-          )}
-          {song.youtubeId && (
-            <button type="button" className="ws-mode-pill" aria-pressed={showVideo} onClick={() => setShowVideo((v) => !v)}>
-              <Youtube size={14} aria-hidden="true" />
-              {showVideo ? t(['Скрыть YouTube', 'YouTube жасыру']) : t(['Полный трек (YouTube)', 'Толық ән (YouTube)'])}
-            </button>
-          )}
-          <a href={song.youtubeId ? `https://www.youtube.com/watch?v=${song.youtubeId}` : ytSearch} target="_blank" rel="noreferrer" className="ws-mode-pill" style={{ textDecoration: 'none' }}>
-            YouTube <ExternalLink size={12} aria-hidden="true" />
-          </a>
-        </div>
-      </div>
+        {/* Right: Kinetic Live Synced LRC Lyrics (Every Word Clickable -> Google Translate!) */}
+        <div className="sp-kinetic-box">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+            <span style={{ font: '800 13px/1 var(--b-font-text)', color: '#f3c969', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <Globe size={14} aria-hidden="true" />
+              {t([`Полный текст (${song.lines.length} строк) · Клик по слову = Google Переводчик`, `Толық мәтін (${song.lines.length} жол) · Сөзді бас = Google Аудармашы`])}
+            </span>
+          </div>
 
-      {showVideo && song.youtubeId && (
-        <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', borderRadius: 14, overflow: 'hidden', background: '#141210' }}>
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${song.youtubeId}?rel=0`}
-            title={`${artist} - ${song.title}`}
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        </div>
-      )}
-
-      {/* Pastel Marker Toolbar + Line Translation Toggle */}
-      <MarkerToolbar
-        activeMarker={activeMarker}
-        onPickMarker={setActiveMarker}
-        brushMode={brushMode}
-        onToggleBrush={setBrushMode}
-        savedCount={wordBank.savedCount}
-        onOpenBank={onOpenBank}
-      />
-
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
-        <span style={{ fontSize: 11.5, fontWeight: 800, color: '#625b50', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-          {t(['Перевод строк:', 'Жол аудармасы:'])}
-        </span>
-        {(
-          [
-            ['both', 'KZ + RU'],
-            ['kz', '🇰🇿 Қазақша'],
-            ['ru', '🇷🇺 Русский'],
-            ['none', t(['Только EN', 'Тек EN'])],
-          ] as Array<['both' | 'kz' | 'ru' | 'none', string]>
-        ).map(([m, lbl]) => (
-          <button
-            key={m}
-            type="button"
-            className="ws-mode-pill"
-            aria-pressed={showTr === m}
-            style={{ minHeight: 30, padding: '0 10px', fontSize: 12 }}
-            onClick={() => setShowTr(m)}
-          >
-            {lbl}
-          </button>
-        ))}
-      </div>
-
-      {/* Split Layout: Interactive Lyrics + Sticky KZ/RU Word Translator */}
-      <div className="cm-workspace">
-        <div style={{ display: 'grid', gap: 10 }}>
-          {song.lines.map((line, idx) => (
-            <div
-              key={idx}
-              style={{
-                display: 'grid',
-                gap: 6,
-                padding: '13px 15px',
-                borderRadius: 16,
-                border: '1.5px solid #e3dacb',
-                background: '#ffffff',
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-                <span style={{ fontSize: 11, fontWeight: 800, color: '#8a7f70', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                  {line.section || `${t(['Строка', 'Жол'])} ${idx + 1}`}
-                </span>
-                <button
-                  type="button"
-                  className="ws-mode-pill"
-                  style={{ minHeight: 28, padding: '0 9px', fontSize: 11.5 }}
-                  onClick={() => speakText(plainLine(line.text), { rate: 0.88 })}
+          <div className="sp-kinetic-scroll" ref={scrollBoxRef}>
+            {song.lines.map((line, i) => {
+              const isLive = i === activeLineIdx;
+              const isPast = activeLineIdx >= 0 && i < activeLineIdx;
+              const tSec = times[i];
+              return (
+                <div
+                  key={i}
+                  ref={isLive ? liveElRef : undefined}
+                  className="sp-lrc-row"
+                  data-live={isLive || undefined}
+                  data-past={isPast || undefined}
                 >
-                  <Volume2 size={12} aria-hidden="true" /> {t(['Произнести', 'Оқу'])}
-                </button>
-              </div>
-              <p style={{ margin: 0, font: '700 clamp(16px, 2vw, 18.5px)/1.55 var(--b-font-text)', color: '#1f1d1a' }}>
-                <InteractiveLine
-                  sourceId={song.id}
-                  lineIdx={idx}
-                  text={line.text}
-                  highlights={wordBank.highlights}
-                  selectedTokenKey={selectedTokenKey}
-                  isSaved={wordBank.isSaved}
-                  onWordClick={handleWordClick}
-                />
-              </p>
-              {showTr !== 'none' && (line.kk || line.ru) && (
-                <div style={{ display: 'grid', gap: 3, paddingTop: 6, borderTop: '1px dashed #e6ddce', fontSize: 13.5, color: '#5d564b', fontWeight: 600 }}>
-                  {(showTr === 'both' || showTr === 'kz') && line.kk && <span>🇰🇿 {line.kk}</span>}
-                  {(showTr === 'both' || showTr === 'ru') && line.ru && <span>🇷🇺 {line.ru}</span>}
+                  <button
+                    type="button"
+                    className="sp-lrc-time"
+                    title={t(['Перемотать сюда', 'Осы жерге өту'])}
+                    onClick={() => jumpLine(i)}
+                  >
+                    {typeof tSec === 'number' ? formatTimecode(tSec) : `${i + 1}`}
+                  </button>
+                  <p className="sp-lrc-text">
+                    <InteractiveLine
+                      sourceId={song.id}
+                      lineIdx={i}
+                      text={line.text}
+                      highlights={wordBank.highlights}
+                      selectedTokenKey={selectedTokenKey}
+                      isSaved={wordBank.isSaved}
+                      onWordClick={handleWordClick}
+                    />
+                  </p>
                 </div>
-              )}
-            </div>
-          ))}
+              );
+            })}
+          </div>
         </div>
+      </div>
 
-        <div className="cm-sticky-insp">
-          <WordInspectorCard
-            resolved={selectedWord}
-            tokenKey={selectedTokenKey}
-            currentMarker={selectedTokenKey ? (wordBank.highlights[selectedTokenKey] ?? null) : null}
-            saved={selectedWord ? wordBank.isSaved(selectedWord.lemma || selectedWord.surface) : false}
-            sourceKind="song"
-            sourceId={song.id}
-            sourceTitle={`${artist} — ${song.title}`}
-            glossaryHints={song.glossary}
-            onPickGlossaryWord={handlePickGloss}
-            onSetHighlight={wordBank.setHighlight}
-            onSaveWord={wordBank.saveWord}
-            onRemoveWord={wordBank.removeWord}
-          />
-        </div>
+      {/* Bottom: Pastel Marker Toolbar + Live Google Translate Word Card */}
+      <div
+        style={{
+          display: 'grid',
+          gap: 14,
+          padding: 18,
+          borderRadius: 20,
+          background: '#faf7f0',
+          color: '#1f1d1a',
+          border: '1.5px solid #e3dacb',
+        }}
+      >
+        <MarkerToolbar
+          activeMarker={activeMarker}
+          onPickMarker={setActiveMarker}
+          brushMode={brushMode}
+          onToggleBrush={setBrushMode}
+          savedCount={wordBank.savedCount}
+          onOpenBank={onOpenBank}
+        />
+        <WordInspectorCard
+          resolved={selectedWord}
+          tokenKey={selectedTokenKey}
+          currentMarker={selectedTokenKey ? (wordBank.highlights[selectedTokenKey] ?? null) : null}
+          saved={selectedWord ? wordBank.isSaved(selectedWord.lemma || selectedWord.surface) : false}
+          sourceKind="song"
+          sourceId={song.id}
+          sourceTitle={`${artist} — ${song.title}`}
+          glossaryHints={song.glossary}
+          onPickGlossaryWord={handlePickGloss}
+          onSetHighlight={wordBank.setHighlight}
+          onSaveWord={wordBank.saveWord}
+          onRemoveWord={wordBank.removeWord}
+          onResumePlayback={!playing ? play : undefined}
+        />
       </div>
     </div>
   );
 }
 
-// ---------- Mode 2: Karaoke ----------
-
-function Karaoke({ song, itunes }: { song: Song; itunes: ItunesInfo }) {
-  const { t } = useIeltsLang();
-  const { audio, playLine, playSong, stop } = usePlayer(song, itunes.previewUrl);
-  const [line, setLine] = useState(-1);
-  const [sounding, setSounding] = useState(false);
-  const [frac, setFrac] = useState(0);
-  const [now, setNow] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const [showYoutube, setShowYoutube] = useState(false);
-  const playingRef = useRef(false);
-  const liveRef = useRef<HTMLParagraphElement>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
-  const timed = hasTimes(song);
-  const hasPreview = !timed && !!itunes.previewUrl;
-  const n = song.lines.length;
-  const artist = songArtistName(song);
-
-  useEffect(() => {
-    const box = boxRef.current; const live = liveRef.current;
-    if (box && live) box.scrollTo({ top: live.offsetTop - box.clientHeight / 2 + live.clientHeight / 2, behavior: 'smooth' });
-  }, [line]);
-  useEffect(() => () => { playingRef.current = false; stop(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => {
-    const a = audio.current;
-    if (!a) return;
-    const on = () => setSounding(true);
-    const off = () => setSounding(false);
-    a.addEventListener('playing', on);
-    a.addEventListener('pause', off);
-    a.addEventListener('waiting', off);
-    return () => { a.removeEventListener('playing', on); a.removeEventListener('pause', off); a.removeEventListener('waiting', off); };
-  }, [audio, song, itunes.previewUrl]);
-
-  useEffect(() => {
-    if ((!timed && !hasPreview) || !playing) return;
-    let raf = 0;
-    const tick = () => {
-      const a = audio.current;
-      if (a) {
-        const at = a.currentTime;
-        setNow(at);
-        if (timed) {
-          const times = song.times!;
-          let i = -1;
-          for (let k = 0; k < times.length; k++) if (at >= times[k]) i = k;
-          const end = i + 1 < times.length ? times[i + 1] : a.duration || at + 4;
-          setLine(i);
-          setFrac(i >= 0 ? Math.min(1, (at - times[i]) / Math.max(0.5, (end - times[i]) * 0.85)) : 0);
-        } else if (a.duration) {
-          const idx = Math.min(n - 1, Math.floor((at / a.duration) * n));
-          setLine(idx);
-          setFrac(1);
-        }
-        if (a.ended) { setPlaying(false); return; }
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [timed, hasPreview, playing, audio, song, n]);
-
-  const fromLine = (i: number) => {
-    if (i >= n) { playingRef.current = false; setPlaying(false); setLine(n); return; }
-    setLine(i); setFrac(1);
-    playLine(i, () => { if (playingRef.current) fromLine(i + 1); });
-  };
-  const jump = (i: number) => {
-    const to = Math.max(0, Math.min(n - 1, i));
-    if (timed && audio.current) { audio.current.currentTime = song.times![to]; if (!playing) { setLine(to); setFrac(0); } return; }
-    if (playing && !hasPreview) fromLine(to);
-    else { setLine(to); setFrac(1); playLine(to); }
-  };
-  const toggle = () => {
-    if (playing) { playingRef.current = false; setPlaying(false); stop(); return; }
-    playingRef.current = true; setPlaying(true);
-    if ((timed || hasPreview) && audio.current) { playSong(line < 0 ? 0 : null); return; }
-    fromLine(line < 0 || line >= n ? 0 : line);
-  };
-  const restart = () => {
-    playingRef.current = false; setPlaying(false); stop(); setLine(-1); setNow(0);
-    if (audio.current) audio.current.currentTime = 0;
-  };
-
-  const duration = timed || hasPreview ? audio.current?.duration ?? 0 : n;
-  const pos = timed || hasPreview ? now : Math.max(0, line + (playing ? 0.5 : 0));
-  const pct = duration ? Math.min(100, (pos / duration) * 100) : 0;
-
-  return (
-    <div className="sp-now">
-      <div className="sp-now-top">
-        <Cover song={song} size="lg" artworkUrl={itunes.artworkUrl} />
-        <div className="sp-now-meta">
-          <span className="sp-label">
-            {playing
-              ? ((timed || hasPreview) && !sounding ? t(['Загружаем аудио…', 'Аудио жүктелуде…']) : t(['Сейчас играет', 'Қазір ойнап тұр']))
-              : (artist === 'ҰБТ SQUAD' ? t(['Оригинальная песня', 'Түпнұсқа ән']) : `${artist} · ${song.year ?? 'Hit'}`)}
-          </span>
-          <h1 lang="en">{song.title}</h1>
-          <p><b className="sp-artist"><BadgeCheck size={15} aria-hidden="true" /> {artist}</b> · {song.cefr} · {t(song.grammar)}</p>
-          <p className="sp-credit">{t(song.about)}</p>
-          {song.youtubeId && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>
-              <button
-                type="button"
-                className="sp-pills-inline"
-                onClick={() => { stop(); setPlaying(false); setShowYoutube((v) => !v); }}
-                style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 6, minHeight: 34, padding: '0 13px',
-                  borderRadius: 999, border: 0, background: showYoutube ? '#fff' : 'rgba(255,255,255,.16)',
-                  color: showYoutube ? '#000' : '#fff', font: '700 13px/1 var(--b-font-text)', cursor: 'pointer',
-                }}
-              >
-                <Youtube size={15} aria-hidden="true" />
-                {showYoutube ? t(['Скрыть полный клип', 'Клипті жасыру']) : t(['Слушать полностью (YouTube)', 'Толық тыңдау (YouTube)'])}
-              </button>
-              <a
-                href={`https://www.youtube.com/watch?v=${song.youtubeId}`}
-                target="_blank"
-                rel="noreferrer"
-                style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 5, minHeight: 34, padding: '0 12px',
-                  borderRadius: 999, background: 'rgba(255,255,255,.10)', color: '#fff', textDecoration: 'none',
-                  font: '700 12.5px/1 var(--b-font-text)',
-                }}
-              >
-                YouTube <ExternalLink size={12} aria-hidden="true" />
-              </a>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {showYoutube && song.youtubeId && (
-        <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', borderRadius: 14, overflow: 'hidden', background: '#000' }}>
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${song.youtubeId}?rel=0`}
-            title={`${artist} - ${song.title}`}
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        </div>
-      )}
-
-      <div className="sp-progress" role="slider" aria-label={t(['Позиция', 'Орын'])} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)} tabIndex={0}
-        onClick={(e) => {
-          const r = e.currentTarget.getBoundingClientRect();
-          const f = (e.clientX - r.left) / r.width;
-          if ((timed || hasPreview) && audio.current) audio.current.currentTime = f * (audio.current.duration || 0);
-          else jump(Math.floor(f * n));
-        }}>
-        <i style={{ width: `${pct}%` }} />
-      </div>
-      <div className="sp-times">
-        <span>{timed || hasPreview ? clock(now) : `${Math.max(0, Math.min(n, line + 1))}`}</span>
-        <span>{timed || hasPreview ? clock(duration) : `${n}`}</span>
-      </div>
-
-      <div className="sp-controls">
-        <button type="button" className="sp-icon" aria-label={t(['С начала', 'Басынан'])} onClick={restart}><RotateCcw size={20} /></button>
-        <button type="button" className="sp-icon" aria-label={t(['Предыдущая строка', 'Алдыңғы жол'])} onClick={() => jump(line - 1)}><SkipBack size={24} /></button>
-        <button type="button" className="sp-play" aria-label={playing ? t(['Пауза', 'Кідіріс']) : t(['Играть', 'Ойнату'])} onClick={toggle}>{playing ? <Pause size={28} fill="currentColor" /> : <Play size={28} fill="currentColor" style={{ marginLeft: 3 }} />}</button>
-        <button type="button" className="sp-icon" aria-label={t(['Следующая строка', 'Келесі жол'])} onClick={() => jump(line + 1)}><SkipForward size={24} /></button>
-        <span className="sp-icon sp-icon--ghost" aria-hidden="true"><Music size={20} /></span>
-      </div>
-
-      <section className="sp-lyrics" style={songVars(song)} aria-label={t(['Текст песни', 'Ән мәтіні'])}>
-        <span className="sp-lyrics-title">{t(['Текст · Нажми на строку, чтобы прослушать произношение', 'Мәтін · Айтылымын тыңдау үшін жолды бас'])}</span>
-        <div className="sp-lyrics-scroll" ref={boxRef} lang="en">
-          {song.lines.map((l, i) => {
-            const words = plainLine(l.text).split(' ');
-            const lit = i === line ? Math.ceil(words.length * frac) : i < line ? words.length : 0;
-            return (
-              <p key={i} ref={i === line ? liveRef : undefined} data-live={i === line || undefined} data-past={i < line || undefined} onClick={() => jump(i)}>
-                {words.map((w, k) => <span key={k} data-lit={k < lit || undefined}>{w} </span>)}
-                {(l.ru || l.kk) && (
-                  <small style={{ display: 'block', fontSize: 13, fontWeight: 600, opacity: 0.78, marginTop: 2 }} lang="ru">
-                    {l.kk ? `🇰🇿 ${l.kk}` : ''}{l.kk && l.ru ? ' · ' : ''}{l.ru ? `🇷🇺 ${l.ru}` : ''}
-                  </small>
-                )}
-              </p>
-            );
-          })}
-        </div>
-      </section>
-      {hasPreview && (
-        <p className="sp-note">
-          {t([
-            'Сейчас играет официальное 30-секундное аудио-превью (Apple Music). Нажми «Слушать полностью (YouTube)» выше для полной песни или перейди во вкладку «Разбор & Маркеры», чтобы кликать и выделять каждое слово!',
-            'Қазір ресми 30 секундтық аудио-превью ойнап тұр. Толық әнді тыңдау үшін жоғарыдағы «Толық тыңдау (YouTube)» батырмасын бас немесе әр сөзді аударып белгілеу үшін «Талдау & Маркер» бөліміне өт!',
-          ])}
-        </p>
-      )}
-    </div>
-  );
-}
-
-// ---------- Mode 3: Gap game ----------
+// ---------- Mode 2: Gap game ----------
 
 function GapGame({ song, onScore }: { song: Song; onScore: (pct: number) => void }) {
   const { t } = useIeltsLang();
-  const { playLine, stop } = usePlayer(song);
   const [level, setLevel] = useState<Level>('easy');
   const [started, setStarted] = useState(false);
   const [line, setLine] = useState(0);
@@ -768,19 +614,29 @@ function GapGame({ song, onScore }: { song: Song; onScore: (pct: number) => void
   const [streak, setStreak] = useState(0);
   const [shake, setShake] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const voiceRef = useRef<SpeakHandle | null>(null);
 
-  const gaps = useMemo(() => song.lines.map((l, i) => tokenize(l.text).map((tok, k) => (isGap(song, i, k, tok, level) ? k : -1)).filter((k) => k >= 0)), [song, level]);
+  const studyLines = useMemo(() => song.lines.slice(0, 16), [song.lines]);
+  const gaps = useMemo(
+    () => studyLines.map((l, i) => tokenize(l.text).map((tok, k) => (isGap(song, i, k, tok, level) ? k : -1)).filter((k) => k >= 0)),
+    [song, studyLines, level],
+  );
   const total = gaps.reduce((n, g) => n + g.length, 0);
   const done = Object.keys(filled).length;
   const right = Object.values(filled).filter((v) => v === 'ok').length;
-  const finished = started && line >= song.lines.length;
+  const finished = started && line >= studyLines.length;
   const nextGap = !finished ? gaps[line]?.find((k) => !filled[`${line}:${k}`]) : undefined;
 
-  useEffect(() => () => stop(), []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => voiceRef.current?.cancel(), []);
   useEffect(() => { if (finished) onScore(total ? Math.round((right / total) * 100) : 100); }, [finished]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { input.current?.focus(); }, [line, nextGap]);
 
-  const goLine = (i: number) => { setLine(i); setValue(''); if (i < song.lines.length) playLine(i); };
+  const speakLine = (i: number) => {
+    voiceRef.current?.cancel();
+    if (studyLines[i]) voiceRef.current = speakText(plainLine(studyLines[i].text), { rate: 0.9 });
+  };
+  const goLine = (i: number) => { setLine(i); setValue(''); if (i < studyLines.length) speakLine(i); };
+
   useEffect(() => {
     if (!started || finished || nextGap !== undefined) return;
     const timer = window.setTimeout(() => goLine(line + 1), 900);
@@ -789,7 +645,7 @@ function GapGame({ song, onScore }: { song: Song; onScore: (pct: number) => void
 
   const submit = (skip = false) => {
     if (nextGap === undefined) return;
-    const tok = tokenize(song.lines[line].text)[nextGap];
+    const tok = tokenize(studyLines[line].text)[nextGap];
     if (skip || norm(value) === norm(tok.word)) {
       setFilled((f) => ({ ...f, [`${line}:${nextGap}`]: skip ? 'miss' : 'ok' }));
       setStreak((s) => (skip ? 0 : s + 1));
@@ -800,7 +656,7 @@ function GapGame({ song, onScore }: { song: Song; onScore: (pct: number) => void
   if (!started) {
     return (
       <div className="il-stack">
-        <p className="il-lead">{t(['Песня играет по строке. Впиши пропущенные слова на слух. Чем выше уровень, тем больше пропусков.', 'Ән жолма-жол ойнайды. Тыңдап, түсіп қалған сөздерді жаз. Деңгей жоғары болған сайын, бос орын көбейеді.'])}</p>
+        <p className="il-lead">{t(['Впиши пропущенные слова на слух по реальным строкам трека.', 'Әннің нақты жолдары бойынша түсіп қалған сөздерді жаз.'])}</p>
         <div className="il-seg" role="group" aria-label={t(['Уровень', 'Деңгей'])}>
           {LEVELS.map((l) => <button key={l.id} type="button" aria-pressed={level === l.id} onClick={() => setLevel(l.id)}>{t(l.name)}</button>)}
         </div>
@@ -815,7 +671,7 @@ function GapGame({ song, onScore }: { song: Song; onScore: (pct: number) => void
     return (
       <div className="il-stack">
         <h2 className="il-h2">{pct}%</h2>
-        <p className="il-lead">{t([`Угадано на слух: ${right} из ${total}.`, `Тыңдап табылды: ${right} / ${total}.`])} {pct >= 80 ? t(['Попробуй уровень выше!', 'Жоғарырақ деңгейді байқап көр!']) : t(['Послушай караоке ещё раз и повтори.', 'Караокені тағы тыңдап, қайтала.'])}</p>
+        <p className="il-lead">{t([`Угадано: ${right} из ${total}.`, `Табылды: ${right} / ${total}.`])}</p>
         <div className="il-btn-row"><button type="button" className="b-btn" onClick={() => setStarted(false)}><RotateCcw size={16} aria-hidden="true" /> {t(['Ещё раз', 'Тағы бір рет'])}</button></div>
       </div>
     );
@@ -824,12 +680,12 @@ function GapGame({ song, onScore }: { song: Song; onScore: (pct: number) => void
   return (
     <div className="il-stack">
       <div className="il-row">
-        <span className="il-chip il-chip--paper">{line + 1}/{song.lines.length}</span>
+        <span className="il-chip il-chip--paper">{line + 1}/{studyLines.length}</span>
         <span className="il-chip il-chip--paper">{done}/{total}</span>
         {streak >= 3 && <span className="il-chip il-chip--tone">🔥 {streak}</span>}
       </div>
       <div className="il-song-lyrics il-song-game" lang="en">
-        {song.lines.slice(Math.max(0, line - 2), line + 1).map((l, off) => {
+        {studyLines.slice(Math.max(0, line - 2), line + 1).map((l, off) => {
           const i = Math.max(0, line - 2) + off;
           return (
             <p key={i} data-live={i === line || undefined} data-past={i < line || undefined}>
@@ -850,25 +706,25 @@ function GapGame({ song, onScore }: { song: Song; onScore: (pct: number) => void
         </form>
       )}
       <div className="il-btn-row">
-        <button type="button" className="b-btn b-btn--paper" onClick={() => playLine(line)}><RotateCcw size={16} aria-hidden="true" /> {t(['Повторить строку', 'Жолды қайталау'])}</button>
+        <button type="button" className="b-btn b-btn--paper" onClick={() => speakLine(line)}><RotateCcw size={16} aria-hidden="true" /> {t(['Повторить строку', 'Жолды қайталау'])}</button>
         {nextGap !== undefined && <button type="button" className="b-btn b-btn--paper" onClick={() => submit(true)}><SkipForward size={16} aria-hidden="true" /> {t(['Показать слово', 'Сөзді көрсету'])}</button>}
       </div>
     </div>
   );
 }
 
-// ---------- Mode 4: Sing along ----------
+// ---------- Mode 3: Sing along ----------
 
 function SingAlong({ song }: { song: Song }) {
   const { t } = useIeltsLang();
-  const { playLine, stop } = usePlayer(song);
   const [line, setLine] = useState(0);
   const [heard, setHeard] = useState('');
   const [listening, setListening] = useState(false);
   const rec = useRef<any>(null);
+  const voiceRef = useRef<SpeakHandle | null>(null);
   const Recognition = typeof window !== 'undefined' ? ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition) : null;
 
-  useEffect(() => () => { stop(); try { rec.current?.abort(); } catch { /* already stopped */ } }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => { voiceRef.current?.cancel(); try { rec.current?.abort(); } catch { /* ignore */ } }, []);
 
   const target = plainLine(song.lines[line].text).split(' ');
   const said = new Set(heard.split(/\s+/).map(norm).filter(Boolean));
@@ -877,8 +733,8 @@ function SingAlong({ song }: { song: Song }) {
 
   const listen = () => {
     if (!Recognition) return;
-    if (listening) { try { rec.current?.stop(); } catch { /* stopped */ } return; }
-    stop();
+    if (listening) { try { rec.current?.stop(); } catch { /* ignore */ } return; }
+    voiceRef.current?.cancel();
     const r = new Recognition();
     r.lang = 'en-GB'; r.interimResults = true; r.continuous = false;
     r.onresult = (e: any) => { let s = ''; for (let i = 0; i < e.results.length; i++) s += `${e.results[i][0].transcript} `; setHeard(s.trim()); };
@@ -892,7 +748,7 @@ function SingAlong({ song }: { song: Song }) {
 
   return (
     <div className="il-stack">
-      <p className="il-lead">{t(['Послушай строку, потом нажми на микрофон и спой или скажи её. Зелёные слова распознаны.', 'Жолды тыңда, сосын микрофонды басып, айт не ән сал. Жасыл сөздер танылды.'])}</p>
+      <p className="il-lead">{t(['Послушай строку, нажми микрофон и спой её. Зелёные слова распознаны.', 'Жолды тыңда, микрофонды басып айт. Жасыл сөздер танылды.'])}</p>
       <span className="il-chip il-chip--paper">{line + 1}/{song.lines.length}</span>
       <p className="il-song-sing" lang="en">
         {target.map((w, k) => <span key={k} data-hit={heard ? (said.has(norm(w)) ? 'yes' : 'no') : undefined}>{w} </span>)}
@@ -900,7 +756,7 @@ function SingAlong({ song }: { song: Song }) {
       {heard && <p className="il-muted" lang="en">{t(['Услышано:', 'Естілді:'])} {heard}</p>}
       {pct !== null && !listening && <span className="il-chip il-chip--tone">{pct}%</span>}
       <div className="il-btn-row">
-        <button type="button" className="b-btn b-btn--paper" onClick={() => playLine(line)}><Play size={16} aria-hidden="true" /> {t(['Послушать', 'Тыңдау'])}</button>
+        <button type="button" className="b-btn b-btn--paper" onClick={() => { voiceRef.current = speakText(plainLine(song.lines[line].text), { rate: 0.9 }); }}><Play size={16} aria-hidden="true" /> {t(['Послушать', 'Тыңдау'])}</button>
         <button type="button" className="b-btn" onClick={listen}>{listening ? <><MicOff size={16} aria-hidden="true" /> {t(['Стоп', 'Тоқта'])}</> : <><Mic size={16} aria-hidden="true" /> {t(['Спеть', 'Айту'])}</>}</button>
         <button type="button" className="b-btn b-btn--paper" disabled={line >= song.lines.length - 1} onClick={() => { setHeard(''); setLine((l) => l + 1); }}><SkipForward size={16} aria-hidden="true" /> {t(['Дальше', 'Келесі'])}</button>
       </div>
@@ -908,30 +764,9 @@ function SingAlong({ song }: { song: Song }) {
   );
 }
 
-// ---------- timing tool (owner only: ?songsync=1) ----------
+// ---------- SongView & Playlist Catalog ----------
 
-function SyncTool({ song }: { song: Song }) {
-  const a = useRef<HTMLAudioElement | null>(null);
-  const [marks, setMarks] = useState<number[]>([]);
-  useEffect(() => { const { el, release } = songAudio(song.id); a.current = el; return release; }, [song]);
-  const mark = () => { if (a.current && marks.length < song.lines.length) setMarks((m) => [...m, Math.round(a.current!.currentTime * 100) / 100]); };
-  useEffect(() => { const on = (e: KeyboardEvent) => { if (e.code === 'Space') { e.preventDefault(); mark(); } }; window.addEventListener('keydown', on); return () => window.removeEventListener('keydown', on); });
-  return (
-    <section className="il-paper il-stack" data-tone="yellow">
-      <h2 className="il-h3">Sync: {song.id}</h2>
-      <div className="il-btn-row">
-        <button type="button" className="b-btn" onClick={() => { setMarks([]); if (a.current) { a.current.currentTime = 0; void a.current.play(); } }}>Play from start</button>
-        <button type="button" className="b-btn b-btn--paper" onClick={mark}>Mark line (Space)</button>
-      </div>
-      <p lang="en">{marks.length < song.lines.length ? `Next: ${plainLine(song.lines[marks.length].text)}` : 'All lines marked'}</p>
-      <textarea className="il-input" rows={3} readOnly value={JSON.stringify(marks)} />
-    </section>
-  );
-}
-
-// ---------- screens ----------
-
-type Mode = 'study' | 'karaoke' | 'game' | 'sing';
+type Mode = 'vinyl' | 'game' | 'sing';
 const SCORE_KEY = 'ielts-songs-v1';
 const readScores = (): Record<string, number> => { try { return JSON.parse(localStorage.getItem(SCORE_KEY) ?? '{}'); } catch { return {}; } };
 
@@ -949,16 +784,13 @@ function SongView({
   wordBank: ReturnType<typeof useWordBank>;
 }) {
   const { t } = useIeltsLang();
-  const [mode, setMode] = useState<Mode>('study');
-  const itunes = useItunesTrack(song);
-  const sync = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('songsync') && song.audio;
+  const [mode, setMode] = useState<Mode>('vinyl');
+  const artist = songArtistName(song);
   const modes: Array<[Mode, [string, string]]> = [
-    ['study', ['Разбор & Маркеры', 'Талдау & Маркер']],
-    ['karaoke', ['Караоке', 'Караоке']],
+    ['vinyl', ['Винил · Синхрон & Google', 'Винил · Синхрон & Google']],
     ['game', ['Впиши слово', 'Сөзді жаз']],
     ['sing', ['Спой сам', 'Өзің айт']],
   ];
-  const artist = songArtistName(song);
 
   return (
     <div className="il-view sp" style={songVars(song)}>
@@ -971,27 +803,24 @@ function SongView({
       <div className="sp-pills" role="group" aria-label={t(['Режим', 'Режим'])}>
         {modes.map(([id, name]) => (
           <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)}>
-            {id === 'study' && <Highlighter size={13} style={{ marginRight: 6, verticalAlign: -2 }} aria-hidden="true" />}
             {t(name)}
           </button>
         ))}
       </div>
-      {mode === 'study' && <LyricStudy key={song.id} song={song} itunes={itunes} wordBank={wordBank} onOpenBank={onOpenBank} />}
-      {mode === 'karaoke' && <Karaoke key={song.id} song={song} itunes={itunes} />}
-      {(mode === 'game' || mode === 'sing') && (
+      {mode === 'vinyl' && <VinylSyncStage key={song.id} song={song} wordBank={wordBank} onOpenBank={onOpenBank} />}
+      {mode !== 'vinyl' && (
         <div className="sp-mini">
-          <Cover song={song} size="sm" artworkUrl={itunes.artworkUrl} />
+          <Cover song={song} size="sm" />
           <div><strong lang="en">{song.title}</strong><span>{artist} · {song.cefr} · {t(song.grammar)}</span></div>
         </div>
       )}
       {mode === 'game' && <div className="sp-panel"><GapGame key={song.id} song={song} onScore={onScore} /></div>}
       {mode === 'sing' && <div className="sp-panel"><SingAlong key={song.id} song={song} /></div>}
-      {sync && <SyncTool song={song} />}
     </div>
   );
 }
 
-/** «SQUAD Songs»: 50 songs — 6 SQUAD Originals + 44 iconic hits across Lana Del Rey, Steve Lacy, Arctic Monkeys, Sia, Michael Jackson, Akon, The Weeknd & The Neighbourhood. */
+/** SQUAD Vinyl Sync Studio — 50 Full-Length Tracks */
 export function SongsPlayer({ onBack, update }: TrainerProps) {
   const { t } = useIeltsLang();
   const [open, setOpen] = useState<Song | null>(null);
@@ -1000,20 +829,12 @@ export function SongsPlayer({ onBack, update }: TrainerProps) {
   const [search, setSearch] = useState('');
   const [showBank, setShowBank] = useState(false);
 
+  const wordBank = useWordBank((pts) => update((cur) => ({ ...cur, xp: cur.xp + pts })));
+
   useEffect(() => {
     document.getElementById('sq-main')?.scrollTo?.({ top: 0 });
     window.scrollTo({ top: 0 });
   }, [open, showBank]);
-
-  const wordBank = useWordBank((pts) => update((cur) => ({ ...cur, xp: cur.xp + pts })));
-
-  const save = (id: string, pct: number) => {
-    const first = scores[id] === undefined;
-    const next = { ...scores, [id]: Math.max(scores[id] ?? 0, pct) };
-    setScores(next);
-    try { localStorage.setItem(SCORE_KEY, JSON.stringify(next)); } catch { /* storage blocked */ }
-    if (first) update((c) => ({ ...c, xp: c.xp + 10 }));
-  };
 
   const filteredSongs = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -1050,6 +871,14 @@ export function SongsPlayer({ onBack, update }: TrainerProps) {
     }
     return unique.length ? unique : SONGS.slice(0, 4);
   }, [filteredSongs, artistFilter]);
+
+  const save = (id: string, pct: number) => {
+    const first = scores[id] === undefined;
+    const next = { ...scores, [id]: Math.max(scores[id] ?? 0, pct) };
+    setScores(next);
+    try { localStorage.setItem(SCORE_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+    if (first) update((c) => ({ ...c, xp: c.xp + 10 }));
+  };
 
   if (showBank) {
     return (
@@ -1101,21 +930,20 @@ export function SongsPlayer({ onBack, update }: TrainerProps) {
           ))}
         </div>
         <div className="sp-hero-text">
-          <span className="sp-label">{t(['IELTS Плейлист · 8 мировых артистов + Originals', 'IELTS Плейлист · 8 әлемдік әртіс + Originals'])}</span>
+          <span className="sp-label">{t(['SQUAD VINYL SYNC · ПОЛНЫЕ ТРЕКИ + ТОЧНЫЙ ТЕКСТ (.LRC)', 'SQUAD VINYL SYNC · ТОЛЫҚ ӘНДЕР + ДӘЛ МӘТІН (.LRC)'])}</span>
           <h1>SQUAD Songs</h1>
           <p>
             {t([
-              'Lana Del Rey, Steve Lacy, Arctic Monkeys, Sia, Michael Jackson, Akon, The Weeknd, The Neighbourhood и оригиналы ҰБТ SQUAD. Разбор каждого слова на KZ/RU, пастельные маркеры, караоке и игра на слух.',
-              'Lana Del Rey, Steve Lacy, Arctic Monkeys, Sia, Michael Jackson, Akon, The Weeknd, The Neighbourhood және ҰБТ SQUAD түпнұсқалары. Әр сөздің KZ/RU аудармасы, пастель маркерлер, караоке және тыңдалым ойыны.',
+              'Полные версии 50 треков (Lana Del Rey, Steve Lacy, Arctic Monkeys, Sia, Michael Jackson, Akon, The Weeknd, The Neighbourhood + ҰБТ SQUAD) с посекундным реальным текстом, крутящимся винилом и Google Переводчиком по клику на любое слово.',
+              '50 әннің толық нұсқасы: нақты секундтық мәтін, айналатын винил және кез келген сөзді басқанда Google Аудармашы (KZ + RU).',
             ])}
           </p>
           <span className="sp-hero-meta">
-            <b className="sp-artist"><BadgeCheck size={15} aria-hidden="true" /> ҰБТ SQUAD</b> · {SONGS.length} {t([ruForm(SONGS.length, ['песня', 'песни', 'песен']), 'ән'])} · A1–B2
+            <b className="sp-artist"><BadgeCheck size={15} aria-hidden="true" /> ҰБТ SQUAD</b> · {SONGS.length} {t([ruForm(SONGS.length, ['песня', 'песни', 'песен']), 'ән'])} · 100% Synced LRC
           </span>
         </div>
       </header>
 
-      {/* Artist filter chips + Search */}
       <div style={{ display: 'grid', gap: 12 }}>
         <div className="sp-pills" role="tablist" aria-label={t(['Выбор артиста', 'Әртісті таңдау'])}>
           {SONG_ARTISTS.map((a) => (
@@ -1136,13 +964,14 @@ export function SongsPlayer({ onBack, update }: TrainerProps) {
             <button
               type="button"
               className="sp-play sp-play--big"
+              style={{ background: '#f3c969', color: '#16120a' }}
               aria-label={t(['Открыть первую песню', 'Бірінші әнді ашу'])}
               onClick={() => filteredSongs[0] && setOpen(filteredSongs[0])}
             >
               <Play size={30} fill="currentColor" style={{ marginLeft: 3 }} />
             </button>
             <span className="sp-actions-hint">
-              {t([`Показано: ${filteredSongs.length} · Нажми на трек для разбора`, `Көрсетілді: ${filteredSongs.length} · Талдау үшін тректі бас`])}
+              {t([`Показано: ${filteredSongs.length} · Полные треки с точными таймкодами`, `Көрсетілді: ${filteredSongs.length} · Дәл таймкодты толық әндер`])}
             </span>
           </div>
 
@@ -1176,11 +1005,11 @@ export function SongsPlayer({ onBack, update }: TrainerProps) {
                   <strong lang="en">{song.title}</strong>
                   <span>
                     <em className="sp-badge">{song.cefr}</em>
-                    {artist} {song.year ? `· ${song.year}` : song.audio ? '· Original' : ''}
+                    {artist} · {song.lines.length} {t(['строк', 'жол'])} {song.durationSec ? `· ${formatTimecode(song.durationSec)}` : ''}
                   </span>
                 </span>
                 <span className="sp-track-gram">{t(song.grammar)}</span>
-                <span className="sp-track-score">{scores[song.id] !== undefined ? `${scores[song.id]}%` : '—'}</span>
+                <span className="sp-track-score">{scores[song.id] !== undefined ? `${scores[song.id]}%` : '▶'}</span>
               </button>
             </li>
           );

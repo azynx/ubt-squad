@@ -60,10 +60,20 @@ export interface CinemaItem {
   palette: [string, string, string];
   /** Poster emblem emoji / icon hint */
   motif: string;
-  /** Official trailer or famous clip YouTube ID */
+  /** Official trailer or famous clip YouTube ID (or full YouTube stream ID) */
   youtubeId: string;
   /** Fallback YouTube search query */
   youtubeQuery: string;
+  /** Full runtime badge, e.g. "1ч 53м" or "15 мин" */
+  runtimeLabel?: string;
+  /** Direct HTML5 full-movie video stream (.webm / .mp4) when available */
+  videoUrl?: string;
+  /** Direct CORS-enabled WebVTT / SRT full-movie English subtitle track URL */
+  subtitleUrl?: string;
+  /** Optional Russian WebVTT / SRT subtitle track URL */
+  subtitleRuUrl?: string;
+  /** Full-length badge flag (true = complete full movie/cartoon/episode, never trailer) */
+  isFullFeature?: boolean;
   /** 8-10 natural English dialogue lines with RU & KZ translations */
   lines: CinemaLine[];
   /** 8-12 key vocabulary / expressions from this scene */

@@ -810,39 +810,55 @@ let cachedExternalIndex: Map<string, WordGloss> | null = null;
 function getExternalIndex(): Map<string, WordGloss> {
   if (cachedExternalIndex) return cachedExternalIndex;
   const map = new Map<string, WordGloss>();
-  for (const deck of VOCAB_DECKS) {
-    for (const card of deck.cards) {
-      const key = card.en.toLowerCase().trim();
-      if (!map.has(key)) {
-        map.set(key, {
-          en: card.en,
-          pos: deck.cefr,
-          ru: card.ru,
-          kk: card.kk,
-          example: card.example,
-        });
+  try {
+    if (Array.isArray(VOCAB_DECKS)) {
+      for (const deck of VOCAB_DECKS) {
+        if (!deck || !Array.isArray(deck.cards)) continue;
+        for (const card of deck.cards) {
+          const rawEn =
+            typeof card?.en === 'string'
+              ? card.en
+              : typeof (card as unknown as { word?: unknown })?.word === 'string'
+                ? String((card as unknown as { word?: unknown }).word)
+                : '';
+          const key = rawEn.toLowerCase().trim();
+          if (key && !map.has(key)) {
+            map.set(key, {
+              en: rawEn,
+              pos: deck.cefr || 'word',
+              ru: typeof card?.ru === 'string' ? card.ru : '',
+              kk: typeof card?.kk === 'string' ? card.kk : '',
+              example: typeof card?.example === 'string' ? card.example : '',
+            });
+          }
+        }
       }
     }
-  }
-  for (const idm of IDIOMS) {
-    const key = idm.idiom.toLowerCase().trim();
-    if (!map.has(key)) {
-      map.set(key, {
-        en: idm.idiom,
-        pos: 'idiom',
-        ru: idm.ru,
-        kk: idm.kk,
-        example: idm.example,
-        ieltsTip: `Band 7.5+ (${idm.level})`,
-      });
+    if (Array.isArray(IDIOMS)) {
+      for (const idm of IDIOMS) {
+        const rawIdiom = typeof idm?.idiom === 'string' ? idm.idiom : '';
+        const key = rawIdiom.toLowerCase().trim();
+        if (key && !map.has(key)) {
+          map.set(key, {
+            en: rawIdiom,
+            pos: 'idiom',
+            ru: typeof idm?.ru === 'string' ? idm.ru : '',
+            kk: typeof idm?.kk === 'string' ? idm.kk : '',
+            example: typeof idm?.example === 'string' ? idm.example : '',
+            ieltsTip: idm?.level ? `Band 7.5+ (${idm.level})` : undefined,
+          });
+        }
+      }
     }
+  } catch {
+    // Never break word lookup if an external deck is still initializing
   }
   cachedExternalIndex = map;
   return map;
 }
 
-const cleanToken = (raw: string) =>
-  raw
+const cleanToken = (raw: unknown) =>
+  (typeof raw === 'string' ? raw : '')
     .toLowerCase()
     .replace(/[’`]/g, "'")
     .replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, '');
@@ -938,17 +954,19 @@ export function lookupWord(
   contextLine: string,
   localGlossary?: WordGloss[],
 ): ResolvedWord | null {
-  const surface = rawToken.replace(/^[^A-Za-z0-9'’-]+|[^A-Za-z0-9'’-]+$/g, '');
-  const clean = cleanToken(rawToken);
+  const safeToken = typeof rawToken === 'string' ? rawToken : '';
+  const safeLine = typeof contextLine === 'string' ? contextLine : '';
+  const surface = safeToken.replace(/^[^A-Za-z0-9'’-]+|[^A-Za-z0-9'’-]+$/g, '');
+  const clean = cleanToken(safeToken);
   if (!clean) return null;
 
   const candidates = candidateLemmas(clean);
-  const lowerLine = contextLine.toLowerCase();
+  const lowerLine = safeLine.toLowerCase();
 
   // 1) Local contextual glossary (prefer exact word match, then multi-word phrase appearing in contextLine)
   if (localGlossary?.length) {
     for (const cand of candidates) {
-      const exact = localGlossary.find((g) => cleanToken(g.en) === cand);
+      const exact = localGlossary.find((g) => g && typeof g.en === 'string' && cleanToken(g.en) === cand);
       if (exact) {
         return {
           surface: surface || exact.en,
@@ -956,12 +974,13 @@ export function lookupWord(
           pos: exact.pos,
           ru: exact.ru,
           kk: exact.kk,
-          example: exact.example || contextLine,
+          example: exact.example || safeLine,
           ieltsTip: exact.ieltsTip,
         };
       }
     }
     const phrase = localGlossary.find((g) => {
+      if (!g || typeof g.en !== 'string') return false;
       const gLow = g.en.toLowerCase();
       if (!gLow.includes(' ')) return false;
       const tokens = gLow.split(/\s+/).map(cleanToken);
@@ -1023,15 +1042,17 @@ export function resolveWordForUi(
   contextLine: string,
   localGlossary?: WordGloss[],
 ): ResolvedWord {
-  const found = lookupWord(rawToken, contextLine, localGlossary);
+  const safeToken = typeof rawToken === 'string' ? rawToken : '';
+  const safeLine = typeof contextLine === 'string' ? contextLine : '';
+  const found = lookupWord(safeToken, safeLine, localGlossary);
   if (found) return found;
-  const surface = rawToken.replace(/^[^A-Za-z0-9'’-]+|[^A-Za-z0-9'’-]+$/g, '') || rawToken;
+  const surface = safeToken.replace(/^[^A-Za-z0-9'’-]+|[^A-Za-z0-9'’-]+$/g, '') || safeToken;
   return {
     surface,
     lemma: surface,
     pos: 'name',
     ru: `${surface} (имя / термин из сцены)`,
     kk: `${surface} (сахнадағы атау / есім)`,
-    example: contextLine,
+    example: safeLine,
   };
 }

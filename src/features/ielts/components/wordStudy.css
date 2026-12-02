@@ -189,6 +189,39 @@
   box-shadow: 0 10px 28px rgba(42, 34, 22, 0.07);
 }
 
+.ws-gt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(66, 133, 244, 0.14);
+  border: 1px solid rgba(66, 133, 244, 0.35);
+  color: #2563eb;
+  font: 800 11px/1 var(--b-font-text);
+  letter-spacing: 0.04em;
+}
+
+.ws-gt-badge[data-live="true"] {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.38);
+  color: #15803d;
+}
+
+[data-cm-theme="imax"] .ws-gt-badge,
+.sp .ws-gt-badge {
+  background: rgba(96, 165, 250, 0.18);
+  border-color: rgba(147, 197, 253, 0.36);
+  color: #93c5fd;
+}
+
+[data-cm-theme="imax"] .ws-gt-badge[data-live="true"],
+.sp .ws-gt-badge[data-live="true"] {
+  background: rgba(74, 222, 128, 0.16);
+  border-color: rgba(134, 239, 172, 0.36);
+  color: #86efac;
+}
+
 .ws-insp-head {
   display: flex;
   align-items: flex-start;
