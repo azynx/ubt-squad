@@ -37,6 +37,14 @@ const THEME_OPTIONS: Array<{ id: ThemeChoice; kk: string; ru: string; noteKk: st
     id: 'galaxy', kk: 'Галактика', ru: 'Галактика', noteKk: 'Түнгі ғарыш, жұмсақ жұлдыздар', noteRu: 'Ночной космос, мягкие звёзды',
     swatch: { bg: 'radial-gradient(120% 90% at 90% 0%, #3b2a8c, transparent 60%), #0b0d26', rail: '#121539', card: '#1a1d48', text: '#eef0ff', muted: '#a2a7d6', stars: true },
   },
+  {
+    id: 'newyear', kk: '❄️ Жаңа жыл 3D', ru: '❄️ Новогодняя 3D', noteKk: 'Тірі қар, солтүстік шұғыла және гирлянда', noteRu: '3D-снегопад, северное сияние и огни',
+    swatch: { bg: 'radial-gradient(120% 80% at 15% 0%, #14635d, transparent 58%), radial-gradient(90% 70% at 88% 12%, #6d4714, transparent 52%), #07131d', rail: '#0b1c2a', card: '#11273a', text: '#f0f8ff', muted: '#97bed6', stars: true },
+  },
+  {
+    id: 'gold', kk: '👑 Алтын Founder · Glass', ru: '👑 Золото Основателя · Glass', noteKk: 'Жылы обсидиан-янтарь әйнек + сұйық алтын', noteRu: 'Тёплое янтарное стекло + жидкое золото',
+    swatch: { bg: 'radial-gradient(115% 85% at 80% 10%, #a57242, transparent 58%), radial-gradient(90% 80% at 12% 85%, #6a4a33, transparent 58%), #1e1611', rail: 'rgba(42,30,22,0.85)', card: 'rgba(250,243,234,0.18)', text: '#fcf7f0', muted: '#d4bfa6' },
+  },
 ];
 
 /** Centre of the pressed option: the new look grows from there. */
@@ -128,7 +136,29 @@ export function AppearancePanel({ language, onClose }: { language: Lang; onClose
           </button>
         </header>
 
-        <p className="ap-label" id="ap-theme-label">{t('Тақырып', 'Тема')}</p>
+        <p className="ap-label" id="ap-theme-label">
+          {t('Тақырып', 'Тема')}
+          <button
+            type="button"
+            style={{
+              marginLeft: 10,
+              padding: '4px 10px',
+              borderRadius: 999,
+              border: '1px solid rgba(255,224,116,0.45)',
+              background: 'rgba(255,224,116,0.14)',
+              color: 'var(--b-yellow-fg, #ffe074)',
+              fontSize: 11,
+              fontWeight: 800,
+              cursor: 'pointer',
+            }}
+            onClick={() => {
+              window.dispatchEvent(new Event('ubt-summon-santa'));
+              onClose();
+            }}
+          >
+            🎅 {t('3D Сантаны шақыру', 'Вызвать 3D Санту')}
+          </button>
+        </p>
         <div className="ap-themes" role="radiogroup" aria-labelledby="ap-theme-label" onKeyDown={onRadioKeys}>
           {THEME_OPTIONS.map((option) => {
             const active = theme === option.id;

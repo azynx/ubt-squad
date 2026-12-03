@@ -18,6 +18,7 @@ const PLANS: { id: string; name: string; months: number; price: number; best?: b
 
 // What each plan gives. Free keeps all learning; Pro adds depth and removes limits.
 const FEATURES: [string, string | boolean, string | boolean][] = [
+  ['🔥 СТ Куратор Али (16 пән + басқа курстан база жүктеу, КАЗ+РУС прожарка & мем)', 'аптасына 3 минут (тест-драйв)', 'әр 5 сағат сайын 5 минут!'],
   ['Пәндер: барлық микро-сабақтар мен видео', true, true],
   ['Пәндер: тақырып, бөлім және пән тесттері', 'күніне 3 тест', 'шексіз'],
   ['Тренажер: тақырып бойынша, хронология', true, true],

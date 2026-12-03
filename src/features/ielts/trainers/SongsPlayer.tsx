@@ -21,8 +21,12 @@ import {
   Search,
   SkipBack,
   SkipForward,
+  Send,
+  X,
   Youtube,
 } from 'lucide-react';
+import iqlabLogo from '../../../assets/brand/iqlab-history.jpg';
+import { TELEGRAM_CHANNEL } from '../../../components/promo/TelegramPromo';
 import {
   InteractiveLine,
   MarkerToolbar,
@@ -278,9 +282,56 @@ function VinylSyncStage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [adjustedTime, loopLine, playing, activeLineIdx]);
 
-  const play = () => {
+  const [adActive, setAdActive] = useState(false);
+  const [adLeftMs, setAdLeftMs] = useState(2000);
+  const adTimerRef = useRef<number | null>(null);
+
+  const startTrackAudio = () => {
     if (useHtmlAudio) void activeAudio?.play().catch(() => {});
     else yt.play();
+  };
+
+  const closeAdAndPlay = () => {
+    if (adTimerRef.current) {
+      window.clearInterval(adTimerRef.current);
+      adTimerRef.current = null;
+    }
+    setAdActive(false);
+    startTrackAudio();
+  };
+
+  useEffect(() => {
+    return () => {
+      if (adTimerRef.current) window.clearInterval(adTimerRef.current);
+    };
+  }, []);
+
+  const play = () => {
+    // Spotify-style 2-second skippable @iqlab4u promo (max once every 12 minutes so it stays classy!)
+    let shouldShowAd = false;
+    try {
+      const last = Number(sessionStorage.getItem('ubt_iqlab_song_ad_ts') || '0');
+      if (Date.now() - last >= 12 * 60 * 1000) {
+        sessionStorage.setItem('ubt_iqlab_song_ad_ts', String(Date.now()));
+        shouldShowAd = true;
+      }
+    } catch {}
+
+    if (shouldShowAd) {
+      setAdActive(true);
+      setAdLeftMs(2800);
+      const started = Date.now();
+      if (adTimerRef.current) window.clearInterval(adTimerRef.current);
+      adTimerRef.current = window.setInterval(() => {
+        const rem = Math.max(0, 2800 - (Date.now() - started));
+        setAdLeftMs(rem);
+        if (rem <= 0) {
+          closeAdAndPlay();
+        }
+      }, 60);
+      return;
+    }
+    startTrackAudio();
   };
 
   const pause = () => {
@@ -357,6 +408,43 @@ function VinylSyncStage({
 
   return (
     <div style={{ display: 'grid', gap: 18 }}>
+      {adActive && (
+        <aside className="sp-iqlab-ad" role="status" aria-label="IQ LAB @iqlab4u">
+          <img src={iqlabLogo} alt="IQ LAB" className="sp-iqlab-ad-logo" />
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <div className="sp-iqlab-ad-kicker">
+              <span>СПОНСОР · IQ LAB (@iqlab4u)</span>
+              <span>{(adLeftMs / 1000).toFixed(1)}s</span>
+            </div>
+            <strong style={{ display: 'block', fontSize: 14, color: '#ffffff', marginTop: 2 }}>
+              {t(['Сливы, разборы ЕНТ и топовые шпаргалки в @iqlab4u!', 'ҰБТ разборлары мен мықты материалдар — @iqlab4u арнасында!'])}
+            </strong>
+            <div className="sp-iqlab-ad-bar">
+              <i style={{ width: `${Math.min(100, ((2800 - adLeftMs) / 2800) * 100)}%` }} />
+            </div>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+            <a
+              href={TELEGRAM_CHANNEL}
+              target="_blank"
+              rel="noreferrer"
+              className="sp-iqlab-ad-cta"
+            >
+              <Send size={13} aria-hidden="true" />
+              <span>@iqlab4u</span>
+            </a>
+            <button
+              type="button"
+              className="sp-iqlab-ad-close"
+              onClick={closeAdAndPlay}
+              aria-label={t(['Закрыть рекламу', 'Жарнаманы жабу'])}
+            >
+              <X size={15} />
+              <span>{t(['Закрыть', 'Жабу'])}</span>
+            </button>
+          </div>
+        </aside>
+      )}
       <div className="sp-vinyl-stage">
         {/* Left: Spinning Vinyl Turntable + Full Track Controls */}
         <div className="sp-turntable-card">

@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft, BookOpen, Check, ChevronRight, ClipboardList,
-  GraduationCap, PlayCircle, Search, Star, X,
+  Flame, GraduationCap, PlayCircle, Search, Star, X,
 } from 'lucide-react';
+import { ST_SUBJECT_KEY } from '../stCurator/StCuratorMain';
 import { useApp } from '../../context/AppContext';
 import { OFFICIAL_SPECIFICATIONS } from '../../curriculum/specifications';
 import {
@@ -82,6 +83,7 @@ function testBlock(id: string, title: string, qs: SubjectQuestion[], count: numb
 type Run = { block: LessonBlock; mode: 'lesson' | 'test'; save?: string; topicId?: string; topics?: string[] };
 
 export function SubjectsFolder({ onBack }: { onBack: () => void }) {
+  const { setActiveTab } = useApp();
   const [subjectId, setSubjectId] = useState<string | null>(() => {
     try {
       const id = sessionStorage.getItem(OPEN_SUBJECT_KEY);
@@ -116,6 +118,18 @@ export function SubjectsFolder({ onBack }: { onBack: () => void }) {
               <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>
             ))}
           </div>
+          <button
+            type="button"
+            className="gm-chip-btn"
+            style={{ background: 'linear-gradient(135deg, #ffe074, #e5a832)', color: '#161108', fontWeight: 900, border: 'none' }}
+            onClick={() => {
+              try { sessionStorage.removeItem(ST_SUBJECT_KEY); } catch {}
+              setActiveTab('st_curator');
+            }}
+          >
+            <Flame size={16} aria-hidden="true" />
+            СТ Тапсыру · Куратор Али
+          </button>
           <label className="gm-head-search">
             <Search size={16} aria-hidden="true" />
             <input

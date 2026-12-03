@@ -31,6 +31,8 @@ import { configuration, studySubject, type StudyLanguage } from '../../data/stud
 import { curriculumSubject } from '../../curriculum/registry';
 import { navigateToSubject } from '../../features/subjectHub/routing';
 import { TelegramPromo } from '../promo/TelegramPromo';
+import { FounderBirthdayBanner } from '../../features/birthday/FounderBirthdayModal';
+import { useAppearance } from '../../design/theme/theme';
 
 const QuizModal = React.lazy(() => import('../QuizModal').then((m) => ({ default: m.QuizModal })));
 
@@ -71,6 +73,7 @@ const TOOLS: Tool[] = [
 
 export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } = {}) {
   const app = useApp();
+  const { resolved: activeTheme, setTheme } = useAppearance();
   const [bossOpen, setBossOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const t = (kk: string, ru: string) => (language === 'ru' ? ru : kk);
@@ -106,6 +109,80 @@ export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } 
   return (
     <div className="db-home">
       <div className="db-main">
+        <FounderBirthdayBanner />
+
+        {/* 10-Second Visual Compass: Clear "Where to Click" Map */}
+        <section
+          aria-label={t('Жылдам навигатор', 'Быстрый навигатор')}
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))',
+            gap: 10,
+          }}
+        >
+          {[
+            {
+              emoji: '📚',
+              title: t('16 Пән · Оқулық', '16 Предметов'),
+              sub: t('5–11 сынып · 566 §', '5–11 класс · 566 §'),
+              accent: '#5ef2c6',
+              action: () => app.setActiveTab('courses'),
+            },
+            {
+              emoji: '🔥',
+              title: t('СТ Куратор · Али', 'СТ Куратор · Али'),
+              sub: t('Али + Мемы + Голос', 'Али + Мемы + Голос'),
+              accent: '#ff7c66',
+              action: () => app.setActiveTab('st_curator'),
+            },
+            {
+              emoji: '✦',
+              title: 'SQUAD OMNI',
+              sub: t('ЖИ-Іздеу & Автопилот', 'ИИ-Поиск & Автопилот'),
+              accent: '#7cd4ff',
+              action: () => app.setActiveTab('omni'),
+            },
+            {
+              emoji: '📄',
+              title: t('Гид · PDF карта', 'Гид · PDF карта'),
+              sub: t('Қайда басу керек?', 'Куда нажать?'),
+              accent: '#ffe074',
+              action: () => app.setActiveTab('platform_guide'),
+            },
+            {
+              emoji: activeTheme === 'newyear' ? '🌙' : '❄️',
+              title: activeTheme === 'newyear' ? t('Қараңғы тема', 'Тёмная тема') : t('Жаңа жыл 3D', 'Новогодняя 3D'),
+              sub: activeTheme === 'newyear' ? t('Стандартқа оралу', 'Вернуть стандарт') : t('Қар мен шұғыла!', 'Снегопад + огни!'),
+              accent: '#a5e8ff',
+              action: () => setTheme(activeTheme === 'newyear' ? 'dark' : 'newyear'),
+            },
+          ].map((card) => (
+            <button
+              key={card.title}
+              type="button"
+              onClick={card.action}
+              style={{
+                textAlign: 'left',
+                padding: '12px 14px',
+                borderRadius: 18,
+                border: `1.5px solid ${card.accent}55`,
+                background: `linear-gradient(145deg, ${card.accent}16, rgba(16,16,18,0.86))`,
+                color: '#ffffff',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 11,
+                cursor: 'pointer',
+              }}
+            >
+              <span style={{ fontSize: 22, lineHeight: 1 }} aria-hidden="true">{card.emoji}</span>
+              <span style={{ display: 'grid', gap: 2 }}>
+                <strong style={{ fontSize: 13, fontWeight: 900 }}>{card.title}</strong>
+                <small style={{ fontSize: 11, color: 'rgba(255,255,255,0.72)' }}>{card.sub}</small>
+              </span>
+            </button>
+          ))}
+        </section>
+
         <TelegramPromo />
         {/* SQUAD OMNI 1.0 Cosmic Launch Banner */}
         <section
