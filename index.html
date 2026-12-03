@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#121212" />
+    <meta name="theme-color" content="#07131d" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <meta name="theme-color" content="#121212" />
+    <meta name="theme-color" content="#07131d" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <title>UBT SQUAD — ҰБТ-ға дайындық платформасы</title>
     <meta name="description" content="UBT SQUAD — Қазақстандағы ҰБТ-ға дайындалуға арналған заманауи білім беру платформасы. Онлайн тесттер, AI-репетитор, флешкарталар және интерактивті оқу материалдары." />
@@ -34,14 +34,18 @@
     <script>
       // Appearance before first paint (keys and logic mirror src/design/theme/theme.ts).
       (function () {
-        var d = document.documentElement, t = "dark", a = "yellow", b = "paper";
+        var d = document.documentElement, t = "newyear", a = "yellow", b = "paper";
         try {
-          t = localStorage.getItem("ubt_theme") || "dark";
+          if (localStorage.getItem("ubt_ny2026_default_v1") !== "1") {
+            localStorage.setItem("ubt_theme", "newyear");
+            localStorage.setItem("ubt_ny2026_default_v1", "1");
+          }
+          t = localStorage.getItem("ubt_theme") || "newyear";
           a = localStorage.getItem("ubt_accent") || "yellow";
           b = localStorage.getItem("ubt_light_bg") || "paper";
         } catch (e) {}
         if (!/^(paper|clouds|marble|silk|classic)$/.test(b)) b = "paper";
-        if (!/^(auto|dark|light|focus|galaxy|newyear|gold)$/.test(t)) t = "dark";
+        if (!/^(auto|dark|light|focus|galaxy|newyear|gold)$/.test(t)) t = "newyear";
         if (!/^(yellow|pink|blue|violet|orange|mint)$/.test(a)) a = "yellow";
         if (t === "auto") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
         d.setAttribute("data-theme", t);
@@ -85,7 +89,8 @@
       @font-face { font-family: "Unbounded"; font-weight: 500 700; font-display: block; src: url(/fonts/unbounded-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
       @font-face { font-family: "Unbounded"; font-weight: 500 700; font-display: block; src: url(/fonts/unbounded-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
       /* Static first paint. Replaced by React on mount; mirrors .lp-nav/.lp-hero. */
-      html, body { background: #121212; margin: 0; }
+      html, body { background: #07131d; margin: 0; }
+      [data-theme="dark"], [data-theme="dark"] body { background: #121212; }
       .boot { color: #f5f2ea; font-family: "Manrope", system-ui, sans-serif; }
       [data-theme="light"], [data-theme="light"] body { background: #eeebe4; }
       [data-theme="focus"], [data-theme="focus"] body { background: #f6f1e7; }

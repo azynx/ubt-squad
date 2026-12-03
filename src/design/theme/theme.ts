@@ -16,6 +16,14 @@ export const THEME_KEY = 'ubt_theme';
 export const ACCENT_KEY = 'ubt_accent';
 export const LIGHT_BG_KEY = 'ubt_light_bg';
 export const THEME_EVENT = 'ubt-appearance';
+const NY_DEFAULT_MIGRATION_KEY = 'ubt_ny2026_default_v1';
+
+// In-memory fallbacks so sandboxed iframes (e.g., Google AI Studio) still start in New Year 3D
+// and support manual theme switching even if localStorage is restricted.
+let memTheme: ThemeChoice = 'newyear';
+let memAccent: AccentChoice = 'yellow';
+let memBg: LightBg = 'paper';
+let seasonMigrated = false;
 
 const THEMES: ThemeChoice[] = ['auto', 'dark', 'light', 'focus', 'galaxy', 'newyear', 'gold'];
 const ACCENTS: AccentChoice[] = ['yellow', 'pink', 'blue', 'violet', 'orange', 'mint'];
@@ -56,20 +64,35 @@ function write(key: string, value: string) {
   }
 }
 
+function ensureNewYearDefault() {
+  if (seasonMigrated) return;
+  seasonMigrated = true;
+  try {
+    if (localStorage.getItem(NY_DEFAULT_MIGRATION_KEY) !== '1') {
+      localStorage.setItem(THEME_KEY, 'newyear');
+      localStorage.setItem(NY_DEFAULT_MIGRATION_KEY, '1');
+      memTheme = 'newyear';
+    }
+  } catch {
+    /* sandboxed iframe / private mode: memTheme already defaults to 'newyear' */
+  }
+}
+
 export function getThemeChoice(): ThemeChoice {
+  ensureNewYearDefault();
   const v = read(THEME_KEY) as ThemeChoice | null;
-  // New visitors start on the dark look; «Жүйе бойынша» stays one tap away in Appearance.
-  return v && THEMES.includes(v) ? v : 'dark';
+  // Everyone starts on the 3D New Year season look; other themes stay one tap away in Appearance.
+  return v && THEMES.includes(v) ? v : memTheme;
 }
 
 export function getAccentChoice(): AccentChoice {
   const v = read(ACCENT_KEY) as AccentChoice | null;
-  return v && ACCENTS.includes(v) ? v : 'yellow';
+  return v && ACCENTS.includes(v) ? v : memAccent;
 }
 
 export function getLightBg(): LightBg {
   const v = read(LIGHT_BG_KEY) as LightBg | null;
-  return v && LIGHT_BGS.includes(v) ? v : 'paper';
+  return v && LIGHT_BGS.includes(v) ? v : memBg;
 }
 
 const prefersLight = () =>
@@ -139,9 +162,18 @@ export function updateAppearance(
   patch: { theme?: ThemeChoice; accent?: AccentChoice; bg?: LightBg },
   origin?: RevealOrigin,
 ) {
-  if (patch.theme) write(THEME_KEY, patch.theme);
-  if (patch.accent) write(ACCENT_KEY, patch.accent);
-  if (patch.bg) write(LIGHT_BG_KEY, patch.bg);
+  if (patch.theme) {
+    memTheme = patch.theme;
+    write(THEME_KEY, patch.theme);
+  }
+  if (patch.accent) {
+    memAccent = patch.accent;
+    write(ACCENT_KEY, patch.accent);
+  }
+  if (patch.bg) {
+    memBg = patch.bg;
+    write(LIGHT_BG_KEY, patch.bg);
+  }
   transition(() => {
     applyAppearance(getThemeChoice(), getAccentChoice());
     window.dispatchEvent(new Event(THEME_EVENT));
