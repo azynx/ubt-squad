@@ -6,7 +6,7 @@
 // resolve logic in sync with the inline script there.
 import { useCallback, useEffect, useState } from 'react';
 
-export type ThemeChoice = 'auto' | 'dark' | 'light' | 'focus' | 'galaxy';
+export type ThemeChoice = 'auto' | 'dark' | 'light' | 'focus' | 'galaxy' | 'newyear' | 'gold';
 export type ResolvedTheme = Exclude<ThemeChoice, 'auto'>;
 export type AccentChoice = 'yellow' | 'pink' | 'blue' | 'violet' | 'orange' | 'mint';
 /** Background of the light theme (<html data-bg>), see paper.css and backgrounds.css. */
@@ -17,7 +17,7 @@ export const ACCENT_KEY = 'ubt_accent';
 export const LIGHT_BG_KEY = 'ubt_light_bg';
 export const THEME_EVENT = 'ubt-appearance';
 
-const THEMES: ThemeChoice[] = ['auto', 'dark', 'light', 'focus', 'galaxy'];
+const THEMES: ThemeChoice[] = ['auto', 'dark', 'light', 'focus', 'galaxy', 'newyear', 'gold'];
 const ACCENTS: AccentChoice[] = ['yellow', 'pink', 'blue', 'violet', 'orange', 'mint'];
 const LIGHT_BGS: LightBg[] = ['paper', 'clouds', 'marble', 'silk', 'classic'];
 
@@ -36,6 +36,8 @@ export const THEME_CHROME: Record<ResolvedTheme, string> = {
   light: '#eeebe4',
   focus: '#f6f1e7',
   galaxy: '#0b0d26',
+  newyear: '#07131d',
+  gold: '#1e1611',
 };
 
 function read(key: string): string | null {

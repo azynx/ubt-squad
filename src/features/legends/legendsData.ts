@@ -48,7 +48,30 @@ export const RARITY_WEIGHTS: Record<LegendPackTier, Record<LegendRarity, number>
   vip_mythic: { rare: 0.3, epic: 0.42, mythic: 0.25, galactic: 0.03 },
 };
 
+const FOUNDER_BDAY_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400"><defs><radialGradient id="g" cx="50%" cy="34%" r="68%"><stop offset="0%" stop-color="#fff4c4"/><stop offset="45%" stop-color="#f3c969"/><stop offset="100%" stop-color="#171209"/></radialGradient><linearGradient id="c" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff3be"/><stop offset="50%" stop-color="#e5a934"/><stop offset="100%" stop-color="#8b5a0c"/></linearGradient></defs><rect width="320" height="400" fill="url(#g)"/><rect x="14" y="14" width="292" height="372" rx="22" fill="none" stroke="#f3c969" stroke-width="3" opacity="0.75"/><circle cx="160" cy="170" r="82" fill="#14100a" stroke="url(#c)" stroke-width="5"/><path d="M108 188 L120 132 L144 158 L160 116 L176 158 L200 132 L212 188 Z" fill="url(#c)"/><rect x="112" y="194" width="96" height="14" rx="7" fill="url(#c)"/><text x="160" y="294" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="900" fill="#fff7df">FOUNDER '26</text><text x="160" y="324" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#f3c969">BIRTHDAY LIMITED · OVR 100</text></svg>`,
+)}`;
+
 export const LEGENDS_CATALOG: LegendCard[] = [
+  {
+    id: 'founder-birthday-2026',
+    name: { kk: 'Алтын Негізін Қалаушы · Birthday ’26', ru: 'Золотой Основатель · Birthday ’26' },
+    era: { kk: '2026 · Туған күн эксклюзиві', ru: '2026 · Эксклюзив ко Дню Рождения' },
+    category: 'khans',
+    rarity: 'galactic',
+    ovr: 100,
+    stats: { int: 100, wis: 100, lead: 100, mind: 100 },
+    portrait: { kind: 'image', src: FOUNDER_BDAY_SVG },
+    perk: { kk: 'Лимиттік Алтын Мөр (+35% барлық стат)', ru: 'Лимитированная Золотая Печать (+35% ко всем статам)' },
+    lore: {
+      kk: 'ҰБТ SQUAD негізін қалаушының туған күніне арнап шығарылған 100 OVR Галактикалық карта. Тек мереке күндері 3D сыйлық капсуласынан беріледі!',
+      ru: 'Лимитированная 100 OVR Галактическая карта, выпущенная в честь Дня Рождения основателя ҰБТ SQUAD. Выдаётся только из праздничной 3D-капсулы!',
+    },
+    examQuestion: {
+      kk: { q: 'ҰБТ SQUAD платформасының басты ұраны қандай?', options: ['Өзің түсін. Бірге өс.', 'Тек жатта', 'Қайталама'], answerIndex: 0 },
+      ru: { q: 'Какой главный девиз платформы ҰБТ SQUAD?', options: ['Пойми сам. Расти вместе.', 'Просто зубри', 'Учись в одиночку'], answerIndex: 0 },
+    },
+  },
   // ── 4 GALACTIC LEGENDS (OVR 98–99) ──
   {
     id: 'al-farabi',
@@ -626,6 +649,24 @@ export function saveLegendStore(uid: string | undefined, store: LegendCollection
   try {
     localStorage.setItem(storageKey(uid), JSON.stringify(store));
   } catch {}
+}
+
+/** Unlocks the exclusive 5-star OVR 100 Founder's Birthday Galactic Card in the student's collection. */
+export function grantFounderBirthdayLegend(uid?: string): void {
+  const store = loadLegendStore(uid);
+  const existing = store.owned['founder-birthday-2026'];
+  const nextOwned = {
+    ...store.owned,
+    'founder-birthday-2026': {
+      copies: (existing?.copies || 0) + 1,
+      stars: 5,
+      obtainedAt: existing?.obtainedAt || new Date().toISOString(),
+    },
+  };
+  const nextShowcase = store.showcaseIds.includes('founder-birthday-2026')
+    ? store.showcaseIds
+    : ['founder-birthday-2026', ...store.showcaseIds].slice(0, 3);
+  saveLegendStore(uid, { ...store, owned: nextOwned, showcaseIds: nextShowcase });
 }
 
 export function computeAvailablePacks(opts: {

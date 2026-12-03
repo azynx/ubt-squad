@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, ChevronDown, Copy, Crown, Flame, LogOut, Palette, Settings, User, Users } from 'lucide-react';
+import { Cake, Check, ChevronDown, Copy, Crown, Flame, LogOut, Palette, Settings, Snowflake, User, Users } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { FriendStatus } from '../types';
 import { SquadVerificationBadge } from './common/SquadVerificationBadge';
@@ -8,6 +8,8 @@ import { BrandMark } from './shell/BrandMark';
 import { useShellLanguage } from './shell/navigation';
 import { useUiLocale, type UiLocale } from '../features/i18n/locale';
 import { useMemesEnabled } from '../features/memes/memeBus';
+import { useAppearance } from '../design/theme/theme';
+import { FounderAdminTriggerModal, isFounderUser } from '../features/birthday/FounderBirthdayModal';
 
 const UserProfileModal = React.lazy(() => import('./profile/UserProfileModal').then(m => ({ default: m.UserProfileModal })));
 const CreatorProfileModal = React.lazy(() => import('./flow/CreatorProfileModal').then(m => ({ default: m.CreatorProfileModal })));
@@ -36,10 +38,12 @@ export const Navbar: React.FC = () => {
   const [isViewProfileOpen, setIsViewProfileOpen] = useState(false);
   const [isAdminVerificationOpen, setIsAdminVerificationOpen] = useState(false);
   const [isAppearanceOpen, setIsAppearanceOpen] = useState(false);
+  const [isFounderBdayOpen, setIsFounderBdayOpen] = useState(false);
+  const { resolved: activeTheme, setTheme } = useAppearance();
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
-  const isAdmin = currentUser.email === 'dalelhanali517@gmail.com';
+  const isAdmin = isFounderUser(currentUser.email);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -95,6 +99,37 @@ export const Navbar: React.FC = () => {
         </div>
 
         <div className="sq-topbar-meta">
+          <button
+            type="button"
+            className="sq-meta"
+            style={{
+              cursor: 'pointer',
+              borderColor: activeTheme === 'newyear' ? '#7cd4ff' : undefined,
+              color: activeTheme === 'newyear' ? '#7cd4ff' : undefined,
+            }}
+            onClick={() => setTheme(activeTheme === 'newyear' ? 'dark' : 'newyear')}
+            title={t('❄️ Жаңа жыл 3D тақырыбын қосу/өшіру', '❄️ Вкл/выкл 3D Новогоднюю тему')}
+          >
+            <Snowflake size={14} aria-hidden="true" />
+            <span className="sq-meta--wide">{activeTheme === 'newyear' ? '3D ON' : '❄️ 3D'}</span>
+          </button>
+          {isAdmin && (
+            <button
+              type="button"
+              className="sq-meta"
+              style={{
+                cursor: 'pointer',
+                background: 'linear-gradient(135deg, #ffe074, #e5a832)',
+                color: '#161108',
+                borderColor: '#ffe074',
+                fontWeight: 900,
+              }}
+              onClick={() => setIsFounderBdayOpen(true)}
+            >
+              <Cake size={14} aria-hidden="true" />
+              <span>{t('🎂 Туған күнім', '🎂 Мой ДР')}</span>
+            </button>
+          )}
           {isAuthenticated && (
             <>
               {currentGroup.daysUntilUbt > 0 && (
@@ -156,9 +191,14 @@ export const Navbar: React.FC = () => {
                     <Users aria-hidden="true" /> {t('Сквад және мүшелер', 'Сквад и участники')}
                   </button>
                   {isAdmin && (
-                    <button type="button" role="menuitem" onClick={closeAnd(() => setIsAdminVerificationOpen(true))}>
-                      <Crown aria-hidden="true" /> {t('Верификация (Founder)', 'Верификация (Founder)')}
-                    </button>
+                    <>
+                      <button type="button" role="menuitem" onClick={closeAnd(() => setIsFounderBdayOpen(true))}>
+                        <Cake aria-hidden="true" /> {t('🎂 МОЙ ДЕНЬ РОЖДЕНИЯ (Запуск)', '🎂 МОЙ ДЕНЬ РОЖДЕНИЯ (Запуск)')}
+                      </button>
+                      <button type="button" role="menuitem" onClick={closeAnd(() => setIsAdminVerificationOpen(true))}>
+                        <Crown aria-hidden="true" /> {t('Верификация (Founder)', 'Верификация (Founder)')}
+                      </button>
+                    </>
                   )}
                 </div>
 
@@ -206,6 +246,7 @@ export const Navbar: React.FC = () => {
         </div>
       </header>
 
+      {isFounderBdayOpen && <FounderAdminTriggerModal onClose={() => setIsFounderBdayOpen(false)} />}
       <React.Suspense fallback={null}>
         {isEditProfileOpen && <UserProfileModal isOpen={isEditProfileOpen} onClose={() => setIsEditProfileOpen(false)} />}
         {isViewProfileOpen && currentUser.id && (

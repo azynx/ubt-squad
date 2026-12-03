@@ -5,10 +5,12 @@ import {
   Brain,
   Calculator,
   CalendarDays,
+  Compass,
   Crown,
   CreditCard,
   Dumbbell,
   FileText,
+  Flame,
   Globe2,
   GraduationCap,
   Home,
@@ -55,77 +57,83 @@ export interface NavGroup {
   items: NavItem[];
 }
 
-// Every existing destination stays reachable; only grouping and labels changed.
+// Clear, scannable navigation architecture: every existing destination stays reachable with zero confusion.
 export const NAV_GROUPS: NavGroup[] = [
   {
     id: 'home',
-    kk: '',
-    ru: '',
-    items: [{ id: 'dashboard', kk: 'Басты бет', ru: 'Главная', icon: Home }],
+    kk: 'Бастау & ЖИ',
+    ru: 'Старт и ИИ',
+    items: [
+      { id: 'dashboard', kk: 'Басты бет', ru: 'Главная', icon: Home },
+      { id: 'platform_guide', kk: '🧭 Гид · Қайда басу (PDF)', ru: '🧭 Гид · Куда нажать (PDF)', icon: Compass, aliases: ['guide'] },
+      { id: 'omni', kk: 'SQUAD OMNI · ЖИ-Іздеу ✦', ru: 'SQUAD OMNI · ИИ-Поиск ✦', icon: Sparkles, aliases: ['squad_omni', 'astra'] },
+    ],
   },
   {
-    id: 'learn',
-    kk: 'Оқу',
-    ru: 'Учёба',
+    id: 'subjects_core',
+    kk: 'Пәндер және СТ',
+    ru: 'Предметы и СТ',
     items: [
-      { id: 'omni', kk: 'SQUAD OMNI ✦', ru: 'SQUAD OMNI ✦', icon: Sparkles, aliases: ['squad_omni', 'astra'] },
-      { id: 'squad_radio', kk: 'AI Радио · 3D VIP', ru: 'AI Радио · 3D VIP', icon: Radio, aliases: ['radio', 'podcast'] },
-      { id: 'legends_gacha', kk: 'Аңыздар · Пактар 🃏', ru: 'Легенды · Паки 🃏', icon: Sparkles, aliases: ['gacha', 'cards', 'legends'] },
-      { id: 'library', kk: 'Кітапхана', ru: 'Библиотека', icon: Library },
-      { id: 'courses', kk: 'Курстар', ru: 'Курсы', icon: GraduationCap, aliases: ['squad_story', 'story'] },
-      { id: 'subjects', kk: 'Оқу орталығы', ru: 'Учебный центр', icon: LayoutGrid },
-      { id: 'trainer', kk: 'Тренажер', ru: 'Тренажёр', icon: Dumbbell },
+      { id: 'courses', kk: 'Курстар және 16 пән', ru: 'Курсы и 16 предметов', icon: GraduationCap, aliases: ['squad_story', 'story'] },
+      { id: 'subjects', kk: 'Пәндер · Оқулық 5–11', ru: 'Пәндер · Учебники 5–11', icon: LayoutGrid },
+      { id: 'st_curator', kk: '🔥 СТ Куратор · 3D', ru: '🔥 СТ Куратор · 3D', icon: Flame, aliases: ['st'] },
+      { id: 'library', kk: 'Кітапхана', ru: 'Библиотека книг', icon: Library },
+    ],
+  },
+  {
+    id: 'exam_trainers',
+    kk: 'ҰБТ және Тренажер',
+    ru: 'ЕНТ и Тренажёры',
+    items: [
+      { id: 'unt_class', kk: 'Пробный ҰБТ (140 б.)', ru: 'Пробный ЕНТ (140 б.)', icon: School, aliases: ['mock_unt'] },
+      { id: 'trainer', kk: 'Блиц-тренажер', ru: 'Блиц-тренажёр', icon: Dumbbell },
       { id: 'history', kk: 'Қазақстан тарихы', ru: 'История Казахстана', icon: BookOpen },
       { id: 'math', kk: 'Матсауаттылық', ru: 'Матграмотность', icon: Calculator },
-      { id: 'unt_class', kk: 'ҰБТ', ru: 'ЕНТ', icon: School, aliases: ['mock_unt'] },
-      { id: 'microlessons', kk: 'Микро-сабақтар', ru: 'Микроуроки', icon: Layers },
+      { id: 'mistakes', kk: 'Қателер банкі', ru: 'Банк ошибок', icon: BookX, counter: 'mistakes' },
       { id: 'feynman', kk: 'Фейнман әдісі', ru: 'Метод Фейнмана', icon: Brain },
-      { id: 'idioms', kk: 'Идиомалар', ru: 'Идиомы', icon: Sparkles },
+      { id: 'microlessons', kk: 'Микро-сабақтар', ru: 'Микроуроки', icon: Layers },
       { id: 'content', kk: 'Материалдар', ru: 'Материалы', icon: FileText },
     ],
   },
   {
-    id: 'prep',
-    kk: 'Дайындық',
-    ru: 'Подготовка',
-    items: [
-      { id: 'subscription', kk: 'Жазылым', ru: 'Подписка', icon: CreditCard },
-      { id: 'mistakes', kk: 'Қателер банкі', ru: 'Банк ошибок', icon: BookX, counter: 'mistakes' },
-      { id: 'progress', kk: 'Прогресс', ru: 'Прогресс', icon: BarChart3, aliases: ['knowledge_map'] },
-      { id: 'squad_planner', kk: 'Жоспар', ru: 'План', icon: CalendarDays },
-    ],
-  },
-  {
     id: 'authors',
-    kk: 'Авторлық курстар',
-    ru: 'Авторские курсы',
+    kk: 'Тілдер, IT және Авторлық',
+    ru: 'Языки, IT и Авторские',
     items: [
+      { id: 'ielts_course', kk: 'IELTS · IMAX & Vinyl', ru: 'IELTS · IMAX & Vinyl', icon: Languages },
+      { id: 'sat_prep', kk: 'SAT · Digital Prep', ru: 'SAT · подготовка', icon: NotebookPen },
+      { id: 'python_course', kk: 'Python · 0 → ИИ & Ойын', ru: 'Python · 0 → Игры и ИИ', icon: Terminal, aliases: ['python'] },
       { id: 'ali_course', kk: 'Әли курсы · тарих', ru: 'Курс Али · история', icon: Crown },
       { id: 'djt_course', kk: 'Алинұр · ДЖТ', ru: 'Алинур · ВИ', icon: Globe2, aliases: ['alinur_djt'] },
-      { id: 'ielts_course', kk: 'IELTS · A1 → C2', ru: 'IELTS · A1 → C2', icon: Languages },
-      { id: 'python_course', kk: 'Python · 0 → ИИ & Ойын', ru: 'Python · 0 → Игры и ИИ', icon: Terminal, aliases: ['python'] },
+      { id: 'idioms', kk: 'Идиомалар EN', ru: 'Идиомы EN', icon: Sparkles },
     ],
   },
   {
-    id: 'world',
-    kk: 'Халықаралық емтихандар',
-    ru: 'Международные экзамены',
-    items: [{ id: 'sat_prep', kk: 'SAT · дайындық', ru: 'SAT · подготовка', icon: NotebookPen }],
+    id: 'vip_media',
+    kk: 'VIP · Медиа және Прогресс',
+    ru: 'VIP · Медиа и Прогресс',
+    items: [
+      { id: 'squad_radio', kk: 'AI Радио · 3D VIP', ru: 'AI Радио · 3D VIP', icon: Radio, aliases: ['radio', 'podcast'] },
+      { id: 'legends_gacha', kk: 'Аңыздар · Пактар 🃏', ru: 'Легенды · Паки 🃏', icon: Sparkles, aliases: ['gacha', 'cards', 'legends'] },
+      { id: 'subscription', kk: 'VIP Жазылым 👑', ru: 'VIP Подписка 👑', icon: CreditCard },
+      { id: 'progress', kk: 'Прогресс', ru: 'Прогресс', icon: BarChart3, aliases: ['knowledge_map'] },
+      { id: 'squad_planner', kk: 'Оқу жоспары', ru: 'План учёбы', icon: CalendarDays },
+    ],
   },
   {
     id: 'squad',
-    kk: 'SQUAD',
-    ru: 'SQUAD',
+    kk: 'SQUAD Қауымдастығы',
+    ru: 'Сквад и Друзья',
     items: [
       { id: 'school', kk: 'SQUAD мектебі · 2D', ru: 'Школа SQUAD · 2D', icon: School },
-      { id: 'team', kk: 'Біздің сквад', ru: 'Наш сквад', icon: Users },
       { id: 'clans', kk: 'Кландар мен лига', ru: 'Кланы и лига', icon: Shield },
-      { id: 'study', kk: 'Бірге оқу', ru: 'Учиться вместе', icon: Video },
+      { id: 'study', kk: 'Бірге оқу (Қоңырау)', ru: 'Учиться вместе', icon: Video },
+      { id: 'flow', kk: 'SQUAD FLOW', ru: 'SQUAD FLOW', icon: Zap, aliases: ['squad_flow'] },
+      { id: 'team', kk: 'Біздің сквад', ru: 'Наш сквад', icon: Users },
       { id: 'chat', kk: 'Сквад чаты', ru: 'Чат сквада', icon: MessageSquare },
       { id: 'battle', kk: 'Достар шайқасы', ru: 'Битва друзей', icon: Swords },
       { id: 'challenges', kk: 'Досқа тапсырма', ru: 'Задание другу', icon: Send, counter: 'challenges' },
       { id: 'championship', kk: 'Апталық чемпион', ru: 'Чемпион недели', icon: Trophy },
-      { id: 'flow', kk: 'SQUAD FLOW', ru: 'SQUAD FLOW', icon: Zap, aliases: ['squad_flow'] },
     ],
   },
   {
@@ -139,9 +147,19 @@ export const NAV_GROUPS: NavGroup[] = [
 /** Mobile tab bar: four destinations plus the full menu. */
 export const TAB_BAR: NavItem[] = [
   NAV_GROUPS[0].items[0],
-  { id: 'courses', kk: 'Оқу', ru: 'Учёба', icon: GraduationCap, aliases: [...NAV_GROUPS[1].items.flatMap(item => [item.id, ...(item.aliases || [])]), 'sat_prep'] },
-  { id: 'study', kk: 'Бірге', ru: 'Вместе', icon: Video },
-  { id: 'team', kk: 'Сквад', ru: 'Сквад', icon: Users, aliases: ['chat', 'battle', 'challenges', 'championship', 'clans'] },
+  {
+    id: 'courses',
+    kk: 'Пәндер',
+    ru: 'Предметы',
+    icon: GraduationCap,
+    aliases: [
+      ...NAV_GROUPS[1].items.flatMap((item) => [item.id, ...(item.aliases || [])]),
+      ...NAV_GROUPS[2].items.flatMap((item) => [item.id, ...(item.aliases || [])]),
+      'sat_prep',
+    ],
+  },
+  { id: 'st_curator', kk: 'СТ 🔥', ru: 'СТ 🔥', icon: Flame },
+  { id: 'team', kk: 'Сквад', ru: 'Сквад', icon: Users, aliases: ['chat', 'battle', 'challenges', 'championship', 'clans', 'study'] },
 ];
 
 export function isNavItemActive(item: NavItem, activeTab: string) {
@@ -171,4 +189,3 @@ export function useShellLanguage(): [ShellLanguage, (next: ShellLanguage) => voi
   };
   return [language, setLanguage];
 }
-// source of truth: main (squad-omni-1.0)

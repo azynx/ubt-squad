@@ -892,8 +892,24 @@
 
 .sq-fallback-bubbles span { border-color: var(--b-text-3); }
 /* ---------------- Logo, collapsible rail, install guide ---------------- */
-.sq-logo { display: inline-grid; place-items: center; flex: none; background: #fff; border-radius: 10px; }
+.sq-logo { position: relative; overflow: visible; display: inline-grid; place-items: center; flex: none; background: #fff; border-radius: 10px; }
 .sq-logo img { display: block; object-fit: contain; }
+.sq-logo-santa-hat {
+  position: absolute;
+  top: -13px;
+  left: -9px;
+  width: 28px;
+  height: 24px;
+  transform: rotate(-18deg);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+  z-index: 3;
+  animation: sqHatWiggle 3.4s ease-in-out infinite;
+}
+@keyframes sqHatWiggle {
+  0%, 100% { transform: rotate(-18deg) translateY(0); }
+  50% { transform: rotate(-12deg) translateY(-1.5px); }
+}
 .sq-rail-top { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--b-line); height: var(--sq-topbar); }
 .sq-rail-top .sq-rail-brand { border-bottom: 0; flex: 1; min-width: 0; padding-right: 4px; }
 .sq-rail-toggle, .sq-rail-install {

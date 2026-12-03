@@ -41,7 +41,7 @@
           b = localStorage.getItem("ubt_light_bg") || "paper";
         } catch (e) {}
         if (!/^(paper|clouds|marble|silk|classic)$/.test(b)) b = "paper";
-        if (!/^(auto|dark|light|focus|galaxy)$/.test(t)) t = "dark";
+        if (!/^(auto|dark|light|focus|galaxy|newyear|gold)$/.test(t)) t = "dark";
         if (!/^(yellow|pink|blue|violet|orange|mint)$/.test(a)) a = "yellow";
         if (t === "auto") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
         d.setAttribute("data-theme", t);
@@ -50,7 +50,7 @@
         d.setAttribute("data-booting", "");
         var chrome = t === "light"
           ? { paper: "#233c72", clouds: "#e4eaf2", marble: "#f4f4f3", silk: "#eceef2", classic: "#f1f1ef" }[b]
-          : { dark: "#121212", focus: "#f6f1e7", galaxy: "#0b0d26" }[t];
+          : { dark: "#121212", focus: "#f6f1e7", galaxy: "#0b0d26", newyear: "#07131d", gold: "#1e1611" }[t];
         var metas = document.querySelectorAll('meta[name="theme-color"]');
         for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", chrome);
         var cs = document.querySelector('meta[name="color-scheme"]');
@@ -90,6 +90,8 @@
       [data-theme="light"], [data-theme="light"] body { background: #eeebe4; }
       [data-theme="focus"], [data-theme="focus"] body { background: #f6f1e7; }
       [data-theme="galaxy"], [data-theme="galaxy"] body { background: #0b0d26; }
+      [data-theme="newyear"], [data-theme="newyear"] body { background: #07131d; }
+      [data-theme="gold"], [data-theme="gold"] body { background: #1e1611; }
       [data-theme="light"] .boot { color: #25231f; }
       [data-theme="focus"] .boot { color: #221e19; }
       [data-theme="light"] .boot-sub, [data-theme="light"] .boot-kicker, [data-theme="focus"] .boot-sub, [data-theme="focus"] .boot-kicker { color: #403c36; }

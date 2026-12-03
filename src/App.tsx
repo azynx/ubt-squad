@@ -17,6 +17,9 @@ import { learnSubjectFromPath, useSubjectHubRouting } from './features/subjectHu
 import { SchoolReturnPill } from './features/school/SchoolReturnPill';
 import { OmniCopilotPill } from './features/omni/OmniCopilotPill';
 import { MemePopup } from './features/memes/MemePopup';
+import { FestiveSnowCanvas } from './design/theme/FestiveSnowCanvas';
+import { FounderBirthdayHost } from './features/birthday/FounderBirthdayModal';
+import { FlyingSanta3D } from './features/newyear/FlyingSanta3D';
 
 // Every tab is its own chunk: guests on the landing page and students opening
 // one section no longer download every course bank up front.
@@ -63,6 +66,8 @@ const PythonCourseMain = React.lazy(() => import('./features/python/PythonCourse
 const SquadOmniMain = React.lazy(() => import('./features/omni/SquadOmniMain').then(module => ({ default: module.SquadOmniMain })));
 const SquadRadioMain = React.lazy(() => import('./features/radio/SquadRadioMain').then(module => ({ default: module.SquadRadioMain })));
 const LegendsGachaMain = React.lazy(() => import('./features/legends/LegendsGachaMain').then(module => ({ default: module.LegendsGachaMain })));
+const StCuratorMain = React.lazy(() => import('./features/stCurator/StCuratorMain').then(module => ({ default: module.StCuratorMain })));
+const PlatformGuideMain = React.lazy(() => import('./features/guide/PlatformGuideMain').then(module => ({ default: module.PlatformGuideMain })));
 
 const SatMain = React.lazy(() => import('./features/sat/SatMain'));
 
@@ -176,6 +181,10 @@ const AppContent: React.FC = () => {
           setActiveTab('squad_radio');
         } else if (tabParam === 'gacha' || tabParam === 'legends' || tabParam === 'legends_gacha' || tabParam === 'cards') {
           setActiveTab('legends_gacha');
+        } else if (tabParam === 'st_curator' || tabParam === 'st' || tabParam === 'curator') {
+          setActiveTab('st_curator');
+        } else if (tabParam === 'platform_guide' || tabParam === 'guide' || tabParam === 'pdf_guide') {
+          setActiveTab('platform_guide');
         } else if (tabParam === 'squad-story' || tabParam === 'squad_story' || tabParam === 'story') {
           setActiveTab('courses'); // the physics story course was removed
         } else if (tabParam === 'mock-unt' || tabParam === 'mock_unt') {
@@ -248,6 +257,12 @@ const AppContent: React.FC = () => {
       case 'gacha':
       case 'legends':
         return <LegendsGachaMain />;
+      case 'st_curator':
+      case 'st':
+        return <StCuratorMain />;
+      case 'platform_guide':
+      case 'guide':
+        return <PlatformGuideMain />;
       case 'idioms':
         return <IdiomsLab standalone />;
       case 'history_chronicle':
@@ -296,8 +311,18 @@ const AppContent: React.FC = () => {
 
 
   const isFlow = activeTab === 'flow' || activeTab === 'squad_flow';
-  // Dev-only visual QA: render the signed-out shell without the auth overlay.
-  const shellPreview = import.meta.env.DEV && new URLSearchParams(window.location.search).has('shell-preview');
+  // Dev-only visual QA / live preview: persist across in-app route changes for this tab session.
+  const shellPreview = import.meta.env.DEV && (() => {
+    try {
+      if (new URLSearchParams(window.location.search).has('shell-preview')) {
+        sessionStorage.setItem('ubt_dev_shell_preview', '1');
+        return true;
+      }
+      return sessionStorage.getItem('ubt_dev_shell_preview') === '1';
+    } catch {
+      return false;
+    }
+  })();
   React.useEffect(() => {
     if (!import.meta.env.DEV) return;
     const previewTab = new URLSearchParams(window.location.search).get('shell-preview');
@@ -362,7 +387,7 @@ const AppContent: React.FC = () => {
 
       <React.Suspense fallback={null}>
         {/* Floating curator widget (Ali); hidden where it would cover a composer, call controls or exam answers */}
-        {activeTab !== 'chat' && activeTab !== 'study' && activeTab !== 'mock_unt' && activeTab !== 'school' && activeTab !== 'sat_prep' && activeTab !== 'python_course' && activeTab !== 'python' && activeTab !== 'omni' && activeTab !== 'squad_omni' && activeTab !== 'squad_radio' && activeTab !== 'legends_gacha' && (
+        {activeTab !== 'chat' && activeTab !== 'study' && activeTab !== 'mock_unt' && activeTab !== 'school' && activeTab !== 'sat_prep' && activeTab !== 'python_course' && activeTab !== 'python' && activeTab !== 'omni' && activeTab !== 'squad_omni' && activeTab !== 'squad_radio' && activeTab !== 'legends_gacha' && activeTab !== 'st_curator' && (
           <div className="squad-study-widget"><AliCuratorWidget /></div>
         )}
 
@@ -376,6 +401,9 @@ const AppContent: React.FC = () => {
 
         {creatorModal}
       </React.Suspense>
+      <FestiveSnowCanvas />
+      <FlyingSanta3D />
+      <FounderBirthdayHost />
       <SchoolReturnPill />
       <OmniCopilotPill />
       <MemePopup />

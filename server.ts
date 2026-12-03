@@ -19,6 +19,8 @@ import { registerPythonCourseAi } from './server/pythonCourseAi';
 import { registerSquadOmni } from './server/squadOmni';
 import { registerSquadRadio } from './server/squadRadio';
 import { registerIeltsTranslate } from './server/ieltsTranslate';
+import { registerFounderEventRoutes } from './server/founderEvent';
+import { registerStCuratorRoutes } from './server/stCurator';
 import { blockPrivateArtifacts } from './server/privateArtifacts';
 import path from 'path';
 import dotenv from 'dotenv';
@@ -57,6 +59,9 @@ const PORT = process.env.PORT && process.env.PORT !== '8080' ? Number(process.en
 app.use('/api', (req, res, next) => {
   if (req.method === 'GET' && req.path === '/health') return next();
   if (req.method === 'GET' && (req.path === '/ielts/translate' || req.path === '/ielts/subtitles')) return next();
+  if (req.method === 'GET' && (req.path === '/founder-event/state' || req.path === '/st-curator/santa-voice')) return next();
+  if (req.method === 'POST' && (req.path === '/founder-event/contribute' || req.path === '/st-curator/turn' || req.path === '/st-curator/tts')) return next();
+  if (process.env.NODE_ENV !== 'production' && req.header('x-dev-founder-preview') === '1' && (req.path === '/founder-event/launch' || req.path === '/founder-event/stop')) return next();
   if (req.method === 'GET' && req.path === '/webrtc/ice-servers') return next();
   // Clan logos are public images; <img> cannot send a token.
   if (req.method === 'GET' && /^\/clans\/logo\/[A-Za-z0-9_-]{4,64}$/.test(req.path)) return next();
@@ -104,6 +109,8 @@ registerPythonCourseAi(app);
 registerSquadOmni(app);
 registerSquadRadio(app);
 registerIeltsTranslate(app);
+registerFounderEventRoutes(app);
+registerStCuratorRoutes(app);
 
 // 1. Health check
 app.get('/api/health', (req, res) => {

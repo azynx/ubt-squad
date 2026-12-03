@@ -12,9 +12,15 @@ import {
   ShieldAlert,
   Languages,
   NotebookPen,
-  Terminal
+  Terminal,
+  Flame,
+  Search
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { SUBJECTS } from '../../data/subjects/registry';
+import { OPEN_SUBJECT_KEY } from '../../features/subjectHub/routing';
+import { ST_SUBJECT_KEY } from '../../features/stCurator/StCuratorMain';
+import { SUBJECT_COLORS } from '../../features/subjects/SubjectsFolder';
 import { checkAliCourseAccess, checkDjtCourseAccess } from '../../utils/courseAccess';
 import { checkIeltsAccess } from '../../features/ielts/access';
 import { formatPrice, IELTS_PRICE_KZT } from '../../features/ielts/config';
@@ -38,7 +44,27 @@ export const CoursesHub: React.FC = () => {
   const [language] = useShellLanguage();
   const tr = (kk: string, ru: string) => (language === 'ru' ? ru : kk);
   const [activeFilter, setActiveFilter] = useState<CourseFilterCategory>('all');
+  const [subjectFilter, setSubjectFilter] = useState<'all' | 'mandatory' | 'profile'>('all');
+  const [subjectSearch, setSubjectSearch] = useState('');
   const [loadingAccess, setLoadingAccess] = useState(true);
+
+  const visibleSubjects = SUBJECTS.filter((s) => {
+    if (subjectFilter === 'mandatory' && !s.mandatory) return false;
+    if (subjectFilter === 'profile' && s.mandatory) return false;
+    const q = subjectSearch.trim().toLowerCase();
+    if (q && !s.kk.toLowerCase().includes(q) && !s.ru.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const openSubjectTextbook = (id: string) => {
+    try { sessionStorage.setItem(OPEN_SUBJECT_KEY, id); } catch {}
+    setActiveTab('subjects');
+  };
+
+  const openSubjectSt = (id: string) => {
+    try { sessionStorage.setItem(ST_SUBJECT_KEY, id); } catch {}
+    setActiveTab('st_curator');
+  };
 
   useEffect(() => {
     let isMounted = true;
@@ -235,20 +261,139 @@ export const CoursesHub: React.FC = () => {
             <span>Прогресс сақталады</span>
           </div>
 
-          <div className="pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
             <div className="text-xs text-amber-200">
-              <strong>Жаңа:</strong> ҰБТ SQUAD авторлары жазған кітаптар: тарих, матсауаттылық, оқу сауаттылығы.
+              <strong>{tr('Жаңа:', 'Новое:')}</strong> {tr('Барлық 16 мектеп пәні (5–11 сынып), 3D СТ Куратор және кәсіби PDF-Гид!', 'Все 16 предметов (5–11 класс · 566 §), 3D СТ Куратор и PDF-инструкция!')}
             </div>
-            <button
-              onClick={() => setActiveTab('library')}
-              className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all self-start sm:self-auto cursor-pointer"
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Кітапханаға өту</span>
-            </button>
+            <div className="flex flex-wrap gap-2">
+              <button
+                onClick={() => setActiveTab('st_curator')}
+                className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs flex items-center gap-1.5 transition-all cursor-pointer"
+              >
+                <Flame className="w-3.5 h-3.5" />
+                <span>{tr('🔥 СТ Куратор (Али)', '🔥 Сдать СТ Куратору Али')}</span>
+              </button>
+              <button
+                onClick={() => setActiveTab('platform_guide')}
+                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-200 font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
+              >
+                <Compass className="w-3.5 h-3.5" />
+                <span>{tr('📄 Гид · Қайда басу (PDF)', '📄 Гид · Куда нажать (PDF)')}</span>
+              </button>
+              <button
+                onClick={() => setActiveTab('library')}
+                className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>{tr('Кітапхана', 'Библиотека')}</span>
+              </button>
+            </div>
           </div>
         </div>
       </header>
+
+      {/* 1.5 ALL 16 SCHOOL & UNT SUBJECTS SHOWCASE (5-11 GRADE TEXTBOOKS + 1-CLICK ST CURATOR) */}
+      <section className="space-y-4" aria-label={tr('Барлық 16 пән', 'Все 16 предметов ЕНТ')}>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+          <div>
+            <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-400">
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>{tr('5–11 СЫНЫП · 566 ПАРАГРАФ · 6 883 ФАКТ', '5–11 КЛАСС · 566 ПАРАГРАФОВ · 6 883 ФАКТА')}</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-black text-white mt-1">
+              {tr('Барлық 16 мектеп және ҰБТ пәндері', 'Все 16 школьных и ЕНТ предметов')}
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {([
+              ['all', tr('Барлығы (16)', 'Все (16)')],
+              ['mandatory', tr('Міндетті (3)', 'Обязательные (3)')],
+              ['profile', tr('Бейіндік (13)', 'Профильные (13)')],
+            ] as const).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setSubjectFilter(id)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  subjectFilter === id
+                    ? 'bg-amber-400 text-slate-950'
+                    : 'bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-amber-400/50'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+            <label className="relative flex items-center">
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 pointer-events-none" />
+              <input
+                type="search"
+                value={subjectSearch}
+                onChange={(e) => setSubjectSearch(e.target.value)}
+                placeholder={tr('Пән іздеу…', 'Поиск предмета…')}
+                className="pl-8 pr-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
+              />
+            </label>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {visibleSubjects.map((s) => {
+            const color = SUBJECT_COLORS[s.color] || '#f3c969';
+            return (
+              <div
+                key={s.id}
+                className="rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-amber-400/50 p-4 flex flex-col justify-between gap-3 transition-all"
+                style={{ boxShadow: `inset 0 3px 0 0 ${color}` }}
+              >
+                <div className="flex items-start gap-3">
+                  <span
+                    className="w-11 h-11 rounded-xl flex items-center justify-center text-xl shrink-0"
+                    style={{ background: `${color}22`, border: `1px solid ${color}55` }}
+                    aria-hidden="true"
+                  >
+                    {s.emoji}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <strong className="text-sm font-extrabold text-white leading-tight">
+                        {language === 'ru' ? s.ru : s.kk}
+                      </strong>
+                      {s.mandatory && (
+                        <span className="px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-black">
+                          {tr('Міндетті', 'Обяз.')}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-[11.5px] text-slate-400 mt-1">
+                      {s.gradeSpan || '5–11'} · {s.textbookLessonCount ? `${s.textbookLessonCount} §` : tr('Толық курс', 'Полный курс')}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => openSubjectTextbook(s.id)}
+                    className="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-[11.5px] flex items-center justify-center gap-1 transition-all cursor-pointer"
+                  >
+                    <BookOpen className="w-3.5 h-3.5" />
+                    <span>{tr('Оқулық', 'Учебник')}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openSubjectSt(s.id)}
+                    className="px-2.5 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400 text-amber-300 hover:text-slate-950 border border-amber-400/35 font-extrabold text-[11.5px] flex items-center justify-center gap-1 transition-all cursor-pointer"
+                  >
+                    <Flame className="w-3.5 h-3.5" />
+                    <span>{tr('СТ Тапсыру', 'Сдать СТ')}</span>
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       {/* 2. FEATURED COURSE SECTION */}
       <section className="space-y-3">

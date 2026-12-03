@@ -10,15 +10,16 @@ import { OPEN_SUBJECT_KEY } from '../subjectHub/routing';
 
 const pendingSubject = () => { try { return sessionStorage.getItem(OPEN_SUBJECT_KEY); } catch { return null; } };
 
-type FolderId = 'subjects' | 'skills' | 'books' | 'olympiad' | 'goals' | 'trainer';
+type FolderId = 'subjects' | 'st_curator' | 'skills' | 'books' | 'olympiad' | 'goals' | 'trainer';
 
 const FOLDERS: { id: FolderId; name: string; color: string; stickers: [string, string, string]; count?: string; soon?: boolean }[] = [
   { id: 'subjects', name: 'Пәндер', color: '#7be08f', stickers: ['📐', '⚛️', '🧪'], count: `${SUBJECTS.length} пән` },
-  { id: 'skills', name: 'Дағдылар', color: '#ffe066', stickers: ['🧠', '⏱️', '🗂️'], soon: true },
+  { id: 'st_curator', name: '🔥 СТ Куратор · Али', color: '#f3c969', stickers: ['🔥', '🎭', '👑'], count: 'Куратор Али · VIP' },
   { id: 'books', name: 'Кітаптар', color: '#ff8f4d', stickers: ['📚', '🔖', '☕'], count: 'күніне 10 бет' },
-  { id: 'olympiad', name: 'Олимпиада', color: '#ff9be6', stickers: ['🏆', '🧩', '💡'], soon: true },
   { id: 'goals', name: 'Мақсаттар', color: '#9fe3ff', stickers: ['🎯', '🚀', '✅'] },
   { id: 'trainer', name: 'Тренажер', color: '#ffffff', stickers: ['⚡', '⏰', '📝'] },
+  { id: 'skills', name: 'Дағдылар', color: '#ffe066', stickers: ['🧠', '⏱️', '🗂️'], soon: true },
+  { id: 'olympiad', name: 'Олимпиада', color: '#ff9be6', stickers: ['🏆', '🧩', '💡'], soon: true },
 ];
 
 /** «Оқу орталығы»: colourful folders, each opening its own learning space. */
@@ -58,7 +59,7 @@ export function SubjectsMain() {
         <div className="ln-folders">
           {FOLDERS.map((f, i) => (
             <button key={f.id} type="button" className="ln-folder" style={{ '--f': f.color, animationDelay: `${i * 70}ms` } as React.CSSProperties}
-              onClick={() => (f.id === 'trainer' ? setActiveTab('trainer') : setOpen(f.id))}>
+              onClick={() => (f.id === 'trainer' ? setActiveTab('trainer') : f.id === 'st_curator' ? setActiveTab('st_curator') : setOpen(f.id))}>
               <span className="ln-folder-art" aria-hidden="true">
                 <span className="ln-folder-back" />
                 <span className="ln-folder-stickers">
