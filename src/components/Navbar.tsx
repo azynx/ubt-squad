@@ -101,7 +101,7 @@ export const Navbar: React.FC = () => {
         <div className="sq-topbar-meta">
           <button
             type="button"
-            className="sq-meta"
+            className="sq-meta sq-meta--hide-sm"
             style={{
               cursor: 'pointer',
               borderColor: activeTheme === 'newyear' ? '#7cd4ff' : undefined,
@@ -116,7 +116,7 @@ export const Navbar: React.FC = () => {
           {isAdmin && (
             <button
               type="button"
-              className="sq-meta"
+              className="sq-meta sq-meta--bday"
               style={{
                 cursor: 'pointer',
                 background: 'linear-gradient(135deg, #ffe074, #e5a832)',
@@ -125,9 +125,10 @@ export const Navbar: React.FC = () => {
                 fontWeight: 900,
               }}
               onClick={() => setIsFounderBdayOpen(true)}
+              title={t('🎂 Туған күнім', '🎂 Мой ДР')}
             >
               <Cake size={14} aria-hidden="true" />
-              <span>{t('🎂 Туған күнім', '🎂 Мой ДР')}</span>
+              <span className="sq-bday-label">{t('🎂 Туған күнім', '🎂 Мой ДР')}</span>
             </button>
           )}
           {isAuthenticated && (
@@ -137,12 +138,12 @@ export const Navbar: React.FC = () => {
                   {t('ҰБТ-ға', 'До ЕНТ')} <strong className="b-num">{currentGroup.daysUntilUbt}</strong> {t('күн', 'дн.')}
                 </span>
               )}
-              <span className="sq-meta" title={t('Күн қатарынан', 'Дней подряд')}>
+              <span className="sq-meta sq-meta--streak" title={t('Күн қатарынан', 'Дней подряд')}>
                 <Flame aria-hidden="true" />
                 <strong className="b-num">{currentUser.streak}</strong>
                 <span className="b-visually-hidden">{t('күн қатарынан', 'дней подряд')}</span>
               </span>
-              <span className="sq-meta sq-meta--xp">
+              <span className="sq-meta sq-meta--xp sq-meta--hide-sm">
                 <strong className="b-num">{(currentUser.xp ?? 0).toLocaleString()}</strong> XP
               </span>
             </>

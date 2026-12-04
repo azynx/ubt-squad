@@ -1,7 +1,7 @@
 // Global Founder's Birthday Broadcast Event + Live Platform Raid Counter.
 // Triggered on-demand by the founder (dalelhanali517@gmail.com) via "МОЙ ДЕНЬ РОЖДЕНИЯ" button!
 import type { Express, Request } from 'express';
-import type { AuthenticatedRequest } from './apiAuth';
+import { isFounder, type AuthenticatedRequest } from './apiAuth';
 import { serverAuth, serverDb } from './firebaseServer';
 
 const FOUNDER_EMAIL = 'dalelhanali517@gmail.com';
@@ -26,9 +26,9 @@ export interface FounderEventState {
 }
 
 const DEFAULT_STATE: FounderEventState = {
-  active: false,
-  launchedAt: null,
-  expiresAt: null,
+  active: true,
+  launchedAt: '2026-12-04T00:00:00.000Z',
+  expiresAt: '2026-12-11T00:00:00.000Z',
   titleKk: '🎂 БҮГІН — ҰБТ SQUAD НЕГІЗІН ҚАЛАУШЫНЫҢ ТУҒАН КҮНІ!',
   titleRu: '🎂 СЕГОДНЯ ДЕНЬ РОЖДЕНИЯ ОСНОВАТЕЛЯ ҰБТ SQUAD!',
   messageKk:
@@ -93,9 +93,13 @@ async function isFounderRequest(req: Request): Promise<boolean> {
   if (process.env.NODE_ENV !== 'production' && req.header('x-dev-founder-preview') === '1') {
     return true;
   }
-  if (!CAN_USE_FIRESTORE) return false;
   const authReq = req as AuthenticatedRequest;
-  const uid = authReq.uid;
+  const fbUser = authReq.firebaseUser;
+  if (!fbUser) return false;
+  if (isFounder(fbUser)) return true;
+  if (fbUser.email?.toLowerCase() === FOUNDER_EMAIL) return true;
+  if (!CAN_USE_FIRESTORE) return false;
+  const uid = fbUser.uid;
   if (!uid) return false;
   try {
     const userRec = await serverAuth.getUser(uid);

@@ -14,7 +14,7 @@ type FolderId = 'subjects' | 'st_curator' | 'skills' | 'books' | 'olympiad' | 'g
 
 const FOLDERS: { id: FolderId; name: string; color: string; stickers: [string, string, string]; count?: string; soon?: boolean }[] = [
   { id: 'subjects', name: 'Пәндер', color: '#7be08f', stickers: ['📐', '⚛️', '🧪'], count: `${SUBJECTS.length} пән` },
-  { id: 'st_curator', name: '🔥 СТ Куратор · Али', color: '#f3c969', stickers: ['🔥', '🎭', '👑'], count: 'Куратор Али · VIP' },
+  { id: 'st_curator', name: '🔥 Сабақ тапсыру · РЕКС', color: '#f3c969', stickers: ['📞', '🔥', '👑'], count: 'РЕКС · Звонок' },
   { id: 'books', name: 'Кітаптар', color: '#ff8f4d', stickers: ['📚', '🔖', '☕'], count: 'күніне 10 бет' },
   { id: 'goals', name: 'Мақсаттар', color: '#9fe3ff', stickers: ['🎯', '🚀', '✅'] },
   { id: 'trainer', name: 'Тренажер', color: '#ffffff', stickers: ['⚡', '⏰', '📝'] },

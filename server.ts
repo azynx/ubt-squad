@@ -60,7 +60,7 @@ app.use('/api', (req, res, next) => {
   if (req.method === 'GET' && req.path === '/health') return next();
   if (req.method === 'GET' && (req.path === '/ielts/translate' || req.path === '/ielts/subtitles')) return next();
   if (req.method === 'GET' && (req.path === '/founder-event/state' || req.path === '/st-curator/santa-voice')) return next();
-  if (req.method === 'POST' && (req.path === '/founder-event/contribute' || req.path === '/st-curator/turn' || req.path === '/st-curator/tts')) return next();
+  if (req.method === 'POST' && (req.path === '/founder-event/contribute' || req.path === '/st-curator/turn' || req.path === '/st-curator/tts' || req.path === '/st-curator/live-token')) return next();
   if (process.env.NODE_ENV !== 'production' && req.header('x-dev-founder-preview') === '1' && (req.path === '/founder-event/launch' || req.path === '/founder-event/stop')) return next();
   if (req.method === 'GET' && req.path === '/webrtc/ice-servers') return next();
   // Clan logos are public images; <img> cannot send a token.

@@ -30,7 +30,8 @@
   font-family: var(--ln-font);
 }
 .ln-root *, .ln-root *::before, .ln-root *::after { box-sizing: border-box; }
-.ln-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 1100px; margin: 0 auto; padding-bottom: 56px; }
+.ln-root { width: 100%; min-width: 0; max-width: 100%; }
+.ln-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; width: 100%; min-width: 0; max-width: 1100px; margin: 0 auto; padding-bottom: 56px; }
 
 /* ---------- shared bits */
 .ln-btn {
@@ -91,7 +92,7 @@
 }
 .ln-folder {
   --f: #7be08f; --fb: color-mix(in srgb, var(--f) 70%, #fff);
-  display: grid; justify-items: center; gap: 12px; background: none; border: 0; padding: 0; color: #fff; cursor: pointer;
+  display: grid; justify-items: center; gap: 12px; background: none; border: 0; padding: 0; color: #fff; cursor: pointer; min-width: 0; width: 100%;
   animation: ln-rise 500ms both cubic-bezier(.2, .9, .3, 1.2);
 }
 .ln-folder-art { position: relative; width: 100%; max-width: 170px; aspect-ratio: 1.25; }
@@ -117,7 +118,8 @@
 }
 .ln-folder:hover .ln-folder-front { transform: perspective(500px) rotateX(-12deg); }
 .ln-folder-count {
-  position: absolute; right: 10px; bottom: 10px; z-index: 2; font: 800 12px/1 var(--ln-font); padding: 6px 9px; border-radius: 999px;
+  position: absolute; right: 8px; bottom: 8px; z-index: 2; font: 800 11px/1 var(--ln-font); padding: 5px 8px; border-radius: 999px;
+  max-width: calc(100% - 16px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   background: rgb(255 255 255 / .85); color: #1d2b52;
 }
 .ln-folder-name { font: 800 clamp(15px, 2.2vw, 19px)/1.15 var(--tr-display); text-align: center; text-shadow: 0 2px 0 rgb(0 0 0 / .12); }

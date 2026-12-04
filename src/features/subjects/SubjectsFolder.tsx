@@ -128,7 +128,7 @@ export function SubjectsFolder({ onBack }: { onBack: () => void }) {
             }}
           >
             <Flame size={16} aria-hidden="true" />
-            СТ Тапсыру · Куратор Али
+            Сабақ тапсыру · РЕКС
           </button>
           <label className="gm-head-search">
             <Search size={16} aria-hidden="true" />

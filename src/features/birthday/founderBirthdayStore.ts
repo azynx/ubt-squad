@@ -21,9 +21,9 @@ const SEEN_VERSION_KEY = 'ubt_bday_seen_ver';
 const PREVIEW_KEY = 'ubt_bday_local_preview';
 
 export const DEFAULT_FOUNDER_EVENT: FounderEventState = {
-  active: false,
-  launchedAt: null,
-  expiresAt: null,
+  active: true,
+  launchedAt: '2026-12-04T00:00:00.000Z',
+  expiresAt: '2026-12-11T00:00:00.000Z',
   titleKk: '🎂 БҮГІН — ҰБТ SQUAD НЕГІЗІН ҚАЛАУШЫНЫҢ ТУҒАН КҮНІ!',
   titleRu: '🎂 СЕГОДНЯ ДЕНЬ РОЖДЕНИЯ ОСНОВАТЕЛЯ ҰБТ SQUAD!',
   messageKk:
@@ -109,8 +109,28 @@ export async function launchFounderEvent(payload: {
     method: 'POST',
     headers,
     body: JSON.stringify(payload),
-  });
-  if (!r.ok) {
+  }).catch(() => null);
+
+  if (!r || !r.ok) {
+    // Sandboxed preview fallback (e.g. Google AI Studio preview without Firebase Auth sign-in)
+    if (!r || r.status === 401 || r.status === 403) {
+      const now = Date.now();
+      const hours = Math.max(1, Math.min(168, Number(payload.durationHours) || 72));
+      const localSaved: FounderEventState = {
+        ...DEFAULT_FOUNDER_EVENT,
+        active: true,
+        launchedAt: new Date(now).toISOString(),
+        expiresAt: new Date(now + hours * 3600 * 1000).toISOString(),
+        titleKk: payload.titleKk || DEFAULT_FOUNDER_EVENT.titleKk,
+        titleRu: payload.titleRu || DEFAULT_FOUNDER_EVENT.titleRu,
+        messageKk: payload.messageKk || DEFAULT_FOUNDER_EVENT.messageKk,
+        messageRu: payload.messageRu || DEFAULT_FOUNDER_EVENT.messageRu,
+        version: Math.max(2, Math.floor(now / 1000)),
+      };
+      setLocalPreviewForced(true);
+      window.dispatchEvent(new CustomEvent(FOUNDER_EVENT_BUS, { detail: localSaved }));
+      return localSaved;
+    }
     const err = await r.json().catch(() => ({}));
     throw new Error(err.error || `HTTP ${r.status}`);
   }
@@ -122,8 +142,16 @@ export async function launchFounderEvent(payload: {
 export async function stopFounderEvent(): Promise<FounderEventState> {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   if (import.meta.env.DEV) headers['x-dev-founder-preview'] = '1';
-  const r = await apiFetch('/api/founder-event/stop', { method: 'POST', headers });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const r = await apiFetch('/api/founder-event/stop', { method: 'POST', headers }).catch(() => null);
+  if (!r || !r.ok) {
+    if (!r || r.status === 401 || r.status === 403) {
+      const localStopped: FounderEventState = { ...DEFAULT_FOUNDER_EVENT, active: false };
+      setLocalPreviewForced(false);
+      window.dispatchEvent(new CustomEvent(FOUNDER_EVENT_BUS, { detail: localStopped }));
+      return localStopped;
+    }
+    throw new Error(`HTTP ${r.status}`);
+  }
   const saved = (await r.json()) as FounderEventState;
   setLocalPreviewForced(false);
   window.dispatchEvent(new CustomEvent(FOUNDER_EVENT_BUS, { detail: saved }));

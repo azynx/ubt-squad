@@ -232,7 +232,7 @@ export const CoursesHub: React.FC = () => {
   });
 
   return (
-    <div className="space-y-8 sm:space-y-10 pb-20 animate-in fade-in duration-300">
+    <div className="w-full min-w-0 max-w-full overflow-x-hidden space-y-8 sm:space-y-10 pb-20 animate-in fade-in duration-300">
       {/* 1. PAGE HEADER */}
       <header className="relative overflow-hidden rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-8">
         <div className="absolute -top-24 -right-24 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -271,7 +271,7 @@ export const CoursesHub: React.FC = () => {
                 className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs flex items-center gap-1.5 transition-all cursor-pointer"
               >
                 <Flame className="w-3.5 h-3.5" />
-                <span>{tr('🔥 СТ Куратор (Али)', '🔥 Сдать СТ Куратору Али')}</span>
+                <span>{tr('📞 Сабақ тапсыру · РЕКС', '📞 Сдать СТ · РЕКС')}</span>
               </button>
               <button
                 onClick={() => setActiveTab('platform_guide')}
@@ -324,14 +324,14 @@ export const CoursesHub: React.FC = () => {
                 {label}
               </button>
             ))}
-            <label className="relative flex items-center">
+            <label className="relative flex items-center w-full sm:w-52 min-w-0">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 pointer-events-none" />
               <input
                 type="search"
                 value={subjectSearch}
                 onChange={(e) => setSubjectSearch(e.target.value)}
                 placeholder={tr('Пән іздеу…', 'Поиск предмета…')}
-                className="pl-8 pr-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
+                className="w-full min-w-0 pl-8 pr-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
               />
             </label>
           </div>

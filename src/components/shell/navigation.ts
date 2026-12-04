@@ -76,7 +76,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { id: 'courses', kk: 'Курстар және 16 пән', ru: 'Курсы и 16 предметов', icon: GraduationCap, aliases: ['squad_story', 'story'] },
       { id: 'subjects', kk: 'Пәндер · Оқулық 5–11', ru: 'Пәндер · Учебники 5–11', icon: LayoutGrid },
-      { id: 'st_curator', kk: '🔥 СТ Куратор · 3D', ru: '🔥 СТ Куратор · 3D', icon: Flame, aliases: ['st'] },
+      { id: 'st_curator', kk: '🔥 Сабақ тапсыру · РЕКС', ru: '🔥 Сдача темы · РЕКС', icon: Flame, aliases: ['st'] },
       { id: 'library', kk: 'Кітапхана', ru: 'Библиотека книг', icon: Library },
     ],
   },
