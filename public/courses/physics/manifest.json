@@ -1,0 +1,2612 @@
+{
+  "subject": "physics",
+  "generatedAt": "2026-12-08T08:33:40.250Z",
+  "totalParagraphs": 285,
+  "grades": [
+    {
+      "grade": 7,
+      "count": 35,
+      "kkSource": "Атамұра 2025 (RU текст, KK растр)",
+      "ruSource": "Атамұра (2025)",
+      "toc": [
+        {
+          "id": "physics-g7-p1",
+          "paragraphNum": "1",
+          "order": 1,
+          "titleKk": "Физика – наука о природе",
+          "titleRu": "Физика – наука о природе",
+          "wordCount": 1009,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p2",
+          "paragraphNum": "2",
+          "order": 2,
+          "titleKk": "Научные методы изучения природы",
+          "titleRu": "Научные методы изучения природы",
+          "wordCount": 1143,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p3",
+          "paragraphNum": "3",
+          "order": 3,
+          "titleKk": "Международная система единиц ( SI )",
+          "titleRu": "Международная система единиц ( SI )",
+          "wordCount": 1362,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p4",
+          "paragraphNum": "4",
+          "order": 4,
+          "titleKk": "Скалярные и векторные Физические величины",
+          "titleRu": "Скалярные и векторные Физические величины",
+          "wordCount": 554,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p5",
+          "paragraphNum": "5",
+          "order": 5,
+          "titleKk": "Точность измерений и вычислений. Запись больших и малых чисел",
+          "titleRu": "Точность измерений и вычислений. Запись больших и малых чисел",
+          "wordCount": 4915,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p8",
+          "paragraphNum": "8",
+          "order": 8,
+          "titleKk": "Прямолинейное равномерное и неравномерное движение",
+          "titleRu": "Прямолинейное равномерное и неравномерное движение",
+          "wordCount": 495,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p9",
+          "paragraphNum": "9",
+          "order": 9,
+          "titleKk": "расчет Скорости и средней скорости",
+          "titleRu": "расчет Скорости и средней скорости",
+          "wordCount": 1674,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p10",
+          "paragraphNum": "10",
+          "order": 10,
+          "titleKk": "Различные механические движения можно представить также в виде графиков. Для этого следует знать уравнения s = х ( t ) различных движений в ",
+          "titleRu": "Различные механические движения можно представить также в виде графиков. Для этого следует знать уравнения s = х ( t ) различных движений в ",
+          "wordCount": 1882,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p11",
+          "paragraphNum": "11",
+          "order": 11,
+          "titleKk": "Масса и измерение массы тел",
+          "titleRu": "Масса и измерение массы тел",
+          "wordCount": 1236,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p12",
+          "paragraphNum": "12",
+          "order": 12,
+          "titleKk": "Значения как скалярных, так и векторных физических величин определяются путем измерения .",
+          "titleRu": "Значения как скалярных, так и векторных физических величин определяются путем измерения .",
+          "wordCount": 1324,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p13",
+          "paragraphNum": "13",
+          "order": 13,
+          "titleKk": "2. Определите цену деления своей линейки. Используя линейку, измерьте длину и ширину тетради.",
+          "titleRu": "2. Определите цену деления своей линейки. Используя линейку, измерьте длину и ширину тетради.",
+          "wordCount": 1859,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p14",
+          "paragraphNum": "14",
+          "order": 14,
+          "titleKk": "Явление инерции",
+          "titleRu": "Явление инерции",
+          "wordCount": 493,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p15",
+          "paragraphNum": "15",
+          "order": 15,
+          "titleKk": "В ра зличных разделах физики, в обычной жизни в том числе, понятие «сила» употребляется часто. В 7 классе мы рассматриваем понятие силы лишь",
+          "titleRu": "В ра зличных разделах физики, в обычной жизни в том числе, понятие «сила» употребляется часто. В 7 классе мы рассматриваем понятие силы лишь",
+          "wordCount": 517,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p16",
+          "paragraphNum": "16",
+          "order": 16,
+          "titleKk": "Вопросы",
+          "titleRu": "Вопросы",
+          "wordCount": 2068,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p17",
+          "paragraphNum": "17",
+          "order": 17,
+          "titleKk": "В пр оцессе взаимодействия тел приходят в движение отдельные их части, вследствие чего изменяются форма и размеры тела. Например, пружина, д",
+          "titleRu": "В пр оцессе взаимодействия тел приходят в движение отдельные их части, вследствие чего изменяются форма и размеры тела. Например, пружина, д",
+          "wordCount": 700,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p18",
+          "paragraphNum": "18",
+          "order": 18,
+          "titleKk": "Сила упругости. Закон Гука",
+          "titleRu": "Сила упругости. Закон Гука",
+          "wordCount": 1450,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p19",
+          "paragraphNum": "19",
+          "order": 19,
+          "titleKk": "Сила трения. Учет трения в технике",
+          "titleRu": "Сила трения. Учет трения в технике",
+          "wordCount": 1346,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p20",
+          "paragraphNum": "20",
+          "order": 20,
+          "titleKk": "Сложение сил, действующих на тело вдоль прямой",
+          "titleRu": "Сложение сил, действующих на тело вдоль прямой",
+          "wordCount": 860,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p21",
+          "paragraphNum": "21",
+          "order": 21,
+          "titleKk": "Молекулярное строение твердых тел,",
+          "titleRu": "Молекулярное строение твердых тел,",
+          "wordCount": 1224,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p22",
+          "paragraphNum": "22",
+          "order": 22,
+          "titleKk": "Вопросы",
+          "titleRu": "Вопросы",
+          "wordCount": 1244,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p23",
+          "paragraphNum": "23",
+          "order": 23,
+          "titleKk": "Давление в жидкостях и газах, Закон Паскаля",
+          "titleRu": "Давление в жидкостях и газах, Закон Паскаля",
+          "wordCount": 1546,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p24",
+          "paragraphNum": "24",
+          "order": 24,
+          "titleKk": "Сообщающиеся сосуды",
+          "titleRu": "Сообщающиеся сосуды",
+          "wordCount": 1137,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p25",
+          "paragraphNum": "25",
+          "order": 25,
+          "titleKk": "Гидравлические машины",
+          "titleRu": "Гидравлические машины",
+          "wordCount": 802,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p26",
+          "paragraphNum": "26",
+          "order": 26,
+          "titleKk": "Атмосферное давление. Измерение атмосферного давления",
+          "titleRu": "Атмосферное давление. Измерение атмосферного давления",
+          "wordCount": 740,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p27",
+          "paragraphNum": "27",
+          "order": 27,
+          "titleKk": "Манометры и Насосы",
+          "titleRu": "Манометры и Насосы",
+          "wordCount": 1136,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p28",
+          "paragraphNum": "28",
+          "order": 28,
+          "titleKk": "Выталкивающая сила",
+          "titleRu": "Выталкивающая сила",
+          "wordCount": 4704,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p30",
+          "paragraphNum": "30",
+          "order": 30,
+          "titleKk": "Кинетическая энергия",
+          "titleRu": "Кинетическая энергия",
+          "wordCount": 1501,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p31",
+          "paragraphNum": "31",
+          "order": 31,
+          "titleKk": "Потенциальная энергия",
+          "titleRu": "Потенциальная энергия",
+          "wordCount": 1473,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p32",
+          "paragraphNum": "32",
+          "order": 32,
+          "titleKk": "Превращение и сохранение энергии",
+          "titleRu": "Превращение и сохранение энергии",
+          "wordCount": 2428,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p33",
+          "paragraphNum": "33",
+          "order": 33,
+          "titleKk": "Простые механизмы",
+          "titleRu": "Простые механизмы",
+          "wordCount": 1453,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p34",
+          "paragraphNum": "34",
+          "order": 34,
+          "titleKk": "Центр масс тел",
+          "titleRu": "Центр масс тел",
+          "wordCount": 2748,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p36",
+          "paragraphNum": "36",
+          "order": 36,
+          "titleKk": "( 8.12 )",
+          "titleRu": "( 8.12 )",
+          "wordCount": 1656,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p37",
+          "paragraphNum": "37",
+          "order": 37,
+          "titleKk": "Наука о небесных телах",
+          "titleRu": "Наука о небесных телах",
+          "wordCount": 2036,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p38",
+          "paragraphNum": "38",
+          "order": 38,
+          "titleKk": "Солнечная система",
+          "titleRu": "Солнечная система",
+          "wordCount": 1486,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g7-p39",
+          "paragraphNum": "39",
+          "order": 39,
+          "titleKk": "Основы календаря",
+          "titleRu": "Основы календаря",
+          "wordCount": 3922,
+          "factsCount": 10
+        }
+      ]
+    },
+    {
+      "grade": 8,
+      "count": 43,
+      "kkSource": "Мектеп (2018)",
+      "ruSource": "Арман-ПВ (2018)",
+      "toc": [
+        {
+          "id": "physics-g8-p1",
+          "paragraphNum": "1",
+          "order": 1,
+          "titleKk": "Жылулық қозғалыс. Броундық қозғалыс. Диффузия",
+          "titleRu": "Тепловое движение,",
+          "wordCount": 1240,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p2",
+          "paragraphNum": "2",
+          "order": 2,
+          "titleKk": "Температура, оны өлшеу тәсілдері. Температураның шкалалары",
+          "titleRu": "Температура, способы ее измерения,",
+          "wordCount": 1297,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p3",
+          "paragraphNum": "3",
+          "order": 3,
+          "titleKk": "Ішкі энергия. Ішкі энергияны өзгерту тәсілдері",
+          "titleRu": "Внутренняя энергия.",
+          "wordCount": 1144,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p4",
+          "paragraphNum": "4",
+          "order": 4,
+          "titleKk": "Жылуөткізгіштік, конвекция, сәуле шығару",
+          "titleRu": "Теплопроводность, конвекция, излучение",
+          "wordCount": 1193,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p5",
+          "paragraphNum": "5",
+          "order": 5,
+          "titleKk": "Табиғаттағы және техникадағы жылу берілу",
+          "titleRu": "Теплопередача в природе и технике",
+          "wordCount": 868,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p6",
+          "paragraphNum": "6",
+          "order": 6,
+          "titleKk": "Жылу құбылыстарының тірі ағзалардың өміріндегі рөлі",
+          "titleRu": "Роль тепловых явлений в жизни живых организмов",
+          "wordCount": 1009,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p7",
+          "paragraphNum": "7",
+          "order": 7,
+          "titleKk": "Жылу мөлшері. Заттың меншікті жылусыйымдылығы",
+          "titleRu": "Количество теплоты,",
+          "wordCount": 1700,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p8",
+          "paragraphNum": "8",
+          "order": 8,
+          "titleKk": "Отын энергиясы. Отынның меншікті жану жылуы",
+          "titleRu": "Энергия топлива, удельная теплота сгорания топлива",
+          "wordCount": 1286,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p9",
+          "paragraphNum": "9",
+          "order": 9,
+          "titleKk": "Жылулық процестердегі энергияның сақталу және түрлену заңдары",
+          "titleRu": "Закон сохранения и превращения энергии",
+          "wordCount": 2653,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p10",
+          "paragraphNum": "10",
+          "order": 10,
+          "titleKk": "Қатты денелердің балқуы және қатаюы, балқу температурасы",
+          "titleRu": "Плавление и кристаллизация твердых тел,",
+          "wordCount": 1759,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p11",
+          "paragraphNum": "11",
+          "order": 11,
+          "titleKk": "Меншікті балқу жылуы",
+          "titleRu": "Парообразование и конденсация",
+          "wordCount": 1091,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p12",
+          "paragraphNum": "12",
+          "order": 12,
+          "titleKk": "Булану және конденсация. Қаныққан және қанықпаған булар",
+          "titleRu": "Кипение, удельная теплота парообразования.",
+          "wordCount": 2829,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p13",
+          "paragraphNum": "13",
+          "order": 13,
+          "titleKk": "Қайнау. Меншікті булану жылуы. Қайнау температурасының ішкі қысымға тәуелділігі",
+          "titleRu": "Первый закон термодинамики, работа газа и пара",
+          "wordCount": 1086,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p14",
+          "paragraphNum": "14",
+          "order": 14,
+          "titleKk": "Термодинамиканың бірінші заңы. Газдың және будың жұмысы",
+          "titleRu": "Необратимость тепловых процессов,",
+          "wordCount": 893,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p15",
+          "paragraphNum": "15",
+          "order": 15,
+          "titleKk": "Жылу процестерінің қайтымсыздығы. Термодинамиканың екінші заңы",
+          "titleRu": "Тепловые двигатели",
+          "wordCount": 916,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p16",
+          "paragraphNum": "16",
+          "order": 16,
+          "titleKk": "Жылу қозғалтқыштарының пайдалы әсер коэффициенті (ПӘК)",
+          "titleRu": "Коэффициент полезного действия",
+          "wordCount": 2269,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p17",
+          "paragraphNum": "17",
+          "order": 17,
+          "titleKk": "Электр заряды. Денелердің электрленуі",
+          "titleRu": "Экологические проблемы использования",
+          "wordCount": 1913,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p18",
+          "paragraphNum": "18",
+          "order": 18,
+          "titleKk": "Электр зарядының сақталу заңы. Кулон заңы",
+          "titleRu": "Электрический заряд, электризация тел,",
+          "wordCount": 1308,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p19",
+          "paragraphNum": "19",
+          "order": 19,
+          "titleKk": "Электр өрісі. Электр өрісінің кернеулігі. Электростатикалық өрістің күш сызықтары",
+          "titleRu": "Закон сохранения электрического заряда,",
+          "wordCount": 1576,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p20",
+          "paragraphNum": "20",
+          "order": 20,
+          "titleKk": "Электр өрісінің потенциалы және потенциалдар айырымы",
+          "titleRu": "Электрическое поле, напряженность",
+          "wordCount": 1116,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p21",
+          "paragraphNum": "21",
+          "order": 21,
+          "titleKk": "Өткізгіштер мен диэлектриктер",
+          "titleRu": "Потенциал и разность потенциалов",
+          "wordCount": 2349,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p22",
+          "paragraphNum": "22",
+          "order": 22,
+          "titleKk": "Электрсыйымдылық. Конденсатор",
+          "titleRu": "Электрический ток, источники электрического тока",
+          "wordCount": 1297,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p23",
+          "paragraphNum": "23",
+          "order": 23,
+          "titleKk": "Электр тогы. Электр тогының көздері",
+          "titleRu": "Электрическая цепь и ее составные части,",
+          "wordCount": 1332,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p24",
+          "paragraphNum": "24",
+          "order": 24,
+          "titleKk": "Электр тізбегі және оның құрамды бөліктері. Ток күші. Кернеу",
+          "titleRu": "Закон Ома для участка цепи",
+          "wordCount": 997,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p25",
+          "paragraphNum": "25",
+          "order": 25,
+          "titleKk": "Тізбек бөлігі үшін Ом заңы. Өткізгіштің электр кедергісі, меншікті кедергісі, реостат",
+          "titleRu": "Электрическое сопротивление проводника,",
+          "wordCount": 1947,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p26",
+          "paragraphNum": "26",
+          "order": 26,
+          "titleKk": "Өткізгіштерді тізбектей және параллель жалғау",
+          "titleRu": "Последовательное и параллельное",
+          "wordCount": 1651,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p27",
+          "paragraphNum": "27",
+          "order": 27,
+          "titleKk": "Электр тогының жұмысы мен қуаты. Электр тогының жылулық әсері. Джоуль—Ленц заңы",
+          "titleRu": "Работа и мощность электрического тока",
+          "wordCount": 1443,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p28",
+          "paragraphNum": "28",
+          "order": 28,
+          "titleKk": "Металдардағы электр кедергісінің температураға тәуелділігі. Асқын өткізгіштік",
+          "titleRu": "Тепловое действие электрического тока,",
+          "wordCount": 1096,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p29",
+          "paragraphNum": "29",
+          "order": 29,
+          "titleKk": "Электрқыздырғыш құралдар, қыздыру шамдары, қысқа тұйықталу, балқымалы сақтандырғыштар",
+          "titleRu": "Зависимость электрического сопротивления",
+          "wordCount": 911,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p30",
+          "paragraphNum": "30",
+          "order": 30,
+          "titleKk": "Электр тогының химиялық әсері. Фарадей заңы",
+          "titleRu": "Электронагревательные приборы, лампа",
+          "wordCount": 1013,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p31",
+          "paragraphNum": "31",
+          "order": 31,
+          "titleKk": "Тұрақты магниттер. Магнит өрісі",
+          "titleRu": "Химическое действие электрического тока,",
+          "wordCount": 2538,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p32",
+          "paragraphNum": "32",
+          "order": 32,
+          "titleKk": "Тогы бар түзу өткізгіштің магнит өрісі. Тогы бар шарғының магнит өрісі",
+          "titleRu": "Постоянные магниты, магнитное поле",
+          "wordCount": 1129,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p33",
+          "paragraphNum": "33",
+          "order": 33,
+          "titleKk": "Электромагниттер және олардың қолданылуы",
+          "titleRu": "Магнитное поле прямого тока.",
+          "wordCount": 1125,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p34",
+          "paragraphNum": "34",
+          "order": 34,
+          "titleKk": "Магнит өрісінің тогы бар өткізгішке әсері, электрқозғалтқыштар, электрөлшеуіш құралдар",
+          "titleRu": "Электромагниты и их применение",
+          "wordCount": 1262,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p35",
+          "paragraphNum": "35",
+          "order": 35,
+          "titleKk": "Электромагниттік индукция. Генератор",
+          "titleRu": "Действие магнитного поля на проводник с током,",
+          "wordCount": 1356,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p36",
+          "paragraphNum": "36",
+          "order": 36,
+          "titleKk": "Жарықтың түзу сызықты таралу заңы",
+          "titleRu": "Электромагнитная индукция, генератор",
+          "wordCount": 2374,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p37",
+          "paragraphNum": "37",
+          "order": 37,
+          "titleKk": "Жарықтың шағылуы, шағылу заңдары. Жазық айналар",
+          "titleRu": "Закон прямолинейного распространения света",
+          "wordCount": 1317,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p38",
+          "paragraphNum": "38",
+          "order": 38,
+          "titleKk": "Сфералық айналар. Сфералық айна көмегімен кескін салу",
+          "titleRu": "Отражение света, законы отражения,",
+          "wordCount": 1360,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p39",
+          "paragraphNum": "39",
+          "order": 39,
+          "titleKk": "Жарықтың сынуы, жарықтың сыну заңы. Толық ішкі шағылу",
+          "titleRu": "Сферические зеркала, построение изображения",
+          "wordCount": 1151,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p40",
+          "paragraphNum": "40",
+          "order": 40,
+          "titleKk": "Линзалар, линзаның оптикалық күші, жұқа линзаның формуласы. Линзаның көмегімен кескін салу",
+          "titleRu": "Преломление света, закон преломления света,",
+          "wordCount": 1697,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p41",
+          "paragraphNum": "41",
+          "order": 41,
+          "titleKk": "Көз — оптикалық жүйе ретінде, көру кемшіліктері және оларды түзетудің тәсілдері",
+          "titleRu": "Линзы, оптическая сила линзы, формула тонкой",
+          "wordCount": 1665,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p42",
+          "paragraphNum": "42",
+          "order": 42,
+          "titleKk": "Оптикалық аспаптар",
+          "titleRu": "Глаз как оптическая система, дефекты зрения",
+          "wordCount": 4202,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g8-p43",
+          "paragraphNum": "43",
+          "order": 43,
+          "titleKk": "Оптические приборы",
+          "titleRu": "Оптические приборы",
+          "wordCount": 6948,
+          "factsCount": 8
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "count": 52,
+      "kkSource": "Мектеп (2019)",
+      "ruSource": "Арман-ПВ (2019)",
+      "toc": [
+        {
+          "id": "physics-g9-p1",
+          "paragraphNum": "1",
+          "order": 1,
+          "titleKk": "Механикалық қозғалыс",
+          "titleRu": "Механическое движение",
+          "wordCount": 1336,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p2",
+          "paragraphNum": "2",
+          "order": 2,
+          "titleKk": "Векторлар және оларға амалдар қолдану",
+          "titleRu": "Векторы и действия над ними, проекция вектора",
+          "wordCount": 2187,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p3",
+          "paragraphNum": "3",
+          "order": 3,
+          "titleKk": "Вектордың координаталар осьтеріндегі проекциялары",
+          "titleRu": "Прямолинейное равнопеременное движение,",
+          "wordCount": 1690,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p4",
+          "paragraphNum": "4",
+          "order": 4,
+          "titleKk": "Түзусызықты бірқалыпты айнымалы қозғалыс. Үдеу",
+          "titleRu": "Скорость и перемещение при прямолинейном",
+          "wordCount": 2111,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p5",
+          "paragraphNum": "5",
+          "order": 5,
+          "titleKk": "Түзусызықты бірқалыпты айнымалы қозғалыс кезiндегi жылдамдық және орын ауыстыру",
+          "titleRu": "Свободное падение тел, ускорение",
+          "wordCount": 1798,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p6",
+          "paragraphNum": "6",
+          "order": 6,
+          "titleKk": "Дененiң еркiн түсуi. Еркiн түсу үдеуi",
+          "titleRu": "Криволинейное движение, равномерное",
+          "wordCount": 1330,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p7",
+          "paragraphNum": "7",
+          "order": 7,
+          "titleKk": "Қисықсызықты қозғалыс. Материялық нүктенiң шеңбер бойымен бiрқалыпты қозғалысы",
+          "titleRu": "Центростремительное ускорение",
+          "wordCount": 1963,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p8",
+          "paragraphNum": "8",
+          "order": 8,
+          "titleKk": "Сызықтық және бұрыштық жылдамдықтар",
+          "titleRu": "Звездное небо",
+          "wordCount": 1568,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p9",
+          "paragraphNum": "9",
+          "order": 9,
+          "titleKk": "Центрге тартқыш үдеу",
+          "titleRu": "Небесная сфера, системы небесных координат",
+          "wordCount": 1636,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p10",
+          "paragraphNum": "10",
+          "order": 10,
+          "titleKk": "Жұлдызды аспан. Жұлдыздар мен шоқжұлдыздар",
+          "titleRu": "Видимое движение светил на различных",
+          "wordCount": 1647,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p11",
+          "paragraphNum": "11",
+          "order": 11,
+          "titleKk": "Аспан сферасы. Аспан координаталарының жүйелері",
+          "titleRu": "Законы движения планет Солнечной системы",
+          "wordCount": 2393,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p12",
+          "paragraphNum": "12",
+          "order": 12,
+          "titleKk": "Әртүрлі географиялық ендіктегі аспан шырақтарының көрінерлік қозғалысы",
+          "titleRu": "Определение расстояний в астрономии",
+          "wordCount": 2304,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p13",
+          "paragraphNum": "13",
+          "order": 13,
+          "titleKk": "Күн жүйесі ғаламшарлары қозғалысының заңдары",
+          "titleRu": "Первый закон Ньютона,",
+          "wordCount": 1523,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p14",
+          "paragraphNum": "14",
+          "order": 14,
+          "titleKk": "Күн жүйесі денелеріне дейінгі арақашықтықты параллакс әдісімен анықтау",
+          "titleRu": "Силы в механике",
+          "wordCount": 1114,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p15",
+          "paragraphNum": "15",
+          "order": 15,
+          "titleKk": "Ньютонның бірінші заңы. Инерциялық санақ жүйелері",
+          "titleRu": "Второй закон Ньютона, масса",
+          "wordCount": 1409,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p16",
+          "paragraphNum": "16",
+          "order": 16,
+          "titleKk": "Механикадағы күштер",
+          "titleRu": "Третий закон Ньютона",
+          "wordCount": 2192,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p17",
+          "paragraphNum": "17",
+          "order": 17,
+          "titleKk": "Ньютонның екінші заңы. Масса",
+          "titleRu": "Закон всемирного тяготения",
+          "wordCount": 1601,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p18",
+          "paragraphNum": "18",
+          "order": 18,
+          "titleKk": "Ньютонның үшінші заңы",
+          "titleRu": "Вес тела, невесомость",
+          "wordCount": 1423,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p19",
+          "paragraphNum": "19",
+          "order": 19,
+          "titleKk": "Бүкіләлемдік тартылыс заңы",
+          "titleRu": "Движение тела под действием силы тяжести.",
+          "wordCount": 2403,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p20",
+          "paragraphNum": "20",
+          "order": 20,
+          "titleKk": "Дененің салмағы. Салмақсыздық",
+          "titleRu": "Импульс тела и импульс силы.",
+          "wordCount": 1647,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p21",
+          "paragraphNum": "21",
+          "order": 21,
+          "titleKk": "Денелердің ауырлық күшінің әсерінен қозғалуы",
+          "titleRu": "Реактивное движение",
+          "wordCount": 1420,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p22",
+          "paragraphNum": "22",
+          "order": 22,
+          "titleKk": "Жердің жасанды серіктерінің қозғалысы",
+          "titleRu": "Механическая работа и энергия",
+          "wordCount": 1632,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p23",
+          "paragraphNum": "23",
+          "order": 23,
+          "titleKk": "Дене импульсі және күш импульсі",
+          "titleRu": "Закон сохранения и превращения энергии",
+          "wordCount": 2142,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p24",
+          "paragraphNum": "24",
+          "order": 24,
+          "titleKk": "Импульстің сақталу заңы",
+          "titleRu": "Колебательное движение",
+          "wordCount": 1333,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p25",
+          "paragraphNum": "25",
+          "order": 25,
+          "titleKk": "Реактивті қозғалыс",
+          "titleRu": "Превращение энергии при колебаниях.",
+          "wordCount": 1767,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p26",
+          "paragraphNum": "26",
+          "order": 26,
+          "titleKk": "Механикалық жұмыс және энергия",
+          "titleRu": "Колебания математического",
+          "wordCount": 1247,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p27",
+          "paragraphNum": "27",
+          "order": 27,
+          "titleKk": "Энергияның сақталу және айналу заңы",
+          "titleRu": "Свободные и вынужденные колебания, резонанс",
+          "wordCount": 1398,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p28",
+          "paragraphNum": "28",
+          "order": 28,
+          "titleKk": "Тербелмелі қозғалыс",
+          "titleRu": "Свободные электромагнитные колебания",
+          "wordCount": 1583,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p29",
+          "paragraphNum": "29",
+          "order": 29,
+          "titleKk": "Тербеліс кезіндегі энергияның түрленуі. Тербелмелі қозғалыстың теңдеуі",
+          "titleRu": "Волновое движение",
+          "wordCount": 1394,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p30",
+          "paragraphNum": "30",
+          "order": 30,
+          "titleKk": "Математикалық және серіппелі маятниктердің тербелістері",
+          "titleRu": "Звук, характеристики звука,",
+          "wordCount": 1740,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p31",
+          "paragraphNum": "31",
+          "order": 31,
+          "titleKk": "Еркін және еріксіз тербелістер. Резонанс",
+          "titleRu": "Электромагнитные волны.",
+          "wordCount": 2157,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p32",
+          "paragraphNum": "32",
+          "order": 32,
+          "titleKk": "Еркін электромагниттік тербелістер",
+          "titleRu": "Тепловое излучение",
+          "wordCount": 1327,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p33",
+          "paragraphNum": "33",
+          "order": 33,
+          "titleKk": "Толқындық қозғалыс",
+          "titleRu": "Гипотеза Планка о световых квантах.",
+          "wordCount": 1635,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p34",
+          "paragraphNum": "34",
+          "order": 34,
+          "titleKk": "Дыбыс. Дыбыстың сипаттамалары",
+          "titleRu": "Рентгеновское излучение",
+          "wordCount": 1509,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p35",
+          "paragraphNum": "35",
+          "order": 35,
+          "titleKk": "Акустикалық резонанс. жаңғырық",
+          "titleRu": "Радиоактивность.",
+          "wordCount": 1410,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p36",
+          "paragraphNum": "36",
+          "order": 36,
+          "titleKk": "Электромагниттік толқындар. Электромагниттік толқындар шкаласы",
+          "titleRu": "Опыт Резерфорда, строение атома",
+          "wordCount": 1726,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p37",
+          "paragraphNum": "37",
+          "order": 37,
+          "titleKk": "Жылулық сәуле шығару",
+          "titleRu": "Ядерное взаимодействие, ядерные силы.",
+          "wordCount": 1920,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p38",
+          "paragraphNum": "38",
+          "order": 38,
+          "titleKk": "Жарық кванттары туралы Планк гипотезасы",
+          "titleRu": "Ядерные реакции, закон радиоактивного распада",
+          "wordCount": 1047,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p39",
+          "paragraphNum": "39",
+          "order": 39,
+          "titleKk": "Фотоэффект құбылысы",
+          "titleRu": "Деление тяжелых ядер, цепная ядерная реакция.",
+          "wordCount": 1396,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p40",
+          "paragraphNum": "40",
+          "order": 40,
+          "titleKk": "Фотоэффект үшін Эйнштейн теңдеуі",
+          "titleRu": "Термоядерные реакции.",
+          "wordCount": 1788,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p41",
+          "paragraphNum": "41",
+          "order": 41,
+          "titleKk": "Рентген сәулелері",
+          "titleRu": "Элементарные частицы",
+          "wordCount": 1923,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p42",
+          "paragraphNum": "42",
+          "order": 42,
+          "titleKk": "Радиоактивтілік. Радиоактивті сәулеленудің табиғаты",
+          "titleRu": "Мировоззренческое значение физики",
+          "wordCount": 1114,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p43",
+          "paragraphNum": "43",
+          "order": 43,
+          "titleKk": "Резерфорд тәжірибесі. Атомның құрылысы",
+          "titleRu": "Экологическая культура",
+          "wordCount": 3977,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p44",
+          "paragraphNum": "44",
+          "order": 44,
+          "titleKk": "Ядролық өзара әсерлесулер. ядролық күштер",
+          "titleRu": "Ядролық өзара әсерлесулер. ядролық күштер",
+          "wordCount": 830,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p45",
+          "paragraphNum": "45",
+          "order": 45,
+          "titleKk": "Массалар ақауы. атом ядросының байланыс энергиясы",
+          "titleRu": "Массалар ақауы. атом ядросының байланыс энергиясы",
+          "wordCount": 1079,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p46",
+          "paragraphNum": "46",
+          "order": 46,
+          "titleKk": "Ядролық реакциялар. Радиоактивті ыдырау заңы",
+          "titleRu": "Ядролық реакциялар. Радиоактивті ыдырау заңы",
+          "wordCount": 995,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p47",
+          "paragraphNum": "47",
+          "order": 47,
+          "titleKk": "Ауыр ядролардың бөлінуі, тізбекті ядролық реакция. Ядролық реактор",
+          "titleRu": "Ауыр ядролардың бөлінуі, тізбекті ядролық реакция. Ядролық реактор",
+          "wordCount": 1399,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p48",
+          "paragraphNum": "48",
+          "order": 48,
+          "titleKk": "Термоядролық реакциялар",
+          "titleRu": "Термоядролық реакциялар",
+          "wordCount": 1092,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p49",
+          "paragraphNum": "49",
+          "order": 49,
+          "titleKk": "Радиоизотоптар. Радиациядан қорғану",
+          "titleRu": "Радиоизотоптар. Радиациядан қорғану",
+          "wordCount": 1170,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p50",
+          "paragraphNum": "50",
+          "order": 50,
+          "titleKk": "Элементар бөлшектер",
+          "titleRu": "Элементар бөлшектер",
+          "wordCount": 1060,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p51",
+          "paragraphNum": "51",
+          "order": 51,
+          "titleKk": "Физика және астрономияның дүниетанымдық маңызы",
+          "titleRu": "Физика және астрономияның дүниетанымдық маңызы",
+          "wordCount": 707,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g9-p52",
+          "paragraphNum": "52",
+          "order": 52,
+          "titleKk": "Экологиялық мәдениет",
+          "titleRu": "Экологиялық мәдениет",
+          "wordCount": 4519,
+          "factsCount": 10
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "count": 79,
+      "kkSource": "Мектеп (ЖМБ) (2019)",
+      "ruSource": "Арман-ПВ (ЕМН) (2019)",
+      "toc": [
+        {
+          "id": "physics-g10-p1",
+          "paragraphNum": "1",
+          "order": 1,
+          "titleKk": "Кинематиканың негізгі ұғымдары",
+          "titleRu": "Основные понятия и уравнения кинематики",
+          "wordCount": 1760,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p2",
+          "paragraphNum": "2",
+          "order": 2,
+          "titleKk": "Түзусызықты қозғалыс",
+          "titleRu": "Относительное движение",
+          "wordCount": 2228,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p3",
+          "paragraphNum": "3",
+          "order": 3,
+          "titleKk": "Денелердің еркін түсуі. Еркін түсу үдеуі",
+          "titleRu": "Кинематика криволинейного движения",
+          "wordCount": 1933,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p4",
+          "paragraphNum": "4",
+          "order": 4,
+          "titleKk": "Қисықсызықты қозғалыс. Шеңбер бойымен қозғалыс",
+          "titleRu": "Силы. Сложение сил. Законы Ньютона",
+          "wordCount": 1302,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p5",
+          "paragraphNum": "5",
+          "order": 5,
+          "titleKk": "Айналмалы қозғалыс",
+          "titleRu": "Закон всемирного тяготения",
+          "wordCount": 1911,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p6",
+          "paragraphNum": "6",
+          "order": 6,
+          "titleKk": "Ньютонның бірінші заңы. Инерциялық санақ жүйелері",
+          "titleRu": "Движение тела в гравитационном поле",
+          "wordCount": 1758,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p7",
+          "paragraphNum": "7",
+          "order": 7,
+          "titleKk": "Дененің массасы. Күш. Ньютонның екінші заңы",
+          "titleRu": "Центр масс. Виды равновесия",
+          "wordCount": 1536,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p8",
+          "paragraphNum": "8",
+          "order": 8,
+          "titleKk": "Ньютонның үшінші заңы",
+          "titleRu": "Сообщающиеся сосуды.",
+          "wordCount": 1141,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p9",
+          "paragraphNum": "9",
+          "order": 9,
+          "titleKk": "Серпімділік күші. Гук заңы. Тіректің реакция күші",
+          "titleRu": "Опыт Торричелли. Атмосферное давление",
+          "wordCount": 1548,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p10",
+          "paragraphNum": "10",
+          "order": 10,
+          "titleKk": "Үйкеліс күші. Кулон—Амонтон заңы",
+          "titleRu": "Законы сохранения импульса и механической",
+          "wordCount": 2203,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p11",
+          "paragraphNum": "11",
+          "order": 11,
+          "titleKk": "Архимед күші",
+          "titleRu": "Кинематика жидкости",
+          "wordCount": 1614,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p12",
+          "paragraphNum": "12",
+          "order": 12,
+          "titleKk": "Бүкіләлемдік тартылыс күші. Ауырлық күші",
+          "titleRu": "Основные положения МКТ.",
+          "wordCount": 1863,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p13",
+          "paragraphNum": "13",
+          "order": 13,
+          "titleKk": "Дененің салмағы. Салмақсыздық және асқын салмақ",
+          "titleRu": "Кристаллические и некристаллические вещества",
+          "wordCount": 1972,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p14",
+          "paragraphNum": "14",
+          "order": 14,
+          "titleKk": "Абсолют қатты дененің инерция моменті",
+          "titleRu": "Уравнение состояния идеального газа.",
+          "wordCount": 2558,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p15",
+          "paragraphNum": "15",
+          "order": 15,
+          "titleKk": "Күш импульсі. Импульс моментінің сақталу заңы. Айналмалы қозғалыс динамикасының негізгі теңдеуі",
+          "titleRu": "Применение законов термодинамики",
+          "wordCount": 2298,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p16",
+          "paragraphNum": "16",
+          "order": 16,
+          "titleKk": "Денелердің тепе-теңдігі. Күш моменті. Тепе-теңдік шарттары",
+          "titleRu": "Тепловые двигатели",
+          "wordCount": 2508,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p17",
+          "paragraphNum": "17",
+          "order": 17,
+          "titleKk": "Дене импульсі және күш импульсі. Импульстің сақталу заңы",
+          "titleRu": "Влажность воздуха. Точка росы",
+          "wordCount": 1465,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p18",
+          "paragraphNum": "18",
+          "order": 18,
+          "titleKk": "Реактивті қозғалыс",
+          "titleRu": "Поверхностное натяжение жидкости.",
+          "wordCount": 1703,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p19",
+          "paragraphNum": "19",
+          "order": 19,
+          "titleKk": "Жұмыс. Энергия. Кинетикалық энергия туралы теорема. Қуат",
+          "titleRu": "Электрическое поле",
+          "wordCount": 1820,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p20",
+          "paragraphNum": "20",
+          "order": 20,
+          "titleKk": "Потенциалдық энергия. Энергияның сақталу және айналу заңы",
+          "titleRu": "Электроемкость. Конденсаторы.",
+          "wordCount": 2452,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p21",
+          "paragraphNum": "21",
+          "order": 21,
+          "titleKk": "Сұйықтағы қысым. Гидростатиканың элементтері",
+          "titleRu": "Электродвижущая сила и внутреннее сопротивление",
+          "wordCount": 1251,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p22",
+          "paragraphNum": "22",
+          "order": 22,
+          "titleKk": "Үзіліссіздік теңдеуі",
+          "titleRu": "Закон Ома для полной цепи",
+          "wordCount": 1246,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p23",
+          "paragraphNum": "23",
+          "order": 23,
+          "titleKk": "Бернулли теңдеуi",
+          "titleRu": "Работа и мощность электрического тока",
+          "wordCount": 1597,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p24",
+          "paragraphNum": "24",
+          "order": 24,
+          "titleKk": "Тұтқырлық. Сұйықтардың ламинар және турбулентті ағыны",
+          "titleRu": "Электрический ток в металлах, полупроводниках,",
+          "wordCount": 2153,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p25",
+          "paragraphNum": "25",
+          "order": 25,
+          "titleKk": "Денелердің сұйықтар мен газдардағы қозғалысы. Маңдай кедергі және көтергіш күш. Стокс формуласы",
+          "titleRu": "Полупроводниковые приборы",
+          "wordCount": 1329,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p26",
+          "paragraphNum": "26",
+          "order": 26,
+          "titleKk": "Газдардың молекулалық-кинетикалық теориясының негізгі қағидалары және оның тәжірибелік дәлелдемелері",
+          "titleRu": "Сверхпроводимость",
+          "wordCount": 2117,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p27",
+          "paragraphNum": "27",
+          "order": 27,
+          "titleKk": "Молекулалардың өзара әсерлесу күштері",
+          "titleRu": "Магнитное поле. Правило буравчика.",
+          "wordCount": 1700,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p28",
+          "paragraphNum": "28",
+          "order": 28,
+          "titleKk": "Термодинамикалық жүйелер және термодинамикалық параметрлер",
+          "titleRu": "Сила Ампера. Сила Лоренца",
+          "wordCount": 1514,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p29",
+          "paragraphNum": "29",
+          "order": 29,
+          "titleKk": "Температура — зат бөлшектерінің жылулық қозғалыстарының орташа кинетикалық энергиясының өлшемі",
+          "titleRu": "Магнитные свойства вещества",
+          "wordCount": 1217,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p30",
+          "paragraphNum": "30",
+          "order": 30,
+          "titleKk": "Идеал газ. Газдардың молекулалық-кинетикалық теориясының негізгі теңдеуі",
+          "titleRu": "Искусственные магниты. Соленоид",
+          "wordCount": 2075,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p31",
+          "paragraphNum": "31",
+          "order": 31,
+          "titleKk": "Идеал газ күйiнiң теңдеуi",
+          "titleRu": "Закон электромагнитной индукции",
+          "wordCount": 1774,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p32",
+          "paragraphNum": "32",
+          "order": 32,
+          "titleKk": "Изопроцестер. Изопроцестердің графиктері. Дальтон заңы",
+          "titleRu": "Электромагнитные приборы",
+          "wordCount": 2264,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p33",
+          "paragraphNum": "33",
+          "order": 33,
+          "titleKk": "Ішкі энергия",
+          "titleRu": "Магнитно-резонансная томография",
+          "wordCount": 5224,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p34",
+          "paragraphNum": "34",
+          "order": 34,
+          "titleKk": "Термодинамикалық процестер кезіндегі атқарылатын жұмыс",
+          "titleRu": "Термодинамикалық процестер кезіндегі атқарылатын жұмыс",
+          "wordCount": 1485,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p35",
+          "paragraphNum": "35",
+          "order": 35,
+          "titleKk": "Жылу мөлшері. Ішкі энергияны өзгерту әдістері. Жылусыйымдылығы",
+          "titleRu": "Жылу мөлшері. Ішкі энергияны өзгерту әдістері. Жылусыйымдылығы",
+          "wordCount": 976,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p36",
+          "paragraphNum": "36",
+          "order": 36,
+          "titleKk": "Термодинамиканың бірінші заңы",
+          "titleRu": "Термодинамиканың бірінші заңы",
+          "wordCount": 731,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p37",
+          "paragraphNum": "37",
+          "order": 37,
+          "titleKk": "Термодинамиканың бірінші заңын изопроцестерге қолдану",
+          "titleRu": "Термодинамиканың бірінші заңын изопроцестерге қолдану",
+          "wordCount": 915,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p38",
+          "paragraphNum": "38",
+          "order": 38,
+          "titleKk": "Адиабаталық процесс",
+          "titleRu": "Адиабаталық процесс",
+          "wordCount": 732,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p39",
+          "paragraphNum": "39",
+          "order": 39,
+          "titleKk": "Жылу қозғалтқыш. Жылу қозғалтқышының пайдалы әсер коэффициенті",
+          "titleRu": "Жылу қозғалтқыш. Жылу қозғалтқышының пайдалы әсер коэффициенті",
+          "wordCount": 796,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p40",
+          "paragraphNum": "40",
+          "order": 40,
+          "titleKk": "Карно циклі. Карно циклінің ПӘК",
+          "titleRu": "Карно циклі. Карно циклінің ПӘК",
+          "wordCount": 653,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p41",
+          "paragraphNum": "41",
+          "order": 41,
+          "titleKk": "Қайтымды және қайтымсыз процестер. Энтропия. Термодинамиканың екінші заңы",
+          "titleRu": "Қайтымды және қайтымсыз процестер. Энтропия. Термодинамиканың екінші заңы",
+          "wordCount": 1007,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p42",
+          "paragraphNum": "42",
+          "order": 42,
+          "titleKk": "Жылу қозғалтқыштарының қолданылуы",
+          "titleRu": "Жылу қозғалтқыштарының қолданылуы",
+          "wordCount": 2053,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p43",
+          "paragraphNum": "43",
+          "order": 43,
+          "titleKk": "Қаныққан және қанықпаған бу. Ауаның ылғалдылығы",
+          "titleRu": "Қаныққан және қанықпаған бу. Ауаның ылғалдылығы",
+          "wordCount": 1629,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p44",
+          "paragraphNum": "44",
+          "order": 44,
+          "titleKk": "Фазалық диаграммалар. Үштік нүкте. Заттың кризистік күйі",
+          "titleRu": "Фазалық диаграммалар. Үштік нүкте. Заттың кризистік күйі",
+          "wordCount": 1020,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p45",
+          "paragraphNum": "45",
+          "order": 45,
+          "titleKk": "Сұйықтың беттік қабатының қасиеттері",
+          "titleRu": "Сұйықтың беттік қабатының қасиеттері",
+          "wordCount": 1295,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p46",
+          "paragraphNum": "46",
+          "order": 46,
+          "titleKk": "Жұғу және капиллярлық құбылыстар",
+          "titleRu": "Жұғу және капиллярлық құбылыстар",
+          "wordCount": 926,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p47",
+          "paragraphNum": "47",
+          "order": 47,
+          "titleKk": "Кристалл және аморфты денелер",
+          "titleRu": "Кристалл және аморфты денелер",
+          "wordCount": 1282,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p48",
+          "paragraphNum": "48",
+          "order": 48,
+          "titleKk": "Қатты денелердің механикалық қасиеттері",
+          "titleRu": "Қатты денелердің механикалық қасиеттері",
+          "wordCount": 4630,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p49",
+          "paragraphNum": "49",
+          "order": 49,
+          "titleKk": "Электр заряды. Электрлену. Электр зарядының сақталу заңы",
+          "titleRu": "Электр заряды. Электрлену. Электр зарядының сақталу заңы",
+          "wordCount": 747,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p50",
+          "paragraphNum": "50",
+          "order": 50,
+          "titleKk": "Кулон заңы",
+          "titleRu": "Кулон заңы",
+          "wordCount": 1179,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p51",
+          "paragraphNum": "51",
+          "order": 51,
+          "titleKk": "Электр өрісі. Электр өрісінің кернеулігі. Электр өрісінің күш сызықтары",
+          "titleRu": "Электр өрісі. Электр өрісінің кернеулігі. Электр өрісінің күш сызықтары",
+          "wordCount": 2300,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p52",
+          "paragraphNum": "52",
+          "order": 52,
+          "titleKk": "Электр өрісі кернеулігі векторының ағыны. Гаусс теоремасы",
+          "titleRu": "Электр өрісі кернеулігі векторының ағыны. Гаусс теоремасы",
+          "wordCount": 764,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p53",
+          "paragraphNum": "53",
+          "order": 53,
+          "titleKk": "Электр өрісі күштерінің жұмысы",
+          "titleRu": "Электр өрісі күштерінің жұмысы",
+          "wordCount": 1003,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p54",
+          "paragraphNum": "54",
+          "order": 54,
+          "titleKk": "Электр өрісінің потенциалы",
+          "titleRu": "Электр өрісінің потенциалы",
+          "wordCount": 1918,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p55",
+          "paragraphNum": "55",
+          "order": 55,
+          "titleKk": "Электр өрісіндегі өткізгіштер",
+          "titleRu": "Электр өрісіндегі өткізгіштер",
+          "wordCount": 978,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p56",
+          "paragraphNum": "56",
+          "order": 56,
+          "titleKk": "Электр өрісіндегі диэлектриктер",
+          "titleRu": "Электр өрісіндегі диэлектриктер",
+          "wordCount": 1103,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p57",
+          "paragraphNum": "57",
+          "order": 57,
+          "titleKk": "Электрсыйымдылық",
+          "titleRu": "Электрсыйымдылық",
+          "wordCount": 645,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p58",
+          "paragraphNum": "58",
+          "order": 58,
+          "titleKk": "Конденсаторлардың құрылысы және түрлері",
+          "titleRu": "Конденсаторлардың құрылысы және түрлері",
+          "wordCount": 991,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p59",
+          "paragraphNum": "59",
+          "order": 59,
+          "titleKk": "Электр өрісінің энергиясы",
+          "titleRu": "Электр өрісінің энергиясы",
+          "wordCount": 2237,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p60",
+          "paragraphNum": "60",
+          "order": 60,
+          "titleKk": "Электр тогы. Тізбек бөлігіне арналған Ом заңы",
+          "titleRu": "Электр тогы. Тізбек бөлігіне арналған Ом заңы",
+          "wordCount": 1975,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p61",
+          "paragraphNum": "61",
+          "order": 61,
+          "titleKk": "Электр тізбегіне өткізгіштерді тізбектей және параллель жалғау. Толық тізбек үшін Ом заңы",
+          "titleRu": "Электр тізбегіне өткізгіштерді тізбектей және параллель жалғау. Толық тізбек үшін Ом заңы",
+          "wordCount": 2266,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p62",
+          "paragraphNum": "62",
+          "order": 62,
+          "titleKk": "Кирхгоф ережелері",
+          "titleRu": "Кирхгоф ережелері",
+          "wordCount": 875,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p63",
+          "paragraphNum": "63",
+          "order": 63,
+          "titleKk": "Токтың жұмысы мен қуаты. Электр тогының жылулық әсері. Джоуль—Ленц заңы",
+          "titleRu": "Токтың жұмысы мен қуаты. Электр тогының жылулық әсері. Джоуль—Ленц заңы",
+          "wordCount": 1509,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p64",
+          "paragraphNum": "64",
+          "order": 64,
+          "titleKk": "Металдардағы электр тогы",
+          "titleRu": "Металдардағы электр тогы",
+          "wordCount": 1695,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p65",
+          "paragraphNum": "65",
+          "order": 65,
+          "titleKk": "Жартылай өткізгіштердегі электр тогы",
+          "titleRu": "Жартылай өткізгіштердегі электр тогы",
+          "wordCount": 1958,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p66",
+          "paragraphNum": "66",
+          "order": 66,
+          "titleKk": "Сұйықтардағы электр тогы",
+          "titleRu": "Сұйықтардағы электр тогы",
+          "wordCount": 1887,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p67",
+          "paragraphNum": "67",
+          "order": 67,
+          "titleKk": "Газдардағы электр тогы",
+          "titleRu": "Газдардағы электр тогы",
+          "wordCount": 2131,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p68",
+          "paragraphNum": "68",
+          "order": 68,
+          "titleKk": "Вакуумдағы электр тогы",
+          "titleRu": "Вакуумдағы электр тогы",
+          "wordCount": 1869,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p69",
+          "paragraphNum": "69",
+          "order": 69,
+          "titleKk": "Магнит өрiсi. Параллель токтардың өзара әсері",
+          "titleRu": "Магнит өрiсi. Параллель токтардың өзара әсері",
+          "wordCount": 1152,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p70",
+          "paragraphNum": "70",
+          "order": 70,
+          "titleKk": "Ампер күші",
+          "titleRu": "Ампер күші",
+          "wordCount": 1381,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p71",
+          "paragraphNum": "71",
+          "order": 71,
+          "titleKk": "Магнит өрiсiндегi тогы бар контур",
+          "titleRu": "Магнит өрiсiндегi тогы бар контур",
+          "wordCount": 2297,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p72",
+          "paragraphNum": "72",
+          "order": 72,
+          "titleKk": "Лоренц күші. Электр және магнит өрiстерiндегi зарядталған бөлшектердiң қозғалысы",
+          "titleRu": "Лоренц күші. Электр және магнит өрiстерiндегi зарядталған бөлшектердiң қозғалысы",
+          "wordCount": 3018,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p73",
+          "paragraphNum": "73",
+          "order": 73,
+          "titleKk": "Заттардағы магнит өрiсi",
+          "titleRu": "Заттардағы магнит өрiсi",
+          "wordCount": 1690,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p74",
+          "paragraphNum": "74",
+          "order": 74,
+          "titleKk": "Электромагниттiк индукция заңы",
+          "titleRu": "Электромагниттiк индукция заңы",
+          "wordCount": 893,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p75",
+          "paragraphNum": "75",
+          "order": 75,
+          "titleKk": "Ленц ережесi",
+          "titleRu": "Ленц ережесi",
+          "wordCount": 867,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p76",
+          "paragraphNum": "76",
+          "order": 76,
+          "titleKk": "Жылжып келе жатқан өткізгіштердегі индукцияның ЭҚК",
+          "titleRu": "Жылжып келе жатқан өткізгіштердегі индукцияның ЭҚК",
+          "wordCount": 1039,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p77",
+          "paragraphNum": "77",
+          "order": 77,
+          "titleKk": "Максвелл гипотезасы",
+          "titleRu": "Максвелл гипотезасы",
+          "wordCount": 991,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p78",
+          "paragraphNum": "78",
+          "order": 78,
+          "titleKk": "Өздiк индукция құбылысы",
+          "titleRu": "Өздiк индукция құбылысы",
+          "wordCount": 1586,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g10-p79",
+          "paragraphNum": "79",
+          "order": 79,
+          "titleKk": "Электромагниттік құралдар",
+          "titleRu": "Электромагниттік құралдар",
+          "wordCount": 2527,
+          "factsCount": 10
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "count": 76,
+      "kkSource": "Мектеп (2020)",
+      "ruSource": "Арман-ПВ (ЕМН) (2020)",
+      "toc": [
+        {
+          "id": "physics-g11-p1",
+          "paragraphNum": "1",
+          "order": 1,
+          "titleKk": "Механикалық гармоникалық тербелістердің теңдеулері мен графиктері",
+          "titleRu": "Уравнения и графики гармонических колебаний",
+          "wordCount": 2427,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p2",
+          "paragraphNum": "2",
+          "order": 2,
+          "titleKk": "Математикалық және серіппелі маятниктер",
+          "titleRu": "Свободные и вынужденные",
+          "wordCount": 1550,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p3",
+          "paragraphNum": "3",
+          "order": 3,
+          "titleKk": "Еркін электромагниттік тербелістер",
+          "titleRu": "Аналогии между механическими",
+          "wordCount": 2711,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p4",
+          "paragraphNum": "4",
+          "order": 4,
+          "titleKk": "Еріксіз электромагниттік тербелістер. Автотербелістер",
+          "titleRu": "Генератор переменного тока",
+          "wordCount": 1267,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p5",
+          "paragraphNum": "5",
+          "order": 5,
+          "titleKk": "Механикалық және электромагниттік тербелістер арасындағы ұқсастықтар",
+          "titleRu": "Вынужденные электромагнитные колебания.",
+          "wordCount": 1234,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p6",
+          "paragraphNum": "6",
+          "order": 6,
+          "titleKk": "Идеал тербелмелі контурдағы заряд пен ток күшінің уақытқа тәуелділік графиктері",
+          "titleRu": "Активное и реактивное сопротивления в цепи",
+          "wordCount": 1709,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p7",
+          "paragraphNum": "7",
+          "order": 7,
+          "titleKk": "Айнымалы ток генераторы",
+          "titleRu": "Закон Ома для последовательной электрической",
+          "wordCount": 1689,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p8",
+          "paragraphNum": "8",
+          "order": 8,
+          "titleKk": "Еріксіз электромагниттік тербелістер. Айнымалы ток",
+          "titleRu": "Мощность цепи переменного тока",
+          "wordCount": 1770,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p9",
+          "paragraphNum": "9",
+          "order": 9,
+          "titleKk": "Айнымалы ток тізбегіндегі активті және реактивті кедергілер",
+          "titleRu": "Резонанс напряжений в электрической цепи",
+          "wordCount": 1544,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p10",
+          "paragraphNum": "10",
+          "order": 10,
+          "titleKk": "Айнымалы токтың толық тізбегі үшін Ом заңы",
+          "titleRu": "Производство, передача и использование",
+          "wordCount": 1498,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p11",
+          "paragraphNum": "11",
+          "order": 11,
+          "titleKk": "Айнымалы ток тізбегіндегі қуат",
+          "titleRu": "Производство и использование электрической",
+          "wordCount": 2725,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p12",
+          "paragraphNum": "12",
+          "order": 12,
+          "titleKk": "Электр тізбегіндегі кернеулер резонансы",
+          "titleRu": "Упругие механические волны.",
+          "wordCount": 1622,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p13",
+          "paragraphNum": "13",
+          "order": 13,
+          "titleKk": "Электр энергиясын өндіру, жеткізу және қолдану. Трансформатор",
+          "titleRu": "Распространение механических волн.",
+          "wordCount": 2493,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p14",
+          "paragraphNum": "14",
+          "order": 14,
+          "titleKk": "Қазақстанда және Әлемде электр энергиясын өндіру және пайдалану",
+          "titleRu": "Излучение и прием электромагнитных волн",
+          "wordCount": 1807,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p15",
+          "paragraphNum": "15",
+          "order": 15,
+          "titleKk": "Серпімді механикалық толқындар",
+          "titleRu": "Радиосвязь. Детекторный радиоприемник",
+          "wordCount": 1553,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p16",
+          "paragraphNum": "16",
+          "order": 16,
+          "titleKk": "Механикалық толқындардың таралуы. Механикалық толқындардың интерференциясы",
+          "titleRu": "Аналого-цифровой преобразователь.",
+          "wordCount": 1203,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p17",
+          "paragraphNum": "17",
+          "order": 17,
+          "titleKk": "Тұрғын толқындар",
+          "titleRu": "Средства связи",
+          "wordCount": 2164,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p18",
+          "paragraphNum": "18",
+          "order": 18,
+          "titleKk": "Гюйгенс принципі. Механикалық толқындардың дифракциясы",
+          "titleRu": "Электромагнитная природа света. Скорость света",
+          "wordCount": 1483,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p19",
+          "paragraphNum": "19",
+          "order": 19,
+          "titleKk": "Электромагниттік өріс",
+          "titleRu": "Дисперсия света. Интерференция света",
+          "wordCount": 1747,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p20",
+          "paragraphNum": "20",
+          "order": 20,
+          "titleKk": "Электромагниттік толқындар",
+          "titleRu": "Дифракция света. Дифракционная решетка",
+          "wordCount": 1587,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p21",
+          "paragraphNum": "21",
+          "order": 21,
+          "titleKk": "Электромагниттік толқындарды шығару. Герц тәжірибелері",
+          "titleRu": "Поляризация света",
+          "wordCount": 1891,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p22",
+          "paragraphNum": "22",
+          "order": 22,
+          "titleKk": "Электромагниттік толқындардың энергиясы",
+          "titleRu": "Принцип Гюйгенса. Закон отражения света",
+          "wordCount": 1362,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p23",
+          "paragraphNum": "23",
+          "order": 23,
+          "titleKk": "Электромагниттік толқындардың қасиеттері",
+          "titleRu": "Плоские и сферические зеркала",
+          "wordCount": 1555,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p24",
+          "paragraphNum": "24",
+          "order": 24,
+          "titleKk": "Радиобайланыс принципі",
+          "titleRu": "Закон преломления света.",
+          "wordCount": 1611,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p25",
+          "paragraphNum": "25",
+          "order": 25,
+          "titleKk": "Модуляция және детекторлеу",
+          "titleRu": "Построение изображения в системе линз.",
+          "wordCount": 2041,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p26",
+          "paragraphNum": "26",
+          "order": 26,
+          "titleKk": "Радиотолқындардың таралуы. Радиолокация",
+          "titleRu": "Оптические приборы",
+          "wordCount": 2544,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p27",
+          "paragraphNum": "27",
+          "order": 27,
+          "titleKk": "Цифрлық технология",
+          "titleRu": "Постулаты теории относительности.",
+          "wordCount": 1881,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p28",
+          "paragraphNum": "28",
+          "order": 28,
+          "titleKk": "Талшықты-оптикалық коммуникациялық желілер",
+          "titleRu": "Энергия, импульс и масса в релятивистской динамике.",
+          "wordCount": 2226,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p29",
+          "paragraphNum": "29",
+          "order": 29,
+          "titleKk": "Қазақстандағы байланыс құралдары",
+          "titleRu": "Виды излучений. Спектры, спектральные",
+          "wordCount": 1348,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p30",
+          "paragraphNum": "30",
+          "order": 30,
+          "titleKk": "Жоғары жиілікті электромагниттік толқындардың биологиялық әсері және олардан қорғану",
+          "titleRu": "Инфракрасное и ультрафиолетовое излучение.",
+          "wordCount": 1650,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p31",
+          "paragraphNum": "31",
+          "order": 31,
+          "titleKk": "Жарықтың электромагниттік табиғаты",
+          "titleRu": "Тепловое излучение. Закон Стефана – Больцмана",
+          "wordCount": 1591,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p32",
+          "paragraphNum": "32",
+          "order": 32,
+          "titleKk": "Жарықтың интерференциясы",
+          "titleRu": "Фотоэффект. Применение фотоэффекта. Фотоны",
+          "wordCount": 2069,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p33",
+          "paragraphNum": "33",
+          "order": 33,
+          "titleKk": "Жарықтың дифракциясы",
+          "titleRu": "Давление света. Химическое действие света",
+          "wordCount": 1519,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p34",
+          "paragraphNum": "34",
+          "order": 34,
+          "titleKk": "Дифракциялық тор",
+          "titleRu": "Рентгеновское излучение",
+          "wordCount": 1577,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p35",
+          "paragraphNum": "35",
+          "order": 35,
+          "titleKk": "Жарық дисперсиясы",
+          "titleRu": "Единство корпускулярно-волновой природы света",
+          "wordCount": 1379,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p36",
+          "paragraphNum": "36",
+          "order": 36,
+          "titleKk": "Жарықтың поляризациясы",
+          "titleRu": "Опыт Резерфорда по рассеянию альфа-частиц.",
+          "wordCount": 2526,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p37",
+          "paragraphNum": "37",
+          "order": 37,
+          "titleKk": "Жарықтың түзусызықты таралуы",
+          "titleRu": "Понятие о нелинейной оптике. Лазеры",
+          "wordCount": 2066,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p38",
+          "paragraphNum": "38",
+          "order": 38,
+          "titleKk": "Жарықтың шағылу құбылысы. Жазық және сфералық айналар",
+          "titleRu": "Волновые свойства частиц.",
+          "wordCount": 2423,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p39",
+          "paragraphNum": "39",
+          "order": 39,
+          "titleKk": "Жарықтың сыну құбылысы",
+          "titleRu": "Естественная радиоактивность.",
+          "wordCount": 2189,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p40",
+          "paragraphNum": "40",
+          "order": 40,
+          "titleKk": "Линзалар. Жұқа линзаның формуласы",
+          "titleRu": "Атомное ядро. Нуклонная модель ядра.",
+          "wordCount": 2184,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p41",
+          "paragraphNum": "41",
+          "order": 41,
+          "titleKk": "Линзалар жүйесінде кескін салу. Оптикалық аспаптар",
+          "titleRu": "Ядерные реакции. Искусственная радиоактивность",
+          "wordCount": 5367,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p42",
+          "paragraphNum": "42",
+          "order": 42,
+          "titleKk": "Салыстырмалылық теориясының постулаттары. Лоренц түрлендірулері",
+          "titleRu": "Деление тяжелых ядер.",
+          "wordCount": 1992,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p43",
+          "paragraphNum": "43",
+          "order": 43,
+          "titleKk": "Энергия. Релятивистік механикадағы импульс және масса. Материалдық дене үшін энергия мен массаның байланыс заңы",
+          "titleRu": "Биологическое действие радиоактивных лучей.",
+          "wordCount": 1928,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p44",
+          "paragraphNum": "44",
+          "order": 44,
+          "titleKk": "Сәулелену түрлері",
+          "titleRu": "Ядерный реактор.",
+          "wordCount": 2861,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p45",
+          "paragraphNum": "45",
+          "order": 45,
+          "titleKk": "Спектрлер. Спектрлік анализ, спектрлік құралдар",
+          "titleRu": "Основные достижения нанотехнологии,",
+          "wordCount": 2200,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p46",
+          "paragraphNum": "46",
+          "order": 46,
+          "titleKk": "Инфрақызыл және ультракүлгін сәулелер. Рентген сәулелері. Электромагниттік толқындар шкаласы",
+          "titleRu": "Мир звезд. Расстояние до звезд.",
+          "wordCount": 2124,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p47",
+          "paragraphNum": "47",
+          "order": 47,
+          "titleKk": "Жылулық сәуле шығару. Стефан—Больцман және Вин заңдары. Ультракүлгін апат. Планк гипотезасы",
+          "titleRu": "Солнечно-земные связи",
+          "wordCount": 2011,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p48",
+          "paragraphNum": "48",
+          "order": 48,
+          "titleKk": "Фотоэффект",
+          "titleRu": "Планетные системы звезд. Планеты земной группы",
+          "wordCount": 2815,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p49",
+          "paragraphNum": "49",
+          "order": 49,
+          "titleKk": "Фотоэффектінің қолданылуы",
+          "titleRu": "Наша Галактика.",
+          "wordCount": 1866,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p50",
+          "paragraphNum": "50",
+          "order": 50,
+          "titleKk": "Жарықтың қысымы",
+          "titleRu": "Теория Большого взрыва.",
+          "wordCount": 1703,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p51",
+          "paragraphNum": "51",
+          "order": 51,
+          "titleKk": "Жарықтың химиялық әсері",
+          "titleRu": "Основные этапы эволюции Вселенной.",
+          "wordCount": 11183,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p52",
+          "paragraphNum": "52",
+          "order": 52,
+          "titleKk": "Рентген сәулелері",
+          "titleRu": "Рентген сәулелері",
+          "wordCount": 930,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p53",
+          "paragraphNum": "53",
+          "order": 53,
+          "titleKk": "Жарықтың корпускулалық-толқындық табиғатының біртұтастығы",
+          "titleRu": "Жарықтың корпускулалық-толқындық табиғатының біртұтастығы",
+          "wordCount": 882,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p54",
+          "paragraphNum": "54",
+          "order": 54,
+          "titleKk": "Альфа-бөлшектердің шашырауы туралы Резерфорд тәжірибелері. Бор постулаттары. Франк—Герц тәжірибелері",
+          "titleRu": "Альфа-бөлшектердің шашырауы туралы Резерфорд тәжірибелері. Бор постулаттары. Франк—Герц тәжірибелері",
+          "wordCount": 1891,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p55",
+          "paragraphNum": "55",
+          "order": 55,
+          "titleKk": "Лазерлер. Сызықтық емес оптика туралы түсінік",
+          "titleRu": "Лазерлер. Сызықтық емес оптика туралы түсінік",
+          "wordCount": 2549,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p56",
+          "paragraphNum": "56",
+          "order": 56,
+          "titleKk": "Бор теориясының қиындықтары. Бөлшектердің толқындық қасиеттері. Де Бройль толқындары",
+          "titleRu": "Бор теориясының қиындықтары. Бөлшектердің толқындық қасиеттері. Де Бройль толқындары",
+          "wordCount": 1240,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p57",
+          "paragraphNum": "57",
+          "order": 57,
+          "titleKk": "Табиғи радиоактивтік",
+          "titleRu": "Табиғи радиоактивтік",
+          "wordCount": 2288,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p58",
+          "paragraphNum": "58",
+          "order": 58,
+          "titleKk": "Радиоактивті ыдырау заңы",
+          "titleRu": "Радиоактивті ыдырау заңы",
+          "wordCount": 1922,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p59",
+          "paragraphNum": "59",
+          "order": 59,
+          "titleKk": "Атом ядросы",
+          "titleRu": "Атом ядросы",
+          "wordCount": 819,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p60",
+          "paragraphNum": "60",
+          "order": 60,
+          "titleKk": "Ядроның нуклондық моделі",
+          "titleRu": "Ядроның нуклондық моделі",
+          "wordCount": 1166,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p61",
+          "paragraphNum": "61",
+          "order": 61,
+          "titleKk": "Ядродағы нуклондардың байланыс энергиясы",
+          "titleRu": "Ядродағы нуклондардың байланыс энергиясы",
+          "wordCount": 1453,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p62",
+          "paragraphNum": "62",
+          "order": 62,
+          "titleKk": "Иондаушы сәулелерді тіркеу әдістері",
+          "titleRu": "Иондаушы сәулелерді тіркеу әдістері",
+          "wordCount": 1248,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p63",
+          "paragraphNum": "63",
+          "order": 63,
+          "titleKk": "Ядролық реакциялар. Жасанды радиоактивтік",
+          "titleRu": "Ядролық реакциялар. Жасанды радиоактивтік",
+          "wordCount": 1680,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p64",
+          "paragraphNum": "64",
+          "order": 64,
+          "titleKk": "Ауыр ядролардың бөлінуі",
+          "titleRu": "Ауыр ядролардың бөлінуі",
+          "wordCount": 877,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p65",
+          "paragraphNum": "65",
+          "order": 65,
+          "titleKk": "Тізбекті ядролық реакциялар",
+          "titleRu": "Тізбекті ядролық реакциялар",
+          "wordCount": 829,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p66",
+          "paragraphNum": "66",
+          "order": 66,
+          "titleKk": "Радиоактивті сәулелердің биологиялық әсері. Радиациядан қорғану",
+          "titleRu": "Радиоактивті сәулелердің биологиялық әсері. Радиациядан қорғану",
+          "wordCount": 560,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p67",
+          "paragraphNum": "67",
+          "order": 67,
+          "titleKk": "Ядролық реактор. Ядролық энергетика",
+          "titleRu": "Ядролық реактор. Ядролық энергетика",
+          "wordCount": 1304,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p68",
+          "paragraphNum": "68",
+          "order": 68,
+          "titleKk": "Термоядролық реакциялар",
+          "titleRu": "Термоядролық реакциялар",
+          "wordCount": 1418,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p69",
+          "paragraphNum": "69",
+          "order": 69,
+          "titleKk": "Нанотехнологияның негізгі жетістіктері, өзекті мәселелері мен даму кезеңдері. Наноматериалдар",
+          "titleRu": "Нанотехнологияның негізгі жетістіктері, өзекті мәселелері мен даму кезеңдері. Наноматериалдар",
+          "wordCount": 1165,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p70",
+          "paragraphNum": "70",
+          "order": 70,
+          "titleKk": "Астрономия, астрофизика және космология",
+          "titleRu": "Астрономия, астрофизика және космология",
+          "wordCount": 808,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p71",
+          "paragraphNum": "71",
+          "order": 71,
+          "titleKk": "Жұлдыздар әлемі. Жұлдызға дейінгі қашықтық. Айнымалы жұлдыздар",
+          "titleRu": "Жұлдыздар әлемі. Жұлдызға дейінгі қашықтық. Айнымалы жұлдыздар",
+          "wordCount": 2456,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p72",
+          "paragraphNum": "72",
+          "order": 72,
+          "titleKk": "Күн-Жер байланыстары",
+          "titleRu": "Күн-Жер байланыстары",
+          "wordCount": 940,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p73",
+          "paragraphNum": "73",
+          "order": 73,
+          "titleKk": "Жұлдыздардың планеталық жүйелері",
+          "titleRu": "Жұлдыздардың планеталық жүйелері",
+          "wordCount": 954,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p74",
+          "paragraphNum": "74",
+          "order": 74,
+          "titleKk": "Біздің галактика. Басқа галактикалардың ашылуы. Квазарлар",
+          "titleRu": "Біздің галактика. Басқа галактикалардың ашылуы. Квазарлар",
+          "wordCount": 863,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p75",
+          "paragraphNum": "75",
+          "order": 75,
+          "titleKk": "Үлкен жарылыс теориясы. Қызыл ығысу және галактикаларға дейінгі қашықтықты анықтау. Әлемнің ұлғаюы",
+          "titleRu": "Үлкен жарылыс теориясы. Қызыл ығысу және галактикаларға дейінгі қашықтықты анықтау. Әлемнің ұлғаюы",
+          "wordCount": 1103,
+          "factsCount": 10
+        },
+        {
+          "id": "physics-g11-p76",
+          "paragraphNum": "76",
+          "order": 76,
+          "titleKk": "Өмір және Әлем туралы ойлар. Адамзаттың ғарыштық болашағы және ғарышты игеру",
+          "titleRu": "Өмір және Әлем туралы ойлар. Адамзаттың ғарыштық болашағы және ғарышты игеру",
+          "wordCount": 3919,
+          "factsCount": 10
+        }
+      ]
+    }
+  ]
+}

@@ -68,6 +68,7 @@ const SquadRadioMain = React.lazy(() => import('./features/radio/SquadRadioMain'
 const LegendsGachaMain = React.lazy(() => import('./features/legends/LegendsGachaMain').then(module => ({ default: module.LegendsGachaMain })));
 const StCuratorMain = React.lazy(() => import('./features/stCurator/StCuratorMain').then(module => ({ default: module.StCuratorMain })));
 const PlatformGuideMain = React.lazy(() => import('./features/guide/PlatformGuideMain').then(module => ({ default: module.PlatformGuideMain })));
+const AiTeacherStudio = React.lazy(() => import('./features/eduFoundation/components/AiTeacherStudio').then(module => ({ default: module.AiTeacherStudio })));
 
 const SatMain = React.lazy(() => import('./features/sat/SatMain'));
 
@@ -153,6 +154,8 @@ const AppContent: React.FC = () => {
           setActiveTab('trainer');
         } else if (tabParam === 'unt' || tabParam === 'unt_class') {
           setActiveTab('unt_class');
+        } else if (tabParam === 'ai_teacher' || tabParam === 'ai-teacher' || tabParam === 'teacher') {
+          setActiveTab('ai_teacher');
         } else if (tabParam === 'library' || tabParam === 'kitaphana') {
           setActiveTab('library');
         } else if (tabParam === 'worlds' || tabParam === 'knowledge-worlds' || tabParam === 'knowledge_worlds' || tabParam === 'galamdar') {
@@ -222,6 +225,9 @@ const AppContent: React.FC = () => {
         return <UntHub />;
       case 'subscription':
         return <Subscription />;
+      case 'ai_teacher':
+      case 'ai-teacher':
+        return <AiTeacherStudio />;
       case 'library':
         return <LibraryMain />;
       case 'subjects':
@@ -387,7 +393,7 @@ const AppContent: React.FC = () => {
 
       <React.Suspense fallback={null}>
         {/* Floating curator widget (Ali); hidden where it would cover a composer, call controls or exam answers */}
-        {activeTab !== 'chat' && activeTab !== 'study' && activeTab !== 'mock_unt' && activeTab !== 'school' && activeTab !== 'sat_prep' && activeTab !== 'python_course' && activeTab !== 'python' && activeTab !== 'omni' && activeTab !== 'squad_omni' && activeTab !== 'squad_radio' && activeTab !== 'legends_gacha' && activeTab !== 'st_curator' && (
+        {activeTab !== 'chat' && activeTab !== 'study' && activeTab !== 'mock_unt' && activeTab !== 'school' && activeTab !== 'sat_prep' && activeTab !== 'python_course' && activeTab !== 'python' && activeTab !== 'omni' && activeTab !== 'squad_omni' && activeTab !== 'squad_radio' && activeTab !== 'legends_gacha' && activeTab !== 'st_curator' && activeTab !== 'ai_teacher' && activeTab !== 'library' && activeTab !== 'subjects' && (
           <div className="squad-study-widget"><AliCuratorWidget /></div>
         )}
 

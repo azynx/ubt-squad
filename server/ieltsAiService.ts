@@ -7,6 +7,7 @@ import { FieldValue } from 'firebase-admin/firestore';
 import { generateContentSafe, hasApiKey } from './aiService';
 import { type AuthenticatedRequest, isFounder } from './apiAuth';
 import { serverDb } from './firebaseServer';
+import { sharedFirestoreCache } from './firestoreCache';
 
 const ACCESS_COLLECTION = 'ielts_course_access';
 const USAGE_COLLECTION = 'ielts_ai_usage';
@@ -16,10 +17,13 @@ const accessKey = (value: string) => value.trim().replace(/[^a-zA-Z0-9_-]/g, '_'
 
 export async function hasPaidAccess(user: DecodedIdToken): Promise<boolean> {
   if (isFounder(user)) return true;
-  const ids = [user.uid];
-  if (user.email && user.email_verified) ids.push(accessKey(user.email.toLowerCase()));
-  const snaps = await Promise.all(ids.map((id) => serverDb.collection(ACCESS_COLLECTION).doc(id).get()));
-  return snaps.some((snap) => snap.exists && snap.data()?.active !== false);
+  const cacheKey = `ielts:paid:${user.uid}:${user.email_verified ? (user.email || '').toLowerCase() : ''}`;
+  return sharedFirestoreCache.getOrLoad(cacheKey, 300_000, async () => {
+    const ids = [user.uid];
+    if (user.email && user.email_verified) ids.push(accessKey(user.email.toLowerCase()));
+    const snaps = await Promise.all(ids.map((id) => serverDb.collection(ACCESS_COLLECTION).doc(id).get()));
+    return snaps.some((snap) => snap.exists && snap.data()?.active !== false);
+  });
 }
 
 /** Returns how many free checks remain after this one, or null when the quota is used up. */

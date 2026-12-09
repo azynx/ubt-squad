@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { FieldValue } from 'firebase-admin/firestore';
 import { serverDb } from './firebaseServer';
 import { clanRewardHook } from './clans';
+import { bufferDefaultGroupXp, DEFAULT_GROUP_ID } from './cachedReads';
 import { AuthenticatedRequest } from './apiAuth';
 import { ALL_COMBINED_STARTER_QUESTIONS } from '../src/data/questionBank';
 import { HISTORY_DRILL_QUESTIONS } from '../src/data/questionBank/historyDrill/all';
@@ -189,7 +190,11 @@ async function reward(uid: string, body: any): Promise<any> {
     if (kind === 'study') { stats.studyMinutes = number(user.studyMinutes) + minutes; daily.minutes += minutes; daily.lastStudyAt = Date.now(); }
     if (kind === 'feynman') daily.feynman++;
     // Read membership before any writes; currentGroupId alone cannot grant membership.
-    const groupId = typeof user.currentGroupId === 'string' ? user.currentGroupId : typeof body.groupId === 'string' ? body.groupId : null;
+    // For the global default lobby (`group-koktuma`), skip per-question group/member reads & writes
+    // (which otherwise cause N×M fan-out and contention) and buffer aggregate XP in server RAM!
+    const rawGroupId = typeof user.currentGroupId === 'string' ? user.currentGroupId : typeof body.groupId === 'string' ? body.groupId : null;
+    const isDefaultLobby = rawGroupId === DEFAULT_GROUP_ID;
+    const groupId = !isDefaultLobby ? rawGroupId : null;
     const memberRef = groupId && !groupId.includes('/') ? serverDb.doc(`groups/${groupId}/members/${uid}`) : null;
     const member = memberRef ? await tx.get(memberRef) : null;
     const groupRef = member?.exists ? serverDb.doc(`groups/${groupId}`) : null;
@@ -202,6 +207,7 @@ async function reward(uid: string, body: any): Promise<any> {
     if (groupRef && group?.exists) tx.update(groupRef, { currentXp: FieldValue.increment(xp) });
     tx.set(marker, { uid, kind, key, xp, awardedAt: new Date().toISOString() });
     tx.set(dailyRef, daily);
+    if (isDefaultLobby) bufferDefaultGroupXp(xp);
     return { xpAwarded: xp, stats: { ...user, ...stats } };
   });
 }

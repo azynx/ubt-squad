@@ -10,10 +10,10 @@ Skills include coarse foundation reasoning units (one per official topic), prese
 
 | Subject | Sections | Topics | Skills | Questions / published | Mapped published | Topics covered / gaps | Skills without questions | Review queue | Twin | Recipe |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| История Казахстана (history) | 7 | 55 | 86 | 909 / 259 | 89 | 6 / 49 | 79 | 545 | Existing legacy topics only | history |
+| История Казахстана (history) | 7 | 55 | 195 | 909 / 259 | 89 | 6 / 49 | 188 | 545 | Existing legacy topics only | history |
 | Математическая грамотность (math_literacy) | 4 | 10 | 24 | 582 / 582 | 455 | 9 / 1 | 13 | 127 | Existing legacy topics only | mathematics |
 | Грамотность чтения (reading_literacy) | 3 | 14 | 14 | 0 / 0 | 0 | 0 / 14 | 14 | 0 | Unsupported; no fabricated evidence | reading |
-| Математика (math) | 10 | 18 | 18 | 0 / 0 | 0 | 0 / 18 | 18 | 0 | Unsupported; no fabricated evidence | mathematics |
+| Математика (math) | 10 | 18 | 163 | 0 / 0 | 0 | 0 / 18 | 163 | 0 | Unsupported; no fabricated evidence | mathematics |
 | Физика (physics) | 10 | 25 | 25 | 0 / 0 | 0 | 0 / 25 | 25 | 0 | Unsupported; no fabricated evidence | physics |
 | Информатика (cs) | 6 | 13 | 19 | 0 / 0 | 0 | 0 / 13 | 19 | 0 | Unsupported; no fabricated evidence | informatics |
 | Химия (chemistry) | 6 | 19 | 19 | 0 / 0 | 0 | 0 / 19 | 19 | 0 | Unsupported; no fabricated evidence | chemistry |

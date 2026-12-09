@@ -5,6 +5,8 @@ import { SUBJECTS } from '../../data/subjects/registry';
 import { SubjectsFolder } from './SubjectsFolder';
 import { BooksFolder } from './BooksFolder';
 import { GoalsFolder } from './GoalsFolder';
+import { EduSubjectsWorkspace } from '../eduFoundation/components/EduSubjectsWorkspace';
+import { useShellLanguage } from '../../components/shell/navigation';
 import './learn.css';
 import { OPEN_SUBJECT_KEY } from '../subjectHub/routing';
 
@@ -22,12 +24,24 @@ const FOLDERS: { id: FolderId; name: string; color: string; stickers: [string, s
   { id: 'olympiad', name: 'Олимпиада', color: '#ff9be6', stickers: ['🏆', '🧩', '💡'], soon: true },
 ];
 
-/** «Оқу орталығы»: colourful folders, each opening its own learning space. */
+/** «Оқу орталығы»: Phase 1 Academic Subjects Studio with seamless access to classic folders. */
 export function SubjectsMain() {
   const { setActiveTab } = useApp();
-  const [open, setOpen] = useState<FolderId | null>(() => (pendingSubject() ? 'subjects' : null));
-  useEffect(() => { window.scrollTo({ top: 0 }); }, [open]);
+  const [shellLang] = useShellLanguage();
+  // Always land in the unified 16-subject Studio (even when deep-linked via OPEN_SUBJECT_KEY from CoursesHub)
+  const [viewMode, setViewMode] = useState<'studio' | 'legacy'>('studio');
+  const [open, setOpen] = useState<FolderId | null>(null);
+  useEffect(() => { window.scrollTo({ top: 0 }); }, [open, viewMode]);
   const back = () => setOpen(null);
+
+  if (viewMode === 'studio') {
+    return (
+      <EduSubjectsWorkspace
+        language={shellLang}
+        onOpenLegacyAcademy={() => setViewMode('legacy')}
+      />
+    );
+  }
 
   if (open === 'subjects') return <div className="ln-root"><SubjectsFolder onBack={back} /></div>;
   if (open === 'books') return <div className="ln-root"><BooksFolder onBack={back} /></div>;

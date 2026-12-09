@@ -65,6 +65,7 @@ export const NAV_GROUPS: NavGroup[] = [
     ru: 'Старт и ИИ',
     items: [
       { id: 'dashboard', kk: 'Басты бет', ru: 'Главная', icon: Home },
+      { id: 'ai_teacher', kk: 'ЖИ-Мұғалім · AI Teacher', ru: 'ИИ-Учитель · AI Teacher', icon: Brain, aliases: ['ai-teacher'] },
       { id: 'platform_guide', kk: '🧭 Гид · Қайда басу (PDF)', ru: '🧭 Гид · Куда нажать (PDF)', icon: Compass, aliases: ['guide'] },
       { id: 'omni', kk: 'SQUAD OMNI · ЖИ-Іздеу ✦', ru: 'SQUAD OMNI · ИИ-Поиск ✦', icon: Sparkles, aliases: ['squad_omni', 'astra'] },
     ],

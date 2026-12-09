@@ -42,12 +42,14 @@ const DEFAULT_STATE: FounderEventState = {
 
 let cachedState: FounderEventState = { ...DEFAULT_STATE };
 let lastLoadedAt = 0;
+let flushTimer: ReturnType<typeof setTimeout> | null = null;
 const contributeHits = new Map<string, { count: number; resetAt: number }>();
 
 async function loadState(force = false): Promise<FounderEventState> {
   if (!CAN_USE_FIRESTORE) return normalizeExpiry(cachedState);
   const now = Date.now();
-  if (!force && now - lastLoadedAt < 20_000) return normalizeExpiry(cachedState);
+  // 2-minute shared RAM cache so hundreds of polling students cost ~1 read per 2 min total
+  if (!force && now - lastLoadedAt < 120_000) return normalizeExpiry(cachedState);
   lastLoadedAt = now;
   try {
     const snap = await serverDb.doc(CONFIG_DOC).get();
@@ -176,13 +178,22 @@ export function registerFounderEventRoutes(app: Express): void {
 
     const delta = Math.max(1, Math.min(15, Math.floor(Number(req.body?.delta) || 1)));
     const cur = await loadState();
-    const next = await saveState({
+    cachedState = {
       ...cur,
       communityAnswers: cur.communityAnswers + delta,
-    });
+    };
+    lastLoadedAt = Date.now();
+    // Coalesce Firestore writes: flush at most once every 30s instead of every single quiz answer!
+    if (CAN_USE_FIRESTORE && !flushTimer) {
+      flushTimer = setTimeout(() => {
+        flushTimer = null;
+        void serverDb.doc(CONFIG_DOC).set(cachedState, { merge: true }).catch(() => {});
+      }, 30_000);
+      if (typeof (flushTimer as any)?.unref === 'function') (flushTimer as any).unref();
+    }
     return res.json({
-      communityAnswers: next.communityAnswers,
-      communityGoal: next.communityGoal,
+      communityAnswers: cachedState.communityAnswers,
+      communityGoal: cachedState.communityGoal,
     });
   });
 }
