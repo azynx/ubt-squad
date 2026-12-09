@@ -21,6 +21,9 @@ import { registerSquadRadio } from './server/squadRadio';
 import { registerIeltsTranslate } from './server/ieltsTranslate';
 import { registerFounderEventRoutes } from './server/founderEvent';
 import { registerStCuratorRoutes } from './server/stCurator';
+import { registerCachedReads } from './server/cachedReads';
+import { registerEduLibrary } from './server/eduLibrary';
+import { registerAiTeacher } from './server/aiTeacher';
 import { blockPrivateArtifacts } from './server/privateArtifacts';
 import path from 'path';
 import dotenv from 'dotenv';
@@ -62,13 +65,16 @@ app.use('/api', (req, res, next) => {
   if (req.method === 'GET' && (req.path === '/founder-event/state' || req.path === '/st-curator/santa-voice')) return next();
   if (req.method === 'POST' && (req.path === '/founder-event/contribute' || req.path === '/st-curator/turn' || req.path === '/st-curator/tts' || req.path === '/st-curator/live-token')) return next();
   if (process.env.NODE_ENV !== 'production' && req.header('x-dev-founder-preview') === '1' && (req.path === '/founder-event/launch' || req.path === '/founder-event/stop')) return next();
+  // Authorized public official school textbooks (gov.kz) streamed safely by ID
+  if (req.method === 'GET' && /^\/edu\/library\/pdf\/[a-z0-9-]{4,80}$/.test(req.path)) return next();
+  if (process.env.NODE_ENV !== 'production' && (req.path === '/edu/ai-teacher/quota' || req.path === '/edu/ai-teacher/ask')) return next();
   if (req.method === 'GET' && req.path === '/webrtc/ice-servers') return next();
   // Clan logos are public images; <img> cannot send a token.
   if (req.method === 'GET' && /^\/clans\/logo\/[A-Za-z0-9_-]{4,64}$/.test(req.path)) return next();
   if (req.method === 'POST' && req.path === '/telegram-webhook') return requireTelegramWebhookSecret(req, res, next);
   return requireFirebaseAuth(req, res, next);
 });
-app.use(['/api/send-daily-missions', '/api/telegram-notify-purchase', '/api/question-bank', '/api/mock-unt', '/api/content-factory'], requireFounder);
+app.use(['/api/send-daily-missions', '/api/telegram-notify-purchase', '/api/question-bank', '/api/mock-unt', '/api/content-factory', '/api/edu/ai-teacher/admin-metrics'], requireFounder);
 app.use(['/api/ai', '/api/question-bank', '/api/mock-unt'], createUserRateLimit(20));
 // Daily ceiling per account across every AI route, so one script cannot drain the Gemini quota.
 app.use('/api/ai', createUserRateLimit(400, 24 * 60 * 60 * 1000));
@@ -111,6 +117,9 @@ registerSquadRadio(app);
 registerIeltsTranslate(app);
 registerFounderEventRoutes(app);
 registerStCuratorRoutes(app);
+registerCachedReads(app);
+registerEduLibrary(app);
+registerAiTeacher(app);
 
 // 1. Health check
 app.get('/api/health', (req, res) => {

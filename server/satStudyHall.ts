@@ -5,6 +5,7 @@ import type { Express, RequestHandler } from 'express';
 import { FieldValue, type DocumentData, type DocumentReference } from 'firebase-admin/firestore';
 import { serverDb } from './firebaseServer';
 import { createUserRateLimit, isFounder, type AuthenticatedRequest } from './apiAuth';
+import { sharedFirestoreCache } from './firestoreCache';
 import { getQuestion } from '../src/features/sat/bank';
 import {
   POST_KINDS, POST_LIMITS, checkText, cleanText, publicName,
@@ -40,8 +41,10 @@ function safeText(raw: unknown, min: number, max: number) {
 }
 
 async function nameOf(uid: string) {
-  const user = (await serverDb.doc(`users/${uid}`).get()).data() ?? {};
-  return publicName(user.displayName || user.name);
+  return sharedFirestoreCache.getOrLoad(`user:publicName:${uid}`, 600_000, async () => {
+    const user = (await serverDb.doc(`users/${uid}`).get()).data() ?? {};
+    return publicName(user.displayName || user.name);
+  });
 }
 
 function postView(id: string, data: DocumentData, uid: string): HallPost {
@@ -82,10 +85,13 @@ async function visiblePost(id: string, moderator: boolean) {
 }
 
 async function feed(uid: string, moderator: boolean) {
-  const snap = await posts().orderBy('at', 'desc').limit(FEED_SIZE).get();
+  const rawDocs = await sharedFirestoreCache.getOrLoad('sat:hall:feed', 25_000, async () => {
+    const snap = await posts().orderBy('at', 'desc').limit(FEED_SIZE).get();
+    return snap.docs.map((doc) => ({ id: doc.id, data: doc.data() }));
+  });
   return {
     moderator,
-    posts: snap.docs.filter((doc) => moderator || !doc.data().hidden).map((doc) => postView(doc.id, doc.data(), uid)),
+    posts: rawDocs.filter((doc) => moderator || !doc.data.hidden).map((doc) => postView(doc.id, doc.data, uid)),
   };
 }
 
@@ -99,6 +105,7 @@ async function createPost(uid: string, body: Record<string, unknown>) {
     ...(question ? { questionId: question.id } : {}),
   };
   const ref = await posts().add(data);
+  sharedFirestoreCache.invalidate('sat:hall:feed');
   return { post: postView(ref.id, data, uid) };
 }
 
@@ -118,12 +125,13 @@ async function createReply(uid: string, postId: string, body: Record<string, unk
   batch.create(ref, data);
   batch.update(post.ref, { replies: FieldValue.increment(1) });
   await batch.commit();
+  sharedFirestoreCache.invalidate('sat:hall:feed');
   return { reply: replyView(ref.id, data, uid) };
 }
 
 async function toggleHelpful(uid: string, postId: string) {
   const ref = posts().doc(postId);
-  return serverDb.runTransaction(async (tx) => {
+  const res = await serverDb.runTransaction(async (tx) => {
     const snap = await tx.get(ref);
     if (!snap.exists || snap.data()!.hidden) throw new SatError('not-found', 404);
     if (snap.data()!.uid === uid) throw new SatError('own', 409);
@@ -134,6 +142,8 @@ async function toggleHelpful(uid: string, postId: string) {
     tx.update(ref, { helpfulBy: next });
     return { voted, helpful: next.length };
   });
+  sharedFirestoreCache.invalidate('sat:hall:feed');
+  return res;
 }
 
 function target(postId: string, replyId: unknown): DocumentReference {
@@ -167,12 +177,14 @@ async function remove(uid: string, moderator: boolean, postId: string, replyId?:
       tx.update(posts().doc(postId), { replies: FieldValue.increment(-1) });
     });
   }
+  sharedFirestoreCache.invalidate('sat:hall:feed');
   return { ok: true };
 }
 
 async function restore(moderator: boolean, postId: string, replyId?: unknown) {
   if (!moderator) throw new SatError('forbidden', 403);
   await target(postId, replyId).update({ hidden: false, reportedBy: [] });
+  sharedFirestoreCache.invalidate('sat:hall:feed');
   return { ok: true };
 }
 

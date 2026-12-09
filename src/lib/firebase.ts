@@ -8,14 +8,42 @@ import {
   browserPopupRedirectResolver,
   GoogleAuthProvider
 } from 'firebase/auth';
-import { getFirestore, doc, getDocFromServer } from 'firebase/firestore';
+import {
+  getFirestore,
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
+  doc,
+  getDocFromServer,
+  type Firestore
+} from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 // Initialize Firebase App singleton
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 
-// CRITICAL: Connect to specific firestoreDatabaseId
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId || '(default)');
+// CRITICAL: Connect to specific firestoreDatabaseId with IndexedDB persistent multi-tab cache
+// so page reloads & extra tabs reuse locally cached documents instead of burning Firestore quota!
+const targetDatabaseId = firebaseConfig.firestoreDatabaseId || '(default)';
+function createFirestoreInstance(): Firestore {
+  if (typeof window !== 'undefined' && typeof indexedDB !== 'undefined') {
+    try {
+      return initializeFirestore(
+        app,
+        {
+          localCache: persistentLocalCache({
+            tabManager: persistentMultipleTabManager()
+          })
+        },
+        targetDatabaseId
+      );
+    } catch {
+      // Already initialized (HMR) or restricted private mode -> fall back cleanly
+    }
+  }
+  return getFirestore(app, targetDatabaseId);
+}
+export const db = createFirestoreInstance();
 
 export type AuthStage = 'firebase' | 'persistence' | 'profile' | 'group';
 
@@ -302,4 +330,8 @@ export async function testConnection() {
   }
 }
 
-testConnection();
+// Only probe the server on startup if we are recovering from a prior quota-exceeded flag;
+// normal sign-in already syncs `users/{uid}` in AppContext without forcing an extra uncached read.
+if (quotaExceededState) {
+  void testConnection();
+}

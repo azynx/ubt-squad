@@ -4,6 +4,7 @@ import type { Express, RequestHandler } from 'express';
 import { FieldValue, type DocumentReference, type Transaction } from 'firebase-admin/firestore';
 import { serverDb } from './firebaseServer';
 import { isFounder, type AuthenticatedRequest } from './apiAuth';
+import { sharedFirestoreCache } from './firestoreCache';
 import {
   CLAN_PRICE, COLORS, LOGO_MAX_BYTES, EMBLEMS, FOCUSES, LIMITS, PERKS, PROMOTE_SHARE, REGIONS, TAG_RE, TIERS,
   altynBalance, clanLevel, clanScore, founderChecks, previousWeekKey, weekKey,
@@ -320,7 +321,11 @@ export async function clanRewardHook(tx: Transaction, uid: string, user: Record<
 }
 
 /* ---------------- league table, with lazy weekly promotion */
+const finalizedWeeksChecked = new Set<string>();
+
 async function finalizeWeek(week: string) {
+  if (finalizedWeeksChecked.has(week)) return;
+  finalizedWeeksChecked.add(week);
   const marker = serverDb.doc(`leagueWeeks/${week}`);
   try {
     await marker.create({ week, startedAt: Date.now() });
@@ -368,21 +373,25 @@ async function standings(_uid: string, query: any) {
   await finalizeWeek(prev).catch((e) => console.warn('[clans] finalize', prev, e));
   const tier: LeagueTier = TIERS.includes(query.tier) ? query.tier : 'bronze';
   const week = weekKey();
-  const weekDocs = await serverDb.collection('clanWeeks').where('week', '==', week).limit(3000).get();
-  const points = new Map(weekDocs.docs.map((d) => [String(d.data().clanId), num(d.data().points)]));
-  const inTier = await serverDb.collection('clans').where('tier', '==', tier).limit(500).get();
-  const rows = inTier.docs.map((d) => {
-    const c = d.data();
-    const p = points.get(d.id) ?? 0;
-    return {
-      clanId: d.id, name: c.name, tag: c.tag, emblem: c.emblem, color: c.color, region: c.region,
-      memberCount: num(c.memberCount), points: p, score: clanScore(p, num(c.memberCount)), rank: 0,
-      ...(typeof c.logoV === 'number' ? { logoV: c.logoV } : {}),
-    };
+  return sharedFirestoreCache.getOrLoad(`clans:standings:${week}:${tier}`, 60_000, async () => {
+    const points = await sharedFirestoreCache.getOrLoad(`clans:weekPoints:${week}`, 60_000, async () => {
+      const weekDocs = await serverDb.collection('clanWeeks').where('week', '==', week).limit(3000).get();
+      return new Map(weekDocs.docs.map((d) => [String(d.data().clanId), num(d.data().points)]));
+    });
+    const inTier = await serverDb.collection('clans').where('tier', '==', tier).limit(500).get();
+    const rows = inTier.docs.map((d) => {
+      const c = d.data();
+      const p = points.get(d.id) ?? 0;
+      return {
+        clanId: d.id, name: c.name, tag: c.tag, emblem: c.emblem, color: c.color, region: c.region,
+        memberCount: num(c.memberCount), points: p, score: clanScore(p, num(c.memberCount)), rank: 0,
+        ...(typeof c.logoV === 'number' ? { logoV: c.logoV } : {}),
+      };
+    });
+    rows.sort((a, b) => b.score - a.score || b.points - a.points || a.name.localeCompare(b.name));
+    rows.forEach((r, i) => (r.rank = i + 1));
+    return { week, tier, rows: rows.slice(0, 100), total: rows.length };
   });
-  rows.sort((a, b) => b.score - a.score || b.points - a.points || a.name.localeCompare(b.name));
-  rows.forEach((r, i) => (r.rank = i + 1));
-  return { week, tier, rows: rows.slice(0, 100), total: rows.length };
 }
 
 /* ---------------- routes */
@@ -392,7 +401,9 @@ export function registerClans(app: Express): void {
       const uid = req.firebaseUser?.uid;
       if (!uid) return res.status(401).json({ error: 'Кіру қажет.' });
       try {
-        res.json(await fn(uid, (from === 'body' ? req.body : req.query) || {}));
+        const out = await fn(uid, (from === 'body' ? req.body : req.query) || {});
+        if (from === 'body') sharedFirestoreCache.invalidatePrefix('clans:standings:');
+        res.json(out);
       } catch (error) {
         const status = error instanceof ClanError ? error.status : 500;
         if (status === 500) console.error('[clans]', req.path, error);

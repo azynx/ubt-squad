@@ -10,6 +10,8 @@ import { LIBRARY_BOOKS, UPCOMING_BOOKS, type LibraryBook } from './books';
 import { LibraryOnboarding } from './LibraryOnboarding';
 import { restDaysLabel, useLibraryPlan } from './libraryPlan';
 import { OpenBook } from './OpenBook';
+import { DigitalLibraryHub } from '../eduFoundation/components/DigitalLibraryHub';
+import { useShellLanguage } from '../../components/shell/navigation';
 import './library.css';
 
 /** A centred sheet over the shelf for the checkout or the founder panel. */
@@ -47,6 +49,8 @@ function Dombyra() {
 }
 
 export function LibraryMain() {
+  const [shellLang] = useShellLanguage();
+  const [librarySection, setLibrarySection] = useState<'digital' | 'author'>('digital');
   const reduce = useReducedMotion();
   const { plan, skipped, savePlan, skip } = useLibraryPlan();
   const [editing, setEditing] = useState(false);
@@ -57,6 +61,15 @@ export function LibraryMain() {
   // Pro opens the whole library; earlier one-time purchases stay open too.
   const access = pro && paidAccess.status !== 'open' ? { ...paidAccess, status: 'open' as const } : paidAccess;
   const [sheet, setSheet] = useState<'checkout' | 'admin' | null>(null);
+
+  if (librarySection === 'digital') {
+    return (
+      <DigitalLibraryHub
+        language={shellLang}
+        onOpenAuthorShelf={() => setLibrarySection('author')}
+      />
+    );
+  }
 
   const showQuiz = editing || (!plan && !skipped);
   const books = plan ? [...LIBRARY_BOOKS].sort((a, b) => Number(b.id === plan.mainBook) - Number(a.id === plan.mainBook)) : LIBRARY_BOOKS;
@@ -96,6 +109,9 @@ export function LibraryMain() {
             <p>ҰБТ SQUAD кітаптары. Кітапты таңда да, мазмұнын аш.</p>
           </div>
           <div className="lb-plan-note">
+            <button type="button" className="lb-link" onClick={() => setLibrarySection('digital')}>
+              ← Ресми PDF кітапхана (107)
+            </button>
             {(access.status === 'locked' || access.status === 'guest') && (
               <button type="button" className="lb-unlock" onClick={() => setSheet('checkout')}>
                 <Lock size={16} />

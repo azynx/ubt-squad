@@ -5,6 +5,7 @@ import type { Express, RequestHandler } from 'express';
 import express from 'express';
 import { serverDb } from './firebaseServer';
 import { createUserRateLimit, type AuthenticatedRequest } from './apiAuth';
+import { sharedFirestoreCache } from './firestoreCache';
 import { generateContentSafe } from './aiService';
 import { registerStudyHall, SatError } from './satStudyHall';
 import { getQuestion, grade, keyText } from '../src/features/sat/bank';
@@ -66,14 +67,27 @@ async function saveProgress(uid: string, incoming: unknown) {
 async function readBoard(uid: string) {
   const day = dailyKey();
   const base = serverDb.collection(`satDaily/${day}/results`);
-  const [all, mine] = await Promise.all([base.orderBy('rankKey').limit(BOARD_SIZE).get(), base.doc(uid).get()]);
-  const rows: BoardRow[] = all.docs.map((doc, i) => ({
+  const [topDocs, mine] = await Promise.all([
+    sharedFirestoreCache.getOrLoad(`sat:board:${day}`, 45_000, async () => {
+      const all = await base.orderBy('rankKey').limit(BOARD_SIZE).get();
+      return all.docs.map((doc) => ({
+        id: doc.id,
+        name: String(doc.data().name ?? 'Student'),
+        correct: Number(doc.data().correct ?? 0),
+      }));
+    }),
+    sharedFirestoreCache.getOrLoad(`sat:mine:${day}:${uid}`, 60_000, async () => {
+      const snap = await base.doc(uid).get();
+      return snap.exists ? { exists: true, correct: Number(snap.data()!.correct) } : { exists: false, correct: null };
+    }),
+  ]);
+  const rows: BoardRow[] = topDocs.map((doc, i) => ({
     rank: i + 1,
-    name: String(doc.data().name ?? 'Student'),
-    correct: Number(doc.data().correct ?? 0),
+    name: doc.name,
+    correct: doc.correct,
     mine: doc.id === uid,
   }));
-  return { day, rows, done: mine.exists, correct: mine.exists ? Number(mine.data()!.correct) : null };
+  return { day, rows, done: mine.exists, correct: mine.correct };
 }
 
 async function submitDaily(uid: string, body: Record<string, unknown>) {
@@ -95,6 +109,8 @@ async function submitDaily(uid: string, body: Record<string, unknown>) {
     if ((await tx.get(ref)).exists) return;
     tx.create(ref, { name: publicName(user.displayName || user.name), correct, at, rankKey: `${5 - correct}-${at}` });
   });
+  sharedFirestoreCache.invalidate(`sat:board:${day}`);
+  sharedFirestoreCache.invalidate(`sat:mine:${day}:${uid}`);
   return readBoard(uid);
 }
 

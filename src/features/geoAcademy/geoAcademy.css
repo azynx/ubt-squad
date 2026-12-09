@@ -1,0 +1,515 @@
+/* UBT SQUAD × IQ LAB — World-Class Geography Learning Studio (Scoped to .geo-studio & .geo-hub) */
+
+.geo-studio {
+  --geo-bg: #faf9f5;
+  --geo-paper: #ffffff;
+  --geo-paper-2: #f4f3ee;
+  --geo-ink: #18181b;
+  --geo-ink-2: #3f3f46;
+  --geo-muted: #64748b;
+  --geo-border: #e4e2d8;
+  --geo-border-strong: #18181b;
+  --geo-emerald: #0f766e;
+  --geo-emerald-soft: #ecfdf5;
+  --geo-indigo: #4f46e5;
+  --geo-amber: #d97706;
+  --geo-coral: #f96332;
+  --geo-earth-dark: #0e131a;
+  --geo-font-ui: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --geo-font-serif: "Literata", Georgia, "Times New Roman", serif;
+  --geo-font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", monospace;
+
+  font-family: var(--geo-font-ui);
+  color: var(--geo-ink);
+  background: var(--geo-bg);
+  border-radius: 26px;
+  border: 1.5px solid #18181b;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(10, 14, 28, 0.16);
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 90px);
+}
+
+.geo-studio *, .geo-studio *::before, .geo-studio *::after {
+  box-sizing: border-box;
+}
+
+/* ── Top Editorial Bar (Finnish Textbook + UBT SQUAD × IQ LAB Lockup) ── */
+.geo-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  background: var(--geo-paper);
+  border-bottom: 1px solid var(--geo-border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.geo-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #14161d;
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.geo-brand-lockup img {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.geo-brand-x {
+  color: #ffe066;
+  font-weight: 900;
+  font-size: 11px;
+}
+
+.geo-mode-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--geo-paper-2);
+  border: 1px solid var(--geo-border);
+  flex-wrap: wrap;
+}
+
+.geo-mode-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--geo-ink-2);
+  font-family: var(--geo-font-ui);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+.geo-mode-tab:hover {
+  color: var(--geo-ink);
+  background: rgba(255, 255, 255, 0.7);
+}
+.geo-mode-tab--active {
+  background: #18181b;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(24, 24, 27, 0.16);
+}
+
+/* ── Main Textbook Spread Frame ── */
+.geo-body-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.geo-outline-rail {
+  background: var(--geo-paper);
+  border-right: 1px solid var(--geo-border);
+  padding: 18px 14px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 62px;
+  align-self: start;
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+}
+
+.geo-rail-group-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--geo-muted);
+  padding: 0 8px;
+  margin-bottom: 4px;
+}
+
+.geo-rail-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--geo-ink-2);
+  font-family: var(--geo-font-ui);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: all 130ms ease;
+}
+.geo-rail-item:hover {
+  background: var(--geo-paper-2);
+  color: var(--geo-ink);
+}
+.geo-rail-item--active {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.geo-main-pane {
+  padding: 28px 34px 56px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ── Editorial Chapter Hero (Finnish Textbook Spread style) ── */
+.geo-chapter-hero {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 18px;
+  padding: 24px 26px;
+  border-radius: 22px;
+  background: var(--geo-paper);
+  border: 1.5px solid var(--geo-border);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+}
+.geo-chapter-badge-num {
+  width: 74px;
+  height: 74px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #0f766e 0%, #115e59 100%);
+  color: #ffffff;
+  font-family: var(--geo-font-serif);
+  font-size: 30px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px rgba(15, 118, 110, 0.25);
+}
+
+.geo-hero-title {
+  margin: 4px 0 8px;
+  font-family: var(--geo-font-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--geo-ink);
+}
+
+/* ── Editorial Theory Section Cards ── */
+.geo-section-card {
+  background: var(--geo-paper);
+  border: 1px solid var(--geo-border);
+  border-radius: 20px;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.geo-prose-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 26px;
+}
+.geo-prose-cols p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--geo-ink-2);
+}
+
+.geo-table-wrap {
+  border-radius: 14px;
+  border: 1px solid var(--geo-border);
+  overflow-x: auto;
+  background: #fcfbf8;
+}
+.geo-table-cap {
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--geo-emerald);
+  background: #f3f7f6;
+  border-bottom: 1px solid var(--geo-border);
+}
+.geo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.geo-table th, .geo-table td {
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--geo-border);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.48;
+}
+.geo-table thead th {
+  background: #f7f6f1;
+  font-weight: 800;
+  color: var(--geo-ink);
+  font-size: 12px;
+}
+
+/* ── Cross-Edition Comparison Block ── */
+.geo-diff-card {
+  border-radius: 18px;
+  border: 1.5px solid #c7d2fe;
+  background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.geo-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.geo-diff-col {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+/* ── Google Earth-Style Interactive Relief Map ── */
+.geo-earth-shell {
+  border-radius: 22px;
+  background: var(--geo-earth-dark);
+  color: #f1f5f9;
+  border: 1.5px solid #1e293b;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(2, 6, 23, 0.36);
+  display: flex;
+  flex-direction: column;
+}
+
+.geo-earth-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #141a24;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.geo-earth-layer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 140ms;
+}
+.geo-earth-layer-btn--active {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #082f49;
+}
+
+.geo-earth-viewport {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  min-height: 460px;
+  background: radial-gradient(circle at 50% 45%, #192638 0%, #0b111a 78%);
+}
+
+.geo-earth-info-card {
+  background: rgba(18, 24, 34, 0.94);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  max-height: 520px;
+}
+
+.geo-earth-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 16px;
+  background: #0a0e14;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--geo-font-mono);
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* ── Brilliant-Style Interactive 3D & Tectonics Lab ── */
+.geo-brilliant-card {
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1.5px solid #18181b;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+}
+
+.geo-brilliant-btn-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: none;
+  background: #111114;
+  color: #ffffff;
+  font-family: var(--geo-font-ui);
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 130ms, opacity 130ms;
+}
+.geo-brilliant-btn-check:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.geo-brilliant-btn-explain {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1.5px solid #d4d4d8;
+  background: #ffffff;
+  color: #18181b;
+  font-family: var(--geo-font-ui);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.geo-brilliant-btn-explain:hover {
+  border-color: #18181b;
+}
+
+/* ── Numbered 01..25 Fact Base (ПРИМЕР БАЗА style) ── */
+.geo-fact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.geo-fact-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1.25fr) minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 14px;
+  border-radius: 13px;
+  background: #ffffff;
+  border: 1px solid var(--geo-border);
+}
+.geo-fact-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #18181b;
+  color: #ffe066;
+  font-family: var(--geo-font-mono);
+  font-size: 12.5px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+/* ── Flashcards ── */
+.geo-flashcard-stage {
+  perspective: 1000px;
+  max-width: 640px;
+  margin: 0 auto;
+  width: 100%;
+}
+.geo-flashcard {
+  min-height: 260px;
+  padding: 28px;
+  border-radius: 22px;
+  border: 2px solid #18181b;
+  background: #ffffff;
+  box-shadow: 0 10px 0 #18181b;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 180ms ease;
+}
+.geo-flashcard--flipped {
+  background: #f0fdfa;
+  border-color: #0f766e;
+  box-shadow: 0 10px 0 #0f766e;
+}
+
+/* ── Geography 6-Week Hub Banner (Inside DuolingoMimoPath) ── */
+.geo-hub-banner {
+  width: 100%;
+  background: linear-gradient(135deg, #0e1726 0%, #132a2e 55%, #10192b 100%);
+  color: #f8fafc;
+  padding: 20px 24px;
+  border-bottom: 1.5px solid #18181b;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.geo-weeks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.geo-week-card {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.geo-week-card--ready {
+  background: rgba(15, 118, 110, 0.25);
+  border-color: #2dd4bf;
+}
+
+@media (max-width: 980px) {
+  .geo-body-grid { grid-template-columns: 1fr; }
+  .geo-outline-rail { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--geo-border); }
+  .geo-main-pane { padding: 18px 16px 40px; }
+  .geo-prose-cols { grid-template-columns: 1fr; }
+  .geo-diff-grid { grid-template-columns: 1fr; }
+  .geo-earth-viewport { grid-template-columns: 1fr; }
+  .geo-earth-info-card { border-left: none; border-top: 1px solid rgba(255, 255, 255, 0.1); max-height: none; }
+  .geo-fact-row { grid-template-columns: 38px minmax(0, 1fr); }
+}

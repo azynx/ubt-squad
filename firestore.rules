@@ -790,5 +790,31 @@ service cloud.firestore {
     match /contentFactoryControl/{controlId} { allow read, write: if false; }
     match /learningRewards/{rewardId} { allow read, write: if false; }
     match /flowEngagements/{engagementId} { allow read, write: if false; }
+
+    // Phase 1 Educational Foundation — student-owned library annotations, progress, goals & AI history
+    match /users/{userId}/libraryAnnotations/{annotationId} {
+      allow read, write: if isOwner(userId) || isFounderAdmin();
+    }
+    match /users/{userId}/libraryProgress/{bookId} {
+      allow read, write: if isOwner(userId) || isFounderAdmin();
+    }
+    match /users/{userId}/learningProfile/{docId} {
+      allow read, write: if isOwner(userId) || isFounderAdmin();
+    }
+    match /users/{userId}/aiTeacherHistory/{sessionId} {
+      allow read, write: if isOwner(userId) || isFounderAdmin();
+    }
+    // Course hierarchy metadata (readable by signed-in students, editable by founder/admin)
+    match /courseArchitecture/{subjectId} {
+      allow read: if isSignedIn();
+      allow write: if isFounderAdmin();
+      match /nodes/{nodeId} {
+        allow read: if isSignedIn();
+        allow write: if isFounderAdmin();
+      }
+    }
+    // Server-managed AI Teacher response cache & cost tracking
+    match /aiTeacherCache/{cacheKey} { allow read, write: if false; }
+    match /aiTeacherMetrics/{monthId} { allow read, write: if false; }
   }
 }
