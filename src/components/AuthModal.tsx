@@ -40,12 +40,19 @@ const GoogleMark = () => (
   </svg>
 );
 
+const AppleMark = () => (
+  <svg className="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+  </svg>
+);
+
 export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialMode='login'}) => {
   const {
     currentGroup,
     loginWithEmail,
     registerWithEmail,
     loginWithGoogle,
+    loginWithApple,
     resetPassword,
     retryProfileSetup,
     profileSetupError,
@@ -186,6 +193,29 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
     }
   };
 
+  const handleAppleSignIn = async () => {
+    setErrorMessage('');
+    setStageError(null);
+    setLoading(true);
+    try {
+      await loginWithApple();
+    } catch (err: unknown) {
+      const friendly = getFriendlyAuthErrorMessage(err);
+      setStageError(friendly);
+      setErrorMessage(friendly.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const copyOpenInSafariLink = () => {
+    try {
+      navigator.clipboard?.writeText(window.location.href);
+      setLinkCopied(true);
+      setTimeout(() => setLinkCopied(false), 2500);
+    } catch {}
+  };
+
   return (
     <div className="ax">
       <AuthArt registering={mode === 'register'} />
@@ -203,16 +233,45 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
           )}
         </div>
 
+        {mode !== 'forgot' && inApp && (
+          <div className="p-3.5 rounded-2xl bg-sky-500/15 border border-sky-400/35 text-sky-100 space-y-2">
+            <p className="text-xs font-bold leading-snug">
+              {t(
+                `Сен ${inApp} ішіндегі браузерде отырсың — мұнда Google/Apple терезесі бұғатталады. Төменде пошта арқылы 10 секундта кір немесе Safari/Chrome-да аш:`,
+                `Ты открыл сайт внутри ${inApp} — встроенный браузер блокирует Google/Apple. Войди по почте ниже за 10 сек или открой в Safari/Chrome:`,
+              )}
+            </p>
+            <button
+              type="button"
+              onClick={copyOpenInSafariLink}
+              className="w-full py-2 px-3 rounded-xl bg-sky-500/25 hover:bg-sky-500/35 border border-sky-400/40 text-xs font-extrabold text-white transition-colors"
+            >
+              {linkCopied
+                ? t('✓ Сілтеме көшірілді! Енді Safari-ге қой', '✓ Ссылка скопирована! Вставь её в Safari')
+                : t('📋 Сілтемені көшіру (Safari-де ашу)', '📋 Скопировать ссылку (открыть в Safari)')}
+            </button>
+          </div>
+        )}
+
         {mode !== 'forgot' && !inApp && (
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             <button
               type="button"
               disabled={loading}
               onClick={handleGoogleSignIn}
-              className="w-full min-h-[52px] px-4 bg-white text-slate-900 hover:bg-slate-100 rounded-2xl text-base font-extrabold flex items-center justify-center gap-3 shadow-lg transition-colors active:scale-[0.98] disabled:opacity-50"
+              className="w-full min-h-[50px] px-4 bg-white text-slate-900 hover:bg-slate-100 rounded-2xl text-base font-extrabold flex items-center justify-center gap-3 shadow-lg transition-colors active:scale-[0.98] disabled:opacity-50"
             >
               <GoogleMark />
               {t('Google арқылы жалғастыру', 'Продолжить через Google')}
+            </button>
+            <button
+              type="button"
+              disabled={loading}
+              onClick={handleAppleSignIn}
+              className="w-full min-h-[50px] px-4 bg-black text-white hover:bg-neutral-900 border border-white/20 rounded-2xl text-base font-extrabold flex items-center justify-center gap-3 shadow-lg transition-colors active:scale-[0.98] disabled:opacity-50"
+            >
+              <AppleMark />
+              {t('Apple (iCloud) арқылы кіру', 'Войти через Apple (iCloud)')}
             </button>
             <p className="text-xs text-slate-400 text-center leading-snug">
               {t('Бір батырма: жаңа болсаң — аккаунт бірден ашылады, бұрын тіркелсең — кіресің.', 'Одна кнопка: если ты новый — аккаунт создастся сразу, если уже зарегистрирован — войдёшь.')}

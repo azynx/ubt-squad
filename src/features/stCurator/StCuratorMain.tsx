@@ -29,7 +29,7 @@ import {
   subjectMeta,
 } from '../../data/subjects/registry';
 import { usePro } from '../unt/gate';
-import { startLiveCall, type LiveCall } from '../ielts/voiceLive';
+import { playCallMemeSfx, startLiveCall, type LiveCall, type MemeSfxKind } from '../ielts/voiceLive';
 import { VoiceAvatar, VoiceWave, type AvatarState } from '../ielts/trainers/VoiceAvatar';
 import '../ielts/trainers/voiceCall.css';
 import {
@@ -353,6 +353,7 @@ export const StCuratorMain: React.FC = () => {
           persona,
           seconds: Math.min(310, curQuota.remainingSec),
           customFacts: loaded.facts,
+          lang: language === 'ru' ? 'ru' : 'kk',
         }),
       });
       const tokData = await tokRes.json().catch(() => ({}));
@@ -374,8 +375,18 @@ export const StCuratorMain: React.FC = () => {
       setCallStage('connecting');
       setPhase('call');
 
+      let lastStSfxAt = 0;
       liveCallRef.current = await startLiveCall(
-        { token: tokData.token, model: tokData.model, seconds: tokData.seconds },
+        {
+          token: tokData.token,
+          model: tokData.model,
+          seconds: tokData.seconds,
+          initialPrompt:
+            language === 'ru'
+              ? 'Привет! Я готов сдавать СТ, давай начинай строго на русском или казахском!'
+              : 'Сәлем! Мен СТ тапсыруға дайынмын, қазақша немесе орысша бастайық!',
+          allowedScripts: 'ru_kk',
+        },
         {
           onUser: (x) => {
             callTurnRef.current.bot = true;
@@ -384,7 +395,18 @@ export const StCuratorMain: React.FC = () => {
           onBot: (x) => {
             callTurnRef.current.me = true;
             appendCallLine('bot', x);
+            const nowMs = Date.now();
+            if (persona === 'rex' && nowMs - lastStSfxAt > 6500) {
+              if (/албасты|ойбуу|қуып|оттап|мәссаған|қоя сал/i.test(x)) {
+                lastStSfxAt = nowMs;
+                playCallMemeSfx('boom');
+              } else if (/жарайсың|бәрекелді|зың|140 балл|красав/i.test(x)) {
+                lastStSfxAt = nowMs;
+                playCallMemeSfx('hype');
+              }
+            }
           },
+          onSfx: (fx: MemeSfxKind) => playCallMemeSfx(fx),
           onTurn: () => {
             callTurnRef.current = { me: true, bot: true };
           },
@@ -566,7 +588,7 @@ export const StCuratorMain: React.FC = () => {
     }
     stopVoice();
     const rec = new SR();
-    rec.lang = 'kk-KZ';
+    rec.lang = language === 'ru' ? 'ru-RU' : 'kk-KZ';
     rec.interimResults = false;
     rec.maxAlternatives = 1;
     rec.onstart = () => setListening(true);

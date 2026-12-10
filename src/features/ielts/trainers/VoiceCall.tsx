@@ -4,7 +4,7 @@ import { apiFetch } from '../../../lib/apiFetch';
 import { useIeltsLang } from '../i18n';
 import { TopBar, formatClock } from '../ui';
 import { PERSONAS, type Persona } from '../voicePersonas';
-import { startLiveCall, type LiveCall } from '../voiceLive';
+import { playCallMemeSfx, startLiveCall, type LiveCall, type MemeSfxKind } from '../voiceLive';
 import type { TrainerProps } from './shared';
 import { VoiceAvatar, VoiceWave, type AvatarState } from './VoiceAvatar';
 import './voiceCall.css';
@@ -74,23 +74,59 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
     const meta = { persona: p, session: r.data.session as string, seconds: r.data.seconds as number, started: Date.now() };
     setCall(meta); setLeft(meta.seconds);
     try {
-      live.current = await startLiveCall({ token: r.data.token, model: r.data.model, seconds: meta.seconds }, {
-        onUser: (x) => { newTurn.current.bot = true; add('me', x); },
-        onBot: (x) => { newTurn.current.me = true; add('bot', x); },
-        onTurn: () => { newTurn.current = { me: true, bot: true }; },
-        onLevel: (v) => callRoot.current?.style.setProperty('--lvl', v.toFixed(3)),
-        onMicLevel: (v) => callRoot.current?.style.setProperty('--mic', v.toFixed(3)),
-        onSpeaking: (w) => setSpeaking(w === 'bot'),
-        onClose: (reason) => {
-          live.current = null;
-          callRoot.current?.style.setProperty('--lvl', '0');
-          callRoot.current?.style.setProperty('--mic', '0');
-          setPhase('idle'); setCall(null); setMuted(false); setSpeaking(false);
-          if (reason === 'time') setError(t(['Время звонка вышло. До встречи!', 'Қоңырау уақыты бітті. Кездескенше!']));
-          if (reason === 'error') setError(t(['Связь прервалась.', 'Байланыс үзілді.']));
-          post(`${API}/end`, { session: meta.session }).finally(load);
+      const initialPrompt =
+        lang === 'kk'
+          ? 'Сәлем! Мен дайынмын, бастайық.'
+          : lang === 'ru'
+            ? 'Привет! Я готов, погнали.'
+            : 'Hey! I am ready, let us start.';
+      let lastAutoSfxAt = 0;
+      live.current = await startLiveCall(
+        {
+          token: r.data.token,
+          model: r.data.model,
+          seconds: meta.seconds,
+          initialPrompt,
+          allowedScripts: 'ru_kk_en',
         },
-      });
+        {
+          onUser: (x) => { newTurn.current.bot = true; add('me', x); },
+          onBot: (x) => {
+            newTurn.current.me = true;
+            add('bot', x);
+            // Subtle auto meme sound stings for REKS 2.0 & Anime Mia (throttled so never spammy)
+            const nowMs = Date.now();
+            if (nowMs - lastAutoSfxAt > 6500) {
+              if (p.id === 'savage') {
+                if (/албасты|ойбуу|бля|пиздец|сука|нахрен|серьезно|қуып|оттап/i.test(x)) {
+                  lastAutoSfxAt = nowMs;
+                  playCallMemeSfx('boom');
+                } else if (/красав|жарайсың|pure gold|вот так|огонь|зың/i.test(x)) {
+                  lastAutoSfxAt = nowMs;
+                  playCallMemeSfx('hype');
+                }
+              } else if (p.id === 'sweet' && /хмф|казанова|подкатыва|вааа|керемет/i.test(x)) {
+                lastAutoSfxAt = nowMs;
+                playCallMemeSfx('sparkle');
+              }
+            }
+          },
+          onSfx: (fx: MemeSfxKind) => playCallMemeSfx(fx),
+          onTurn: () => { newTurn.current = { me: true, bot: true }; },
+          onLevel: (v) => callRoot.current?.style.setProperty('--lvl', v.toFixed(3)),
+          onMicLevel: (v) => callRoot.current?.style.setProperty('--mic', v.toFixed(3)),
+          onSpeaking: (w) => setSpeaking(w === 'bot'),
+          onClose: (reason) => {
+            live.current = null;
+            callRoot.current?.style.setProperty('--lvl', '0');
+            callRoot.current?.style.setProperty('--mic', '0');
+            setPhase('idle'); setCall(null); setMuted(false); setSpeaking(false);
+            if (reason === 'time') setError(t(['Время звонка вышло. До встречи!', 'Қоңырау уақыты бітті. Кездескенше!']));
+            if (reason === 'error') setError(t(['Связь прервалась.', 'Байланыс үзілді.']));
+            post(`${API}/end`, { session: meta.session }).finally(load);
+          },
+        },
+      );
       setPhase('live');
     } catch (e: any) {
       setPhase('idle'); setCall(null);
@@ -159,6 +195,18 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
             <span className="il-call__ico">{muted ? <MicOff size={24} aria-hidden="true" /> : <Mic size={24} aria-hidden="true" />}</span>
             <small>{muted ? t(['Включить', 'Қосу']) : t(['Без звука', 'Дыбыссыз'])}</small>
           </button>
+          {p.id === 'savage' && (
+            <button
+              type="button"
+              className="il-call__btn"
+              disabled={phase !== 'live'}
+              onClick={() => playCallMemeSfx('boom')}
+              title={t(['Мем-звук (Vine Boom)', 'Мем-дыбыс (Vine Boom)'])}
+            >
+              <span className="il-call__ico" aria-hidden="true" style={{ fontSize: 20 }}>💥</span>
+              <small>{t(['Мем SFX', 'Мем SFX'])}</small>
+            </button>
+          )}
           <button type="button" className="il-call__btn il-call__btn--end" onClick={() => live.current?.stop()}>
             <span className="il-call__ico"><PhoneOff size={24} aria-hidden="true" /></span>
             <small>{t(['Завершить', 'Аяқтау'])}</small>

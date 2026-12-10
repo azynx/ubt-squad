@@ -1772,16 +1772,75 @@
 }
 
 @media (max-width: 860px) {
+  .edu-root,
+  .edu-studio-frame,
+  .edu-path-grid,
+  .edu-duo-col,
+  .edu-mimo-col {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box;
+  }
   .edu-path-grid { grid-template-columns: 1fr; }
-  .edu-mimo-col { border-right: none; border-bottom: 1px solid #eceef5; }
-  .edu-duo-node-row { transform: none !important; }
-  .edu-path-mascot { display: none; }
-  .edu-studio-frame { grid-template-columns: 1fr; }
-  .edu-icon-rail { flex-direction: row; justify-content: center; padding: 10px; }
+  .edu-mimo-col {
+    border-right: none;
+    border-bottom: 1px solid #eceef5;
+    padding: 12px 12px 14px;
+  }
+  .edu-mimo-stack {
+    flex-direction: row !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px;
+    padding-bottom: 6px;
+  }
+  .edu-mimo-card {
+    min-width: 220px;
+    max-width: 240px;
+    flex-shrink: 0;
+    padding: 11px 12px;
+  }
+  .edu-duo-col {
+    padding: 14px 12px 32px;
+  }
+  .edu-duo-unit-banner {
+    padding: 14px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .edu-duo-node-row {
+    transform: none !important;
+    margin-left: 0 !important;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 8px;
+    box-sizing: border-box;
+  }
+  .edu-duo-node-caption {
+    max-width: 260px;
+    word-break: break-word;
+  }
+  .edu-duo-mascot-wrap,
+  .edu-path-mascot { display: none !important; }
+  .edu-studio-frame { grid-template-columns: 1fr; border-radius: 16px; }
+  .edu-icon-rail {
+    flex-direction: row;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .edu-rail-btn {
+    flex-shrink: 0;
+    min-width: 58px;
+  }
   .edu-learnify-grid { grid-template-columns: 1fr; }
   .edu-bottom-split { grid-template-columns: 1fr; }
   .edu-pearson-body { grid-template-columns: 1fr; }
   .edu-pearson-rail { flex-direction: row; justify-content: center; padding: 8px; }
   .edu-pearson-popular { max-height: 200px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
   .edu-filter-bar { grid-template-columns: 1fr; }
+  .edu-books-grid { grid-template-columns: 1fr; }
 }

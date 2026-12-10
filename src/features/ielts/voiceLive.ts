@@ -1,11 +1,18 @@
 /**
  * The live call itself: microphone → 16 kHz PCM → Gemini Live, and Gemini's 24 kHz audio → speakers.
  * Uses a one-use token from the server, so the API key never reaches the browser.
+ * Includes strict transcript script filtering (prevents hallucinated Korean/Arabic/Hindi subtitles)
+ * and live procedural meme SFX cues for REKS 2.0 & Mia.
  */
+
+export type AllowedCallScripts = 'ru_kk' | 'ru_kk_en';
+export type MemeSfxKind = 'boom' | 'bruh' | 'fail' | 'hype' | 'sparkle';
 
 export interface LiveHandlers {
   onUser: (text: string) => void;
   onBot: (text: string) => void;
+  /** Optional meme SFX triggered by [SFX:...] cues in REKS/Mia speech. */
+  onSfx?: (kind: MemeSfxKind) => void;
   /** A turn finished (the next transcript starts a new bubble). */
   onTurn: () => void;
   /** 0..1 loudness of the partner's voice, for the avatar. */
@@ -16,7 +23,110 @@ export interface LiveHandlers {
   onClose: (reason: 'ended' | 'error' | 'time') => void;
 }
 
-export interface LiveCall { stop: () => void; setMuted: (muted: boolean) => void }
+export interface LiveCall {
+  stop: () => void;
+  setMuted: (muted: boolean) => void;
+}
+
+// Foreign scripts that Gemini Live ASR sometimes hallucinates on noisy Kazakh/Russian microphones.
+const FOREIGN_SCRIPT_RE =
+  /[\u0370-\u03FF\u0530-\u058F\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u0900-\u097F\u0980-\u09FF\u0A00-\u0D7F\u0E00-\u0E7F\u10A0-\u10FF\u1100-\u11FF\u3040-\u30FF\u3130-\u318F\u4E00-\u9FFF\uAC00-\uD7AF]/g;
+
+/**
+ * Strips hallucinated foreign-script ASR gibberish and extracts optional [SFX:...] tags.
+ * - 'ru_kk' (ST REKS): strictly Kazakh + Russian Cyrillic (+ digits/punctuation).
+ * - 'ru_kk_en' (IELTS): strictly English Latin + Kazakh/Russian Cyrillic (+ digits/punctuation).
+ */
+export function sanitizeLiveTranscript(
+  raw: string,
+  allowedScripts: AllowedCallScripts,
+  isUserInput: boolean,
+): { text: string; sfx: MemeSfxKind[] } {
+  if (!raw) return { text: '', sfx: [] };
+  const sfx: MemeSfxKind[] = [];
+  let text = raw.replace(/\[SFX:(BOOM|BRUH|FAIL|HYPE|SPARKLE)\]/gi, (_, tag: string) => {
+    const k = tag.toLowerCase() as MemeSfxKind;
+    sfx.push(k);
+    return '';
+  });
+
+  // Remove any hallucinated Arabic, Korean, CJK, Devanagari, Thai, Hebrew, Greek, etc.
+  const withoutForeign = text.replace(FOREIGN_SCRIPT_RE, '');
+  const foreignChars = text.length - withoutForeign.length;
+  text = withoutForeign;
+
+  // If the majority of this ASR chunk was foreign script gibberish, drop it completely.
+  if (foreignChars > 0 && text.replace(/[\s.,!?…\-–—0-9]/g, '').length < foreignChars) {
+    return { text: '', sfx };
+  }
+
+  // For ST REKS (strictly Kazakh & Russian): drop pure-Latin hallucinated user ASR fragments
+  // (e.g. ASR mistaking Kazakh words for Turkish/English/Vietnamese), while keeping Cyrillic & numbers.
+  if (allowedScripts === 'ru_kk' && isUserInput) {
+    const lettersOnly = text.replace(/[^a-zA-Z\u0400-\u052F\u00C0-\u024F]/g, '');
+    const cyrillicOnly = text.replace(/[^\u0400-\u052F]/g, '');
+    if (lettersOnly.length >= 3 && cyrillicOnly.length === 0) {
+      return { text: '', sfx };
+    }
+    // Strip stray Turkish/Vietnamese diacritics that never exist in Kazakh/Russian
+    text = text.replace(/[\u00C0-\u024F\u1E00-\u1EFF]/g, '');
+  }
+
+  return { text: text.replace(/\s{2,}/g, ' '), sfx };
+}
+
+/** Procedural WebAudio meme SFX for REKS 2.0 & Anime Mia (zero external MP3 dependencies!). */
+export function playCallMemeSfx(kind: MemeSfxKind): void {
+  if (typeof window === 'undefined') return;
+  const AC = window.AudioContext || (window as any).webkitAudioContext;
+  if (!AC) return;
+  try {
+    const ctx: AudioContext = new AC();
+    const now = ctx.currentTime;
+    const tone = (type: OscillatorType, f0: number, f1: number, start: number, dur: number, vol = 0.16) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(f0, start);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(28, f1), start + dur);
+      g.gain.setValueAtTime(vol, start);
+      g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + dur + 0.02);
+    };
+
+    if (kind === 'boom') {
+      // Classic dramatic Vine Boom bass drop
+      tone('sine', 130, 32, now, 0.55, 0.34);
+      tone('triangle', 85, 28, now, 0.45, 0.22);
+    } else if (kind === 'bruh') {
+      // Comedic low descending brass "bruh"
+      tone('sawtooth', 165, 92, now, 0.32, 0.15);
+      tone('triangle', 120, 74, now + 0.04, 0.3, 0.14);
+    } else if (kind === 'fail') {
+      // Wah-wah-waaaah sad trombone
+      tone('sawtooth', 311, 293, now, 0.2, 0.11);
+      tone('sawtooth', 293, 277, now + 0.22, 0.2, 0.11);
+      tone('sawtooth', 277, 261, now + 0.44, 0.2, 0.11);
+      tone('sawtooth', 247, 218, now + 0.66, 0.45, 0.13);
+    } else if (kind === 'hype') {
+      // Triple hype airhorn / victory chord
+      tone('sawtooth', 523, 528, now, 0.12, 0.12);
+      tone('sawtooth', 659, 664, now + 0.13, 0.12, 0.12);
+      tone('sawtooth', 784, 880, now + 0.26, 0.34, 0.15);
+    } else if (kind === 'sparkle') {
+      // Cute anime sparkle chime for Mia
+      tone('sine', 880, 1320, now, 0.14, 0.12);
+      tone('sine', 1320, 1760, now + 0.11, 0.18, 0.12);
+      tone('triangle', 1760, 2093, now + 0.22, 0.24, 0.1);
+    }
+    window.setTimeout(() => ctx.close().catch(() => {}), 1400);
+  } catch {
+    /* ignore audio context restrictions */
+  }
+}
 
 // Turns the microphone's samples into 16 kHz 16-bit chunks of ~40 ms.
 const WORKLET = `
@@ -58,9 +168,21 @@ function fromBase64Pcm(data: string): Float32Array<ArrayBuffer> {
   return out;
 }
 
-export async function startLiveCall(opts: { token: string; model: string; seconds: number }, h: LiveHandlers): Promise<LiveCall> {
+export async function startLiveCall(
+  opts: {
+    token: string;
+    model: string;
+    seconds: number;
+    initialPrompt?: string;
+    allowedScripts?: AllowedCallScripts;
+  },
+  h: LiveHandlers,
+): Promise<LiveCall> {
   const { GoogleGenAI, Modality } = await import('@google/genai');
-  const mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+  const allowedScripts: AllowedCallScripts = opts.allowedScripts || 'ru_kk_en';
+  const mic = await navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
+  });
 
   const AC = window.AudioContext || (window as any).webkitAudioContext;
   const inCtx: AudioContext = new AC();
@@ -78,14 +200,27 @@ export async function startLiveCall(opts: { token: string; model: string; second
   source.connect(micAnalyser);
   const node = new AudioWorkletNode(inCtx, 'pcm16');
   source.connect(node);
-  // The worklet must be pulled by the graph; a muted gain keeps it silent.
-  const sink = inCtx.createGain(); sink.gain.value = 0; node.connect(sink); sink.connect(inCtx.destination);
+  const sink = inCtx.createGain();
+  sink.gain.value = 0;
+  node.connect(sink);
+  sink.connect(inCtx.destination);
 
   let muted = false;
   let closed = false;
   let nextAt = 0;
   const playing = new Set<AudioBufferSourceNode>();
-  const flush = () => { playing.forEach((s) => { try { s.stop(); } catch { /* already stopped */ } }); playing.clear(); nextAt = 0; h.onSpeaking('none'); };
+  const flush = () => {
+    playing.forEach((s) => {
+      try {
+        s.stop();
+      } catch {
+        /* already stopped */
+      }
+    });
+    playing.clear();
+    nextAt = 0;
+    h.onSpeaking('none');
+  };
 
   const ai = new GoogleGenAI({ apiKey: opts.token, httpOptions: { apiVersion: 'v1alpha' } });
   let finish: (reason: 'ended' | 'error' | 'time') => void = () => {};
@@ -104,14 +239,27 @@ export async function startLiveCall(opts: { token: string; model: string; second
           const buf = outCtx.createBuffer(1, pcm.length, 24000);
           buf.copyToChannel(pcm, 0);
           const src = outCtx.createBufferSource();
-          src.buffer = buf; src.connect(analyser);
+          src.buffer = buf;
+          src.connect(analyser);
           nextAt = Math.max(nextAt, outCtx.currentTime + 0.03);
-          src.start(nextAt); nextAt += buf.duration;
-          playing.add(src); h.onSpeaking('bot');
-          src.onended = () => { playing.delete(src); if (!playing.size) h.onSpeaking('none'); };
+          src.start(nextAt);
+          nextAt += buf.duration;
+          playing.add(src);
+          h.onSpeaking('bot');
+          src.onended = () => {
+            playing.delete(src);
+            if (!playing.size) h.onSpeaking('none');
+          };
         }
-        if (sc.inputTranscription?.text) h.onUser(sc.inputTranscription.text);
-        if (sc.outputTranscription?.text) h.onBot(sc.outputTranscription.text);
+        if (sc.inputTranscription?.text) {
+          const cleaned = sanitizeLiveTranscript(sc.inputTranscription.text, allowedScripts, true);
+          if (cleaned.text.trim()) h.onUser(cleaned.text);
+        }
+        if (sc.outputTranscription?.text) {
+          const cleaned = sanitizeLiveTranscript(sc.outputTranscription.text, allowedScripts, false);
+          for (const fx of cleaned.sfx) h.onSfx?.(fx);
+          if (cleaned.text.trim()) h.onBot(cleaned.text);
+        }
         if (sc.turnComplete) h.onTurn();
       },
       onerror: () => finish('error'),
@@ -121,10 +269,20 @@ export async function startLiveCall(opts: { token: string; model: string; second
 
   node.port.onmessage = (e) => {
     if (closed || muted) return;
-    try { session.sendRealtimeInput({ audio: { data: toBase64(e.data as ArrayBuffer), mimeType: 'audio/pcm;rate=16000' } }); } catch { /* socket closing */ }
+    try {
+      session.sendRealtimeInput({
+        audio: { data: toBase64(e.data as ArrayBuffer), mimeType: 'audio/pcm;rate=16000' },
+      });
+    } catch {
+      /* socket closing */
+    }
   };
-  // The partner speaks first.
-  session.sendClientContent({ turns: [{ role: 'user', parts: [{ text: 'Hi! I am ready, please start.' }] }], turnComplete: true });
+  // Partner speaks first in the EXACT target language (never forcing English on Kazakh/Russian ST calls!)
+  const startText = opts.initialPrompt || 'Привет! Я готов, погнали.';
+  session.sendClientContent({
+    turns: [{ role: 'user', parts: [{ text: startText }] }],
+    turnComplete: true,
+  });
 
   const levels = new Uint8Array(analyser.frequencyBinCount);
   const micLevels = new Uint8Array(micAnalyser.frequencyBinCount);
@@ -156,15 +314,26 @@ export async function startLiveCall(opts: { token: string; model: string; second
   finish = (reason) => {
     if (closed) return;
     closed = true;
-    window.clearTimeout(timer); cancelAnimationFrame(raf);
+    window.clearTimeout(timer);
+    cancelAnimationFrame(raf);
     h.onLevel(0);
     h.onMicLevel?.(0);
-    try { session.close(); } catch { /* already closed */ }
+    try {
+      session.close();
+    } catch {
+      /* already closed */
+    }
     flush();
     mic.getTracks().forEach((t) => t.stop());
-    inCtx.close().catch(() => {}); outCtx.close().catch(() => {});
+    inCtx.close().catch(() => {});
+    outCtx.close().catch(() => {});
     h.onClose(reason);
   };
 
-  return { stop: () => finish('ended'), setMuted: (m) => { muted = m; } };
+  return {
+    stop: () => finish('ended'),
+    setMuted: (m) => {
+      muted = m;
+    },
+  };
 }
