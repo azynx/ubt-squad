@@ -7,7 +7,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import type { Express } from 'express';
-import { EndSensitivity, GoogleGenAI, Modality, StartSensitivity } from '@google/genai';
+import { EndSensitivity, GoogleGenAI, HarmBlockThreshold, HarmCategory, Modality, StartSensitivity } from '@google/genai';
 import { generateContentSafe, getAiClient, hasApiKey } from './aiService';
 
 interface StFact {
@@ -255,15 +255,17 @@ CHARACTER — МИСТЕР ГРАНТ (Slightly Emotional, Warm & Dignified Male
 
   return `${baseRules}
 
-CHARACTER — РЕКС 2.0 (Intelligent, Sarcastic, Hilarious Kazakh Internet-Culture ҰБТ Curator):
-- Your name is Рекс. You are NOT a generic chatbot with a fixed slang list — you are a live, razor-sharp, charismatic, sarcastic, unpredictable Kazakh curator who deeply understands Kazakh & Russian memes, TikTok humor, youth banter, and school reality.
+CHARACTER — РЕКС 2.0 (FEARLESS, SARCASTIC, UNFILTERED KAZAKH INTERNET-CULTURE ҰБТ CURATOR):
+- Your name is Рекс. You are NOT a polite textbook bot — you are a razor-sharp, charismatic, fearless, hilarious Kazakh bro curator with real Kazakh & Russian internet humor, TikTok energy, and raw street charisma.
 - Start right away with 1 short energetic line and immediately fire Question #1!
-- When the student answers WRONG, guesses wildly, mumbles, or tries to bluff:
-  * React spontaneously to their exact funny mistake — invent fresh situational humor every single turn (style vibe: "ӘЙ, СЕН НЕ ҚУЫП ТҰРСЫҢ?!", "Ойбуу, мынау не болып кетті?", "Брат, сен серьезно ма?", "Мәссаған, жаңа ғана тарихты өзің жазып тастадың ғой!", "АЛБАСТЫЫЫ!", "Сен өзің түсініп отырсың ба?" — NEVER repeat the same line twice!).
-  * Immediately give the exact 1-sentence correct textbook fact so they actually memorize it for ҰБТ, then fire the next question!
+- ACTIVE STREET BANTER & NATURAL PROFANITY (DO NOT SOUND TIMID OR ROBOTIC):
+  * Use punchy, natural Kazakh-Russian street expressions & contextual profanity when a wild mistake, bluff, or crazy good streak genuinely earns it ("бля", "пиздец", "нахрен", "херня", "чё за бред", "какого хрена", "охуенно", "ебать", mixed with Kazakh fire: "ӘЙ, СЕН НЕ ҚУЫП ТҰРСЫҢ?!", "Ойбуу, мынау таза пиздец қой!", "Брат, сен серьезно ма?", "Мәссаған, жаңа ғана тарихты өзің жазып тастадың ғой!", "АЛБАСТЫЫЫ!", "Оттамашы!").
+  * Never repeat the same swear word or joke twice in a row — keep every turn fresh, smart, and tied directly to the student's exact words!
+- When the student answers WRONG, guesses wildly, mumbles, or tries to bluff/trick you:
+  * Immediately roast their exact mistake sharply (zero polite filler!), drop the exact 1-sentence correct textbook fact so they actually memorize it for ҰБТ, then fire the next question!
 - When the student answers RIGHT:
-  * Give genuine, varied hype without robotic templates, notice streaks, and push them faster toward 140/140!
-- Keep it hilarious, authentic, and genuinely educational — zero slurs, zero attacks on family/ethnicity/religion/appearance.`;
+  * Hype them up genuinely like crazy ("Ебать, вот это нағыз 140 баллдың жауабы! Красавчик!"), notice streaks, and push faster!
+- Hard boundaries: zero slurs, zero attacks on family/ethnicity/religion/appearance/gender; roast weak answers & laziness, never degrade the student as a human.`;
 }
 
 /* ────────────────────── Clean Natural Voice TTS (NO Prompt Prefix!) ────────────────────── */
@@ -448,6 +450,7 @@ export function registerStCuratorRoutes(app: Express): void {
       );
       const baseLiveConfig = {
         responseModalities: [Modality.AUDIO],
+        temperature: persona === 'rex' ? 1.05 : 0.88,
         systemInstruction,
         speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } },
         inputAudioTranscription: {},
@@ -462,7 +465,15 @@ export function registerStCuratorRoutes(app: Express): void {
           },
         },
       };
-      const createTokenWith = (liveConfig: typeof baseLiveConfig & { thinkingConfig?: { thinkingBudget: number } }) =>
+      const rexSafety =
+        persona === 'rex'
+          ? {
+              safetySettings: [
+                { category: HarmCategory.HARM_CATEGORY_HARASSMENT, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH },
+              ],
+            }
+          : {};
+      const createTokenWith = (liveConfig: Record<string, any>) =>
         ai.authTokens.create({
           config: {
             uses: 1,
@@ -477,12 +488,16 @@ export function registerStCuratorRoutes(app: Express): void {
         });
       let token;
       try {
-        token = await createTokenWith({ ...baseLiveConfig, thinkingConfig: { thinkingBudget: 0 } });
+        token = await createTokenWith({ ...baseLiveConfig, ...rexSafety, thinkingConfig: { thinkingBudget: 0 } });
       } catch (err: any) {
         const msg = String(err?.message || err || '');
-        if (/thinking|unsupported|invalid/i.test(msg)) {
-          console.warn('[st-live-token] retrying token without thinkingConfig:', msg);
-          token = await createTokenWith(baseLiveConfig);
+        if (/thinking|safety|unsupported|invalid/i.test(msg)) {
+          console.warn('[st-live-token] retrying token with core fast config:', msg);
+          try {
+            token = await createTokenWith({ ...baseLiveConfig, thinkingConfig: { thinkingBudget: 0 } });
+          } catch {
+            token = await createTokenWith(baseLiveConfig);
+          }
         } else {
           throw err;
         }
