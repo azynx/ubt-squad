@@ -309,29 +309,50 @@
 /* ---------- Live subtitle log ---------- */
 .il-call__log {
   position: relative; z-index: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
-  width: min(680px, 100%); margin: 0 auto; padding: 12px 16px;
-  mask-image: linear-gradient(transparent, #000 18%);
+  width: min(680px, 100%); margin: 0 auto; padding: 14px 16px; min-height: 140px;
+  -webkit-overflow-scrolling: touch;
+  mask-image: linear-gradient(transparent, #000 8%);
 }
 .il-call__empty {
-  margin: auto 0; text-align: center; font-size: 14px; font-weight: 600; opacity: 0.65;
+  margin: auto 0; text-align: center; font-size: 14px; font-weight: 600; opacity: 0.75;
 }
 .il-call__line {
-  max-width: 84%; padding: 10px 14px; border-radius: 18px;
-  backdrop-filter: blur(10px); animation: il-pop 0.25s ease both;
+  max-width: 86%; padding: 10px 14px; border-radius: 18px;
+  backdrop-filter: blur(10px); animation: il-pop 0.2s ease both;
 }
 .il-call__line--bot {
-  align-self: flex-start; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.22);
+  align-self: flex-start; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.24);
   border-bottom-left-radius: 6px;
 }
 .il-call__line--me {
-  align-self: flex-end; background: rgba(0, 0, 0, 0.34); border: 1px solid rgba(255, 255, 255, 0.14);
+  align-self: flex-end;
+  background: linear-gradient(135deg, rgba(62, 242, 139, 0.26), rgba(34, 197, 94, 0.18));
+  border: 1px solid rgba(140, 255, 199, 0.48);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
   border-bottom-right-radius: 6px;
+}
+.il-call__line--live {
+  border-style: dashed;
+  opacity: 0.92;
 }
 .il-call__who {
   display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
-  opacity: 0.72; margin-bottom: 3px;
+  opacity: 0.85; margin-bottom: 3px;
 }
-.il-call__msg { margin: 0; font-size: 15px; line-height: 1.42; }
+.il-call__line--me .il-call__who {
+  color: #a7ffcf;
+  opacity: 1;
+}
+.il-call__msg { margin: 0; font-size: 15px; line-height: 1.42; color: #fff; word-break: break-word; }
+
+@media (max-width: 640px) {
+  .il-call__stage { padding: 6px 12px 4px; gap: 4px; }
+  .il-av { width: clamp(128px, 28vmin, 168px); height: clamp(128px, 28vmin, 168px); }
+  .il-call__stage h2 { font-size: clamp(22px, 6vw, 28px); }
+  .il-call__log { padding: 10px 12px; gap: 8px; }
+  .il-call__bar { padding: 10px 16px calc(18px + env(safe-area-inset-bottom)); gap: 22px; }
+  .il-call__ico { width: 58px; height: 58px; }
+}
 
 /* ---------- Call controls ---------- */
 .il-call__bar {

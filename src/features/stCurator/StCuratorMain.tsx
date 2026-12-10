@@ -29,7 +29,7 @@ import {
   subjectMeta,
 } from '../../data/subjects/registry';
 import { usePro } from '../unt/gate';
-import { playCallMemeSfx, startLiveCall, type LiveCall, type MemeSfxKind } from '../ielts/voiceLive';
+import { joinTranscriptChunk, playCallMemeSfx, startLiveCall, type LiveCall, type MemeSfxKind } from '../ielts/voiceLive';
 import { VoiceAvatar, VoiceWave, type AvatarState } from '../ielts/trainers/VoiceAvatar';
 import '../ielts/trainers/voiceCall.css';
 import {
@@ -112,6 +112,8 @@ export const StCuratorMain: React.FC = () => {
   const [callSubjectLabel, setCallSubjectLabel] = useState<string>('');
   const [callMuted, setCallMuted] = useState(false);
   const [callSpeaking, setCallSpeaking] = useState(false);
+  const [callUserActivity, setCallUserActivity] = useState<'idle' | 'speaking' | 'thinking'>('idle');
+  const [callInterimMe, setCallInterimMe] = useState('');
   const [callLines, setCallLines] = useState<CallLine[]>([]);
   const liveCallRef = useRef<LiveCall | null>(null);
   const callRootRef = useRef<HTMLDivElement>(null);
@@ -179,7 +181,7 @@ export const StCuratorMain: React.FC = () => {
   // Auto-scroll live call transcript
   useEffect(() => {
     callLogRef.current?.scrollTo({ top: callLogRef.current.scrollHeight, behavior: 'smooth' });
-  }, [callLines]);
+  }, [callLines, callInterimMe, callUserActivity]);
 
   // Live 1-second quota countdown during active voice call or chat exam
   useEffect(() => {
@@ -316,10 +318,21 @@ export const StCuratorMain: React.FC = () => {
     setCallLines((prev) => {
       const fresh = callTurnRef.current[who];
       callTurnRef.current[who] = false;
-      if (!fresh && prev.length && prev[prev.length - 1].who === who) {
-        return [...prev.slice(0, -1), { who, text: prev[prev.length - 1].text + text }];
+      if (!fresh && prev.length) {
+        for (let idx = prev.length - 1; idx >= Math.max(0, prev.length - 2); idx--) {
+          if (prev[idx].who === who) {
+            const next = [...prev];
+            next[idx] = { who, text: joinTranscriptChunk(prev[idx].text, text) };
+            return next;
+          }
+        }
       }
-      return [...prev.slice(-40), { who, text: text.trimStart() }];
+      const clean = text.trimStart();
+      if (!clean) return prev;
+      if (who === 'me' && !callTurnRef.current.bot && prev.length && prev[prev.length - 1].who === 'bot') {
+        return [...prev.slice(-40, -1), { who: 'me', text: clean }, prev[prev.length - 1]];
+      }
+      return [...prev.slice(-40), { who, text: clean }];
     });
   };
 
@@ -340,6 +353,8 @@ export const StCuratorMain: React.FC = () => {
       setFactsPool(loaded.facts);
       setCallSubjectLabel(loaded.subjectName);
       setCallLines([]);
+      setCallInterimMe('');
+      setCallUserActivity('idle');
       setCallMuted(false);
       setCallSpeaking(false);
       callTurnRef.current = { me: true, bot: true };
@@ -389,11 +404,18 @@ export const StCuratorMain: React.FC = () => {
         },
         {
           onUser: (x) => {
-            callTurnRef.current.bot = true;
             appendCallLine('me', x);
           },
-          onBot: (x) => {
+          onUserInterim: (x) => {
+            setCallInterimMe(x);
+          },
+          onUserDone: () => {
             callTurnRef.current.me = true;
+          },
+          onUserActivity: (st) => {
+            setCallUserActivity(st);
+          },
+          onBot: (x) => {
             appendCallLine('bot', x);
             const nowMs = Date.now();
             if (persona === 'rex' && nowMs - lastStSfxAt > 6500) {
@@ -419,6 +441,8 @@ export const StCuratorMain: React.FC = () => {
             callRootRef.current?.style.setProperty('--mic', '0');
             setCallMuted(false);
             setCallSpeaking(false);
+            setCallInterimMe('');
+            setCallUserActivity('idle');
             if (reason === 'time') {
               setPhase('locked');
               playStSfx('paywall');
@@ -648,25 +672,37 @@ export const StCuratorMain: React.FC = () => {
                 ? t('Сұрақ қойып жатыр…', 'Говорит…')
                 : callMuted
                   ? t('Микрофон өшірулі', 'Микрофон выключен')
-                  : t('Сені тыңдап тұр — жауап бер!', 'Слушает тебя — отвечай!')}
+                  : callUserActivity === 'speaking'
+                    ? t('🎙 Сені естіп тұрмын…', '🎙 Слышу тебя…')
+                    : callUserActivity === 'thinking'
+                      ? t('⚡ Жауап беруде…', '⚡ Отвечает…')
+                      : t('Сені тыңдап тұр — жауап бер!', 'Слушает тебя — отвечай!')}
           </p>
           <VoiceWave active={callStage === 'live' && (callSpeaking || !callMuted)} mode={callSpeaking ? 'bot' : 'mic'} />
         </div>
 
         <div className="il-call__log" ref={callLogRef} aria-live="polite">
-          {callLines.length === 0 ? (
+          {callLines.length === 0 && !callInterimMe && callUserActivity !== 'speaking' ? (
             <p className="il-call__empty">
               {callStage === 'connecting'
                 ? t('Рекс сұрақтарды дайындап жатыр…', 'Рекс готовит вопросы по теме…')
                 : t('Қоңырау басталды — сұрақты тыңда да тікелей дауыспен жауап бер!', 'Звонок начался — слушай вопрос и отвечай прямо голосом!')}
             </p>
           ) : (
-            callLines.map((l, i) => (
-              <div key={i} className={`il-call__line il-call__line--${l.who}`}>
-                <span className="il-call__who">{l.who === 'bot' ? personaName : t('Сен', 'Ты')}</span>
-                <p className="il-call__msg">{l.text}</p>
-              </div>
-            ))
+            <>
+              {callLines.map((l, i) => (
+                <div key={i} className={`il-call__line il-call__line--${l.who}`}>
+                  <span className="il-call__who">{l.who === 'bot' ? personaName : t('🎙 Сен', '🎙 Ты')}</span>
+                  <p className="il-call__msg">{l.text}</p>
+                </div>
+              ))}
+              {(callInterimMe || (!callSpeaking && !callMuted && callUserActivity === 'speaking')) && (
+                <div className="il-call__line il-call__line--me il-call__line--live">
+                  <span className="il-call__who">{t('🎙 Сен', '🎙 Ты')}</span>
+                  <p className="il-call__msg">{callInterimMe || t('Сөйлеп жатырсың…', 'Говоришь…')}</p>
+                </div>
+              )}
+            </>
           )}
         </div>
 

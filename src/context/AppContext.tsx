@@ -39,7 +39,7 @@ import {
   auth,
   db,
   googleProvider,
-  appleProvider,
+  facebookProvider,
   handleFirestoreError,
   OperationType,
   isQuotaExceededError,
@@ -164,7 +164,7 @@ interface AppContextType extends Omit<ReturnType<typeof usePersonalStudy>, 'dail
   loginWithEmail: (email: string, pass: string) => Promise<void>;
   registerWithEmail: (email: string, pass: string, name: string, avatar: string, inviteCode?: string) => Promise<void>;
   loginWithGoogle: () => Promise<void>;
-  loginWithApple: () => Promise<void>;
+  loginWithFacebook: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   logout: () => Promise<void>;
   retryProfileSetup: () => Promise<void>;
@@ -1045,28 +1045,19 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     }
   };
 
-  const loginWithProviderResilient = async (provider: typeof googleProvider | typeof appleProvider, label: string) => {
-    const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
-    const isIos =
-      /iPhone|iPad|iPod/i.test(ua) ||
-      (typeof navigator !== 'undefined' && navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
-
+  const loginWithProviderResilient = async (provider: typeof googleProvider | typeof facebookProvider, label: string) => {
     let cred: any;
     try {
-      // On iOS Safari, popups are frequently closed by WebKit ITP; redirect is far more reliable.
-      if (isIos) {
-        await signInWithRedirect(auth, provider);
-        return;
-      }
+      // IMPORTANT for iPhone Safari on *.run.app (cross-domain with *.firebaseapp.com):
+      // Safari ITP blocks third-party storage during signInWithRedirect, whereas synchronous
+      // signInWithPopup inside a user tap works cleanly in Safari & Chrome!
       cred = await signInWithPopup(auth, provider);
     } catch (firebaseErr: any) {
       const code = firebaseErr?.code || 'auth/unknown';
-      const isMobile = /Android|Mobile|iPhone|iPad/i.test(ua);
-      // Fallback to full-page redirect whenever popup is blocked or prematurely closed on mobile/WebKit
+      // Fall back to full-page redirect ONLY when popups are explicitly blocked or unsupported
       if (
         code === 'auth/popup-blocked' ||
-        code === 'auth/operation-not-supported-in-this-environment' ||
-        (isMobile && (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request'))
+        code === 'auth/operation-not-supported-in-this-environment'
       ) {
         await signInWithRedirect(auth, provider);
         return;
@@ -1089,7 +1080,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   };
 
   const loginWithGoogle = async () => loginWithProviderResilient(googleProvider, 'Google');
-  const loginWithApple = async () => loginWithProviderResilient(appleProvider, 'Apple / iCloud');
+  const loginWithFacebook = async () => loginWithProviderResilient(facebookProvider, 'Facebook');
 
   const resetPassword = async (email: string) => {
     const cleanEmail = normalizeEmail(email);
@@ -1699,7 +1690,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         loginWithEmail,
         registerWithEmail,
         loginWithGoogle,
-        loginWithApple,
+        loginWithFacebook,
         resetPassword,
         logout,
         retryProfileSetup,
