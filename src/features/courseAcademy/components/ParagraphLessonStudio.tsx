@@ -62,6 +62,9 @@ export const ParagraphLessonStudio: React.FC<ParagraphLessonStudioProps> = ({
   const [lang, setLang] = useState<CourseLang>(initialLanguage);
   const [currentId, setCurrentId] = useState<string>(initialParagraphId);
   const [tab, setTab] = useState<ParaTab>('textbook');
+  const [mobileTocOpen, setMobileTocOpen] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth > 900 : true,
+  );
 
   const t = (kk: string, ru: string) => (lang === 'ru' ? ru : kk);
 
@@ -357,37 +360,60 @@ export const ParagraphLessonStudio: React.FC<ParagraphLessonStudioProps> = ({
       </header>
 
       <div className="phys-shell">
-        {/* Left Sidebar: All Paragraphs of This Grade */}
-        <aside className="phys-sidebar">
+        {/* Left Sidebar: All Paragraphs of This Grade (collapsible on phones so lesson is visible immediately!) */}
+        <aside className="phys-sidebar" style={mobileTocOpen ? undefined : { maxHeight: 'none' }}>
           <div>
-            <div className="phys-sidebar-label">
-              {pair.grade} {t('сынып · Барлық параграфтар', 'класс · Все параграфы')} ({gradeParagraphs.length})
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-              {gradeParagraphs.map((item) => {
-                const loc = lang === 'ru' ? item.ru : item.kk;
-                const active = item.id === pair.id;
-                const doneHw = Boolean(loadParagraphHomework(item.id)?.submitted);
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={`phys-toc-item ${active ? 'phys-toc-item--active' : ''}`}
-                    onClick={() => {
-                      setCurrentId(item.id);
-                      setTab('textbook');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                  >
-                    <span className="phys-toc-num" style={doneHw ? { background: '#d1fae5', color: '#065f46' } : undefined}>
-                      §{item.paragraphNum}
-                    </span>
-                    <span style={{ flex: 1 }}>{loc.title}</span>
-                    {doneHw && <span style={{ color: '#059669', fontWeight: 900 }}>✓</span>}
-                  </button>
-                );
-              })}
-            </div>
+            <button
+              type="button"
+              onClick={() => setMobileTocOpen((v) => !v)}
+              style={{
+                width: '100%',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                background: 'none',
+                border: 'none',
+                padding: 0,
+                cursor: 'pointer',
+              }}
+            >
+              <span className="phys-sidebar-label" style={{ marginBottom: 0 }}>
+                {pair.grade} {t('сынып · Барлық параграфтар', 'класс · Все параграфы')} ({gradeParagraphs.length})
+              </span>
+              <span style={{ fontSize: 12, fontWeight: 800, color: '#1d4ed8' }}>
+                {mobileTocOpen ? '▲' : '▼'}
+              </span>
+            </button>
+            {mobileTocOpen && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 3, marginTop: 8 }}>
+                {gradeParagraphs.map((item) => {
+                  const loc = lang === 'ru' ? item.ru : item.kk;
+                  const active = item.id === pair.id;
+                  const doneHw = Boolean(loadParagraphHomework(item.id)?.submitted);
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={`phys-toc-item ${active ? 'phys-toc-item--active' : ''}`}
+                      onClick={() => {
+                        setCurrentId(item.id);
+                        setTab('textbook');
+                        if (typeof window !== 'undefined' && window.innerWidth <= 900) {
+                          setMobileTocOpen(false);
+                        }
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                    >
+                      <span className="phys-toc-num" style={doneHw ? { background: '#d1fae5', color: '#065f46' } : undefined}>
+                        §{item.paragraphNum}
+                      </span>
+                      <span style={{ flex: 1 }}>{loc.title}</span>
+                      {doneHw && <span style={{ color: '#059669', fontWeight: 900 }}>✓</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </aside>
 

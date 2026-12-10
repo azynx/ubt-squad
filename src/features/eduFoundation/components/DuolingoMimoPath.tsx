@@ -938,7 +938,7 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
 
                             {/* Interactive UBT SQUAD Mascot REX beside the path! */}
                             {idx === Math.min(1, activeUnit.nodes.length - 1) && (
-                              <div style={{ position: 'absolute', left: offset < 0 ? 104 : -138, top: -22 }}>
+                              <div className="edu-duo-mascot-wrap" style={{ position: 'absolute', left: offset < 0 ? 104 : -138, top: -22 }}>
                                 <PathMascotCompanion subjectId={subject.id} language={language} />
                               </div>
                             )}

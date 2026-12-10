@@ -22,11 +22,20 @@
   --phys-emerald-soft: #ecfdf5;
 
   min-height: 100vh;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  box-sizing: border-box;
   background: var(--phys-bg);
   color: var(--phys-ink);
   font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   display: flex;
   flex-direction: column;
+}
+
+.phys-studio *,
+.phys-hub-banner * {
+  box-sizing: border-box;
 }
 
 .phys-topbar {
@@ -200,20 +209,90 @@
 @media (max-width: 1040px) {
   .phys-shell {
     grid-template-columns: 1fr;
-    padding: 14px;
-    gap: 14px;
+    padding: 12px;
+    gap: 12px;
   }
 
   .phys-sidebar {
     position: static;
     top: auto;
-    max-height: 210px;
+    max-height: 220px;
     z-index: 1;
+    padding: 12px;
   }
 
   .phys-topbar {
     position: relative;
     top: auto;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 680px) {
+  .phys-topbar-left {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .phys-tabs {
+    width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+  .phys-topbar-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .phys-hero-spread {
+    padding: 16px 15px;
+    border-radius: 15px;
+  }
+  .phys-card {
+    padding: 15px 14px;
+    border-radius: 14px;
+  }
+  .phys-hub-banner {
+    padding: 14px 13px;
+    border-radius: 15px;
+    margin-bottom: 14px;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .phys-hub-banner .edu-btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
+    height: auto;
+    line-height: 1.3;
+    padding: 9px 12px;
+  }
+  .phys-hub-banner h2 {
+    font-size: 17px !important;
+  }
+  .phys-chapter-title {
+    font-size: 17px;
+  }
+  .phys-prose p {
+    font-size: 14px;
+    line-height: 1.65;
+    word-break: break-word;
+  }
+  .phys-fact-row {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px 11px;
+  }
+  .phys-sim-shell {
+    padding: 12px;
+    border-radius: 14px;
+  }
+  .phys-formula-grid {
+    grid-template-columns: 1fr;
+  }
+  .phys-edition-grid {
+    grid-template-columns: 1fr;
+  }
+  .phys-weeks-grid {
+    grid-template-columns: 1fr;
   }
 }
 
