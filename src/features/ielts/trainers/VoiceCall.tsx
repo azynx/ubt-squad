@@ -4,7 +4,7 @@ import { apiFetch } from '../../../lib/apiFetch';
 import { useIeltsLang } from '../i18n';
 import { TopBar, formatClock } from '../ui';
 import { PERSONAS, type Persona } from '../voicePersonas';
-import { playCallMemeSfx, startLiveCall, type LiveCall, type MemeSfxKind } from '../voiceLive';
+import { joinTranscriptChunk, playCallMemeSfx, startLiveCall, type LiveCall, type MemeSfxKind } from '../voiceLive';
 import type { TrainerProps } from './shared';
 import { VoiceAvatar, VoiceWave, type AvatarState } from './VoiceAvatar';
 import './voiceCall.css';
@@ -38,6 +38,8 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
   const [lines, setLines] = useState<Line[]>([]);
   const [muted, setMuted] = useState(false);
   const [speaking, setSpeaking] = useState(false);
+  const [userActivity, setUserActivity] = useState<'idle' | 'speaking' | 'thinking'>('idle');
+  const [interimMe, setInterimMe] = useState('');
   const [left, setLeft] = useState(0);
   const live = useRef<LiveCall | null>(null);
   const callRoot = useRef<HTMLDivElement>(null);
@@ -46,7 +48,7 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
 
   const load = () => getJson(`${API}/status`).then((r) => { if (r.ok) setStatus(r.data); else setError(t(['Не удалось загрузить статус.', 'Күйді жүктеу мүмкін болмады.'])); }).catch(() => setError(t(['Не удалось загрузить. Войди в аккаунт и попробуй снова.', 'Жүктеу мүмкін болмады. Аккаунтқа кіріп, қайта көр.'])));
   useEffect(() => { load(); return () => live.current?.stop(); }, []);
-  useEffect(() => { logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: 'smooth' }); }, [lines]);
+  useEffect(() => { logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: 'smooth' }); }, [lines, interimMe, userActivity]);
   useEffect(() => {
     if (!call || phase !== 'live') return;
     const id = window.setInterval(() => setLeft(Math.max(0, call.seconds - Math.floor((Date.now() - call.started) / 1000))), 250);
@@ -56,14 +58,30 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
   const add = (who: 'me' | 'bot', text: string) => setLines((ls) => {
     const fresh = newTurn.current[who];
     newTurn.current[who] = false;
-    if (!fresh && ls.length && ls[ls.length - 1].who === who) return [...ls.slice(0, -1), { who, text: ls[ls.length - 1].text + text }];
-    return [...ls.slice(-40), { who, text: text.trimStart() }];
+    if (!fresh && ls.length) {
+      // Find the active bubble for this speaker (even if user & bot transcripts arrived interleaved)
+      for (let idx = ls.length - 1; idx >= Math.max(0, ls.length - 2); idx--) {
+        if (ls[idx].who === who) {
+          const next = [...ls];
+          next[idx] = { who, text: joinTranscriptChunk(ls[idx].text, text) };
+          return next;
+        }
+      }
+    }
+    const clean = text.trimStart();
+    if (!clean) return ls;
+    // If Gemini delivered user's inputTranscription slightly after the bot started replying,
+    // place the user's bubble right before the currently-streaming bot bubble so order stays natural.
+    if (who === 'me' && !newTurn.current.bot && ls.length && ls[ls.length - 1].who === 'bot') {
+      return [...ls.slice(-40, -1), { who: 'me', text: clean }, ls[ls.length - 1]];
+    }
+    return [...ls.slice(-40), { who, text: clean }];
   });
 
   const start = async (p: Persona) => {
     setError(null);
     if (p.adult && !status?.adult) { setAsk18(true); return; }
-    setPhase('connecting'); setLines([]); newTurn.current = { me: true, bot: true };
+    setPhase('connecting'); setLines([]); setInterimMe(''); setUserActivity('idle'); newTurn.current = { me: true, bot: true };
     const r = await post(`${API}/token`, { persona: p.id, lang, level }).catch(() => null);
     if (!r || !r.ok) {
       setPhase('idle');
@@ -90,9 +108,11 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
           allowedScripts: 'ru_kk_en',
         },
         {
-          onUser: (x) => { newTurn.current.bot = true; add('me', x); },
+          onUser: (x) => { add('me', x); },
+          onUserInterim: (x) => { setInterimMe(x); },
+          onUserDone: () => { newTurn.current.me = true; },
+          onUserActivity: (st) => { setUserActivity(st); },
           onBot: (x) => {
-            newTurn.current.me = true;
             add('bot', x);
             // Subtle auto meme sound stings for REKS 2.0 & Anime Mia (throttled so never spammy)
             const nowMs = Date.now();
@@ -120,7 +140,7 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
             live.current = null;
             callRoot.current?.style.setProperty('--lvl', '0');
             callRoot.current?.style.setProperty('--mic', '0');
-            setPhase('idle'); setCall(null); setMuted(false); setSpeaking(false);
+            setPhase('idle'); setCall(null); setMuted(false); setSpeaking(false); setInterimMe(''); setUserActivity('idle');
             if (reason === 'time') setError(t(['Время звонка вышло. До встречи!', 'Қоңырау уақыты бітті. Кездескенше!']));
             if (reason === 'error') setError(t(['Связь прервалась.', 'Байланыс үзілді.']));
             post(`${API}/end`, { session: meta.session }).finally(load);
@@ -168,25 +188,37 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
                 ? t(['Говорит…', 'Сөйлеп тұр…'])
                 : muted
                   ? t(['Микрофон выключен', 'Микрофон өшірулі'])
-                  : t(['Слушает тебя…', 'Сені тыңдап тұр…'])}
+                  : userActivity === 'speaking'
+                    ? t(['🎙 Слышу тебя…', '🎙 Сені естіп тұрмын…'])
+                    : userActivity === 'thinking'
+                      ? t(['⚡ Отвечает…', '⚡ Жауап беруде…'])
+                      : t(['Слушает тебя…', 'Сені тыңдап тұр…'])}
           </p>
           <VoiceWave active={phase === 'live' && (speaking || !muted)} mode={speaking ? 'bot' : 'mic'} />
         </div>
 
         <div className="il-call__log" ref={logRef} aria-live="polite">
-          {lines.length === 0 ? (
+          {lines.length === 0 && !interimMe && userActivity !== 'speaking' ? (
             <p className="il-call__empty">
               {phase === 'connecting'
                 ? t(['Настраиваю голос…', 'Дауысты баптап жатырмын…'])
                 : t(['Разговор начался — слушай или говори', 'Әңгіме басталды — тыңда немесе сөйле'])}
             </p>
           ) : (
-            lines.map((l, i) => (
-              <div key={i} className={`il-call__line il-call__line--${l.who}`}>
-                <span className="il-call__who">{l.who === 'bot' ? p.name : t(['Ты', 'Сен'])}</span>
-                <p className="il-call__msg">{l.text}</p>
-              </div>
-            ))
+            <>
+              {lines.map((l, i) => (
+                <div key={i} className={`il-call__line il-call__line--${l.who}`}>
+                  <span className="il-call__who">{l.who === 'bot' ? p.name : t(['🎙 Ты', '🎙 Сен'])}</span>
+                  <p className="il-call__msg">{l.text}</p>
+                </div>
+              ))}
+              {(interimMe || (!speaking && !muted && userActivity === 'speaking')) && (
+                <div className="il-call__line il-call__line--me il-call__line--live">
+                  <span className="il-call__who">{t(['🎙 Ты', '🎙 Сен'])}</span>
+                  <p className="il-call__msg">{interimMe || t(['Говоришь…', 'Сөйлеп жатырсың…'])}</p>
+                </div>
+              )}
+            </>
           )}
         </div>
 

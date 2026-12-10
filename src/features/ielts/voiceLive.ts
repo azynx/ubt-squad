@@ -10,6 +10,10 @@ export type MemeSfxKind = 'boom' | 'bruh' | 'fail' | 'hype' | 'sparkle';
 
 export interface LiveHandlers {
   onUser: (text: string) => void;
+  /** Low-latency interim user speech while the student is still talking. */
+  onUserInterim?: (text: string) => void;
+  /** Fired when Gemini marks the current user utterance transcription finished. */
+  onUserDone?: () => void;
   onBot: (text: string) => void;
   /** Optional meme SFX triggered by [SFX:...] cues in REKS/Mia speech. */
   onSfx?: (kind: MemeSfxKind) => void;
@@ -19,6 +23,8 @@ export interface LiveHandlers {
   onLevel: (level: number) => void;
   /** 0..1 loudness of the student's microphone, for live listening rings. */
   onMicLevel?: (level: number) => void;
+  /** Live user turn indicator: speaking into mic -> waiting briefly -> idle. */
+  onUserActivity?: (state: 'idle' | 'speaking' | 'thinking') => void;
   onSpeaking: (who: 'bot' | 'none') => void;
   onClose: (reason: 'ended' | 'error' | 'time') => void;
 }
@@ -33,9 +39,28 @@ const FOREIGN_SCRIPT_RE =
   /[\u0370-\u03FF\u0530-\u058F\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u0900-\u097F\u0980-\u09FF\u0A00-\u0D7F\u0E00-\u0E7F\u10A0-\u10FF\u1100-\u11FF\u3040-\u30FF\u3130-\u318F\u4E00-\u9FFF\uAC00-\uD7AF]/g;
 
 /**
- * Strips hallucinated foreign-script ASR gibberish and extracts optional [SFX:...] tags.
- * - 'ru_kk' (ST REKS): strictly Kazakh + Russian Cyrillic (+ digits/punctuation).
- * - 'ru_kk_en' (IELTS): strictly English Latin + Kazakh/Russian Cyrillic (+ digits/punctuation).
+ * Joins streamed ASR/TTS chunks without gluing words together or creating double spaces.
+ */
+export function joinTranscriptChunk(prev: string, next: string): string {
+  if (!prev) return next.trimStart();
+  if (!next) return prev;
+  // Avoid duplicating if the server resent a cumulative prefix
+  if (next.length > prev.length && next.startsWith(prev)) return next;
+  const prevEndsSpace = /\s$/.test(prev);
+  const nextStartsSpace = /^\s/.test(next);
+  const nextStartsPunct = /^[.,!?;:…)\]»"']/.test(next);
+  if (prevEndsSpace || nextStartsSpace || nextStartsPunct) {
+    return `${prev}${next}`.replace(/\s{2,}/g, ' ');
+  }
+  // If Gemini splits inside a word vs between words: keep natural join for partial subwords,
+  // but add space when previous ended with sentence punctuation.
+  if (/[.!?…,:;]$/.test(prev)) return `${prev} ${next}`;
+  return `${prev}${next}`;
+}
+
+/**
+ * Strips hallucinated foreign-script ASR gibberish (CJK, Arabic, Korean, Hindi, Thai, etc.)
+ * and extracts optional [SFX:...] tags while NEVER dropping the user's real speech or word spaces.
  */
 export function sanitizeLiveTranscript(
   raw: string,
@@ -60,19 +85,13 @@ export function sanitizeLiveTranscript(
     return { text: '', sfx };
   }
 
-  // For ST REKS (strictly Kazakh & Russian): drop pure-Latin hallucinated user ASR fragments
-  // (e.g. ASR mistaking Kazakh words for Turkish/English/Vietnamese), while keeping Cyrillic & numbers.
-  if (allowedScripts === 'ru_kk' && isUserInput) {
-    const lettersOnly = text.replace(/[^a-zA-Z\u0400-\u052F\u00C0-\u024F]/g, '');
-    const cyrillicOnly = text.replace(/[^\u0400-\u052F]/g, '');
-    if (lettersOnly.length >= 3 && cyrillicOnly.length === 0) {
-      return { text: '', sfx };
-    }
-    // Strip stray Turkish/Vietnamese diacritics that never exist in Kazakh/Russian
+  // Strip stray Turkish/Vietnamese diacritics on ST calls, but NEVER drop the student's own
+  // spoken words just because ASR used Latin letters (e.g. "ok", "1465", "salam").
+  if (allowedScripts === 'ru_kk' && !isUserInput) {
     text = text.replace(/[\u00C0-\u024F\u1E00-\u1EFF]/g, '');
   }
 
-  return { text: text.replace(/\s{2,}/g, ' '), sfx };
+  return { text: text.replace(/[ \t]{2,}/g, ' '), sfx };
 }
 
 /** Procedural WebAudio meme SFX for REKS 2.0 & Anime Mia (zero external MP3 dependencies!). */
@@ -128,10 +147,10 @@ export function playCallMemeSfx(kind: MemeSfxKind): void {
   }
 }
 
-// Turns the microphone's samples into 16 kHz 16-bit chunks of ~40 ms.
+// Turns the microphone's samples into 16 kHz 16-bit chunks of ~20 ms for ultra-low latency.
 const WORKLET = `
 class Pcm16 extends AudioWorkletProcessor {
-  constructor() { super(); this.ratio = sampleRate / 16000; this.pos = 0; this.buf = new Int16Array(640); this.n = 0; }
+  constructor() { super(); this.ratio = sampleRate / 16000; this.pos = 0; this.buf = new Int16Array(320); this.n = 0; }
   process(inputs) {
     const ch = inputs[0] && inputs[0][0];
     if (!ch) return true;
@@ -187,6 +206,9 @@ export async function startLiveCall(
   const AC = window.AudioContext || (window as any).webkitAudioContext;
   const inCtx: AudioContext = new AC();
   const outCtx: AudioContext = new AC({ sampleRate: 24000 });
+  // Ensure iOS Safari unlocks both AudioContexts immediately during the user gesture
+  void inCtx.resume().catch(() => {});
+  void outCtx.resume().catch(() => {});
   const analyser = outCtx.createAnalyser();
   analyser.fftSize = 512;
   analyser.connect(outCtx.destination);
@@ -224,9 +246,22 @@ export async function startLiveCall(
 
   const ai = new GoogleGenAI({ apiKey: opts.token, httpOptions: { apiVersion: 'v1alpha' } });
   let finish: (reason: 'ended' | 'error' | 'time') => void = () => {};
+  let userState: 'idle' | 'speaking' | 'thinking' = 'idle';
+  let lastVoiceAt = 0;
+  const setUserState = (next: 'idle' | 'speaking' | 'thinking') => {
+    if (userState !== next) {
+      userState = next;
+      h.onUserActivity?.(next);
+    }
+  };
+
   const session = await ai.live.connect({
     model: opts.model,
-    config: { responseModalities: [Modality.AUDIO] },
+    config: {
+      responseModalities: [Modality.AUDIO],
+      inputAudioTranscription: {},
+      outputAudioTranscription: {},
+    },
     callbacks: {
       onmessage: (msg: any) => {
         const sc = msg.serverContent;
@@ -235,13 +270,15 @@ export async function startLiveCall(
         for (const part of sc.modelTurn?.parts || []) {
           const data = part.inlineData?.data;
           if (!data) continue;
+          setUserState('idle');
+          if (outCtx.state === 'suspended') void outCtx.resume().catch(() => {});
           const pcm = fromBase64Pcm(data);
           const buf = outCtx.createBuffer(1, pcm.length, 24000);
           buf.copyToChannel(pcm, 0);
           const src = outCtx.createBufferSource();
           src.buffer = buf;
           src.connect(analyser);
-          nextAt = Math.max(nextAt, outCtx.currentTime + 0.03);
+          nextAt = Math.max(nextAt, outCtx.currentTime + 0.015);
           src.start(nextAt);
           nextAt += buf.duration;
           playing.add(src);
@@ -251,16 +288,33 @@ export async function startLiveCall(
             if (!playing.size) h.onSpeaking('none');
           };
         }
-        if (sc.inputTranscription?.text) {
-          const cleaned = sanitizeLiveTranscript(sc.inputTranscription.text, allowedScripts, true);
-          if (cleaned.text.trim()) h.onUser(cleaned.text);
+        if (sc.interimInputTranscription?.text) {
+          const cleaned = sanitizeLiveTranscript(sc.interimInputTranscription.text, allowedScripts, true);
+          if (cleaned.text.trim()) h.onUserInterim?.(cleaned.text.trim());
+        }
+        if (sc.inputTranscription) {
+          if (sc.inputTranscription.text) {
+            const cleaned = sanitizeLiveTranscript(sc.inputTranscription.text, allowedScripts, true);
+            if (cleaned.text.length > 0) {
+              h.onUserInterim?.('');
+              h.onUser(cleaned.text);
+            }
+          }
+          if (sc.inputTranscription.finished) {
+            h.onUserInterim?.('');
+            h.onUserDone?.();
+          }
         }
         if (sc.outputTranscription?.text) {
           const cleaned = sanitizeLiveTranscript(sc.outputTranscription.text, allowedScripts, false);
           for (const fx of cleaned.sfx) h.onSfx?.(fx);
-          if (cleaned.text.trim()) h.onBot(cleaned.text);
+          if (cleaned.text.length > 0) h.onBot(cleaned.text);
         }
-        if (sc.turnComplete) h.onTurn();
+        if (sc.turnComplete) {
+          h.onUserInterim?.('');
+          setUserState('idle');
+          h.onTurn();
+        }
       },
       onerror: () => finish('error'),
       onclose: () => finish('ended'),
@@ -306,6 +360,21 @@ export async function startLiveCall(
     smoothMic += (rawMic - smoothMic) * 0.34;
     h.onMicLevel?.(smoothMic < 0.004 ? 0 : smoothMic);
 
+    // Lightweight local speech-activity feedback while bot is not talking
+    if (!muted && playing.size === 0) {
+      const nowMs = performance.now();
+      if (smoothMic > 0.095) {
+        lastVoiceAt = nowMs;
+        setUserState('speaking');
+      } else if (userState === 'speaking' && nowMs - lastVoiceAt > 300) {
+        setUserState('thinking');
+      } else if (userState === 'thinking' && nowMs - lastVoiceAt > 4500) {
+        setUserState('idle');
+      }
+    } else if (muted && userState !== 'idle') {
+      setUserState('idle');
+    }
+
     raf = requestAnimationFrame(meter);
   };
   meter();
@@ -318,6 +387,8 @@ export async function startLiveCall(
     cancelAnimationFrame(raf);
     h.onLevel(0);
     h.onMicLevel?.(0);
+    h.onUserInterim?.('');
+    setUserState('idle');
     try {
       session.close();
     } catch {

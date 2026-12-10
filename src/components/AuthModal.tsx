@@ -6,6 +6,8 @@ import {
   KeyRound,
   AlertCircle,
   CheckCircle2,
+  Eye,
+  EyeOff,
   Sparkles,
   ShieldCheck,
   RefreshCw
@@ -40,9 +42,9 @@ const GoogleMark = () => (
   </svg>
 );
 
-const AppleMark = () => (
+const FacebookMark = () => (
   <svg className="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+    <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.326v21.348C0 23.403.597 24 1.326 24h11.495v-9.294H9.691v-3.622h3.13V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.403 24 24 23.403 24 22.674V1.326C24 .597 23.403 0 22.675 0z" />
   </svg>
 );
 
@@ -52,7 +54,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
     loginWithEmail,
     registerWithEmail,
     loginWithGoogle,
-    loginWithApple,
+    loginWithFacebook,
     resetPassword,
     retryProfileSetup,
     profileSetupError,
@@ -64,9 +66,10 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
   const [mode, setMode] = useState<'login' | 'register' | 'forgot'>(initialMode);
   const [inApp] = useState(() => inAppBrowserName());
   const [linkCopied, setLinkCopied] = useState(false);
-  const [agreed, setAgreed] = useState(false);
+  const [agreed, setAgreed] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [displayName, setDisplayName] = useState('');
   const [selectedAvatar, setSelectedAvatar] = useState(DEFAULT_ANIME_AVATAR);
   const [inviteCode, setInviteCode] = useState(currentGroup?.inviteCode || 'KOKTUMA-26');
@@ -155,6 +158,10 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
     } catch (err: unknown) {
       sessionStorage.removeItem(HERO_SETUP_PENDING);
       const friendly = getFriendlyAuthErrorMessage(err);
+      // Smooth UX: if user tried to register an existing email, auto-switch to Login tab
+      if (mode === 'register' && /email-already-in-use/i.test(friendly.code)) {
+        setMode('login');
+      }
       setStageError(friendly);
       setErrorMessage(friendly.message);
     } finally {
@@ -193,12 +200,12 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
     }
   };
 
-  const handleAppleSignIn = async () => {
+  const handleFacebookSignIn = async () => {
     setErrorMessage('');
     setStageError(null);
     setLoading(true);
     try {
-      await loginWithApple();
+      await loginWithFacebook();
     } catch (err: unknown) {
       const friendly = getFriendlyAuthErrorMessage(err);
       setStageError(friendly);
@@ -237,8 +244,8 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
           <div className="p-3.5 rounded-2xl bg-sky-500/15 border border-sky-400/35 text-sky-100 space-y-2">
             <p className="text-xs font-bold leading-snug">
               {t(
-                `Сен ${inApp} ішіндегі браузерде отырсың — мұнда Google/Apple терезесі бұғатталады. Төменде пошта арқылы 10 секундта кір немесе Safari/Chrome-да аш:`,
-                `Ты открыл сайт внутри ${inApp} — встроенный браузер блокирует Google/Apple. Войди по почте ниже за 10 сек или открой в Safari/Chrome:`,
+                `Сен ${inApp} ішіндегі браузерде отырсың — мұнда Google/Facebook терезесі бұғатталады. Төменде пошта (Gmail / iCloud) арқылы 10 секундта кір немесе Safari/Chrome-да аш:`,
+                `Ты открыл сайт внутри ${inApp} — встроенный браузер блокирует Google/Facebook. Войди по почте (Gmail / iCloud) ниже за 10 сек или открой в Safari/Chrome:`,
               )}
             </p>
             <button
@@ -267,18 +274,18 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
             <button
               type="button"
               disabled={loading}
-              onClick={handleAppleSignIn}
-              className="w-full min-h-[50px] px-4 bg-black text-white hover:bg-neutral-900 border border-white/20 rounded-2xl text-base font-extrabold flex items-center justify-center gap-3 shadow-lg transition-colors active:scale-[0.98] disabled:opacity-50"
+              onClick={handleFacebookSignIn}
+              className="w-full min-h-[50px] px-4 bg-[#1877F2] text-white hover:bg-[#166FE5] rounded-2xl text-base font-extrabold flex items-center justify-center gap-3 shadow-lg transition-colors active:scale-[0.98] disabled:opacity-50"
             >
-              <AppleMark />
-              {t('Apple (iCloud) арқылы кіру', 'Войти через Apple (iCloud)')}
+              <FacebookMark />
+              {t('Facebook арқылы кіру', 'Войти через Facebook')}
             </button>
             <p className="text-xs text-slate-400 text-center leading-snug">
-              {t('Бір батырма: жаңа болсаң — аккаунт бірден ашылады, бұрын тіркелсең — кіресің.', 'Одна кнопка: если ты новый — аккаунт создастся сразу, если уже зарегистрирован — войдёшь.')}
+              {t('Бір батырма — аккаунт автоматты ашылады. Немесе төменде кез келген поштамен (Gmail, iCloud, Mail.ru) кір.', 'Одна кнопка — аккаунт создастся сам. Или войди ниже через любую почту (Gmail, iCloud, Mail.ru).')}
             </p>
             <div className="flex items-center gap-3" aria-hidden="true">
               <div className="flex-1 border-t border-slate-700/70" />
-              <span className="text-xs text-slate-500 shrink-0">{t('немесе пошта арқылы', 'или по почте')}</span>
+              <span className="text-xs text-slate-500 shrink-0">{t('немесе пошта арқылы (Gmail / iCloud)', 'или по почте (Gmail / iCloud)')}</span>
               <div className="flex-1 border-t border-slate-700/70" />
             </div>
           </div>
@@ -348,24 +355,6 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
         )}
 
         {/* Error / Success alert */}
-        {inApp && (
-          <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl text-sm text-amber-200 space-y-2">
-            <p>
-              {t(`${inApp} ішінде Google арқылы кіру жұмыс істемейді. Пошта арқылы кір немесе сілтемені Safari не Chrome-да аш.`, `В ${inApp} вход через Google не работает. Войди по почте или открой ссылку в Safari или Chrome.`)}
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                void navigator.clipboard?.writeText(location.href);
-                setLinkCopied(true);
-              }}
-              className="min-h-11 px-3 rounded-lg bg-amber-500 text-slate-950 font-bold"
-            >
-              {linkCopied ? t('Көшірілді', 'Скопировано') : t('Сілтемені көшіру', 'Скопировать ссылку')}
-            </button>
-          </div>
-        )}
-
         {errorMessage && !hasPendingProfileError && (
           <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl flex items-start gap-2.5 text-sm text-rose-400">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -418,15 +407,16 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
               <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="email"
+                inputMode="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="ubt-squad@example.kz"
+                placeholder="name@gmail.com / @icloud.com"
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
                 autoComplete="email"
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-base sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
               />
             </div>
           </div>
@@ -454,7 +444,7 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -463,8 +453,16 @@ export const AuthModal: React.FC<{initialMode?:'login'|'register'}> = ({initialM
                   autoCorrect="off"
                   spellCheck={false}
                   autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
+                  className="w-full pl-10 pr-11 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-base sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
               </div>
             </div>
           )}

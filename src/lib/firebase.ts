@@ -7,7 +7,7 @@ import {
   inMemoryPersistence,
   browserPopupRedirectResolver,
   GoogleAuthProvider,
-  OAuthProvider
+  FacebookAuthProvider
 } from 'firebase/auth';
 import {
   getFirestore,
@@ -90,10 +90,11 @@ const MESSAGES: [RegExp, string, string][] = [
   [/missing-password/, 'Құпиясөзді жаз.', 'Введи пароль.'],
   [/network-request-failed/, 'Интернет байланысы жоқ. Желіні тексеріп, қайталап көр.', 'Нет соединения с интернетом. Проверь сеть и попробуй снова.'],
   [/too-many-requests/, 'Тым көп әрекет жасалды. Біраздан соң қайталап көр немесе құпиясөзді қалпына келтір.', 'Слишком много попыток. Попробуй позже или восстанови пароль.'],
-  [/popup-closed-by-user|cancelled-popup-request|user-cancelled/, 'Кіру терезесі жабылды. Қайта бас немесе Safari-де ашып, пошта арқылы кір.', 'Окно входа закрыто. Нажми ещё раз или открой в Safari / войди по почте.'],
+  [/popup-closed-by-user|cancelled-popup-request|user-cancelled/, 'Кіру терезесі жабылды. Қайта бас немесе төменде Email (Gmail / iCloud) арқылы 10 секундта кір.', 'Окно входа закрыто. Нажми ещё раз или войди через Email (Gmail / iCloud) ниже за 10 секунд.'],
   [/popup-blocked/, 'Браузер кіру терезесін бұғаттады. Safari/Chrome-да аш немесе поштамен кір.', 'Браузер заблокировал окно входа. Открой в Safari/Chrome или войди по почте.'],
   [/disallowed_useragent/, 'Қолданба ішіндегі браузерде Google кіруге тыйым салады. Safari-де аш немесе поштамен кір.', 'Встроенный браузер блокирует Google-вход. Открой в Safari или войди по почте.'],
-  [/unauthorized-domain/, 'Бұл мекенжайдан Google/Apple арқылы кіру әзірге қосылмаған. Пошта арқылы кір.', 'Вход через Google/Apple с этого адреса пока не включён. Войди по почте.'],
+  [/account-exists-with-different-credential/, 'Бұл email басқа әдіспен тіркелген (мыс. Google не Пошта). Сол арқылы кір.', 'Этот email уже привязан к другому способу входа (Google или Почта). Войди через него.'],
+  [/unauthorized-domain/, 'Бұл мекенжайдан Google/Facebook кіруі әзірге қосылмаған. Пошта арқылы кір.', 'Вход через Google/Facebook с этого адреса пока не включён. Войди по почте.'],
   [/operation-not-allowed/, 'Бұл кіру тәсілі Firebase-те әлі қосылмаған. Google немесе пошта арқылы кір.', 'Этот способ входа ещё не включён в Firebase. Войди через Google или почту.'],
   [/web-storage-unsupported|storage-unsupported/, 'Браузер деректерді сақтауға рұқсат бермейді. Жеке режимді өшіріп, cookie-ге рұқсат бер.', 'Браузер не разрешает сохранять данные. Выключи приватный режим и разреши cookie.'],
   [/user-disabled/, 'Бұл аккаунт бұғатталған. Әкімшіге жаз: squadubt@gmail.com', 'Этот аккаунт заблокирован. Напиши администратору: squadubt@gmail.com'],
@@ -177,9 +178,9 @@ export const googleProvider = new GoogleAuthProvider();
 // Always show the account list, so a student on a shared phone picks their own Google account.
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-export const appleProvider = new OAuthProvider('apple.com');
-appleProvider.addScope('email');
-appleProvider.addScope('name');
+export const facebookProvider = new FacebookAuthProvider();
+facebookProvider.addScope('email');
+facebookProvider.setCustomParameters({ display: 'popup' });
 
 export enum OperationType {
   CREATE = 'create',
