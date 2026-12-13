@@ -2,7 +2,7 @@
  * The live call itself: microphone → 16 kHz PCM → Gemini Live, and Gemini's 24 kHz audio → speakers.
  * Uses a one-use token from the server, so the API key never reaches the browser.
  * Includes strict transcript script filtering (prevents hallucinated Korean/Arabic/Hindi subtitles)
- * and live procedural meme SFX cues for REKS 2.0 & Mia.
+ * and live procedural meme SFX cues for REKS 2.0 & Emma.
  */
 
 export type AllowedCallScripts = 'ru_kk' | 'ru_kk_en';
@@ -15,7 +15,7 @@ export interface LiveHandlers {
   /** Fired when Gemini marks the current user utterance transcription finished. */
   onUserDone?: () => void;
   onBot: (text: string) => void;
-  /** Optional meme SFX triggered by [SFX:...] cues in REKS/Mia speech. */
+  /** Optional meme SFX triggered by [SFX:...] cues in REKS/Emma speech. */
   onSfx?: (kind: MemeSfxKind) => void;
   /** A turn finished (the next transcript starts a new bubble). */
   onTurn: () => void;
@@ -94,7 +94,7 @@ export function sanitizeLiveTranscript(
   return { text: text.replace(/[ \t]{2,}/g, ' '), sfx };
 }
 
-/** Procedural WebAudio meme SFX for REKS 2.0 & Anime Mia (zero external MP3 dependencies!). */
+/** Procedural WebAudio meme SFX for REKS 2.0 & Emma (zero external MP3 dependencies!). */
 export function playCallMemeSfx(kind: MemeSfxKind): void {
   if (typeof window === 'undefined') return;
   const AC = window.AudioContext || (window as any).webkitAudioContext;
@@ -136,7 +136,7 @@ export function playCallMemeSfx(kind: MemeSfxKind): void {
       tone('sawtooth', 659, 664, now + 0.13, 0.12, 0.12);
       tone('sawtooth', 784, 880, now + 0.26, 0.34, 0.15);
     } else if (kind === 'sparkle') {
-      // Cute anime sparkle chime for Mia
+      // Crisp golden sparkle chime for Emma
       tone('sine', 880, 1320, now, 0.14, 0.12);
       tone('sine', 1320, 1760, now + 0.11, 0.18, 0.12);
       tone('triangle', 1760, 2093, now + 0.22, 0.24, 0.1);
@@ -194,9 +194,13 @@ export async function startLiveCall(
     seconds: number;
     initialPrompt?: string;
     allowedScripts?: AllowedCallScripts;
+    signal?: AbortSignal;
   },
   h: LiveHandlers,
 ): Promise<LiveCall> {
+  if (opts.signal?.aborted) {
+    throw new DOMException('Aborted', 'AbortError');
+  }
   const { GoogleGenAI, Modality } = await import('@google/genai');
   const allowedScripts: AllowedCallScripts = opts.allowedScripts || 'ru_kk_en';
   const mic = await navigator.mediaDevices.getUserMedia({
@@ -206,6 +210,17 @@ export async function startLiveCall(
   const AC = window.AudioContext || (window as any).webkitAudioContext;
   const inCtx: AudioContext = new AC();
   const outCtx: AudioContext = new AC({ sampleRate: 24000 });
+  const releaseMedia = () => {
+    mic.getTracks().forEach((t) => t.stop());
+    inCtx.close().catch(() => {});
+    outCtx.close().catch(() => {});
+  };
+
+  if (opts.signal?.aborted) {
+    releaseMedia();
+    throw new DOMException('Aborted', 'AbortError');
+  }
+
   // Ensure iOS Safari unlocks both AudioContexts immediately during the user gesture
   void inCtx.resume().catch(() => {});
   void outCtx.resume().catch(() => {});
@@ -213,22 +228,33 @@ export async function startLiveCall(
   analyser.fftSize = 512;
   analyser.connect(outCtx.destination);
 
-  const url = URL.createObjectURL(new Blob([WORKLET], { type: 'application/javascript' }));
-  await inCtx.audioWorklet.addModule(url);
-  URL.revokeObjectURL(url);
-  const source = inCtx.createMediaStreamSource(mic);
-  const micAnalyser = inCtx.createAnalyser();
-  micAnalyser.fftSize = 256;
-  source.connect(micAnalyser);
-  const node = new AudioWorkletNode(inCtx, 'pcm16');
-  source.connect(node);
-  const sink = inCtx.createGain();
-  sink.gain.value = 0;
-  node.connect(sink);
-  sink.connect(inCtx.destination);
+  let node: AudioWorkletNode;
+  let micAnalyser: AnalyserNode;
+  try {
+    const url = URL.createObjectURL(new Blob([WORKLET], { type: 'application/javascript' }));
+    try {
+      await inCtx.audioWorklet.addModule(url);
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+    const source = inCtx.createMediaStreamSource(mic);
+    micAnalyser = inCtx.createAnalyser();
+    micAnalyser.fftSize = 256;
+    source.connect(micAnalyser);
+    node = new AudioWorkletNode(inCtx, 'pcm16');
+    source.connect(node);
+    const sink = inCtx.createGain();
+    sink.gain.value = 0;
+    node.connect(sink);
+    sink.connect(inCtx.destination);
+  } catch (err) {
+    releaseMedia();
+    throw err;
+  }
 
   let muted = false;
   let closed = false;
+  let connected = false;
   let nextAt = 0;
   const playing = new Set<AudioBufferSourceNode>();
   const flush = () => {
@@ -255,12 +281,24 @@ export async function startLiveCall(
     }
   };
 
-  const session = await ai.live.connect({
+  // Guard against @google/genai's internal setupCompletePromise hanging forever if the WebSocket
+  // closes or errors before setupComplete arrives, or if the user cancels while connecting!
+  let rejectEarly: (err: Error) => void = () => {};
+  const earlyFailPromise = new Promise<never>((_, reject) => {
+    rejectEarly = reject;
+  });
+  const onAbort = () => rejectEarly(new DOMException('Aborted', 'AbortError'));
+  opts.signal?.addEventListener('abort', onAbort, { once: true });
+  const connectTimeout = window.setTimeout(() => {
+    rejectEarly(new Error('live_connect_timeout'));
+  }, 14_000);
+
+  // IMPORTANT: pass ONLY { responseModalities: [Modality.AUDIO] } in client setup so we never
+  // conflict with fields locked by the server's ephemeral token liveConnectConstraints!
+  const connectPromise = ai.live.connect({
     model: opts.model,
     config: {
       responseModalities: [Modality.AUDIO],
-      inputAudioTranscription: {},
-      outputAudioTranscription: {},
     },
     callbacks: {
       onmessage: (msg: any) => {
@@ -316,10 +354,50 @@ export async function startLiveCall(
           h.onTurn();
         }
       },
-      onerror: () => finish('error'),
-      onclose: () => finish('ended'),
+      onerror: (e: any) => {
+        console.error('[voiceLive] WebSocket error:', e);
+        if (!connected) {
+          rejectEarly(new Error(e?.message || 'ws_error'));
+        } else {
+          finish('error');
+        }
+      },
+      onclose: (e: any) => {
+        const code = typeof e?.code === 'number' ? e.code : 0;
+        const reasonText = typeof e?.reason === 'string' ? e.reason : '';
+        if (code && code !== 1000 && code !== 1005) {
+          console.warn('[voiceLive] WebSocket closed abnormally:', code, reasonText);
+        }
+        if (!connected) {
+          rejectEarly(new Error(`ws_closed_${code || 'early'}${reasonText ? `: ${reasonText}` : ''}`));
+        } else {
+          finish(code && code !== 1000 && code !== 1005 ? 'error' : 'ended');
+        }
+      },
     },
   });
+
+  let session: Awaited<typeof connectPromise>;
+  try {
+    session = await Promise.race([connectPromise, earlyFailPromise]);
+    connected = true;
+  } catch (err) {
+    closed = true;
+    window.clearTimeout(connectTimeout);
+    opts.signal?.removeEventListener('abort', onAbort);
+    // If connectPromise ever resolves later (after timeout/abort), close it immediately
+    connectPromise.then((lateSession) => {
+      try {
+        lateSession.close();
+      } catch {
+        /* ignore */
+      }
+    }).catch(() => {});
+    releaseMedia();
+    throw err;
+  }
+  window.clearTimeout(connectTimeout);
+  opts.signal?.removeEventListener('abort', onAbort);
 
   node.port.onmessage = (e) => {
     if (closed || muted) return;

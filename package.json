@@ -82,11 +82,13 @@
     "lint:course-pipeline": "tsc --noEmit -p tsconfig.course-pipeline.json",
     "check:imports": "node scripts/check-imports.mjs",
     "test:sat": "tsx --test tests/sat.test.ts tests/sat-lab.test.ts",
-    "test:ielts": "tsx --test tests/ielts.test.ts"
+    "test:ielts": "tsx --test tests/ielts.test.ts",
+    "test:edtech": "tsx --test tests/edtech-ecosystem.test.ts"
   },
   "dependencies": {
     "@napi-rs/canvas": "0.1.80",
-    "firebase-admin": "^14.5.0"
+    "firebase-admin": "^14.5.0",
+    "ts-fsrs": "^6.0.1"
   },
   "devDependencies": {
     "@google/genai": "^2.4.0",

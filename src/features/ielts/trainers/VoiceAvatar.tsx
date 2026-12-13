@@ -2,12 +2,22 @@ import React from 'react';
 import type { PersonaId } from '../voicePersonas';
 
 export type AvatarState = 'idle' | 'connecting' | 'speaking' | 'listening' | 'muted';
+export type AvatarEmotion = 'idle' | 'happy' | 'strict' | 'thinking';
 
 interface VoiceAvatarProps {
   persona: PersonaId;
   state: AvatarState;
   size?: 'sm' | 'lg';
+  emotion?: AvatarEmotion;
+  reactionLabel?: string | null;
 }
+
+const EMMA_PORTRAITS: Record<AvatarEmotion, string> = {
+  idle: '/images/emma-3d.jpg',
+  happy: '/images/emma-happy.jpg',
+  strict: '/images/emma-strict.jpg',
+  thinking: '/images/emma-thinking.jpg',
+};
 
 const WAVE_WEIGHTS = [0.35, 0.62, 0.88, 1, 0.76, 1, 0.84, 0.56, 0.36];
 
@@ -33,14 +43,21 @@ export function VoiceWave({ active, mode }: { active: boolean; mode: 'bot' | 'mi
   );
 }
 
-/** Expressive animated AI robot/companion face reacting at 60fps via CSS audio variables. */
-export function VoiceAvatar({ persona, state, size = 'lg' }: VoiceAvatarProps) {
+/** Expressive animated AI companion avatar reacting at 60fps via CSS audio variables & live emotions. */
+export function VoiceAvatar({
+  persona,
+  state,
+  size = 'lg',
+  emotion = 'idle',
+  reactionLabel,
+}: VoiceAvatarProps) {
   const uid = `${persona}-${size}`;
 
   return (
     <div
       className={`il-av il-av--${persona} il-av--${size}`}
       data-state={state}
+      data-emotion={emotion}
       aria-hidden="true"
     >
       {size === 'lg' && (
@@ -59,103 +76,43 @@ export function VoiceAvatar({ persona, state, size = 'lg' }: VoiceAvatarProps) {
         </>
       )}
 
-      <svg className="il-av__svg" viewBox="0 0 220 220" fill="none">
-        {persona === 'sweet' && <MiaFace uid={uid} />}
-        {persona === 'examiner' && <GrantFace uid={uid} />}
-        {persona === 'savage' && <RexFace uid={uid} />}
-      </svg>
+      {persona === 'sweet' ? (
+        <EmmaPortrait size={size} emotion={emotion} />
+      ) : (
+        <svg className="il-av__svg" viewBox="0 0 220 220" fill="none">
+          {persona === 'examiner' && <GrantFace uid={uid} />}
+          {persona === 'savage' && <RexFace uid={uid} />}
+        </svg>
+      )}
+
+      {size === 'lg' && reactionLabel && (
+        <span key={reactionLabel} className={`il-av__reaction il-av__reaction--${emotion}`}>
+          {reactionLabel}
+        </span>
+      )}
     </div>
   );
 }
 
-function MiaFace({ uid }: { uid: string }) {
+function EmmaPortrait({ size, emotion }: { size: 'sm' | 'lg'; emotion: AvatarEmotion }) {
+  const emotionsToRender: AvatarEmotion[] = size === 'sm' ? ['idle', 'happy'] : ['idle', 'happy', 'strict', 'thinking'];
   return (
-    <>
-      <defs>
-        <radialGradient id={`${uid}-shell`} cx="36%" cy="24%" r="76%">
-          <stop offset="0%" stopColor="#fff8fc" />
-          <stop offset="52%" stopColor="#ffd7ea" />
-          <stop offset="100%" stopColor="#f48cbe" />
-        </radialGradient>
-        <linearGradient id={`${uid}-visor`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#2c1633" />
-          <stop offset="65%" stopColor="#1b0c24" />
-          <stop offset="100%" stopColor="#35163f" />
-        </linearGradient>
-        <radialGradient id={`${uid}-cheek`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#ff6fa8" stopOpacity="0.85" />
-          <stop offset="100%" stopColor="#ff6fa8" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id={`${uid}-mouth`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#ff94c8" />
-          <stop offset="100%" stopColor="#ff478c" />
-        </linearGradient>
-        <clipPath id={`${uid}-clip`}>
-          <rect x="44" y="68" width="132" height="92" rx="44" />
-        </clipPath>
-      </defs>
-
-      <g className="il-av__head">
-        {/* Neck / chest collar */}
-        <path d="M84 176 C84 188, 136 188, 136 176 L132 194 C120 202, 100 202, 88 194 Z" fill="#f7a8ce" stroke="#fff4fa" strokeWidth="2.5" />
-
-        {/* Cute halo antenna & gem */}
-        <path d="M110 42 L110 26" stroke="#ffd8eb" strokeWidth="5" strokeLinecap="round" />
-        <ellipse cx="110" cy="22" rx="22" ry="7" stroke="#ffd3ea" strokeWidth="3.5" fill="none" opacity="0.9" />
-        <circle cx="110" cy="20" r="7" fill="#fff6fb" stroke="#ff7fba" strokeWidth="2.5" />
-
-        {/* Rounded ear-pods */}
-        <rect x="20" y="92" width="22" height="46" rx="11" fill="#ffc2df" stroke="#fff6fb" strokeWidth="3" />
-        <rect x="25" y="102" width="10" height="26" rx="5" fill="#ff73b4" />
-        <rect x="178" y="92" width="22" height="46" rx="11" fill="#ffc2df" stroke="#fff6fb" strokeWidth="3" />
-        <rect x="185" y="102" width="10" height="26" rx="5" fill="#ff73b4" />
-
-        {/* Glossy pearl-rose helmet */}
-        <rect x="34" y="42" width="152" height="140" rx="68" fill={`url(#${uid}-shell)`} stroke="#fff7fc" strokeWidth="3.5" />
-        <path d="M62 56 C86 44, 134 44, 158 56" stroke="#ffffff" strokeWidth="4.5" strokeLinecap="round" opacity="0.7" />
-
-        {/* Dark-plum glass visor */}
-        <rect x="44" y="68" width="132" height="92" rx="44" fill={`url(#${uid}-visor)`} stroke="#f5a7cf" strokeWidth="2.5" />
-
-        {/* Rosy cheeks */}
-        <ellipse className="il-av__cheek" cx="68" cy="126" rx="14" ry="8" fill={`url(#${uid}-cheek)`} />
-        <ellipse className="il-av__cheek" cx="152" cy="126" rx="14" ry="8" fill={`url(#${uid}-cheek)`} />
-
-        {/* Soft gentle brows */}
-        <g className="il-av__brows">
-          <path d="M68 90 Q80 84 91 90" stroke="#ffbde0" strokeWidth="3.2" strokeLinecap="round" fill="none" />
-          <path d="M129 90 Q140 84 152 90" stroke="#ffbde0" strokeWidth="3.2" strokeLinecap="round" fill="none" />
-        </g>
-
-        {/* Expressive sparkly eyes */}
-        <g className="il-av__eyes">
-          <g className="il-av__eye-l">
-            <rect x="67" y="96" width="26" height="26" rx="13" fill="#fff0f8" />
-            <circle cx="80" cy="109" r="8.5" fill="#ff6ab2" />
-            <circle cx="76" cy="104" r="3.8" fill="#ffffff" />
-            <circle cx="84" cy="113" r="1.8" fill="#ffffff" opacity="0.9" />
-          </g>
-          <g className="il-av__eye-r">
-            <rect x="127" y="96" width="26" height="26" rx="13" fill="#fff0f8" />
-            <circle cx="140" cy="109" r="8.5" fill="#ff6ab2" />
-            <circle cx="136" cy="104" r="3.8" fill="#ffffff" />
-            <circle cx="144" cy="113" r="1.8" fill="#ffffff" opacity="0.9" />
-          </g>
-        </g>
-
-        {/* Warm smile / animated voice mouth */}
-        <g className="il-av__mouth">
-          <rect x="94" y="131" width="32" height="16" rx="8" fill={`url(#${uid}-mouth)`} stroke="#ffd2ea" strokeWidth="2" />
-          <path d="M98 135 Q110 144 122 135" stroke="#fff6fb" strokeWidth="2.4" strokeLinecap="round" fill="none" />
-        </g>
-
-        {/* Connecting scanner line */}
-        <g clipPath={`url(#${uid}-clip)`}>
-          <rect className="il-av__scan" x="44" y="68" width="132" height="14" fill="#ffb6dc" opacity="0.45" />
-          <path d="M58 76 Q110 68 162 76" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" opacity="0.2" />
-        </g>
-      </g>
-    </>
+    <div className={`il-av__portrait il-av__portrait--${size}`}>
+      {emotionsToRender.map((emo) => (
+        <img
+          key={emo}
+          src={EMMA_PORTRAITS[emo]}
+          alt=""
+          loading="eager"
+          decoding="async"
+          draggable={false}
+          data-emo={emo}
+          className={`il-av__portrait-img${emotion === emo || (size === 'sm' && emo === 'idle') ? ' is-active' : ''}`}
+        />
+      ))}
+      <span className="il-av__portrait-sheen" />
+      <span className="il-av__portrait-rim" />
+    </div>
   );
 }
 

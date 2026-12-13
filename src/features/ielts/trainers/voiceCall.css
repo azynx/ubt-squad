@@ -16,10 +16,10 @@
 .il-call-card:hover:not(:disabled) .il-av--sm .il-av__head { transform: translateY(-3px) scale(1.04); }
 .il-call-card:disabled { opacity: 0.55; cursor: not-allowed; }
 .il-call-card__face {
-  width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center; overflow: hidden;
+  width: 82px; height: 82px; border-radius: 50%; display: grid; place-items: center; overflow: hidden;
   background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95), var(--c1));
-  border: 2px solid var(--b-ink, #111);
-  box-shadow: 0 6px 16px rgba(17, 17, 17, 0.14);
+  border: 2.5px solid var(--b-ink, #111);
+  box-shadow: 0 8px 20px rgba(17, 17, 17, 0.16);
 }
 .il-call-card__18 {
   position: absolute; top: 16px; right: 16px; z-index: 1; padding: 4px 10px; border-radius: 999px;
@@ -66,7 +66,7 @@
   background: radial-gradient(120% 78% at 50% -4%, #d93c1f, #18080e 60%);
 }
 .il-call--sweet {
-  background: radial-gradient(120% 78% at 50% -4%, #e56aa8, #1a0d26 62%);
+  background: radial-gradient(120% 78% at 50% -4%, #8d4325, #1b0f13 62%);
 }
 .il-call--examiner {
   background: radial-gradient(120% 78% at 50% -4%, #3c77c9, #0b1326 62%);
@@ -112,7 +112,7 @@
   position: relative; display: grid; place-items: center;
   width: clamp(176px, 36vmin, 240px); height: clamp(176px, 36vmin, 240px);
 }
-.il-av--sm { width: 74px; height: 74px; }
+.il-av--sm { width: 82px; height: 82px; }
 
 .il-av__aura {
   position: absolute; inset: 12%; border-radius: 50%; pointer-events: none;
@@ -160,7 +160,7 @@
   animation: il-ember 2.4s ease-in infinite;
 }
 .il-av--sweet .il-av__sparks span {
-  background: #ffe0f0; box-shadow: 0 0 8px #ff8ec6;
+  background: #ffe8a3; box-shadow: 0 0 10px #f0b14b;
   animation: il-sparkle 3s ease-in-out infinite;
 }
 .il-av--examiner .il-av__sparks span {
@@ -187,6 +187,106 @@
   filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.36));
 }
 .il-av--sm .il-av__svg { filter: none; }
+
+/* ---------- 3D Living Multi-Emotion Portrait (Emma) ---------- */
+.il-av__portrait {
+  position: relative; z-index: 1; width: 84%; height: 84%; border-radius: 50%; overflow: hidden;
+  background: #231411;
+  border: 3px solid rgba(245, 220, 168, 0.88);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.48),
+    0 0 0 calc(2px + var(--lvl) * 6px) rgba(245, 200, 118, 0.35),
+    inset 0 0 24px rgba(0, 0, 0, 0.32);
+  animation: il-portrait-breathe 4.2s ease-in-out infinite;
+  transition: transform 0.1s linear, box-shadow 0.16s ease, border-color 0.28s ease;
+}
+.il-av__portrait--sm {
+  width: 100%; height: 100%; border: 0; box-shadow: none; animation: none;
+}
+.il-av[data-state="speaking"] .il-av__portrait--lg {
+  animation: il-portrait-talk 1.2s ease-in-out infinite alternate;
+  transform: translateY(calc(var(--lvl) * -5px)) scale(calc(1.01 + var(--lvl) * 0.055));
+  border-color: #ffe299;
+}
+.il-av[data-state="listening"] .il-av__portrait--lg {
+  transform: scale(calc(1 + var(--mic) * 0.03));
+}
+.il-av[data-emotion="happy"] .il-av__portrait--lg {
+  border-color: #ffe694;
+  box-shadow: 0 18px 42px rgba(245, 193, 94, 0.42), 0 0 0 5px rgba(255, 226, 148, 0.3);
+}
+.il-av[data-emotion="strict"] .il-av__portrait--lg {
+  border-color: #ff9c6e;
+  box-shadow: 0 18px 42px rgba(217, 94, 58, 0.45), 0 0 0 5px rgba(255, 142, 92, 0.28);
+}
+.il-av[data-state="muted"] .il-av__portrait--lg {
+  filter: brightness(0.76) saturate(0.72);
+}
+.il-av__portrait-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 18%;
+  opacity: 0; transform: scale(1.05);
+  transition: opacity 0.28s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none; user-select: none;
+}
+.il-av__portrait-img.is-active {
+  opacity: 1; transform: scale(1.01);
+}
+.il-av__portrait--sm .il-av__portrait-img.is-active {
+  transform: scale(1.04);
+}
+.il-call-card:hover:not(:disabled) .il-av__portrait--sm .il-av__portrait-img[data-emo="idle"] {
+  opacity: 0;
+  transform: scale(1.08);
+}
+.il-call-card:hover:not(:disabled) .il-av__portrait--sm .il-av__portrait-img[data-emo="happy"] {
+  opacity: 1;
+  transform: scale(1.06);
+}
+.il-av__portrait-sheen {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: linear-gradient(130deg, rgba(255, 245, 222, 0.24) 0%, transparent 42%, rgba(255, 198, 122, 0.12) 100%);
+}
+.il-av__portrait-rim {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  box-shadow: inset 0 0 18px rgba(255, 220, 148, 0.28);
+}
+@keyframes il-portrait-breathe {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-4px) scale(1.018); }
+}
+@keyframes il-portrait-talk {
+  from { transform: translateY(calc(var(--lvl) * -3px)) rotate(-1deg) scale(calc(1.01 + var(--lvl) * 0.045)); }
+  to { transform: translateY(calc(var(--lvl) * -6px)) rotate(1deg) scale(calc(1.02 + var(--lvl) * 0.055)); }
+}
+
+/* Floating live emotion reaction badge */
+.il-av__reaction {
+  position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%); z-index: 4;
+  white-space: nowrap; padding: 5px 13px; border-radius: 999px;
+  font: 800 12px/1.2 Manrope, sans-serif; letter-spacing: 0.01em;
+  color: #fff; background: rgba(20, 14, 18, 0.82);
+  border: 1.5px solid rgba(255, 226, 158, 0.65);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  animation: il-react-pop 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.35) both;
+}
+.il-av__reaction--happy {
+  background: linear-gradient(135deg, rgba(196, 134, 34, 0.94), rgba(140, 82, 20, 0.92));
+  border-color: #ffe89e;
+}
+.il-av__reaction--strict {
+  background: linear-gradient(135deg, rgba(186, 56, 38, 0.94), rgba(112, 24, 24, 0.92));
+  border-color: #ffb191;
+}
+.il-av__reaction--thinking {
+  background: rgba(24, 32, 48, 0.86);
+  border-color: rgba(152, 214, 255, 0.65);
+}
+@keyframes il-react-pop {
+  from { opacity: 0; transform: translate(-50%, 8px) scale(0.84); }
+  to { opacity: 1; transform: translate(-50%, 0px) scale(1); }
+}
 
 /* SVG child transforms must pivot from each feature's own bounding box */
 .il-av__head,

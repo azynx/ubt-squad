@@ -1,4 +1,4 @@
-export type CourseSubject = 'physics' | 'geography';
+export type CourseSubject = 'physics' | 'geography' | 'history' | 'biology';
 export type CourseLang = 'kk' | 'ru';
 
 export interface ParagraphFact {

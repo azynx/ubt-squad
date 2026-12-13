@@ -7,6 +7,7 @@ import { serverDb } from './firebaseServer';
 import { createUserRateLimit, type AuthenticatedRequest } from './apiAuth';
 import { sharedFirestoreCache } from './firestoreCache';
 import { generateContentSafe } from './aiService';
+import { invokeAiGateway, readAiGatewayConfig } from './aiGateway';
 import { registerStudyHall, SatError } from './satStudyHall';
 import { getQuestion, grade, keyText } from '../src/features/sat/bank';
 import { SKILL_NAME } from '../src/features/sat/blueprint';
@@ -140,12 +141,20 @@ async function explain(body: Record<string, unknown>) {
   const question = getQuestion(String(body.questionId ?? ''));
   if (!question) throw new SatError('no-question', 404);
   const language = body.lang === 'ru' ? AI_LANG.ru : body.lang === 'kk' ? AI_LANG.kk : AI_LANG.en;
-  const response = await generateContentSafe({
-    fast: true,
-    contents: explainPrompt(question, String(body.answer ?? '').slice(0, 8), language),
-    config: { temperature: 0.4 },
-  });
-  const text = (response.text ?? '').trim();
+  const promptText = explainPrompt(question, String(body.answer ?? '').slice(0, 8), language);
+  const gw = readAiGatewayConfig();
+  let text = '';
+  if (gw.provider !== 'gemini') {
+    const resp = await invokeAiGateway({ task: 'tutor', userPrompt: promptText, temperature: 0.4, maxTokens: 320 });
+    text = resp.text.trim();
+  } else {
+    const response = await generateContentSafe({
+      fast: true,
+      contents: promptText,
+      config: { temperature: 0.4 },
+    });
+    text = (response.text ?? '').trim();
+  }
   if (!text) throw new SatError('ai-empty', 502);
   return { text: text.slice(0, 1400) };
 }

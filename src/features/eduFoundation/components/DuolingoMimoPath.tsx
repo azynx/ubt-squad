@@ -206,7 +206,9 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
     }).catch(() => {});
     loadSubjectQuestions(subject.id).then((q) => alive && setQuestions(q)).catch(() => {});
     loadCustomCourseNodes(subject.id).then((cn) => alive && setCustomNodes(cn)).catch(() => {});
-    if (subject.id === 'physics' || subject.id === 'geography') {
+    const isFullAcademy =
+      subject.id === 'physics' || subject.id === 'geography' || subject.id === 'history' || subject.id === 'biology';
+    if (isFullAcademy) {
       setAcademyManifest(null);
       setAcademyGradeCache({});
       fetch(`/courses/${subject.id}/manifest.json`)
@@ -223,7 +225,7 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
   }, [subject.id]);
 
   const openAcademyParagraphFromPath = async (grade: number, paragraphId: string) => {
-    if (subject.id !== 'physics' && subject.id !== 'geography') return;
+    if (subject.id !== 'physics' && subject.id !== 'geography' && subject.id !== 'history' && subject.id !== 'biology') return;
     let list = academyGradeCache[grade];
     if (!list) {
       try {
@@ -235,7 +237,7 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
       }
     }
     if (list && list.length > 0) {
-      setActiveParagraphRun({ subject: subject.id, gradeParagraphs: list, paragraphId });
+      setActiveParagraphRun({ subject: subject.id as CourseSubject, gradeParagraphs: list, paragraphId });
     }
   };
 
@@ -257,7 +259,11 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
   const units = useMemo((): UnifiedUnit[] => {
     const result: UnifiedUnit[] = [];
 
-    if (academyManifest && academyManifest.grades.length > 0 && (subject.id === 'physics' || subject.id === 'geography')) {
+    if (
+      academyManifest &&
+      academyManifest.grades.length > 0 &&
+      (subject.id === 'physics' || subject.id === 'geography' || subject.id === 'history' || subject.id === 'biology')
+    ) {
       const hwMap = loadAllHomework();
       const targetGrades =
         selectedGrade === 'all'

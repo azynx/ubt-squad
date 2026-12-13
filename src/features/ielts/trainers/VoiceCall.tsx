@@ -6,7 +6,7 @@ import { TopBar, formatClock } from '../ui';
 import { PERSONAS, type Persona } from '../voicePersonas';
 import { joinTranscriptChunk, playCallMemeSfx, startLiveCall, type LiveCall, type MemeSfxKind } from '../voiceLive';
 import type { TrainerProps } from './shared';
-import { VoiceAvatar, VoiceWave, type AvatarState } from './VoiceAvatar';
+import { VoiceAvatar, VoiceWave, type AvatarEmotion, type AvatarState } from './VoiceAvatar';
 import './voiceCall.css';
 import { markAdult } from '../../memes/memeBus';
 
@@ -40,14 +40,37 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
   const [speaking, setSpeaking] = useState(false);
   const [userActivity, setUserActivity] = useState<'idle' | 'speaking' | 'thinking'>('idle');
   const [interimMe, setInterimMe] = useState('');
+  const [emotion, setEmotion] = useState<AvatarEmotion>('idle');
+  const [reactionLabel, setReactionLabel] = useState<string | null>(null);
   const [left, setLeft] = useState(0);
   const live = useRef<LiveCall | null>(null);
+  const connectAbort = useRef<AbortController | null>(null);
+  const emotionResetTimer = useRef<number | null>(null);
   const callRoot = useRef<HTMLDivElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const newTurn = useRef({ me: true, bot: true });
 
+  const triggerEmotion = (next: AvatarEmotion, label: string | null, holdMs = 4200) => {
+    setEmotion(next);
+    setReactionLabel(label);
+    if (emotionResetTimer.current) window.clearTimeout(emotionResetTimer.current);
+    if (next !== 'idle') {
+      emotionResetTimer.current = window.setTimeout(() => {
+        setEmotion('idle');
+        setReactionLabel(null);
+      }, holdMs);
+    }
+  };
+
   const load = () => getJson(`${API}/status`).then((r) => { if (r.ok) setStatus(r.data); else setError(t(['Не удалось загрузить статус.', 'Күйді жүктеу мүмкін болмады.'])); }).catch(() => setError(t(['Не удалось загрузить. Войди в аккаунт и попробуй снова.', 'Жүктеу мүмкін болмады. Аккаунтқа кіріп, қайта көр.'])));
-  useEffect(() => { load(); return () => live.current?.stop(); }, []);
+  useEffect(() => {
+    load();
+    return () => {
+      if (emotionResetTimer.current) window.clearTimeout(emotionResetTimer.current);
+      connectAbort.current?.abort();
+      live.current?.stop();
+    };
+  }, []);
   useEffect(() => { logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: 'smooth' }); }, [lines, interimMe, userActivity]);
   useEffect(() => {
     if (!call || phase !== 'live') return;
@@ -81,7 +104,7 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
   const start = async (p: Persona) => {
     setError(null);
     if (p.adult && !status?.adult) { setAsk18(true); return; }
-    setPhase('connecting'); setLines([]); setInterimMe(''); setUserActivity('idle'); newTurn.current = { me: true, bot: true };
+    setPhase('connecting'); setLines([]); setInterimMe(''); setUserActivity('idle'); setEmotion('idle'); setReactionLabel(null); newTurn.current = { me: true, bot: true };
     const r = await post(`${API}/token`, { persona: p.id, lang, level }).catch(() => null);
     if (!r || !r.ok) {
       setPhase('idle');
@@ -91,6 +114,9 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
     }
     const meta = { persona: p, session: r.data.session as string, seconds: r.data.seconds as number, started: Date.now() };
     setCall(meta); setLeft(meta.seconds);
+    connectAbort.current?.abort();
+    const ac = new AbortController();
+    connectAbort.current = ac;
     try {
       const initialPrompt =
         lang === 'kk'
@@ -106,28 +132,41 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
           seconds: meta.seconds,
           initialPrompt,
           allowedScripts: 'ru_kk_en',
+          signal: ac.signal,
         },
         {
           onUser: (x) => { add('me', x); },
           onUserInterim: (x) => { setInterimMe(x); },
           onUserDone: () => { newTurn.current.me = true; },
-          onUserActivity: (st) => { setUserActivity(st); },
+          onUserActivity: (st) => {
+            setUserActivity(st);
+            if (p.id === 'sweet') {
+              if (st === 'speaking' || st === 'thinking') {
+                triggerEmotion('thinking', t(['💭 Внимательно слушает…', '💭 Мұқият тыңдап тұр…']), 3500);
+              }
+            }
+          },
           onBot: (x) => {
             add('bot', x);
-            // Subtle auto meme sound stings for REKS 2.0 & Anime Mia (throttled so never spammy)
             const nowMs = Date.now();
-            if (nowMs - lastAutoSfxAt > 6500) {
-              if (p.id === 'savage') {
-                if (/албасты|ойбуу|бля|пиздец|сука|нахрен|серьезно|қуып|оттап/i.test(x)) {
-                  lastAutoSfxAt = nowMs;
-                  playCallMemeSfx('boom');
-                } else if (/красав|жарайсың|pure gold|вот так|огонь|зың/i.test(x)) {
-                  lastAutoSfxAt = nowMs;
-                  playCallMemeSfx('hype');
-                }
-              } else if (p.id === 'sweet' && /хмф|казанова|подкатыва|вааа|керемет/i.test(x)) {
-                lastAutoSfxAt = nowMs;
-                playCallMemeSfx('sparkle');
+            // Real-time multi-emotion facial reactions for Emma & fiery badges for Rex
+            if (p.id === 'sweet') {
+              if (/honestly|excuse me|casanova|flirt|charm|подкат|комплимент|қойшы|свидани/i.test(x)) {
+                triggerEmotion('strict', t(['🤨 Серьёзно? К делу!', '🤨 Шын ба? Сабаққа орал!']), 4800);
+                if (nowMs - lastAutoSfxAt > 6500) { lastAutoSfxAt = nowMs; playCallMemeSfx('sparkle'); }
+              } else if (/stress|pronounce|not quite|careful|wrong|again|actually|ударени|повтори|неправильн|ошибк|внимательн|қате|дұрыс емес|қайтала/i.test(x)) {
+                triggerEmotion('strict', t(['🤨 Повтори с ударением', '🤨 Екпінмен қайтала']), 4200);
+              } else if (/brilliant|wonderful|excellent|lovely|spot on|well done|proud|impressive|perfect|great job|band 8|отлично|молодец|умница|браво|шикарн|жарайсың|керемет|тамаша/i.test(x)) {
+                triggerEmotion('happy', t(['✨ Блестяще!', '✨ Керемет!']), 4600);
+                if (nowMs - lastAutoSfxAt > 6500) { lastAutoSfxAt = nowMs; playCallMemeSfx('sparkle'); }
+              }
+            } else if (p.id === 'savage') {
+              if (/албасты|ойбуу|бля|пиздец|сука|нахрен|серьезно|қуып|оттап|bullshit|fuck/i.test(x)) {
+                triggerEmotion('strict', t(['🔥 Прожарка!', '🔥 Қатты тексеру!']), 3600);
+                if (nowMs - lastAutoSfxAt > 6500) { lastAutoSfxAt = nowMs; playCallMemeSfx('boom'); }
+              } else if (/красав|жарайсың|pure gold|вот так|огонь|зың|охуенно|band 8/i.test(x)) {
+                triggerEmotion('happy', t(['⚡ Огонь!', '⚡ От жауап!']), 3600);
+                if (nowMs - lastAutoSfxAt > 6500) { lastAutoSfxAt = nowMs; playCallMemeSfx('hype'); }
               }
             }
           },
@@ -138,20 +177,47 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
           onSpeaking: (w) => setSpeaking(w === 'bot'),
           onClose: (reason) => {
             live.current = null;
+            connectAbort.current = null;
             callRoot.current?.style.setProperty('--lvl', '0');
             callRoot.current?.style.setProperty('--mic', '0');
-            setPhase('idle'); setCall(null); setMuted(false); setSpeaking(false); setInterimMe(''); setUserActivity('idle');
+            setPhase('idle'); setCall(null); setMuted(false); setSpeaking(false); setInterimMe(''); setUserActivity('idle'); setEmotion('idle'); setReactionLabel(null);
             if (reason === 'time') setError(t(['Время звонка вышло. До встречи!', 'Қоңырау уақыты бітті. Кездескенше!']));
-            if (reason === 'error') setError(t(['Связь прервалась.', 'Байланыс үзілді.']));
+            if (reason === 'error') setError(t(['Связь прервалась. Попробуй позвонить ещё раз.', 'Байланыс үзілді. Қайта қоңырау шалып көр.']));
             post(`${API}/end`, { session: meta.session }).finally(load);
           },
         },
       );
       setPhase('live');
     } catch (e: any) {
-      setPhase('idle'); setCall(null);
+      connectAbort.current = null;
+      setPhase('idle'); setCall(null); setEmotion('idle'); setReactionLabel(null);
       post(`${API}/end`, { session: meta.session }).finally(load);
-      setError(e?.name === 'NotAllowedError' ? t(['Разреши доступ к микрофону в браузере.', 'Браузерде микрофонға рұқсат бер.']) : t(['Не удалось подключиться.', 'Қосылу мүмкін болмады.']));
+      if (e?.name === 'AbortError') return;
+      if (e?.name === 'NotAllowedError') {
+        setError(t(['Разреши доступ к микрофону в браузере.', 'Браузерде микрофонға рұқсат бер.']));
+      } else if (String(e?.message || '').includes('timeout')) {
+        setError(t(['Сервер голоса не ответил за 14 сек. Проверь интернет и нажми «Позвонить» ещё раз.', 'Дауыс сервері 14 секундта жауап бермеді. Интернетті тексеріп, қайта көр.']));
+      } else {
+        setError(t(['Не удалось подключиться к голосовому звонку. Попробуй ещё раз.', 'Дауыстық қоңырауға қосылу мүмкін болмады. Қайта көр.']));
+      }
+    }
+  };
+
+  const endOrCancelCall = () => {
+    if (live.current) {
+      live.current.stop();
+      return;
+    }
+    // Cancel in-flight connection immediately so the red button NEVER feels frozen!
+    connectAbort.current?.abort();
+    connectAbort.current = null;
+    if (call) {
+      const sid = call.session;
+      setPhase('idle');
+      setCall(null);
+      setEmotion('idle');
+      setReactionLabel(null);
+      post(`${API}/end`, { session: sid }).finally(load);
     }
   };
 
@@ -179,7 +245,7 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
         </div>
 
         <div className="il-call__stage">
-          <VoiceAvatar persona={p.id} state={avatarState} size="lg" />
+          <VoiceAvatar persona={p.id} state={avatarState} size="lg" emotion={emotion} reactionLabel={reactionLabel} />
           <h2>{p.name}</h2>
           <p className="il-call__state" data-state={avatarState}>
             {phase === 'connecting'
@@ -239,7 +305,7 @@ export function VoiceCall({ onBack, onLocked }: TrainerProps) {
               <small>{t(['Мем SFX', 'Мем SFX'])}</small>
             </button>
           )}
-          <button type="button" className="il-call__btn il-call__btn--end" onClick={() => live.current?.stop()}>
+          <button type="button" className="il-call__btn il-call__btn--end" onClick={endOrCancelCall}>
             <span className="il-call__ico"><PhoneOff size={24} aria-hidden="true" /></span>
             <small>{t(['Завершить', 'Аяқтау'])}</small>
           </button>

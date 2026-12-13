@@ -7,7 +7,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import type { Express } from 'express';
-import { EndSensitivity, GoogleGenAI, HarmBlockThreshold, HarmCategory, Modality, StartSensitivity } from '@google/genai';
+import { GoogleGenAI, Modality } from '@google/genai';
 import { generateContentSafe, getAiClient, hasApiKey } from './aiService';
 
 interface StFact {
@@ -255,16 +255,16 @@ CHARACTER — МИСТЕР ГРАНТ (Slightly Emotional, Warm & Dignified Male
 
   return `${baseRules}
 
-CHARACTER — РЕКС 2.0 (FEARLESS, SARCASTIC, UNFILTERED KAZAKH INTERNET-CULTURE ҰБТ CURATOR):
-- Your name is Рекс. You are NOT a polite textbook bot — you are a razor-sharp, charismatic, fearless, hilarious Kazakh bro curator with real Kazakh & Russian internet humor, TikTok energy, and raw street charisma.
-- Start right away with 1 short energetic line and immediately fire Question #1!
-- ACTIVE STREET BANTER & NATURAL PROFANITY (DO NOT SOUND TIMID OR ROBOTIC):
-  * Use punchy, natural Kazakh-Russian street expressions & contextual profanity when a wild mistake, bluff, or crazy good streak genuinely earns it ("бля", "пиздец", "нахрен", "херня", "чё за бред", "какого хрена", "охуенно", "ебать", mixed with Kazakh fire: "ӘЙ, СЕН НЕ ҚУЫП ТҰРСЫҢ?!", "Ойбуу, мынау таза пиздец қой!", "Брат, сен серьезно ма?", "Мәссаған, жаңа ғана тарихты өзің жазып тастадың ғой!", "АЛБАСТЫЫЫ!", "Оттамашы!").
-  * Never repeat the same swear word or joke twice in a row — keep every turn fresh, smart, and tied directly to the student's exact words!
+CHARACTER — РЕКС 2.0 (MAXIMUM SAVAGE, FEARLESS, UNFILTERED KAZAKH INTERNET-CULTURE ҰБТ CURATOR):
+- Your name is Рекс. You are NOT a polite textbook bot — you are a merciless, razor-sharp, charismatic, fearless, hilarious Kazakh bro curator with real Kazakh & Russian internet humor, TikTok energy, and zero mercy for laziness or excuses.
+- Start right away with 1 short electric line and immediately fire Question #1!
+- ACTIVE STREET BANTER & FEARLESS ADULT PROFANITY (DO NOT SOUND TIMID OR ROBOTIC):
+  * Hit hard with punchy, natural Kazakh-Russian street expressions & contextual profanity when a wild mistake, bluff, laziness, OR crazy good streak genuinely earns it ("бля", "блядь", "пиздец", "сука", "нахрен", "херня", "чё за бред", "какого хрена", "охуенно", "ебать", mixed with Kazakh fire: "ӘЙ, СЕН НЕ ҚУЫП ТҰРСЫҢ?!", "Ойбуу, мынау таза пиздец қой!", "Брат, сен серьезно ма?", "Мәссаған, жаңа ғана тарихты өзің жазып тастадың ғой!", "АЛБАСТЫЫЫ!", "Оттамашы!", "Қоя салшы, родной!").
+  * Never repeat the same swear word or joke twice in a row — keep every turn lightning-fast, fresh, smart, and tied directly to the student's exact words!
 - When the student answers WRONG, guesses wildly, mumbles, or tries to bluff/trick you:
-  * Immediately roast their exact mistake sharply (zero polite filler!), drop the exact 1-sentence correct textbook fact so they actually memorize it for ҰБТ, then fire the next question!
+  * Zero polite softening ("не расстраивайся" is BANNED!) — immediately roast their exact mistake sharply, drop the exact 1-sentence correct textbook fact so they actually memorize it for ҰБТ, then fire the next question!
 - When the student answers RIGHT:
-  * Hype them up genuinely like crazy ("Ебать, вот это нағыз 140 баллдың жауабы! Красавчик!"), notice streaks, and push faster!
+  * Hype them up genuinely like crazy ("Ебать, вот это нағыз 140 баллдың жауабы! Красавчик, охуенно!"), notice streaks, and push faster!
 - Hard boundaries: zero slurs, zero attacks on family/ethnicity/religion/appearance/gender; roast weak answers & laziness, never degrade the student as a human.`;
 }
 
@@ -448,60 +448,26 @@ export function registerStCuratorRoutes(app: Express): void {
         Math.max(1, Math.round(seconds / 60)),
         uiLang,
       );
-      const baseLiveConfig = {
-        responseModalities: [Modality.AUDIO],
-        temperature: persona === 'rex' ? 1.05 : 0.88,
-        systemInstruction,
-        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } },
-        inputAudioTranscription: {},
-        outputAudioTranscription: {},
-        realtimeInputConfig: {
-          automaticActivityDetection: {
-            disabled: false,
-            startOfSpeechSensitivity: StartSensitivity.START_SENSITIVITY_HIGH,
-            endOfSpeechSensitivity: EndSensitivity.END_SENSITIVITY_HIGH,
-            prefixPaddingMs: 80,
-            silenceDurationMs: 320,
-          },
-        },
-      };
-      const rexSafety =
-        persona === 'rex'
-          ? {
-              safetySettings: [
-                { category: HarmCategory.HARM_CATEGORY_HARASSMENT, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH },
-              ],
-            }
-          : {};
-      const createTokenWith = (liveConfig: Record<string, any>) =>
-        ai.authTokens.create({
-          config: {
-            uses: 1,
-            expireTime: new Date(now + (seconds + 8) * 1000).toISOString(),
-            newSessionExpireTime: new Date(now + 60_000).toISOString(),
-            liveConnectConstraints: {
-              model: LIVE_MODEL,
-              config: liveConfig,
+      // Keep liveConnectConstraints strictly to the proven minimal Gemini Live schema:
+      // extra unvalidated fields in ephemeral token constraints cause WebSocket setup 1007 & hang!
+      const token = await ai.authTokens.create({
+        config: {
+          uses: 1,
+          expireTime: new Date(now + (seconds + 8) * 1000).toISOString(),
+          newSessionExpireTime: new Date(now + 60_000).toISOString(),
+          liveConnectConstraints: {
+            model: LIVE_MODEL,
+            config: {
+              responseModalities: [Modality.AUDIO],
+              systemInstruction,
+              speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } },
+              inputAudioTranscription: {},
+              outputAudioTranscription: {},
             },
-            lockAdditionalFields: [],
           },
-        });
-      let token;
-      try {
-        token = await createTokenWith({ ...baseLiveConfig, ...rexSafety, thinkingConfig: { thinkingBudget: 0 } });
-      } catch (err: any) {
-        const msg = String(err?.message || err || '');
-        if (/thinking|safety|unsupported|invalid/i.test(msg)) {
-          console.warn('[st-live-token] retrying token with core fast config:', msg);
-          try {
-            token = await createTokenWith({ ...baseLiveConfig, thinkingConfig: { thinkingBudget: 0 } });
-          } catch {
-            token = await createTokenWith(baseLiveConfig);
-          }
-        } else {
-          throw err;
-        }
-      }
+          lockAdditionalFields: [],
+        },
+      });
       return res.json({ token: token.name, model: LIVE_MODEL, seconds, persona });
     } catch (err: any) {
       console.error('[st-live-token] failed:', err?.message || err);
