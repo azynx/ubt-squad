@@ -48,12 +48,14 @@ export async function syncHomeworkToTaskHub(params: {
   const tasks = await loadStudyTasks();
   const subjectName =
     params.subject === 'physics'
-      ? params.lang === 'ru'
-        ? 'Физика'
-        : 'Физика'
-      : params.lang === 'ru'
+      ? 'Физика'
+      : params.subject === 'geography'
         ? 'География'
-        : 'География';
+        : params.subject === 'history'
+          ? params.lang === 'ru'
+            ? 'История Казахстана'
+            : 'Қазақстан тарихы'
+          : 'Биология';
   const label = `${subjectName} ${params.grade} кл. · §${params.paragraphNum}: ${params.title}`;
 
   const existingIdx = tasks.findIndex((t) => t.id === taskId);

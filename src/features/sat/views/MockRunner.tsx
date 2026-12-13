@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Bookmark, Calculator as CalculatorIcon, Highlighter, Sigma, StickyNote, X } from 'lucide-react';
-import { getQuestion } from '../bank';
+import { recordMistakeIntoFsrsLocal } from '../../../lib/fsrsEngine';
+import { getQuestion, grade, keyText } from '../bank';
 import { SECTION_NAME } from '../blueprint';
 import { endBreak, endModule, type ExamModule, type ExamState } from '../exam';
 import { useSatText } from '../i18n';
@@ -33,6 +34,7 @@ export function MockRunner({ initial, progress, save, onFinish, onClose }: Props
   const [panel, setPanel] = useState<'calc' | 'reference' | null>(null);
   const [marker, setMarker] = useState(false);
   const [noteOpen, setNoteOpen] = useState(false);
+  const [confidenceByQ, setConfidenceByQ] = useState<Record<string, 1 | 2 | 3 | 4 | 5>>({});
   const progressRef = useRef(progress);
   progressRef.current = progress;
   const finished = useRef(false);
@@ -99,8 +101,31 @@ export function MockRunner({ initial, progress, save, onFinish, onClose }: Props
   useEffect(() => {
     if (state.phase !== 'done' || finished.current) return;
     finished.current = true;
+    // Automatically push missed Digital SAT questions into the student's FSRS Weakness Hunter
+    try {
+      for (const mod of state.modules) {
+        for (const qid of mod.ids) {
+          const q = getQuestion(qid);
+          const ans = mod.answers[qid] ?? '';
+          if (q && !grade(q, ans)) {
+            recordMistakeIntoFsrsLocal('guest', {
+              id: `sat-${q.id}`,
+              exam: 'sat',
+              subjectId: `sat_${q.section}`,
+              subjectLabel: `Digital SAT (${q.section === 'math' ? 'Math' : 'Reading & Writing'})`,
+              topic: q.skill,
+              prompt: q.stem,
+              answer: keyText(q),
+              explanation: q.explain,
+              confidence: confidenceByQ[qid] ?? 2,
+              responseTimeMs: (mod.spent[qid] ?? 30) * 1000,
+            });
+          }
+        }
+      }
+    } catch { /* non-blocking */ }
     onFinish(state);
-  }, [state, onFinish]);
+  }, [state, onFinish, confidenceByQ]);
 
   useEffect(() => {
     scroller.current?.scrollTo({ top: 0 });
@@ -192,6 +217,32 @@ export function MockRunner({ initial, progress, save, onFinish, onClose }: Props
                     crossed={module.crossed[id] ?? []}
                     onCross={(choice) => patch((current) => ({ crossed: { ...current.crossed, [id]: toggle(current.crossed[id] ?? [], choice) } }))}
                   />
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 10, fontSize: 12, color: '#475569' }}>
+                    <span style={{ fontWeight: 700 }}>Confidence:</span>
+                    {([
+                      [1, 'Guess'],
+                      [3, 'Unsure'],
+                      [5, 'Sure'],
+                    ] as const).map(([val, lbl]) => (
+                      <button
+                        key={val}
+                        type="button"
+                        onClick={() => setConfidenceByQ((prev) => ({ ...prev, [id]: val }))}
+                        style={{
+                          padding: '3px 9px',
+                          borderRadius: 999,
+                          border: '1px solid #cbd5e1',
+                          background: (confidenceByQ[id] ?? 3) === val ? '#0f172a' : '#fff',
+                          color: (confidenceByQ[id] ?? 3) === val ? '#fff' : '#334155',
+                          fontWeight: 700,
+                          fontSize: 11.5,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {lbl}
+                      </button>
+                    ))}
+                  </div>
                   {noteOpen && (
                     <textarea
                       className="st-note"

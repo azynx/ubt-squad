@@ -116,6 +116,7 @@ export const StCuratorMain: React.FC = () => {
   const [callInterimMe, setCallInterimMe] = useState('');
   const [callLines, setCallLines] = useState<CallLine[]>([]);
   const liveCallRef = useRef<LiveCall | null>(null);
+  const callConnectAbortRef = useRef<AbortController | null>(null);
   const callRootRef = useRef<HTMLDivElement>(null);
   const callLogRef = useRef<HTMLDivElement>(null);
   const callTurnRef = useRef({ me: true, bot: true });
@@ -390,6 +391,10 @@ export const StCuratorMain: React.FC = () => {
       setCallStage('connecting');
       setPhase('call');
 
+      callConnectAbortRef.current?.abort();
+      const ac = new AbortController();
+      callConnectAbortRef.current = ac;
+
       let lastStSfxAt = 0;
       liveCallRef.current = await startLiveCall(
         {
@@ -401,6 +406,7 @@ export const StCuratorMain: React.FC = () => {
               ? 'Привет! Я готов сдавать СТ, давай начинай строго на русском или казахском!'
               : 'Сәлем! Мен СТ тапсыруға дайынмын, қазақша немесе орысша бастайық!',
           allowedScripts: 'ru_kk',
+          signal: ac.signal,
         },
         {
           onUser: (x) => {
@@ -458,12 +464,21 @@ export const StCuratorMain: React.FC = () => {
       setCallStage('live');
       addXpNotification(20, t('📞 СТ Қоңырау басталды!', '📞 Звонок СТ с Рексом начался!'));
     } catch (err: any) {
+      callConnectAbortRef.current = null;
       setPhase('setup');
+      if (err?.name === 'AbortError') return;
       if (err?.name === 'NotAllowedError') {
         setCallError(
           t(
             'Браузерде микрофонға рұқсат бер — немесе «Жазбаша тапсыру» батырмасын бас.',
             'Разреши доступ к микрофону в браузере — или выбери «Письменно / Микрофон».',
+          ),
+        );
+      } else if (String(err?.message || '').includes('timeout')) {
+        setCallError(
+          t(
+            'Дауыс сервері 14 секундта жауап бермеді. Интернетті тексеріп қайта шал немесе жазбаша тапсыр.',
+            'Голосовой сервер не ответил за 14 сек. Проверь интернет и попробуй снова или перейди в чат-режим.',
           ),
         );
       } else {
@@ -726,7 +741,16 @@ export const StCuratorMain: React.FC = () => {
           <button
             type="button"
             className="il-call__btn il-call__btn--end"
-            onClick={() => liveCallRef.current?.stop()}
+            onClick={() => {
+              if (liveCallRef.current) {
+                liveCallRef.current.stop();
+              } else {
+                callConnectAbortRef.current?.abort();
+                callConnectAbortRef.current = null;
+                setPhase('setup');
+                setLoadingBase(false);
+              }
+            }}
           >
             <span className="il-call__ico">
               <PhoneOff size={24} aria-hidden="true" />

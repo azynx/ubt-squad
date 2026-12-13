@@ -24,6 +24,7 @@ import { registerStCuratorRoutes } from './server/stCurator';
 import { registerCachedReads } from './server/cachedReads';
 import { registerEduLibrary } from './server/eduLibrary';
 import { registerAiTeacher } from './server/aiTeacher';
+import { registerEdtechCore } from './server/edtechCore';
 import { blockPrivateArtifacts } from './server/privateArtifacts';
 import path from 'path';
 import dotenv from 'dotenv';
@@ -67,6 +68,8 @@ app.use('/api', (req, res, next) => {
   if (process.env.NODE_ENV !== 'production' && req.header('x-dev-founder-preview') === '1' && (req.path === '/founder-event/launch' || req.path === '/founder-event/stop')) return next();
   // Authorized public official school textbooks (gov.kz) streamed safely by ID
   if (req.method === 'GET' && /^\/edu\/library\/pdf\/[a-z0-9-]{4,80}$/.test(req.path)) return next();
+  if (req.method === 'GET' && (req.path === '/edtech/overview' || req.path === '/edtech/exam-config' || req.path === '/edtech/ai-gateway/status' || req.path === '/edtech/rag/search')) return next();
+  if (req.method === 'POST' && (req.path === '/edtech/rag/query' || req.path === '/edtech/questions/validate')) return next();
   if (process.env.NODE_ENV !== 'production' && (req.path === '/edu/ai-teacher/quota' || req.path === '/edu/ai-teacher/ask')) return next();
   if (req.method === 'GET' && req.path === '/webrtc/ice-servers') return next();
   // Clan logos are public images; <img> cannot send a token.
@@ -93,7 +96,7 @@ app.use('/api/tts', createUserRateLimit(3000, 24 * 60 * 60 * 1000));
 app.use('/api/content', createUserRateLimit(60));
 
 // High payload limits only where PDF / image / material uploads arrive; everything else stays small.
-const bigBodyRoutes = ['/api/ai', '/api/question-bank', '/api/mock-unt', '/api/content-factory'];
+const bigBodyRoutes = ['/api/ai', '/api/question-bank', '/api/mock-unt', '/api/content-factory', '/api/edtech/admin/import-textbook'];
 app.use(bigBodyRoutes, express.json({ limit: '50mb' }));
 app.use(bigBodyRoutes, express.urlencoded({ extended: true, limit: '50mb' }));
 app.use(express.json({ limit: '1mb' }));
@@ -120,6 +123,7 @@ registerStCuratorRoutes(app);
 registerCachedReads(app);
 registerEduLibrary(app);
 registerAiTeacher(app);
+registerEdtechCore(app);
 
 // 1. Health check
 app.get('/api/health', (req, res) => {

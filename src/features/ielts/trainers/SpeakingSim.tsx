@@ -469,11 +469,11 @@ function SpeakingSession({ topic, access, update, onExit, onLocked }: { topic: S
                     </span>
                   </div>
                   <div className="il-stack" style={{ flex: 1, minWidth: 220 }}>
-                    <h2 className="il-card-title">{t(['Оценка AI-экзаменатора', 'AI-емтихан алушының бағасы'])}</h2>
+                    <h2 className="il-card-title">{t(['Ориентировочная оценка AI-экзаменатора', 'AI-емтихан алушының шамамен бағасы'])}</h2>
                     <p className="il-muted">
                       {t([
-                        'Оценка по тексту ответа: беглость, лексика и грамматика. Произношение по тексту оценить нельзя — слушай свою запись.',
-                        'Баға жауап мәтіні бойынша: еркін сөйлеу, лексика және грамматика. Айтылымды мәтін бойынша бағалау мүмкін емес — өз жазбаңды тыңда.',
+                        'Ориентировочный тренировочный балл (не официальный IELTS Band Score). Оцениваются беглость, лексика и грамматика по тексту; произношение дополнительно проверяй в Live Voice Call и по аудиозаписи.',
+                        'Шамамен жаттығу балы (ресми IELTS Band Score емес). Еркін сөйлеу, лексика және грамматика мәтін бойынша бағаланады; айтылымды Live Voice Call және аудиожазба арқылы тексер.',
                       ])}
                     </p>
                     {ai.freeLeft !== null && !access && (
@@ -529,9 +529,90 @@ function SpeakingSession({ topic, access, update, onExit, onLocked }: { topic: S
   );
 }
 
+interface MaterialStory {
+  id: string;
+  category: 'person' | 'place' | 'event' | 'object';
+  title: string;
+  notes: string;
+  reuseCount: number;
+  linkedTopics: string[];
+}
+
+const SPEAKING_MATERIAL_KEY = 'ubt_ielts_speaking_materials_v1';
+
+const DEFAULT_MATERIALS: MaterialStory[] = [
+  {
+    id: 'mat-mentor',
+    category: 'person',
+    title: 'My grandfather / school physics teacher',
+    notes: 'Patient, taught me how to break complex problems into small steps; works for: person who influenced you, good teacher, someone you admire, useful advice.',
+    reuseCount: 0,
+    linkedTopics: ['sp-p2-person'],
+  },
+  {
+    id: 'mat-almaty-mountains',
+    category: 'place',
+    title: 'Shymbulak / Big Almaty Lake at sunrise',
+    notes: 'Crisp mountain air, turquoise water, escape from urban noise; works for: favourite place, quiet place, outdoor trip, memorable photo.',
+    reuseCount: 0,
+    linkedTopics: ['sp-p2-place'],
+  },
+];
+
+function loadMaterials(): MaterialStory[] {
+  try {
+    const raw = localStorage.getItem(SPEAKING_MATERIAL_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch { /* ignore */ }
+  return DEFAULT_MATERIALS;
+}
+
 export function SpeakingSim({ access, progress, update, onBack, onLocked }: TrainerProps) {
   const { t } = useIeltsLang();
   const [active, setActive] = useState<SpeakingTopic | null>(null);
+  const [materials, setMaterials] = useState<MaterialStory[]>(() => loadMaterials());
+  const [matTitle, setMatTitle] = useState('');
+  const [matCat, setMatCat] = useState<MaterialStory['category']>('person');
+  const [matNotes, setMatNotes] = useState('');
+  const [showWeakOnly, setShowWeakOnly] = useState(false);
+
+  const persistMaterials = (next: MaterialStory[]) => {
+    setMaterials(next);
+    try { localStorage.setItem(SPEAKING_MATERIAL_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+  };
+
+  const addMaterial = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!matTitle.trim() || !matNotes.trim()) return;
+    persistMaterials([
+      {
+        id: `mat-${Date.now()}`,
+        category: matCat,
+        title: matTitle.trim(),
+        notes: matNotes.trim(),
+        reuseCount: 0,
+        linkedTopics: [],
+      },
+      ...materials,
+    ]);
+    setMatTitle('');
+    setMatNotes('');
+  };
+
+  const bumpReuse = (id: string) => {
+    persistMaterials(materials.map((m) => (m.id === id ? { ...m, reuseCount: m.reuseCount + 1 } : m)));
+  };
+
+  const weakTopicIds = useMemo(() => {
+    const weak = new Set<string>();
+    for (const rec of progress.speaking) {
+      if ((rec.band !== undefined && rec.band < 6.5) || rec.words < 65) weak.add(rec.taskId);
+    }
+    return weak;
+  }, [progress.speaking]);
 
   if (active) return (
     <PaidItem key={active.id} pack="speaking" item={active} onBack={() => setActive(null)} onLocked={onLocked}>
@@ -549,26 +630,80 @@ export function SpeakingSim({ access, progress, update, onBack, onLocked }: Trai
     <div className="il-view">
       <TopBar onBack={onBack} label="IELTS" />
       <div className="il-stack">
-        <h1 className="il-h2">Speaking</h1>
+        <h1 className="il-h2">Speaking Studio · Cue Cards &amp; Material Bank</h1>
         <p className="il-lead">
           {t([
-            'Экзаменатор задаёт вопрос голосом, ты отвечаешь в микрофон. После ответа — запись, расшифровка, разбор длины и темпа, а AI-экзаменатор оценит беглость, лексику и грамматику.',
-            'Емтихан алушы сұрақты дауыспен қояды, сен микрофонға жауап бересің. Жауаптан кейін — жазба, мәтінге түсіру, ұзақтық пен қарқынды талдау, ал AI-емтихан алушы еркін сөйлеуді, лексика мен грамматиканы бағалайды.',
+            'Экзаменатор задаёт вопрос голосом, ты отвечаешь в микрофон. После ответа — запись, расшифровка, разбор длины и темпа, а AI-экзаменатор даёт ориентировочную оценку (не официальный IELTS Band Score).',
+            'Емтихан алушы сұрақты дауыспен қояды, сен микрофонға жауап бересің. Жауаптан кейін — жазба, мәтінге түсіру, ұзақтық пен қарқынды талдау және AI-бағалау (ресми IELTS Band Score емес).',
           ])}
         </p>
+        <div className="il-row" style={{ flexWrap: 'wrap', gap: 8 }}>
+          <button type="button" className="il-chip" onClick={() => setShowWeakOnly((v) => !v)} style={{ cursor: 'pointer', fontWeight: 800 }}>
+            {showWeakOnly
+              ? t([`Показать все темы (${SPEAKING_TOPICS.length})`, `Барлық тақырып (${SPEAKING_TOPICS.length})`])
+              : t([`🎯 Слабые темы (${weakTopicIds.size})`, `🎯 Әлсіз тақырыптар (${weakTopicIds.size})`])}
+          </button>
+          <span className="il-chip">
+            {t([`История ответов: ${progress.speaking.length}`, `Жауаптар тарихы: ${progress.speaking.length}`])}
+          </span>
+        </div>
       </div>
-      {parts.map(([part, note]) => (
+
+      {/* Reusable Story / Material Bank (adapt 1 strong story to 5+ Part 2 cue cards!) */}
+      <details className="il-details">
+        <summary>
+          {t([
+            `📦 Банк универсальных историй (Material Bank · ${materials.length}) — адаптируй 1 историю под 5+ карточек Part 2`,
+            `📦 Әмбебап оқиғалар банкі (Material Bank · ${materials.length}) — 1 оқиғаны 5+ Part 2 карточкасына қолдан`,
+          ])}
+        </summary>
+        <div className="il-stack" style={{ marginTop: 10 }}>
+          <div style={{ display: 'grid', gap: 8 }}>
+            {materials.map((m) => (
+              <div key={m.id} className="il-paper" style={{ padding: '10px 14px', display: 'grid', gap: 4 }}>
+                <div className="il-row" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                  <strong>[{m.category.toUpperCase()}] {m.title}</strong>
+                  <button type="button" className="il-chip" style={{ cursor: 'pointer' }} onClick={() => bumpReuse(m.id)}>
+                    ♻️ {t([`Использовал в ответе (${m.reuseCount})`, `Жауапта қолдандым (${m.reuseCount})`])}
+                  </button>
+                </div>
+                <p className="il-muted" style={{ margin: 0 }}>{m.notes}</p>
+              </div>
+            ))}
+          </div>
+          <form onSubmit={addMaterial} style={{ display: 'grid', gap: 8, marginTop: 6 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+              <select value={matCat} onChange={(e) => setMatCat(e.target.value as any)} style={{ padding: '8px 10px', borderRadius: 10, border: '1px solid #cbd5e1' }}>
+                <option value="person">Person</option>
+                <option value="place">Place</option>
+                <option value="event">Event</option>
+                <option value="object">Object / Skill</option>
+              </select>
+              <input value={matTitle} onChange={(e) => setMatTitle(e.target.value)} placeholder={t(['Название истории (напр. Поездка в Бурабай)', 'Оқиға атауы (мыс. Бурабайға сапар)'])} style={{ flex: 1, minWidth: 180, padding: '8px 10px', borderRadius: 10, border: '1px solid #cbd5e1' }} />
+            </div>
+            <input value={matNotes} onChange={(e) => setMatNotes(e.target.value)} placeholder={t(['Ключевые детали + к каким темам Part 2 подходит...', 'Негізгі деректер + қай Part 2 тақырыптарына сай келеді...'])} style={{ padding: '8px 10px', borderRadius: 10, border: '1px solid #cbd5e1' }} />
+            <button type="submit" className="b-btn" style={{ justifySelf: 'start' }}>{t(['Сохранить в Material Bank', 'Material Bank-ке сақтау'])}</button>
+          </form>
+        </div>
+      </details>
+
+      {parts.map(([part, note]) => {
+        const list = SPEAKING_TOPICS.filter((topic) => topic.part === part && (!showWeakOnly || weakTopicIds.has(topic.id)));
+        if (showWeakOnly && list.length === 0) return null;
+        return (
         <section className="il-stack" key={part}>
           <h2 className="il-h3">Part {part} · {t(note)}</h2>
           <div className="il-setlist">
-            {SPEAKING_TOPICS.filter((topic) => topic.part === part).map((topic) => {
+            {list.map((topic) => {
               const open = access || !!topic.free;
               const tries = progress.speaking.filter((item) => item.taskId === topic.id).length;
+              const isWeak = weakTopicIds.has(topic.id);
               return (
                 <button key={topic.id} type="button" className="il-set" data-tone="pink" onClick={() => (open ? setActive(topic) : onLocked())}>
                   <div className="il-row">
                     {topic.free ? <FreeChip t={t} /> : !access && <LockChip t={t} />}
                     <span className="il-chip">{topic.questions.length} {t(['вопр.', 'сұрақ'])}</span>
+                    {isWeak && <span className="il-chip" style={{ background: '#fee2e2', color: '#991b1b' }}>🎯 {t(['Повторить', 'Қайталау'])}</span>}
                   </div>
                   <strong>{t(topic.title)}</strong>
                   <span className="il-muted" lang="en">{topic.questions[0]}</span>
@@ -578,7 +713,7 @@ export function SpeakingSim({ access, progress, update, onBack, onLocked }: Trai
             })}
           </div>
         </section>
-      ))}
+      );})}
       <p className="il-note">
         {t([
           'Запись голоса не сохраняется на сервере курса: она остаётся в этой вкладке. Речь в текст переводит твой браузер (в Chrome звук при этом обрабатывает сервис распознавания Google). AI-экзаменатору передаётся только текст ответа.',

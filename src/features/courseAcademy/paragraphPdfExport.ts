@@ -26,8 +26,24 @@ export function buildParagraphHtml(
   notes?: string,
 ): string {
   const isRu = lang === 'ru';
-  const accent = subject === 'physics' ? '#1d4ed8' : '#0f766e';
-  const subjTitle = subject === 'physics' ? (isRu ? 'Физика' : 'Физика') : isRu ? 'География' : 'География';
+  const accent =
+    subject === 'physics'
+      ? '#1d4ed8'
+      : subject === 'history'
+        ? '#b45309'
+        : subject === 'biology'
+          ? '#15803d'
+          : '#0f766e';
+  const subjTitle =
+    subject === 'physics'
+      ? 'Физика'
+      : subject === 'history'
+        ? isRu
+          ? 'История Казахстана'
+          : 'Қазақстан тарихы'
+        : subject === 'biology'
+          ? 'Биология'
+          : 'География';
 
   return `<!doctype html>
 <html lang="${lang}">

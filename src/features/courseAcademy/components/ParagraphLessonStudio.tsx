@@ -290,7 +290,11 @@ export const ParagraphLessonStudio: React.FC<ParagraphLessonStudioProps> = ({
   const accentBg =
     subject === 'physics'
       ? 'linear-gradient(135deg, #0b1120 0%, #172554 55%, #0c4a6e 100%)'
-      : 'linear-gradient(135deg, #062825 0%, #0f4c4c 55%, #134e4a 100%)';
+      : subject === 'history'
+        ? 'linear-gradient(135deg, #271507 0%, #78350f 55%, #b45309 100%)'
+        : subject === 'biology'
+          ? 'linear-gradient(135deg, #052e16 0%, #14532d 55%, #15803d 100%)'
+          : 'linear-gradient(135deg, #062825 0%, #0f4c4c 55%, #134e4a 100%)';
 
   const curFc = para.flashcards[fcIdx] || para.flashcards[0];
 
@@ -316,8 +320,14 @@ export const ParagraphLessonStudio: React.FC<ParagraphLessonStudioProps> = ({
             <BookOpen size={14} /> {t('Оқулық', 'Учебник')}
           </button>
           <button type="button" className={`phys-tab-btn ${tab === 'interactive' ? 'phys-tab-btn--active' : ''}`} onClick={() => setTab('interactive')}>
-            {subject === 'physics' ? <Activity size={14} /> : <Globe2 size={14} />}{' '}
-            {subject === 'physics' ? t('Симулятор', 'Симулятор') : t('Карта & 3D', 'Карта и 3D')}
+            {subject === 'physics' ? <Activity size={14} /> : subject === 'geography' ? <Globe2 size={14} /> : <Sparkles size={14} />}{' '}
+            {subject === 'physics'
+              ? t('Симулятор', 'Симулятор')
+              : subject === 'geography'
+                ? t('Карта & 3D', 'Карта и 3D')
+                : subject === 'history'
+                  ? t('Хронология', 'Хронология')
+                  : t('Факт-Лаб', 'Факт-Лаб')}
           </button>
           <button
             type="button"
@@ -561,11 +571,11 @@ export const ParagraphLessonStudio: React.FC<ParagraphLessonStudioProps> = ({
             </>
           )}
 
-          {/* === TAB 2: INTERACTIVE LAB (PHYSICS SIMULATOR OR GEO MAP + 3D) === */}
+          {/* === TAB 2: INTERACTIVE LAB (PHYSICS SIMULATOR / GEO MAP+3D / HISTORY TIMELINE / BIOLOGY LAB) === */}
           {tab === 'interactive' && (
             subject === 'physics' ? (
               <PhysicsMotionLab language={lang} />
-            ) : (
+            ) : subject === 'geography' ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
                 <GeoEarthMapLab
                   points={LESSON_01_LITHOSPHERE.mapPoints}
@@ -573,6 +583,58 @@ export const ParagraphLessonStudio: React.FC<ParagraphLessonStudioProps> = ({
                 />
                 <Geo3DLithosphereLab language={lang} />
               </div>
+            ) : (
+              <section className="phys-card" style={{ display: 'grid', gap: 14 }}>
+                <h2 className="phys-chapter-title">
+                  {subject === 'history'
+                    ? t(`⏳ §${para.paragraphNum} Тарихи хронология және негізгі даталар`, `⏳ §${para.paragraphNum} Хронологическая лента и ключевые даты`)
+                    : t(`🧬 §${para.paragraphNum} Биология: негізгі фактілер мен заңдылықтар`, `🧬 §${para.paragraphNum} Биология: ключевые факты и закономерности`)}
+                </h2>
+                <p className="phys-chapter-sub">
+                  {t(
+                    'Оқулық параграфынан тікелей алынған нақты деректер (ҰБТ-да жиі кездесетін фактілер):',
+                    'Проверенные факты и хронология прямо из параграфа учебника (частые вопросы ЕНТ):',
+                  )}
+                </p>
+                <div style={{ display: 'grid', gap: 10 }}>
+                  {para.facts.map((f) => {
+                    const yearMatch = f.answer.match(/\b(1\d{3}|20\d{2}|[5-9]\d{2})\b/);
+                    return (
+                      <div
+                        key={f.no}
+                        style={{
+                          display: 'grid',
+                          gridTemplateColumns: yearMatch ? '96px 1fr' : '44px 1fr',
+                          gap: 12,
+                          alignItems: 'start',
+                          padding: '12px 14px',
+                          borderRadius: 14,
+                          background: '#f8fafc',
+                          border: '1px solid #e2e8f0',
+                        }}
+                      >
+                        <span
+                          style={{
+                            fontWeight: 900,
+                            fontSize: 13,
+                            padding: '4px 10px',
+                            borderRadius: 999,
+                            textAlign: 'center',
+                            background: subject === 'history' ? '#fef3c7' : '#dcfce7',
+                            color: subject === 'history' ? '#92400e' : '#166534',
+                          }}
+                        >
+                          {yearMatch ? `${yearMatch[1]} ж.` : `#${f.no}`}
+                        </span>
+                        <div>
+                          <div style={{ fontSize: 14.5, color: '#0f172a', lineHeight: 1.5 }}>{f.answer}</div>
+                          <small style={{ color: '#64748b', fontSize: 12 }}>📚 {f.sourceRef}</small>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
             )
           )}
 

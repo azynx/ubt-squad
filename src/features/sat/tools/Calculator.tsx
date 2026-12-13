@@ -98,6 +98,33 @@ export function Calculator({ onClose }: { onClose: () => void }) {
         <button type="button" className="st-icon" onClick={onClose} aria-label={t('exit')}><X aria-hidden="true" /></button>
       </header>
 
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, padding: '0 10px 6px' }}>
+        {[
+          { label: 'System', exprs: ['2x + 1', '-x + 7', ''] },
+          { label: 'Vertex', exprs: ['x^2 - 4x + 3', '0', ''] },
+          { label: 'Parabola∩Line', exprs: ['x^2 - 3', '2x', ''] },
+          { label: 'Trig', exprs: ['sin(x)', '0.5', ''] },
+        ].map((preset) => (
+          <button
+            key={preset.label}
+            type="button"
+            onClick={() => setRows(preset.exprs)}
+            style={{
+              fontSize: 11,
+              fontWeight: 700,
+              padding: '3px 8px',
+              borderRadius: 999,
+              border: '1px solid #cbd5e1',
+              background: '#f8fafc',
+              color: '#1e293b',
+              cursor: 'pointer',
+            }}
+          >
+            {preset.label}
+          </button>
+        ))}
+      </div>
+
       <div className="st-calc-rows">
         {rows.map((row, i) => {
           const item = parsed[i];
