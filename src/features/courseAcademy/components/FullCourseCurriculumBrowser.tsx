@@ -14,6 +14,7 @@ import {
 import ubtLogo from '../../../assets/brand/logo-mark.webp';
 import iqLabLogo from '../../../assets/brand/iqlab-history.jpg';
 import { countSubmittedHomework, loadAllHomework } from '../homeworkService';
+import { loadFullCourseGrade, loadFullCourseManifest } from '../fullCourseLoader';
 import type { BilingualParagraph, CourseLang, CourseManifest, CourseSubject } from '../types';
 import '../../physicsAcademy/physicsAcademy.css';
 
@@ -59,9 +60,8 @@ export const FullCourseCurriculumBrowser: React.FC<FullCourseCurriculumBrowserPr
 
   useEffect(() => {
     let active = true;
-    fetch(`/courses/${subject}/manifest.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data: CourseManifest | null) => {
+    loadFullCourseManifest(subject)
+      .then((data) => {
         if (active && data) setManifest(data);
       })
       .catch(() => {});
@@ -74,8 +74,7 @@ export const FullCourseCurriculumBrowser: React.FC<FullCourseCurriculumBrowserPr
     if (gradeCache[grade]) return gradeCache[grade];
     setLoadingGrade(true);
     try {
-      const res = await fetch(`/courses/${subject}/grade-${grade}.json`);
-      const data: BilingualParagraph[] = res.ok ? await res.json() : [];
+      const data = await loadFullCourseGrade(subject, grade);
       setGradeCache((prev) => ({ ...prev, [grade]: data }));
       return data;
     } finally {

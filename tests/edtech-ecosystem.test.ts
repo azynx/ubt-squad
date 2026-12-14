@@ -14,6 +14,7 @@ import { test } from 'node:test';
 import { PERSONAS } from '../src/features/ielts/voicePersonas';
 import { SAT_LESSONS } from '../src/features/sat/data/lessons';
 import { DOMAINS } from '../src/features/sat/blueprint';
+import { fetchCourseJson } from '../src/features/courseAcademy/fullCourseLoader';
 import {
   canTransitionEditorialStatus,
   DEFAULT_EXAM_CONFIGS,
@@ -375,4 +376,28 @@ test('Open-Licensed English (7-11), IELTS Open Vault (5,800+ items) & Digital SA
   assert.equal(coveredDomains.size, 8, 'SAT lessons must cover ALL 8 official Digital SAT domains');
   assert.equal(videoCount, 12, 'SAT lessons must include all 12 oEmbed-verified YouTube masterclasses');
   assert.ok(drillCount >= 48);
+});
+
+test('Resilient Course Loader: skips Vite HTML 200 SPA fallback and seamlessly loads from CDN mirror (AI Studio fix)', async () => {
+  const origFetch = globalThis.fetch;
+  const seenUrls: string[] = [];
+  globalThis.fetch = (async (url: any) => {
+    const s = String(url);
+    seenUrls.push(s);
+    if (s.startsWith('/courses/')) {
+      return new Response('<!doctype html><html><body>SPA Fallback</body></html>', { status: 200 });
+    }
+    return new Response(JSON.stringify({ subject: 'english', totalParagraphs: 156 }), { status: 200 });
+  }) as typeof fetch;
+
+  try {
+    const data = await fetchCourseJson<{ subject: string; totalParagraphs: number }>('english/manifest.json');
+    assert.equal(data.subject, 'english');
+    assert.equal(data.totalParagraphs, 156);
+    assert.equal(seenUrls.length, 2, 'Should try local /courses/ first, skip HTML, and succeed on CDN mirror');
+    assert.ok(seenUrls[0].startsWith('/courses/'));
+    assert.ok(seenUrls[1].includes('cdn.jsdelivr.net/gh/azynx/ubt-squad@main/public/courses/'));
+  } finally {
+    globalThis.fetch = origFetch;
+  }
 });

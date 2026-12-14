@@ -8,6 +8,7 @@ import { useIeltsLang } from '../i18n';
 import { speakText, type SpeakHandle } from '../speech';
 import type { Bi } from '../types';
 import { TopBar } from '../ui';
+import { fetchCourseJson } from '../../courseAcademy/fullCourseLoader';
 
 type VaultSection = 'videos' | 'speaking' | 'grammar' | 'writing' | 'reading' | 'vocab';
 
@@ -99,13 +100,11 @@ interface VocabItem {
 const cache = new Map<string, Promise<unknown>>();
 function fetchBank<T>(file: string): Promise<T> {
   if (!cache.has(file)) {
-    cache.set(
-      file,
-      fetch(`/courses/ielts-bank/${file}`).then((r) => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.json();
-      }),
-    );
+    const p = fetchCourseJson<T>(`ielts-bank/${file}`).catch((err) => {
+      cache.delete(file);
+      throw err;
+    });
+    cache.set(file, p);
   }
   return cache.get(file) as Promise<T>;
 }

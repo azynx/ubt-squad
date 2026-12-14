@@ -7,15 +7,46 @@ import type {
 } from '../../data/subjects/types';
 import type { BilingualParagraph, CourseLang, CourseManifest, CourseSubject } from './types';
 
+const COURSE_CDN_BASES = [
+  '/courses',
+  'https://cdn.jsdelivr.net/gh/azynx/ubt-squad@main/public/courses',
+  'https://raw.githubusercontent.com/azynx/ubt-squad/main/public/courses',
+] as const;
+
+/**
+ * Fetches a course JSON from local `/courses/` first (instant on Cloud Run & localhost).
+ * If a sandbox/preview host (such as Google AI Studio) skipped syncing large static JSONs
+ * under `public/courses/` and Vite serves an HTML SPA fallback instead, transparently falls
+ * back to the public jsDelivr CDN and GitHub Raw mirrors for `azynx/ubt-squad@main`.
+ */
+export async function fetchCourseJson<T>(relativePath: string): Promise<T> {
+  const clean = relativePath.replace(/^\/+/, '');
+  let lastErr: unknown = new Error(`Course resource not found: /courses/${clean}`);
+  for (const base of COURSE_CDN_BASES) {
+    try {
+      const res = await fetch(`${base}/${clean}`, { cache: 'default' });
+      if (!res.ok) continue;
+      const text = await res.text();
+      const trimmed = text.trimStart();
+      if (!trimmed.startsWith('{') && !trimmed.startsWith('[')) continue;
+      return JSON.parse(trimmed) as T;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr;
+}
+
 const manifestCache = new Map<string, Promise<CourseManifest | null>>();
 const gradeCache = new Map<string, Promise<BilingualParagraph[]>>();
 
 export function loadFullCourseManifest(subjectId: string): Promise<CourseManifest | null> {
   let p = manifestCache.get(subjectId);
   if (!p) {
-    p = fetch(`/courses/${subjectId}/manifest.json`)
-      .then((r) => (r.ok ? (r.json() as Promise<CourseManifest>) : null))
-      .catch(() => null);
+    p = fetchCourseJson<CourseManifest>(`${subjectId}/manifest.json`).catch(() => {
+      manifestCache.delete(subjectId);
+      return null;
+    });
     manifestCache.set(subjectId, p);
   }
   return p;
@@ -25,9 +56,10 @@ export function loadFullCourseGrade(subjectId: string, grade: number): Promise<B
   const key = `${subjectId}:${grade}`;
   let p = gradeCache.get(key);
   if (!p) {
-    p = fetch(`/courses/${subjectId}/grade-${grade}.json`)
-      .then((r) => (r.ok ? (r.json() as Promise<BilingualParagraph[]>) : []))
-      .catch(() => []);
+    p = fetchCourseJson<BilingualParagraph[]>(`${subjectId}/grade-${grade}.json`).catch(() => {
+      gradeCache.delete(key);
+      return [];
+    });
     gradeCache.set(key, p);
   }
   return p;
