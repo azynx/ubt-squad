@@ -286,6 +286,7 @@
   border: 1.5px solid var(--b-line-strong);
   border-radius: var(--b-r-lg);
   background: var(--b-ink-2);
+  color: var(--b-text);
 }
 
 .il-paper {
@@ -298,6 +299,12 @@
 }
 
 .il-paper .il-muted { color: var(--b-on-paper-2); }
+.il-paper .il-sheet { color: var(--b-text); }
+.il-paper .il-sheet .il-muted { color: var(--b-text-2); }
+.il-paper .il-sheet .b-btn--ghost {
+  --b-btn-fg: var(--b-text);
+  border-color: var(--b-line-strong);
+}
 
 /* Buttons on paper and colour surfaces: ink shadow, ink outline for ghosts. */
 .il-paper .b-btn,

@@ -122,8 +122,8 @@ export default function LessonsPage({ onPractice }: { onPractice: (skill: SkillI
                 borderRadius: 999,
                 fontSize: 12,
                 fontWeight: 700,
-                background: active.section === 'math' ? 'rgba(37,99,235,0.12)' : 'rgba(190,24,93,0.12)',
-                color: active.section === 'math' ? '#1d4ed8' : '#be185d',
+                background: active.section === 'math' ? 'rgba(134,170,255,0.16)' : 'rgba(243,154,183,0.16)',
+                color: active.section === 'math' ? 'var(--st-blue)' : 'var(--st-eraser)',
               }}
             >
               {active.section === 'math' ? 'MATH' : 'R&W'} · {tri(DOMAIN_LABEL[active.domain])}
@@ -134,7 +134,7 @@ export default function LessonsPage({ onPractice }: { onPractice: (skill: SkillI
               onClick={() => markDone(active.id, !isDone)}
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
             >
-              <CheckCircle2 size={15} color={isDone ? '#15803d' : undefined} />
+              <CheckCircle2 size={15} color={isDone ? 'var(--st-green)' : undefined} />
               {isDone
                 ? tri(['Completed', 'Пройдено', 'Өтілді'])
                 : tri(['Mark done', 'Отметить пройденным', 'Өтілді деп белгілеу'])}
@@ -185,13 +185,14 @@ export default function LessonsPage({ onPractice }: { onPractice: (skill: SkillI
           style={{
             padding: 14,
             borderRadius: 12,
-            border: '1.5px solid #d97706',
-            background: 'rgba(251, 191, 36, 0.12)',
+            border: '1.5px solid var(--st-pencil)',
+            background: 'var(--st-mark)',
+            color: 'var(--st-ink)',
             display: 'grid',
             gap: 6,
           }}
         >
-          <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#b45309', fontSize: 14 }}>
+          <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--st-ink)', fontSize: 14 }}>
             <AlertTriangle size={16} />
             {tri(['Classic Digital SAT Trap', 'Главная ловушка Digital SAT', 'Digital SAT басты тұзағы'])}
           </strong>
@@ -204,14 +205,15 @@ export default function LessonsPage({ onPractice }: { onPractice: (skill: SkillI
             style={{
               padding: 16,
               borderRadius: 12,
-              border: '1.5px solid #2563eb',
-              background: 'rgba(37, 99, 235, 0.06)',
+              border: '1.5px solid var(--st-blue)',
+              background: 'rgba(134, 170, 255, 0.10)',
+              color: 'var(--st-ink)',
               display: 'grid',
               gap: 10,
             }}
           >
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-              <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#1d4ed8', fontSize: 14 }}>
+              <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--st-blue)', fontSize: 14 }}>
                 <Calculator size={16} />
                 {tri(['Desmos Speedrun Shortcut', 'Чит-код в калькуляторе Desmos', 'Desmos калькуляторы лайфхагы'])}
               </strong>
@@ -219,7 +221,7 @@ export default function LessonsPage({ onPractice }: { onPractice: (skill: SkillI
                 href="https://www.desmos.com/testing/cb-sat-ap/graphing"
                 target="_blank"
                 rel="noreferrer"
-                style={{ fontSize: 12.5, fontWeight: 600, color: '#1d4ed8', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--st-blue)', display: 'inline-flex', alignItems: 'center', gap: 4 }}
               >
                 {tri(['Open Official SAT Desmos', 'Открыть SAT Desmos', 'SAT Desmos ашу'])} <ExternalLink size={12} />
               </a>
@@ -259,7 +261,7 @@ export default function LessonsPage({ onPractice }: { onPractice: (skill: SkillI
               <li key={i}>{tri(s)}</li>
             ))}
           </ol>
-          <div style={{ fontWeight: 700, color: '#15803d', fontSize: 14.5 }}>
+          <div style={{ fontWeight: 700, color: 'var(--st-green)', fontSize: 14.5 }}>
             ✓ {tri(['Answer:', 'Ответ:', 'Жауабы:'])} <span lang="en">{active.worked.answer}</span>
           </div>
         </div>
@@ -319,11 +321,11 @@ export default function LessonsPage({ onPractice }: { onPractice: (skill: SkillI
                     let bg = 'var(--st-page)';
                     if (answered) {
                       if (isRight) {
-                        border = '2px solid #16a34a';
-                        bg = 'rgba(22, 163, 74, 0.12)';
+                        border = '2px solid var(--st-green)';
+                        bg = 'var(--st-green-soft)';
                       } else if (isPicked) {
-                        border = '2px solid #dc2626';
-                        bg = 'rgba(220, 38, 38, 0.10)';
+                        border = '2px solid var(--st-red)';
+                        bg = 'var(--st-red-soft)';
                       }
                     }
                     return (
@@ -357,7 +359,7 @@ export default function LessonsPage({ onPractice }: { onPractice: (skill: SkillI
                     style={{
                       padding: '10px 12px',
                       borderRadius: 10,
-                      background: isCorrect ? 'rgba(22,163,74,0.1)' : 'rgba(220,38,38,0.08)',
+                      background: isCorrect ? 'var(--st-green-soft)' : 'var(--st-red-soft)',
                       fontSize: 14,
                       lineHeight: 1.5,
                       display: 'flex',
@@ -365,7 +367,7 @@ export default function LessonsPage({ onPractice }: { onPractice: (skill: SkillI
                       alignItems: 'flex-start',
                     }}
                   >
-                    {isCorrect ? <CheckCircle2 size={17} color="#15803d" style={{ flexShrink: 0, marginTop: 2 }} /> : <XCircle size={17} color="#dc2626" style={{ flexShrink: 0, marginTop: 2 }} />}
+                    {isCorrect ? <CheckCircle2 size={17} color="var(--st-green)" style={{ flexShrink: 0, marginTop: 2 }} /> : <XCircle size={17} color="var(--st-red)" style={{ flexShrink: 0, marginTop: 2 }} />}
                     <span>{tri(drill.explain)}</span>
                   </div>
                 )}
@@ -473,14 +475,14 @@ export default function LessonsPage({ onPractice }: { onPractice: (skill: SkillI
                       fontWeight: 700,
                       padding: '3px 8px',
                       borderRadius: 999,
-                      background: lesson.section === 'math' ? 'rgba(37,99,235,0.12)' : 'rgba(190,24,93,0.12)',
-                      color: lesson.section === 'math' ? '#1d4ed8' : '#be185d',
+                      background: lesson.section === 'math' ? 'rgba(134,170,255,0.16)' : 'rgba(243,154,183,0.16)',
+                      color: lesson.section === 'math' ? 'var(--st-blue)' : 'var(--st-eraser)',
                     }}
                   >
                     {lesson.section === 'math' ? 'MATH' : 'R&W'} · {tri(DOMAIN_LABEL[lesson.domain])}
                   </span>
                   {isDone ? (
-                    <CheckCircle2 size={17} color="#16a34a" />
+                    <CheckCircle2 size={17} color="var(--st-green)" />
                   ) : (
                     <span style={{ fontSize: 12, color: 'var(--st-ink-2)' }}>#{idx + 1} · {lesson.minutes}m</span>
                   )}
@@ -496,12 +498,12 @@ export default function LessonsPage({ onPractice }: { onPractice: (skill: SkillI
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, paddingTop: 4 }}>
                 {lesson.desmos && (
-                  <span style={{ fontSize: 11.5, padding: '2px 8px', borderRadius: 6, background: 'rgba(37,99,235,0.1)', color: '#1d4ed8', fontWeight: 600 }}>
+                  <span style={{ fontSize: 11.5, padding: '2px 8px', borderRadius: 6, background: 'rgba(134,170,255,0.16)', color: 'var(--st-blue)', fontWeight: 600 }}>
                     ⚡ Desmos
                   </span>
                 )}
                 {lesson.video && (
-                  <span style={{ fontSize: 11.5, padding: '2px 8px', borderRadius: 6, background: 'rgba(220,38,38,0.1)', color: '#b91c1c', fontWeight: 600 }}>
+                  <span style={{ fontSize: 11.5, padding: '2px 8px', borderRadius: 6, background: 'var(--st-red-soft)', color: 'var(--st-red)', fontWeight: 600 }}>
                     🎬 Video
                   </span>
                 )}
