@@ -197,11 +197,14 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
 
   useEffect(() => {
     let alive = true;
+    const isFullAcademy = isFullCourseSubject(subject.id);
+    setSelectedUnitIdx(0);
     loadSubjectContent(subject.id).then((c) => alive && setContent(c)).catch(() => {});
     loadSubjectKonspekt(subject.id).then((k) => alive && setKonspekt(k)).catch(() => {});
     loadSubjectGrades(subject.id).then((g) => {
       if (!alive) return;
       setGradePacks(g);
+      if (isFullAcademy) return;
       if (initialGrade && g.some((gp) => gp.grade === initialGrade)) {
         setSelectedGrade(initialGrade);
       } else if (g.length > 0) {
@@ -212,7 +215,6 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
     }).catch(() => {});
     loadSubjectQuestions(subject.id).then((q) => alive && setQuestions(q)).catch(() => {});
     loadCustomCourseNodes(subject.id).then((cn) => alive && setCustomNodes(cn)).catch(() => {});
-    const isFullAcademy = isFullCourseSubject(subject.id);
     if (isFullAcademy) {
       setAcademyManifest(null);
       setAcademyGradeCache({});
