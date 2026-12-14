@@ -456,3 +456,4 @@ STRICT GROUNDING RULES:
     };
   }
 }
+// ai-studio-resync: 2026-12-14

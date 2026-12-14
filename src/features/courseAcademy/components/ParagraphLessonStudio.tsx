@@ -977,3 +977,4 @@ export const ParagraphLessonStudio: React.FC<ParagraphLessonStudioProps> = ({
     </div>
   );
 };
+// ai-studio-resync: 2026-12-14

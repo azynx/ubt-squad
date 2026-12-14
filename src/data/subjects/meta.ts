@@ -33,3 +33,4 @@ export const SUBJECTS: SubjectMeta[] = [
 ];
 
 export const subjectMeta = (id: string) => SUBJECTS.find((s) => s.id === id);
+// ai-studio-resync: 2026-12-14

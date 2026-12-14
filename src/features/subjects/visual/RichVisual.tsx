@@ -576,3 +576,4 @@ export default function RichVisual({ visual }: { visual: Visual }) {
 }
 
 export type { Vec };
+// ai-studio-resync: 2026-12-14

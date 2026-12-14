@@ -379,3 +379,4 @@ export const FullCourseCurriculumBrowser: React.FC<FullCourseCurriculumBrowserPr
     </section>
   );
 };
+// ai-studio-resync: 2026-12-14

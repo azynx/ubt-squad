@@ -247,3 +247,4 @@ export interface TextbookGradePack {
 export interface TextbookGradeModule {
   gradePacks: TextbookGradePack[];
 }
+// ai-studio-resync: 2026-12-14

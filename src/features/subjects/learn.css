@@ -507,3 +507,4 @@
 .vz-lab-card { display: grid; gap: 10px; padding: 18px; border: 2px solid var(--ln-line); border-radius: 20px; background: var(--ln-card); }
 .vz-lab-card small { color: var(--ln-muted); font: 800 12px/1 var(--ln-font); letter-spacing: .04em; text-transform: uppercase; }
 .vz-lab-card h2 { margin: 0; font: 800 22px/1.15 var(--tr-display); }
+/* ai-studio-resync: 2026-12-14 */

@@ -8,7 +8,7 @@ import { useIeltsLang } from '../i18n';
 import { speakText, type SpeakHandle } from '../speech';
 import type { Bi } from '../types';
 import { TopBar } from '../ui';
-import { fetchCourseJson } from '../../courseAcademy/fullCourseLoader';
+import { fetchCourseJson, formatStructuredGrammarText } from '../../courseAcademy/fullCourseLoader';
 
 type VaultSection = 'videos' | 'speaking' | 'grammar' | 'writing' | 'reading' | 'vocab';
 
@@ -719,7 +719,9 @@ export function IeltsOpenVault({ onBack }: { onBack: () => void }) {
                 {activeGrammar.form && (
                   <div>
                     <strong>Structure & Form</strong>
-                    <p style={{ margin: '6px 0 0', lineHeight: 1.6 }} lang="en">{activeGrammar.form}</p>
+                    <p style={{ margin: '6px 0 0', lineHeight: 1.6, whiteSpace: 'pre-line' }} lang="en">
+                      {formatStructuredGrammarText(activeGrammar.form).replace(/\*\*/g, '')}
+                    </p>
                   </div>
                 )}
               </div>

@@ -522,3 +522,4 @@ export default function LessonsPage({ onPractice }: { onPractice: (skill: SkillI
     </section>
   );
 }
+// ai-studio-resync: 2026-12-14
