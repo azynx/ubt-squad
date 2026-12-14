@@ -173,3 +173,4 @@ export function downloadParagraphOfflineHtml(
   a.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
+// ai-studio-resync: 2026-12-14

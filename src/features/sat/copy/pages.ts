@@ -143,3 +143,4 @@ export const PAGE_COPY = {
   retry: ['Retry', 'Повторить', 'Қайталау'],
   syncing: ['Saved on this device. Will sync when online.', 'Сохранено на устройстве. Синхронизация появится с сетью.', 'Құрылғыда сақталды. Желі болғанда синхрондалады.'],
 } satisfies Record<string, Tri>;
+// ai-studio-resync: 2026-12-14

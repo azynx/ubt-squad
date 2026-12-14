@@ -401,3 +401,4 @@ test('Resilient Course Loader: skips Vite HTML 200 SPA fallback and seamlessly l
     globalThis.fetch = origFetch;
   }
 });
+// ai-studio-resync: 2026-12-14

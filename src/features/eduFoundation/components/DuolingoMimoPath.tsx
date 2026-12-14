@@ -1187,3 +1187,4 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
     </MotionRoot>
   );
 };
+// ai-studio-resync: 2026-12-14

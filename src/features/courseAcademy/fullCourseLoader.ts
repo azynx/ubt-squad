@@ -40,6 +40,29 @@ export async function fetchCourseJson<T>(relativePath: string): Promise<T> {
 const manifestCache = new Map<string, Promise<CourseManifest | null>>();
 const gradeCache = new Map<string, Promise<BilingualParagraph[]>>();
 
+/**
+ * Formats structured grammar objects serialized as Python dict literals (`{'pattern': ..., 'notes': [...]}`)
+ * into clean, readable Markdown lines (without needing to touch huge static JSON bundles).
+ */
+export function formatStructuredGrammarText(raw: string): string {
+  if (!raw || !raw.includes("'pattern'")) return raw;
+  return raw.replace(/\{'pattern':[\s\S]*?\}/g, (blob) => {
+    const out: string[] = [];
+    const pat = blob.match(/'pattern':\s*'([^']+)'/)?.[1];
+    if (pat) out.push(`**Pattern:** ${pat}`);
+    const neg = blob.match(/'negative':\s*'([^']+)'/)?.[1];
+    if (neg) out.push(`**Negative:** ${neg}`);
+    const q = blob.match(/'question':\s*'([^']+)'/)?.[1];
+    if (q) out.push(`**Question:** ${q}`);
+    const notesBlock = blob.match(/'notes':\s*\[([\s\S]*?)\]/)?.[1];
+    if (notesBlock) {
+      const items = [...notesBlock.matchAll(/'([^']+)'/g)].map((m) => m[1]);
+      if (items.length) out.push(...items.map((n) => `• ${n}`));
+    }
+    return out.length ? out.join('\n') : blob;
+  });
+}
+
 export function loadFullCourseManifest(subjectId: string): Promise<CourseManifest | null> {
   let p = manifestCache.get(subjectId);
   if (!p) {
@@ -87,14 +110,18 @@ export function buildTopicWorkspaceDataFromParagraph(
   const sourceLabel = loc.sourceBook || loc.sourceLabel || `${pair.grade} ${lang === 'ru' ? 'класс' : 'сынып'} · ҰБТ КІТАП`;
 
   // Use rich prebuilt sections if available; gracefully fallback for legacy JSONs
-  const sections: KonspektSection[] =
+  const sections: KonspektSection[] = (
     loc.sections && loc.sections.length > 0
       ? loc.sections
       : (loc.theoryBlocks || []).map((tb, idx) => ({
           heading: idx === 0 ? loc.title : `${lang === 'ru' ? 'Раздел' : 'Бөлім'} ${idx + 1}`,
           text: tb,
           sourceRef: `${sourceLabel}, §${loc.paragraphNum}`,
-        }));
+        }))
+  ).map((sec) => ({
+    ...sec,
+    text: formatStructuredGrammarText(sec.text),
+  }));
 
   const factBank =
     loc.factBank && loc.factBank.length > 0

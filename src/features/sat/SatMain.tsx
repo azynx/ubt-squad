@@ -236,3 +236,4 @@ function Notebook({ uid, name }: { uid: string | null; name: string }) {
     </SatTextContext.Provider>
   );
 }
+// ai-studio-resync: 2026-12-14

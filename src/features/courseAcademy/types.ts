@@ -158,3 +158,4 @@ export interface HomeworkSubmission {
   submitted: boolean;
   submittedAt?: string;
 }
+// ai-studio-resync: 2026-12-14
