@@ -55,7 +55,12 @@ import { GeoCourseHubBanner } from '../../geoAcademy/components/GeoCourseHubBann
 import { LESSON_01_LITHOSPHERE } from '../../geoAcademy/data/lesson01Lithosphere';
 import { PhysicsCourseHubBanner } from '../../physicsAcademy/components/PhysicsCourseHubBanner';
 import { LESSON_01_KINEMATICS } from '../../physicsAcademy/data/lesson01Kinematics';
-import type { BilingualParagraph, CourseManifest, CourseSubject } from '../../courseAcademy/types';
+import { isFullCourseSubject, type BilingualParagraph, type CourseManifest, type CourseSubject } from '../../courseAcademy/types';
+import {
+  buildTopicWorkspaceDataFromParagraph,
+  loadFullCourseGrade,
+  loadFullCourseManifest,
+} from '../../courseAcademy/fullCourseLoader';
 import { loadAllHomework } from '../../courseAcademy/homeworkService';
 import '../eduFoundation.css';
 
@@ -64,9 +69,6 @@ const GeoLessonStudio = React.lazy(() =>
 );
 const PhysicsLessonStudio = React.lazy(() =>
   import('../../physicsAcademy/components/PhysicsLessonStudio').then((m) => ({ default: m.PhysicsLessonStudio })),
-);
-const ParagraphLessonStudio = React.lazy(() =>
-  import('../../courseAcademy/components/ParagraphLessonStudio').then((m) => ({ default: m.ParagraphLessonStudio })),
 );
 
 const UNIT_PALETTES = [
@@ -127,6 +129,8 @@ interface UnifiedNode {
   academyParagraphId?: string;
   academyParagraphGrade?: number;
   wordCount?: number;
+  quizCount?: number;
+  hasMap?: boolean;
 }
 
 interface DuolingoMimoPathProps {
@@ -165,8 +169,10 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
     gradeParagraphs: BilingualParagraph[];
     paragraphId: string;
   } | null>(null);
+  const [workspaceLang, setWorkspaceLang] = useState<'kk' | 'ru'>(language);
   const [academyManifest, setAcademyManifest] = useState<CourseManifest | null>(null);
   const [academyGradeCache, setAcademyGradeCache] = useState<Record<number, BilingualParagraph[]>>({});
+  useEffect(() => { setWorkspaceLang(language); }, [language]);
 
   // Active TopicWorkspace (real lessons/konspekt) & LessonPlayer (real interactive quizzes!)
   const [openTopicNode, setOpenTopicNode] = useState<UnifiedNode | null>(null);
@@ -206,15 +212,19 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
     }).catch(() => {});
     loadSubjectQuestions(subject.id).then((q) => alive && setQuestions(q)).catch(() => {});
     loadCustomCourseNodes(subject.id).then((cn) => alive && setCustomNodes(cn)).catch(() => {});
-    const isFullAcademy =
-      subject.id === 'physics' || subject.id === 'geography' || subject.id === 'history' || subject.id === 'biology';
+    const isFullAcademy = isFullCourseSubject(subject.id);
     if (isFullAcademy) {
       setAcademyManifest(null);
       setAcademyGradeCache({});
-      fetch(`/courses/${subject.id}/manifest.json`)
-        .then((r) => (r.ok ? r.json() : null))
-        .then((m: CourseManifest | null) => {
-          if (alive && m) setAcademyManifest(m);
+      loadFullCourseManifest(subject.id)
+        .then((m) => {
+          if (!alive || !m) return;
+          setAcademyManifest(m);
+          setSelectedGrade((prev) => {
+            if (initialGrade && m.grades.some((g) => g.grade === initialGrade)) return initialGrade;
+            if (typeof prev === 'number' && m.grades.some((g) => g.grade === prev)) return prev;
+            return m.grades[0]?.grade ?? prev;
+          });
         })
         .catch(() => {});
     } else {
@@ -225,19 +235,15 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
   }, [subject.id]);
 
   const openAcademyParagraphFromPath = async (grade: number, paragraphId: string) => {
-    if (subject.id !== 'physics' && subject.id !== 'geography' && subject.id !== 'history' && subject.id !== 'biology') return;
+    if (!isFullCourseSubject(subject.id)) return;
     let list = academyGradeCache[grade];
     if (!list) {
-      try {
-        const res = await fetch(`/courses/${subject.id}/grade-${grade}.json`);
-        list = res.ok ? await res.json() : [];
-        setAcademyGradeCache((prev) => ({ ...prev, [grade]: list! }));
-      } catch {
-        list = [];
-      }
+      list = await loadFullCourseGrade(subject.id, grade);
+      setAcademyGradeCache((prev) => ({ ...prev, [grade]: list! }));
     }
     if (list && list.length > 0) {
-      setActiveParagraphRun({ subject: subject.id as CourseSubject, gradeParagraphs: list, paragraphId });
+      setWorkspaceLang(language);
+      setActiveParagraphRun({ subject: subject.id, gradeParagraphs: list, paragraphId });
     }
   };
 
@@ -247,92 +253,36 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
   const bookmarks = useMemo(() => bookmarkedTopics(), [subject.id, version]);
 
   const availableGrades = useMemo(() => {
-    if (academyManifest && academyManifest.grades.length > 0) {
-      return academyManifest.grades.map((g) => g.grade);
+    const set = new Set<number>();
+    if (academyManifest?.grades.length) {
+      for (const g of academyManifest.grades) set.add(g.grade);
     }
-    if (gradePacks.length > 0) return gradePacks.map((g) => g.grade);
+    for (const gp of gradePacks) set.add(gp.grade);
+    if (set.size > 0) return [...set].sort((a, b) => a - b);
     return [5, 6, 7, 8, 9, 10, 11];
   }, [academyManifest, gradePacks]);
 
-  // Construct unified Mimo Modules + Duolingo Units
-  // For Physics (285 §) & Geography (252 §), populate EVERY MIMO Card & Duolingo Circle from REAL individual textbook paragraphs!
+  // Construct unified Mimo Modules + Duolingo Units across ALL 14+ subjects & ALL grades (5–11 сынып)!
   const units = useMemo((): UnifiedUnit[] => {
     const result: UnifiedUnit[] = [];
+    const targetGradeNum = typeof selectedGrade === 'number' ? selectedGrade : availableGrades[0];
 
-    if (
-      academyManifest &&
-      academyManifest.grades.length > 0 &&
-      (subject.id === 'physics' || subject.id === 'geography' || subject.id === 'history' || subject.id === 'biology')
-    ) {
-      const hwMap = loadAllHomework();
-      const targetGrades =
-        selectedGrade === 'all'
+    const matchingAcademyGrades =
+      academyManifest && academyManifest.grades.length > 0 && isFullCourseSubject(subject.id)
+        ? selectedGrade === 'all'
           ? academyManifest.grades
-          : academyManifest.grades.filter((g) => g.grade === selectedGrade);
-      const effectiveGrades = targetGrades.length > 0 ? targetGrades : [academyManifest.grades[0]];
+          : academyManifest.grades.filter((g) => g.grade === targetGradeNum)
+        : [];
 
-      let uIdx = 0;
-      const CHUNK_SIZE = 6;
-      for (const gm of effectiveGrades) {
-        const items = gm.toc;
-        for (let start = 0; start < items.length; start += CHUNK_SIZE) {
-          const slice = items.slice(start, start + CHUNK_SIZE);
-          if (slice.length === 0) continue;
-          const firstP = slice[0].paragraphNum;
-          const lastP = slice[slice.length - 1].paragraphNum;
-          const leadTitle = language === 'ru' ? slice[0].titleRu : slice[0].titleKk;
-          const unitId = `${subject.id}_g${gm.grade}_m${Math.floor(start / CHUNK_SIZE) + 1}`;
+    const matchingPacks =
+      selectedGrade === 'all' ? gradePacks : gradePacks.filter((g) => g.grade === targetGradeNum);
 
-          const nodes: UnifiedNode[] = slice.map((item, idx) => {
-            const pTitle = clean(language === 'ru' ? item.titleRu : item.titleKk);
-            const isDone =
-              Boolean(hwMap[item.id]?.submitted) ||
-              done.has(`hw_${item.id}`) ||
-              done.has(`para_quiz_${item.id}`) ||
-              readSet.has(item.id);
-            return {
-              id: item.id,
-              kind: idx % 3 === 2 ? 'story' : 'lesson',
-              title: pTitle,
-              paragraphLabel: `§${item.paragraphNum}`,
-              officialTopicId: item.id,
-              grade: gm.grade,
-              done: isDone,
-              hasRichContent: true,
-              academyParagraphId: item.id,
-              academyParagraphGrade: gm.grade,
-              wordCount: item.wordCount,
-            };
-          });
+    let uIdx = 0;
 
-          nodes.push({
-            id: `${unitId}__review`,
-            kind: 'review',
-            title: t(`§${firstP}–§${lastP} — Бөлім тесті`, `§${firstP}–§${lastP} — Итог модуля`),
-            officialTopicId: unitId,
-            grade: gm.grade,
-            done: done.has(`unit_test_${unitId}`),
-            hasRichContent: questions.length > 0,
-          });
-
-          result.push({
-            id: unitId,
-            index: uIdx++,
-            grade: gm.grade,
-            title: `§${firstP}–§${lastP}: ${leadTitle.length > 44 ? `${leadTitle.slice(0, 44)}…` : leadTitle}`,
-            subtitle: `${gm.grade} ${t('сынып', 'класс')} · ${slice.length} ${t('жеке параграф + ДЗ', 'отдельных § + ДЗ')}`,
-            nodes,
-          });
-        }
-      }
-      return result;
-    }
-
-    if (gradePacks.length > 0) {
-      const packs = selectedGrade === 'all' ? gradePacks : gradePacks.filter((g) => g.grade === selectedGrade);
-      const effectivePacks = packs.length > 0 ? packs : gradePacks;
-      let uIdx = 0;
-      for (const gp of effectivePacks) {
+    // Smart Kazakh Bridge: when a grade's Kazakh textbook was image-only (OCR RU edition),
+    // show native Kazakh hand-authored chapters FIRST in KK mode AND full UBT KITAP § units right below!
+    const appendGradePackUnits = (packs: TextbookGradePack[]) => {
+      for (const gp of packs) {
         for (const ch of gp.chapters) {
           const nodes: UnifiedNode[] = ch.lessons.map((lesson, lIdx) => {
             const isDone = readSet.has(lesson.id) || readSet.has(lesson.officialTopicId);
@@ -340,7 +290,7 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
               id: lesson.id,
               kind: lIdx % 3 === 2 ? 'story' : 'lesson',
               title: clean(lesson.title),
-              paragraphLabel: lesson.paragraph ? `§${lesson.paragraph}` : undefined,
+              paragraphLabel: lesson.paragraph ? (lesson.paragraph.startsWith('§') ? lesson.paragraph : `§${lesson.paragraph}`) : undefined,
               officialTopicId: lesson.officialTopicId,
               grade: gp.grade,
               done: isDone,
@@ -348,7 +298,6 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
               textbookLesson: lesson,
             };
           });
-          // Add Unit Review trophy node at end of every chapter!
           nodes.push({
             id: `${ch.id}__review`,
             kind: 'review',
@@ -363,11 +312,88 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
             index: uIdx++,
             grade: gp.grade,
             title: clean(ch.title),
-            subtitle: `${gp.grade} ${t('сынып', 'класс')} · ${ch.lessons.length} ${t('параграф', 'параграфов')}`,
+            subtitle: `${gp.grade} ${t('сынып', 'класс')} · ${ch.lessons.length} ${t('сабақ · Оқулық + Тест', 'уроков · Учебник + Тест')}`,
             nodes,
           });
         }
       }
+    };
+
+    if (matchingAcademyGrades.length > 0) {
+      const hwMap = loadAllHomework();
+      const CHUNK_SIZE = 6;
+      for (const gm of matchingAcademyGrades) {
+        const srcKk = gm.sourceBookKk || gm.kkSource || '';
+        const srcRu = gm.sourceBookRu || gm.ruSource || '';
+        const isRuOnlyOcrGrade = language === 'kk' && srcKk === srcRu && /кл\./i.test(srcKk);
+        if (isRuOnlyOcrGrade) {
+          const nativeKkPacks = matchingPacks.filter((gp) => gp.grade === gm.grade);
+          if (nativeKkPacks.length > 0) appendGradePackUnits(nativeKkPacks);
+        }
+
+        const items = gm.toc;
+        for (let start = 0; start < items.length; start += CHUNK_SIZE) {
+          const slice = items.slice(start, start + CHUNK_SIZE);
+          if (slice.length === 0) continue;
+          const firstP = slice[0].paragraphNum;
+          const lastP = slice[slice.length - 1].paragraphNum;
+          const leadTitle = clean(language === 'ru' ? slice[0].titleRu : slice[0].titleKk);
+          const chapLabel = clean(
+            (language === 'ru' ? slice[0].chapterTitleRu : slice[0].chapterTitleKk) || '',
+          );
+          const unitId = `${subject.id}_g${gm.grade}_m${Math.floor(start / CHUNK_SIZE) + 1}`;
+
+          const nodes: UnifiedNode[] = slice.map((item, idx) => {
+            const pTitle = clean(language === 'ru' ? item.titleRu : item.titleKk);
+            const isDone =
+              Boolean(hwMap[item.id]?.submitted) ||
+              done.has(`hw_${item.id}`) ||
+              done.has(`para_quiz_${item.id}`) ||
+              done.has(`ubt-${item.id}-${language}-b1`) ||
+              readSet.has(item.id);
+            return {
+              id: item.id,
+              kind: idx % 3 === 2 ? 'story' : 'lesson',
+              title: pTitle,
+              paragraphLabel: `§${item.paragraphNum}`,
+              officialTopicId: item.id,
+              grade: gm.grade,
+              done: isDone,
+              hasRichContent: true,
+              academyParagraphId: item.id,
+              academyParagraphGrade: gm.grade,
+              wordCount: item.wordCount,
+              quizCount: item.quizCount,
+              hasMap: item.hasMap,
+            };
+          });
+
+          nodes.push({
+            id: `${unitId}__review`,
+            kind: 'review',
+            title: t(`§${firstP}–§${lastP} — Бөлім тесті`, `§${firstP}–§${lastP} — Итог модуля`),
+            officialTopicId: unitId,
+            grade: gm.grade,
+            done: done.has(`unit_test_${unitId}`),
+            hasRichContent: true,
+          });
+
+          result.push({
+            id: unitId,
+            index: uIdx++,
+            grade: gm.grade,
+            title: `§${firstP}–§${lastP}: ${leadTitle.length > 44 ? `${leadTitle.slice(0, 44)}…` : leadTitle}`,
+            subtitle: `${gm.grade} ${t('сынып', 'класс')} · ${slice.length} §${chapLabel && !chapLabel.includes('Негізгі бөлім') && !chapLabel.includes('Основной раздел') ? ` · ${chapLabel.slice(0, 34)}` : t(' · Конспект + Тест', ' · Урок + Тест')}`,
+            nodes,
+          });
+        }
+      }
+      return result;
+    }
+
+    if (gradePacks.length > 0) {
+      const effectivePacks = matchingPacks.length > 0 ? matchingPacks : gradePacks;
+      appendGradePackUnits(effectivePacks);
     } else if (spec) {
       spec.sections.forEach((sec, sIdx) => {
         const nodes: UnifiedNode[] = sec.topics.map((tp, tIdx) => {
@@ -440,10 +466,41 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
     );
   }, [subjectBooks, activeUnit, language]);
 
-  const launchUnitReviewTest = (unit: UnifiedUnit) => {
+  const launchUnitReviewTest = async (unit: UnifiedUnit) => {
     const topicIds = new Set(unit.nodes.map((n) => n.officialTopicId));
-    const matched = questions.filter((q) => topicIds.has(q.topicId));
-    const pool = matched.length >= 4 ? matched : questions;
+    let pool = questions.filter((q) => topicIds.has(q.topicId));
+
+    // For UBT KITAP paragraph units, pull the unit's real textbook-grounded MCQs!
+    const academyNodes = unit.nodes.filter((n) => n.academyParagraphId && n.academyParagraphGrade);
+    if (academyNodes.length > 0 && isFullCourseSubject(subject.id)) {
+      let list = academyGradeCache[unit.grade];
+      if (!list) {
+        list = await loadFullCourseGrade(subject.id, unit.grade);
+        setAcademyGradeCache((prev) => ({ ...prev, [unit.grade]: list! }));
+      }
+      const idSet = new Set(academyNodes.map((n) => n.academyParagraphId!));
+      const unitParaQs: SubjectQuestion[] = [];
+      for (const pair of list) {
+        if (!idSet.has(pair.id)) continue;
+        const loc = (language === 'ru' ? pair.ru : pair.kk) || pair.kk || pair.ru;
+        for (const q of loc.quiz || []) {
+          unitParaQs.push({
+            id: q.id,
+            topicId: pair.id,
+            text: q.text,
+            options: q.options,
+            answer: q.answer,
+            explanation: q.explanation,
+            difficulty: q.difficulty || 'medium',
+          });
+        }
+      }
+      if (unitParaQs.length > 0) {
+        pool = [...unitParaQs, ...pool];
+      }
+    }
+
+    if (pool.length < 4) pool = [...pool, ...questions];
     if (!pool.length) {
       setSubView('ai');
       return;
@@ -477,27 +534,88 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
     setAdminOpen(false);
   };
 
-  // Full Paragraph-by-Paragraph Textbook Studio (537+ individual § lessons across Physics & Geography 7-11!)
+  // Unified «ДӘПТЕР · Оқулық Студиясы» (TopicWorkspace) for ALL 14 UBT KITAP full-course subjects!
+  // Preserves the beloved World History textbook experience: calm paper themes, Audio Conspect,
+  // Active Recall, interactive Kazakhstan/World maps & 3D visuals, Fact-Bank, Duolingo Trainers, ҰБТ Tests & PDF!
   if (activeParagraphRun) {
+    const { gradeParagraphs, paragraphId } = activeParagraphRun;
+    const pIdx = Math.max(
+      0,
+      gradeParagraphs.findIndex((p) => p.id === paragraphId),
+    );
+    const curPair = gradeParagraphs[pIdx] || gradeParagraphs[0];
+    const wsData = buildTopicWorkspaceDataFromParagraph(
+      curPair,
+      workspaceLang,
+      activeParagraphRun.subject,
+      questions,
+    );
+    const prevPair = pIdx > 0 ? gradeParagraphs[pIdx - 1] : null;
+    const nextPair = pIdx < gradeParagraphs.length - 1 ? gradeParagraphs[pIdx + 1] : null;
+
     return (
-      <React.Suspense
-        fallback={
-          <div style={{ padding: 48, textAlign: 'center', fontWeight: 800 }}>
-            {t('Параграф студиясы жүктелуде...', 'Загрузка студии параграфа...')}
-          </div>
+      <TopicWorkspace
+        subjectId={subject.id}
+        subjectName={workspaceLang === 'ru' ? subject.ru : subject.kk}
+        sectionName={wsData.chapterTitle}
+        gradeLabel={`${curPair.grade} ${workspaceLang === 'ru' ? 'класс' : 'сынып'}`}
+        paragraphLabel={wsData.paragraphLabel}
+        topicId={curPair.id}
+        topicName={wsData.title}
+        topicIndex={pIdx}
+        totalTopics={gradeParagraphs.length}
+        mode={readStudyMode()}
+        konspekt={wsData.konspekt}
+        topic={wsData.topic}
+        done={done}
+        scores={scores}
+        isRead={readSet.has(curPair.id)}
+        isBookmarked={bookmarks.has(curPair.id)}
+        questions={wsData.questions}
+        hasPrev={Boolean(prevPair)}
+        hasNext={Boolean(nextPair)}
+        prevName={prevPair ? ((workspaceLang === 'ru' ? prevPair.ru?.title : prevPair.kk?.title) || prevPair.kk?.title || prevPair.ru?.title) : undefined}
+        nextName={nextPair ? ((workspaceLang === 'ru' ? nextPair.ru?.title : nextPair.kk?.title) || nextPair.kk?.title || nextPair.ru?.title) : undefined}
+        courseLang={workspaceLang}
+        onToggleCourseLang={() => setWorkspaceLang((l) => (l === 'ru' ? 'kk' : 'ru'))}
+        onMarkRead={() => {
+          markTopicRead(curPair.id);
+          setVersion((v) => v + 1);
+        }}
+        onToggleRead={() => {
+          toggleTopicRead(curPair.id);
+          setVersion((v) => v + 1);
+        }}
+        onToggleBookmark={() => {
+          toggleBookmark(curPair.id);
+          setVersion((v) => v + 1);
+        }}
+        onLesson={(b) => setActiveRun({ block: b, mode: 'lesson', save: b.id, topicId: curPair.id })}
+        onTest={(qs) => {
+          const built = buildTestBlock(`para_quiz_${curPair.id}`, wsData.title, qs, Math.min(12, qs.length));
+          setActiveRun({ ...built, mode: 'test', save: `para_quiz_${curPair.id}`, topicId: curPair.id });
+        }}
+        onPrev={() =>
+          prevPair &&
+          setActiveParagraphRun({
+            subject: activeParagraphRun.subject,
+            gradeParagraphs,
+            paragraphId: prevPair.id,
+          })
         }
-      >
-        <ParagraphLessonStudio
-          subject={activeParagraphRun.subject}
-          gradeParagraphs={activeParagraphRun.gradeParagraphs}
-          initialParagraphId={activeParagraphRun.paragraphId}
-          initialLanguage={language}
-          onClose={() => {
-            setActiveParagraphRun(null);
-            setVersion((v) => v + 1);
-          }}
-        />
-      </React.Suspense>
+        onNext={() =>
+          nextPair &&
+          setActiveParagraphRun({
+            subject: activeParagraphRun.subject,
+            gradeParagraphs,
+            paragraphId: nextPair.id,
+          })
+        }
+        onClose={() => {
+          setActiveParagraphRun(null);
+          setVersion((v) => v + 1);
+        }}
+      />
     );
   }
 
@@ -918,7 +1036,7 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
                               }
                               onClick={() => {
                                 if (isReview) {
-                                  launchUnitReviewTest(activeUnit);
+                                  void launchUnitReviewTest(activeUnit);
                                 } else if (node.academyParagraphId && node.academyParagraphGrade) {
                                   void openAcademyParagraphFromPath(node.academyParagraphGrade, node.academyParagraphId);
                                 } else {
@@ -955,7 +1073,9 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
                             <span>{node.title}</span>
                             {node.academyParagraphId && (
                               <span style={{ display: 'block', fontSize: 10.5, fontWeight: 700, color: '#0284c7', marginTop: 2 }}>
-                                {t('Оқулық · Үй тапсырмасы · Тест', 'Урок · ДЗ · Тест')}
+                                {node.hasMap
+                                  ? t(`🗺️ Карта · Конспект · Тест${node.quizCount ? ` (${node.quizCount})` : ''}`, `🗺️ Карта · Урок · Тест${node.quizCount ? ` (${node.quizCount})` : ''}`)
+                                  : t(`Конспект · Тренажер · Тест${node.quizCount ? ` (${node.quizCount})` : ''}`, `Урок · Тренажёр · Тест${node.quizCount ? ` (${node.quizCount})` : ''}`)}
                               </span>
                             )}
                           </div>

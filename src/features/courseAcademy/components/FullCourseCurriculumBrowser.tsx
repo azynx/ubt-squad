@@ -220,7 +220,7 @@ export const FullCourseCurriculumBrowser: React.FC<FullCourseCurriculumBrowserPr
                     cursor: 'pointer',
                   }}
                 >
-                  {g} {t('сынып', 'класс')} {gMeta ? `(${gMeta.count} §)` : ''}
+                  {g} {t('сынып', 'класс')} {gMeta ? `(${gMeta.paragraphCount ?? gMeta.count ?? gMeta.toc.length} §)` : ''}
                 </button>
               );
             })}
@@ -266,7 +266,11 @@ export const FullCourseCurriculumBrowser: React.FC<FullCourseCurriculumBrowserPr
             <div style={{ fontSize: 11.5, color: '#cbd5e1', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 }}>
               <span>
                 📘 <strong>{selectedGrade} {t('сынып дереккөздері:', 'класс источники:')}</strong>{' '}
-                {gradeInfo.kkSource} {gradeInfo.ruSource ? `· ${gradeInfo.ruSource}` : ''}
+                {gradeInfo.sourceBookKk || gradeInfo.kkSource}{' '}
+                {(gradeInfo.sourceBookRu || gradeInfo.ruSource) &&
+                (gradeInfo.sourceBookRu || gradeInfo.ruSource) !== (gradeInfo.sourceBookKk || gradeInfo.kkSource)
+                  ? `· ${gradeInfo.sourceBookRu || gradeInfo.ruSource}`
+                  : ''}
               </span>
               <span>
                 {t(`Көрсетілді: ${visibleToc.length} параграф`, `Показано: ${visibleToc.length} параграфов`)}

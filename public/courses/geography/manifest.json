@@ -1,2313 +1,1703 @@
 {
   "subject": "geography",
-  "generatedAt": "2026-12-08T08:34:00.993Z",
-  "totalParagraphs": 252,
+  "titleKk": "География",
+  "titleRu": "География",
+  "generatedAt": "2026-12-14T03:07:30.656750+00:00",
+  "totalParagraphs": 150,
+  "totalQuestions": 882,
   "grades": [
     {
       "grade": 7,
-      "count": 37,
-      "kkSource": "Алматыкітап (2025)",
-      "ruSource": "",
+      "paragraphCount": 34,
+      "questionCount": 203,
+      "sourceBookKk": "7 сынып · Алматыкітап (2025) · Р. Қаратабанов",
+      "sourceBookRu": "7 сынып · Алматыкітап (2025) · Р. Қаратабанов",
       "toc": [
         {
           "id": "geography-g7-p1",
           "paragraphNum": "1",
-          "order": 1,
-          "titleKk": "География нені зерттейді?",
-          "titleRu": "География нені зерттейді?",
-          "wordCount": 1669,
-          "factsCount": 10
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Байметова Ж.Р., Саипов Ә.А., 2025",
+          "titleRu": "Байметова Ж.Р., Саипов Ә.А., 2025",
+          "wordCount": 687,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g7-p2–3",
-          "paragraphNum": "2–3",
-          "order": 2,
-          "titleKk": "География ғылымы қалай дамыды?",
-          "titleRu": "География ғылымы қалай дамыды?",
-          "wordCount": 2521,
-          "factsCount": 10
+          "id": "geography-g7-p2",
+          "paragraphNum": "2",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Географиялық білімнің маңызды екенін түсіну үшін келтірілген",
+          "titleRu": "Географиялық білімнің маңызды екенін түсіну үшін келтірілген",
+          "wordCount": 681,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g7-p3",
+          "paragraphNum": "3",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Басқа өсімдіктерге бұталы тоғайлар, шабындықтар, батпақтар,",
+          "titleRu": "Басқа өсімдіктерге бұталы тоғайлар, шабындықтар, батпақтар,",
+          "wordCount": 681,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g7-p4",
           "paragraphNum": "4",
-          "order": 4,
-          "titleKk": "Географиялық ақпаратты қайдан алуға болады?",
-          "titleRu": "Географиялық ақпаратты қайдан алуға болады?",
-          "wordCount": 3102,
-          "factsCount": 10
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Литосфераның сумен және ауамен өзара әрекеттеспейтін жері",
+          "titleRu": "Литосфераның сумен және ауамен өзара әрекеттеспейтін жері",
+          "wordCount": 680,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g7-p5",
+          "paragraphNum": "5",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Олармен географ-ғалымдар, зерттеушілер, табиғат зерттеушілері",
+          "titleRu": "Олармен географ-ғалымдар, зерттеушілер, табиғат зерттеушілері",
+          "wordCount": 686,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g7-p6",
           "paragraphNum": "6",
-          "order": 6,
-          "titleKk": "Далалық зерттеулерді қалай жүргізу керек?",
-          "titleRu": "Далалық зерттеулерді қалай жүргізу керек?",
-          "wordCount": 3745,
-          "factsCount": 10
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Оның еңбектері түркі халықтарының бай тілдік және мәдени мұрасын сақтауға үлкен үлес қосты",
+          "titleRu": "Оның еңбектері түркі халықтарының бай тілдік және мәдени мұрасын сақтауға үлкен үлес қосты",
+          "wordCount": 681,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g7-p8–9",
-          "paragraphNum": "8–9",
-          "order": 8,
-          "titleKk": "Географиядағы картасызбалардың маңыздылығы неде?",
-          "titleRu": "Географиядағы картасызбалардың маңыздылығы неде?",
-          "wordCount": 2542,
-          "factsCount": 10
+          "id": "geography-g7-p7",
+          "paragraphNum": "7",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Тынық, Үнді және Атлант мұхиттарынан өтті",
+          "titleRu": "Тынық, Үнді және Атлант мұхиттарынан өтті",
+          "wordCount": 684,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g7-p8",
+          "paragraphNum": "8",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Тақырып 8",
+          "titleRu": "Тақырып 8",
+          "wordCount": 680,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g7-p9",
+          "paragraphNum": "9",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Географиялық ақпаратты қамтитын дереккөздер",
+          "titleRu": "Географиялық ақпаратты қамтитын дереккөздер",
+          "wordCount": 693,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g7-p10",
+          "paragraphNum": "10",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Географиялық нысандардың қасиеттерін",
+          "titleRu": "Географиялық нысандардың қасиеттерін",
+          "wordCount": 685,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g7-p11",
           "paragraphNum": "11",
-          "order": 11,
-          "titleKk": "Географиялық мәліметті қалай топтастыруға болады?",
-          "titleRu": "Географиялық мәліметті қалай топтастыруға болады?",
-          "wordCount": 908,
-          "factsCount": 10
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Ғалымдардың болжауынша, 2050 жылға қарай кейбір елдерде бір",
+          "titleRu": "Ғалымдардың болжауынша, 2050 жылға қарай кейбір елдерде бір",
+          "wordCount": 681,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g7-p12",
           "paragraphNum": "12",
-          "order": 12,
-          "titleKk": "Жердің ішкі құрылымы неден тұрады?",
-          "titleRu": "Жердің ішкі құрылымы неден тұрады?",
-          "wordCount": 1488,
-          "factsCount": 10
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Шағын заттар",
+          "titleRu": "Шағын заттар",
+          "wordCount": 681,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g7-p13",
           "paragraphNum": "13",
-          "order": 13,
-          "titleKk": "Литосфераның құрылысы қандай?",
-          "titleRu": "Литосфераның құрылысы қандай?",
-          "wordCount": 1314,
-          "factsCount": 10
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Далалық зерттеулерді қалай жүргізу керек? 6",
+          "titleRu": "Далалық зерттеулерді қалай жүргізу керек? 6",
+          "wordCount": 680,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g7-p14",
           "paragraphNum": "14",
-          "order": 14,
-          "titleKk": "Литосфералық тақталар қалай қозғалады?",
-          "titleRu": "Литосфералық тақталар қалай қозғалады?",
-          "wordCount": 959,
-          "factsCount": 10
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Далалық зерттеулерді жүргізуге арналған құралдар",
+          "titleRu": "Далалық зерттеулерді жүргізуге арналған құралдар",
+          "wordCount": 684,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g7-p15–16",
-          "paragraphNum": "15–16",
-          "order": 15,
-          "titleKk": "Литосферадағы қозғалыстар несімен қауіпті?",
-          "titleRu": "Литосферадағы қозғалыстар несімен қауіпті?",
-          "wordCount": 2417,
-          "factsCount": 10
+          "id": "geography-g7-p15",
+          "paragraphNum": "15",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "(22-сурет)",
+          "titleRu": "(22-сурет)",
+          "wordCount": 684,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g7-p16",
+          "paragraphNum": "16",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Географиялық нысандарда алуан түрлі құбылыстар мен үдерістер",
+          "titleRu": "Географиялық нысандарда алуан түрлі құбылыстар мен үдерістер",
+          "wordCount": 685,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g7-p17",
           "paragraphNum": "17",
-          "order": 17,
-          "titleKk": "Атмосфера неден тұрады?",
-          "titleRu": "Атмосфера неден тұрады?",
-          "wordCount": 944,
-          "factsCount": 10
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Тақырып 17",
+          "titleRu": "Тақырып 17",
+          "wordCount": 695,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g7-p18–19",
-          "paragraphNum": "18–19",
-          "order": 18,
-          "titleKk": "Ауа райы қалай және не себепті өзгереді?",
-          "titleRu": "Ауа райы қалай және не себепті өзгереді?",
-          "wordCount": 2950,
-          "factsCount": 10
+          "id": "geography-g7-p18",
+          "paragraphNum": "18",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Зертханалық талдаулар",
+          "titleRu": "Зертханалық талдаулар",
+          "wordCount": 680,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g7-p20–21",
-          "paragraphNum": "20–21",
-          "order": 20,
-          "titleKk": "Ауа райы қалай қалыптасады?",
-          "titleRu": "Ауа райы қалай қалыптасады?",
-          "wordCount": 1485,
-          "factsCount": 10
+          "id": "geography-g7-p19",
+          "paragraphNum": "19",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Цикл – оқиға, үдеріс немесе құбылыстардың кезеңдік қайталанып",
+          "titleRu": "Цикл – оқиға, үдеріс немесе құбылыстардың кезеңдік қайталанып",
+          "wordCount": 686,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g7-p22–23",
-          "paragraphNum": "22–23",
-          "order": 22,
-          "titleKk": "Қолайсыз атмосфералық құбылыстардан қалай сақтануға болады?",
-          "titleRu": "Қолайсыз атмосфералық құбылыстардан қалай сақтануға болады?",
-          "wordCount": 2716,
-          "factsCount": 10
+          "id": "geography-g7-p20",
+          "paragraphNum": "20",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Сабақтың мақсаты: картадан географиялық",
+          "titleRu": "Сабақтың мақсаты: картадан географиялық",
+          "wordCount": 681,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g7-p21",
+          "paragraphNum": "21",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "«Көрсеткіштегі» әрбір географиялық атауға карта бетінің",
+          "titleRu": "«Көрсеткіштегі» әрбір географиялық атауға карта бетінің",
+          "wordCount": 681,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g7-p22",
+          "paragraphNum": "22",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Топтастыру кезінде бір ережені сақтау керек. Кез келген нысан,",
+          "titleRu": "Топтастыру кезінде бір ережені сақтау керек. Кез келген нысан,",
+          "wordCount": 685,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g7-p23",
+          "paragraphNum": "23",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Ертіс – кеме жүзуге қолайлы өзен",
+          "titleRu": "Ертіс – кеме жүзуге қолайлы өзен",
+          "wordCount": 691,
+          "quizCount": 5,
+          "hasMap": true
         },
         {
           "id": "geography-g7-p24",
           "paragraphNum": "24",
-          "order": 24,
-          "titleKk": "Гидросфера қалай құрылған?",
-          "titleRu": "Гидросфера қалай құрылған?",
-          "wordCount": 532,
-          "factsCount": 10
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Астеносфера дегеніміз – литосферадан төмен орналасқан жердің",
+          "titleRu": "Астеносфера дегеніміз – литосферадан төмен орналасқан жердің",
+          "wordCount": 688,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g7-p25",
           "paragraphNum": "25",
-          "order": 25,
-          "titleKk": "Барлығы бірдей сумен қамтамасыз етілген бе?",
-          "titleRu": "Барлығы бірдей сумен қамтамасыз етілген бе?",
-          "wordCount": 1145,
-          "factsCount": 10
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Литосфера тақталары тарайтын жерлерде сызаттар пайда болып,",
+          "titleRu": "Литосфера тақталары тарайтын жерлерде сызаттар пайда болып,",
+          "wordCount": 689,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g7-p26",
           "paragraphNum": "26",
-          "order": 26,
-          "titleKk": "Дүниежүзілік мұхиттың суы біртекті ме?",
-          "titleRu": "Дүниежүзілік мұхиттың суы біртекті ме?",
-          "wordCount": 1874,
-          "factsCount": 10
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Тәжірибе барысында үлгілердің дене пішінінің өзгеруін бақыла",
+          "titleRu": "Тәжірибе барысында үлгілердің дене пішінінің өзгеруін бақыла",
+          "wordCount": 686,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g7-p27",
           "paragraphNum": "27",
-          "order": 27,
-          "titleKk": "Мұхит суының неше негізгі қасиеті бар?",
-          "titleRu": "Мұхит суының неше негізгі қасиеті бар?",
-          "wordCount": 1156,
-          "factsCount": 10
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Тақырып бойынша иллюстрация көрсету арқылы әңгімеле",
+          "titleRu": "Тақырып бойынша иллюстрация көрсету арқылы әңгімеле",
+          "wordCount": 687,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g7-p28",
           "paragraphNum": "28",
-          "order": 28,
-          "titleKk": "Мұхиттағы су қалай қозғалады?",
-          "titleRu": "Мұхиттағы су қалай қозғалады?",
-          "wordCount": 1162,
-          "factsCount": 10
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Ығысып жылжу немесе параллель қозғалыс",
+          "titleRu": "Ығысып жылжу немесе параллель қозғалыс",
+          "wordCount": 700,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g7-p29–30",
-          "paragraphNum": "29–30",
-          "order": 29,
-          "titleKk": "Мұхиттағы апаттардан қалай сақтану керек?",
-          "titleRu": "Мұхиттағы апаттардан қалай сақтану керек?",
-          "wordCount": 1665,
-          "factsCount": 10
+          "id": "geography-g7-p29",
+          "paragraphNum": "29",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Жер сілкінісінің қарқындылығы мен салдары",
+          "titleRu": "Жер сілкінісінің қарқындылығы мен салдары",
+          "wordCount": 680,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g7-p31–32",
-          "paragraphNum": "31–32",
-          "order": 31,
-          "titleKk": "Дүниежүзілік мұхитты қалай қорғауға болады?",
-          "titleRu": "Дүниежүзілік мұхитты қалай қорғауға болады?",
-          "wordCount": 3557,
-          "factsCount": 10
+          "id": "geography-g7-p30",
+          "paragraphNum": "30",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Жер сілкінісі – қауіпті табиғи құбылыс, сондықтан қауіпті",
+          "titleRu": "Жер сілкінісі – қауіпті табиғи құбылыс, сондықтан қауіпті",
+          "wordCount": 686,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g7-p33–34",
-          "paragraphNum": "33–34",
-          "order": 33,
-          "titleKk": "Биосфераның құрылысы қандай?",
-          "titleRu": "Биосфераның құрылысы қандай?",
-          "wordCount": 469,
-          "factsCount": 10
+          "id": "geography-g7-p31",
+          "paragraphNum": "31",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Тектоникалық",
+          "titleRu": "Тектоникалық",
+          "wordCount": 681,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g7-p35",
-          "paragraphNum": "35",
-          "order": 35,
-          "titleKk": "Туған өлкенің флорасы мен фаунасы туралы не білеміз?",
-          "titleRu": "Туған өлкенің флорасы мен фаунасы туралы не білеміз?",
-          "wordCount": 885,
-          "factsCount": 10
+          "id": "geography-g7-p32",
+          "paragraphNum": "32",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Атмосфералық ауа – маңызды табиғи ресурстардың бірі, онсыз",
+          "titleRu": "Атмосфералық ауа – маңызды табиғи ресурстардың бірі, онсыз",
+          "wordCount": 688,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g7-p36–37",
-          "paragraphNum": "36–37",
-          "order": 36,
-          "titleKk": "Топырақтың бірегейлігі неде?",
-          "titleRu": "Топырақтың бірегейлігі неде?",
-          "wordCount": 1238,
-          "factsCount": 10
+          "id": "geography-g7-p33",
+          "paragraphNum": "33",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Жаһандық бақылау жүйесі",
+          "titleRu": "Жаһандық бақылау жүйесі",
+          "wordCount": 682,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g7-p38–39",
-          "paragraphNum": "38–39",
-          "order": 38,
-          "titleKk": "Еліміздің топырағы туралы бізге не мәлім?",
-          "titleRu": "Еліміздің топырағы туралы бізге не мәлім?",
-          "wordCount": 1302,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g7-p40–41",
-          "paragraphNum": "40–41",
-          "order": 40,
-          "titleKk": "Топырақты неден қорғау қажет?",
-          "titleRu": "Топырақты неден қорғау қажет?",
-          "wordCount": 2616,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g7-p42–43",
-          "paragraphNum": "42–43",
-          "order": 42,
-          "titleKk": "Табиғат компоненттері өзара әрекеттескенде не болады?",
-          "titleRu": "Табиғат компоненттері өзара әрекеттескенде не болады?",
-          "wordCount": 892,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g7-p44–45",
-          "paragraphNum": "44–45",
-          "order": 44,
-          "titleKk": "Табиғи-аумақтық кешендердің көптүрлілігі неден көрінеді?",
-          "titleRu": "Табиғи-аумақтық кешендердің көптүрлілігі неден көрінеді?",
-          "wordCount": 1779,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g7-p46–47",
-          "paragraphNum": "46–47",
-          "order": 46,
-          "titleKk": "Дүниежүзінің этнолингвистикалық бейнесі қалай көрінеді?",
-          "titleRu": "Дүниежүзінің этнолингвистикалық бейнесі қалай көрінеді?",
-          "wordCount": 1673,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g7-p48–49",
-          "paragraphNum": "48–49",
-          "order": 48,
-          "titleKk": "Дүниежүзінің діни алуан түрлілігі неден көрінеді?",
-          "titleRu": "Дүниежүзінің діни алуан түрлілігі неден көрінеді?",
-          "wordCount": 1092,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g7-p50–51",
-          "paragraphNum": "50–51",
-          "order": 50,
-          "titleKk": "Ғаламшарда аймақтар қалай қалыптасады?",
-          "titleRu": "Ғаламшарда аймақтар қалай қалыптасады?",
-          "wordCount": 8229,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g7-p58–59",
-          "paragraphNum": "58–59",
-          "order": 58,
-          "titleKk": "Транспорт инфрақұрылымы қаншалықты маңызды?",
-          "titleRu": "Транспорт инфрақұрылымы қаншалықты маңызды?",
-          "wordCount": 1292,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g7-p60–61",
-          "paragraphNum": "60–61",
-          "order": 60,
-          "titleKk": "Әлеуметтік инфрақұрылымның қажеттілігі неде?",
-          "titleRu": "Әлеуметтік инфрақұрылымның қажеттілігі неде?",
-          "wordCount": 1374,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g7-p62–63",
-          "paragraphNum": "62–63",
-          "order": 62,
-          "titleKk": "Ауылшаруашылығы мен өнеркәсіп не өндіреді?",
-          "titleRu": "Ауылшаруашылығы мен өнеркәсіп не өндіреді?",
-          "wordCount": 1267,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g7-p64–65",
-          "paragraphNum": "64–65",
-          "order": 64,
-          "titleKk": "Елдің мекенжайын қалай білуге болады?",
-          "titleRu": "Елдің мекенжайын қалай білуге болады?",
-          "wordCount": 1617,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g7-p66–67",
-          "paragraphNum": "66–67",
-          "order": 66,
-          "titleKk": "Географиялық жағдай ел экономикасына қалай ықпал етеді?",
-          "titleRu": "Географиялық жағдай ел экономикасына қалай ықпал етеді?",
-          "wordCount": 1646,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g7-p68",
-          "paragraphNum": "68",
-          "order": 68,
-          "titleKk": "Географиялық білім қандай мақсатта керек?",
-          "titleRu": "Географиялық білім қандай мақсатта керек?",
-          "wordCount": 1670,
-          "factsCount": 10
+          "id": "geography-g7-p34",
+          "paragraphNum": "34",
+          "chapterTitleKk": "7-сынып · Негізгі бөлім",
+          "chapterTitleRu": "7-сынып · Негізгі бөлім",
+          "titleKk": "Тәжірибе жүргіз және «Ауа температурасының өзгеруі неге тәуелді?» деген сұраққа жауап бер",
+          "titleRu": "Тәжірибе жүргіз және «Ауа температурасының өзгеруі неге тәуелді?» деген сұраққа жауап бер",
+          "wordCount": 690,
+          "quizCount": 6,
+          "hasMap": true
         }
       ]
     },
     {
       "grade": 8,
-      "count": 41,
-      "kkSource": "Алматыкітап (2025)",
-      "ruSource": "Алматыкітап (2025)",
+      "paragraphCount": 14,
+      "questionCount": 82,
+      "sourceBookKk": "8 сынып · Алматыкітап (2025) · Р. Қаратабанов",
+      "sourceBookRu": "8 кл. · Алматыкітап (2025) · Р. Карабанов",
       "toc": [
-        {
-          "id": "geography-g8-p1",
-          "paragraphNum": "1",
-          "order": 1,
-          "titleKk": "География ғылымының салалары",
-          "titleRu": "Отрасли географической науки",
-          "wordCount": 3275,
-          "factsCount": 10
-        },
         {
           "id": "geography-g8-p2",
           "paragraphNum": "2",
-          "order": 2,
-          "titleKk": "Методы географических исследований",
-          "titleRu": "Методы географических исследований",
-          "wordCount": 1817,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p3",
-          "paragraphNum": "3",
-          "order": 3,
-          "titleKk": "Географиялық деректерді өңдеу және талдау",
-          "titleRu": "Обработка и анализ географических данных",
-          "wordCount": 2682,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p4",
-          "paragraphNum": "4",
-          "order": 4,
-          "titleKk": "Зерттеу нәтижелерін ұсыну формалары",
-          "titleRu": "Формы представления результатов исследований",
-          "wordCount": 5649,
-          "factsCount": 10
+          "chapterTitleKk": "8-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел 2. КАРТОГРАФИЯ И ГЕОГРАФИЧЕСКИЕ БАЗЫ ДАННЫХ",
+          "titleKk": "Ортақ белгілері бар нысандарды салыстыру қажет. Салыстыру нысандардың неғұрлым маңызды ерекшеліктері бойынша жүргіз",
+          "titleRu": "Исследования и исследователи",
+          "wordCount": 9362,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g8-p7",
           "paragraphNum": "7",
-          "order": 7,
-          "titleKk": "Мені географиялы жетістіктерім",
-          "titleRu": "Мои географические достижения",
-          "wordCount": 430,
-          "factsCount": 10
+          "chapterTitleKk": "8-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел 2. КАРТОГРАФИЯ И ГЕОГРАФИЧЕСКИЕ БАЗЫ ДАННЫХ",
+          "titleKk": "БӨЛІМ 1 Географиялық зерттеу әдістері",
+          "titleRu": "Географические карты",
+          "wordCount": 705,
+          "quizCount": 5,
+          "hasMap": true
         },
         {
-          "id": "geography-g8-p8",
-          "paragraphNum": "8",
-          "order": 8,
-          "titleKk": "Жер бедері түрлерінің жіктелуі",
-          "titleRu": "Классификация форм рельефа",
-          "wordCount": 6562,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p11",
-          "paragraphNum": "11",
-          "order": 11,
-          "titleKk": "Классификация горных пород и минералов",
-          "titleRu": "Классификация горных пород и минералов",
-          "wordCount": 3038,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p12",
-          "paragraphNum": "12",
-          "order": 12,
-          "titleKk": "Пайдалы қазбалардың таралу заңдылықтары",
-          "titleRu": "Пайдалы қазбалардың таралу заңдылықтары",
-          "wordCount": 1267,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p13",
-          "paragraphNum": "13",
-          "order": 13,
-          "titleKk": "Тау жыныстары мен минералдардың қасиеттері",
-          "titleRu": "Свойства горных пород и минералов",
-          "wordCount": 1164,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p14",
-          "paragraphNum": "14",
-          "order": 14,
-          "titleKk": "Геохронология",
-          "titleRu": "Геохронология",
-          "wordCount": 3741,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p16",
-          "paragraphNum": "16",
-          "order": 16,
-          "titleKk": "Мені географиялы жетістіктерім",
-          "titleRu": "Мои географические достижения",
-          "wordCount": 769,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p17",
-          "paragraphNum": "17",
-          "order": 17,
-          "titleKk": "Климат түзуші түрткіжайттар",
-          "titleRu": "Климатообразующие факторы",
-          "wordCount": 2185,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p18",
-          "paragraphNum": "18",
-          "order": 18,
-          "titleKk": "Атмосфераның ғаламдық айналымы",
-          "titleRu": "Глобальная циркуляция атмосферы",
-          "wordCount": 2280,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p19",
-          "paragraphNum": "19",
-          "order": 19,
-          "titleKk": "Климаттық белдеулер",
-          "titleRu": "Климатические пояса",
-          "wordCount": 2163,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p20",
-          "paragraphNum": "20",
-          "order": 20,
-          "titleKk": "Материктер климатының ерекшеліктері",
-          "titleRu": "Особенности климата материков",
-          "wordCount": 1424,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p21",
-          "paragraphNum": "21",
-          "order": 21,
-          "titleKk": "Климат және адам",
-          "titleRu": "Климат и человек",
-          "wordCount": 2463,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p22",
-          "paragraphNum": "22",
-          "order": 22,
-          "titleKk": "Құрлықтағы сулардың түрлері мен қалыптасуы",
-          "titleRu": "Виды и формирование вод суши",
-          "wordCount": 1953,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p23",
-          "paragraphNum": "23",
-          "order": 23,
-          "titleKk": "Құрлық суларының шаруашылық маңызы",
-          "titleRu": "Хозяйственное значение вод суши",
-          "wordCount": 1224,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p24",
-          "paragraphNum": "24",
-          "order": 24,
-          "titleKk": "Өзен аңғарының құрылымы",
-          "titleRu": "Строение речной долины",
-          "wordCount": 1176,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p25",
-          "paragraphNum": "25",
-          "order": 25,
-          "titleKk": "Өзендердің гидрологиялық режимі",
-          "titleRu": "Гидрологический режим рек",
-          "wordCount": 1724,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p26",
-          "paragraphNum": "26",
-          "order": 26,
-          "titleKk": "Көлдер мен мұздықтар",
-          "titleRu": "Озера и ледники",
-          "wordCount": 1818,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p27",
-          "paragraphNum": "27",
-          "order": 27,
-          "titleKk": "Құрлық суларының экологиялық мәселелері",
-          "titleRu": "Экологические проблемы вод суши",
-          "wordCount": 1469,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p28",
-          "paragraphNum": "28",
-          "order": 28,
-          "titleKk": "Су апаттары",
-          "titleRu": "Водные бедствия",
-          "wordCount": 3164,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p29",
-          "paragraphNum": "29",
-          "order": 29,
-          "titleKk": "Табиғат зоналары және биіктік белдеулері",
-          "titleRu": "Природные зоны и высотные пояса",
-          "wordCount": 1905,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p30",
-          "paragraphNum": "30",
-          "order": 30,
-          "titleKk": "Материктердің табиғат зоналары",
-          "titleRu": "Природные зоны материков",
-          "wordCount": 1604,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p31",
-          "paragraphNum": "31",
-          "order": 31,
-          "titleKk": "Мұхиттардың органикалық әлемі",
-          "titleRu": "Органический мир океанов",
-          "wordCount": 1064,
-          "factsCount": 10
+          "id": "geography-g8-p15",
+          "paragraphNum": "15",
+          "chapterTitleKk": "8-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел 3. ФИЗИЧЕСКАЯ ГЕОГРАФИЯ",
+          "titleKk": "Жұмыстың барысы",
+          "titleRu": "Географические базы данных",
+          "wordCount": 24312,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g8-p32",
           "paragraphNum": "32",
-          "order": 32,
-          "titleKk": "Өсімдіктер мен жануарлар дүниесін қорғау",
-          "titleRu": "Охрана растительного и животного мира",
-          "wordCount": 1649,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p33–34",
-          "paragraphNum": "33–34",
-          "order": 33,
-          "titleKk": "Строение и состав географической оболочки",
-          "titleRu": "Строение и состав географической оболочки",
-          "wordCount": 1027,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p35-36",
-          "paragraphNum": "35-36",
-          "order": 35,
-          "titleKk": "Географиялық қабықтың заңдылықтары",
-          "titleRu": "Закономерности географической оболочки",
-          "wordCount": 1258,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p37",
-          "paragraphNum": "37",
-          "order": 37,
-          "titleKk": "Мені географиялы жетістіктерім",
-          "titleRu": "Мои географические достижения",
-          "wordCount": 568,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p38-39",
-          "paragraphNum": "38-39",
-          "order": 38,
-          "titleKk": "Халық санағы",
-          "titleRu": "Перепись населения",
-          "wordCount": 1587,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p40-41",
-          "paragraphNum": "40-41",
-          "order": 40,
-          "titleKk": "Халықтың ұдайы өсу типі",
-          "titleRu": "Типы воспроизводства населения",
-          "wordCount": 4128,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p44-45",
-          "paragraphNum": "44-45",
-          "order": 44,
-          "titleKk": "Демографиялық мәселелер",
-          "titleRu": "Демографические проблемы",
-          "wordCount": 1061,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p46-47",
-          "paragraphNum": "46-47",
-          "order": 46,
-          "titleKk": "Демографиялық саясат",
-          "titleRu": "Демографическая политика",
-          "wordCount": 760,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p48",
-          "paragraphNum": "48",
-          "order": 48,
-          "titleKk": "Мені географиялы жетістіктерім",
-          "titleRu": "Мои географические достижения",
-          "wordCount": 6121,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p54",
-          "paragraphNum": "54",
-          "order": 54,
-          "titleKk": "Мені географиялы жетістіктерім",
-          "titleRu": "Мои географические достижения",
-          "wordCount": 5891,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g8-p60",
-          "paragraphNum": "60",
-          "order": 60,
-          "titleKk": "Характеристика отраслей мирового хозяйства",
-          "titleRu": "Характеристика отраслей мирового хозяйства",
-          "wordCount": 1867,
-          "factsCount": 10
+          "chapterTitleKk": "8-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел 3. ФИЗИЧЕСКАЯ ГЕОГРАФИЯ",
+          "titleKk": "Оқулықпен жұмыс ерекшеліктері",
+          "titleRu": "Литосфера",
+          "wordCount": 24149,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g8-p61",
           "paragraphNum": "61",
-          "order": 61,
-          "titleKk": "Мені географиялы жетістіктерім",
-          "titleRu": "Мои географические достижения",
-          "wordCount": 4725,
-          "factsCount": 10
+          "chapterTitleKk": "8-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел 3. ФИЗИЧЕСКАЯ ГЕОГРАФИЯ",
+          "titleKk": "Сабақтың мақсаты",
+          "titleRu": "Атмосфера",
+          "wordCount": 35296,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g8-p65-66",
-          "paragraphNum": "65-66",
-          "order": 65,
-          "titleKk": "Саяси интеграция",
-          "titleRu": "Политическая интеграция",
-          "wordCount": 1444,
-          "factsCount": 10
+          "id": "geography-g8-p3_3",
+          "paragraphNum": "3.3",
+          "chapterTitleKk": "Раздел 3. ФИЗИЧЕСКАЯ ГЕОГРАФИЯ",
+          "chapterTitleRu": "Раздел 3. ФИЗИЧЕСКАЯ ГЕОГРАФИЯ",
+          "titleKk": "Гидросфера",
+          "titleRu": "Гидросфера",
+          "wordCount": 10673,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g8-p67",
-          "paragraphNum": "67",
-          "order": 67,
-          "titleKk": "Мені географиялы жетістіктерім",
-          "titleRu": "Мои географические достижения",
-          "wordCount": 543,
-          "factsCount": 10
+          "id": "geography-g8-p3_4",
+          "paragraphNum": "3.4",
+          "chapterTitleKk": "Раздел 3. ФИЗИЧЕСКАЯ ГЕОГРАФИЯ",
+          "chapterTitleRu": "Раздел 3. ФИЗИЧЕСКАЯ ГЕОГРАФИЯ",
+          "titleKk": "Биосфера",
+          "titleRu": "Биосфера",
+          "wordCount": 6300,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g8-p68",
-          "paragraphNum": "68",
-          "order": 68,
-          "titleKk": "Мені географиялы жылым",
-          "titleRu": "Мой географический год",
-          "wordCount": 1717,
-          "factsCount": 10
+          "id": "geography-g8-p3_5",
+          "paragraphNum": "3.5",
+          "chapterTitleKk": "Раздел 4. СОЦИАЛЬНАЯ ГЕОГРАФИЯ",
+          "chapterTitleRu": "Раздел 4. СОЦИАЛЬНАЯ ГЕОГРАФИЯ",
+          "titleKk": "Природно-территориальные комплексы",
+          "titleRu": "Природно-территориальные комплексы",
+          "wordCount": 3092,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g8-p4_1",
+          "paragraphNum": "4.1",
+          "chapterTitleKk": "Раздел 4. СОЦИАЛЬНАЯ ГЕОГРАФИЯ",
+          "chapterTitleRu": "Раздел 4. СОЦИАЛЬНАЯ ГЕОГРАФИЯ",
+          "titleKk": "География населения",
+          "titleRu": "География населения",
+          "wordCount": 5891,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g8-p5_1",
+          "paragraphNum": "5.1",
+          "chapterTitleKk": "Раздел 5. ЭКОНОМИЧЕСКАЯ ГЕОГРАФИЯ",
+          "chapterTitleRu": "Раздел 5. ЭКОНОМИЧЕСКАЯ ГЕОГРАФИЯ",
+          "titleKk": "Природные ресурсы",
+          "titleRu": "Природные ресурсы",
+          "wordCount": 3664,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g8-p5_2",
+          "paragraphNum": "5.2",
+          "chapterTitleKk": "Раздел 5. ЭКОНОМИЧЕСКАЯ ГЕОГРАФИЯ",
+          "chapterTitleRu": "Раздел 5. ЭКОНОМИЧЕСКАЯ ГЕОГРАФИЯ",
+          "titleKk": "Социально-экономические ресурсы",
+          "titleRu": "Социально-экономические ресурсы",
+          "wordCount": 1376,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g8-p5_3",
+          "paragraphNum": "5.3",
+          "chapterTitleKk": "Раздел 6. CТРАНОВЕДЕНИЕ С ОСНОВАМИ",
+          "chapterTitleRu": "Раздел 6. CТРАНОВЕДЕНИЕ С ОСНОВАМИ",
+          "titleKk": "Отраслевая и территориальная структура мирового хозяйства",
+          "titleRu": "Отраслевая и территориальная структура мирового хозяйства",
+          "wordCount": 5249,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g8-p6_1",
+          "paragraphNum": "6.1",
+          "chapterTitleKk": "Раздел 6. CТРАНОВЕДЕНИЕ С ОСНОВАМИ",
+          "chapterTitleRu": "Раздел 6. CТРАНОВЕДЕНИЕ С ОСНОВАМИ",
+          "titleKk": "Страны мира",
+          "titleRu": "Страны мира",
+          "wordCount": 6899,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g8-p47",
+          "paragraphNum": "47",
+          "chapterTitleKk": "Раздел 5. ЭКОНОМИЧЕСКАЯ ГЕОГРАФИЯ",
+          "chapterTitleRu": "Раздел 5. ЭКОНОМИЧЕСКАЯ ГЕОГРАФИЯ",
+          "titleKk": "Самостоятельно изучите третью страну по вашему выбору. Оформите свои предложения в виде документа с определением це",
+          "titleRu": "Самостоятельно изучите третью страну по вашему выбору. Оформите свои предложения в виде документа с определением це",
+          "wordCount": 804,
+          "quizCount": 6,
+          "hasMap": true
         }
       ]
     },
     {
       "grade": 9,
-      "count": 33,
-      "kkSource": "Алматыкітап (2024)",
-      "ruSource": "Алматыкітап (2024)",
+      "paragraphCount": 34,
+      "questionCount": 201,
+      "sourceBookKk": "9-сынып · Мектеп (2024) · Мектеп 2024 Ш. Толыбекова 1-бөлім",
+      "sourceBookRu": "9 кл. · Мектеп (2024) · Мектеп 2024 Ш. Толыбекова Part 1",
       "toc": [
         {
           "id": "geography-g9-p1",
           "paragraphNum": "1",
-          "order": 1,
-          "titleKk": "Заманауи географиялық зерттеулер",
-          "titleRu": "Современные географические исследования",
-          "wordCount": 995,
-          "factsCount": 10
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел I. М етоды географических исследований",
+          "titleKk": "Қазақстандық географтардың зерттеулері",
+          "titleRu": "Исследования казахстанских географов",
+          "wordCount": 2141,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g9-p2",
           "paragraphNum": "2",
-          "order": 2,
-          "titleKk": "Қазақстандық географтардың зерттеулері",
-          "titleRu": "Исследования казахстанских географов",
-          "wordCount": 4231,
-          "factsCount": 10
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел I. М етоды географических исследований",
+          "titleKk": "Географиялық зерттеулердің қазіргі таңдағы өзекті мәселелері",
+          "titleRu": "Современные актуальные проблемы исследования географической науки",
+          "wordCount": 2000,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g9-p3",
           "paragraphNum": "3",
-          "order": 3,
-          "titleKk": "Номинация географических объектов и явлений",
-          "titleRu": "Номинация географических объектов и явлений",
-          "wordCount": 2615,
-          "factsCount": 10
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Географиялық нысандар мен құбылыстарды номинациялаудың ерекшеліктері",
+          "titleRu": "Ключевые слова",
+          "wordCount": 1009,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g9-p4",
+          "paragraphNum": "4",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел II. Картография и географические базы данных",
+          "titleKk": "Зерттеу нәтижелерін ұсынудың академиялық формалары",
+          "titleRu": "Академические формы представления результатов исследования",
+          "wordCount": 848,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g9-p5",
           "paragraphNum": "5",
-          "order": 5,
-          "titleKk": "Менің географиялық жетістіктерім",
-          "titleRu": "Мои географические достижения",
-          "wordCount": 1515,
-          "factsCount": 10
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел II. Картография и географические базы данных",
+          "titleKk": "Қазақстандық маңызды географиялық нысандарды, үдерістер мен құбылыстарды картадан көрсету тәсілдері",
+          "titleRu": "Приемы показа на карте географических объектов, явлений и процессов на территории Казахстана",
+          "wordCount": 1033,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g9-p6",
+          "paragraphNum": "6",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел II. Картография и географические базы данных",
+          "titleKk": "Жерді қашықтықтан зерделеу әдістері",
+          "titleRu": "Методы дистанционного зондирования Земли",
+          "wordCount": 829,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g9-p7",
           "paragraphNum": "7",
-          "order": 7,
-          "titleKk": "Менің географиялық жетістіктерім",
-          "titleRu": "Мои географические достижения",
-          "wordCount": 3042,
-          "factsCount": 10
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Геоақпараттық жүйелер технологиясын қолдану аясы",
+          "titleRu": "Сферы применения геоинформационных системных технологий",
+          "wordCount": 1365,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g9-p10-11",
-          "paragraphNum": "10-11",
-          "order": 10,
-          "titleKk": "Главные орографические объекты Казахстана",
-          "titleRu": "Главные орографические объекты Казахстана",
-          "wordCount": 2391,
-          "factsCount": 10
+          "id": "geography-g9-p8",
+          "paragraphNum": "8",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстан аумағы дамуының геологиялық тарихы",
+          "titleRu": "Геологическая история развития территории Казахстана",
+          "wordCount": 1468,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g9-p9",
+          "paragraphNum": "9",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Негізгі тектоникалық құрылымдар мен олардың Қазақстанның жер бедеріндегі көрінісі",
+          "titleRu": "Основные тектонические структуры и их отображение в рельефе Казахстана",
+          "wordCount": 1118,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g9-p10",
+          "paragraphNum": "10",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстан жазықтары",
+          "titleRu": "Равнины Казахстана",
+          "wordCount": 863,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g9-p11",
+          "paragraphNum": "11",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстан аумағындағы аласа таулар",
+          "titleRu": "Низкие горы на территории Казахстана",
+          "wordCount": 924,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g9-p12",
           "paragraphNum": "12",
-          "order": 12,
-          "titleKk": "Қазақ оронимдері",
-          "titleRu": "Казахские оронимы",
-          "wordCount": 1197,
-          "factsCount": 10
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстанның биік таулы аймақтары",
+          "titleRu": "Высокогорные территории Казахстана",
+          "wordCount": 1641,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g9-p13",
           "paragraphNum": "13",
-          "order": 13,
-          "titleKk": "Қазақстанның минералды ресурстары",
-          "titleRu": "Минеральные ресурсы Казахстана",
-          "wordCount": 2679,
-          "factsCount": 10
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстанның пайдалы қазбалары. Минералды ресурстар",
+          "titleRu": "Полезные ископаемые Казахстана — минеральные ресурсы страны",
+          "wordCount": 1011,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g9-p14_15",
+          "paragraphNum": "14–15",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстандағы минералдық ресурстарды өндіру мен өңдеудің негізгі орталықтары",
+          "titleRu": "Основные центры добычи и переработки минеральных ресурсов Казахстана",
+          "wordCount": 1324,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g9-p16",
           "paragraphNum": "16",
-          "order": 16,
-          "titleKk": "Менің географиялық жетістіктерім",
-          "titleRu": "Мои географические достижения",
-          "wordCount": 166,
-          "factsCount": 9
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстанның климаты. Негізгі климат қалыптастырушы факторлар. Күн радиациясы және оның түрлері",
+          "titleRu": "Климат Казахстана. Основные климатообразующие факторы. Солнечная радиация и ее виды",
+          "wordCount": 958,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g9-p17–18",
-          "paragraphNum": "17–18",
-          "order": 17,
-          "titleKk": "Климат түзуші түрткіжайттар",
-          "titleRu": "Климатообразующие факторы",
-          "wordCount": 5144,
-          "factsCount": 10
+          "id": "geography-g9-p17",
+          "paragraphNum": "17",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстан аумағында ауа температураларының таралуы",
+          "titleRu": "Распределение температуры воздуха на территории Казахстана",
+          "wordCount": 1142,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g9-p18",
+          "paragraphNum": "18",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстан аумағындағы атмосфера циркуляциясы",
+          "titleRu": "Циркуляция атмосферы на территории Казахстана",
+          "wordCount": 905,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g9-p19",
+          "paragraphNum": "19",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Атмосфераның жергілікті циркуляциясы. Қазақстан желдері",
+          "titleRu": "Местная циркуляция атмосферы. Ветры Казахстана",
+          "wordCount": 917,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g9-p20",
+          "paragraphNum": "20",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Атмосфералық жауын-шашынның таралуы. Ылғалдану коэффициенті",
+          "titleRu": "Распределение атмосферных осадков. Коэффициент увлажнения",
+          "wordCount": 1273,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g9-p21",
+          "paragraphNum": "21",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстандағы қолайсыз және қауіпті атмосфералық құбылыстар",
+          "titleRu": "Неблагоприятные и опасные атмосферные явления в Казахстане",
+          "wordCount": 976,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g9-p22",
+          "paragraphNum": "22",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Климаттық ресурстар",
+          "titleRu": "Климатические ресурсы",
+          "wordCount": 1095,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g9-p23",
           "paragraphNum": "23",
-          "order": 23,
-          "titleKk": "Менің географиялық жетістіктерім",
-          "titleRu": "Мои географические достижения",
-          "wordCount": 208,
-          "factsCount": 6
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстанның ішкі сулары. Қазақстанның өзендеріне жалпы сипаттама",
+          "titleRu": "Виды внутренних вод Казахстана. Общая характеристика рек",
+          "wordCount": 1203,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g9-p24–25",
+          "id": "geography-g9-p24_25",
           "paragraphNum": "24–25",
-          "order": 24,
-          "titleKk": "Қазақстандағы ішкі сулар",
-          "titleRu": "Внутренние воды Казахстана",
-          "wordCount": 2577,
-          "factsCount": 10
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстанның ірі өзендеріне сипаттама",
+          "titleRu": "Характеристика крупных рек Казахстана",
+          "wordCount": 2527,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g9-p26–27",
-          "paragraphNum": "26–27",
-          "order": 26,
-          "titleKk": "Қазақ гидронимдері",
-          "titleRu": "Казахские гидронимы",
-          "wordCount": 5560,
-          "factsCount": 10
+          "id": "geography-g9-p26",
+          "paragraphNum": "26",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстанның көлдері. Көлдердің шығу тегі мен табиғаты",
+          "titleRu": "Озера Казахстана. Происхождение и природа озер",
+          "wordCount": 1507,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g9-p29-30",
-          "paragraphNum": "29-30",
-          "order": 29,
-          "titleKk": "Экологические проблемы водных ресурсов",
-          "titleRu": "Экологические проблемы водных ресурсов",
-          "wordCount": 2267,
-          "factsCount": 10
+          "id": "geography-g9-p27",
+          "paragraphNum": "27",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Мұздықтар мен көпжылдық тоңдар. Жерасты сулары",
+          "titleRu": "Ледники и вечная мерзлота. Подземные воды",
+          "wordCount": 1373,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g9-p28",
+          "paragraphNum": "28",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстанның су ресурстарына экономикалық баға беру",
+          "titleRu": "Экономическая оценка водных ресурсов Казахстана",
+          "wordCount": 953,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g9-p29",
+          "paragraphNum": "29",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстанның су ресурстарының экологиялық мәселелері",
+          "titleRu": "Экологические проблемы водных ресурсов Казахстана",
+          "wordCount": 967,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g9-p30",
+          "paragraphNum": "30",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстан ішкі суларының геосаяси мәселелері",
+          "titleRu": "Геополитические проблемы внутренних вод Казахстана",
+          "wordCount": 1227,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g9-p31",
+          "paragraphNum": "31",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстандағы табиғат зоналары және биіктік белдеулер",
+          "titleRu": "Природные зоны и высотные пояса в Казахстане",
+          "wordCount": 796,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g9-p32",
           "paragraphNum": "32",
-          "order": 32,
-          "titleKk": "Менің географиялық жетістіктерім",
-          "titleRu": "Мои географические достижения",
-          "wordCount": 1881,
-          "factsCount": 10
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстанның ерекше қорғалатын аумақтары",
+          "titleRu": "Особо охраняемые территории Казахстана",
+          "wordCount": 1521,
+          "quizCount": 6,
+          "hasMap": true
+        },
+        {
+          "id": "geography-g9-p33",
+          "paragraphNum": "33",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Ноосфераның қалыптасуы. Қазақстанның ноосфераның қалыптасуына қосқан үлесі",
+          "titleRu": "Физико-географическое районирование территории Казахстана",
+          "wordCount": 842,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g9-p34",
           "paragraphNum": "34",
-          "order": 34,
-          "titleKk": "Қазақстанда табиғаттың қорғалуы",
-          "titleRu": "Охрана природы в Казахстане",
-          "wordCount": 1720,
-          "factsCount": 10
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстан аумағын физикалық-географиялық аудандастыру",
+          "titleRu": "Описание природно-территориальных комплексов равнин и низког орий Казахстана",
+          "wordCount": 452,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g9-p35",
           "paragraphNum": "35",
-          "order": 35,
-          "titleKk": "Менің географиялық жетістіктерім",
-          "titleRu": "Мои географические достижения",
-          "wordCount": 2019,
-          "factsCount": 10
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел III. Физическая география",
+          "titleKk": "Қазақстанның жазықтары мен аласа таулы табиғиаумақтық кешендерінің сипаттамасы",
+          "titleRu": "Описание природно-территориальных комплексов высокогорных районов Казахстана",
+          "wordCount": 743,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g9-p38",
-          "paragraphNum": "38",
-          "order": 38,
-          "titleKk": "Менің географиялық жетістіктерім",
-          "titleRu": "Мои географические достижения",
-          "wordCount": 1635,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g9-p40–41",
-          "paragraphNum": "40–41",
-          "order": 40,
-          "titleKk": "Қазақстандағы көші-қон",
-          "titleRu": "Миграция населения в Казахстане",
-          "wordCount": 3173,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g9-p43",
-          "paragraphNum": "43",
-          "order": 43,
-          "titleKk": "Қазақстандағы демографиялық жағдай",
-          "titleRu": "Демографическая ситуация в Казахстане",
-          "wordCount": 3096,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g9-p44-45",
-          "paragraphNum": "44-45",
-          "order": 44,
-          "titleKk": "Населенные пункты в Казахстане. Ойконимы",
-          "titleRu": "Населенные пункты в Казахстане. Ойконимы",
-          "wordCount": 1990,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g9-p46",
-          "paragraphNum": "46",
-          "order": 46,
-          "titleKk": "Қазақстандағы урбандалу үдерісі",
-          "titleRu": "Процесс урбанизации в Казахстане",
-          "wordCount": 1640,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g9-p47",
-          "paragraphNum": "47",
-          "order": 47,
-          "titleKk": "Менің географиялық жетістіктерім",
-          "titleRu": "Мои географические достижения",
-          "wordCount": 1057,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g9-p48",
-          "paragraphNum": "48",
-          "order": 48,
-          "titleKk": "Қазақстанның табиғи-ресурстық әлеуеті",
-          "titleRu": "Природно-ресурсный потенциал Казахстана",
-          "wordCount": 4284,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g9-p50–51",
-          "paragraphNum": "50–51",
-          "order": 50,
-          "titleKk": "Табиғатты пайдалану және тұрақты даму",
-          "titleRu": "Табиғатты пайдалану және тұрақты даму",
-          "wordCount": 824,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g9-p52",
-          "paragraphNum": "52",
-          "order": 52,
-          "titleKk": "Менің географиялық жетістіктерім",
-          "titleRu": "Мои географические достижения",
-          "wordCount": 2178,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g9-p54",
-          "paragraphNum": "54",
-          "order": 54,
-          "titleKk": "Қазақстанда адам капиталының дамуы",
-          "titleRu": "Развитие человеческого капитала в Казахстане",
-          "wordCount": 2983,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g9-p56",
-          "paragraphNum": "56",
-          "order": 56,
-          "titleKk": "Менің географиялық жетістіктерім",
-          "titleRu": "Мои географические достижения",
-          "wordCount": 10505,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g9-p57-58",
-          "paragraphNum": "57-58",
-          "order": 57,
-          "titleKk": "Отрасли хозяйства Казахстана",
-          "titleRu": "Отрасли хозяйства Казахстана",
-          "wordCount": 6086,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g9-p62",
-          "paragraphNum": "62",
-          "order": 62,
-          "titleKk": "Международные экономические отношения",
-          "titleRu": "Международные экономические отношения",
-          "wordCount": 2061,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g9-p63",
-          "paragraphNum": "63",
-          "order": 63,
-          "titleKk": "Место Казахстана в мировом хозяйстве",
-          "titleRu": "Место Казахстана в мировом хозяйстве",
-          "wordCount": 2364,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g9-p64",
-          "paragraphNum": "64",
-          "order": 64,
-          "titleKk": "Менің географиялық жетістіктерім",
-          "titleRu": "Мои географические достижения",
-          "wordCount": 5392,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g9-p68",
-          "paragraphNum": "68",
-          "order": 68,
-          "titleKk": "Менің географиялық жылым",
-          "titleRu": "Мой географический год",
-          "wordCount": 2086,
-          "factsCount": 10
+          "id": "geography-g9-p36",
+          "paragraphNum": "36",
+          "chapterTitleKk": "9-сынып · Негізгі бөлім",
+          "chapterTitleRu": "Раздел I. М етоды географических исследований",
+          "titleKk": "Қазақстанның биік таулы аудандарындағы табиғиаумақтық кешендерді сипаттау",
+          "titleRu": "Влияние антропогенных факторов на природные комплексы. Пути улучшения антропогенных ландшафтов",
+          "wordCount": 8721,
+          "quizCount": 6,
+          "hasMap": true
         }
       ]
     },
     {
       "grade": 10,
-      "count": 85,
-      "kkSource": "Мектеп (ЖМБ) (2019)",
-      "ruSource": "Алматыкітап (ЕМН) (2019)",
+      "paragraphCount": 34,
+      "questionCount": 198,
+      "sourceBookKk": "10-сынып · Мектеп (2019) · ЖМБ Мектеп 2019 К. Каймулдинова",
+      "sourceBookRu": "10 кл. · Мектеп (2019) · ОГН Мектеп 2019 К. Каймулдинова",
       "toc": [
         {
           "id": "geography-g10-p1",
           "paragraphNum": "1",
-          "order": 1,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Географиядан зерттеу тақырыбын таңдау",
-          "titleRu": "Методы географического мониторинга",
-          "wordCount": 4678,
-          "factsCount": 10
+          "titleRu": "Выбор темы исследования по географии",
+          "wordCount": 535,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p2",
           "paragraphNum": "2",
-          "order": 2,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Географиялық мониторинг әдістері",
-          "titleRu": "Географиялық мониторинг әдістері",
-          "wordCount": 1013,
-          "factsCount": 10
+          "titleRu": "Сравнительные методы в географии",
+          "wordCount": 1026,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p3",
           "paragraphNum": "3",
-          "order": 3,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Географиядағы салыстыру әдістері",
-          "titleRu": "Географиядағы салыстыру әдістері",
-          "wordCount": 930,
-          "factsCount": 10
+          "titleRu": "Количественные методы в географии",
+          "wordCount": 939,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p4",
           "paragraphNum": "4",
-          "order": 4,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Географиядағы сандық әдістер",
-          "titleRu": "Географиядағы сандық әдістер",
-          "wordCount": 884,
-          "factsCount": 10
+          "titleRu": "Методы районирования",
+          "wordCount": 905,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p5",
           "paragraphNum": "5",
-          "order": 5,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Географиялық сараптама әдістері",
-          "titleRu": "Географиялық сараптама әдістері",
-          "wordCount": 763,
-          "factsCount": 10
+          "titleRu": "Современные картографические методы",
+          "wordCount": 1199,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p6",
           "paragraphNum": "6",
-          "order": 6,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Географиялық аудандастыру әдістері",
-          "titleRu": "Географиялық аудандастыру әдістері",
-          "wordCount": 903,
-          "factsCount": 10
+          "titleRu": "Основы геоинформатики",
+          "wordCount": 1187,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p7",
           "paragraphNum": "7",
-          "order": 7,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Заманауи картографиялық әдістер",
-          "titleRu": "Заманауи картографиялық әдістер",
-          "wordCount": 1171,
-          "factsCount": 10
+          "titleRu": "Географические базы данных",
+          "wordCount": 1175,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p8",
           "paragraphNum": "8",
-          "order": 8,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Геоинформатика негіздері",
-          "titleRu": "Геоинформатика негіздері",
-          "wordCount": 960,
-          "factsCount": 10
+          "titleRu": "Визуализация географических данных",
+          "wordCount": 962,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p9",
           "paragraphNum": "9",
-          "order": 9,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Географиялық деректер базасы",
-          "titleRu": "Географическая экспертиза",
-          "wordCount": 6138,
-          "factsCount": 10
+          "titleRu": "Виды природопользования",
+          "wordCount": 756,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p10",
           "paragraphNum": "10",
-          "order": 10,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Географиялық деректерді визуализациялау",
-          "titleRu": "Географиялық деректерді визуализациялау",
-          "wordCount": 831,
-          "factsCount": 10
+          "titleRu": "Оценка воздействия видов природопользования на окружающую среду",
+          "wordCount": 834,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p11",
           "paragraphNum": "11",
-          "order": 11,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Табиғатты пайдалану түрлері",
-          "titleRu": "Табиғатты пайдалану түрлері",
-          "wordCount": 753,
-          "factsCount": 10
+          "titleRu": "Принципы рационального использования природных ресурсов",
+          "wordCount": 1062,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p12",
           "paragraphNum": "12",
-          "order": 12,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Табиғатты пайдалану түрлерінің қоршаған ортаға әсерін бағалау",
-          "titleRu": "Табиғатты пайдалану түрлерінің қоршаған ортаға әсерін бағалау",
-          "wordCount": 986,
-          "factsCount": 10
+          "titleRu": "Предмет исследования и актуальность геоэкологии",
+          "wordCount": 990,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g10-p13-14",
-          "paragraphNum": "13-14",
-          "order": 13,
+          "id": "geography-g10-p13_14",
+          "paragraphNum": "13–14",
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Табиғатты тиімді пайдаланудың қағидаттары",
-          "titleRu": "Табиғатты тиімді пайдаланудың қағидаттары",
-          "wordCount": 1178,
-          "factsCount": 10
+          "titleRu": "Загрязнение геосфер",
+          "wordCount": 1184,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g10-p15-16",
-          "paragraphNum": "15-16",
-          "order": 15,
+          "id": "geography-g10-p15_16",
+          "paragraphNum": "15–16",
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Экологиялық таза өндірістерді жобалау",
-          "titleRu": "Экологиялық таза өндірістерді жобалау",
-          "wordCount": 1484,
-          "factsCount": 10
+          "titleRu": "Геоэкологическое районирование",
+          "wordCount": 1489,
+          "quizCount": 5,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p17",
           "paragraphNum": "17",
-          "order": 17,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Геоэкологияның зерттеу пәні мен өзектілігі",
-          "titleRu": "Географические базы данных",
-          "wordCount": 5163,
-          "factsCount": 10
+          "titleRu": "Антропогенные факторы в геоэкологии",
+          "wordCount": 778,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p18",
           "paragraphNum": "18",
-          "order": 18,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Геосфералардың ластануы",
-          "titleRu": "Геосфералардың ластануы",
-          "wordCount": 603,
-          "factsCount": 5
+          "titleRu": "Глобальные экологические проблемы",
+          "wordCount": 1508,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p19",
           "paragraphNum": "19",
-          "order": 19,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Геоэкологиялық аудандастыру",
-          "titleRu": "Геоэкологиялық аудандастыру",
-          "wordCount": 577,
-          "factsCount": 10
+          "titleRu": "Научно-технический прогресс и мировой опыт в решении экологических проблем",
+          "wordCount": 1024,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p20",
           "paragraphNum": "20",
-          "order": 20,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Геоэкологиядағы антропогендік факторлар",
-          "titleRu": "Геоэкологиядағы антропогендік факторлар",
-          "wordCount": 908,
-          "factsCount": 10
+          "titleRu": "Экологические проблемы Казахстана",
+          "wordCount": 912,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p21",
           "paragraphNum": "21",
-          "order": 21,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Ғаламдық экологиялық мәселелер",
-          "titleRu": "Ғаламдық экологиялық мәселелер",
-          "wordCount": 1481,
-          "factsCount": 10
+          "titleRu": "Цель и задачи, основные категории геоэкономики",
+          "wordCount": 1494,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p22",
           "paragraphNum": "22",
-          "order": 22,
-          "titleKk": "Ãåîýêîëîãèÿëûқ үäåð³ñòåðäå ãåîãðàôèÿëûқ қàáûқ çàңäûëûқòàðûíûң ðөë³í àíûқòàó",
-          "titleRu": "Ãåîýêîëîãèÿëûқ үäåð³ñòåðäå ãåîãðàôèÿëûқ қàáûқ çàңäûëûқòàðûíûң ðөë³í àíûқòàó",
-          "wordCount": 442,
-          "factsCount": 6
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
+          "titleKk": "Бүгінгі сабақта",
+          "titleRu": "Роль географического пространства в экономическом развитии стран и регионов",
+          "wordCount": 670,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p23",
           "paragraphNum": "23",
-          "order": 23,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Ғаламдық экологиялық мәселелерді шешудегі әлемдік тәжірибе",
-          "titleRu": "Виды природопользования",
-          "wordCount": 3113,
-          "factsCount": 10
+          "titleRu": "Территориальные факторы организации хозяйства",
+          "wordCount": 967,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p24",
           "paragraphNum": "24",
-          "order": 24,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Экологиялық мәселелерді шешудегі инновациялық технологиялар",
-          "titleRu": "Экологиялық мәселелерді шешудегі инновациялық технологиялар",
-          "wordCount": 622,
-          "factsCount": 10
+          "titleRu": "Современные факторы размещения отраслей мирового хозяйства",
+          "wordCount": 625,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p25",
           "paragraphNum": "25",
-          "order": 25,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Қазақстанның экологиялық мәселелері",
-          "titleRu": "Қазақстанның экологиялық мәселелері",
-          "wordCount": 819,
-          "factsCount": 10
+          "titleRu": "Структура хозяйства стран мира",
+          "wordCount": 826,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p26",
           "paragraphNum": "26",
-          "order": 26,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Геоэкономика бағытының мақсаты мен міндеттері, негізгі түсініктері",
-          "titleRu": "Геоэкономика бағытының мақсаты мен міндеттері, негізгі түсініктері",
-          "wordCount": 603,
-          "factsCount": 10
+          "titleRu": "Территориальная структура и модели мирового хозяйства",
+          "wordCount": 602,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p27",
           "paragraphNum": "27",
-          "order": 27,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Геоэкономиканың негізгі категориялары. Геоэкономика мен экономикалық география арасындағы айырмашылықтар",
-          "titleRu": "Принципы рационального природопользования",
-          "wordCount": 4580,
-          "factsCount": 10
+          "titleRu": "Территориальная структура хозяйства в развитых странах",
+          "wordCount": 828,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p28",
           "paragraphNum": "28",
-          "order": 28,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Елдер мен аймақтардың экономикалық дамуындағы географиялық кеңістіктің рөлі",
-          "titleRu": "Елдер мен аймақтардың экономикалық дамуындағы географиялық кеңістіктің рөлі",
-          "wordCount": 573,
-          "factsCount": 10
+          "titleRu": "Территориальная структура хозяйства в развивающихся странах",
+          "wordCount": 748,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g10-p29-30",
-          "paragraphNum": "29-30",
-          "order": 29,
+          "id": "geography-g10-p29_30",
+          "paragraphNum": "29–30",
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Шаруашылық салаларын орналастырудағы аумақтық факторлар",
-          "titleRu": "Шаруашылық салаларын орналастырудағы аумақтық факторлар",
-          "wordCount": 915,
-          "factsCount": 10
+          "titleRu": "Сравнение показателей экономического развития стран мира",
+          "wordCount": 921,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p31",
           "paragraphNum": "31",
-          "order": 31,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Дүниежүзілік шаруашылықтың салаларын заманауи орналастыру факторлары",
-          "titleRu": "Дүниежүзілік шаруашылықтың салаларын заманауи орналастыру факторлары",
-          "wordCount": 580,
-          "factsCount": 10
+          "titleRu": "Классификация стран мира по уровню экономического развития. Развитые страны",
+          "wordCount": 1043,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p32",
           "paragraphNum": "32",
-          "order": 32,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Дүниежүзінің елдерінің шаруашылық құрылымын бағалау",
-          "titleRu": "Дүниежүзінің елдерінің шаруашылық құрылымын бағалау",
-          "wordCount": 797,
-          "factsCount": 10
+          "titleRu": "Модели социально-экономического развития развитых стран",
+          "wordCount": 796,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p33",
           "paragraphNum": "33",
-          "order": 33,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Дүниежүзілік шаруашылықтың аумақтық құрылымы және модельдері",
-          "titleRu": "Дүниежүзілік шаруашылықтың аумақтық құрылымы және модельдері",
-          "wordCount": 584,
-          "factsCount": 10
+          "titleRu": "Страны с переходной экономикой",
+          "wordCount": 1149,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p34",
           "paragraphNum": "34",
-          "order": 34,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Дамыған елдердегі шаруашылықтың аумақтық құрылымы",
-          "titleRu": "Дамыған елдердегі шаруашылықтың аумақтық құрылымы",
-          "wordCount": 678,
-          "factsCount": 10
+          "titleRu": "Классификация развивающихся стран",
+          "wordCount": 1192,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p35",
           "paragraphNum": "35",
-          "order": 35,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Дамушы елдердегі шаруашылықтың аумақтық құрылымы",
-          "titleRu": "Загрязнение геосфер",
-          "wordCount": 1747,
-          "factsCount": 10
+          "titleRu": "Стратегии экономического развития стран мира",
+          "wordCount": 1303,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g10-p36",
           "paragraphNum": "36",
-          "order": 36,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Дүниежүзі елдерінің экономикалық даму көрсеткіштерін салыстыру",
-          "titleRu": "Дүниежүзі елдерінің экономикалық даму көрсеткіштерін салыстыру",
-          "wordCount": 526,
-          "factsCount": 10
+          "titleRu": "Целевые показатели стратегии экономического развития Республики Казахстан",
+          "wordCount": 501,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g10-p37-38",
-          "paragraphNum": "37-38",
-          "order": 37,
+          "id": "geography-g10-p37_38",
+          "paragraphNum": "37–38",
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные",
           "titleKk": "Дүниежүзі елдерін экономикалық даму деңгейі бойынша жіктеу. Дамыған елдер",
-          "titleRu": "Загрязнение геосфер",
-          "wordCount": 782,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p38-39",
-          "paragraphNum": "38-39",
-          "order": 38,
-          "titleKk": "Геоэкологическое районирование",
-          "titleRu": "Геоэкологическое районирование",
-          "wordCount": 2042,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p39",
-          "paragraphNum": "39",
-          "order": 39,
-          "titleKk": "Дамыған елдердің топтары",
-          "titleRu": "Дамыған елдердің топтары",
-          "wordCount": 905,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p40",
-          "paragraphNum": "40",
-          "order": 40,
-          "titleKk": "Дамыған елдердің әлеуметтік-экономикалық даму модельдері",
-          "titleRu": "Дамыған елдердің әлеуметтік-экономикалық даму модельдері",
-          "wordCount": 618,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p41",
-          "paragraphNum": "41",
-          "order": 41,
-          "titleKk": "Өтпелі экономика елдері",
-          "titleRu": "Өтпелі экономика елдері",
-          "wordCount": 980,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p42",
-          "paragraphNum": "42",
-          "order": 42,
-          "titleKk": "Дамушы елдер",
-          "titleRu": "Дамушы елдер",
-          "wordCount": 449,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p43-44",
-          "paragraphNum": "43-44",
-          "order": 43,
-          "titleKk": "Дамушы елдердің топтары",
-          "titleRu": "Дамушы елдердің топтары",
-          "wordCount": 1135,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p44-45",
-          "paragraphNum": "44-45",
-          "order": 44,
-          "titleKk": "Наш вклад в устойчивое будущее",
-          "titleRu": "Наш вклад в устойчивое будущее",
-          "wordCount": 3294,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p45-46",
-          "paragraphNum": "45-46",
-          "order": 45,
-          "titleKk": "Дүниежүзі елдерінің экономикалық даму стратегиялары",
-          "titleRu": "Дүниежүзі елдерінің экономикалық даму стратегиялары",
-          "wordCount": 1232,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p47",
-          "paragraphNum": "47",
-          "order": 47,
-          "titleKk": "Қазақстан Республикасының экономикалық даму стратегиясының мақсатты көрсеткіштері",
-          "titleRu": "Қазақстан Республикасының экономикалық даму стратегиясының мақсатты көрсеткіштері",
-          "wordCount": 956,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p48",
-          "paragraphNum": "48",
-          "order": 48,
-          "titleKk": "Геосаясаттың мақсаты мен міндеттері. Зерттеу пәні, негізгі категориялары",
-          "titleRu": "Геосаясаттың мақсаты мен міндеттері. Зерттеу пәні, негізгі категориялары",
-          "wordCount": 952,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p49",
-          "paragraphNum": "49",
-          "order": 49,
-          "titleKk": "Негізгі геосаяси объектілер мен субъектілер. Геосаяси ықпал көрсетудің негізгі құралдары",
-          "titleRu": "Негізгі геосаяси объектілер мен субъектілер. Геосаяси ықпал көрсетудің негізгі құралдары",
-          "wordCount": 733,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p50",
-          "paragraphNum": "50",
-          "order": 50,
-          "titleKk": "Қазіргі заманғы дүниежүзінің геосаяси кеңістігі",
-          "titleRu": "Қазіргі заманғы дүниежүзінің геосаяси кеңістігі",
-          "wordCount": 684,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p51",
-          "paragraphNum": "51",
-          "order": 51,
-          "titleKk": "Азиядағы геосаяси кеңістік",
-          "titleRu": "Азиядағы геосаяси кеңістік",
-          "wordCount": 689,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p52",
-          "paragraphNum": "52",
-          "order": 52,
-          "titleKk": "Еуропадағы геосаяси кеңістік",
-          "titleRu": "Еуропадағы геосаяси кеңістік",
-          "wordCount": 557,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p53",
-          "paragraphNum": "53",
-          "order": 53,
-          "titleKk": "Америкадағы геосаяси кеңістік",
-          "titleRu": "Америкадағы геосаяси кеңістік",
-          "wordCount": 989,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p54",
-          "paragraphNum": "54",
-          "order": 54,
-          "titleKk": "Геосаясаттағы физикалық-географиялық және экономикалық факторлардың маңызы",
-          "titleRu": "Геосаясаттағы физикалық-географиялық және экономикалық факторлардың маңызы",
-          "wordCount": 771,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p55",
-          "paragraphNum": "55",
-          "order": 55,
-          "titleKk": "Геосаясаттағы әлеуметтік және демографиялық факторлардың маңызы",
-          "titleRu": "Экологические инновационные технологии",
-          "wordCount": 987,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p56",
-          "paragraphNum": "56",
-          "order": 56,
-          "titleKk": "Геосаясаттағы саяси, әскери және технологиялық факторлардың маңызы",
-          "titleRu": "Геосаясаттағы саяси, әскери және технологиялық факторлардың маңызы",
-          "wordCount": 529,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p57",
-          "paragraphNum": "57",
-          "order": 57,
-          "titleKk": "Мемлекеттік аумақтың морфологиялық ерекшеліктері",
-          "titleRu": "Инновационные технологии в школе и дома",
-          "wordCount": 2542,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p58",
-          "paragraphNum": "58",
-          "order": 58,
-          "titleKk": "Мемлекеттерді аумағының морфологиялық ерекшеліктері бойынша жіктеу",
-          "titleRu": "Мемлекеттерді аумағының морфологиялық ерекшеліктері бойынша жіктеу",
-          "wordCount": 553,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p59",
-          "paragraphNum": "59",
-          "order": 59,
-          "titleKk": "Мемлекеттік шегаралардың функциясы, түрлері, анықтау және белгілеу шаралары, динамикасы",
-          "titleRu": "Мемлекеттік шегаралардың функциясы, түрлері, анықтау және белгілеу шаралары, динамикасы",
-          "wordCount": 957,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p60",
-          "paragraphNum": "60",
-          "order": 60,
-          "titleKk": "Қазақстан Республикасының мемлекеттік шегараларының қалыптасу үдерісі, басты көрсеткіштері мен динамикасы",
-          "titleRu": "Қазақстан Республикасының мемлекеттік шегараларының қалыптасу үдерісі, басты көрсеткіштері мен динамикасы",
-          "wordCount": 930,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p61",
-          "paragraphNum": "61",
-          "order": 61,
-          "titleKk": "Дүниежүзін физикалық-географиялық аудандастыру",
-          "titleRu": "Дүниежүзін физикалық-географиялық аудандастыру",
-          "wordCount": 676,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p62",
-          "paragraphNum": "62",
-          "order": 62,
-          "titleKk": "Дүниежүзін тарихи-мәдени аудандастыру",
-          "titleRu": "Дүниежүзін тарихи-мәдени аудандастыру",
-          "wordCount": 763,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p63",
-          "paragraphNum": "63",
-          "order": 63,
-          "titleKk": "Дүниежүзін саяси-географиялық аудандастыру. Геосаяси аудандар",
-          "titleRu": "Общественный смотр знаний",
-          "wordCount": 1135,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p64",
-          "paragraphNum": "64",
-          "order": 64,
-          "titleKk": "Дүниежүзін тарихи-географиялық аудандастыру",
-          "titleRu": "Дүниежүзін тарихи-географиялық аудандастыру",
-          "wordCount": 728,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p65",
-          "paragraphNum": "65",
-          "order": 65,
-          "titleKk": "Дүниежүзі елдерін салыстыруда қолданылатын көрсеткіштер",
-          "titleRu": "Основное положение геополитической теории",
-          "wordCount": 1270,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p66",
-          "paragraphNum": "66",
-          "order": 66,
-          "titleKk": "Жиынтық ішкі өнім көрсеткішін есептеу",
-          "titleRu": "Жиынтық ішкі өнім көрсеткішін есептеу",
-          "wordCount": 635,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p67",
-          "paragraphNum": "67",
-          "order": 67,
-          "titleKk": "Дүниежүзі елдерін салыстыруда қолданылатын демографиялық көрсеткіштер",
-          "titleRu": "Дүниежүзі елдерін салыстыруда қолданылатын демографиялық көрсеткіштер",
-          "wordCount": 509,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p68",
-          "paragraphNum": "68",
-          "order": 68,
-          "titleKk": "Дүниежүзі елдерін салыстыруда қолданылатын әлеуметтік көрсеткіштер",
-          "titleRu": "Дүниежүзі елдерін салыстыруда қолданылатын әлеуметтік көрсеткіштер",
-          "wordCount": 1017,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p69",
-          "paragraphNum": "69",
-          "order": 69,
-          "titleKk": "Дүниежүзі елдерінде ақпараттық технологиялардың даму көрсеткіштері",
-          "titleRu": "Размещение отраслей мирового хозяйства",
-          "wordCount": 2362,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p70-71",
-          "paragraphNum": "70-71",
-          "order": 70,
-          "titleKk": "Жиынтық көрсеткіштер бойынша есептелінетін дүниежүзі елдерінің индекстері мен рейтингі",
-          "titleRu": "Жиынтық көрсеткіштер бойынша есептелінетін дүниежүзі елдерінің индекстері мен рейтингі",
-          "wordCount": 1380,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p72",
-          "paragraphNum": "72",
-          "order": 72,
-          "titleKk": "Ғаламдық бәсекеге қабілеттілік индексі",
-          "titleRu": "Ғаламдық бәсекеге қабілеттілік индексі",
-          "wordCount": 835,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p73",
-          "paragraphNum": "73",
-          "order": 73,
-          "titleKk": "Адамзаттың дамуындағы мәселелер және оларды анықтау критерийлері",
-          "titleRu": "модели мирового хозяйства",
-          "wordCount": 2707,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p74",
-          "paragraphNum": "74",
-          "order": 74,
-          "titleKk": "Бейбітшілікті сақтау мәселелері",
-          "titleRu": "Бейбітшілікті сақтау мәселелері",
-          "wordCount": 854,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p75",
-          "paragraphNum": "75",
-          "order": 75,
-          "titleKk": "Энергетика және шикізат мәселелері",
-          "titleRu": "Энергетика және шикізат мәселелері",
-          "wordCount": 797,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p76",
-          "paragraphNum": "76",
-          "order": 76,
-          "titleKk": "Дамушы елдердегі ғаламдық мәселелер",
-          "titleRu": "Дамушы елдердегі ғаламдық мәселелер",
-          "wordCount": 1214,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p77",
-          "paragraphNum": "77",
-          "order": 77,
-          "titleKk": "Дүниежүзілік мұхит мәселелері",
-          "titleRu": "Экономически развитые страны",
-          "wordCount": 1471,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p78",
-          "paragraphNum": "78",
-          "order": 78,
-          "titleKk": "Геоглобалистика",
-          "titleRu": "Структура хозяйства Республики казахстан",
-          "wordCount": 8910,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p79-80",
-          "paragraphNum": "79-80",
-          "order": 79,
-          "titleKk": "Применение различных методов исследования",
-          "titleRu": "Применение различных методов исследования",
-          "wordCount": 2255,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p86",
-          "paragraphNum": "86",
-          "order": 86,
-          "titleKk": "Основные категории геополитики",
-          "titleRu": "Основные категории геополитики",
-          "wordCount": 682,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p87",
-          "paragraphNum": "87",
-          "order": 87,
-          "titleKk": "Основные объекты и субъекты геополитики",
-          "titleRu": "Основные объекты и субъекты геополитики",
-          "wordCount": 1839,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p89",
-          "paragraphNum": "89",
-          "order": 89,
-          "titleKk": "мировое геополитическое пространство",
-          "titleRu": "мировое геополитическое пространство",
-          "wordCount": 981,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p90",
-          "paragraphNum": "90",
-          "order": 90,
-          "titleKk": "Геополитика и географические факторы",
-          "titleRu": "Геополитика и географические факторы",
-          "wordCount": 610,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p91",
-          "paragraphNum": "91",
-          "order": 91,
-          "titleKk": "морфологические особенности государств",
-          "titleRu": "морфологические особенности государств",
-          "wordCount": 1194,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p94-95",
-          "paragraphNum": "94-95",
-          "order": 94,
-          "titleKk": "Государственные границы",
-          "titleRu": "Государственные границы",
-          "wordCount": 2664,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p98-99",
-          "paragraphNum": "98-99",
-          "order": 98,
-          "titleKk": "Применение различных методов исследования",
-          "titleRu": "Применение различных методов исследования",
-          "wordCount": 10066,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p116-117",
-          "paragraphNum": "116-117",
-          "order": 116,
-          "titleKk": "Применение различных методов исследования",
-          "titleRu": "Применение различных методов исследования",
-          "wordCount": 5395,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p128-129",
-          "paragraphNum": "128-129",
-          "order": 128,
-          "titleKk": "Глoбальное потепление",
-          "titleRu": "Глoбальное потепление",
-          "wordCount": 1810,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p131",
-          "paragraphNum": "131",
-          "order": 131,
-          "titleKk": "метoды райoнирoвания глoбальных прoблем",
-          "titleRu": "метoды райoнирoвания глoбальных прoблем",
-          "wordCount": 1876,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g10-p135-136",
-          "paragraphNum": "135-136",
-          "order": 135,
-          "titleKk": "Применение прoграммы Power Point",
-          "titleRu": "Применение прoграммы Power Point",
-          "wordCount": 1141,
-          "factsCount": 10
+          "titleRu": "Цель и задачи, предмет исследования, основные категории геополитики",
+          "wordCount": 1011,
+          "quizCount": 6,
+          "hasMap": true
         }
       ]
     },
     {
       "grade": 11,
-      "count": 56,
-      "kkSource": "Мектеп (ЖМБ) (2020)",
-      "ruSource": "Мектеп (ЕМН) (2020)",
+      "paragraphCount": 34,
+      "questionCount": 198,
+      "sourceBookKk": "11-сынып · Мектеп (2020) · ЖМБ Мектеп 2020 К. Каймулдинова",
+      "sourceBookRu": "11 кл. · Мектеп (2020) · ЕМН Мектеп 2020 К. Каймулдинова",
       "toc": [
         {
           "id": "geography-g11-p1",
           "paragraphNum": "1",
-          "order": 1,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Географиялық сараптаманың алгоритмі және түрлері",
           "titleRu": "Алгоритм и виды географической экспертизы",
-          "wordCount": 1255,
-          "factsCount": 10
+          "wordCount": 1261,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p2",
           "paragraphNum": "2",
-          "order": 2,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Эксперттік бағалау әдістері",
           "titleRu": "Методы экспертных оценок",
-          "wordCount": 1072,
-          "factsCount": 10
+          "wordCount": 1088,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p3",
           "paragraphNum": "3",
-          "order": 3,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Географиядағы модельдеу әдістері",
           "titleRu": "Методы моделирования в географии",
-          "wordCount": 1251,
-          "factsCount": 10
+          "wordCount": 1260,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p4",
           "paragraphNum": "4",
-          "order": 4,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Географиялық аудандастыру әдістері",
           "titleRu": "Методы географического районирования",
-          "wordCount": 831,
-          "factsCount": 10
+          "wordCount": 841,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g11-p5–6",
+          "id": "geography-g11-p5_6",
           "paragraphNum": "5–6",
-          "order": 5,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Карталардың сандық моделі",
           "titleRu": "Цифровая модель карт",
-          "wordCount": 1036,
-          "factsCount": 10
+          "wordCount": 1046,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g11-p7–8",
+          "id": "geography-g11-p7_8",
           "paragraphNum": "7–8",
-          "order": 7,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Қашықтан зерделеу әдістері",
           "titleRu": "Методы дистанционного зондирования",
-          "wordCount": 1092,
-          "factsCount": 10
+          "wordCount": 1100,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g11-p9–10",
+          "id": "geography-g11-p9_10",
           "paragraphNum": "9–10",
-          "order": 9,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Геоақпараттық әдістер мен ГАЖ технологияларының ерекшеліктері",
           "titleRu": "Особенности геоинформационных методов и ГИС-технологий",
-          "wordCount": 943,
-          "factsCount": 10
+          "wordCount": 959,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p11",
           "paragraphNum": "11",
-          "order": 11,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "ГАЖ технологияларының басқа ғылымдармен және өндіріс салаларымен байланысы",
           "titleRu": "Связь ГИС-технологий с другими науками и отраслями производства",
-          "wordCount": 1111,
-          "factsCount": 10
+          "wordCount": 1125,
+          "quizCount": 5,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p12",
           "paragraphNum": "12",
-          "order": 12,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Географиялық деректер базасы",
           "titleRu": "Географическая база данных",
-          "wordCount": 958,
-          "factsCount": 10
+          "wordCount": 966,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p13",
           "paragraphNum": "13",
-          "order": 13,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Табиғатты пайдалану үдерістерін реттеу",
           "titleRu": "Регулирование процессов природопользования",
-          "wordCount": 640,
-          "factsCount": 10
+          "wordCount": 644,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p14",
           "paragraphNum": "14",
-          "order": 14,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Шаруашылық және тұтыну салаларында табиғатты пайдалану үдерістерін басқару",
           "titleRu": "Управление природопользованием в отраслях хозяйства и потребления",
-          "wordCount": 823,
-          "factsCount": 10
+          "wordCount": 836,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p15",
           "paragraphNum": "15",
-          "order": 15,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Мұнай-газ саласындағы табиғатты пайдалануды реттеу механизмі",
           "titleRu": "Механизм регулирования природопользования в нефтегазовой отрасли",
-          "wordCount": 1045,
-          "factsCount": 10
+          "wordCount": 1050,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p16",
           "paragraphNum": "16",
-          "order": 16,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Мемлекеттік және жергілікті табиғатты пайдаланудың заңнамалық аспектілері",
           "titleRu": "Законодательные аспекты государственного и местного природопользования",
-          "wordCount": 701,
-          "factsCount": 10
+          "wordCount": 709,
+          "quizCount": 5,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p17",
           "paragraphNum": "17",
-          "order": 17,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Жергілікті күн тәртібі – ХХІ. Әлеуметтік, экологиялық және экономикалық тиімділік",
           "titleRu": "Местная повестка дня — ХХІ. Социальная, экологическая и экономическая эффективность",
-          "wordCount": 773,
-          "factsCount": 10
+          "wordCount": 774,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p18",
           "paragraphNum": "18",
-          "order": 18,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Табиғатты пайдалануды жергілікті басқару",
           "titleRu": "Местное управление природопользованием",
-          "wordCount": 553,
-          "factsCount": 10
+          "wordCount": 557,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p19",
           "paragraphNum": "19",
-          "order": 19,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "«Экологиялық із» және тұрақты даму",
-          "titleRu": "“Экологический след” и устойчивое развитие",
-          "wordCount": 989,
-          "factsCount": 10
+          "titleRu": "Схема 21",
+          "wordCount": 995,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p20",
           "paragraphNum": "20",
-          "order": 20,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Су және «экологиялық із»",
           "titleRu": "Вода и “экологический след”",
-          "wordCount": 1830,
-          "factsCount": 10
+          "wordCount": 1831,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p21",
           "paragraphNum": "21",
-          "order": 21,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Суды тұрақты пайдалану",
           "titleRu": "Устойчивое водопользование",
-          "wordCount": 874,
-          "factsCount": 10
+          "wordCount": 884,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p22",
           "paragraphNum": "22",
-          "order": 22,
-          "titleKk": "Экожәне смарт-сити – болашақтың қалалары",
-          "titleRu": "Экои смарт-сити — города будущего",
-          "wordCount": 1085,
-          "factsCount": 10
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
+          "titleKk": "Эко- және смарт-сити – болашақтың қалалары",
+          "titleRu": "Эко- и смарт-сити — города будущего",
+          "wordCount": 1097,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p23",
           "paragraphNum": "23",
-          "order": 23,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Табиғатты пайдалану тұжырымдамасы",
           "titleRu": "Концепции природопользования",
-          "wordCount": 1183,
-          "factsCount": 10
+          "wordCount": 1195,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p24",
           "paragraphNum": "24",
-          "order": 24,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Қоршаған ортаның антропогендік өзгерістері",
           "titleRu": "Антропогенное изменение окружающей среды",
-          "wordCount": 513,
-          "factsCount": 10
+          "wordCount": 517,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p25",
           "paragraphNum": "25",
-          "order": 25,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Табиғатты пайдаланудың геоэкологиялық аспектілері",
           "titleRu": "Геоэкологические аспекты природопользования",
-          "wordCount": 589,
-          "factsCount": 10
+          "wordCount": 593,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p26",
           "paragraphNum": "26",
-          "order": 26,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Қоршаған ортаның сапасын бағалау",
           "titleRu": "Оценка качества окружающей среды",
-          "wordCount": 1032,
-          "factsCount": 10
+          "wordCount": 1038,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p27",
           "paragraphNum": "27",
-          "order": 27,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Экология және адам денсаулығы",
           "titleRu": "Экология и здоровье человека",
-          "wordCount": 1215,
-          "factsCount": 10
+          "wordCount": 1211,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p28",
           "paragraphNum": "28",
-          "order": 28,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Дүниежүзіндегі қоршаған орта сапасының кеңістік сипаты",
           "titleRu": "Пространственный аспект качества окружающей среды в мире",
-          "wordCount": 1322,
-          "factsCount": 10
+          "wordCount": 1314,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p29",
           "paragraphNum": "29",
-          "order": 29,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Дүниежүзі халқының саны – маңызды геоэкологиялық фактор",
           "titleRu": "Численность населения мира как геоэкологический фактор",
-          "wordCount": 919,
-          "factsCount": 10
+          "wordCount": 931,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p30",
           "paragraphNum": "30",
-          "order": 30,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Экожүйенің гомеостазы – табиғаттағы тепе-теңдік көрсеткіші",
           "titleRu": "Гомеостаз экосистемы — показатель равновесия в природе",
-          "wordCount": 742,
-          "factsCount": 10
+          "wordCount": 753,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p31",
           "paragraphNum": "31",
-          "order": 31,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Тұрақты аймақтық дамудың геоэкологиялық индикаторлары",
           "titleRu": "Геоэкологические индикаторы для устойчивого регионального развития",
-          "wordCount": 1495,
-          "factsCount": 10
+          "wordCount": 1496,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p32",
           "paragraphNum": "32",
-          "order": 32,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Экологиялық менеджмент",
           "titleRu": "Экологический менеджмент",
-          "wordCount": 672,
-          "factsCount": 10
+          "wordCount": 671,
+          "quizCount": 5,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p33",
           "paragraphNum": "33",
-          "order": 33,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Тұрақты дамуға көшу",
           "titleRu": "Переход к устойчивому развитию",
-          "wordCount": 1090,
-          "factsCount": 10
+          "wordCount": 1088,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p34",
           "paragraphNum": "34",
-          "order": 34,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Аймақтық тұрақты экологиялық даму",
           "titleRu": "Региональное устойчивое экологическое развитие",
-          "wordCount": 1265,
-          "factsCount": 10
+          "wordCount": 1270,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p35",
           "paragraphNum": "35",
-          "order": 35,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Қазақстан экономикасының салалық құрылымы",
           "titleRu": "Отраслевая структура экономики Казахстана",
-          "wordCount": 505,
-          "factsCount": 10
+          "wordCount": 509,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
-          "id": "geography-g11-p36–37",
+          "id": "geography-g11-p36_37",
           "paragraphNum": "36–37",
-          "order": 36,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Қазақстан аймақтарының экономикасы",
           "titleRu": "Экономика регионов Казахстана",
-          "wordCount": 1478,
-          "factsCount": 10
+          "wordCount": 1472,
+          "quizCount": 6,
+          "hasMap": true
         },
         {
           "id": "geography-g11-p38",
           "paragraphNum": "38",
-          "order": 38,
+          "chapterTitleKk": "VII бөлім. адамзаттың",
+          "chapterTitleRu": "Раздел VII . Глобальные проблемы человечества",
           "titleKk": "Экономикалық-географиялық аудандастырудың теориясы мен практикасы",
           "titleRu": "Теория и практика экономико-географического районирования",
-          "wordCount": 741,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p39",
-          "paragraphNum": "39",
-          "order": 39,
-          "titleKk": "Инвестициялық тартымдылық – Қазақстан экономикасының даму механизмі",
-          "titleRu": "Инвестиционная привлекательность — рычаг развития экономики Казахстана",
-          "wordCount": 808,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p40",
-          "paragraphNum": "40",
-          "order": 40,
-          "titleKk": "Қазақстан аймақтарының экономикалық дамуын теңестіру",
-          "titleRu": "Выравнивание регионов Казахстана",
-          "wordCount": 837,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p41",
-          "paragraphNum": "41",
-          "order": 41,
-          "titleKk": "Мамандану және әртараптандыру – аймақтық экономиканың даму әлеуеті",
-          "titleRu": "Специализация и диверсификация — потенциал развития региональной экономики",
-          "wordCount": 1308,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p42",
-          "paragraphNum": "42",
-          "order": 42,
-          "titleKk": "Қосылған құны жоғары тауарлар мен қызметтер өндірісі",
-          "titleRu": "Производство товаров и услуг с высокой добавленной стоимостью",
-          "wordCount": 1901,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p43",
-          "paragraphNum": "43",
-          "order": 43,
-          "titleKk": "Қазақстанның арнайы экономикалық аймақтары мен технопарктері",
-          "titleRu": "Специальные экономические зоны и технопарки Казахстана",
-          "wordCount": 962,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p44",
-          "paragraphNum": "44",
-          "order": 44,
-          "titleKk": "Қазақстанның кластерлік бастамалары",
-          "titleRu": "Кластерные инициативы Казахстана",
-          "wordCount": 971,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p45",
-          "paragraphNum": "45",
-          "order": 45,
-          "titleKk": "Импортты алмастыру арқылы отандық өндірушілерді қолдау",
-          "titleRu": "Импортозамещение как условие поддержки отечественного производителя",
-          "wordCount": 736,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p46",
-          "paragraphNum": "46",
-          "order": 46,
-          "titleKk": "Бренд-менеджмент – тауарлар мен қызметтерді танымал ету шарты",
-          "titleRu": "Бренд-менеджмент — условие популяризации товаров и услуг",
-          "wordCount": 1121,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p47",
-          "paragraphNum": "47",
-          "order": 47,
-          "titleKk": "Қазіргі дүниедегі геосаяси үдерістер",
-          "titleRu": "Геополитические процессы в современном мире",
-          "wordCount": 1304,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p48",
-          "paragraphNum": "48",
-          "order": 48,
-          "titleKk": "Қазақстанның геосаяси жағдайы",
-          "titleRu": "Особенности геополитического положения Казахстана",
-          "wordCount": 908,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p49",
-          "paragraphNum": "49",
-          "order": 49,
-          "titleKk": "Қазақстан Республикасының геосаяси қауіпсіздігіне әсер ететін факторлар",
-          "titleRu": "Факторы, оказывающие влияние на геополитическую безопасность Республики Казахстан",
-          "wordCount": 1258,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p50",
-          "paragraphNum": "50",
-          "order": 50,
-          "titleKk": "Қазақстанның халықаралық және аймақтық ұйымдармен байланыстары *",
-          "titleRu": "Связи Республики Казахстан с мировыми и региональными организациями *",
-          "wordCount": 2002,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p51–52",
-          "paragraphNum": "51–52",
-          "order": 51,
-          "titleKk": "Дүниежүзін аймақтарға аудандастырудың қағидаттары мен сызбалары",
-          "titleRu": "Принципы и схемы районирования мира на регионы",
-          "wordCount": 1542,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p53",
-          "paragraphNum": "53",
-          "order": 53,
-          "titleKk": "Ғарыштық түсірілімнен Қазақстанның Жер серіктен түсірілген картасына дейін",
-          "titleRu": "От далекого космического снимка до спутниковой карты Казахстана",
-          "wordCount": 481,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p54",
-          "paragraphNum": "54",
-          "order": 54,
-          "titleKk": "Мемлекеттердің географиялық жағдайы: мүмкіндіктер мен қатерлер",
-          "titleRu": "Географическое положение страны: возможности и вызовы",
-          "wordCount": 855,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p55",
-          "paragraphNum": "55",
-          "order": 55,
-          "titleKk": "Азия жүрегіндегі Ұлы дала елі",
-          "titleRu": "Страна Великой степи в сердцевине Азии",
-          "wordCount": 1436,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p56",
-          "paragraphNum": "56",
-          "order": 56,
-          "titleKk": "Қазақстанның бәсекеге қабілеттілік рейтингі",
-          "titleRu": "Рейтинг конкурентоспособности Казахстана",
-          "wordCount": 1234,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p57",
-          "paragraphNum": "57",
-          "order": 57,
-          "titleKk": "Жеке азаматтың өзінің өмір сүру деңгейін жоғарылатудағы рөлі",
-          "titleRu": "Роль личности в повышении личных показателей уровня жизни",
-          "wordCount": 730,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p58",
-          "paragraphNum": "58",
-          "order": 58,
-          "titleKk": "Қолданбалы елтану ақпаратының маңыздылығы, субъектілері мен тұтынушылары",
-          "titleRu": "Значение, субъекты и потребители прикладной страноведческой информации",
-          "wordCount": 1015,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p59–60",
-          "paragraphNum": "59–60",
-          "order": 59,
-          "titleKk": "Адамзаттың ғаламдық проблемаларын шешудегі әлемдік тәжірибе",
-          "titleRu": "Мировой опыт в решении глобальных проблем человечества",
-          "wordCount": 1827,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p61",
-          "paragraphNum": "61",
-          "order": 61,
-          "titleKk": "Ғаламдық проблемалардың Қазақстан аумағындағы көріністері",
-          "titleRu": "Проявление глобальных проблем человечества на территории Казахстана",
-          "wordCount": 865,
-          "factsCount": 10
-        },
-        {
-          "id": "geography-g11-p62",
-          "paragraphNum": "62",
-          "order": 62,
-          "titleKk": "Біздің болашағымыз. Қайсысы дұрыс, қайсысы бұрыс?",
-          "titleRu": "Наше будущее. Что верно, что неверно?",
-          "wordCount": 2638,
-          "factsCount": 10
+          "wordCount": 748,
+          "quizCount": 5,
+          "hasMap": true
         }
       ]
     }

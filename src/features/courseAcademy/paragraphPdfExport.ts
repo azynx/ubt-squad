@@ -45,6 +45,23 @@ export function buildParagraphHtml(
           ? 'Биология'
           : 'География';
 
+  const sourceText = para.sourceLabel || para.sourceBook || '';
+  const blocks = para.theoryBlocks?.length
+    ? para.theoryBlocks
+    : (para.sections || []).map((s) => s.text.replace(/\*\*/g, ''));
+  const keyTerms =
+    para.keyTerms ||
+    (para.sections || []).flatMap((s) => (s.terms || []).map(([term, def]) => ({ term, def })));
+  const facts = para.facts?.length
+    ? para.facts
+    : (para.factBank || []).map(([prompt, answer], i) => ({
+        no: String(i + 1).padStart(2, '0'),
+        prompt,
+        answer: answer.replace(/\*\*/g, ''),
+        sourceRef: sourceText,
+      }));
+  const hw = para.homework || { checklist: [], textbookTasks: [], untPrompt: '' };
+
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -82,35 +99,35 @@ export function buildParagraphHtml(
         <img src="${absUrl(iqLabLogoUrl)}" alt="IQ LAB" /> <span>IQ LAB · @iqlab4u</span>
       </div>
       <h1>${subjTitle} ${para.grade} ${isRu ? 'класс' : 'сынып'} · §${esc(para.paragraphNum)}. ${esc(para.title)}</h1>
-      <div class="meta">📘 ${esc(para.sourceLabel)}</div>
+      <div class="meta">📘 ${esc(sourceText)}</div>
     </div>
 
     <h2>1. ${isRu ? 'Полный конспект параграфа (по учебнику)' : 'Параграфтың толық теориясы (оқулық бойынша)'}</h2>
     <div class="card">
-      ${para.theoryBlocks.map((b) => `<p>${esc(b)}</p>`).join('')}
+      ${blocks.map((b) => `<p>${esc(b)}</p>`).join('')}
     </div>
 
     ${
-      para.keyTerms.length > 0
+      keyTerms.length > 0
         ? `<h2>2. ${isRu ? 'Ключевые термины и определения' : 'Негізгі терминдер мен анықтамалар'}</h2>
         <table><thead><tr><th>${isRu ? 'Термин' : 'Термин'}</th><th>${isRu ? 'Определение из учебника' : 'Оқулықтағы анықтама'}</th></tr></thead>
-        <tbody>${para.keyTerms.map((k) => `<tr><td><strong>${esc(k.term)}</strong></td><td>${esc(k.def)}</td></tr>`).join('')}</tbody></table>`
+        <tbody>${keyTerms.map((k) => `<tr><td><strong>${esc(k.term)}</strong></td><td>${esc(k.def)}</td></tr>`).join('')}</tbody></table>`
         : ''
     }
 
     <h2>3. ${isRu ? 'База фактов ҰБТ по параграфу' : 'Параграф бойынша ҰБТ факт-базасы'}</h2>
     <table>
       <thead><tr><th>№</th><th>${isRu ? 'Вопрос' : 'Сұрақ'}</th><th>${isRu ? 'Факт из учебника' : 'Оқулықтағы дерек'}</th></tr></thead>
-      <tbody>${para.facts.map((f) => `<tr><td><strong>${f.no}</strong></td><td>${esc(f.prompt)}</td><td>${esc(f.answer)}</td></tr>`).join('')}</tbody>
+      <tbody>${facts.map((f) => `<tr><td><strong>${f.no}</strong></td><td>${esc(f.prompt)}</td><td>${esc(f.answer)}</td></tr>`).join('')}</tbody>
     </table>
 
     <h2>4. ${isRu ? 'Домашнее задание (Үй тапсырмасы)' : 'Үй тапсырмасы (Домашнее задание)'}</h2>
     <div class="hw">
       <p><strong>${isRu ? 'План выполнения:' : 'Орындау жоспары:'}</strong></p>
-      <ul>${para.homework.checklist.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+      <ul>${hw.checklist.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
       <p><strong>${isRu ? 'Вопросы и упражнения из учебника:' : 'Оқулықтағы сұрақтар мен жаттығулар:'}</strong></p>
-      <ol>${para.homework.textbookTasks.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>
-      <p><strong>${isRu ? 'Задание ҰБТ:' : 'ҰБТ тапсырмасы:'}</strong> ${esc(para.homework.untPrompt)}</p>
+      <ol>${hw.textbookTasks.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>
+      <p><strong>${isRu ? 'Задание ҰБТ:' : 'ҰБТ тапсырмасы:'}</strong> ${esc(hw.untPrompt)}</p>
       ${writtenHw && writtenHw.trim() ? `<p><strong>${isRu ? 'Ответ ученика:' : 'Оқушы жауабы:'}</strong><br/><span style="white-space:pre-wrap;">${esc(writtenHw)}</span></p>` : ''}
     </div>
 

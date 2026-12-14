@@ -377,6 +377,190 @@ function VennView({ v }: { v: Extract<Visual, { kind: 'venn' }> }) {
   );
 }
 
+// ---------- Interactive Geographic & Historical Map (Kazakhstan & World) ----------
+
+function MapView({ v }: { v: Extract<Visual, { kind: 'map' }> }) {
+  const [selected, setSelected] = useState(0);
+  const markers = v.markers.slice(0, 10);
+  const active = markers[selected] ?? markers[0];
+  const isKz = v.region === 'kazakhstan';
+  const W = 520;
+  const H = isKz ? 290 : 275;
+  const px = (x: number) => (x / 100) * W;
+  const py = (y: number) => (y / 100) * H;
+
+  return (
+    <Frame caption={v.caption} hint="🗺️ Нүктені бас / Нажми на точку" wide>
+      <div className="vz-map">
+        <svg className="vz-map-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={v.caption ?? (isKz ? 'Қазақстан картасы' : 'Әлем картасы')}>
+          <defs>
+            <linearGradient id={`vz-sea-${v.region}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#dff1fb" />
+              <stop offset="100%" stopColor="#c5e4f7" />
+            </linearGradient>
+            <linearGradient id={`vz-land-${v.region}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#f8f2d8" />
+              <stop offset="55%" stopColor="#ece2ba" />
+              <stop offset="100%" stopColor="#dfd19d" />
+            </linearGradient>
+          </defs>
+
+          {/* Subtle ocean / map backdrop + lat/lon grid */}
+          <rect x="0" y="0" width={W} height={H} rx="14" fill={`url(#vz-sea-${v.region})`} stroke={INK} strokeWidth="2" />
+          {[20, 40, 60, 80].map((g) => (
+            <g key={g} opacity="0.22">
+              <line x1={px(g)} y1="0" x2={px(g)} y2={H} stroke="#3b6e8c" strokeWidth="1" strokeDasharray="4 4" />
+              <line x1="0" y1={py(g)} x2={W} y2={py(g)} stroke="#3b6e8c" strokeWidth="1" strokeDasharray="4 4" />
+            </g>
+          ))}
+
+          {isKz ? (
+            <g>
+              {/* Stylized accurate silhouette of Kazakhstan */}
+              <path
+                d="M 48 118 L 72 86 L 104 72 L 156 58 L 214 38 L 266 26 L 326 30 L 372 48 L 424 68 L 474 96 L 486 128 L 468 158 L 444 196 L 404 224 L 352 238 L 298 242 L 266 254 L 244 234 L 210 214 L 166 206 L 126 218 L 86 232 L 58 214 L 54 176 L 38 150 Z"
+                fill={`url(#vz-land-${v.region})`}
+                stroke={INK}
+                strokeWidth="2.6"
+                strokeLinejoin="round"
+              />
+              {/* Caspian Sea (West), Aral Sea (SW), Lake Balkhash (SE) */}
+              <path d="M 10 120 C 32 135, 52 162, 54 202 C 56 234, 42 268, 22 284 L 8 284 Z" fill="#8fd0f2" stroke="#2c6f96" strokeWidth="1.6" />
+              <ellipse cx="164" cy="212" rx="18" ry="12" fill="#7ec6ec" stroke="#2c6f96" strokeWidth="1.4" />
+              <path d="M 332 184 Q 368 172, 396 178 Q 374 192, 336 192 Z" fill="#7ec6ec" stroke="#2c6f96" strokeWidth="1.4" />
+              {/* Major rivers: Irtysh, Syrdarya, Ural, Ili */}
+              <path d="M 464 114 Q 408 88, 356 44" fill="none" stroke="#3688ba" strokeWidth="2.1" strokeLinecap="round" opacity="0.8" />
+              <path d="M 278 244 Q 230 222, 178 210" fill="none" stroke="#3688ba" strokeWidth="2.1" strokeLinecap="round" opacity="0.8" />
+              <path d="M 106 72 Q 92 114, 72 146" fill="none" stroke="#3688ba" strokeWidth="1.9" strokeLinecap="round" opacity="0.75" />
+              <path d="M 432 204 Q 396 198, 368 186" fill="none" stroke="#3688ba" strokeWidth="1.8" strokeLinecap="round" opacity="0.75" />
+              {/* Mountain triangles: Altai (E) & Tian-Shan (SE) */}
+              <g fill="#c9a86a" stroke="#6f5830" strokeWidth="1.2" opacity="0.85">
+                <polygon points="444,104 452,90 460,104" />
+                <polygon points="456,118 465,102 474,118" />
+                <polygon points="366,228 375,212 384,228" />
+                <polygon points="384,224 394,207 404,224" />
+                <polygon points="402,214 412,198 422,214" />
+              </g>
+              {/* Water labels */}
+              <text x="26" y="218" fontSize="9.5" fontWeight="800" fill="#1e597c" transform="rotate(-82 26 218)">КАСПИЙ</text>
+              <text x="164" y="233" textAnchor="middle" fontSize="9" fontWeight="700" fill="#1e597c">Арал</text>
+              <text x="366" y="172" textAnchor="middle" fontSize="9" fontWeight="700" fill="#1e597c">Балқаш</text>
+              <text x="274" y="122" textAnchor="middle" fontSize="11" fontWeight="800" fill="#6b5c3e" opacity="0.48" letterSpacing="3">САРЫАРҚА</text>
+            </g>
+          ) : (
+            <g>
+              {/* Stylized world continents */}
+              {/* North America */}
+              <path d="M 44 52 L 108 38 L 154 62 L 138 106 L 104 128 L 86 146 L 68 122 L 46 86 Z" fill={`url(#vz-land-${v.region})`} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+              {/* South America */}
+              <path d="M 106 152 L 146 158 L 166 192 L 144 246 L 122 252 L 114 204 L 98 176 Z" fill={`url(#vz-land-${v.region})`} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+              {/* Europe */}
+              <path d="M 228 54 L 274 40 L 298 62 L 292 94 L 258 102 L 232 94 L 222 74 Z" fill={`url(#vz-land-${v.region})`} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+              {/* Africa */}
+              <path d="M 232 108 L 284 106 L 312 138 L 302 188 L 276 232 L 254 222 L 244 176 L 222 146 Z" fill={`url(#vz-land-${v.region})`} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+              {/* Asia */}
+              <path d="M 294 44 L 386 38 L 456 58 L 468 104 L 434 148 L 388 158 L 352 146 L 314 126 L 290 96 Z" fill={`url(#vz-land-${v.region})`} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+              {/* Australia */}
+              <path d="M 412 186 L 464 184 L 478 214 L 456 236 L 418 228 L 406 206 Z" fill={`url(#vz-land-${v.region})`} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+              {/* Ocean labels */}
+              <text x="192" y="138" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#235c7d" opacity="0.72">Атлант</text>
+              <text x="352" y="198" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#235c7d" opacity="0.72">Үнді мұхиты</text>
+              <text x="488" y="148" textAnchor="middle" fontSize="9" fontWeight="700" fill="#235c7d" opacity="0.72">Тынық</text>
+            </g>
+          )}
+
+          {/* Optional trade / historical routes */}
+          {(v.routes ?? []).map((route, ri) => (
+            <path
+              key={ri}
+              d={route.map(([x, y], i) => `${i === 0 ? 'M' : 'L'} ${px(x)} ${py(y)}`).join(' ')}
+              fill="none"
+              stroke="#d9462f"
+              strokeWidth="2.4"
+              strokeDasharray="6 5"
+              strokeLinecap="round"
+              opacity="0.85"
+            />
+          ))}
+
+          {/* Interactive clickable pins */}
+          {markers.map((m, idx) => {
+            const isSel = idx === selected;
+            const cx = px(m.x);
+            const cy = py(m.y);
+            return (
+              <g
+                key={`${m.label}-${idx}`}
+                className="vz-map-pin"
+                data-active={isSel || undefined}
+                onClick={() => setSelected(idx)}
+                style={{ cursor: 'pointer' }}
+              >
+                {isSel && <circle cx={cx} cy={cy} r="14" fill="#ff5c3a" opacity="0.25" />}
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r={isSel ? 7.5 : 5.8}
+                  fill={isSel ? '#ff5c3a' : PALETTE[idx % PALETTE.length]}
+                  stroke={INK}
+                  strokeWidth="2.2"
+                />
+                <rect
+                  x={Math.max(6, Math.min(W - 96, cx - 44))}
+                  y={cy > 34 ? cy - 26 : cy + 12}
+                  width="88"
+                  height="17"
+                  rx="6"
+                  fill={isSel ? '#141414' : 'rgba(255,253,247,0.92)'}
+                  stroke={INK}
+                  strokeWidth="1.2"
+                />
+                <text
+                  x={Math.max(50, Math.min(W - 52, cx))}
+                  y={cy > 34 ? cy - 14.5 : cy + 23.5}
+                  textAnchor="middle"
+                  fontSize="9.5"
+                  fontWeight="800"
+                  fill={isSel ? '#ffe14d' : '#141414'}
+                >
+                  {m.label.length > 13 ? `${m.label.slice(0, 12)}…` : m.label}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+
+        {markers.length > 1 && (
+          <div className="vz-map-chips">
+            {markers.map((m, idx) => (
+              <button
+                key={`${m.label}-${idx}`}
+                type="button"
+                className="vz-map-chip"
+                data-active={idx === selected || undefined}
+                onClick={() => setSelected(idx)}
+              >
+                <span className="vz-map-dot" style={{ background: idx === selected ? '#ff5c3a' : PALETTE[idx % PALETTE.length] }} />
+                {m.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {active && (
+          <div className="vz-map-card">
+            <div className="vz-map-card-head">
+              <strong>📍 {active.label}</strong>
+              {active.tag && <span className="vz-map-tag">{active.tag}</span>}
+            </div>
+            <p>{active.note}</p>
+          </div>
+        )}
+      </div>
+    </Frame>
+  );
+}
+
 export default function RichVisual({ visual }: { visual: Visual }) {
   switch (visual.kind) {
     case 'solid': return <SolidView v={visual} />;
@@ -386,6 +570,7 @@ export default function RichVisual({ visual }: { visual: Visual }) {
     case 'steps': return <StepsView v={visual} />;
     case 'timeline': return <TimelineView v={visual} />;
     case 'venn': return <VennView v={visual} />;
+    case 'map': return <MapView v={visual} />;
     default: return null;
   }
 }

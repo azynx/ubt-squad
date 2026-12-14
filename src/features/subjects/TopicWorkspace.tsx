@@ -60,6 +60,8 @@ export function TopicWorkspace({
   hasNext,
   prevName,
   nextName,
+  courseLang,
+  onToggleCourseLang,
   onMarkRead,
   onToggleRead,
   onToggleBookmark,
@@ -90,6 +92,8 @@ export function TopicWorkspace({
   hasNext: boolean;
   prevName?: string;
   nextName?: string;
+  courseLang?: 'kk' | 'ru';
+  onToggleCourseLang?: () => void;
   onMarkRead: () => void;
   onToggleRead: () => void;
   onToggleBookmark: () => void;
@@ -141,7 +145,13 @@ export function TopicWorkspace({
   }, [konspekt]);
 
   const audioLang: 'kk-KZ' | 'ru-RU' =
-    subjectId === 'russian_lang' || subjectId === 'russian_literature' ? 'ru-RU' : 'kk-KZ';
+    courseLang === 'ru'
+      ? 'ru-RU'
+      : courseLang === 'kk'
+        ? 'kk-KZ'
+        : subjectId === 'russian_lang' || subjectId === 'russian_literature'
+          ? 'ru-RU'
+          : 'kk-KZ';
   const audio = useConspectAudio(audioChunks, audioLang);
   const activeAudioTitle = audioChunks.find((c) => c.id === audio.playingId)?.title;
 
@@ -277,6 +287,18 @@ export function TopicWorkspace({
 
           <div className="ws-top-actions">
             <span className="ws-counter" title="Тақырып нөмірі">{topicIndex + 1}/{totalTopics}</span>
+
+            {onToggleCourseLang && (
+              <button
+                type="button"
+                className="dp-aa-btn"
+                onClick={onToggleCourseLang}
+                title={courseLang === 'ru' ? 'Қазақша нұсқаға ауысу' : 'Переключить на русский учебник'}
+                style={{ fontSize: 12, padding: '0 10px', width: 'auto', letterSpacing: '0.02em' }}
+              >
+                {courseLang === 'ru' ? 'РУС → ҚАЗ' : 'ҚАЗ → РУС'}
+              </button>
+            )}
 
             {konspekt && (
               <>

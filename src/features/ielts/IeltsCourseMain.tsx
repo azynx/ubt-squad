@@ -63,6 +63,7 @@ const TextbookReader = React.lazy(() => import('./trainers/TextbookReader').then
 const MockTest = React.lazy(() => import('./trainers/MockTest').then((m) => ({ default: m.MockTest })));
 const ShadowingStudio = React.lazy(() => import('./trainers/ShadowingStudio').then((m) => ({ default: m.ShadowingStudio })));
 const BandVault = React.lazy(() => import('./trainers/BandVault').then((m) => ({ default: m.BandVault })));
+const IeltsOpenVault = React.lazy(() => import('./trainers/IeltsOpenVault').then((m) => ({ default: m.IeltsOpenVault })));
 const BookReader = React.lazy(() => import('./trainers/BookReader').then((m) => ({ default: m.BookReader })));
 const CinemaStudio = React.lazy(() => import('./trainers/CinemaStudio').then((m) => ({ default: m.CinemaStudio })));
 const SongsPlayer = React.lazy(() => import('./trainers/SongsPlayer').then((m) => ({ default: m.SongsPlayer })));
@@ -72,7 +73,7 @@ const BandCalculator = React.lazy(() => import('./trainers/BandCalculator').then
 const IeltsAdmin = React.lazy(() => import('./IeltsAdmin').then((m) => ({ default: m.IeltsAdmin })));
 
 type ToolId =
-  | 'mock' | 'shadowing' | 'vault' | 'idioms' | 'textbook'
+  | 'mock' | 'open_vault' | 'shadowing' | 'vault' | 'idioms' | 'textbook'
   | 'reading' | 'listening' | 'writing' | 'speaking'
   | 'call' | 'vocab' | 'book' | 'cinema' | 'podcast' | 'songs' | 'calc';
 
@@ -211,7 +212,7 @@ export function IeltsCourseMain() {
   const [view, setView] = useState<View>(() => {
     if (typeof window === 'undefined') return { name: 'home' };
     const q = new URLSearchParams(window.location.search).get('tool') as ToolId | null;
-    const valid: ToolId[] = ['mock', 'shadowing', 'vault', 'idioms', 'textbook', 'reading', 'listening', 'writing', 'speaking', 'call', 'vocab', 'book', 'cinema', 'podcast', 'songs', 'calc'];
+    const valid: ToolId[] = ['mock', 'open_vault', 'shadowing', 'vault', 'idioms', 'textbook', 'reading', 'listening', 'writing', 'speaking', 'call', 'vocab', 'book', 'cinema', 'podcast', 'songs', 'calc'];
     return q && valid.includes(q) ? { name: q } : { name: 'home' };
   });
   const [lockReason, setLockReason] = useState<string | null>(null);
@@ -388,6 +389,7 @@ export function IeltsCourseMain() {
     : view.name === 'mock' ? <MockTest {...trainerProps} />
     : view.name === 'shadowing' ? <ShadowingStudio {...trainerProps} />
     : view.name === 'vault' ? <BandVault {...trainerProps} />
+    : view.name === 'open_vault' ? <IeltsOpenVault onBack={home} />
     : view.name === 'idioms' ? <IdiomsLab onBack={home} />
     : view.name === 'reading' ? <ReadingTrainer {...trainerProps} />
     : view.name === 'listening' ? <ListeningTrainer {...trainerProps} />
@@ -430,6 +432,15 @@ export function IeltsCourseMain() {
         'Нағыз емтихандағыдай: Listening + Reading (маркер, 1–40 навигатор) + Writing + Speaking және TRF-сертификат.',
       ],
       meta: [`${MOCK_TESTS.length} тестов · L+R+W+S`, mocksDoneCount ? `${t(['пройдено', 'өтілді'])} ${mocksDoneCount}` : t(['№1 Бесплатно', '№1 Тегін'])],
+    },
+    {
+      id: 'open_vault', category: 'exam', badge: 'NEW · 5 800+ FREE', featured: true,
+      icon: <BookOpenText />, tone: 'green', title: t(['Открытая библиотека IELTS + Видеоуроки', 'IELTS ашық кітапханасы + Бейнесабақтар']),
+      text: [
+        '16 видео-мастер-классов (Writing, Speaking, Reading, Listening, Grammar), 496 карточек Speaking с таймером, 156 уроков грамматики A1–C1, 102 эссе с образцами Band 8–9, 44 текста Reading (592 вопроса) и 4 995 слов с IPA.',
+        '16 бейне-мастер-класс (Writing, Speaking, Reading, Listening, Grammar), таймерлі 496 Speaking карточкасы, 156 A1–C1 грамматика сабағы, Band 8–9 үлгісі бар 102 Writing, 44 Reading мәтіні (592 сұрақ) және IPA-мен 4 995 сөз.',
+      ],
+      meta: ['16 видеоуроков', '496 Speaking · 156 Grammar', '4 995 слов · 100% Free'],
     },
     {
       id: 'shadowing', category: 'voice', badge: 'NEW · SHADOWING', featured: true,

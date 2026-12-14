@@ -29,6 +29,7 @@ import './styles/hall.css';
 
 const PAGES = [
   ['today', 'tabToday'],
+  ['lessons', 'tabLessons'],
   ['lab', 'tabLab'],
   ['practice', 'tabPractice'],
   ['mock', 'tabMock'],
@@ -38,8 +39,9 @@ const PAGES = [
 ] as const;
 type Page = (typeof PAGES)[number][0];
 
-// The Lab is the heaviest page, so it downloads when it is opened.
+// Heavy pages download lazily when opened.
 const LabPage = React.lazy(() => import('./lab/LabPage'));
+const LessonsPage = React.lazy(() => import('./views/LessonsPage'));
 
 type Open =
   | { kind: 'session'; plan: SessionPlan; run: number; day?: string }
@@ -172,6 +174,11 @@ function Notebook({ uid, name }: { uid: string | null; name: string }) {
                 words: () => setPage('words'),
               }}
             />
+          )}
+          {page === 'lessons' && (
+            <React.Suspense fallback={<RouteFallback />}>
+              <LessonsPage onPractice={practiceSkill} />
+            </React.Suspense>
           )}
           {page === 'lab' && (
             <React.Suspense fallback={<RouteFallback />}>

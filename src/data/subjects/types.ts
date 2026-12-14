@@ -48,7 +48,15 @@ export type Visual =
   /** A timeline: events = [year or date, what happened][] in time order. */
   | { kind: 'timeline'; events: [string, string][]; caption?: string }
   /** Two-set Venn diagram with the items in each part. */
-  | { kind: 'venn'; a: string; b: string; onlyA?: string[]; onlyB?: string[]; both?: string[]; caption?: string };
+  | { kind: 'venn'; a: string; b: string; onlyA?: string[]; onlyB?: string[]; both?: string[]; caption?: string }
+  /** Interactive geographic or historical map (Kazakhstan or World) with clickable pins and optional routes. */
+  | {
+      kind: 'map';
+      region: 'kazakhstan' | 'world';
+      markers: { label: string; x: number; y: number; note: string; tag?: string }[];
+      routes?: [number, number][][];
+      caption?: string;
+    };
 
 export type LessonStep =
   /** Explanation card: 1–3 short sentences, optional visual. */

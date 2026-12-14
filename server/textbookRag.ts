@@ -131,7 +131,9 @@ export function loadTextbookRagIndex(coursesDir = path.resolve(process.cwd(), 'p
           const paragraphId = String(p.id || `${subjectId}-g${grade}-p${p.paragraphNum || p.order || 0}`);
           const paragraphNum = String(p.paragraphNum || p.order || '');
           const sourceLabel = String(
-            kkObj?.sourceLabel ||
+            kkObj?.sourceBook ||
+              ruObj?.sourceBook ||
+              kkObj?.sourceLabel ||
               ruObj?.sourceLabel ||
               p.source?.textbook ||
               p.source?.book ||
@@ -149,8 +151,20 @@ export function loadTextbookRagIndex(coursesDir = path.resolve(process.cwd(), 'p
               if (typeof item === 'string' && item.trim()) bodyParts.push(item.slice(0, 700));
             }
           };
+          const pushSections = (arr: unknown, limit = 4) => {
+            if (!Array.isArray(arr)) return;
+            for (const sec of arr.slice(0, limit)) {
+              if (sec && typeof sec === 'object' && typeof (sec as any).text === 'string') {
+                bodyParts.push(String((sec as any).text).replace(/\*\*/g, '').slice(0, 800));
+              }
+            }
+          };
           pushBlocks(kkObj?.theoryBlocks, 7);
-          if (ruObj && ruObj.title !== kkObj?.title) pushBlocks(ruObj.theoryBlocks, 5);
+          pushSections(kkObj?.sections, 4);
+          if (ruObj && ruObj.title !== kkObj?.title) {
+            pushBlocks(ruObj.theoryBlocks, 5);
+            pushSections(ruObj.sections, 3);
+          }
           if (typeof p.fullTextKk === 'string') bodyParts.push(p.fullTextKk.slice(0, 2600));
           if (typeof p.fullTextRu === 'string' && p.fullTextRu !== p.fullTextKk) bodyParts.push(p.fullTextRu.slice(0, 2200));
           if (typeof p.summaryKk === 'string') bodyParts.push(p.summaryKk);
@@ -158,6 +172,7 @@ export function loadTextbookRagIndex(coursesDir = path.resolve(process.cwd(), 'p
 
           const rawFacts = [
             ...(Array.isArray(kkObj?.facts) ? kkObj.facts : []),
+            ...(Array.isArray(kkObj?.factBank) ? kkObj.factBank : []),
             ...(Array.isArray(p.keyFacts) ? p.keyFacts : []),
           ];
           const keyFacts: string[] = rawFacts
@@ -165,17 +180,29 @@ export function loadTextbookRagIndex(coursesDir = path.resolve(process.cwd(), 'p
             .map((f: any) =>
               typeof f === 'string'
                 ? f
-                : String(f?.answer || f?.a || f?.def || '').trim() || `${f?.prompt || f?.q || ''}`,
+                : Array.isArray(f)
+                  ? String(f[1] || f[0] || '').replace(/\*\*/g, '').trim()
+                  : String(f?.answer || f?.a || f?.def || '').trim() || `${f?.prompt || f?.q || ''}`,
             )
             .filter((s) => s.length > 8);
 
+          const sectionTerms = Array.isArray(kkObj?.sections)
+            ? kkObj.sections.flatMap((s: any) => (Array.isArray(s?.terms) ? s.terms : []))
+            : [];
           const rawTerms = [
             ...(Array.isArray(kkObj?.keyTerms) ? kkObj.keyTerms : []),
+            ...sectionTerms,
             ...(Array.isArray(p.terms) ? p.terms : []),
           ];
           const terms: string[] = rawTerms
             .slice(0, 10)
-            .map((t: any) => (typeof t === 'string' ? t : `${t?.term || ''} — ${t?.def || t?.definition || ''}`))
+            .map((t: any) =>
+              typeof t === 'string'
+                ? t
+                : Array.isArray(t)
+                  ? `${t[0] || ''} — ${t[1] || ''}`
+                  : `${t?.term || ''} — ${t?.def || t?.definition || ''}`,
+            )
             .filter((s) => s.length > 3);
 
           const combinedText = [titleKk, titleRu, ...terms.slice(0, 6), ...keyFacts.slice(0, 6), ...bodyParts]
