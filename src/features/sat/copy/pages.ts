@@ -3,6 +3,7 @@ import type { Tri } from '../data/playbook';
 
 export const PAGE_COPY = {
   tabToday: ['Today', 'Сегодня', 'Бүгін'],
+  tabLessons: ['Lessons (24)', 'Уроки (24)', 'Сабақтар (24)'],
   tabLab: ['Visual Lab', 'Лаборатория', 'Зертхана'],
   tabPractice: ['Practice', 'Практика', 'Жаттығу'],
   tabMock: ['Mock test', 'Пробник', 'Сынақ'],

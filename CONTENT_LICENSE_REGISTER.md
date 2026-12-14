@@ -1,6 +1,6 @@
 # CONTENT_LICENSE_REGISTER.md — Verified Source & License Compliance Ledger
 
-- **Verification Date:** 2026-12-13 (verified via GitHub REST API, HuggingFace API, and official OER license pages)
+- **Verification Date:** 2026-12-14 (verified via GitHub REST API, `manifest.json`, HuggingFace API, official OER license pages, and YouTube oEmbed API)
 - **Strict Policy:** Zero unlicensed copying, zero attribution removal, zero commercial use of `NC` (NonCommercial) works inside paid plans, zero unverified GPL binary bundling into proprietary server bundles.
 
 ---
@@ -9,7 +9,7 @@
 
 | # | Project | URL | Verified License | Commercial Use | Action Policy in UBT SQUAD |
 | --- | --- | --- | --- | :---: | --- |
-| 1 | **BandReady / IELTS Prep** (`Luxshan2000/ielts-prep`) | https://github.com/Luxshan2000/ielts-prep | **MIT** | Yes (keep notice) | Permitted to adapt architecture/original prompts & schemas with MIT attribution. **Kokoro / espeak-ng GPL-3.0 Warning:** Do NOT bundle GPL TTS runtimes into our server; use our Gemini Live / Web Speech pipeline. |
+| 1 | **BandReady / IELTS Prep** (`Luxshan2000/ielts-prep`) | https://github.com/Luxshan2000/ielts-prep | **Code: MIT / Content Pack `org.bandready.core-en`: CC0-1.0 (Public Domain)** | **Yes (100% Commercial-Safe)** | **Approved & Integrated** into `public/courses/english/` (156 CEFR A1–C1 lessons + 617 quizzes) and `public/courses/ielts-bank/` (496 Speaking Cue Cards, 156 Grammar Lessons, 102 Writing Prompts w/ Band 8–9 Models, 44 Reading Passages w/ 592 graded Qs, 4,995 Vocab Words). **Kokoro / espeak-ng GPL-3.0 Warning:** Never bundled; using Gemini Live / Web Speech. |
 | 2 | **IELTS Study OS** (`aimerfeng/ists`) | https://github.com/aimerfeng/ists | **MIT** | Yes (keep notice) | Permitted for multi-user architectural adaptation (Vocabulary SRS, Analytics, Mistake Review). |
 | 3 | **IELTS Speaking Practice** (`TuuuuTuu/ielts-speaking-practice`) | https://github.com/TuuuuTuu/ielts-speaking-practice | **NONE_DECLARED** (GitHub API: no LICENSE file) | **NO (All Rights Reserved by default)** | **Clean-room inspiration ONLY.** Do NOT copy code/files. Implement original UBT SQUAD Answer Bank, Material Bank, Reuse Tracker & Weak Questions Drill from scratch. |
 | 4 | **IELTS Master** (`Serennity007/ielts-master`) | https://github.com/Serennity007/ielts-master | **MIT** | Yes (keep notice) | Permitted for structural reference and MIT-attributed adaptations. |
@@ -43,3 +43,6 @@
 | 25 | **Kazakh UNT MC** (`kz-transformers`) | https://huggingface.co/datasets/kz-transformers/kazakh-unified-national-testing-mc | **Apache-2.0** | **Yes** | Approved with Apache-2.0 attribution + mandatory deduplication & NCT alignment review. |
 | 26 | **Kazakhstan Commercial Sites** (`tutoria.kz`, `edlab.kz`, `tezzy.kz`) | https://tutoria.kz / https://edlab.kz / https://www.tezzy.kz | **Proprietary ©** | **NO** | **Strict prohibition on scraping/copying.** Syllabus structure & UX benchmarking ONLY. |
 | 27 | **Desktop Official Textbook Catalog (`ҰБТ КІТАП`)** | `gov.kz` official school textbook registry (`892700`) | **State Ministry Educational Catalog (publisher copyrights apply to verbatim PDFs)** | Reference / Study Guides | Use as authoritative curriculum ground truth for structured study notes, RAG citations (`author`, `publisher`, `year`, `grade`, `pages`), original UBT practice tasks, and flashcards. Never strip author/publisher citations. |
+| 28 | **Awesome Digital SAT** (`lukefinigan/awesome-digital-sat`) | https://github.com/lukefinigan/awesome-digital-sat | **CC0-1.0 (Public Domain)** | **Yes** | **Approved & Integrated** for Digital SAT Desmos workflows, domain syllabus mapping, and verified free SAT video curriculum (`src/features/sat/data/lessons.ts`). |
+| 29 | **Awesome SAT Resources** (`StudentSuite/awesome-sat-resources`) | https://github.com/StudentSuite/awesome-sat-resources | **MIT** | **Yes** | **Approved** curated index of free Digital SAT study resources and official College Board Bluebook / Desmos links. |
+| 30 | **Official Free YouTube Masterclasses (28 oEmbed-verified embeds)** | IELTS Advantage, E2 IELTS, Fastrack IELTS, English with Lucy, Arnel's Everyday English, Tutorllini Test Prep, LearnSATMath, James Lu SAT, Penguin SAT Prep, Jelly SAT Prep, Mr. Mousa SAT, Carmel Valley Test Prep, The SAT Gamified, juanteachesmath, The English Language Arts Guy | **Official YouTube Standard Embed (`youtube-nocookie.com/embed/`)** | **Yes (via official player embed only — never downloaded/re-hosted)** | Embedded strictly via official privacy-enhanced YouTube iframe player with channel attribution and direct YouTube watch links. Zero paywall bypassing, zero video re-hosting. |

@@ -73,7 +73,27 @@ export const ParagraphLessonStudio: React.FC<ParagraphLessonStudioProps> = ({
     gradeParagraphs.findIndex((p) => p.id === currentId),
   );
   const pair = gradeParagraphs[curIdx] || gradeParagraphs[0];
-  const para = lang === 'ru' ? pair.ru : pair.kk;
+  const rawPara = (lang === 'ru' ? pair.ru : pair.kk) || pair.kk;
+  const para = {
+    ...rawPara,
+    sourceLabel: rawPara.sourceLabel || rawPara.sourceBook || '',
+    theoryBlocks: rawPara.theoryBlocks?.length
+      ? rawPara.theoryBlocks
+      : (rawPara.sections || []).map((s) => s.text.replace(/\*\*/g, '')),
+    keyTerms:
+      rawPara.keyTerms ||
+      (rawPara.sections || []).flatMap((s) => (s.terms || []).map(([term, def]) => ({ term, def }))),
+    facts: rawPara.facts?.length
+      ? rawPara.facts
+      : (rawPara.factBank || []).map(([prompt, answer], i) => ({
+          no: String(i + 1).padStart(2, '0'),
+          prompt,
+          answer: answer.replace(/\*\*/g, ''),
+          sourceRef: rawPara.sourceBook || '',
+        })),
+    flashcards: rawPara.flashcards || [],
+    homework: rawPara.homework || { checklist: [], textbookTasks: [], untPrompt: '' },
+  };
 
   // Homework state per paragraph
   const [checkedSteps, setCheckedSteps] = useState<number[]>([]);
@@ -417,7 +437,7 @@ export const ParagraphLessonStudio: React.FC<ParagraphLessonStudioProps> = ({
                       <span className="phys-toc-num" style={doneHw ? { background: '#d1fae5', color: '#065f46' } : undefined}>
                         §{item.paragraphNum}
                       </span>
-                      <span style={{ flex: 1 }}>{loc.title}</span>
+                      <span style={{ flex: 1 }}>{(loc || item.kk).title}</span>
                       {doneHw && <span style={{ color: '#059669', fontWeight: 900 }}>✓</span>}
                     </button>
                   );

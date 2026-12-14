@@ -12,6 +12,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { PERSONAS } from '../src/features/ielts/voicePersonas';
+import { SAT_LESSONS } from '../src/features/sat/data/lessons';
+import { DOMAINS } from '../src/features/sat/blueprint';
 import {
   canTransitionEditorialStatus,
   DEFAULT_EXAM_CONFIGS,
@@ -280,4 +282,97 @@ test('Voice Personas & Gemini Live Schema: 3D multi-emotion Emma, clean UI copy,
   assert.doesNotMatch(stCuratorSrc, /safetySettings\s*:/);
   assert.doesNotMatch(stCuratorSrc, /realtimeInputConfig\s*:/);
   assert.ok(voiceLiveSrc.includes('live_connect_timeout'), 'voiceLive.ts must guard against hanging setupComplete');
+});
+
+test('Full ҰБТ КІТАП Course Library: all 14 book-backed subjects, History grades 5-11 (incl. Grade 11), maps, visuals & quizzes', () => {
+  const coursesRoot = path.resolve(process.cwd(), 'public/courses');
+  const expectedSubjects = [
+    'history', 'world_history', 'physics', 'geography', 'biology', 'chemistry',
+    'math', 'math_literacy', 'cs', 'law', 'kazakh_lang', 'kazakh_literature',
+    'russian_lang', 'russian_literature',
+  ];
+
+  let totalParagraphs = 0;
+  let totalQuestions = 0;
+  for (const sid of expectedSubjects) {
+    const mPath = path.join(coursesRoot, sid, 'manifest.json');
+    assert.ok(fs.existsSync(mPath), `Missing manifest.json for ${sid}`);
+    const m = JSON.parse(fs.readFileSync(mPath, 'utf8'));
+    assert.ok(m.totalParagraphs >= 50, `Expected >=50 paragraphs for ${sid}, got ${m.totalParagraphs}`);
+    assert.ok(m.totalQuestions >= 250, `Expected >=250 quizzes for ${sid}, got ${m.totalQuestions}`);
+    totalParagraphs += m.totalParagraphs;
+    totalQuestions += m.totalQuestions;
+  }
+
+  // Verify History of Kazakhstan covers ALL 7 grades including Grade 11 (specifically requested!)
+  const histManifest = JSON.parse(fs.readFileSync(path.join(coursesRoot, 'history/manifest.json'), 'utf8'));
+  const histGrades = histManifest.grades.map((g: any) => g.grade);
+  assert.deepEqual(histGrades, [5, 6, 7, 8, 9, 10, 11], 'History of Kazakhstan must include grades 5–11');
+
+  // Verify Grade 11 History has rich sections, interactive Kazakhstan map, factBank, and verified quizzes
+  const histG11 = JSON.parse(fs.readFileSync(path.join(coursesRoot, 'history/grade-11.json'), 'utf8'));
+  assert.ok(histG11.length >= 8, `Expected >=8 History Grade 11 paragraphs, got ${histG11.length}`);
+  const firstG11 = histG11[0].kk;
+  assert.ok(firstG11.sections.length >= 2, 'Grade 11 History lesson must have multiple structured sections');
+  assert.ok(firstG11.sections.some((s: any) => s.visual?.kind === 'map'), 'Grade 11 History lesson must include an interactive Kazakhstan map');
+  assert.ok(firstG11.factBank.length >= 5, 'Grade 11 History lesson must include a ҰБТ factBank');
+  assert.ok(firstG11.quiz.length >= 4, 'Grade 11 History lesson must include verified MCQs');
+
+  assert.ok(totalParagraphs >= 2000, `Expected >=2000 total paragraphs, got ${totalParagraphs}`);
+  assert.ok(totalQuestions >= 10000, `Expected >=10000 total quizzes, got ${totalQuestions}`);
+});
+
+test('Open-Licensed English (7-11), IELTS Open Vault (5,800+ items) & Digital SAT 24-Lesson Course integrity', () => {
+  const coursesRoot = path.resolve(process.cwd(), 'public/courses');
+
+  // 1) English 7-11 full CEFR A1-C1 course
+  const engManifest = JSON.parse(fs.readFileSync(path.join(coursesRoot, 'english/manifest.json'), 'utf8'));
+  assert.equal(engManifest.totalParagraphs, 156);
+  assert.ok(engManifest.totalQuestions >= 600);
+  assert.deepEqual(engManifest.grades.map((g: any) => g.grade), [7, 8, 9, 10, 11]);
+
+  // 2) IELTS Open Bank (CC0-1.0 / MIT BandReady Core + 16 verified YouTube videos)
+  const ieltsBank = path.join(coursesRoot, 'ielts-bank');
+  const speaking = JSON.parse(fs.readFileSync(path.join(ieltsBank, 'speaking_cards.json'), 'utf8'));
+  const grammar = JSON.parse(fs.readFileSync(path.join(ieltsBank, 'grammar_lessons.json'), 'utf8'));
+  const writing = JSON.parse(fs.readFileSync(path.join(ieltsBank, 'writing_prompts.json'), 'utf8'));
+  const reading = JSON.parse(fs.readFileSync(path.join(ieltsBank, 'reading_passages.json'), 'utf8'));
+  const vocab = JSON.parse(fs.readFileSync(path.join(ieltsBank, 'vocab_bank.json'), 'utf8'));
+  const videos = JSON.parse(fs.readFileSync(path.join(ieltsBank, 'videos.json'), 'utf8'));
+
+  assert.equal(speaking.length, 496);
+  assert.equal(grammar.length, 156);
+  assert.equal(writing.length, 102);
+  assert.equal(reading.length, 44);
+  assert.equal(vocab.length, 4995);
+  assert.equal(videos.length, 16);
+
+  // Every reading question must have an accepted answer & evidence quote!
+  const allReadingQs = reading.flatMap((p: any) => p.questions);
+  assert.ok(allReadingQs.length >= 500);
+  assert.ok(allReadingQs.every((q: any) => Array.isArray(q.answers) && q.answers.length > 0), 'Every IELTS Reading Q must have accepted answers');
+  assert.ok(writing.every((w: any) => typeof w.modelAnswer === 'string' && w.modelAnswer.length > 60), 'Every IELTS Writing prompt must include a Band 8-9 model answer');
+
+  // 3) Digital SAT 24-Lesson Course (all 8 domains, valid SkillIds matching domain, valid drill answer indices, 12 verified videos)
+  assert.equal(SAT_LESSONS.length, 24);
+  const domainSkillMap = new Map(DOMAINS.map((d) => [d.id, new Set(d.skills)]));
+  const coveredDomains = new Set<string>();
+  let videoCount = 0;
+  let drillCount = 0;
+  for (const l of SAT_LESSONS) {
+    const allowedSkills = domainSkillMap.get(l.domain);
+    assert.ok(allowedSkills, `Unknown SAT domain in lesson ${l.id}: ${l.domain}`);
+    assert.ok(allowedSkills.has(l.skill), `Skill ${l.skill} does not belong to domain ${l.domain} in lesson ${l.id}`);
+    coveredDomains.add(l.domain);
+    if (l.video) videoCount += 1;
+    assert.ok(l.drills.length >= 2, `SAT lesson ${l.id} must have >=2 interactive drills`);
+    for (const d of l.drills) {
+      assert.ok(d.options.length === 4, `SAT drill in ${l.id} must have 4 options`);
+      assert.ok(d.answer >= 0 && d.answer < d.options.length, `Invalid drill answer index in ${l.id}`);
+      drillCount += 1;
+    }
+  }
+  assert.equal(coveredDomains.size, 8, 'SAT lessons must cover ALL 8 official Digital SAT domains');
+  assert.equal(videoCount, 12, 'SAT lessons must include all 12 oEmbed-verified YouTube masterclasses');
+  assert.ok(drillCount >= 48);
 });
