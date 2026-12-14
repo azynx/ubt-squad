@@ -619,13 +619,13 @@ export function IeltsOpenVault({ onBack }: { onBack: () => void }) {
                     </button>
                   ))}
                 </div>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'var(--b-paper, #fff)', border: '1.5px solid var(--b-edge, #cbd5e1)', borderRadius: 10, padding: '6px 12px', minWidth: 220 }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'var(--b-paper, #fff)', color: 'var(--b-on-paper, #111)', border: '1.5px solid var(--b-outline, #cbd5e1)', borderRadius: 10, padding: '6px 12px', minWidth: 220 }}>
                   <Search size={15} />
                   <input
                     value={spSearch}
                     onChange={(e) => { setSpSearch(e.target.value); setSpPage(0); }}
                     placeholder={t(['Поиск темы (travel, tech, food)…', 'Тақырып іздеу (travel, tech)…'])}
-                    style={{ border: 0, outline: 0, background: 'transparent', width: '100%', fontSize: 14 }}
+                    style={{ border: 0, outline: 0, background: 'transparent', color: 'var(--b-on-paper, #111)', width: '100%', fontSize: 14 }}
                   />
                 </label>
               </div>
@@ -730,9 +730,9 @@ export function IeltsOpenVault({ onBack }: { onBack: () => void }) {
                 <div className="il-sheet il-stack" style={{ padding: 16 }}>
                   <strong>{t(['Разбор частых ошибок (Wrong ✗ → Right ✓)', 'Жиі қателерді түзету (Wrong ✗ → Right ✓)'])}</strong>
                   {activeGrammar.errors.map((e, i) => (
-                    <div key={i} style={{ padding: 10, borderRadius: 10, background: 'rgba(15,23,42,0.03)', display: 'grid', gap: 4 }}>
-                      <div style={{ color: '#b91c1c', fontSize: 14 }} lang="en">✗ {e.wrong}</div>
-                      <div style={{ color: '#15803d', fontWeight: 600, fontSize: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }} lang="en">
+                    <div key={i} style={{ padding: 12, borderRadius: 10, background: 'var(--b-ink-3, rgba(255,255,255,0.06))', border: '1px solid var(--b-line-strong)', display: 'grid', gap: 5 }}>
+                      <div style={{ color: '#f87171', fontSize: 14, fontWeight: 600 }} lang="en">✗ {e.wrong}</div>
+                      <div style={{ color: '#4ade80', fontWeight: 700, fontSize: 14.5, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }} lang="en">
                         <span>✓ {e.right}</span>
                         <button type="button" className="il-icon-btn" onClick={() => say(e.right)} aria-label="Listen">
                           <Volume2 size={14} />
@@ -771,13 +771,13 @@ export function IeltsOpenVault({ onBack }: { onBack: () => void }) {
                     </button>
                   ))}
                 </div>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'var(--b-paper, #fff)', border: '1.5px solid var(--b-edge, #cbd5e1)', borderRadius: 10, padding: '6px 12px', minWidth: 220 }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'var(--b-paper, #fff)', color: 'var(--b-on-paper, #111)', border: '1.5px solid var(--b-outline, #cbd5e1)', borderRadius: 10, padding: '6px 12px', minWidth: 220 }}>
                   <Search size={15} />
                   <input
                     value={grSearch}
                     onChange={(e) => { setGrSearch(e.target.value); setGrPage(0); }}
                     placeholder={t(['Поиск правила (passive, inversion)…', 'Ереже іздеу (passive, modal)…'])}
-                    style={{ border: 0, outline: 0, background: 'transparent', width: '100%', fontSize: 14 }}
+                    style={{ border: 0, outline: 0, background: 'transparent', color: 'var(--b-on-paper, #111)', width: '100%', fontSize: 14 }}
                   />
                 </label>
               </div>
@@ -882,7 +882,7 @@ export function IeltsOpenVault({ onBack }: { onBack: () => void }) {
                   onChange={(e) => setDraft(e.target.value)}
                   rows={8}
                   placeholder={t(['Пиши эссе или отчёт здесь…', 'Эссе немесе есепті осында жаз…'])}
-                  style={{ width: '100%', padding: 12, borderRadius: 10, border: '1.5px solid var(--b-edge, #cbd5e1)', fontSize: 15, lineHeight: 1.6, resize: 'vertical' }}
+                  style={{ width: '100%', padding: 12, borderRadius: 10, border: '1.5px solid var(--b-line-strong, #475569)', background: 'var(--b-ink-3, #0f172a)', color: 'var(--b-text, #f8fafc)', fontSize: 15, lineHeight: 1.6, resize: 'vertical' }}
                 />
               </div>
 
@@ -918,13 +918,13 @@ export function IeltsOpenVault({ onBack }: { onBack: () => void }) {
                     </button>
                   ))}
                 </div>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'var(--b-paper, #fff)', border: '1.5px solid var(--b-edge, #cbd5e1)', borderRadius: 10, padding: '6px 12px', minWidth: 220 }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'var(--b-paper, #fff)', color: 'var(--b-on-paper, #111)', border: '1.5px solid var(--b-outline, #cbd5e1)', borderRadius: 10, padding: '6px 12px', minWidth: 220 }}>
                   <Search size={15} />
                   <input
                     value={wrSearch}
                     onChange={(e) => { setWrSearch(e.target.value); setWrPage(0); }}
                     placeholder={t(['Поиск темы (education, chart)…', 'Тақырып іздеу…'])}
-                    style={{ border: 0, outline: 0, background: 'transparent', width: '100%', fontSize: 14 }}
+                    style={{ border: 0, outline: 0, background: 'transparent', color: 'var(--b-on-paper, #111)', width: '100%', fontSize: 14 }}
                   />
                 </label>
               </div>
@@ -1066,27 +1066,27 @@ export function IeltsOpenVault({ onBack }: { onBack: () => void }) {
                             value={rdAnswers[q.no] ?? ''}
                             onChange={(e) => setRdAnswers((prev) => ({ ...prev, [q.no]: e.target.value }))}
                             placeholder={t(['Введи ответ из текста…', 'Мәтіннен жауап енгіз…'])}
-                            style={{ padding: '8px 10px', borderRadius: 8, border: '1.5px solid var(--b-edge, #cbd5e1)', fontSize: 14 }}
+                            style={{ padding: '8px 10px', borderRadius: 8, border: '1.5px solid var(--b-line-strong, #475569)', background: 'var(--b-ink-3, #0f172a)', color: 'var(--b-text, #f8fafc)', fontSize: 14 }}
                           />
                         )}
 
                         {rdChecked && (
-                          <div style={{ fontSize: 13, display: 'grid', gap: 4, paddingTop: 4, borderTop: '1px dashed var(--b-edge, #cbd5e1)' }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: correct ? '#15803d' : '#b91c1c', fontWeight: 600 }}>
+                          <div style={{ fontSize: 13, display: 'grid', gap: 4, paddingTop: 4, borderTop: '1px dashed var(--b-line-strong, #475569)' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: correct ? '#4ade80' : '#f87171', fontWeight: 700 }}>
                               {correct ? <CheckCircle2 size={15} /> : <XCircle size={15} />}
                               <span>Answer: {q.answers.join(' / ')}</span>
                               {q.anchors[0] && (
                                 <button
                                   type="button"
                                   className="il-link"
-                                  style={{ fontSize: 12, marginLeft: 'auto' }}
+                                  style={{ fontSize: 12, marginLeft: 'auto', color: 'var(--b-yellow, #facc15)' }}
                                   onClick={() => setHighlightPara(q.anchors[0])}
                                 >
                                   ¶ {q.anchors.join(', ')}
                                 </button>
                               )}
                             </div>
-                            {q.evidence && <div style={{ fontStyle: 'italic', color: 'var(--b-ink-2, #475569)' }} lang="en">«{q.evidence}»</div>}
+                            {q.evidence && <div style={{ fontStyle: 'italic', color: 'var(--b-text-2, #cbd5e1)' }} lang="en">«{q.evidence}»</div>}
                             {q.explain && <div className="il-muted" lang="en">{q.explain}</div>}
                           </div>
                         )}
@@ -1122,13 +1122,13 @@ export function IeltsOpenVault({ onBack }: { onBack: () => void }) {
                     </button>
                   ))}
                 </div>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'var(--b-paper, #fff)', border: '1.5px solid var(--b-edge, #cbd5e1)', borderRadius: 10, padding: '6px 12px', minWidth: 220 }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'var(--b-paper, #fff)', color: 'var(--b-on-paper, #111)', border: '1.5px solid var(--b-outline, #cbd5e1)', borderRadius: 10, padding: '6px 12px', minWidth: 220 }}>
                   <Search size={15} />
                   <input
                     value={rdSearch}
                     onChange={(e) => setRdSearch(e.target.value)}
                     placeholder={t(['Поиск текста…', 'Мәтін іздеу…'])}
-                    style={{ border: 0, outline: 0, background: 'transparent', width: '100%', fontSize: 14 }}
+                    style={{ border: 0, outline: 0, background: 'transparent', color: 'var(--b-on-paper, #111)', width: '100%', fontSize: 14 }}
                   />
                 </label>
               </div>
@@ -1173,18 +1173,18 @@ export function IeltsOpenVault({ onBack }: { onBack: () => void }) {
               <select
                 value={vcTopic}
                 onChange={(e) => { setVcTopic(e.target.value); setVcPage(0); }}
-                style={{ padding: '7px 10px', borderRadius: 10, border: '1.5px solid var(--b-edge, #cbd5e1)', background: 'var(--b-paper, #fff)', fontSize: 13 }}
+                style={{ padding: '7px 10px', borderRadius: 10, border: '1.5px solid var(--b-outline, #cbd5e1)', background: 'var(--b-paper, #fff)', color: 'var(--b-on-paper, #111)', fontSize: 13 }}
               >
                 <option value="all">{t(['Все темы', 'Барлық тақырып'])}</option>
                 {vocabTopics.map((tp) => <option key={tp} value={tp}>{tp}</option>)}
               </select>
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'var(--b-paper, #fff)', border: '1.5px solid var(--b-edge, #cbd5e1)', borderRadius: 10, padding: '6px 12px', minWidth: 200 }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'var(--b-paper, #fff)', color: 'var(--b-on-paper, #111)', border: '1.5px solid var(--b-outline, #cbd5e1)', borderRadius: 10, padding: '6px 12px', minWidth: 200 }}>
                 <Search size={15} />
                 <input
                   value={vcSearch}
                   onChange={(e) => { setVcSearch(e.target.value); setVcPage(0); }}
                   placeholder={t(['Слово или перевод…', 'Сөз іздеу…'])}
-                  style={{ border: 0, outline: 0, background: 'transparent', width: '100%', fontSize: 14 }}
+                  style={{ border: 0, outline: 0, background: 'transparent', color: 'var(--b-on-paper, #111)', width: '100%', fontSize: 14 }}
                 />
               </label>
             </div>
