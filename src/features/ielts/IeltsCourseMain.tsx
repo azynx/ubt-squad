@@ -1,11 +1,13 @@
+import { explainMistake } from '../academy/explain';
+import { ExamPreview } from '../../components/courses/ExamPreview';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import {
-  ArrowRight, Award, BookMarked, BookOpenText, Bot, Calculator, Check, CheckCircle2,
+  ArrowRight, Award, BookMarked, BookOpenText, Calculator, Check, CheckCircle2,
   Clapperboard, Flame, Headphones, Languages, Lock, MessagesSquare, Music, PenLine, PhoneCall,
-  Play, Radio, ShieldCheck, Sparkles, Target, X,
+  Play, Radio, ShieldCheck, Sparkles, Target,
 } from 'lucide-react';
-import { Annot, Doodle, Marquee } from '../../design/Doodle';
+import { Annot, Doodle } from '../../design/Doodle';
 import { auth } from '../../lib/firebase';
 import { checkIeltsAccess, type IeltsAccess } from './access';
 import {
@@ -78,7 +80,8 @@ type ToolId =
   | 'call' | 'vocab' | 'book' | 'cinema' | 'podcast' | 'songs' | 'calc';
 
 type ToolCategory = 'all' | 'exam' | 'voice' | 'readwrite' | 'media';
-type View = { name: 'home' | 'diagnostic' | 'offer' | 'admin' | ToolId } | { name: 'lesson'; id: string };
+const Academy = React.lazy(() => import('../academy/Academy'));
+type View = { name: 'academy' | 'home' | 'diagnostic' | 'offer' | 'admin' | ToolId } | { name: 'lesson'; id: string };
 
 const RUNG_NAMES: Record<Cefr, Bi> = {
   A1: ['Первые шаги', 'Алғашқы қадамдар'],
@@ -204,21 +207,22 @@ function latestMockBand(mocks: IeltsProgress['mocks'] | undefined, part: 'listen
   return entries[0].band;
 }
 
-export function IeltsCourseMain() {
-  const { t } = useIeltsLang();
+export function IeltsCourseMain({ startWithIdioms = false }: { startWithIdioms?: boolean } = {}) {
+  const { t, lang } = useIeltsLang();
   const [uid, setUid] = useState<string | null>(auth.currentUser?.uid ?? null);
   const [access, setAccess] = useState<IeltsAccess>({ hasAccess: false, isAdmin: false, signedIn: false });
   const [checking, setChecking] = useState(false);
   const [view, setView] = useState<View>(() => {
+    if (startWithIdioms) return { name: 'idioms' };
     if (typeof window === 'undefined') return { name: 'home' };
     const q = new URLSearchParams(window.location.search).get('tool') as ToolId | null;
+    if (new URLSearchParams(window.location.search).get('tool') === 'academy') return { name: 'academy' };
     const valid: ToolId[] = ['mock', 'open_vault', 'shadowing', 'vault', 'idioms', 'textbook', 'reading', 'listening', 'writing', 'speaking', 'call', 'vocab', 'book', 'cinema', 'podcast', 'songs', 'calc'];
     return q && valid.includes(q) ? { name: q } : { name: 'home' };
   });
   const [lockReason, setLockReason] = useState<string | null>(null);
   const [mode, setMode] = useState<'plan' | 'all'>('plan');
   const [toolCat, setToolCat] = useState<ToolCategory>('all');
-  const [stickyDismissed, setStickyDismissed] = useState(false);
   const [toast, showToast] = useToast();
   const programRef = useRef<HTMLElement>(null);
 
@@ -318,6 +322,12 @@ export function IeltsCourseMain() {
   ).length;
 
   // ---------------- Sub-views ----------------
+  if (view.name === 'academy') {
+    return <React.Suspense fallback={<p role="status">SQUAD ACADEMY…</p>}>
+      <Academy startWorld="ielts" explain={uid ? explainMistake : undefined} user={uid || 'guest'} initial={lang} exit={home}/>
+    </React.Suspense>;
+  }
+
 
   if (view.name === 'lesson') {
     const lesson = LESSON_BY_ID.get(view.id);
@@ -503,8 +513,8 @@ export function IeltsCourseMain() {
       meta: [`${vocabTotal} ${t([ruForm(vocabTotal, RU_WORD), 'сөз'])}`, vocabLearned ? `${t(['выучено', 'жатталды'])} ${vocabLearned}` : ''],
     },
     {
-      id: 'idioms', category: 'media', badge: `NEW · ${IDIOMS.length} ИДИОМ`, featured: true,
-      icon: <Sparkles />, tone: 'pink', title: t([`${IDIOMS.length}+ полезных идиом`, `${IDIOMS.length}+ пайдалы идиома`]),
+      id: 'idioms', category: 'media', badge: 'IELTS · SPEAKING', featured: true,
+      icon: <Sparkles />, tone: 'pink', title: t([`Идиомы · ${IDIOMS.length}`, `Идиомалар · ${IDIOMS.length}`]),
       text: [
         'Живые идиомы для ҰБТ, IELTS Speaking и реального общения: перевод на RU/KZ, дословный смысл, карточки, озвучка и квиз.',
         'ҰБТ, IELTS Speaking және еркін сөйлеуге арналған тірі идиомалар: RU/KZ аударма, сөзбе-сөз мәні, карточкалар, дыбыстау және квиз.',
@@ -636,19 +646,16 @@ export function IeltsCourseMain() {
                 <span className="il-chip il-chip--tone" data-tone="yellow">
                   <Sparkles aria-hidden="true" /> IELTS · A1 → C2
                 </span>
-                <span className="il-chip il-chip--ok">PRO STUDIO 2.0</span>
               </div>
               <LangToggle />
             </div>
             <h1 className="il-h1">
-              {t(['IELTS: от первого слова до ', 'IELTS: алғашқы сөзден '])}
-              <span className="b-hl b-hl--pink b-hl--sweep">band 8+</span>
-              {t(['', ' дейін'])}
+              {diagnostic ? t(['Твой план IELTS', 'Сенің IELTS жоспарың']) : t(['IELTS в своём темпе', 'IELTS өз қарқыныңмен'])}
             </h1>
             <p className="il-lead">
-              {t([
-                '10 полных Cambridge Mock-тестов (L+R+W+S), новая Shadowing Studio с проверкой ритма речи, Сейф лексики Band 8–9 и живой AI-экзаменатор. Всё в одной студии на русском и казахском.',
-                '10 толық Cambridge Mock-тест (L+R+W+S), сөйлеу ырғағын тексеретін жаңа Shadowing Studio, Band 8–9 лексика сейфі және тірі AI-емтихан алушы. Бәрі қазақ және орыс тілдерінде.',
+              {diagnostic && next ? t(next.title) : t([
+                'Начни с трёх вопросов Reading. В разборе увидишь, где искать доказательства в тексте. Диагностика поможет составить личный план занятий без преподавателя.',
+                'Reading бөліміндегі үш сұрақтан баста. Талдаудан мәтіндегі дәлелдерді табуды үйренесің. Диагностика өз бетіңше дайындалуға арналған жеке жоспар құруға көмектеседі.',
               ])}
             </p>
             <div className="il-btn-row" style={{ position: 'relative' }}>
@@ -679,83 +686,25 @@ export function IeltsCourseMain() {
               )}
             </div>
             <div className="il-chips" style={{ marginTop: diagnostic ? 0 : 44 }}>
+              <button type="button" className="il-chip il-chip--tone" data-tone="pink"
+                onClick={() => go({ name: 'idioms' })}>
+                <Sparkles aria-hidden="true" /> {t(['Идиомы', 'Идиомалар'])} · {IDIOMS.length} <ArrowRight aria-hidden="true" />
+              </button>
               <span className="il-chip">{LESSONS.length} {t([ruForm(LESSONS.length, RU_LESSON), 'сабақ'])}</span>
-              <span className="il-chip">{tools.length} {t(['тренажёров', 'тренажёр'])}</span>
-              <span className="il-chip">{MOCK_TESTS.length} Cambridge Mock</span>
-              <span className="il-chip">Shadowing</span>
-              <span className="il-chip"><Bot aria-hidden="true" /> {t(['AI-экзаменатор', 'AI-емтихан алушы'])}</span>
-              <span className="il-chip">ҚАЗ · РУС</span>
               {access.hasAccess && <span className="il-chip il-chip--ok"><ShieldCheck aria-hidden="true" /> {t(['Полный курс открыт', 'Толық курс ашық'])}</span>}
             </div>
           </div>
-          <Ladder progress={progress} />
+          {diagnostic ? <Ladder progress={progress} /> :
+            <ExamPreview locale={lang} readingOnly onContinue={() => go({ name: 'diagnostic' })} />}
         </header>
 
-        {/* ---------- Band Readiness & Daily IELTS Quest ---------- */}
-        <section className="il-readiness" aria-label={t(['Готовность к IELTS', 'IELTS дайындығы'])}>
-          <div className="il-paper il-stack--lg" data-tone="green">
-            <div className="il-between">
-              <div className="il-stack" style={{ gap: 4 }}>
-                <p className="b-kicker">{t(['Прогноз результата', 'Нәтиже болжамы'])}</p>
-                <h2 className="il-h3">
-                  {estimatedOverall !== null
-                    ? t([`Твой текущий ориентир: Band ${formatBand(estimatedOverall)} → Цель ${formatBand(targetBand)}`, `Қазіргі бағдарың: Band ${formatBand(estimatedOverall)} → Мақсат ${formatBand(targetBand)}`])
-                    : t(['Пройди диагностику или Mock №1, чтобы увидеть прогноз Band', 'Band болжамын көру үшін диагностика не Mock №1 өт'])}
-                </h2>
-              </div>
-              <div className="il-trf-overall" style={{ minWidth: 94 }}>
-                <span>PREDICTED</span>
-                <strong>{estimatedOverall !== null ? formatBand(estimatedOverall) : '—'}</strong>
-                <small>{estimatedOverall !== null ? cefrOfBand(estimatedOverall) : t(['СТАРТ', 'СТАРТ'])}</small>
-              </div>
-            </div>
-
-            <div className="il-skill-grid">
-              {([
-                ['Listening', skillBands.l],
-                ['Reading', skillBands.r],
-                ['Writing', skillBands.w],
-                ['Speaking', skillBands.s],
-              ] as const).map(([label, val]) => (
-                <div key={label} className="il-skill-item">
-                  <div className="il-between">
-                    <strong>{label}</strong>
-                    <span>{val !== null ? formatBand(val) : '—'}</span>
-                  </div>
-                  <div className="il-bar">
-                    <i style={{ width: `${val !== null ? Math.min(100, (val / 9) * 100) : 8}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="il-sheet il-stack--lg">
-            <div className="il-between">
-              <div className="il-stack" style={{ gap: 2 }}>
-                <p className="b-kicker">{t(['Ежедневный квест', 'Күнделікті квест'])}</p>
-                <h2 className="il-h3">{t(['3 шага к росту на +0.5 Band', '+0.5 Band өсімге 3 қадам'])}</h2>
-              </div>
-              <span className="il-chip il-chip--paper">
-                <Flame size={14} aria-hidden="true" style={{ color: 'var(--b-orange-fg)' }} /> {progress.streak.days} {t(['дн.', 'күн'])}
-              </span>
-            </div>
-
-            <div className="il-quest">
-              {quests.map((q, idx) => (
-                <div key={idx} className="il-quest-item" data-done={q.done ? 'true' : undefined}>
-                  <span className="il-row" style={{ gap: 10 }}>
-                    <CheckCircle2 size={18} aria-hidden="true" />
-                    <span>{t(q.label)}</span>
-                  </span>
-                  <button type="button" className="b-btn b-btn--sm b-btn--paper" onClick={q.action}>
-                    {t(q.cta)} →
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <button type="button" className="il-academy-entry" onClick={() => go({ name: 'academy' })}>
+          <span><small>SQUAD ACADEMY · IELTS READING</small>
+            <strong>{t(['Практика чтения', 'Оқу жаттығулары'])}</strong>
+            {t(['7 уроков · 30 заданий с разбором', '7 сабақ · талдауы бар 30 тапсырма'])}
+          </span>
+          <ArrowRight aria-hidden="true" />
+        </button>
 
         {/* ---------- Today ---------- */}
         {diagnostic && (
@@ -831,6 +780,78 @@ export function IeltsCourseMain() {
           </section>
         )}
 
+        <details className="il-details">
+          <summary>{t(['Результаты и задания на сегодня', 'Нәтижелер мен бүгінгі тапсырмалар'])}</summary>
+        {/* ---------- Band Readiness & Daily IELTS Quest ---------- */}
+        <section className="il-readiness" aria-label={t(['Готовность к IELTS', 'IELTS дайындығы'])}>
+          <div className="il-paper il-stack--lg" data-tone="green">
+            <div className="il-between">
+              <div className="il-stack" style={{ gap: 4 }}>
+                <p className="b-kicker">{t(['Прогноз результата', 'Нәтиже болжамы'])}</p>
+                <h2 className="il-h3">
+                  {estimatedOverall !== null
+                    ? t([`Твой текущий ориентир: Band ${formatBand(estimatedOverall)} → Цель ${formatBand(targetBand)}`, `Қазіргі бағдарың: Band ${formatBand(estimatedOverall)} → Мақсат ${formatBand(targetBand)}`])
+                    : t(['Пройди диагностику или Mock №1, чтобы увидеть прогноз Band', 'Band болжамын көру үшін диагностика не Mock №1 өт'])}
+                </h2>
+              </div>
+              <div className="il-trf-overall" style={{ minWidth: 94 }}>
+                <span>PREDICTED</span>
+                <strong>{estimatedOverall !== null ? formatBand(estimatedOverall) : '—'}</strong>
+                <small>{estimatedOverall !== null ? cefrOfBand(estimatedOverall) : t(['СТАРТ', 'СТАРТ'])}</small>
+              </div>
+            </div>
+
+            <div className="il-skill-grid">
+              {([
+                ['Listening', skillBands.l],
+                ['Reading', skillBands.r],
+                ['Writing', skillBands.w],
+                ['Speaking', skillBands.s],
+              ] as const).map(([label, val]) => (
+                <div key={label} className="il-skill-item">
+                  <div className="il-between">
+                    <strong>{label}</strong>
+                    <span>{val !== null ? formatBand(val) : '—'}</span>
+                  </div>
+                  <div className="il-bar">
+                    <i style={{ width: `${val !== null ? Math.min(100, (val / 9) * 100) : 8}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="il-sheet il-stack--lg">
+            <div className="il-between">
+              <div className="il-stack" style={{ gap: 2 }}>
+                <p className="b-kicker">{t(['Ежедневный квест', 'Күнделікті квест'])}</p>
+                <h2 className="il-h3">{t(['Три задания на сегодня', 'Бүгінгі үш тапсырма'])}</h2>
+              </div>
+              <span className="il-chip il-chip--paper">
+                <Flame size={14} aria-hidden="true" style={{ color: 'var(--b-orange-fg)' }} /> {progress.streak.days} {t(['дн.', 'күн'])}
+              </span>
+            </div>
+
+            <div className="il-quest">
+              {quests.map((q, idx) => (
+                <div key={idx} className="il-quest-item" data-done={q.done ? 'true' : undefined}>
+                  <span className="il-row" style={{ gap: 10 }}>
+                    <CheckCircle2 size={18} aria-hidden="true" />
+                    <span>{t(q.label)}</span>
+                  </span>
+                  <button type="button" className="b-btn b-btn--sm b-btn--paper" onClick={q.action}>
+                    {t(q.cta)} →
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        </details>
+        <details className="il-details">
+          <summary>{t(['Все тренажёры и материалы', 'Барлық жаттығулар мен материалдар'])}</summary>
+          <div className="il-stack--lg">
         {/* ---------- Trainers & Studios ---------- */}
         <section className="il-stack--lg" aria-labelledby="il-tools-title">
           <div className="il-between">
@@ -892,19 +913,9 @@ export function IeltsCourseMain() {
             ))}
           </div>
         </section>
+          </div>
+        </details>
       </div>
-
-      <Marquee
-        tone="pink"
-        label={t(['Метод курса', 'Курс әдісі'])}
-        items={[
-          t(['CAMBRIDGE MOCK', 'CAMBRIDGE MOCK']),
-          'SHADOWING STUDIO',
-          'BAND 8–9 VAULT',
-          t(['AI-ЭКЗАМЕНАТОР', 'AI-ЕМТИХАН АЛУШЫ']),
-          t(['РАЗБОР ОШИБОК', 'ҚАТЕЛЕРДІ ТАЛДАУ']),
-        ]}
-      />
 
       {/* ---------- Program ---------- */}
       <section className="il-stack--lg" ref={programRef} aria-labelledby="il-program-title" style={{ scrollMarginTop: 90 }}>
@@ -995,7 +1006,7 @@ export function IeltsCourseMain() {
           </div>
           <div data-tone="green">
             <strong>{t(['Cambridge Mock 4-в-1', 'Cambridge Mock 4-і 1-де'])}</strong>
-            <p>{t(['10 полных экзаменов: Listening, Reading, Writing и Speaking с сертификатом Band.', '10 толық емтихан: Listening, Reading, Writing және Speaking сертификатпен.'])}</p>
+            <p>{t(['10 полных экзаменов: Listening, Reading, Writing и Speaking с ориентировочной оценкой Band.', '10 толық емтихан: Listening, Reading, Writing және Speaking бойынша болжамды балл.'])}</p>
           </div>
           <div data-tone="blue">
             <strong>{t(['Разбор и Сейф Band 9', 'Талдау және Band 9 сейфі'])}</strong>
@@ -1032,34 +1043,6 @@ export function IeltsCourseMain() {
           ])}
         </p>
       </section>
-
-      {/* ---------- Sticky Bottom Conversion Bar ---------- */}
-      {!access.hasAccess && !stickyDismissed && (
-        <aside className="il-sticky-cta" aria-label={t(['Открыть полный доступ', 'Толық курсқа өту'])}>
-          <div className="il-row" style={{ gap: 10 }}>
-            <span className="il-chip il-chip--ok">PRO</span>
-            <div className="il-stack" style={{ gap: 1 }}>
-              <strong>{t([`IELTS PRO · ${formatPrice(IELTS_PRICE_KZT)} один раз навсегда`, `IELTS PRO · ${formatPrice(IELTS_PRICE_KZT)} бір рет мәңгіге`])}</strong>
-              <span className="il-muted" style={{ fontSize: 12 }}>
-                {t(['10 полных Mock-тестов + Shadowing + Безлимитный AI', '10 толық Mock + Shadowing + Шектеусіз AI'])}
-              </span>
-            </div>
-          </div>
-          <div className="il-row" style={{ gap: 8 }}>
-            <button type="button" className="b-btn b-btn--sm" onClick={() => locked()}>
-              {t(['Открыть курс →', 'Курсты ашу →'])}
-            </button>
-            <button
-              type="button"
-              className="il-icon-btn"
-              onClick={() => setStickyDismissed(true)}
-              aria-label={t(['Скрыть панель', 'Жасыру'])}
-            >
-              <X size={15} aria-hidden="true" />
-            </button>
-          </div>
-        </aside>
-      )}
 
       {toast}
     </div>

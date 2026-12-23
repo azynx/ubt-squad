@@ -1,4 +1,6 @@
 import { defineConfig, type Plugin } from 'vite';
+import express from 'express';
+import { registerEduLibrary } from './server/eduLibrary.ts';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { paidContent } from './scripts/vitePaidContent.ts';
@@ -27,7 +29,19 @@ function nonBlockingEntryCss(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [paidContent(), react(), tailwindcss(), nonBlockingEntryCss()],
+  plugins: [{
+    name: 'local-textbook-preview',
+    apply: 'serve',
+    configureServer(server) {
+      if (server.config.server.middlewareMode) return;
+      const library = express();
+      registerEduLibrary(library);
+      server.middlewares.use((req, res, next) => {
+        if (req.url?.startsWith('/api/edu/library/pdf/')) library(req, res, next);
+        else next();
+      });
+    },
+  }, paidContent(), react(), tailwindcss(), nonBlockingEntryCss()],
   build: {
     // public/ (story audio, images, video, course content, SEO files) is served by
     // server.ts straight from public/ in production. Not copying it into dist keeps

@@ -55,6 +55,7 @@ export const FullCourseCurriculumBrowser: React.FC<FullCourseCurriculumBrowserPr
   const [gradeCache, setGradeCache] = useState<Record<number, BilingualParagraph[]>>({});
   const [loadingGrade, setLoadingGrade] = useState(false);
   const [search, setSearch] = useState('');
+  const [sourceGrade, setSourceGrade] = useState('7');
   const [showSources, setShowSources] = useState(false);
   const [showAllGrid, setShowAllGrid] = useState(false);
 
@@ -131,34 +132,8 @@ export const FullCourseCurriculumBrowser: React.FC<FullCourseCurriculumBrowserPr
               <img src={iqLabLogo} alt="IQ LAB" />
               <span>IQ LAB</span>
             </span>
-            <span
-              style={{
-                padding: '4px 10px',
-                borderRadius: 999,
-                background: 'rgba(255,255,255,0.12)',
-                border: `1px solid ${accentColor}`,
-                color: accentColor,
-                fontSize: 11.5,
-                fontWeight: 800,
-              }}
-            >
-              ✦ {t(
-                `ТОЛЫҚ КУРС НӨЛДЕН · ${manifest?.totalParagraphs ?? '250+'} ЖЕКЕ ПАРАГРАФ (§1–§N) + ҮЙ ТАПСЫРМАСЫ`,
-                `ПОЛНЫЙ КУРС С НУЛЯ · ${manifest?.totalParagraphs ?? '250+'} ОТДЕЛЬНЫХ ПАРАГРАФОВ (§1–§N) + ДЗ`,
-              )}
-            </span>
           </div>
-          <h2 style={{ margin: '0 0 6px', fontSize: 21, fontWeight: 800, color: '#ffffff' }}>
-            {isPhysics
-              ? t('Физика 7–11 · Толық параграфтық курс (36 ресми оқулықтан)', 'Физика 7–11 · Полный попараграфный курс с нуля (из 36 учебников)')
-              : t('География 7–11 · Толық параграфтық курс (31 ресми оқулықтан)', 'География 7–11 · Полный попараграфный курс с нуля (из 31 учебника)')}
-          </h2>
-          <p style={{ margin: 0, fontSize: 13, color: '#cbd5e1', maxWidth: 780, lineHeight: 1.55 }}>
-            {t(
-              'Ешқандай құлыпталған сабақ жоқ! 7, 8, 9, 10, 11-сыныптардың ӘРБІР параграфы (§1, §2, §3…) жеке толық сабақ ретінде ашылады: толық теория, ҰБТ факт-базасы, интерактив, тест, карточкалар және «Task» бөлімімен байланысқан ҮЙ ТАПСЫРМАСЫ!',
-              'Никаких закрытых уроков! КАЖДЫЙ параграф (§1, §2, §3…) 7–11 классов открывается как отдельный полноценный урок: полная теория из учебника, база фактов ҰБТ, интерактив, тест, карточки и ДОМАШНЕЕ ЗАДАНИЕ с синхронизацией в «Task»!',
-            )}
-          </p>
+          <h2 style={{margin:0,fontSize:20,color:'white'}}>{t('Зертхана және дереккөздер','Лаборатория и источники')}</h2>
         </div>
 
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -180,7 +155,7 @@ export const FullCourseCurriculumBrowser: React.FC<FullCourseCurriculumBrowserPr
             style={{ background: 'rgba(255,255,255,0.08)', color: '#ffffff', borderColor: 'rgba(255,255,255,0.22)' }}
             onClick={() => setShowAllGrid((v) => !v)}
           >
-            <Sparkles size={15} /> {showAllGrid ? t('Тізімді жинау', 'Свернуть каталог §') : t(`Барлық § іздеу (${manifest?.totalParagraphs ?? '250+'})`, `Поиск по всем § (${manifest?.totalParagraphs ?? '250+'})`)}
+            <Sparkles size={15} /> {showAllGrid ? t('Тізімді жинау', 'Свернуть каталог §') : t(`Барлық § іздеу (${manifest?.totalParagraphs ?? '…'})`, `Поиск по всем § (${manifest?.totalParagraphs ?? '…'})`)}
           </button>
           <button
             type="button"
@@ -188,7 +163,7 @@ export const FullCourseCurriculumBrowser: React.FC<FullCourseCurriculumBrowserPr
             style={{ background: 'rgba(255,255,255,0.08)', color: '#cbd5e1', borderColor: 'rgba(255,255,255,0.18)' }}
             onClick={() => setShowSources((v) => !v)}
           >
-            <BookOpen size={15} /> {t(`Оқулықтар (${sourceCatalog.length})`, `Учебники (${sourceCatalog.length})`)}
+            <BookOpen size={15} /> {t(`Дереккөздер (${sourceCatalog.length})`, `Источники (${sourceCatalog.length})`)}
           </button>
         </div>
       </div>
@@ -353,21 +328,26 @@ export const FullCourseCurriculumBrowser: React.FC<FullCourseCurriculumBrowserPr
         <div style={{ padding: 14, borderRadius: 14, background: 'rgba(11, 17, 32, 0.85)', border: '1px solid rgba(255,255,255,0.14)', display: 'grid', gap: 8 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
             <strong style={{ fontSize: 13, color: accentColor, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <ShieldCheck size={15} /> {t(`Ресми оқулықтар каталогы (${sourceCatalog.length} кітап)`, `Аудит официальных учебников (${sourceCatalog.length} книг)`)}
+              <ShieldCheck size={15} /> {t(`Курс дереккөздері (${sourceCatalog.length} кітап)`, `Источники курса (${sourceCatalog.length} книг)`)}
             </strong>
             <span style={{ fontSize: 11.5, color: '#94a3b8' }}>
               {t(`${fullTextBooks} толық мәтінді · ${scanBooks} растрлық EPUB`, `${fullTextBooks} с текстом · ${scanBooks} растровых EPUB`)}
             </span>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(245px, 1fr))', gap: 8 }}>
-            {sourceCatalog.map((b) => (
-              <div key={b.id} style={{ padding: '7px 10px', borderRadius: 10, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', fontSize: 11.5 }}>
+          <div className="source-picker">
+            {[...new Set(sourceCatalog.map(b=>String(b.grade)))].sort((a,b)=>Number(a)-Number(b)).map(g=>
+              <button key={g} aria-pressed={sourceGrade===g} onClick={()=>setSourceGrade(g)}>{g} {t('сынып','класс')}</button>
+            )}
+          </div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,260px),1fr))',gap:10}}>
+            {sourceCatalog.filter(b=>String(b.grade)===sourceGrade).map((b) => (
+              <div key={b.id} style={{ padding: '14px', borderRadius: 14, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.08)', fontSize: 11.5 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
                   <strong style={{ color: '#f8fafc' }}>
-                    {b.grade} кл{b.track ? ` ${b.track}` : ''} · {b.publisher} ({b.year})
+                    {b.grade} {t('сын.', 'кл.')}{b.track ? ` ${b.track}` : ''} · {b.publisher} ({b.year})
                   </strong>
                   <span style={{ fontSize: 10, fontWeight: 800, color: b.extractable === 'full_text' ? '#34d399' : '#fbbf24' }}>
-                    {b.extractable === 'full_text' ? '✓ TEXT' : 'SCAN/OCR'}
+                    {b.extractable === 'full_text' ? t('Мәтін','Текст') : 'Скан'}
                   </span>
                 </div>
                 <div style={{ color: '#cbd5e1' }}>{b.authors} ({b.language.toUpperCase()} · {b.format})</div>

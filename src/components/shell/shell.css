@@ -1050,3 +1050,14 @@ body {
 .sq-install-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .sq-install-steps li { display: flex; gap: 12px; align-items: center; font-size: 15px; line-height: 1.4; }
 .sq-install-steps span { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #eef3fb; color: #2f6cf6; font-weight: 800; font-size: 13px; }
+
+/* Highlight the shared team entry across the sheet and desktop navigation. */
+.sq-nav-item[data-section="team"] {
+  background: linear-gradient(105deg, #ffdf6b, #ffba87);
+  color: #162039;
+  border: 2px solid #121e30;
+  font-weight: 850;
+}
+.sq-nav-item[data-section="team"] .sq-nav-icon { color: inherit; opacity: 1 }
+.sq-nav-item[data-section="team"] .sq-nav-bubble { display: none }
+.sq-nav-item[data-section="team"]:hover { background: #78eacf }

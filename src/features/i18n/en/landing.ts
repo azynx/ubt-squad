@@ -3,10 +3,10 @@
 
 export const LANDING_EN: Record<string, string> = {
   'Мазмұнға өту': 'Skip to content', 'Тілді таңдау': 'Choose language', 'Тегін бастау': 'Start free', 'Демо': 'Demo',
-  'Не бар': 'What’s inside', 'Сұрақтар': 'Questions', 'ҰБТ-ға дайындық · қазақша': 'UNT and SAT prep',
-  'Түсін.': 'Understand.', 'Белгіле.': 'Mark it.', 'Бірге.': 'Together.',
-  'ҰБТ-ға өз қарқыныңмен дайындал: тақырыпты түсін, жаттығуда тексер, қатеңді талда — және мұның бәрін өз SQUAD-ыңмен бірге жаса.':
-    'Prepare at your own pace: understand the topic, test yourself, study your mistakes, and do all of it with your SQUAD.',
+  'Не бар': 'What’s inside', 'Сұрақтар': 'Questions', 'Өз бетіңше дайындал': 'Self-paced exam prep',
+  'ҰБТ': 'UNT',
+  'Емтиханды таңдап, үш тапсырманы орында. Әр жауаптан кейін шешімін көріп, өз қарқыныңмен дайындал.':
+    'Choose an exam and try three questions. Get an explanation after each answer, then study at your own pace.',
   'Сұрақты шешіп көр': 'Try a question',
   'Тіркелу тегін. Телефонда да, Telegram ішінде де ашылады.': 'Registration is free. Works on your phone and inside Telegram.',
 
@@ -64,7 +64,7 @@ export const LANDING_EN: Record<string, string> = {
   'Бір-біріңе тапсырма жібер': 'Send each other questions',
   'Сұрақты досыңа жібер, шайқасқа шақыр, чатта талда.': 'Send a question, start a battle, discuss it in chat.',
   'Иллюстрация: үш достың бір бланктегі белгілері': 'Illustration: three friends’ marks on one sheet',
-  'Мұғалімнің өз жүйесі — өз бетімен.': 'A teacher’s own system, on its own page.',
+  'Тарихты өз бетіңше оқы.': 'Study history at your own pace.',
   '6, 7–8 және 10-сынып тақырыптары: конспект, сұрақтар, флэш-карталар, қателер банкі. 9 және 11-сынып дайындалуда.':
     'Grades 6, 7–8 and 10: notes, questions, flashcards, mistake bank. Grades 9 and 11 are in progress.',
   'Төрт тарихи кезең бойынша сабақтар, флэш-карталар және бейнесабақтар.': 'Lessons, flashcards and videos across four historical periods.',

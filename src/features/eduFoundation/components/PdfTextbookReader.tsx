@@ -1,3 +1,6 @@
+import { createPortal } from 'react-dom';
+import pdfWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import './ReadingDesk.css';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
@@ -12,15 +15,15 @@ import {
   Loader2,
   MousePointer2,
   PanelLeft,
-  PanelRight,
+
   Pause,
   Play,
-  RotateCcw,
+  SlidersHorizontal,
   Search,
   Sparkles,
   StickyNote,
   Trash2,
-  Volume2,
+
   X,
   ZoomIn,
   ZoomOut,
@@ -39,7 +42,7 @@ import {
 import { ProGate, usePro } from '../../unt/gate';
 import '../eduFoundation.css';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
 
 const HIGHLIGHT_SWATCHES: { id: HighlightColor; labelKk: string; labelRu: string; hex: string }[] = [
   { id: 'yellow', labelKk: 'Сары', labelRu: 'Жёлтый', hex: '#fef08a' },
@@ -66,7 +69,7 @@ interface PdfTextbookReaderProps {
 
 export const PdfTextbookReader: React.FC<PdfTextbookReaderProps> = ({
   book,
-  initialPage = 1,
+  initialPage,
   language = 'kk',
   onClose,
   onProgressChange,
@@ -77,13 +80,58 @@ export const PdfTextbookReader: React.FC<PdfTextbookReaderProps> = ({
   const [pdfDoc, setPdfDoc] = useState<pdfjsLib.PDFDocumentProxy | null>(null);
   const [loadingDoc, setLoadingDoc] = useState(true);
   const [docError, setDocError] = useState<string | null>(null);
-  const [pageNum, setPageNum] = useState(Math.max(1, initialPage));
+  const progressKey = 'squad.reader.' + book.id;
+  const [pageNum, setPageNum] = useState(() => {
+    if (initialPage) return Math.max(1, initialPage);
+    try { return Math.max(1, parseInt(localStorage.getItem(progressKey) || '1',10) || 1); }
+    catch { return 1; }
+  });
+  const [tools, setTools] = useState(false);
+  const [paper, setPaper] = useState(false);
+  const [width, setWidth] = useState(0);
+  const stage = useRef<HTMLDivElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [pageDraft, setPageDraft] = useState('');
+  useEffect(() => {
+    const el = stage.current!;
+    const observer = new ResizeObserver(([entry]) => setWidth(Math.floor(entry.contentRect.width)));
+    observer.observe(el);
+    const old = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const desk = dialog.current!;
+    desk.showModal();
+    return () => {
+      observer.disconnect();
+      document.body.style.overflow = old;
+      desk.close();
+    };
+  }, []);
+  useEffect(() => {
+    setPageDraft(String(pageNum));
+    stage.current?.scrollTo({top:0});
+    setSelectedText('');
+    setAiReply(null);
+    setAiError(null);
+    setPageTextCache('');
+    setLeftOpen(false);
+    setRightOpen(false);
+    setSearchOpen(false);
+    window.speechSynthesis?.cancel();
+    setIsSpeaking(false);
+    setAudioProgress(0);
+  }, [pageNum]);
+  function goToPage(value: number) {
+    const page = Math.max(1,Math.min(numPages,Math.trunc(value) || pageNum));
+    setPageDraft(String(page));
+    setPageNum(page);
+  }
+
   const [numPages, setNumPages] = useState(1);
-  const [scale, setScale] = useState(0.85);
+  const [scale, setScale] = useState(1);
   const [renderingPage, setRenderingPage] = useState(false);
 
-  const [leftOpen, setLeftOpen] = useState(() => (typeof window !== 'undefined' ? window.innerWidth >= 1120 : true));
-  const [rightOpen, setRightOpen] = useState(() => (typeof window !== 'undefined' ? window.innerWidth >= 1220 : true));
+  const [leftOpen, setLeftOpen] = useState(false);
+  const [rightOpen, setRightOpen] = useState(false);
   const [leftTab, setLeftTab] = useState<'study' | 'markers'>('study');
   const [studySubTab, setStudySubTab] = useState<'definitions' | 'mindmap' | 'questions'>('definitions');
   const [activeTool, setActiveTool] = useState<'select' | 'highlight' | 'note'>('select');
@@ -133,7 +181,7 @@ export const PdfTextbookReader: React.FC<PdfTextbookReaderProps> = ({
     setDocError(null);
 
     const url = `/api/edu/library/pdf/${encodeURIComponent(book.id)}`;
-    const loadingTask = pdfjsLib.getDocument({ url, withCredentials: false });
+    const loadingTask = pdfjsLib.getDocument({ url, withCredentials: false, rangeChunkSize: 1024 * 1024 });
 
     loadingTask.promise
       .then(async (doc) => {
@@ -205,6 +253,7 @@ export const PdfTextbookReader: React.FC<PdfTextbookReaderProps> = ({
   // 3. Save reading progress to Firebase
   useEffect(() => {
     if (!pdfDoc || numPages <= 0) return;
+    try { localStorage.setItem(progressKey, String(pageNum)); } catch { /* private browsing */ }
     const timer = setTimeout(() => {
       void saveReadingProgress(book.id, { lastPage: pageNum, totalPages: numPages });
       onProgressChange?.(pageNum, numPages);
@@ -214,7 +263,7 @@ export const PdfTextbookReader: React.FC<PdfTextbookReaderProps> = ({
 
   // 4. Render active PDF page + selectable text layer
   useEffect(() => {
-    if (!pdfDoc || !canvasRef.current) return;
+    if (!pdfDoc || !width || !canvasRef.current) return;
     let cancelled = false;
     setRenderingPage(true);
 
@@ -222,23 +271,30 @@ export const PdfTextbookReader: React.FC<PdfTextbookReaderProps> = ({
       .getPage(pageNum)
       .then(async (page) => {
         if (cancelled || !canvasRef.current) return;
-        const viewport = page.getViewport({ scale });
+        const fit = Math.min(width, 920) / page.getViewport({ scale: 1 }).width;
+        const viewport = page.getViewport({ scale: fit * scale });
         const canvas = canvasRef.current;
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(2, Math.sqrt(12000000 / (viewport.width * viewport.height)));
+        const panel = stage.current;
+        const scrollRatio = panel && canvas.clientHeight ? panel.scrollTop / canvas.clientHeight : 0;
         canvas.width = Math.floor(viewport.width * dpr);
         canvas.height = Math.floor(viewport.height * dpr);
         canvas.style.width = `${Math.floor(viewport.width)}px`;
         canvas.style.height = `${Math.floor(viewport.height)}px`;
 
+        if (panel) {
+          panel.scrollLeft = (panel.scrollWidth - panel.clientWidth) / 2;
+          panel.scrollTop = scrollRatio * viewport.height;
+        }
         if (renderTaskRef.current) {
           try { renderTaskRef.current.cancel(); } catch {}
         }
 
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const task = page.render({ canvasContext: ctx, viewport, canvas } as any);
+
+        const task = page.render({ canvasContext: ctx, viewport, canvas, transform: [dpr,0,0,dpr,0,0] });
         renderTaskRef.current = task;
         await task.promise;
 
@@ -270,13 +326,16 @@ export const PdfTextbookReader: React.FC<PdfTextbookReaderProps> = ({
         setRenderingPage(false);
       })
       .catch(() => {
-        if (!cancelled) setRenderingPage(false);
+        if (!cancelled) {
+          setRenderingPage(false);
+          setDocError(t('Бетті ашу мүмкін болмады.', 'Не удалось отобразить страницу.'));
+        }
       });
 
     return () => {
       cancelled = true;
     };
-  }, [pdfDoc, pageNum, scale]);
+  }, [pdfDoc, pageNum, scale, width]);
 
   // Toggle Web Speech audio reading of current page (Ref Image 1 orange player)
   const toggleAudioRead = () => {
@@ -427,71 +486,25 @@ export const PdfTextbookReader: React.FC<PdfTextbookReaderProps> = ({
     [annotations, colorFilter],
   );
 
-  return (
-    <div className="edu-reader-shell" role="region" aria-label={book.title}>
-      {/* Row 1: Crisp White Document Header (Ref Image 1) */}
-      <div className="edu-reader-top">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-          <button type="button" className="edu-tool-icon" onClick={onClose} title={t('Артқа', 'Назад')}>
-            <ArrowLeft size={16} />
-          </button>
-          <span
-            style={{
-              padding: '3px 10px',
-              borderRadius: 6,
-              background: '#18181b',
-              color: '#ffffff',
-              fontSize: 11.5,
-              fontWeight: 800,
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {book.grade} {t('сынып', 'класс')}
-          </span>
-          <strong style={{ fontSize: 14.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-            {book.title}
-          </strong>
-          <span style={{ fontSize: 12.5, color: '#6b7280', whiteSpace: 'nowrap' }}>
-            {t('Беттер', 'Стр.')} 1–{numPages}
-          </span>
-        </div>
-        <span style={{ fontSize: 12, color: '#6b7280', fontWeight: 600 }}>
-          {book.publisher} · {book.publicationYear}
-        </span>
-      </div>
-
-      {/* Row 2: Compact Icon Toolbar (Ref Image 1) */}
-      <div className="edu-reader-tools">
-        <button type="button" className="edu-tool-icon" disabled={pageNum <= 1} onClick={() => setPageNum((p) => Math.max(1, p - 1))} aria-label="Prev">
-          <ChevronLeft size={15} />
-        </button>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12.5, fontFamily: 'var(--edu-font-mono)' }}>
-          <input
-            type="number"
-            min={1}
-            max={numPages}
-            value={pageNum}
-            onChange={(e) => {
-              const v = parseInt(e.target.value, 10);
-              if (Number.isFinite(v) && v >= 1 && v <= numPages) setPageNum(v);
-            }}
-            style={{ width: 46, height: 28, textAlign: 'center', borderRadius: 6, border: '1px solid #d1d5db', fontSize: 12.5 }}
-          />
-          <span style={{ color: '#6b7280' }}>/ {numPages}</span>
-        </div>
-        <button type="button" className="edu-tool-icon" disabled={pageNum >= numPages} onClick={() => setPageNum((p) => Math.min(numPages, p + 1))} aria-label="Next">
-          <ChevronRight size={15} />
-        </button>
-
-        <span style={{ width: 1, height: 18, background: '#e5e7eb', margin: '0 4px' }} />
-
-        <button type="button" className="edu-tool-icon" onClick={() => setScale((s) => Math.max(0.6, +(s - 0.15).toFixed(2)))} aria-label="Zoom out"><ZoomOut size={15} /></button>
-        <span style={{ fontSize: 12, fontWeight: 700, minWidth: 40, textAlign: 'center', fontFamily: 'var(--edu-font-mono)' }}>{Math.round(scale * 100)}%</span>
-        <button type="button" className="edu-tool-icon" onClick={() => setScale((s) => Math.min(2.0, +(s + 0.15).toFixed(2)))} aria-label="Zoom in"><ZoomIn size={15} /></button>
-        <button type="button" className="edu-tool-icon" onClick={() => setScale(0.85)}>Reset</button>
-
-        <span style={{ width: 1, height: 18, background: '#e5e7eb', margin: '0 4px' }} />
-
+  return createPortal(
+    <dialog ref={dialog} className="edu-root reading-desk" aria-label={book.title}
+      onCancel={e=>{e.preventDefault();onClose();}}
+      onKeyDown={e=>{
+        if ((e.target as HTMLElement).closest('input,textarea,select,[contenteditable]')) return;
+        if (e.key==='ArrowRight') goToPage(pageNum+1);
+        if (e.key==='ArrowLeft') goToPage(pageNum-1);
+      }}>
+      <div className="edu-reader-shell" data-paper={paper}>
+        <header className="desk-header">
+          <button onClick={onClose} aria-label={t('Артқа','Назад')}><ArrowLeft size={20}/></button>
+          <strong>{book.title}</strong>
+          <button aria-pressed={isCurrentBookmarked} onClick={()=>void toggleBookmark()} aria-label={t('Бетбелгі','Закладка')}><Bookmark size={18} fill={isCurrentBookmarked?'currentColor':'none'}/></button>
+          <button aria-pressed={rightOpen} onClick={()=>{setRightOpen(v=>!v);setLeftOpen(false);}} aria-label={t('Мазмұны','Оглавление')}><BookOpen size={19}/></button>
+          <button aria-expanded={tools} onClick={()=>{setTools(!tools);setSearchOpen(false);setLeftOpen(false);}} aria-label={t('Құралдар','Инструменты')}><SlidersHorizontal size={18}/></button>
+        </header>
+        {tools && <div className="edu-reader-tools">
+          <button className="edu-tool-icon" aria-pressed={paper} onClick={()=>setPaper(!paper)}>{t('Қағаз','Бумага')}</button>
+          <button className="edu-tool-icon" onClick={toggleAudioRead}>{isSpeaking ? <Pause size={16}/> : <Play size={16}/>} {audioProgress}%</button>
         <button type="button" className={`edu-tool-icon ${activeTool === 'select' ? 'edu-tool-icon--active' : ''}`} onClick={() => setActiveTool('select')} title={t('Мәтінді белгілеу', 'Выделение текста')}>
           <MousePointer2 size={15} />
         </button>
@@ -500,7 +513,7 @@ export const PdfTextbookReader: React.FC<PdfTextbookReaderProps> = ({
           className={`edu-tool-icon ${activeTool === 'highlight' ? 'edu-tool-icon--active' : ''}`}
           onClick={() => {
             setActiveTool('highlight');
-            setLeftOpen(true);
+            setRightOpen(false); setLeftOpen(true);
             setLeftTab('markers');
           }}
           title={t('Маркерлер', 'Маркеры')}
@@ -519,14 +532,6 @@ export const PdfTextbookReader: React.FC<PdfTextbookReaderProps> = ({
         >
           <StickyNote size={15} />
         </button>
-        <button
-          type="button"
-          className={`edu-tool-icon ${isCurrentBookmarked ? 'edu-tool-icon--active' : ''}`}
-          onClick={() => void toggleBookmark()}
-          title={t('Бетбелгі', 'Закладка')}
-        >
-          <Bookmark size={15} fill={isCurrentBookmarked ? 'currentColor' : 'none'} />
-        </button>
         <button type="button" className={`edu-tool-icon ${searchOpen ? 'edu-tool-icon--active' : ''}`} onClick={() => setSearchOpen((v) => !v)} title={t('Іздеу', 'Поиск')}>
           <Search size={15} />
         </button>
@@ -542,14 +547,11 @@ export const PdfTextbookReader: React.FC<PdfTextbookReaderProps> = ({
         </button>
 
         <div style={{ marginLeft: 'auto', display: 'flex', gap: 4 }}>
-          <button type="button" className="edu-tool-icon" onClick={() => setLeftOpen((v) => !v)} title="Study Card">
+          <button type="button" className="edu-tool-icon" onClick={() => {setRightOpen(false); setLeftOpen((v) => !v);}} title="Study Card">
             <PanelLeft size={15} />
           </button>
-          <button type="button" className="edu-tool-icon" onClick={() => setRightOpen((v) => !v)} title="Chapters">
-            <PanelRight size={15} />
-          </button>
         </div>
-      </div>
+      </div>}
 
       {/* Inline PDF Text Search */}
       {searchOpen && (
@@ -684,7 +686,7 @@ export const PdfTextbookReader: React.FC<PdfTextbookReaderProps> = ({
         )}
 
         {/* CENTER STAGE: PDF Canvas + Floating AI Explanation Card */}
-        <div className="edu-reader-stage" onMouseUp={handleStageMouseUp}>
+        <div ref={stage} className="edu-reader-stage" onMouseUp={handleStageMouseUp}>
           {(selectedText || aiReply || aiBusy || aiError) && (
             <div className="edu-ai-popover" role="dialog" aria-label="AI Explanation">
               {/* Top Icon Action Row (Ref Image 1) */}
@@ -767,6 +769,7 @@ export const PdfTextbookReader: React.FC<PdfTextbookReaderProps> = ({
             </div>
           ) : docError ? (
             <div className="edu-panel" style={{ marginTop: 32, textAlign: 'center' }}>
+              <a className="edu-btn" target="_blank" rel="noopener noreferrer" href={'/api/edu/library/pdf/' + encodeURIComponent(book.id)}>{t('PDF ашу','Открыть PDF отдельно')}</a>
               <p style={{ color: '#b91c1c', fontWeight: 700 }}>{docError}</p>
             </div>
           ) : (
@@ -782,7 +785,7 @@ export const PdfTextbookReader: React.FC<PdfTextbookReaderProps> = ({
           <aside className="edu-chapters-rail">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <strong style={{ fontSize: 14, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <BookOpen size={15} /> Chapters
+                <BookOpen size={15} /> {t('Мазмұны','Оглавление')}
               </strong>
               <span style={{ fontSize: 12, color: '#6b7280', fontFamily: 'var(--edu-font-mono)' }}>{chapters.length}</span>
             </div>
@@ -790,7 +793,7 @@ export const PdfTextbookReader: React.FC<PdfTextbookReaderProps> = ({
             {/* Whole Book Card */}
             <div className="edu-chapter-card" style={{ background: '#ffffff', borderColor: '#d1d5db' }}>
               <div>
-                <strong style={{ fontSize: 13.5 }}>Whole Book</strong>
+                <strong style={{ fontSize: 13.5 }}>{t('Кітап','Книга')}</strong>
                 <div style={{ fontSize: 11.5, color: '#6b7280' }}>{chapters.length} {t('тарау', 'глав')} · {numPages} {t('бет', 'стр.')}</div>
               </div>
               <div style={{ display: 'flex', gap: 6 }}>
@@ -850,27 +853,21 @@ export const PdfTextbookReader: React.FC<PdfTextbookReaderProps> = ({
           </aside>
         )}
 
-        {/* Bottom-Left Orange Audio Conspect Player (Ref Image 1) */}
-        <div className="edu-audio-pill" role="region" aria-label={t('Аудио оқу', 'Аудио озвучка страницы')}>
-          <button
-            type="button"
-            onClick={toggleAudioRead}
-            style={{ width: 30, height: 30, borderRadius: 8, border: 'none', background: 'rgba(255,255,255,0.22)', color: '#fff', display: 'grid', placeItems: 'center', cursor: 'pointer' }}
-            aria-label={isSpeaking ? 'Pause' : 'Play'}
-          >
-            {isSpeaking ? <Pause size={15} /> : <Play size={15} />}
-          </button>
-          <div style={{ flex: 1, height: 4, borderRadius: 999, background: 'rgba(255,255,255,0.32)', overflow: 'hidden' }}>
-            <div style={{ width: `${audioProgress}%`, height: '100%', background: '#ffffff', transition: 'width 200ms' }} />
-          </div>
-          <span style={{ fontSize: 11, fontFamily: 'var(--edu-font-mono)', fontWeight: 700 }}>
-            {t('Бет', 'Стр.')} {pageNum}
-          </span>
-          <Volume2 size={15} />
-        </div>
       </div>
-
+      <footer className="desk-footer">
+        <progress value={pageNum} max={numPages} aria-label={t('Оқу барысы','Прогресс чтения')}/>
+        <button disabled={pageNum<=1} onClick={()=>goToPage(pageNum-1)} aria-label={t('Алдыңғы бет','Предыдущая страница')}><ChevronLeft size={20}/></button>
+        <input inputMode="numeric" aria-label={t('Бет','Страница')} value={pageDraft}
+          onFocus={e=>e.target.select()} onChange={e=>setPageDraft(e.target.value.replace(/[^0-9]/g,''))}
+          onBlur={()=>goToPage(Number(pageDraft))} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur();}}/>
+        <span>/ {numPages}</span>
+        <button disabled={pageNum>=numPages} onClick={()=>goToPage(pageNum+1)} aria-label={t('Келесі бет','Следующая страница')}><ChevronRight size={20}/></button>
+        <button disabled={scale<=0.6} onClick={()=>setScale(s=>Math.max(.6,+(s-.2).toFixed(1)))} aria-label={t('Кішірейту','Уменьшить')}><ZoomOut size={18}/></button>
+        <button onClick={()=>setScale(1)} title={t('Ені бойынша','По ширине')}>{Math.round(scale*100)}%</button>
+        <button disabled={scale>=2.4} onClick={()=>setScale(s=>Math.min(2.4,+(s+.2).toFixed(1)))} aria-label={t('Үлкейту','Увеличить')}><ZoomIn size={18}/></button>
+      </footer>
       {proGateReason && <ProGate reason={proGateReason} onClose={() => setProGateReason(null)} />}
     </div>
+    </dialog>, document.body
   );
 };

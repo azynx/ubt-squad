@@ -4,7 +4,9 @@ import { ArrowDown, ArrowUpRight, BookOpen, Brain, Menu, NotebookPen, Plus, Rock
 import { landingCopy, type LandingCopy, type LandingLanguage } from "./landingCopy";
 import { landingStory, SQUAD_AVATARS } from "./landingStory";
 import { AuthModal } from "../AuthModal";
-import { AnswerSheetDemo, PercentLab } from "./AnswerSheetDemo";
+import { ExamPreview } from '../courses/ExamPreview';
+import type { Exam } from '../courses/examRoutes';
+import { PercentLab } from "./AnswerSheetDemo";
 import { ScrollChapters } from "./ScrollChapters";
 import { BrandMark } from "../shell/BrandMark";
 import { Annot, Doodle, Marquee } from "../../design/Doodle";
@@ -57,7 +59,7 @@ export function LandingAuthDialog({
 const INDEX_TONES = ["yellow", "pink", "green", "blue", "orange", "paper"] as const;
 const INDEX_ICONS = [BookOpen, NotebookPen, XCircle, Rocket, Video, Brain];
 
-export function PublicLanding() {
+export function PublicLanding({onExamChange}: {onExamChange?: (exam: Exam | null) => void}) {
   const [language, setLanguage] = useState<LandingLanguage>(() => {
       try {
         return localStorage.getItem(LANG_KEY) === "ru" ? "ru" : "kk";
@@ -89,10 +91,10 @@ export function PublicLanding() {
     const previous = document.title;
     // Kazakh title matches the static SEO title in index.html.
     document.title = english
-      ? "UBT SQUAD — UNT and SAT prep platform"
+      ? "UBT SQUAD — UNT, IELTS and SAT prep"
       : language === "kk"
-        ? "UBT SQUAD — ҰБТ-ға дайындық платформасы"
-        : `ҰБТ SQUAD — ${t.headline.join(" ")}`;
+        ? "UBT SQUAD — ҰБТ, IELTS және SAT емтихандарына дайындық"
+        : `UBT SQUAD — подготовка к ЕНТ, IELTS и SAT`;
     return () => {
       document.title = previous;
     };
@@ -223,10 +225,6 @@ export function PublicLanding() {
                   <span className="b-hl b-hl--green b-hl--sweep lp-hl-late">{t.headline[2]}</span>
                 </span>
               </h1>
-              <span className="b-note lp-note lp-note--mark" aria-hidden="true">
-                {s.notes.mark}
-                <Doodle shape="arrow-curl" size={70} color="var(--b-text)" delay={900} />
-              </span>
               <p className="lp-hero-sub">{t.sub}</p>
               <div className="lp-hero-actions">
                 <span className="lp-rays" aria-hidden="true">
@@ -245,12 +243,12 @@ export function PublicLanding() {
               <p className="lp-hero-note">{t.heroNote}</p>
             </div>
 
-            <div className="lp-hero-sheet">
+            <div className="lp-hero-sheet" id="landing-sheet" tabIndex={-1} style={{scrollMarginTop: 88}}>
               <span className="b-note lp-note lp-note--demo" aria-hidden="true">
                 <Doodle shape="arrow-down" size={26} color="var(--b-pink)" delay={1100} />
                 {s.notes.demo}
               </span>
-              <AnswerSheetDemo t={t} />
+              <ExamPreview locale={english ? "en" : language} onContinue={exam => {onExamChange?.(exam); start();}} />
               <Doodle shape="star" size={58} fill color="var(--b-yellow)" className="lp-hero-star" />
               <Doodle shape="burst" size={46} fill color="var(--b-pink)" className="lp-hero-burst" />
             </div>
@@ -491,7 +489,7 @@ export function PublicLanding() {
 
       <LandingFooter language={language} onStart={start} />
 
-      {auth && <LandingAuthDialog mode={auth} onClose={() => setAuth(null)} t={t} />}
+      {auth && <LandingAuthDialog mode={auth} onClose={() => {onExamChange?.(null); setAuth(null);}} t={t} />}
     </div>
   );
 }

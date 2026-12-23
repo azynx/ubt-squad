@@ -1,3 +1,5 @@
+import { explainMistake } from '../../features/academy/explain';
+import { examTabs } from './examRoutes';
 import React, { useState, useEffect } from 'react';
 import {
   Sparkles,
@@ -34,8 +36,10 @@ import { FreeCourseGrid } from './FreeCourseGrid';
 const KAZAKHSTAN_HISTORY_COVER = '/story/covers/kazakhstan-history-cover.jpg';
 const MATH_LITERACY_COVER = '/story/covers/math-literacy-cover.jpg';
 
+const Academy = React.lazy(()=>import('../../features/academy/Academy'));
 export const CoursesHub: React.FC = () => {
-  const { currentUser, setActiveTab } = useApp();
+  const { currentUser, firebaseUser, setActiveTab } = useApp();
+  const [academy, showAcademy] = useState(false);
   const { pro: hasPro } = usePro();
 
   const [hasAliAccess, setHasAliAccess] = useState(false);
@@ -189,37 +193,6 @@ export const CoursesHub: React.FC = () => {
       category: 'simulator',
       onAction: () => setActiveTab('mock_unt')
     },
-    {
-      id: 'feynman_lab',
-      title: 'Фейнман зертханасы',
-      subtitle: 'Түсіндіру арқылы меңгеру',
-      theme: 'purple',
-      coverImage: MATH_LITERACY_COVER,
-      coverAlt: 'Фейнман зертханасы',
-      badges: [
-        { label: 'ТЕГІН', variant: 'free' },
-        { label: 'ИНТЕРАКТИВ', variant: 'type' },
-        { label: 'AI Лаб', variant: 'level' },
-        { label: 'Белсенді есте сақтау', variant: 'highlight' }
-      ],
-      description:
-        'Кез келген күрделі ұғымды немесе тарихи заңды өз сөзіңмен түсіндір. Кемшіліктер мен түсініксіз жерлерді лезде анықта.',
-      lessonCount: 'Барлық тақырып',
-      estimatedTime: '5–10 мин',
-      difficulty: 'Әдістеме',
-      progress: {
-        completed: 0,
-        total: 10,
-        percent: 0,
-        hasStarted: false,
-        label: 'Сессия бастау'
-      },
-      ctaText: 'Зертханаға кіру',
-      ctaContinueText: 'Жалғастыру',
-      secondaryInfo: 'Түсіндіру арқылы 3 есе тез жаттау',
-      category: 'simulator',
-      onAction: () => setActiveTab('feynman')
-    }
   ];
 
   // Featured Course
@@ -231,41 +204,40 @@ export const CoursesHub: React.FC = () => {
     return course.category === activeFilter;
   });
 
+  if(academy) return <React.Suspense fallback={<p role="status">SQUAD ACADEMY…</p>}>
+    <Academy initial={language} user={firebaseUser?.uid} explain={firebaseUser ? explainMistake : undefined}
+      exitLabel={tr('Курстар','Курсы')} exit={()=>showAcademy(false)}/>
+  </React.Suspense>;
+
   return (
     <div className="w-full min-w-0 max-w-full overflow-x-hidden space-y-8 sm:space-y-10 pb-20 animate-in fade-in duration-300">
-      {/* 1. PAGE HEADER */}
-      <header className="relative overflow-hidden rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-8">
-        <div className="absolute -top-24 -right-24 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 max-w-2xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-black uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>SQUAD Оқу кеңістігі</span>
-          </div>
-
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight">
-            Курстар мен тренажерлар
-          </h1>
-
-          <p className="text-sm text-slate-300 leading-relaxed font-medium">
-            ҰБТ 2026-ға арналған кинематографиялық интерактивті оқиғалар, Duolingo форматындағы жаттығулар және толық тегін тренажерлар базасы.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-slate-400">
-            <span className="flex items-center gap-1.5 font-semibold text-slate-300">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              7 Тегін курс & құрал
-            </span>
-            <span className="text-slate-600">·</span>
-            <span>Бірыңғай жүйе</span>
-            <span className="text-slate-600">·</span>
-            <span>Прогресс сақталады</span>
-          </div>
-
-          <div className="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
-            <div className="text-xs text-amber-200">
-              <strong>{tr('Жаңа:', 'Новое:')}</strong> {tr('Барлық 16 мектеп пәні (5–11 сынып), 3D СТ Куратор және кәсіби PDF-Гид!', 'Все 16 предметов (5–11 класс · 566 §), 3D СТ Куратор и PDF-инструкция!')}
-            </div>
-            <div className="flex flex-wrap gap-2">
+      <header className="space-y-4">
+        <h1 className="text-2xl sm:text-3xl font-black">{tr('Емтиханды таңда', 'Выбери экзамен')}</h1>
+        <div className="grid gap-3 md:grid-cols-3">
+          {([
+            ['IELTS', 'IELTS', tr('Деңгейіңді анықта және жеке жоспар ал', 'Узнай свой уровень и получи личный план'), '#ffe18d'],
+            ['SAT', 'SAT', tr('Математика мен ағылшын тілін жаттықтыр', 'Тренируй математику и английский'), '#c0dcff'],
+            ['UNT', tr('ҰБТ', 'ЕНТ'), tr('Сынақ тестін тапсырып, қателеріңді талда', 'Пройди пробный тест и разбери ошибки'), '#adedd0'],
+          ] as const).map(([exam, title, description, background]) => (
+            <button key={exam} type="button" onClick={() => setActiveTab(examTabs[exam])}
+              style={{ background, color: '#171c2d' }}
+              className="rounded-3xl p-5 text-left hover:brightness-95 transition cursor-pointer">
+              <span className="flex items-center justify-between text-3xl font-black">{title}<ArrowRight/></span>
+              <span className="block mt-3 text-sm font-semibold">{description}</span>
+            </button>
+          ))}
+        </div>
+        <button type="button" onClick={()=>showAcademy(true)}
+          className="w-full flex items-center gap-3 text-left rounded-3xl p-5 cursor-pointer"
+          style={{background:'linear-gradient(115deg,#312469,#54459b)',color:'#fff',border:'2px solid #9a86ec'}}>
+          <Sparkles color="#ffde73"/>
+          <span className="flex-1"><strong className="block text-lg font-black">SQUAD ACADEMY</strong>
+            {tr('IELTS және SAT · 11 сабақ · 43 тапсырма','IELTS и SAT · 11 уроков · 43 задания')}</span><ArrowRight/>
+        </button>
+      </header>
+      <details className="space-y-5">
+        <summary className="cursor-pointer py-3 font-bold">{tr('ҰБТ пәндері, оқулықтар және кітапхана', 'Предметы ЕНТ, учебники и библиотека')}</summary>
+          <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => setActiveTab('st_curator')}
                 className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs flex items-center gap-1.5 transition-all cursor-pointer"
@@ -288,10 +260,6 @@ export const CoursesHub: React.FC = () => {
                 <span>{tr('Кітапхана', 'Библиотека')}</span>
               </button>
             </div>
-          </div>
-        </div>
-      </header>
-
       {/* 1.5 ALL 16 SCHOOL & UNT SUBJECTS SHOWCASE (5-11 GRADE TEXTBOOKS + 1-CLICK ST CURATOR) */}
       <section className="space-y-4" aria-label={tr('Барлық 16 пән', 'Все 16 предметов ЕНТ')}>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
@@ -395,6 +363,9 @@ export const CoursesHub: React.FC = () => {
         </div>
       </section>
 
+      </details>
+      <details className="space-y-5">
+        <summary className="cursor-pointer py-3 font-bold">{tr('Тегін курстар мен жаттығулар', 'Бесплатные курсы и тренажёры')}</summary>
       {/* 2. FEATURED COURSE SECTION */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
@@ -457,7 +428,7 @@ export const CoursesHub: React.FC = () => {
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              Симулятор & Лаб (2)
+              Симулятор (1)
             </button>
           </div>
         </div>
@@ -469,18 +440,20 @@ export const CoursesHub: React.FC = () => {
         />
       </section>
 
-      {/* 4. SQUAD AUTHOR / PRO COURSES (ALI & DJT) */}
+      </details>
+      <details className="space-y-5">
+        <summary className="cursor-pointer py-3 font-bold">{tr('Курстар, бағалар және қолжетімділік', 'Все курсы, цены и доступ')}</summary>
       <section className="space-y-4 pt-4 border-t border-slate-800/80">
         <div className="flex items-center justify-between">
           <div>
             <div className="flex items-center gap-2">
               <Crown className="w-4 h-4 text-amber-400" />
               <h3 className="text-base sm:text-lg font-black text-white">
-                SQUAD Авторлық арнайы курстары
+                {tr('Барлық курстар', 'Все курсы')}
               </h3>
             </div>
             <p className="text-xs text-slate-400 mt-0.5">
-              Тереңдетілген видео-дәрістер, Duolingo стиліндегі конспекттер және жеке кураторлық
+              {tr('Өз бетіңше оқуға арналған сабақтар мен жаттығулар', 'Уроки и практика для самостоятельной подготовки')}
             </p>
           </div>
         </div>
@@ -667,7 +640,8 @@ export const CoursesHub: React.FC = () => {
             </div>
           </div>
 
-          {/* Course 2: 📘 JZT / Алинұр курсы */}
+          {/* Existing students retain access to their purchased course. */}
+          {hasDjtAccess && (
           <div className="group relative rounded-3xl bg-slate-900 border border-sky-500/30 hover:border-sky-400 p-6 flex flex-col justify-between transition-all shadow-xl hover:shadow-sky-500/10">
             <div className="space-y-4">
               <div className="flex items-start justify-between gap-3">
@@ -735,8 +709,10 @@ export const CoursesHub: React.FC = () => {
               </button>
             </div>
           </div>
+          )}
         </div>
       </section>
+      </details>
     </div>
   );
 };

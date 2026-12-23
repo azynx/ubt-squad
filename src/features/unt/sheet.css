@@ -332,3 +332,35 @@
 .ux-var-btn[data-done] { border-color: var(--ux-ok); background: color-mix(in srgb, var(--ux-ok) 14%, transparent); }
 .ux-var-btn small { font-size: 11px; color: #6ee7b7; font-weight: 800; }
 
+
+/* Keep the exam controls and answer sheet unchanged. */
+.ux-page .ux-hub-head {
+  isolation:isolate; position:relative; overflow:hidden; align-items:flex-start; flex-wrap:nowrap;
+  background:radial-gradient(circle at 72% 75%,#246581,transparent 48%),#102e53;
+  border:1.5px solid #427091; border-radius:24px; padding:clamp(18px,3vw,32px); color:white;
+}
+.ux-hub-head::before {content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(#8edcff45 1px,transparent 1.5px) 0 0 / 13px 13px;mask-image:linear-gradient(100deg,transparent 30%,black)}
+.ux-hub-head .ux-sheet-art {width:clamp(170px,29%,305px);position:absolute;right:12%;top:50%;transform:translateY(-50%);z-index:-1}
+.ux-page .ux-hub-head h1 {font-size:clamp(40px,5vw,64px);color:#fff}
+.ux-page .ux-hub-head p {color:#d4e9fc;max-width:34ch;line-height:1.4}
+.ux-page .ux-hub-head .ux-format {display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.ux-format span {color:#10223d;background:#ffdf62;font-size:14px;font-weight:850;border-radius:9px;padding:5px 10px}
+.ux-format span+span {background:#85edd3}
+.ux-page .ux-hub-head .ln-btn {color:white;background:#112749;border:1.5px solid #7499bd;box-shadow:0 3px #0b1e39}
+.ux-page .ux-ticket-main h2 {font-size:clamp(42px,6vw,68px)}
+.ux-page .ux-ticket-kind {font-size:16px;line-height:1.25}
+.ux-page .ux-ticket-pair select {min-height:46px;min-width:0;width:100%}
+.ux-page .ux-ticket-main,.ux-page .ux-ticket-pair {min-width:0}
+.ux-page .ux-ticket {filter:drop-shadow(0 5px 0 #08162d33)}
+@media(max-width:950px){
+  .ux-hub-head .ux-sheet-art {right:14%;width:23%}
+  .ux-page .ux-hub-head p {max-width:28ch}
+}
+@media(max-width:640px){
+  .ux-hub-head .ux-sheet-art {top:12px;right:2px;transform:none;width:108px}
+  .ux-page .ux-hub-head {padding:18px;gap:0}
+  .ux-page .ux-hub-head .ln-btn {position:absolute;right:14px;bottom:18px;font-size:13px;min-height:40px;padding:4px 11px}
+  .ux-page .ux-hub-head p {font-size:13px;max-width:calc(100% - 84px)}
+  .ux-page .ux-hub-head .ux-format {max-width:100%;margin-top:20px}
+  .ux-format span {font-size:13px;padding:4px 8px}
+}

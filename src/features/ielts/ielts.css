@@ -1278,24 +1278,6 @@ a.il-set { text-decoration: none; color: inherit; }
   white-space: nowrap;
 }
 
-/* Sticky Conversion Bar */
-.il-sticky-cta {
-  position: sticky;
-  bottom: 14px;
-  z-index: 25;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 16px;
-  padding: 12px 16px;
-  border: var(--b-stroke) solid var(--b-outline);
-  border-radius: var(--b-r-lg);
-  background: var(--b-ink-2);
-  color: var(--b-text);
-  box-shadow: 5px 5px 0 0 var(--b-pink);
-}
-
 /* ---------------- Sales / Offer Showcase ---------------- */
 
 .il-offer-stack { display: grid; gap: 22px; }
@@ -1619,5 +1601,15 @@ mark.il-hl {
 @media (max-width: 640px) {
   .il-vault-grid { grid-template-columns: minmax(0, 1fr); }
   .il-sh-deck { padding: 16px; }
-  .il-sticky-cta { bottom: 8px; padding: 10px 12px; }
 }
+
+.il .il-academy-entry {
+  display:flex; align-items:center; justify-content:space-between; gap:14px; padding:clamp(18px,3vw,30px);
+  border-radius:24px; background:radial-gradient(circle at 86% 100%,#99579e,transparent 40%),#382d78;
+  color:white; border:2px solid #9f93ff; box-shadow:0 5px #151634; text-align:left;
+  cursor:pointer; font:650 15px/1.5 var(--b-font-text);
+}
+.il-academy-entry small {color:#86ffe0;letter-spacing:.09em;font-size:12px}
+.il-academy-entry strong {display:block;font:850 clamp(21px,3vw,34px)/1.2 var(--b-font-display);margin:8px 0}
+.il-academy-entry svg {background:#ffdc64;color:#1b213a;padding:10px;border-radius:50%;width:48px;height:48px;flex:none}
+.il-academy-entry:hover svg {transform:translateX(3px)}

@@ -150,9 +150,28 @@ export function UntHub() {
   return (
     <div className="ln-root ln-page ux-page">
       <header className="ux-hub-head">
+        <svg className="ux-sheet-art" viewBox="0 0 245 160" fill="none" stroke="#0b203c" strokeWidth="3" strokeLinejoin="round" aria-hidden="true">
+          <g transform="rotate(-11 100 90)">
+            <rect x="43" y="17" width="112" height="134" rx="12" fill="#80ebcf"/>
+            <rect x="50" y="11" width="112" height="134" rx="12" fill="#fff7db"/>
+            <path d="M66 33H122M66 43H96" strokeLinecap="round" strokeWidth="5"/>
+            {[0,1,2,3].map(row => <g key={row}>
+              {[0,1,2,3,4].map(col => <circle key={col} cx={70+18*col} cy={63+21*row} r="5.5"
+                fill={col===[2,0,3,1][row]?'#2959d8':'none'} stroke="#2959d8" strokeWidth="2"/>)}
+            </g>)}
+          </g>
+          <g transform="translate(187 25) rotate(32)">
+            <rect x="-10" y="0" width="20" height="110" rx="5" fill="#ffda57"/>
+            <path d="M-10 16h20V4Q10 0 6 0H-6Q-10 0-10 4Z" fill="#ff92ae"/>
+            <path d="M-10 110L0 133L10 110Z" fill="#ffddbc"/>
+            <path d="M0 22V105M-3 126H3"/>
+          </g>
+          <path d="M204 56l6 16 15 5-15 5-6 16-6-16-15-5 15-5z" fill="#ffdd60"/>
+        </svg>
         <div>
           <h1>ҰБТ</h1>
-          <p>Нақты форматтағы сынақтар: 120 сұрақ, 4 сағат, нәтиже пән мен тақырып бойынша.</p>
+          <p className="ux-format"><span>120 сұрақ</span><span>4 сағат</span></p>
+          <p>Нақты форматтағы сынақтар. Нәтиже пән мен тақырып бойынша.</p>
         </div>
         <button type="button" className="ln-btn ln-btn--ghost" onClick={() => setActiveTab('subscription')}><Crown size={18} aria-hidden="true" />Pro</button>
       </header>
