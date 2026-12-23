@@ -2,22 +2,16 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
-  Brain,
+  ChevronDown, ChevronRight, Library, ListChecks,
   Check,
-  Crown,
-  FileText,
   Flame,
-  Gem,
-  Heart,
-  Lock,
   Plus,
   Settings2,
   Sparkles,
-  Star,
   Trophy,
   X,
 } from 'lucide-react';
-import { m, MotionRoot } from '../../../design/motion/Motion';
+import { MotionRoot } from '../../../design/motion/Motion';
 import { useApp } from '../../../context/AppContext';
 import { OFFICIAL_SPECIFICATIONS } from '../../../curriculum/specifications';
 import {
@@ -48,7 +42,8 @@ import {
   saveCustomCourseNode,
   type CustomCourseNode,
 } from '../services/eduFirebaseService';
-import { PathMascotCompanion, SubjectIllustration } from './SubjectIllustrations';
+import { CoverArt } from './SubjectArt';
+import './CoursePath.css';
 import { PdfTextbookReader } from './PdfTextbookReader';
 import { AiTeacherStudio } from './AiTeacherStudio';
 import { GeoCourseHubBanner } from '../../geoAcademy/components/GeoCourseHubBanner';
@@ -70,17 +65,6 @@ const GeoLessonStudio = React.lazy(() =>
 const PhysicsLessonStudio = React.lazy(() =>
   import('../../physicsAcademy/components/PhysicsLessonStudio').then((m) => ({ default: m.PhysicsLessonStudio })),
 );
-
-const UNIT_PALETTES = [
-  { bg: '#4f46e5', shadow: '#3730a3', light: '#eef2ff' },
-  { bg: '#f96332', shadow: '#c2410c', light: '#fff7ed' },
-  { bg: '#0d9488', shadow: '#115e59', light: '#f0fdfa' },
-  { bg: '#d97706', shadow: '#92400e', light: '#fffbeb' },
-  { bg: '#2563eb', shadow: '#1d4ed8', light: '#eff6ff' },
-];
-
-// Duolingo S-curve horizontal offsets (px)
-const CURVE_OFFSETS = [0, -56, -78, -32, 34, 76, 48, -14];
 
 const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
 const rewardId = (id: string) => id.replace(/[^A-Za-z0-9_@.:-]/g, '_').slice(0, 160);
@@ -147,7 +131,7 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
   onBack,
 }) => {
   const t = (kk: string, ru: string) => (language === 'ru' ? ru : kk);
-  const { currentUser, setActiveTab, rewardSubjectLesson, rewardSubjectTest } = useApp();
+  const { setActiveTab, rewardSubjectLesson, rewardSubjectTest } = useApp();
   const { pro } = usePro();
 
   // Load 100% REAL subject data from the existing 16-subject database!
@@ -160,7 +144,8 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
 
   const [selectedGrade, setSelectedGrade] = useState<number | 'all'>(initialGrade || 'all');
   const [selectedUnitIdx, setSelectedUnitIdx] = useState(0);
-  const [subView, setSubView] = useState<'path' | 'ai'>('path');
+  const [subView, setSubView] = useState<'path' | 'books' | 'ai' | 'lab'>('path');
+  const [bookGrade, setBookGrade] = useState<number | 'all'>('all');
   const [activeReaderBook, setActiveReaderBook] = useState<DigitalBook | null>(null);
   const [openGeoBenchmark, setOpenGeoBenchmark] = useState(false);
   const [openPhysBenchmark, setOpenPhysBenchmark] = useState(false);
@@ -384,7 +369,7 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
             id: unitId,
             index: uIdx++,
             grade: gm.grade,
-            title: `§${firstP}–§${lastP}: ${leadTitle.length > 44 ? `${leadTitle.slice(0, 44)}…` : leadTitle}`,
+            title: `§${firstP}–§${lastP}: ${leadTitle}`,
             subtitle: `${gm.grade} ${t('сынып', 'класс')} · ${slice.length} §${chapLabel && !chapLabel.includes('Негізгі бөлім') && !chapLabel.includes('Основной раздел') ? ` · ${chapLabel.slice(0, 34)}` : t(' · Конспект + Тест', ' · Урок + Тест')}`,
             nodes,
           });
@@ -454,19 +439,10 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
     return result;
   }, [academyManifest, subject.id, gradePacks, selectedGrade, spec, readSet, done, konspekt, content, questions.length, customNodes, language, version]);
 
-  const activeUnit = units[Math.min(selectedUnitIdx, Math.max(0, units.length - 1))] || null;
+  const activeUnit = selectedUnitIdx < 0 ? null : units[Math.min(selectedUnitIdx, units.length - 1)] ?? null;
   const completedUnitsCount = units.filter((u) => u.nodes.filter((n) => n.kind !== 'review').every((n) => n.done)).length;
 
-  const activeUnitBook = useMemo(() => {
-    if (!subjectBooks.length) return null;
-    const g = activeUnit?.grade;
-    return (
-      subjectBooks.find((b) => b.grade === g && b.language === language) ||
-      subjectBooks.find((b) => b.grade === g) ||
-      subjectBooks.find((b) => b.language === language) ||
-      subjectBooks[0]
-    );
-  }, [subjectBooks, activeUnit, language]);
+
 
   const launchUnitReviewTest = async (unit: UnifiedUnit) => {
     const topicIds = new Set(unit.nodes.map((n) => n.officialTopicId));
@@ -782,101 +758,42 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
     );
   }
 
-  const palette = UNIT_PALETTES[selectedUnitIdx % UNIT_PALETTES.length];
-  const firstActiveIdx = activeUnit ? Math.max(0, activeUnit.nodes.findIndex((n) => !n.done)) : 0;
+  const hasLab = subject.id === 'geography' || subject.id === 'physics';
+  const shelf = subjectBooks.filter(b => bookGrade === 'all' || b.grade === bookGrade)
+    .sort((a,b) => a.grade - b.grade || Number(b.language === language) - Number(a.language === language));
+  const grades = subView === 'books'
+    ? [...new Set(subjectBooks.map(b => b.grade))].sort((a,b) => a-b) : availableGrades;
 
   return (
     <MotionRoot>
-      <div className="edu-path-shell">
-        {/* TOP DUOLINGO GAMIFIED STATS & CONTROLS BAR */}
-        <header className="edu-path-topbar">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <button type="button" className="edu-btn edu-btn--ghost edu-btn--sm" onClick={onBack}>
-              <ArrowLeft size={15} /> {t('16 пән', '16 предметов')}
-            </button>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <SubjectIllustration subjectId={subject.id} size={36} />
-              <div>
-                <strong style={{ fontSize: 16, display: 'block', lineHeight: 1.1 }}>{t(subject.kk, subject.ru)}</strong>
-                <span style={{ fontSize: 11.5, color: '#64748b' }}>
-                  {subject.gradeSpan || '5–11 сынып'} · {subjectBooks.length} PDF
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Gamified Duolingo Stats Strip (Streak, Gems/XP, Hearts/PRO) */}
-          <div className="edu-duo-stats">
-            <span className="edu-duo-stat" title="Streak">
-              <Flame size={17} color="#f97316" fill="#f97316" />
-              <strong>{currentUser.streak || 1}</strong>
-            </span>
-            <span className="edu-duo-stat" title="XP">
-              <Gem size={16} color="#0ea5e9" fill="#38bdf8" />
-              <strong>{currentUser.xp || 0}</strong>
-            </span>
-            <span className="edu-duo-stat" title={pro ? 'PRO Unlimited' : 'Free Plan'}>
-              <Heart size={16} color="#ef4444" fill="#ef4444" />
-              <strong>{pro ? '∞' : '5'}</strong>
-            </span>
-
-            <div style={{ display: 'flex', gap: 6, marginLeft: 8 }}>
-              <button
-                type="button"
-                className={`edu-chip ${subView === 'path' ? 'edu-chip--active' : ''}`}
-                onClick={() => setSubView('path')}
-              >
-                {t('Оқу жолы', 'Путь (Path)')}
-              </button>
-              <button
-                type="button"
-                className={`edu-chip ${subView === 'ai' ? 'edu-chip--active' : ''}`}
-                onClick={() => setSubView('ai')}
-              >
-                <Sparkles size={13} /> AI Teacher
-              </button>
-              <button type="button" className="edu-btn edu-btn--ghost edu-btn--sm" onClick={() => setAdminOpen(true)} title="Admin">
-                <Settings2 size={14} />
-              </button>
-            </div>
+      <div className="edu-path-shell course-map" data-subject={subject.id}>
+        <header className="course-cover">
+          <CoverArt id={subject.id}/>
+          <button className="course-return" onClick={onBack}><ArrowLeft size={17}/>{t('Пәндер','Предметы')}</button>
+          <h1>{t(subject.kk,subject.ru)}</h1>
+          <div className="course-meter">
+            <span>{t('Аяқталған бөлімдер','Пройдено разделов')} · {completedUnitsCount} / {units.length}</span>
+            <progress aria-label={t('Бөлімдер','Разделы')} value={completedUnitsCount} max={units.length || 1}/>
           </div>
         </header>
-
-        {/* Grade Picker Ribbon (5–11 сынып) */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', padding: '12px 22px', background: '#ffffff', borderBottom: '1px solid #eceef5' }}>
-          <span className="edu-kicker" style={{ marginRight: 4 }}>{t('Сынып:', 'Класс:')}</span>
-          {availableGrades.map((g) => (
-            <button
-              key={g}
-              type="button"
-              className="edu-chip"
-              aria-pressed={selectedGrade === g}
-              onClick={() => {
-                setSelectedGrade(g);
-                setSelectedUnitIdx(0);
-              }}
-            >
-              {g} {t('сынып', 'класс')}
-            </button>
-          ))}
-          {activeUnitBook && (
-            <button
-              type="button"
-              className="edu-btn edu-btn--coral edu-btn--sm"
-              style={{ marginLeft: 'auto' }}
-              onClick={() => setActiveReaderBook(activeUnitBook)}
-            >
-              <BookOpen size={14} /> {t('Оқулық PDF ашу', 'Открыть учебник PDF')}
-            </button>
-          )}
-        </div>
-
-        {subView === 'ai' ? (
-          <div style={{ padding: 18, background: '#0b0e1a' }}>
-            <AiTeacherStudio language={language} initialSubject={subject.id} />
-          </div>
-        ) : (
-          <>
+        <nav className="course-tabs" aria-label={t('Пән мәзірі','Меню предмета')}>
+          <button aria-pressed={subView==='path'} onClick={()=>setSubView('path')}><ListChecks size={18}/>{t('Сабақтар','Уроки')}</button>
+          {subjectBooks.length > 0 && <button aria-pressed={subView==='books'} onClick={()=>{
+            if (subView !== 'books') setBookGrade(subjectBooks.some(b=>b.grade===selectedGrade) ? selectedGrade : 'all');
+            setSubView('books');
+          }}><Library size={17}/>{t('Оқулықтар','Учебники')}</button>}
+          {hasLab && <button aria-pressed={subView==='lab'} onClick={()=>setSubView('lab')}>IQ Lab</button>}
+          <button aria-pressed={subView==='ai'} onClick={()=>setSubView('ai')}><Sparkles size={16}/>AI</button>
+          <button onClick={()=>setAdminOpen(true)} aria-label={t('Баптау','Настройки')}><Settings2 size={17}/></button>
+        </nav>
+        {(subView==='path' || subView==='books') && <div className="course-grades">
+          <span>{t('Сынып','Класс')}</span>
+          {subView==='books' && <button aria-pressed={bookGrade==='all'} onClick={()=>setBookGrade('all')}>{t('Барлығы','Все')}</button>}
+          {grades.map(g=><button key={g} aria-pressed={(subView==='books'?bookGrade:selectedGrade)===g}
+            onClick={()=>{if(subView==='books') setBookGrade(g); else {setSelectedGrade(g);setSelectedUnitIdx(0);}}}>{g}</button>)}
+        </div>}
+        {subView==='ai' ? <AiTeacherStudio language={language} initialSubject={subject.id}/> :
+         subView==='lab' ? <>
             {subject.id === 'geography' && (
               <GeoCourseHubBanner
                 language={language}
@@ -895,251 +812,48 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
                 }
               />
             )}
-            {/* 3-COLUMN DUOLINGO + MIMO LEARNING PATH LAYOUT */}
-            <div className="edu-path-grid">
-            {/* LEFT COLUMN: MIMO CODING PATH — Tactile 3D Stacked Section Cards (Ref Image 2) */}
-            <aside className="edu-mimo-col" aria-label={t('Бөлімдер жолы', 'Модули курса')}>
-              <div style={{ marginBottom: 14 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                  <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.08em', color: '#64748b' }}>SECTION</span>
-                  <span style={{ fontSize: 12, fontWeight: 800, fontFamily: 'var(--edu-font-mono)', color: '#18181b' }}>
-                    {completedUnitsCount}/{Math.max(1, units.length)}
-                  </span>
-                </div>
-                <div style={{ height: 7, borderRadius: 999, background: '#e5e7ef', overflow: 'hidden' }}>
-                  <div
-                    style={{
-                      width: `${units.length ? Math.round(((selectedUnitIdx + 1) / units.length) * 100) : 0}%`,
-                      height: '100%',
-                      background: '#7c3aed',
-                      borderRadius: 999,
-                      transition: 'width 300ms',
-                    }}
-                  />
-                </div>
-              </div>
 
-              <div className="edu-mimo-stack">
-                {units.map((u, idx) => {
-                  const isSelected = idx === selectedUnitIdx;
-                  const unitDone = u.nodes.filter((n) => n.kind !== 'review').every((n) => n.done) && u.nodes.length > 1;
-                  return (
-                    <m.button
-                      key={u.id}
-                      type="button"
-                      whileHover={{ y: -2 }}
-                      whileTap={{ y: 2 }}
-                      onClick={() => setSelectedUnitIdx(idx)}
-                      className={`edu-mimo-card ${isSelected ? 'edu-mimo-card--active' : ''} ${unitDone ? 'edu-mimo-card--gold' : ''}`}
-                    >
-                      <div style={{ minWidth: 0, textAlign: 'left' }}>
-                        <strong style={{ fontSize: 14.5, display: 'block', lineHeight: 1.25 }}>{u.title}</strong>
-                        <span style={{ fontSize: 11.5, opacity: 0.72 }}>{u.subtitle}</span>
-                      </div>
-                      <span className="edu-mimo-check">
-                        {unitDone ? <Check size={18} strokeWidth={3} /> : <span style={{ fontSize: 12, fontWeight: 800 }}>{idx + 1}</span>}
-                      </span>
-                    </m.button>
-                  );
-                })}
-              </div>
-            </aside>
-
-            {/* CENTER COLUMN: DUOLINGO WINDING 3D STEP PATH (Ref Image 1) */}
-            <section className="edu-duo-col">
-              {activeUnit ? (
-                <>
-                  {/* Colored Unit Header Banner with Guidebook PDF Button (Ref Image 1) */}
-                  <div
-                    className="edu-duo-unit-banner"
-                    style={{
-                      background: palette.bg,
-                      boxShadow: `0 5px 0 ${palette.shadow}`,
-                    }}
-                  >
-                    <div>
-                      <span style={{ fontSize: 11.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', opacity: 0.9 }}>
-                        {t(`${activeUnit.index + 1}-бөлім · ${activeUnit.grade} сынып`, `Unit ${activeUnit.index + 1} · ${activeUnit.grade} класс`)}
-                      </span>
-                      <h2 style={{ margin: '4px 0 2px', fontSize: 21, fontWeight: 800, lineHeight: 1.2 }}>
-                        {activeUnit.title}
-                      </h2>
-                      <span style={{ fontSize: 13, opacity: 0.92 }}>{activeUnit.subtitle}</span>
-                    </div>
-
-                    {activeUnitBook && (
-                      <button
-                        type="button"
-                        className="edu-duo-guidebook-btn"
-                        onClick={() => setActiveReaderBook(activeUnitBook)}
-                        title={t('Оқулық нұсқаулығын (PDF) ашу', 'Открыть официальный PDF учебник')}
-                      >
-                        <BookOpen size={18} />
-                        <span>{t('Оқулық', 'PDF')}</span>
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Winding S-Curve Stepping Stones with Bouncing START, Staggered Entrance & REX Mascot */}
-                  <div className="edu-duo-trail" key={activeUnit.id}>
-                    {activeUnit.nodes.map((node, idx) => {
-                      const offset = CURVE_OFFSETS[idx % CURVE_OFFSETS.length];
-                      const isCurrent = idx === firstActiveIdx;
-                      const isReview = node.kind === 'review';
-                      const isStory = node.kind === 'story';
-                      const state: 'done' | 'current' | 'upcoming' = node.done
-                        ? 'done'
-                        : isCurrent
-                        ? 'current'
-                        : 'upcoming';
-
-                      return (
-                        <m.div
-                          key={node.id}
-                          initial={{ opacity: 0, y: 20, scale: 0.9 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          transition={{ type: 'spring', stiffness: 360, damping: 24, delay: Math.min(idx * 0.055, 0.45) }}
-                          className="edu-duo-node-row"
-                          style={{ marginLeft: `${offset * 2}px` }}
-                        >
-                          {/* Floating Bouncing START Tooltip above current active node */}
-                          {isCurrent && (
-                            <m.div
-                              className="edu-duo-start-bubble"
-                              animate={{ y: [0, -7, 0] }}
-                              transition={{ repeat: Infinity, duration: 1.7, ease: 'easeInOut' }}
-                              style={{ color: palette.bg }}
-                            >
-                              {t('БАСТАУ', 'START')}
-                            </m.div>
-                          )}
-
-                          <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}>
-                            {/* Breathing Sonar Halo Ring */}
-                            {isCurrent && (
-                              <m.span
-                                className="edu-duo-active-ring"
-                                style={{ borderColor: palette.bg }}
-                                animate={{ scale: [1, 1.14, 1], opacity: [0.42, 0.14, 0.42] }}
-                                transition={{ repeat: Infinity, duration: 2.2, ease: 'easeInOut' }}
-                                aria-hidden="true"
-                              />
-                            )}
-
-                            <m.button
-                              type="button"
-                              whileHover={{ scale: 1.09, y: -2 }}
-                              whileTap={{ scale: 0.94, y: 4 }}
-                              className={`edu-duo-stone edu-duo-stone--${state}`}
-                              style={
-                                state === 'current'
-                                  ? ({ '--stone-bg': palette.bg, '--stone-shadow': palette.shadow } as React.CSSProperties)
-                                  : undefined
-                              }
-                              onClick={() => {
-                                if (isReview) {
-                                  void launchUnitReviewTest(activeUnit);
-                                } else if (node.academyParagraphId && node.academyParagraphGrade) {
-                                  void openAcademyParagraphFromPath(node.academyParagraphGrade, node.academyParagraphId);
-                                } else {
-                                  setOpenTopicNode(node);
-                                }
-                              }}
-                              aria-label={node.title}
-                            >
-                              {node.done ? (
-                                <Check size={28} strokeWidth={3.2} />
-                              ) : isReview ? (
-                                <Trophy size={26} />
-                              ) : isStory ? (
-                                <BookOpen size={25} />
-                              ) : isCurrent ? (
-                                <Star size={28} fill="currentColor" />
-                              ) : node.academyParagraphId ? (
-                                <BookOpen size={24} />
-                              ) : (
-                                <Lock size={22} />
-                              )}
-                            </m.button>
-
-                            {/* Interactive UBT SQUAD Mascot REX beside the path! */}
-                            {idx === Math.min(1, activeUnit.nodes.length - 1) && (
-                              <div className="edu-duo-mascot-wrap" style={{ position: 'absolute', left: offset < 0 ? 104 : -138, top: -22 }}>
-                                <PathMascotCompanion subjectId={subject.id} language={language} />
-                              </div>
-                            )}
-                          </div>
-
-                          <div className="edu-duo-node-caption">
-                            {node.paragraphLabel && <span className="edu-duo-para-tag">{node.paragraphLabel}</span>}
-                            <span>{node.title}</span>
-                            {node.academyParagraphId && (
-                              <span style={{ display: 'block', fontSize: 10.5, fontWeight: 700, color: '#0284c7', marginTop: 2 }}>
-                                {node.hasMap
-                                  ? t(`🗺️ Карта · Конспект · Тест${node.quizCount ? ` (${node.quizCount})` : ''}`, `🗺️ Карта · Урок · Тест${node.quizCount ? ` (${node.quizCount})` : ''}`)
-                                  : t(`Конспект · Тренажер · Тест${node.quizCount ? ` (${node.quizCount})` : ''}`, `Урок · Тренажёр · Тест${node.quizCount ? ` (${node.quizCount})` : ''}`)}
-                              </span>
-                            )}
-                          </div>
-                        </m.div>
-                      );
-                    })}
-                  </div>
-                </>
-              ) : (
-                <div style={{ padding: 40, textAlign: 'center', color: '#64748b' }}>
-                  {t('Осы пән бойынша бөлімдер жүктелуде...', 'Загрузка модулей предмета...')}
-                </div>
-              )}
-            </section>
-
-            {/* RIGHT COLUMN: Official PDFs for Subject + AI Teacher + REX Curator */}
-            <aside className="edu-path-right">
-              {/* Official PDF Books Card */}
-              <div className="edu-panel" style={{ borderColor: '#18181b', padding: 16 }}>
-                <span className="edu-kicker"><BookOpen size={13} /> {t('Ресми PDF оқулықтар', 'Официальные PDF')}</span>
-                <h3 style={{ margin: '6px 0 12px', fontSize: 15, fontWeight: 800 }}>
-                  {t(subject.kk, subject.ru)} ({subjectBooks.length})
-                </h3>
-                {subjectBooks.length === 0 ? (
-                  <p style={{ margin: 0, fontSize: 12.5, color: '#64748b' }}>
-                    {t('Бұл пәннің PDF нұсқасы қосылуда.', 'PDF этого предмета добавляется.')}
-                  </p>
-                ) : (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                    {subjectBooks.slice(0, 4).map((b) => (
-                      <div key={b.id} style={{ padding: 10, borderRadius: 12, background: '#f7f8fc', border: '1px solid #e5e7ef' }}>
-                        <div style={{ fontSize: 12.5, fontWeight: 700, lineHeight: 1.3 }}>{b.title}</div>
-                        <div style={{ fontSize: 11, color: '#64748b', margin: '3px 0 8px' }}>
-                          {b.grade} {t('сын.', 'кл.')} · {b.language.toUpperCase()} · {b.publisher}
-                        </div>
-                        <button type="button" className="edu-btn edu-btn--coral edu-btn--sm" style={{ width: '100%', minHeight: 30, fontSize: 12 }} onClick={() => setActiveReaderBook(b)}>
-                          <FileText size={13} /> {t('PDF Ридерде ашу', 'Читать в PDF-ридере')}
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* AI Teacher Dark Spotlight Card */}
-              <div className="edu-dark-spotlight" style={{ padding: 18 }}>
-                <div>
-                  <span className="edu-course-pill" style={{ '--pill-bg': '#ffe066', '--pill-fg': '#18181b', borderColor: '#ffe066' } as React.CSSProperties}>
-                    <Crown size={11} style={{ marginRight: 4 }} /> AI Teacher
-                  </span>
-                  <h3 style={{ margin: '10px 0 6px', fontSize: 16.5, fontWeight: 800 }}>
-                    {t('Түсінбеген тақырыпты сұра', 'Не понял тему? Спроси ИИ')}
-                  </h3>
-                  <p style={{ margin: 0, fontSize: 12.5, color: '#9ca3af', lineHeight: 1.5 }}>
-                    {t('Қарапайым түсіндіру тегін, Сократ және ҰБТ-Коуч — PRO.', 'Базовые объяснения бесплатны, Сократ и ҰБТ-Коуч — PRO.')}
-                  </p>
-                </div>
-                <button type="button" className="edu-btn edu-btn--coral edu-btn--sm" style={{ width: '100%' }} onClick={() => setSubView('ai')}>
-                  <Brain size={14} /> {t('AI Teacher ашу', 'Открыть AI Teacher')}
-                </button>
-              </div>
-
+         </> : subView==='books' ? <div className="course-shelf">
+           {shelf.map(b=><button className="course-book" key={b.id} onClick={()=>setActiveReaderBook(b)}>
+             <span className="book-spine"><BookOpen size={24}/>{b.grade}</span>
+             <span><small>{b.language==='kk'?'ҚАЗ':'РУС'} · PDF · {b.publicationYear}</small>
+               <strong>{b.title}</strong>{b.authors}<br/>{b.publisher}
+               <b>{t('Кітапты оқу','Читать')} <ChevronRight size={16}/></b>
+             </span>
+           </button>)}
+         </div> :
+         <div className="course-units">
+           {!units.length && <p>{t('Бөлімдер жүктелуде…','Загрузка разделов…')}</p>}
+           {units.map((unit,i)=>{
+             const expanded = activeUnit === unit;
+             const lessons = unit.nodes.filter(n=>n.kind!=='review');
+             const completed = lessons.filter(n=>n.done).length;
+             const next = unit.nodes.find(n=>!n.done);
+             return <section key={unit.id} className="course-unit">
+               <button className="course-section" aria-expanded={expanded} onClick={e=>{
+                 const target=e.currentTarget;
+                 setSelectedUnitIdx(expanded ? -1 : i);
+                 if (!expanded) requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+               }}>
+                 <span className="course-index">{completed===lessons.length ? <Check/> : String(i+1).padStart(2,'0')}</span>
+                 <span><small>{t('Бөлім','Раздел')} {i+1} · {completed}/{lessons.length} {t('сабақ','уроков')}</small>
+                 <strong>{expanded && unit.title.startsWith('§') ? unit.title.split(': ')[0] : unit.title}</strong></span><ChevronDown size={20}/>
+               </button>
+               {expanded && <div className="course-list">
+                 {unit.nodes.map((node,j)=><button key={node.id+'-'+j} className="course-step" data-done={node.done} aria-current={node===next?'step':undefined}
+                   style={{animationDelay:Math.min(j,6)*35+'ms'}}
+                   onClick={()=>{
+                     if(node.kind==='review') void launchUnitReviewTest(unit);
+                     else if(node.academyParagraphId && node.academyParagraphGrade) void openAcademyParagraphFromPath(node.academyParagraphGrade,node.academyParagraphId);
+                     else setOpenTopicNode(node);
+                   }}>
+                   <span className="course-dot">{node.done?<Check size={19}/>:node.kind==='review'?<Trophy size={19}/>:node.paragraphLabel || j+1}</span>
+                   <span>{node.title}</span>
+                   {node===next && <b>{t('Бастау','Начать')}</b>}<ChevronRight size={18}/>
+                 </button>)}
+               </div>}
+             </section>;
+           })}
               {/* Direct link to existing REX voice curator for this subject */}
               <button
                 type="button"
@@ -1156,10 +870,8 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
                 </span>
                 <Sparkles size={14} color="#f59e0b" />
               </button>
-            </aside>
-          </div>
-          </>
-        )}
+
+         </div>}
 
         {/* Admin Course Structure Modal */}
         {adminOpen && (
@@ -1171,7 +883,7 @@ export const DuolingoMimoPath: React.FC<DuolingoMimoPathProps> = ({
               </div>
               <form onSubmit={handleAddAdminNode} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <select className="edu-select" value={adminForm.grade} onChange={(e) => setAdminForm((f) => ({ ...f, grade: Number(e.target.value) }))}>
-                  {[5, 6, 7, 8, 9, 10, 11].map((g) => <option key={g} value={g}>{g} {t('сынып', 'класс')}</option>)}
+                  {[5, 6, 7, 8, 9, 10, 11].map((g) => <option key={g} value={g}>{g}</option>)}
                 </select>
                 <input className="edu-input" placeholder={t('Модуль атауы', 'Модуль')} value={adminForm.moduleTitle} onChange={(e) => setAdminForm((f) => ({ ...f, moduleTitle: e.target.value }))} />
                 <input className="edu-input" placeholder={t('Бөлім атауы', 'Раздел')} value={adminForm.sectionTitle} onChange={(e) => setAdminForm((f) => ({ ...f, sectionTitle: e.target.value }))} />

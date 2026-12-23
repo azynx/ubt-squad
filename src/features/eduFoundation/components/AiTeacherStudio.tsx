@@ -10,24 +10,21 @@ import {
   HelpCircle,
   Loader2,
   Moon,
-  PanelLeft,
   Plus,
   RefreshCw,
-  Snowflake,
   Sun,
   Target,
   ThumbsDown,
   ThumbsUp,
   Volume2,
-  Zap,
 } from 'lucide-react';
 import { SUBJECTS } from '../../../data/subjects/meta';
 import { OFFICIAL_DIGITAL_BOOKS } from '../data/officialBooksCatalog';
 import { eduApiFetch } from '../services/eduFirebaseService';
-import { ProGate, usePro } from '../../unt/gate';
+import { usePro } from '../../unt/gate';
 import { useApp } from '../../../context/AppContext';
-import { SubjectIllustration } from './SubjectIllustrations';
 import '../eduFoundation.css';
+import './Nova.css';
 
 export type AiMode = 'teacher' | 'explain_again' | 'book_assistant' | 'socratic' | 'exam_coach';
 export type ExplainStyle = 'simple' | 'detailed' | 'step_by_step' | 'examples' | 'analogy' | 'exam';
@@ -66,7 +63,7 @@ const MODES: Array<{
   { id: 'explain_again', kk: 'Басқаша түсіндір', ru: 'Объяснить иначе', shortKk: 'Басқаша', shortRu: 'Иначе', icon: RefreshCw },
   { id: 'book_assistant', kk: 'Оқулық PDF', ru: 'Учебник PDF', shortKk: 'Оқулық', shortRu: 'Учебник', icon: BookOpen },
   { id: 'socratic', kk: 'Сократ әдісі', ru: 'Сократический', shortKk: 'Сократ', shortRu: 'Сократ', proOnly: true, icon: HelpCircle },
-  { id: 'exam_coach', kk: 'ҰБТ Коуч', ru: 'ҰБТ Коуч', shortKk: 'ҰБТ Коуч', shortRu: 'ҰБТ Коуч', proOnly: true, icon: Target },
+  { id: 'exam_coach', kk: 'ҰБТ Коуч', ru: 'ЕНТ Коуч', shortKk: 'ҰБТ Коуч', shortRu: 'ЕНТ Коуч', proOnly: true, icon: Target },
 ];
 
 const EXPLAIN_STYLES: Array<{ id: ExplainStyle; kk: string; ru: string; proOnly?: boolean }> = [
@@ -155,109 +152,10 @@ const SquadAiPrismIcon: React.FC<{ size?: number }> = ({ size = 26 }) => (
   </svg>
 );
 
-/* 3-Layer Parallax Snowfall inside the Prompt Input Composer (matches platform snowfall) */
-const SnowComposerCanvas: React.FC<{ active: boolean; breezeRef: React.MutableRefObject<number> }> = ({
-  active,
-  breezeRef,
-}) => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    if (!active) return;
-    if (typeof window === 'undefined') return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let width = canvas.clientWidth || 640;
-    let height = canvas.clientHeight || 116;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      width = Math.max(120, rect.width);
-      height = Math.max(70, rect.height);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    resize();
-
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
-    ro?.observe(canvas);
-
-    const flakes = Array.from({ length: 42 }, (_, i) => {
-      const z = 0.35 + (i % 9) * 0.11;
-      return {
-        x: Math.random() * width,
-        y: Math.random() * height,
-        z,
-        r: 0.9 + z * 1.85,
-        vy: 0.28 + z * 0.72,
-        vx: (Math.random() - 0.5) * 0.28,
-        phase: Math.random() * Math.PI * 2,
-        sparkle: i % 8 === 0,
-      };
-    });
-
-    let raf = 0;
-    let t = 0;
-
-    const draw = () => {
-      if (document.hidden) {
-        raf = window.requestAnimationFrame(draw);
-        return;
-      }
-      t += 0.016;
-      breezeRef.current *= 0.96;
-      ctx.clearRect(0, 0, width, height);
-
-      // Subtle icy frost glow along the bottom rim of the composer
-      const frost = ctx.createLinearGradient(0, height - 28, 0, height);
-      frost.addColorStop(0, 'rgba(124, 212, 255, 0)');
-      frost.addColorStop(1, 'rgba(186, 230, 253, 0.09)');
-      ctx.fillStyle = frost;
-      ctx.fillRect(0, height - 28, width, 28);
-
-      for (const f of flakes) {
-        f.y += f.vy;
-        f.x += f.vx + Math.sin(t + f.phase) * 0.35 * f.z + breezeRef.current * f.z;
-        if (f.y > height + 6) {
-          f.y = -6;
-          f.x = Math.random() * width;
-        }
-        if (f.x > width + 6) f.x = -6;
-        if (f.x < -6) f.x = width + 6;
-
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        if (f.sparkle) {
-          const glow = 0.38 + 0.45 * Math.sin(t * 2.8 + f.phase);
-          ctx.fillStyle = `rgba(255, 232, 152, ${glow.toFixed(2)})`;
-        } else {
-          ctx.fillStyle = `rgba(232, 246, 255, ${(0.24 + f.z * 0.44).toFixed(2)})`;
-        }
-        ctx.fill();
-      }
-
-      raf = window.requestAnimationFrame(draw);
-    };
-
-    raf = window.requestAnimationFrame(draw);
-
-    return () => {
-      window.cancelAnimationFrame(raf);
-      ro?.disconnect();
-    };
-  }, [active, breezeRef]);
-
-  if (!active) return null;
-  return <canvas ref={canvasRef} className="edu-ai-snow-canvas" aria-hidden="true" />;
-};
+function defaultLanguage(): 'kk' | 'ru' {
+  try { return localStorage.getItem('ubt_landing_language') === 'ru' ? 'ru' : 'kk'; }
+  catch { return 'kk'; }
+}
 
 interface AiTeacherStudioProps {
   language?: 'kk' | 'ru';
@@ -266,39 +164,42 @@ interface AiTeacherStudioProps {
 }
 
 export const AiTeacherStudio: React.FC<AiTeacherStudioProps> = ({
-  language = 'kk',
+  language = defaultLanguage(),
   initialSubject = 'geography',
   initialPrompt = '',
 }) => {
   const t = (kk: string, ru: string) => (language === 'ru' ? ru : kk);
   const { pro } = usePro();
-  const { setActiveTab, currentUser } = useApp();
+  const { setActiveTab } = useApp();
 
   const [subjectId, setSubjectId] = useState(initialSubject);
   const [mode, setMode] = useState<AiMode>('teacher');
   const [explainStyle, setExplainStyle] = useState<ExplainStyle>('simple');
+  const [excerpt,setExcerpt] = useState('');
   const [selectedBookId, setSelectedBookId] = useState('');
   const [input, setInput] = useState(initialPrompt);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const gate = useRef<HTMLDialogElement>(null);
   const [proGateReason, setProGateReason] = useState<string | null>(null);
+  useEffect(()=>{
+    if (proGateReason) gate.current?.showModal();
+    else gate.current?.close();
+  },[proGateReason]);
   const [diagnosticAnswers, setDiagnosticAnswers] = useState<Record<string, number>>({});
-  const [quota, setQuota] = useState<{ general: { remaining: number; limit: number } } | null>(null);
+  const [quota, setQuota] = useState<{ general: { remaining: number; limit: number }; bookAssistant: { remaining: number; limit: number } } | null>(null);
 
-  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [surfaceTheme, setSurfaceTheme] = useState<'dark' | 'light'>('dark');
-  const [snowEnabled, setSnowEnabled] = useState(true);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [rated, setRated] = useState<Record<string, 'up' | 'down'>>({});
 
-  const breezeRef = useRef(0);
   const bottomRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const subjectObj = useMemo(() => SUBJECTS.find((s) => s.id === subjectId) || SUBJECTS[0], [subjectId]);
   const subjectBooks = useMemo(
-    () => OFFICIAL_DIGITAL_BOOKS.filter((b) => b.subjectId === subjectId).slice(0, 14),
+    () => OFFICIAL_DIGITAL_BOOKS.filter((b) => b.subjectId === subjectId),
     [subjectId],
   );
   const selectedBook = useMemo(
@@ -318,7 +219,8 @@ export const AiTeacherStudio: React.FC<AiTeacherStudioProps> = ({
   }, []);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    const stream = bottomRef.current?.closest('.edu-ai-stream');
+    if (stream) stream.scrollTop = messages.length ? stream.scrollHeight : 0;
   }, [messages, busy]);
 
   // Auto-grow textarea cleanly
@@ -340,7 +242,9 @@ export const AiTeacherStudio: React.FC<AiTeacherStudioProps> = ({
       );
       return;
     }
+    setError(null);
     setMode(nextMode);
+    if(!messages.length) bottomRef.current?.closest('.edu-ai-stream')?.scrollTo(0,0);
   };
 
   const selectExplainStyle = (style: ExplainStyle) => {
@@ -369,6 +273,11 @@ export const AiTeacherStudio: React.FC<AiTeacherStudioProps> = ({
   const sendQuestion = async (overrideText?: string) => {
     const qText = (overrideText ?? input).trim();
     if (!qText || busy) return;
+    if (mode==='book_assistant' && !excerpt.trim() && !messages.length) {
+      setError(t('Оқулықтан үзінді енгіз.','Добавь отрывок из учебника.'));
+      bottomRef.current?.closest('.nova')?.querySelector<HTMLTextAreaElement>('.nova-excerpt')?.focus();
+      return;
+    }
 
     setMessages((prev) => [...prev, { id: `u_${Date.now()}`, role: 'user', text: qText }]);
     if (!overrideText) setInput('');
@@ -385,7 +294,8 @@ export const AiTeacherStudio: React.FC<AiTeacherStudioProps> = ({
           language,
           subject: language === 'ru' ? subjectObj.ru : subjectObj.kk,
           question: qText,
-          bookTitle: selectedBook
+          contextExcerpt: mode === 'book_assistant' ? excerpt.trim() : undefined,
+          bookTitle: mode === 'book_assistant' && selectedBook
             ? `${selectedBook.title} (${selectedBook.grade} ${t('сынып', 'кл.')}, ${selectedBook.publisher})`
             : undefined,
           history: messages.slice(-4).map((m) => ({ role: m.role, text: m.text })),
@@ -423,229 +333,72 @@ export const AiTeacherStudio: React.FC<AiTeacherStudioProps> = ({
     }
   };
 
-  const popularList = POPULAR_QUESTIONS[subjectId]?.[language] || POPULAR_QUESTIONS.geography[language];
-  const studentFirst = (currentUser.name || t('Оқушы', 'Ученик')).split(' ')[0];
-  const activeModeMeta = MODES.find((m) => m.id === mode) || MODES[0];
+  const subjectName = t(subjectObj.kk,subjectObj.ru);
+  const popularList = POPULAR_QUESTIONS[subjectId]?.[language] ?? [
+    t(`${subjectName} пәнінен ҰБТ-ға дайындықты неден бастаймын?`,`С чего начать подготовку к ЕНТ по предмету «${subjectName}»?`),
+    t('Бір үлгі тапсырманы шешу жолын көрсет.', 'Разбери типичное задание с примером решения.'),
+    t('Қандай қателер жиі кездеседі?', 'Какие ошибки чаще всего встречаются на тесте?'),
+    t('Білімімді тексеру үшін 3 сұрақ қой.', 'Задай три вопроса для самопроверки.'),
+  ];
+  const hints: Record<AiMode,string> = {
+    teacher:t('Тақырыпты мысалмен түсіндіріп, ҰБТ тапсырмасымен байланыстырамын.','Объясню тему на примере и покажу, где она встречается на ЕНТ.'),
+    explain_again:t('Түсінбеген жеріңді жаз да, түсіндіру тәсілін таңда.','Укажи, что осталось непонятно, и выбери способ объяснения.'),
+    book_assistant:t('Оқулықтан үзінді көшіріп жібер. Негізгі ойды бірге талдайық.','Вставь отрывок из учебника. Разберём его основную мысль.'),
+    socratic:t('Жауабын өзің табуың үшін бағыттаушы сұрақтар қоямын.','Задам наводящие вопросы, чтобы ты сам нашёл решение.'),
+    exam_coach:t('Қателесуің мүмкін тұсты көрсетіп, ҰБТ форматында сұрақ беремін.','Покажу, где легко ошибиться, и дам вопрос в формате ЕНТ.'),
+  };
+  const active = MODES.find(m=>m.id===mode)!;
+  const remaining = mode === 'book_assistant' ? quota?.bookAssistant : quota?.general;
+  const suggestions = mode === 'book_assistant'
+    ? [t('Осы үзіндінің негізгі ойын түсіндір','Объясни главную мысль отрывка'),t('Мәтін бойынша үш сұрақ құрастыр','Составь три вопроса по тексту')]
+    : popularList;
+  const modePicker = <div className="nova-modes" role="group" aria-label={t('Оқу режимдері','Режимы обучения')}>
+    {MODES.map(m=><button key={m.id} title={hints[m.id]} aria-pressed={mode===m.id} data-mode={m.id} onClick={()=>selectMode(m.id)}>
+      <m.icon size={22}/><span>{t(m.shortKk,m.shortRu)}</span>
+      {m.proOnly && <small>PRO</small>}
+    </button>)}
+  </div>;
 
   return (
-    <div
-      className={`edu-ai-shell ${surfaceTheme === 'light' ? 'edu-ai-shell--light' : ''} ${
-        sidebarOpen ? '' : 'edu-ai-shell--collapsed'
-      }`}
-    >
-      {/* Slim Atmospheric Sidebar */}
-      <aside className="edu-ai-sidebar" aria-label={t('ЖИ-Ұстаз контексті', 'Контекст ИИ-Учителя')}>
-        <button type="button" className="edu-ai-new-btn" onClick={() => setMessages([])}>
-          <Plus size={15} /> {t('Жаңа диалог', 'Новый диалог')}
-        </button>
-
-        {/* Subject Context Switcher */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <span style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: '0.09em', color: 'var(--ai-muted)', textTransform: 'uppercase' }}>
-            {t('Пән контексті', 'Контекст предмета')}
-          </span>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              padding: '6px 10px',
-              borderRadius: 12,
-              background: 'var(--ai-surface)',
-              border: '1px solid var(--ai-border)',
-            }}
-          >
-            <SubjectIllustration subjectId={subjectId} size={28} />
-            <select
-              value={subjectId}
-              onChange={(e) => {
-                setSubjectId(e.target.value);
-                setSelectedBookId('');
-              }}
-              style={{
-                flex: 1,
-                minWidth: 0,
-                background: 'transparent',
-                border: 'none',
-                color: 'var(--ai-ink)',
-                fontSize: 13,
-                fontWeight: 700,
-                cursor: 'pointer',
-                outline: 'none',
-              }}
-              aria-label={t('Пән таңдау', 'Выбор предмета')}
-            >
-              {SUBJECTS.map((s) => (
-                <option key={s.id} value={s.id} style={{ background: '#141720', color: '#ffffff' }}>
-                  {t(s.kk, s.ru)}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {/* Optional Official PDF Book Binding */}
-        {subjectBooks.length > 0 && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <span style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: '0.09em', color: 'var(--ai-muted)', textTransform: 'uppercase' }}>
-              {t('Ресми оқулық (PDF)', 'Официальный учебник')}
-            </span>
-            <select
-              value={selectedBookId}
-              onChange={(e) => {
-                setSelectedBookId(e.target.value);
-                if (e.target.value) setMode('book_assistant');
-              }}
-              style={{
-                width: '100%',
-                padding: '8px 10px',
-                borderRadius: 11,
-                background: 'var(--ai-surface)',
-                color: 'var(--ai-ink)',
-                border: '1px solid var(--ai-border)',
-                fontSize: 12,
-                outline: 'none',
-              }}
-            >
-              <option value="" style={{ background: '#141720', color: '#ffffff' }}>
-                {t('Автоматты (барлық база)', 'Автоматически (вся база)')}
-              </option>
-              {subjectBooks.map((b) => (
-                <option key={b.id} value={b.id} style={{ background: '#141720', color: '#ffffff' }}>
-                  {b.grade} {t('сын.', 'кл.')} · {b.title}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
-
-        {/* Curated Starter Prompts */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4 }}>
-          <span style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: '0.09em', color: 'var(--ai-muted)', textTransform: 'uppercase' }}>
-            {t('Ұсынылған сұрақтар', 'Рекомендуемые вопросы')}
-          </span>
-          {popularList.map((pq, i) => (
-            <button key={i} type="button" className="edu-ai-prompt-item" onClick={() => void sendQuestion(pq)}>
-              {pq}
-            </button>
-          ))}
-        </div>
-
-        {/* Quota Footer Card */}
-        <div
-          style={{
-            marginTop: 'auto',
-            padding: '12px 13px',
-            borderRadius: 14,
-            background: 'var(--ai-surface)',
-            border: '1px solid var(--ai-border)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 8,
-          }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12 }}>
-            <span style={{ color: 'var(--ai-muted)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <Zap size={13} color="#7cd4ff" /> {t('Күндік лимит', 'Лимит на сегодня')}
-            </span>
-            <strong style={{ fontFamily: 'var(--edu-font-mono)', fontSize: 12 }}>
-              {quota ? `${quota.general.remaining}/${quota.general.limit}` : '8/8'}
-            </strong>
-          </div>
-          {!pro && (
-            <button
-              type="button"
-              className="edu-btn edu-btn--pro edu-btn--sm"
-              style={{ width: '100%', borderRadius: 10 }}
-              onClick={() => setActiveTab('subscription')}
-            >
-              <Crown size={13} /> {t('PRO ашу · Сократ + Коуч', 'Открыть PRO · Сократ + Коуч')}
-            </button>
-          )}
-        </div>
-      </aside>
-
-      {/* Main Centered Intelligence Workspace */}
+    <div className={`edu-ai-shell nova ${surfaceTheme==='light'?'edu-ai-shell--light':''}`}>
       <section className="edu-ai-main">
-        {/* Clean Minimal Top Bar */}
-        <header className="edu-ai-topbar">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <button
-              type="button"
-              className="edu-ai-icon-btn"
-              onClick={() => setSidebarOpen((v) => !v)}
-              title={t('Бүйірлік панель', 'Боковая панель')}
-              aria-label="Toggle sidebar"
-            >
-              <PanelLeft size={16} />
-            </button>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <SquadAiPrismIcon size={20} />
-              <strong style={{ fontSize: 14.5, letterSpacing: '-0.01em' }}>UBT SQUAD AI</strong>
-              <span
-                style={{
-                  fontSize: 11,
-                  fontWeight: 700,
-                  padding: '2px 8px',
-                  borderRadius: 999,
-                  background: 'var(--ai-surface)',
-                  border: '1px solid var(--ai-border)',
-                  color: 'var(--ai-muted)',
-                }}
-              >
-                {t(subjectObj.kk, subjectObj.ru)} · {t(activeModeMeta.shortKk, activeModeMeta.shortRu)}
-              </span>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <button
-              type="button"
-              className="edu-ai-icon-btn"
-              onClick={() => setSurfaceTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-              title={surfaceTheme === 'dark' ? t('Жарық фон', 'Светлый фон') : t('Қараңғы фон', 'Тёмный фон')}
-              aria-label="Toggle theme"
-            >
-              {surfaceTheme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
-            </button>
-            <button
-              type="button"
-              className="edu-btn edu-btn--pro edu-btn--sm"
-              style={{ borderRadius: 999, padding: '0 14px' }}
-              onClick={() => setActiveTab('subscription')}
-            >
-              <Crown size={12} /> {pro ? 'PRO' : t('PRO алу', 'Улучшить')}
-            </button>
-          </div>
+        <header className="nova-bar">
+          <strong><SquadAiPrismIcon size={26}/>SQUAD AI</strong>
+          <select value={subjectId} aria-label={t('Пән','Предмет')} disabled={busy} onChange={e=>{
+            setSubjectId(e.target.value);setSelectedBookId('');setExcerpt('');setMessages([]);setError(null);
+          }}>
+            {SUBJECTS.map(s=><option key={s.id} value={s.id}>{t(s.kk,s.ru)}</option>)}
+          </select>
+          <button onClick={()=>setSurfaceTheme(surfaceTheme==='dark'?'light':'dark')} aria-label={t('Түсті өзгерту','Сменить тему')}>{surfaceTheme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button>
+          <button className="nova-gold" onClick={()=>setActiveTab('subscription')}><Crown size={16}/> PRO</button>
         </header>
-
-        {/* Conversation Canvas */}
         <div className="edu-ai-stream">
           <div className="edu-ai-stream-inner">
             {messages.length === 0 ? (
-              <div className="edu-ai-hero">
-                <div className="edu-ai-prism">
-                  <SquadAiPrismIcon size={30} />
+              <div className="nova-welcome">
+                <div className="nova-stage">
+                  <svg className="nova-orb" viewBox="-110 -110 220 220" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="novaGlow" gradientTransform="rotate(30 .5 .5)">
+                        <stop stopColor="#81ffec"/><stop offset=".38" stopColor="#53bbff"/><stop offset=".67" stopColor="#936eff"/><stop offset="1" stopColor="#ffabf7"/>
+                      </linearGradient>
+                    </defs>
+                    <g fill="none" stroke="url(#novaGlow)">
+                      {Array.from({length:34},(_,i)=><ellipse key={i} rx={82+6*Math.cos(i*.36)} ry={40+11*Math.sin(i*.36)} transform={'rotate('+i*5.3+')'} strokeWidth="1.6"/>)}
+                    </g>
+                    <path d="M0 -28 Q4 -4 28 0 Q4 4 0 28 Q-4 4 -28 0 Q-4 -4 0 -28" fill="white"/>
+                  </svg>
+                  <div key={mode}>
+                    <small>{subjectName} · {t(active.kk,active.ru)}</small>
+                    <h2>{t('Нені талдаймыз?', 'Что разберём?')}</h2>
+                    <p>{hints[mode]}</p>
+                  </div>
                 </div>
-                <h2 className="edu-ai-hero-title">
-                  {t(`Сәлем, ${studentFirst}. Қай тақырыпты талдаймыз?`, `Привет, ${studentFirst}. Какую тему разберём сегодня?`)}
-                </h2>
-                <p style={{ margin: 0, maxWidth: 540, fontSize: 14, color: 'var(--ai-muted)', lineHeight: 1.6 }}>
-                  {t(
-                    'Ресми 5–11 сынып оқулықтарына сүйенетін жеке зияткерлік ұстаз. Кез келген формуланы, ережені немесе ҰБТ есебін сұра.',
-                    'Личный академический интеллект на базе официальных учебников 5–11 классов. Спроси формулу, правило или разбор задачи ҰБТ.',
-                  )}
-                </p>
-
-                <div className="edu-ai-starter-grid">
-                  {popularList.slice(0, 4).map((pq, i) => (
-                    <button key={i} type="button" className="edu-ai-starter-card" onClick={() => void sendQuestion(pq)}>
-                      <span style={{ fontSize: 11, fontWeight: 800, color: 'var(--ai-accent)', letterSpacing: '0.04em' }}>
-                        0{i + 1} · {t(subjectObj.kk, subjectObj.ru)}
-                      </span>
-                      <span>{pq}</span>
-                    </button>
-                  ))}
+                {modePicker}
+                <div className="nova-prompts">
+                  {suggestions.map((q,i)=><button key={q} onClick={()=>{
+                    setInput(q);textareaRef.current?.focus();
+                  }}><span>0{i+1}</span>{q}<ArrowUp size={16}/></button>)}
                 </div>
               </div>
             ) : (
@@ -838,130 +591,56 @@ export const AiTeacherStudio: React.FC<AiTeacherStudioProps> = ({
                 {t('Тақырыпты талдап жауап дайындаудамын...', 'Анализирую тему и формирую разбор...')}
               </div>
             )}
-            {error && <div style={{ color: '#f87171', fontSize: 13 }}>{error}</div>}
+
             <div ref={bottomRef} />
           </div>
         </div>
 
-        {/* Bottom Floating Frosted-Glass Snowy Composer */}
         <div className="edu-ai-composer-dock">
           <div className="edu-ai-composer-shell">
-            {mode === 'explain_again' && (
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', paddingLeft: 6 }}>
-                {EXPLAIN_STYLES.map((st) => (
-                  <button
-                    key={st.id}
-                    type="button"
-                    onClick={() => selectExplainStyle(st.id)}
-                    className={`edu-ai-mode-pill ${explainStyle === st.id ? 'edu-ai-mode-pill--active' : ''}`}
-                    style={{
-                      background: explainStyle === st.id ? 'rgba(124,212,255,0.22)' : 'var(--ai-surface)',
-                      color: 'var(--ai-ink)',
-                      borderColor: explainStyle === st.id ? 'var(--ai-border-strong)' : 'var(--ai-border)',
-                    }}
-                  >
-                    {st.proOnly && !pro ? '👑 ' : ''}{t(st.kk, st.ru)}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            <form
-              className="edu-ai-composer"
-              onPointerMove={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect();
-                const nx = ((e.clientX - rect.left) / Math.max(1, rect.width)) - 0.5;
-                breezeRef.current = nx * 1.1;
-              }}
-              onSubmit={(e) => {
-                e.preventDefault();
-                void sendQuestion();
-              }}
-            >
-              {/* Live 3-Layer Falling Snow Canvas inside the Text Input Box */}
-              <SnowComposerCanvas active={snowEnabled} breezeRef={breezeRef} />
-
-              <div className="edu-ai-composer-inner">
-                <textarea
-                  ref={textareaRef}
-                  className="edu-ai-textarea"
-                  rows={1}
-                  value={input}
-                  onChange={(e) => {
-                    setInput(e.target.value);
-                    breezeRef.current = (Math.random() - 0.5) * 1.4;
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && !e.shiftKey) {
-                      e.preventDefault();
-                      void sendQuestion();
-                    }
-                  }}
-                  placeholder={t(
-                    `Кез келген сұрақты жаз (${subjectObj.kk})... Enter — жіберу`,
-                    `Задайте любой вопрос по предмету (${subjectObj.ru})... Enter — отправить`,
-                  )}
-                />
-
-                <div className="edu-ai-composer-bar">
-                  <div className="edu-ai-mode-strip" role="group" aria-label={t('Оқыту режимдері', 'Режимы обучения')}>
-                    {MODES.map((m) => {
-                      const Icon = m.icon;
-                      const active = mode === m.id;
-                      return (
-                        <button
-                          key={m.id}
-                          type="button"
-                          className={`edu-ai-mode-pill ${active ? 'edu-ai-mode-pill--active' : ''}`}
-                          onClick={() => selectMode(m.id)}
-                          title={`${t(m.kk, m.ru)}${m.proOnly ? ' (PRO)' : ' (FREE)'}`}
-                        >
-                          <Icon size={12} />
-                          <span>{t(m.shortKk, m.shortRu)}</span>
-                          {m.proOnly && <Crown size={10} color="#fbbf24" />}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-                    <button
-                      type="button"
-                      onClick={() => setSnowEnabled((v) => !v)}
-                      title={snowEnabled ? t('Қарды өшіру', 'Выключить снег') : t('Қарды қосу', 'Включить снег')}
-                      style={{
-                        width: 32,
-                        height: 32,
-                        borderRadius: 999,
-                        border: `1px solid ${snowEnabled ? 'rgba(124,212,255,0.48)' : 'rgba(255,255,255,0.12)'}`,
-                        background: snowEnabled ? 'rgba(124,212,255,0.16)' : 'rgba(255,255,255,0.05)',
-                        color: snowEnabled ? '#7cd4ff' : '#94a3b8',
-                        display: 'grid',
-                        placeItems: 'center',
-                        cursor: 'pointer',
-                      }}
-                      aria-label="Toggle snowfall"
-                    >
-                      <Snowflake size={14} />
-                    </button>
-
-                    <button
-                      type="submit"
-                      className="edu-ai-send-btn"
-                      disabled={busy || !input.trim()}
-                      aria-label={t('Жіберу', 'Отправить')}
-                    >
-                      <ArrowUp size={17} strokeWidth={2.6} />
-                    </button>
-                  </div>
-                </div>
-              </div>
+            {error && <div className="nova-error" role="alert">{error}</div>}
+            {!!messages.length && <div className="nova-switch">
+              <select aria-label={t('Режим','Режим')} value={mode} onChange={e=>selectMode(e.target.value as AiMode)}>
+                {MODES.map(m=><option key={m.id} value={m.id}>{t(m.kk,m.ru)}{m.proOnly?' · PRO':''}</option>)}
+              </select>
+              <button disabled={busy} onClick={()=>{setMessages([]);setError(null);setInput('');setExcerpt('');}}><Plus size={16}/>{t('Жаңа чат','Новый чат')}</button>
+            </div>}
+            {mode==='explain_again' && <div className="nova-styles">
+              {EXPLAIN_STYLES.map(st=><button key={st.id} aria-pressed={st.id===explainStyle} onClick={()=>selectExplainStyle(st.id)}>
+                {t(st.kk,st.ru)} {st.proOnly && <Crown size={13}/>}
+              </button>)}
+            </div>}
+            {mode==='book_assistant' && subjectBooks.length>0 &&
+              <select value={selectedBookId} aria-label={t('Оқулық','Учебник')} onChange={e=>{setSelectedBookId(e.target.value);setExcerpt('');}}>
+                <option value="">{t('Оқулықты таңдау (міндетті емес)','Выбрать учебник (по желанию)')}</option>
+                {subjectBooks.map(b=><option key={b.id} value={b.id}>{b.grade} · {b.language.toUpperCase()} · {b.title} · {b.publisher}</option>)}
+              </select>}
+            {mode==='book_assistant' && <textarea rows={2} maxLength={1800} value={excerpt}
+              onChange={e=>{setExcerpt(e.target.value);setError(null);}} className="nova-excerpt"
+              aria-label={t('Оқулықтан үзінді','Отрывок из учебника')}
+              placeholder={t('Мұнда оқулықтан үзінді енгіз…','Вставь сюда отрывок из учебника…')}/>}
+            <form className="edu-ai-composer" onSubmit={e=>{e.preventDefault();void sendQuestion();}}>
+              <textarea ref={textareaRef} className="edu-ai-textarea" rows={1} value={input}
+                onChange={e=>setInput(e.target.value)}
+                onKeyDown={e=>{if(e.key==='Enter' && !e.shiftKey && !e.nativeEvent.isComposing){e.preventDefault();void sendQuestion();}}}
+                placeholder={mode==='book_assistant'?t('Мәтін бойынша сұрағың…','Вопрос по тексту…'):t('Сұрағыңды жаз…','Напиши свой вопрос…')}/>
+              <button type="submit" className="edu-ai-send-btn" disabled={busy||!input.trim()} aria-label={t('Жіберу','Отправить')}><ArrowUp size={20}/></button>
             </form>
+            <div className="nova-info">
+              <span>{t('ЖИ қателесуі мүмкін.','ИИ может ошибаться.')}</span>
+              {remaining && <span>{t('Бүгін қалды','Осталось сегодня')} · {remaining.remaining}/{remaining.limit}</span>}
+            </div>
           </div>
         </div>
       </section>
 
-      {proGateReason && <ProGate reason={proGateReason} onClose={() => setProGateReason(null)} />}
+      <dialog className="nova-gate" ref={gate} onCancel={()=>setProGateReason(null)} aria-labelledby="nova-gate-heading">
+        <Crown size={32}/>
+        <h2 id="nova-gate-heading">SQUAD PRO</h2>
+        <p>{proGateReason}</p>
+        <button className="nova-gold" onClick={()=>{setProGateReason(null);setActiveTab('subscription');}}>{t('Тарифтерді салыстыру','Сравнить тарифы')}</button>
+        <button onClick={()=>setProGateReason(null)}>{t('Чатқа оралу','Вернуться в чат')}</button>
+      </dialog>
     </div>
   );
 };

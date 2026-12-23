@@ -1604,7 +1604,12 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   };
 
   const sendQuestionToFriend = async (questionId: string, toFriendId: string, note: string) => {
+    const question = questions.find(q => q.id === questionId);
+    if (!question) return;
     const newChallenge: FriendChallenge = {
+      fromUserId: firebaseUser?.uid || currentUser.id,
+      toUserId: toFriendId,
+      subjectId: question.subjectId || '',
       id: `ch-${Date.now()}`,
       fromMemberId: firebaseUser?.uid || currentUser.id,
       fromMemberName: currentUser.name,
@@ -1615,12 +1620,12 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       status: 'pending'
     };
     setChallenges((prev) => [newChallenge, ...prev]);
-    addXpNotification(15, 'Досыңызға тапсырма жіберілді! +15 XP 🚀');
+    addXpNotification(15, 'Тапсырма құрылды! +15 XP');
   };
 
   const resolveChallenge = async (challengeId: string) => {
     setChallenges((prev) =>
-      prev.map((c) => (c.id === challengeId ? { ...c, status: 'solved', solvedAt: 'Жаңа ғана' } : c))
+      prev.map((c) => (c.id === challengeId ? { ...c, status: 'completed', solvedAt: 'Жаңа ғана' } : c))
     );
     addXpNotification(30, 'Досыңыздың сынағы орындалды! +30 XP 🎯');
     triggerCelebration();

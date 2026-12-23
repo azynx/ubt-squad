@@ -15,7 +15,6 @@ import {
   GraduationCap,
   Landmark,
   Languages,
-  Lightbulb,
   NotebookPen,
   Radio,
   School,
@@ -63,7 +62,6 @@ const TOOLS: Tool[] = [
   { tab: 'courses', icon: GraduationCap, kk: ['Курстар', 'Оқу бағыттары мен тегін сабақтар'], ru: ['Курсы', 'Направления и бесплатные уроки'] },
   { tab: 'mock_unt', icon: NotebookPen, kk: ['Пробный ҰБТ', 'ҰБТ форматындағы сынақ'], ru: ['Пробный ЕНТ', 'Тест в формате ЕНТ'] },
   { tab: 'mistakes', icon: AlertCircle, kk: ['Қателер банкі', 'Қатемен жұмыс және қайталау'], ru: ['Банк ошибок', 'Работа над ошибками'] },
-  { tab: 'feynman', icon: Lightbulb, kk: ['Фейнман', 'Өз сөзіңмен түсіндір'], ru: ['Фейнман', 'Объясни своими словами'] },
   { tab: 'unt_class', icon: School, kk: ['ҰБТ', 'Мұғаліммен сабақ, кесте, жекпе-жек'], ru: ['ЕНТ', 'Урок с учителем, расписание, дуэль'] },
   { tab: 'flow', icon: Zap, kk: ['FLOW', 'Сұрақтар мен түсіндірмелер лентасы'], ru: ['FLOW', 'Лента вопросов и объяснений'] },
   { tab: 'challenges', icon: Swords, kk: ['Челлендждер', 'Досқа тапсырма жібер'], ru: ['Челленджи', 'Задание другу'] },
@@ -440,14 +438,6 @@ export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } 
             <span>
               <strong>{t('Әли курсы', 'Курс Али')}</strong>
               <small>{t('Қазақстан тарихы', 'История Казахстана')}</small>
-            </span>
-            <ArrowRight aria-hidden="true" />
-          </button>
-          <button type="button" className="db-author" onClick={() => app.setActiveTab('djt_course')}>
-            <Globe aria-hidden="true" />
-            <span>
-              <strong>{t('Алинұр · ДЖТ', 'Алинур · ВИ')}</strong>
-              <small>{t('Дүниежүзі тарихы', 'Всемирная история')}</small>
             </span>
             <ArrowRight aria-hidden="true" />
           </button>

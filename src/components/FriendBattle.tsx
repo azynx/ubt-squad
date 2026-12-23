@@ -1,3 +1,4 @@
+import { useShellLanguage } from './shell/navigation';
 import React, { useState, useEffect } from 'react';
 import { AvatarFace } from './common/AvatarFace';
 import {
@@ -17,11 +18,13 @@ import { useApp } from '../context/AppContext';
 import { Question } from '../types';
 import { LETTERS, QzOption, QzPlate } from '../design/quiz/QuizKit';
 
-export const FriendBattle: React.FC = () => {
+export const FriendBattle = ({selected, select}: {selected: string; select: (id: string) => void}) => {
+  const [lang] = useShellLanguage();
+  const ru = lang === 'ru';
   const { questions, friends, currentUser, answerQuestion } = useApp();
 
   const [mode, setMode] = useState<'history' | 'math' | 'mixed'>('mixed');
-  const [selectedOpponentId, setSelectedOpponentId] = useState(friends[0]?.id || '');
+  const [rival, setRival] = useState<typeof friends[number]>();
   const [battleState, setBattleState] = useState<'idle' | 'in_progress' | 'finished'>('idle');
 
   // Battle session
@@ -33,7 +36,7 @@ export const FriendBattle: React.FC = () => {
   const [opponentScore, setOpponentScore] = useState(0);
   const [timerSeconds, setTimerSeconds] = useState(120); // 2 min battle timer
 
-  const opponent = friends.find((f) => f.id === selectedOpponentId) || friends[0];
+  const opponent = battleState === 'idle' ? friends.find(f => f.id === selected) : rival;
 
   // Start battle
   const startBattle = () => {
@@ -43,6 +46,8 @@ export const FriendBattle: React.FC = () => {
 
     // Pick 10 shuffled questions
     const shuffled = [...pool].sort(() => 0.5 - Math.random()).slice(0, 10);
+    if (!shuffled.length) return;
+    setRival(friends.find(f => f.id === selected));
     setBattleQuestions(shuffled);
     setCurrentIndex(0);
     setMyAnswers([]);
@@ -67,7 +72,7 @@ export const FriendBattle: React.FC = () => {
   // Handle user answer during battle
   const handleAnswer = (optionId: string) => {
     const q = battleQuestions[currentIndex];
-    const isCorrect = q.correctAnswerId === optionId;
+    const isCorrect = (q.correctAnswerId ?? q.correctAnswer) === optionId;
 
     // Record answer in global stats & standardized learning event with battle source
     answerQuestion(q.id, optionId, 10, q, 'battle');
@@ -77,7 +82,7 @@ export const FriendBattle: React.FC = () => {
     const gained = isCorrect ? diffBonus : 0;
 
     // Simulate opponent's answer with realistic probabilities based on friend's accuracy
-    const oppCorrect = Math.random() * 100 < (opponent?.accuracy || 80);
+    const oppCorrect = Math.random() * 100 < (opponent?.accuracy ?? 80);
     const oppGained = oppCorrect ? diffBonus : 0;
 
     const newMyAnswers = [...myAnswers, isCorrect];
@@ -116,28 +121,15 @@ export const FriendBattle: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-12 animate-in fade-in duration-300">
-      {/* Header */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-amber-950/50 via-slate-900 to-indigo-950/40 border border-amber-500/30 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="crew-invite">
         <div>
-          <div className="flex items-center gap-2 mb-2">
-            <span className="text-3xl">⚔️</span>
-            <span className="px-2.5 py-0.5 rounded-lg bg-amber-500/10 text-amber-400 font-bold text-xs uppercase tracking-wider border border-amber-500/20">
-              Сквад турнирі
-            </span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white">Достар шайқасы</h1>
-          <p className="text-sm text-slate-300 mt-1 max-w-xl">
-            Сквад достарымен 1-ге-1 интеллектуалдық ҰБТ шайқасы! Бірдей 10 сұрақ, әділ балл және шынайы бәсеке.
-          </p>
+          <strong>{ru ? 'Тренировочная битва' : 'Жаттығу шайқасы'} · 2:00</strong>
+          <p>{ru ? 'Ответы соперника моделируются по его точности.' : 'Қарсыластың жауаптары оның дәлдігіне қарай модельденеді.'}</p>
         </div>
-
         {battleState === 'idle' && (
-          <button
-            onClick={startBattle}
-            className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black text-sm shadow-xl shadow-amber-500/20 flex items-center gap-2 transition-all cursor-pointer"
-          >
-            <Play className="w-4 h-4 fill-slate-950" />
-            <span>Шайқасты бастау</span>
+          <button type="button" className="crew-action" onClick={startBattle}
+            disabled={!questions.some(q => mode === 'mixed' || q.subjectId === mode)}>
+            <Play size={17}/>{ru ? 'Начать' : 'Бастау'}
           </button>
         )}
       </div>
@@ -148,14 +140,14 @@ export const FriendBattle: React.FC = () => {
           <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl space-y-4">
             <h3 className="text-base font-bold text-white flex items-center gap-2">
               <Zap className="w-4 h-4 text-amber-400" />
-              <span>1. Шайқас пәнін таңдаңыз</span>
+              <span>{ru ? '1. Выбери предмет' : '1. Шайқас пәнін таңдаңыз'}</span>
             </h3>
 
             <div className="space-y-2.5">
               {[
-                { id: 'mixed', label: 'Аралас (Тарих + Матсауат)', desc: '10 сұрақ: екі пәннен де теңдей келеді' },
-                { id: 'history', label: '🇰🇿 Тек Қазақстан тарихы', desc: '10 сұрақ: даталар, хандар және оқиғалар' },
-                { id: 'math', label: '🧮 Тек Математикалық сауаттылық', desc: '10 есеп: логика, пайыз және диаграмма' }
+                { id: 'mixed', label: (ru ? 'Смешанный раунд' : 'Аралас (Тарих + Матсауат)'), desc: (ru ? 'История и математическая грамотность' : 'Тарих және математикалық сауаттылық') },
+                { id: 'history', label: (ru ? 'История Казахстана' : '🇰🇿 Тек Қазақстан тарихы'), desc: (ru ? 'Даты, ханы и события' : '10 сұрақ: даталар, хандар және оқиғалар') },
+                { id: 'math', label: (ru ? 'Математическая грамотность' : '🧮 Тек Математикалық сауаттылық'), desc: (ru ? 'Логика, проценты и диаграммы' : '10 есеп: логика, пайыз және диаграмма') }
               ].map((m) => (
                 <button
                   key={m.id}
@@ -177,16 +169,17 @@ export const FriendBattle: React.FC = () => {
           <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl space-y-4">
             <h3 className="text-base font-bold text-white flex items-center gap-2">
               <Users className="w-4 h-4 text-amber-400" />
-              <span>2. Қарсылас досты таңдаңыз</span>
+              <span>{ru ? '2. Выбери соперника' : '2. Қарсылас досты таңдаңыз'}</span>
             </h3>
 
             <div className="space-y-2">
+              {!friends.length && <p className="crew-note">{ru ? 'Пока в команде только ты. Сыграй против бота.' : 'Әзірге командада жалғызсың. Ботпен ойна.'}</p>}
               {friends.map((friend) => (
                 <button
                   key={friend.id}
-                  onClick={() => setSelectedOpponentId(friend.id)}
+                  onClick={() => select(friend.id)}
                   className={`w-full p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all ${
-                    selectedOpponentId === friend.id
+                    selected === friend.id
                       ? 'bg-amber-500/15 border-amber-500 text-white'
                       : 'bg-slate-850 border-slate-800 text-slate-300 hover:border-slate-700'
                   }`}
@@ -195,11 +188,11 @@ export const FriendBattle: React.FC = () => {
                     <span className="text-2xl"><AvatarFace avatar={friend.avatar} /></span>
                     <div>
                       <p className="font-bold text-xs sm:text-sm text-white">{friend.name}</p>
-                      <p className="text-[11px] text-slate-400">Дәлдігі: {friend.accuracy}% • {friend.xp} XP</p>
+                      <p className="text-[11px] text-slate-400">{ru ? 'Точность' : 'Дәлдігі:'} {friend.accuracy}% • {friend.xp} XP</p>
                     </div>
                   </div>
                   <span className="text-xs font-mono font-bold text-amber-400">
-                    🔥 {friend.streak} күн
+                    🔥 {friend.streak} {ru ? 'дн.' : 'күн'}
                   </span>
                 </button>
               ))}
@@ -217,7 +210,7 @@ export const FriendBattle: React.FC = () => {
             <div className="space-y-1">
               <div className="text-2xl"><AvatarFace avatar={currentUser.avatar} /></div>
               <p className="text-xs font-bold text-white">{currentUser.name}</p>
-              <p className="text-xl sm:text-2xl font-black text-amber-400 font-mono">{myScore} ұпай</p>
+              <p className="text-xl sm:text-2xl font-black text-amber-400 font-mono">{myScore} {ru ? 'очк.' : 'ұпай'}</p>
               <div className="flex justify-center gap-1">
                 {myAnswers.map((ans, idx) => (
                   <span key={idx} className="text-xs">
@@ -234,14 +227,14 @@ export const FriendBattle: React.FC = () => {
                 <Clock className="w-3.5 h-3.5" />
                 <span>{formatTimer(timerSeconds)}</span>
               </div>
-              <p className="text-[11px] text-slate-400">Сұрақ {currentIndex + 1} / 10</p>
+              <p className="text-[11px] text-slate-400">{ru ? 'Вопрос' : 'Сұрақ'} {currentIndex + 1} / {battleQuestions.length}</p>
             </div>
 
             {/* Player 2 (Opponent) */}
             <div className="space-y-1">
               <div className="text-2xl"><AvatarFace avatar={opponent?.avatar} /></div>
-              <p className="text-xs font-bold text-white">{opponent?.name}</p>
-              <p className="text-xl sm:text-2xl font-black text-sky-400 font-mono">{opponentScore} ұпай</p>
+              <p className="text-xs font-bold text-white">{opponent?.name || 'SQUAD Bot'}</p>
+              <p className="text-xl sm:text-2xl font-black text-sky-400 font-mono">{opponentScore} {ru ? 'очк.' : 'ұпай'}</p>
               <div className="flex justify-center gap-1">
                 {opponentAnswers.map((ans, idx) => (
                   <span key={idx} className="text-xs">
@@ -265,12 +258,12 @@ export const FriendBattle: React.FC = () => {
                     {battleQuestions[currentIndex].topic && (
                       <span className="qz-chip">{battleQuestions[currentIndex].topic}</span>
                     )}
-                    <span className="qz-chip">+{battleQuestions[currentIndex].xpReward} ұпай</span>
+                    <span className="qz-chip">+{battleQuestions[currentIndex].xpReward} {ru ? 'очк.' : 'ұпай'}</span>
                   </>
                 }
               >
                 <h2 className="qz-question" id="battle-question">
-                  {battleQuestions[currentIndex].question}
+                  {battleQuestions[currentIndex].question || battleQuestions[currentIndex].questionText}
                 </h2>
               </QzPlate>
 
@@ -299,33 +292,31 @@ export const FriendBattle: React.FC = () => {
           <div>
             <h2 className="text-2xl font-black text-white">
               {myScore > opponentScore
-                ? 'КЕРЕМЕТ ЖЕҢІС!'
+                ? (ru ? 'Победа!' : 'КЕРЕМЕТ ЖЕҢІС!')
                 : myScore === opponentScore
-                ? 'ДОСТЫҚ ТЕҢ ОЙЫН!'
-                : 'ЖАҚСЫ ШАЙҚАС БОЛДЫ!'}
+                ? (ru ? 'Ничья!' : 'ДОСТЫҚ ТЕҢ ОЙЫН!')
+                : (ru ? 'Хороший раунд!' : 'ЖАҚСЫ ШАЙҚАС БОЛДЫ!')}
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 mt-1">
-              {myScore >= opponentScore
-                ? `Сіз ${opponent?.name} досыңыздан озып, сквад рейтингінде +75 XP жеңіп алдыңыз!`
-                : `${opponent?.name} осы жолы басым түсті, бірақ сіз тәжірибе мен +35 XP жинадыңыз!`}
+              {ru ? 'Правильных ответов' : 'Дұрыс жауаптар'} · {myAnswers.filter(Boolean).length}/{battleQuestions.length}
             </p>
           </div>
 
           {/* Results Comparison Table */}
           <div className="p-4 rounded-2xl bg-slate-800/60 border border-slate-700/60 grid grid-cols-2 gap-4 text-xs">
             <div className="border-r border-slate-700/60 pr-2">
-              <p className="text-slate-400 font-semibold mb-1">{currentUser.name} (Сіз)</p>
-              <p className="text-xl font-mono font-black text-amber-400">{myScore} ұпай</p>
+              <p className="text-slate-400 font-semibold mb-1">{currentUser.name} {ru ? '(ты)' : '(Сіз)'}</p>
+              <p className="text-xl font-mono font-black text-amber-400">{myScore} {ru ? 'очк.' : 'ұпай'}</p>
               <p className="text-[11px] text-slate-300 mt-1">
-                Дұрыс: {myAnswers.filter(Boolean).length} / 10
+                {ru ? 'Верно' : 'Дұрыс:'} {myAnswers.filter(Boolean).length} / {battleQuestions.length}
               </p>
             </div>
 
             <div className="pl-2">
-              <p className="text-slate-400 font-semibold mb-1">{opponent?.name}</p>
-              <p className="text-xl font-mono font-black text-sky-400">{opponentScore} ұпай</p>
+              <p className="text-slate-400 font-semibold mb-1">{opponent?.name || 'SQUAD Bot'}</p>
+              <p className="text-xl font-mono font-black text-sky-400">{opponentScore} {ru ? 'очк.' : 'ұпай'}</p>
               <p className="text-[11px] text-slate-300 mt-1">
-                Дұрыс: {opponentAnswers.filter(Boolean).length} / 10
+                {ru ? 'Верно' : 'Дұрыс:'} {opponentAnswers.filter(Boolean).length} / {battleQuestions.length}
               </p>
             </div>
           </div>
@@ -336,13 +327,13 @@ export const FriendBattle: React.FC = () => {
               className="flex-1 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
             >
               <RotateCcw className="w-4 h-4" />
-              <span>Қайта ойнау</span>
+              <span>{ru ? 'Сыграть ещё' : 'Қайта ойнау'}</span>
             </button>
             <button
               onClick={() => setBattleState('idle')}
               className="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700 transition-colors"
             >
-              Штабқа қайту
+              {ru ? 'К выбору' : 'Штабқа қайту'}
             </button>
           </div>
         </div>

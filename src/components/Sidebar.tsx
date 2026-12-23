@@ -68,6 +68,7 @@ export const Sidebar: React.FC = () => {
           type="button"
           id={variant === 'rail' ? `nav-item-${item.id}` : undefined}
           className="sq-nav-item"
+          data-section={item.id}
           aria-current={active ? 'page' : undefined}
           title={variant === 'rail' ? t(item.kk, item.ru) : undefined}
           onClick={() => go(item.id)}

@@ -1,7 +1,7 @@
+import { useShellLanguage } from './shell/navigation';
 import React, { useState } from 'react';
 import {
   Send,
-  Sparkles,
   CheckCircle2,
   Clock,
   MessageSquare,
@@ -12,7 +12,9 @@ import { useApp } from '../context/AppContext';
 import { QuizModal } from './QuizModal';
 import { Question } from '../types';
 
-export const FriendChallenges: React.FC = () => {
+export const FriendChallenges = ({selected: selectedFriendId, select}: {selected: string; select: (id: string) => void}) => {
+  const [lang] = useShellLanguage();
+  const ru = lang === 'ru';
   const {
     challenges,
     questions,
@@ -22,8 +24,18 @@ export const FriendChallenges: React.FC = () => {
     resolveChallenge
   } = useApp();
 
-  const [selectedFriendId, setSelectedFriendId] = useState(friends[0]?.id || '');
-  const [selectedQuestionId, setSelectedQuestionId] = useState(questions[0]?.id || '');
+  const [questionId, setSelectedQuestionId] = useState('');
+  const selectedQuestionId = questions.find(q => q.id === questionId)?.id || questions[0]?.id || '';
+  const [copyId, setCopyId] = useState('');
+  const [manual, setManual] = useState<{id: string; text: string} | null>(null);
+  async function copyQuestion(id: string, q: Question, note: string) {
+    const text = [note, q.question || q.questionText, ...q.options.map((opt, i) => String.fromCharCode(65 + i) + '. ' + opt.text)].filter(Boolean).join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      setManual(null);
+      setCopyId(id);
+    } catch { setManual({id, text}); }
+  }
   const [personalNote, setPersonalNote] = useState('');
   const [isSentSuccess, setIsSentSuccess] = useState(false);
 
@@ -51,43 +63,25 @@ export const FriendChallenges: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-12 animate-in fade-in duration-300">
-      {/* Header */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-sky-950/40 via-slate-900 to-slate-900 border border-sky-500/20 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <span className="text-3xl">🧠</span>
-            <span className="px-2.5 py-0.5 rounded-lg bg-sky-500/10 text-sky-400 font-bold text-xs uppercase tracking-wider border border-sky-500/20">
-              Сквад челленджі
-            </span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white">Досқа сұрақ жіберу</h1>
-          <p className="text-sm text-slate-300 mt-1 max-w-xl">
-            Өзіңіз қиналған немесе ерекше қақпан сұрақты сквад досыңызға жіберіңіз. Бірге талдау — ең мықты тәсіл!
-          </p>
-        </div>
-
-        <div className="p-3.5 rounded-2xl bg-slate-800/80 border border-slate-700 text-xs text-amber-400 font-bold flex items-center gap-2">
-          <Sparkles className="w-4 h-4" />
-          <span>Әрбір шешілген тапсырма үшін: +40 XP</span>
-        </div>
-      </div>
+      <p className="crew-note">{ru ? 'Задания сохраняются только в этом сеансе. Друг не получит уведомление.' : 'Тапсырмалар тек осы сеанста сақталады. Досыңа хабарлама бармайды.'}</p>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Col: Send new challenge form */}
         <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl space-y-4">
           <h3 className="text-base font-bold text-white flex items-center gap-2">
             <Send className="w-4 h-4 text-sky-400" />
-            <span>Жаңа тапсырма бағыттау</span>
+            <span>{ru ? 'Новое задание' : 'Жаңа тапсырма бағыттау'}</span>
           </h3>
 
+          {!friends.length ? <p className="crew-note">{ru ? 'Пригласи друга по коду на вкладке «Команда».' : '«Команда» бөліміндегі кодпен досыңды шақыр.'}</p> :
           <form onSubmit={handleSend} className="space-y-3.5">
             <div>
               <label className="block text-xs font-semibold text-slate-400 mb-1">
-                1. Қай досқа жібересіз?
+                {ru ? '1. Выбери друга' : '1. Қай досқа жібересіз?'}
               </label>
               <select
                 value={selectedFriendId}
-                onChange={(e) => setSelectedFriendId(e.target.value)}
+                onChange={(e) => select(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-500"
               >
                 {friends.map((f) => (
@@ -100,7 +94,7 @@ export const FriendChallenges: React.FC = () => {
 
             <div>
               <label className="block text-xs font-semibold text-slate-400 mb-1">
-                2. Сұрақты таңдаңыз
+                {ru ? '2. Выбери вопрос' : '2. Сұрақты таңдаңыз'}
               </label>
               <select
                 value={selectedQuestionId}
@@ -109,7 +103,7 @@ export const FriendChallenges: React.FC = () => {
               >
                 {questions.map((q) => (
                   <option key={q.id} value={q.id}>
-                    [{q.subjectId === 'history' ? 'Тарих' : 'Матсауат'}] {q.topic} — {q.question.slice(0, 45)}...
+                    [{q.subjectId === 'history' ? 'Тарих' : 'Матсауат'}] {q.topic} — {(q.question || q.questionText || '').slice(0, 45)}...
                   </option>
                 ))}
               </select>
@@ -117,31 +111,31 @@ export const FriendChallenges: React.FC = () => {
 
             <div>
               <label className="block text-xs font-semibold text-slate-400 mb-1">
-                3. Досқа арнайы хат / ескертпе
+                {ru ? '3. Комментарий' : '3. Досқа арнайы хат / ескертпе'}
               </label>
               <textarea
                 rows={3}
                 value={personalNote}
                 onChange={(e) => setPersonalNote(e.target.value)}
-                placeholder="Мысалы: «@Daniyar, мына пайыз есебін шығарып көрші, өте қызық 👇»"
+                placeholder={ru ? "На что обратить внимание?" : "Неге назар аударған жөн?"}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-500"
               />
             </div>
 
             <button
-              type="submit"
+              type="submit" disabled={!selectedQuestionId || !selectedFriendId}
               className="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />
-              <span>Тапсырманы жіберу (+15 XP)</span>
+              <span>{ru ? 'Создать задание' : 'Тапсырма құру'}</span>
             </button>
 
             {isSentSuccess && (
               <div className="p-3 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs text-center font-bold animate-in fade-in duration-150">
-                Тапсырма сәтті бағытталды! ✅
+                {ru ? 'Задание создано' : 'Тапсырма құрылды'}
               </div>
             )}
-          </form>
+          </form>}
         </div>
 
         {/* Right 2 Cols: Challenges Feed / List */}
@@ -149,18 +143,18 @@ export const FriendChallenges: React.FC = () => {
           <div className="flex items-center justify-between">
             <h3 className="text-base font-bold text-white flex items-center gap-2">
               <MessageSquare className="w-4 h-4 text-amber-400" />
-              <span>Сквад челлендждер тарихы</span>
+              <span>{ru ? 'Мои задания' : 'Сквад челлендждер тарихы'}</span>
             </h3>
-            <span className="text-xs text-slate-400">{challenges.length} тапсырма</span>
+            <span className="text-xs text-slate-400">{challenges.length}</span>
           </div>
 
           <div className="space-y-3">
             {challenges.length === 0 ? (
-              <p className="text-xs text-slate-500 py-6 text-center">Әзірге ешқандай тапсырма жіберілмеген.</p>
+              <p className="text-sm text-slate-300 py-6 text-center">{ru ? 'Здесь появятся твои задания.' : 'Әзірге ешқандай тапсырма жіберілмеген.'}</p>
             ) : (
               challenges.map((ch) => {
                 const q = questions.find((item) => item.id === ch.questionId);
-                const isResolved = ch.status === 'solved';
+                const isResolved = ch.status === 'completed';
                 const recipient = friends.find((f) => f.id === ch.toMemberId)?.name || (ch.toMemberId === currentUser.id ? `${currentUser.name} (Сіз)` : 'Сквад досы');
 
                 return (
@@ -184,12 +178,12 @@ export const FriendChallenges: React.FC = () => {
                       {isResolved ? (
                         <span className="px-2.5 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[11px] font-bold flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" />
-                          <span>Орындалды</span>
+                          <span>{ru ? 'Выполнено' : 'Орындалды'}</span>
                         </span>
                       ) : (
                         <span className="px-2.5 py-0.5 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/30 text-[11px] font-bold flex items-center gap-1">
                           <Clock className="w-3 h-3" />
-                          <span>Күтілуде</span>
+                          <span>{ru ? 'В работе' : 'Күтілуде'}</span>
                         </span>
                       )}
                     </div>
@@ -207,10 +201,14 @@ export const FriendChallenges: React.FC = () => {
                         <p className="font-bold text-sky-400 mb-0.5">
                           {q.subjectId === 'history' ? '🇰🇿 Қазақстан тарихы' : '🧮 Матсауат'} • {q.topic}:
                         </p>
-                        <p className="text-slate-300 line-clamp-2">{q.question}</p>
+                        <p className="text-slate-300 line-clamp-2">{q.question || q.questionText}</p>
                       </div>
                     )}
 
+                    {q && <button type="button" className="text-sm font-bold underline" onClick={() => copyQuestion(ch.id, q, ch.note)}>
+                      {copyId === ch.id ? (ru ? 'Скопировано' : 'Көшірілді') : (ru ? 'Скопировать для друга' : 'Досыңа жіберу үшін көшіру')}
+                    </button>}
+                    {manual?.id === ch.id && <textarea readOnly value={manual.text} onFocus={e => e.target.select()} className="w-full" />}
                     {/* Action */}
                     {!isResolved && (
                       <div className="pt-1 flex items-center justify-end">
@@ -219,7 +217,7 @@ export const FriendChallenges: React.FC = () => {
                           className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <Play className="w-3.5 h-3.5 fill-slate-950" />
-                          <span>Тапсырманы шешу (+40 XP)</span>
+                          <span>{ru ? 'Решить задание' : 'Тапсырманы шешу'}</span>
                         </button>
                       </div>
                     )}
@@ -235,9 +233,11 @@ export const FriendChallenges: React.FC = () => {
       {activeQuiz && (
         <QuizModal
           questions={activeQuiz}
-          title="🧠 Достың сынақ тапсырмасы"
-          onClose={() => {
+          title={ru ? 'Задание сквада' : 'Сквад тапсырмасы'}
+          onFinish={() => {
             if (activeChallengeId) resolveChallenge(activeChallengeId);
+          }}
+          onClose={() => {
             setActiveQuiz(null);
             setActiveChallengeId(null);
           }}

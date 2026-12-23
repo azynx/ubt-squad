@@ -1,3 +1,4 @@
+import { examTabs, type Exam } from './components/courses/examRoutes';
 import {StudyOnboardingGate} from './components/study/StudyOnboarding';
 import { HeroSetup } from './features/auth/HeroSetup';
 import { AutoTranslate } from './features/i18n/AutoTranslate';
@@ -25,17 +26,14 @@ import { FlyingSanta3D } from './features/newyear/FlyingSanta3D';
 // one section no longer download every course bank up front.
 const named = <K extends string>(load: () => Promise<Record<K, React.ComponentType<any>>>, key: K) =>
   React.lazy(() => load().then(module => ({ default: module[key] })));
+const SquadHub = named(() => import('./components/SquadHub'), 'SquadHub');
 const Dashboard = named(() => import('./components/Dashboard'), 'Dashboard');
 const HistorySection = named(() => import('./components/HistorySection'), 'HistorySection');
 const MathSection = named(() => import('./components/MathSection'), 'MathSection');
-const FriendBattle = named(() => import('./components/FriendBattle'), 'FriendBattle');
 const MistakeBank = named(() => import('./components/MistakeBank'), 'MistakeBank');
 const StudyTogether = named(() => import('./components/StudyTogether'), 'StudyTogether');
-const FriendChallenges = named(() => import('./components/FriendChallenges'), 'FriendChallenges');
 const ProgressPage = named(() => import('./components/ProgressPage'), 'ProgressPage');
-const TeamPanel = named(() => import('./components/TeamPanel'), 'TeamPanel');
 const WeeklyChampionship = named(() => import('./components/WeeklyChampionship'), 'WeeklyChampionship');
-const SquadChat = named(() => import('./components/SquadChat'), 'SquadChat');
 const AdminPanel = named(() => import('./components/AdminPanel'), 'AdminPanel');
 const MicroLessonsSection = named(() => import('./components/MicroLessonsSection'), 'MicroLessonsSection');
 const FeynmanLab = named(() => import('./components/FeynmanLab'), 'FeynmanLab');
@@ -61,7 +59,6 @@ const TrainerMain = React.lazy(() => import('./features/trainer/TrainerMain').th
 const LibraryMain = React.lazy(() => import('./features/library/LibraryMain').then(module => ({default:module.LibraryMain})));
 const FeedbackHost = React.lazy(() => import('./features/feedback/FeedbackHost').then(module => ({default:module.FeedbackHost})));
 const IeltsCourseMain = React.lazy(() => import('./features/ielts/IeltsCourseMain').then(module => ({default:module.IeltsCourseMain})));
-const IdiomsLab = React.lazy(() => import('./features/ielts/trainers/IdiomsLab').then(module => ({default:module.IdiomsLab})));
 const PythonCourseMain = React.lazy(() => import('./features/python/PythonCourseMain').then(module => ({ default: module.PythonCourseMain })));
 const SquadOmniMain = React.lazy(() => import('./features/omni/SquadOmniMain').then(module => ({ default: module.SquadOmniMain })));
 const SquadRadioMain = React.lazy(() => import('./features/radio/SquadRadioMain').then(module => ({ default: module.SquadRadioMain })));
@@ -94,6 +91,15 @@ const REMOVED_STORY_TABS = ['squad_english', 'history_chronicle', 'squad_story',
 
 const AppContent: React.FC = () => {
   const { activeTab, setActiveTab, isAuthenticated, profileSetupError, authLoading } = useApp();
+  const selectedExam = React.useRef<Exam | null>(null);
+  React.useEffect(() => {
+    if (isAuthenticated && selectedExam.current) {
+      setActiveTab(examTabs[selectedExam.current]);
+      selectedExam.current = null;
+    }
+  }, [isAuthenticated, setActiveTab]);
+  const examPage = ['subscription', 'ai_teacher', 'ai-teacher', 'subjects', 'courses', 'idioms', 'unt_class', ...Object.values(examTabs)].includes(activeTab);
+  const squadPage = ['team', 'chat', 'battle', 'challenges'].includes(activeTab);
   const restoringSession = authLoading && rememberedSession;
 
   // Hint for the static first paint in index.html: signed-in visitors get a
@@ -196,8 +202,8 @@ const AppContent: React.FC = () => {
           setActiveTab('subscription');
         } else if (REMOVED_STORY_TABS.includes(tabParam)) {
           setActiveTab('courses'); // English and Chronicle story courses were removed
-        } else if (tabParam === 'history' || tabParam === 'math') {
-          setActiveTab(tabParam as any);
+        } else if (['history', 'math', 'team', 'chat', 'battle', 'challenges'].includes(tabParam)) {
+          setActiveTab(tabParam);
         }
       }
 
@@ -270,7 +276,7 @@ const AppContent: React.FC = () => {
       case 'guide':
         return <PlatformGuideMain />;
       case 'idioms':
-        return <IdiomsLab standalone />;
+        return <IeltsCourseMain key="idioms" startWithIdioms />;
       case 'history_chronicle':
       case 'squad_english':
       case 'squad_story':
@@ -286,22 +292,19 @@ const AppContent: React.FC = () => {
         return <FeynmanLab />;
       case 'content':
         return <ContentCenter />;
-      case 'battle':
-        return <FriendBattle />;
       case 'mistakes':
         return <MistakeBank />;
       case 'study':
         return <StudyTogether />;
-      case 'challenges':
-        return <FriendChallenges />;
       case 'progress':
         return <ProgressPage />;
-      case 'team':
-        return <TeamPanel />;
       case 'championship':
         return <WeeklyChampionship />;
+      case 'team':
+      case 'battle':
+      case 'challenges':
       case 'chat':
-        return <SquadChat />;
+        return <SquadHub active={activeTab} />;
       case 'clans':
         return <ClansMain />;
       case 'school':
@@ -369,7 +372,7 @@ const AppContent: React.FC = () => {
     return <SessionRestoreShell />;
   }
   if (!shellPreview && shouldShowPublicLanding({authenticated:isAuthenticated,profileError:profileSetupError,activeTab,pathname:window.location.pathname,search:window.location.search,telegramData:(window as any).Telegram?.WebApp?.initData || ''})) {
-    return <React.Suspense fallback={<div className="min-h-screen" aria-busy="true"/>}><PublicLanding/></React.Suspense>;
+    return <React.Suspense fallback={<div className="min-h-screen" aria-busy="true"/>}><PublicLanding onExamChange={exam => { selectedExam.current = exam; }}/></React.Suspense>;
   }
   return (
     <div className="sq-app">
@@ -393,7 +396,7 @@ const AppContent: React.FC = () => {
 
       <React.Suspense fallback={null}>
         {/* Floating curator widget (Ali); hidden where it would cover a composer, call controls or exam answers */}
-        {activeTab !== 'chat' && activeTab !== 'study' && activeTab !== 'mock_unt' && activeTab !== 'school' && activeTab !== 'sat_prep' && activeTab !== 'python_course' && activeTab !== 'python' && activeTab !== 'omni' && activeTab !== 'squad_omni' && activeTab !== 'squad_radio' && activeTab !== 'legends_gacha' && activeTab !== 'st_curator' && activeTab !== 'ai_teacher' && activeTab !== 'library' && activeTab !== 'subjects' && (
+        {!examPage && !squadPage && activeTab !== 'study' && activeTab !== 'school' && activeTab !== 'python_course' && activeTab !== 'python' && activeTab !== 'omni' && activeTab !== 'squad_omni' && activeTab !== 'squad_radio' && activeTab !== 'legends_gacha' && activeTab !== 'st_curator' && activeTab !== 'ai_teacher' && activeTab !== 'library' && activeTab !== 'subjects' && (
           <div className="squad-study-widget"><AliCuratorWidget /></div>
         )}
 
@@ -407,8 +410,7 @@ const AppContent: React.FC = () => {
 
         {creatorModal}
       </React.Suspense>
-      <FestiveSnowCanvas />
-      <FlyingSanta3D />
+      {!examPage && !squadPage && <><FestiveSnowCanvas /><FlyingSanta3D /></>}
       <FounderBirthdayHost />
       <SchoolReturnPill />
       <OmniCopilotPill />
