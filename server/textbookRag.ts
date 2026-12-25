@@ -9,6 +9,7 @@
  * - Never invents pages, authors, quotes, or formulas.
  */
 import fs from 'fs';
+import { readTextbook } from './packedCourses';
 import path from 'path';
 import { invokeAiGateway } from './aiGateway';
 
@@ -108,13 +109,13 @@ export function loadTextbookRagIndex(coursesDir = path.resolve(process.cwd(), 'p
     const subjDir = path.join(coursesDir, subjectId);
     const gradeFiles = fs
       .readdirSync(subjDir)
-      .filter((f) => /^grade-\d+\.json$/i.test(f))
+      .filter((f, _, files) => /^grade-\d+\.json(?:\.br\.txt)?$/i.test(f) && !files.includes(f + '.br.txt'))
       .sort();
     let countForSubject = 0;
 
     for (const gf of gradeFiles) {
       try {
-        const raw = JSON.parse(fs.readFileSync(path.join(subjDir, gf), 'utf-8'));
+        const raw = JSON.parse(readTextbook(path.join(subjDir, gf)));
         const fileGrade = Number(gf.replace(/\D+/g, '')) || 0;
         const paragraphs: any[] = Array.isArray(raw)
           ? raw

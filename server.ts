@@ -1,3 +1,4 @@
+import { serveCourse } from './server/packedCourses';
 import express from 'express';
 import crypto from 'crypto';
 import { askAliTutor, askAliVisual, parseTutorRequest, takeTutorRequest } from './server/aliTutor';
@@ -57,6 +58,7 @@ import {
 dotenv.config();
 
 const app = express();
+app.use('/courses', serveCourse);
 const PORT = process.env.PORT && process.env.PORT !== '8080' ? Number(process.env.PORT) : 3000;
 
 // Authenticate before parsing large uploads or invoking resource-consuming handlers.
