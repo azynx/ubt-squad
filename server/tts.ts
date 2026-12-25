@@ -44,7 +44,8 @@ async function synthesize(text: string, voice: string): Promise<Buffer> {
   if (!ai) throw new Error('no-key');
   const res = await ai.models.generateContent({
     model: MODEL,
-    contents: [{ role: 'user', parts: [{ text: `Read aloud in a clear, natural British English accent at a calm, friendly pace: ${text}` }] }],
+    // Short utterances can cause the model to read style directions verbatim.
+    contents: [{ role: 'user', parts: [{ text }] }],
     config: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } },
   });
   const part = res.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
@@ -59,7 +60,7 @@ export function registerTts(app: Express): void {
     const who = typeof req.body?.voice === 'string' && VOICES[req.body.voice] ? req.body.voice : 'N';
     if (!text || text.length > MAX_CHARS) return res.status(400).json({ error: 'bad-text' });
     const voice = VOICES[who];
-    const key = crypto.createHash('sha1').update(`${MODEL}|${voice}|${text}`).digest('hex');
+    const key = crypto.createHash('sha1').update(`verbatim-v2|${MODEL}|${voice}|${text}`).digest('hex');
     const send = (buf: Buffer) => res.set({ 'Content-Type': 'audio/wav', 'Cache-Control': 'private, max-age=31536000, immutable' }).send(buf);
     try {
       const hit = memory.get(key);
