@@ -48,11 +48,8 @@ export function IeltsOffer({
 }) {
   const { t } = useIeltsLang();
   const [copied, setCopied] = useState(false);
-  const [months, setMonths] = useState(3);
   const email = auth.currentUser?.email || '';
   const price = formatPrice(IELTS_PRICE_KZT);
-  const marketMonthly = 45000;
-  const savedAmount = Math.max(0, months * marketMonthly - IELTS_PRICE_KZT);
 
   const message = t([
     `Здравствуйте! Я оплатил(а) курс IELTS PRO в UBT SQUAD (${price}). Мой e-mail в приложении: ${email || '…'}`,
@@ -134,7 +131,7 @@ export function IeltsOffer({
           <div className="il-stack" style={{ gap: 6 }}>
             <span className="il-chip il-chip--tone" data-tone="yellow">IELTS PRO STUDIO 2.0</span>
             <h2 className="il-h2" id="il-bento-title">
-              {t(['Всё, что дают курсы за 45 000 ₸/мес — в одном кабинете', 'Айына 45 000 ₸ тұратын курстардың бәрі — бір жерде'])}
+              {t(['Что откроется после оплаты', 'Төлемнен кейін не ашылады?'])}
             </h2>
           </div>
           <span className="il-chip il-chip--ok">{price} · {t(['навсегда', 'мәңгілікке'])}</span>
@@ -189,54 +186,6 @@ export function IeltsOffer({
               </p>
               <small>{t(['Моментальная замена слабых фраз в эссе', 'Әлсіз тіркестерді бір басумен жақсарту'])}</small>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Comparison & Interactive Savings Calculator */}
-      <section className="il-grid-2">
-        <div className="il-sheet il-stack--lg">
-          <h3 className="il-h3">{t(['Сравни стоимость подготовки', 'Дайындық бағасын салыстыр'])}</h3>
-          <div className="il-compare">
-            <div className="il-compare-row">
-              <span>{t(['Индивидуальный репетитор', 'Жеке репетитор'])}</span>
-              <b>~60 000 ₸ / мес</b>
-            </div>
-            <div className="il-compare-row">
-              <span>{t(['Офлайн / онлайн языковая школа', 'Тіл курстары (айына)'])}</span>
-              <b>~45 000 ₸ / мес</b>
-            </div>
-            <div className="il-compare-row" data-win="true">
-              <span><strong>UBT SQUAD IELTS PRO</strong> · {t(['полный пакет', 'толық пакет'])}</span>
-              <b>{price} · {t(['1 раз навсегда', '1 рет мәңгіге'])}</b>
-            </div>
-          </div>
-        </div>
-
-        <div className="il-paper il-stack--lg" data-tone="yellow">
-          <div className="il-between">
-            <h3 className="il-h3">{t(['Калькулятор экономии', 'Үнемдеу калькуляторы'])}</h3>
-            <span className="il-chip il-chip--ink">{months} {t([ruForm(months, ['месяц', 'месяца', 'месяцев']), 'ай'])}</span>
-          </div>
-          <label className="il-stack" style={{ gap: 8 }}>
-            <span className="il-muted">{t(['Сколько месяцев готовишься к IELTS?', 'IELTS-ке қанша ай дайындаласың?'])}</span>
-            <input
-              type="range"
-              min={1}
-              max={6}
-              value={months}
-              onChange={(e) => setMonths(Number(e.target.value))}
-              style={{ accentColor: 'var(--b-on-paper)', width: '100%' }}
-            />
-          </label>
-          <div className="il-between">
-            <div>
-              <span className="il-muted" style={{ display: 'block' }}>{t(['Твоя экономия вместо школы:', 'Курс орнына үнемің:'])}</span>
-              <strong style={{ font: '700 clamp(26px, 4vw, 34px)/1.1 var(--b-font-display)' }}>
-                {formatPrice(savedAmount)}
-              </strong>
-            </div>
-            <span className="il-chip il-chip--ok">−{Math.round((savedAmount / (months * marketMonthly)) * 100)}%</span>
           </div>
         </div>
       </section>

@@ -1,3 +1,4 @@
+import { ZeroStart } from './ZeroStart';
 import { explainMistake } from '../academy/explain';
 import { ExamPreview } from '../../components/courses/ExamPreview';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -7,7 +8,7 @@ import {
   Clapperboard, Flame, Headphones, Languages, Lock, MessagesSquare, Music, PenLine, PhoneCall,
   Play, Radio, ShieldCheck, Sparkles, Target,
 } from 'lucide-react';
-import { Annot, Doodle } from '../../design/Doodle';
+import { Annot } from '../../design/Doodle';
 import { auth } from '../../lib/firebase';
 import { checkIeltsAccess, type IeltsAccess } from './access';
 import {
@@ -209,6 +210,7 @@ function latestMockBand(mocks: IeltsProgress['mocks'] | undefined, part: 'listen
 
 export function IeltsCourseMain({ startWithIdioms = false }: { startWithIdioms?: boolean } = {}) {
   const { t, lang } = useIeltsLang();
+  const [entry, setEntry] = useState<"choose"|"zero"|"exam">("choose");
   const [uid, setUid] = useState<string | null>(auth.currentUser?.uid ?? null);
   const [access, setAccess] = useState<IeltsAccess>({ hasAccess: false, isAdmin: false, signedIn: false });
   const [checking, setChecking] = useState(false);
@@ -224,7 +226,12 @@ export function IeltsCourseMain({ startWithIdioms = false }: { startWithIdioms?:
   const [mode, setMode] = useState<'plan' | 'all'>('plan');
   const [toolCat, setToolCat] = useState<ToolCategory>('all');
   const [toast, showToast] = useToast();
-  const programRef = useRef<HTMLElement>(null);
+  const [tab, setTab] = useState(0);
+  const hub = useRef<HTMLDivElement>(null);
+  function showProgram() {
+    setTab(1);
+    hub.current?.scrollIntoView({block:'start'});
+  }
 
   useEffect(() => onAuthStateChanged(auth, (user) => setUid(user?.uid ?? null)), []);
   // Leaving a screen (or the course) silences it: a voice that was still loading must not start later.
@@ -566,7 +573,7 @@ export function IeltsCourseMain({ startWithIdioms = false }: { startWithIdioms?:
       done: doneTotal > 0,
       label: ['Пройди 1 урок стратегии или грамматики', 'Стратегия не грамматикадан 1 сабақ өт'],
       cta: next ? ['Урок', 'Сабақ'] : ['Программа', 'Бағдарлама'],
-      action: () => (next ? openLesson(next) : programRef.current?.scrollIntoView({ behavior: 'smooth' })),
+      action: () => (next ? openLesson(next) : showProgram()),
     },
     {
       done: shadowingPracticed > 0 || vocabLearned > 0,
@@ -635,77 +642,51 @@ export function IeltsCourseMain({ startWithIdioms = false }: { startWithIdioms?:
     ],
   ];
 
+  if (entry === 'zero') return <div className="il"><div className="il-view">
+    <LangToggle />
+    <ZeroStart key={uid ?? 'guest'} user={uid ?? 'guest'} exit={()=>setEntry('choose')}
+      next={()=>{setEntry('exam');setTab(0);openLesson(LESSON_BY_ID.get('f1')!)}}
+      call={()=>go({name:'call'})}/>
+  </div></div>;
+
   return (
     <div className="il">
       <div className="il-view">
-        {/* ---------- Hero ---------- */}
-        <header className="il-hero">
-          <div className="il-hero-copy">
-            <div className="il-between" style={{ width: '100%' }}>
-              <div className="il-row" style={{ gap: 8 }}>
-                <span className="il-chip il-chip--tone" data-tone="yellow">
-                  <Sparkles aria-hidden="true" /> IELTS · A1 → C2
-                </span>
-              </div>
-              <LangToggle />
-            </div>
-            <h1 className="il-h1">
-              {diagnostic ? t(['Твой план IELTS', 'Сенің IELTS жоспарың']) : t(['IELTS в своём темпе', 'IELTS өз қарқыныңмен'])}
-            </h1>
-            <p className="il-lead">
-              {diagnostic && next ? t(next.title) : t([
-                'Начни с трёх вопросов Reading. В разборе увидишь, где искать доказательства в тексте. Диагностика поможет составить личный план занятий без преподавателя.',
-                'Reading бөліміндегі үш сұрақтан баста. Талдаудан мәтіндегі дәлелдерді табуды үйренесің. Диагностика өз бетіңше дайындалуға арналған жеке жоспар құруға көмектеседі.',
-              ])}
-            </p>
-            <div className="il-btn-row" style={{ position: 'relative' }}>
-              {diagnostic && next ? (
-                <button type="button" className="b-btn" onClick={() => openLesson(next)}>
-                  <Play size={18} aria-hidden="true" /> {t(['Продолжить обучение', 'Оқуды жалғастыру'])}
-                </button>
-              ) : (
-                <button type="button" className="b-btn" onClick={() => go({ name: 'diagnostic' })}>
-                  <Target size={18} aria-hidden="true" /> {t(['Узнать свой уровень · 7 минут', 'Деңгейімді білу · 7 минут'])}
-                </button>
-              )}
-              {!access.hasAccess ? (
-                <button type="button" className="b-btn b-btn--pink" onClick={() => locked()}>
-                  <Sparkles size={17} aria-hidden="true" />
-                  {t([`Открыть полный курс · ${formatPrice(IELTS_PRICE_KZT)}`, `Толық курс · ${formatPrice(IELTS_PRICE_KZT)}`])}
-                </button>
-              ) : (
-                <button type="button" className="b-btn b-btn--ghost" onClick={() => programRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
-                  {t(['Программа курса', 'Курс бағдарламасы'])}
-                </button>
-              )}
-              {!diagnostic && (
-                <span className="b-note" style={{ position: 'absolute', left: 8, top: '100%', marginTop: 14, color: 'var(--b-yellow-fg)' }} aria-hidden="true">
-                  <Doodle shape="arrow-curl" size={54} style={{ transform: 'scaleY(-1) rotate(20deg)' }} />
-                  {t(['бесплатно', 'тегін'])}
-                </span>
-              )}
-            </div>
-            <div className="il-chips" style={{ marginTop: diagnostic ? 0 : 44 }}>
-              <button type="button" className="il-chip il-chip--tone" data-tone="pink"
-                onClick={() => go({ name: 'idioms' })}>
-                <Sparkles aria-hidden="true" /> {t(['Идиомы', 'Идиомалар'])} · {IDIOMS.length} <ArrowRight aria-hidden="true" />
-              </button>
-              <span className="il-chip">{LESSONS.length} {t([ruForm(LESSONS.length, RU_LESSON), 'сабақ'])}</span>
-              {access.hasAccess && <span className="il-chip il-chip--ok"><ShieldCheck aria-hidden="true" /> {t(['Полный курс открыт', 'Толық курс ашық'])}</span>}
-            </div>
+        <div className="il-between" ref={hub} style={{scrollMarginTop:95}}>
+          <strong className="se-logo">SQUAD <em>ENGLISH</em></strong><LangToggle />
+        </div>
+        <nav className="se-tabs" aria-label="SQUAD English">
+          {[t(['Сегодня','Бүгін']),t(['Программа','Бағдарлама']),t(['Практика','Жаттығу'])].map((x,i)=>
+            <button key={i} aria-pressed={tab===i} onClick={()=>setTab(i)}>{x}</button>)}
+        </nav>
+        {tab===0 && !diagnostic && entry==='choose' ? <section className="se-start">
+          <h1>{t(['С чего начнём?', 'Неден бастаймыз?'])}</h1>
+          <div className="il-grid-2">
+            <button onClick={()=>setEntry('zero')}>
+              <small>A0 · 01</small><b>{t(['Английский с нуля','Ағылшын тілі нөлден'])}</b>
+              <span>{t(['Первый звонок · учимся знакомиться','Алғашқы қоңырау · танысуды үйренеміз'])}</span>
+              <strong>Hi! I’m Sam. ↗</strong>
+            </button>
+            <button onClick={()=>setEntry('exam')}>
+              <small>IELTS · READING</small><b>{t(['Готовлюсь к IELTS','IELTS-ке дайындаламын'])}</b>
+              <span>{t(['Три вопроса с разбором и диагностика','Талдауы бар үш сұрақ және диагностика'])}</span>
+              <strong>True or False? ↗</strong>
+            </button>
           </div>
-          {diagnostic ? <Ladder progress={progress} /> :
-            <ExamPreview locale={lang} readingOnly onContinue={() => go({ name: 'diagnostic' })} />}
-        </header>
-
-        <button type="button" className="il-academy-entry" onClick={() => go({ name: 'academy' })}>
-          <span><small>SQUAD ACADEMY · IELTS READING</small>
-            <strong>{t(['Практика чтения', 'Оқу жаттығулары'])}</strong>
-            {t(['7 уроков · 30 заданий с разбором', '7 сабақ · талдауы бар 30 тапсырма'])}
-          </span>
-          <ArrowRight aria-hidden="true" />
-        </button>
-
+        </section> : tab===0 && <>
+        <button className="il-chip" onClick={()=>setEntry('zero')}>A0 · {t(['С нуля','Нөлден'])}</button>
+        {!diagnostic ? (
+          <header className="il-hero">
+            <div className="il-hero-copy">
+              <span className="il-chip">{t(['Бесплатно · 3 вопроса','Тегін · 3 сұрақ'])}</span>
+              <h1 className="il-h1" style={{fontSize:'clamp(28px,4vw,54px)'}}>
+                {t(['Что в тексте ', 'Мәтінде '])}<Annot mark="underline" color="var(--b-pink)">{t(['доказано?', 'не дәлелденген?'])}</Annot>
+              </h1>
+              <p className="il-lead">{t(['Прочитай объявление и проверь три утверждения. После каждого ответа покажем, какие слова решают всё.', 'Хабарландыруды оқып, үш тұжырымды тексер. Әр жауаптан кейін қай сөздерге назар аудару керегін көрсетеміз.'])}</p>
+            </div>
+            <ExamPreview locale={lang} readingOnly onContinue={() => go({ name: 'diagnostic' })} />
+          </header>
+        ) : <h1 className="il-h2">{t(['Сегодня в IELTS','Бүгінгі IELTS сабағы'])}</h1>}
         {/* ---------- Today ---------- */}
         {diagnostic && (
           <section className="il-grid-2" aria-label={t(['Сегодня', 'Бүгін'])}>
@@ -780,8 +761,16 @@ export function IeltsCourseMain({ startWithIdioms = false }: { startWithIdioms?:
           </section>
         )}
 
+        <div className="il-btn-row">
+          {!diagnostic && <button className="b-btn b-btn--ghost" onClick={() => go({name:'diagnostic'})}>
+            {t(['Сразу к диагностике · 7 минут','Бірден диагностикаға өту · 7 минут'])}
+          </button>}
+          {access.hasAccess ? <span className="il-chip il-chip--ok">{t(['Полный курс открыт','Толық курс ашық'])}</span> :
+            <button className="b-btn b-btn--pink" onClick={() => locked()}>{t(['Что входит в курс','Курсқа не кіреді'])} · {formatPrice(IELTS_PRICE_KZT)}</button>}
+        </div>
         <details className="il-details">
           <summary>{t(['Результаты и задания на сегодня', 'Нәтижелер мен бүгінгі тапсырмалар'])}</summary>
+        {diagnostic && <Ladder progress={progress} />}
         {/* ---------- Band Readiness & Daily IELTS Quest ---------- */}
         <section className="il-readiness" aria-label={t(['Готовность к IELTS', 'IELTS дайындығы'])}>
           <div className="il-paper il-stack--lg" data-tone="green">
@@ -849,8 +838,21 @@ export function IeltsCourseMain({ startWithIdioms = false }: { startWithIdioms?:
         </section>
 
         </details>
-        <details className="il-details">
-          <summary>{t(['Все тренажёры и материалы', 'Барлық жаттығулар мен материалдар'])}</summary>
+        </>}
+        {tab===2 && <section className="il-stack--lg">
+          <div className="il-stack">
+        <button type="button" className="il-academy-entry" onClick={() => go({ name: 'academy' })}>
+          <span><small>SQUAD ACADEMY · IELTS READING</small>
+            <strong>{t(['Практика чтения', 'Оқу жаттығулары'])}</strong>
+            {t(['7 уроков · 30 заданий с разбором', '7 сабақ · талдауы бар 30 тапсырма'])}
+          </span>
+          <ArrowRight aria-hidden="true" />
+        </button>
+
+            <button className="il-chip il-chip--tone" data-tone="pink" onClick={() => go({name:'idioms'})}>
+              {t(['Идиомы','Идиомалар'])} · {IDIOMS.length} <ArrowRight />
+            </button>
+          </div>
           <div className="il-stack--lg">
         {/* ---------- Trainers & Studios ---------- */}
         <section className="il-stack--lg" aria-labelledby="il-tools-title">
@@ -914,11 +916,11 @@ export function IeltsCourseMain({ startWithIdioms = false }: { startWithIdioms?:
           </div>
         </section>
           </div>
-        </details>
+        </section>}
       </div>
-
-      {/* ---------- Program ---------- */}
-      <section className="il-stack--lg" ref={programRef} aria-labelledby="il-program-title" style={{ scrollMarginTop: 90 }}>
+      {tab===1 && <div className="il-view">
+        <button className="il-academy-entry" onClick={()=>setEntry('zero')}>A0 · {t(['Первый звонок','Алғашқы қоңырау'])} <ArrowRight /></button>
+      <section className="il-stack--lg" style={{padding:16}} aria-labelledby="il-program-title">
         <div className="il-between">
           <div className="il-stack">
             <h2 className="il-h2" id="il-program-title">{t(['Программа', 'Бағдарлама'])}</h2>
@@ -1015,8 +1017,10 @@ export function IeltsCourseMain({ startWithIdioms = false }: { startWithIdioms?:
         </div>
       </section>
 
-      {/* ---------- Offer ---------- */}
-      {!access.hasAccess && <IeltsOffer access={access} checking={checking} onCheck={() => refreshAccess(true)} reason={lockReason} />}
+      {!access.hasAccess && <details className="il-details">
+        <summary>IELTS PRO · {formatPrice(IELTS_PRICE_KZT)}</summary>
+        <IeltsOffer access={access} checking={checking} onCheck={() => refreshAccess(true)} reason={lockReason} />
+      </details>}
 
       {/* ---------- FAQ ---------- */}
       <section className="il-stack--lg" aria-labelledby="il-faq-title">
@@ -1044,6 +1048,7 @@ export function IeltsCourseMain({ startWithIdioms = false }: { startWithIdioms?:
         </p>
       </section>
 
+      </div>}
       {toast}
     </div>
   );

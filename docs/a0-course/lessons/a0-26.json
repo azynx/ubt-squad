@@ -1,0 +1,442 @@
+{
+  "id": "a0-26",
+  "moduleId": "m6-independent-talks",
+  "title": {
+    "ru": "Попросить медленнее: Please repeat / more slowly",
+    "kk": "Баяу қайталау: Please repeat / more slowly"
+  },
+  "level": "A0",
+  "objective": {
+    "ru": "Вежливо попросить собеседника говорить медленнее и повторить нужную фразу",
+    "kk": "Әңгімелесушіден баяу сөйлеуді және сөйлемді қайталауды сыпайы сұрау"
+  },
+  "estimatedMinutes": 7,
+  "reviewOf": ["a0-25", "a0-23", "a0-19", "a0-04"],
+  "newPhrases": [
+    "Please repeat.",
+    "More slowly, please.",
+    "Speak more slowly, please.",
+    "I don't understand."
+  ],
+  "steps": [
+    {
+      "id": "a0-26-s01",
+      "type": "demo",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Если собеседник говорит слишком быстро, спокойно попроси замедлиться или повторить.",
+        "kk": "Әңгімелесуші тым жылдам сөйлесе, байыппен баяу айтуын не қайталауын сұра."
+      },
+      "english": "More slowly, please. · Please repeat.",
+      "speechText": "I don't understand. Speak more slowly, please. Please repeat.",
+      "slowSpeechText": "I don't understand. ... Speak ... more slowly, ... please. ... Please ... repeat.",
+      "speechParts": [
+        { "english": "I don’t understand.", "slow": "I don't ... understand.", "gloss": { "ru": "Я не понимаю («ай донт андэрстэнд»)", "kk": "Мен түсінбеймін («ай донт андэрстэнд»)" } },
+        { "english": "Speak more slowly, please.", "slow": "Speak ... more slowly, ... please.", "gloss": { "ru": "Говорите медленнее, пожалуйста (коротко: More slowly, please.)", "kk": "Баяуырақ сөйлеңізші (қысқаша: More slowly, please.)" } },
+        { "english": "Please repeat.", "slow": "Please ... repeat.", "gloss": { "ru": "Повторите, пожалуйста (равно Repeat, please.)", "kk": "Қайталаңызшы, өтінемін (Repeat, please. сияқты)" } }
+      ],
+      "translation": {
+        "ru": "Я не понимаю. Говорите медленнее, пожалуйста. Повторите, пожалуйста.",
+        "kk": "Мен түсінбеймін. Баяуырақ сөйлеңізші. Қайталаңызшы, өтінемін."
+      },
+      "visual": {
+        "scene": {
+          "ru": "Окно онлайн-встречи с приглашённым спикером; рядом кнопка «Медленнее» (черепаха) и «Повторить» (круговая стрелка).",
+          "kk": "Спикермен онлайн-кездесу; жанында «Баяу» және «Қайталау» түймелері."
+        },
+        "alt": {
+          "ru": "Три вежливые фразы управления темпом: I don’t understand., More slowly, please., Please repeat.",
+          "kk": "Үш сыпайы тіркес: I don’t understand., More slowly, please., Please repeat."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Даже без звука запомни разницу: repeat — сказать ещё раз, more slowly — сбавить скорость.",
+        "kk": "Айырмасы: repeat — тағы айту, more slowly — баяу айту."
+      },
+      "hint": {
+        "ru": "В a0-04 мы уже знали Repeat the letter, please. — теперь просим повторить всю фразу.",
+        "kk": "a0-04 сабағында әріпті қайталаттық — енді бүкіл сөйлемді қайталауды сұраймыз."
+      }
+    },
+    {
+      "id": "a0-26-s02",
+      "type": "demo",
+      "speaker": "Zara",
+      "prompt": {
+        "ru": "Послушай одну и ту же фразу спикера быстро, а потом медленно с паузами.",
+        "kk": "Спикердің сөйлемін алдымен жылдам, сосын үзіліспен баяу тыңда."
+      },
+      "english": "Meeting in Room thirty at half past four.",
+      "speechText": "Meeting in Room thirty at half past four.",
+      "slowSpeechText": "Meeting ... in Room THIR-ty ... at ... half past four.",
+      "speechParts": [
+        { "english": "Fast: Meeting in Room thirty at half past four.", "slow": "Meeting in Room thirty at half past four.", "gloss": { "ru": "В быстром темпе всё сливается — можно переспросить!", "kk": "Жылдам қарқында бәрі бірігіп кетеді — қайта сұрауға болады!" } },
+        { "english": "Slow: Meeting ... Room thirty ... half past four", "slow": "Meeting ... in Room THIR-ty ... at ... half past four.", "gloss": { "ru": "После просьбы «More slowly, please.» стало ясно: комната 30, 4:30.", "kk": "«More slowly, please.» деген соң анық естілді: 30-бөлме, 4:30." } }
+      ],
+      "translation": {
+        "ru": "Встреча в комнате 30 в 4:30.",
+        "kk": "Кездесу 30-бөлмеде сағат 4:30-да."
+      },
+      "visual": {
+        "scene": {
+          "ru": "Сверху слитный звуковой текст «MeetinginRoomthirtyathalfpastfour», снизу после нажатия More slowly — чёткие разделённые блоки.",
+          "kk": "Үстінде бірігіп кеткен мәтін, астында More slowly басылған соң анық бөлінген сөздер."
+        },
+        "alt": {
+          "ru": "Быстрая речь становится понятной, если попросить говорить медленнее.",
+          "kk": "Баяу сөйлеуді сұрағанда жылдам сөйлем түсінікті болады."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Посмотри на экран: без пробелов читать трудно, с паузами сразу видно Room thirty и half past four.",
+        "kk": "Экранға қара: бос орынсыз оқу қиын, үзіліспен Room thirty мен half past four анық көрінеді."
+      },
+      "hint": {
+        "ru": "Просить повторить — это нормально и вежливо, не бойся тормозить спикера.",
+        "kk": "Қайталауды сұрау — қалыпты әрі сыпайы, қысылма."
+      }
+    },
+    {
+      "id": "a0-26-s03",
+      "type": "choice",
+      "speaker": "Zara",
+      "prompt": {
+        "ru": "Спикер протараторил дату и кабинет слишком быстро. Что сказать?",
+        "kk": "Спикер уақыт пен бөлмені тым жылдам айтты. Не дейсің?"
+      },
+      "english": "Fast speech: Meet on Wednesday in Room 15...",
+      "speechText": "Meet on Wednesday in Room fifteen.",
+      "slowSpeechText": "Meet ... on Wednesday ... in Room fif-TEEN.",
+      "translation": {
+        "ru": "Спикер говорит слишком быстро",
+        "kk": "Спикер тым жылдам сөйлейді"
+      },
+      "visual": {
+        "scene": {
+          "ru": "На экране быстро пролетают слитные слова с иконкой скорости «2x».",
+          "kk": "Экранда «2x» белгісімен біріккен сөздер жылдам өтіп жатыр."
+        },
+        "alt": {
+          "ru": "Попроси говорить медленнее и повторить.",
+          "kk": "Баяуырақ сөйлеуді және қайталауды сұра."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Пометка «2x» означает слишком быструю речь — нужна просьба more slowly.",
+        "kk": "«2x» белгісі тым жылдам дегенді білдіреді — more slowly сұра."
+      },
+      "hint": {
+        "ru": "Ищи слова more slowly и please.",
+        "kk": "more slowly және please сөздерін ізде."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "Yes, I do. Bye!",
+          "feedback": {
+            "ru": "Так ты притворишься, что всё понял, и закроешь встречу. Попроси говорить медленнее: More slowly, please.",
+            "kk": "Олай бәрін түсінгендей қоштасып кетесің. Баяу айтуды сұра: More slowly, please."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "Speak more slowly, please.",
+          "feedback": {
+            "ru": "Верно: ты вежливо попросил сбавить темп.",
+            "kk": "Дұрыс: сен баяуырақ сөйлеуді сыпайы сұрадың."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "Spell your name, please.",
+          "feedback": {
+            "ru": "Эта фраза просит продиктовать имя по буквам. Тебе нужно замедлить речь спикера — выбери more slowly.",
+            "kk": "Бұл сөйлем есімді әріптеп сұрайды. Саған сөйлеу қарқынын баяулату керек — more slowly таңда."
+          }
+        }
+      ],
+      "correctId": "opt-b"
+    },
+    {
+      "id": "a0-26-s04",
+      "type": "choice",
+      "speaker": "Zara",
+      "prompt": {
+        "ru": "Пропал кусок фразы: ты не услышал номер комнаты. Какая фраза подходит?",
+        "kk": "Сөйлемнің бір бөлігі естілмей қалды: бөлме нөмірі жоғалды. Қай сөйлем жарайды?"
+      },
+      "english": "Meeting in Room ___ at 5:00",
+      "speechText": "Meeting in Room at five o'clock.",
+      "slowSpeechText": "Meeting ... in Room ... at five o'clock.",
+      "translation": {
+        "ru": "Часть фразы пропала — попроси повторить",
+        "kk": "Бір бөлігі естілмеді — қайталауды сұра"
+      },
+      "visual": {
+        "scene": {
+          "ru": "В тексте на экране «Room [ ... ] at 5:00» и значок паузы.",
+          "kk": "Экранда «Room [ ... ] at 5:00» және кідіріс белгісі."
+        },
+        "alt": {
+          "ru": "Ты не понял/не расслышал часть — скажи I don’t understand. Please repeat.",
+          "kk": "Бөлігін естімедің — I don’t understand. Please repeat. де."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Пустые скобки означают пропуск — нужна фраза I don’t understand. Please repeat.",
+        "kk": "Бос жақша сөздің түсіп қалғанын білдіреді — I don’t understand. Please repeat."
+      },
+      "hint": {
+        "ru": "Соедини I don’t understand. и Please repeat.",
+        "kk": "I don’t understand. пен Please repeat. бірге."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "I like Room 50.",
+          "feedback": {
+            "ru": "«I like…» говорит о симпатии, а не о том, что ты пропустил номер. Попроси повторить фразу.",
+            "kk": "«I like…» ұнайтынын айтады. Қайталауды сұрайтын фразаны таңда."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "How much is it?",
+          "feedback": {
+            "ru": "Это вопрос о цене в кафе. Чтобы переспросить пропущенную комнату, выбери Please repeat.",
+            "kk": "Бұл кафедегі баға сұрағы. Бөлмені қайта сұрау үшін Please repeat. таңда."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "I don’t understand. Please repeat.",
+          "feedback": {
+            "ru": "Верно: ты честно сказал, что не понял, и попросил повторить.",
+            "kk": "Дұрыс: түсінбегеніңді ашық айтып, қайталауды сұрадың."
+          }
+        }
+      ],
+      "correctId": "opt-c"
+    },
+    {
+      "id": "a0-26-s05",
+      "type": "choice",
+      "speaker": "Dana",
+      "prompt": {
+        "ru": "Повтор из Модуля 5: после просьбы «More slowly» стало слышно «on Tuesday? No, on THURS-day at 4:00».",
+        "kk": "5-модульді қайталау: «More slowly» деген соң «on THURS-day at 4:00» анық естілді. Нені жазасың?"
+      },
+      "english": "Slow reply: «on Thursday at four o’clock»",
+      "speechText": "On Thursday at four o'clock.",
+      "slowSpeechText": "On THURS-day ... at ... four ... o'clock.",
+      "translation": {
+        "ru": "Запиши верный день и час",
+        "kk": "Дұрыс күн мен сағатты жаз"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Три стикера заметки: «Thu · 4:00», «Tue · 4:00», «Thu · 4:30».",
+          "kk": "Үш жазба стикері: «Thu · 4:00», «Tue · 4:00», «Thu · 4:30»."
+        },
+        "alt": {
+          "ru": "Выбери четверг 4:00 (Thursday, four o’clock).",
+          "kk": "Бейсенбі 4:00 (Thursday, four o’clock) таңда."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Сверь оба маркера: Thursday (четверг) и four o’clock (ровно 4:00).",
+        "kk": "Екі белгіні тексер: Thursday (бейсенбі) және four o’clock (тура 4:00)."
+      },
+      "hint": {
+        "ru": "Не путай Tuesday (вторник) и Thursday (четверг).",
+        "kk": "Tuesday (сейсенбі) мен Thursday (бейсенбі) шатастырма."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "Thursday · 4:00",
+          "feedback": {
+            "ru": "Верно: четверг (Thursday) и ровно четыре часа (4:00).",
+            "kk": "Дұрыс: бейсенбі (Thursday) және тура төрт (4:00)."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "Tuesday · 4:00",
+          "feedback": {
+            "ru": "Время верное, но Tuesday — вторник. В замедленной речи прозвучало Thursday (четверг).",
+            "kk": "Уақыты дұрыс, бірақ Tuesday — сейсенбі. Баяу сөйлемде Thursday (бейсенбі) болды."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "Thursday · 4:30",
+          "feedback": {
+            "ru": "День верный, но 4:30 звучало бы half past four. Здесь было four o’clock (4:00).",
+            "kk": "Күн дұрыс, бірақ 4:30 — half past four. Мұнда four o’clock (4:00)."
+          }
+        }
+      ],
+      "correctId": "opt-a"
+    },
+    {
+      "id": "a0-26-s06",
+      "type": "order",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Собери вежливую просьбу «Говорите медленнее, пожалуйста» без перевода.",
+        "kk": "«Баяуырақ сөйлеңізші, өтінемін» сөйлемін аудармасыз ретімен жина."
+      },
+      "english": "Request: slower speech",
+      "speechText": "Speak more slowly, please.",
+      "slowSpeechText": "Speak ... more ... slowly, ... please.",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Четыре плитки: slowly,, please., Speak, more.",
+          "kk": "Төрт тақтайша: slowly,, please., Speak, more."
+        },
+        "alt": {
+          "ru": "Составь фразу Speak more slowly, please.",
+          "kk": "Speak more slowly, please. сөйлемін құрастыр."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Схема: действие (Speak) → усиление (more) → темп (slowly,) → вежливое слово (please.).",
+        "kk": "Реті: Speak → more → slowly, → please.."
+      },
+      "hint": {
+        "ru": "Пара «more slowly» всегда стоит вместе.",
+        "kk": "«more slowly» әрқашан қатар тұрады."
+      },
+      "retryOnError": true,
+      "options": [
+        { "id": "p3", "text": "slowly," },
+        { "id": "p4", "text": "please." },
+        { "id": "p1", "text": "Speak" },
+        { "id": "p2", "text": "more" }
+      ],
+      "correctOrder": ["p1", "p2", "p3", "p4"],
+      "errorFeedback": {
+        "ru": "Порядок: Speak → more → slowly, → please.. Поставь more перед slowly,.",
+        "kk": "Реті: Speak → more → slowly, → please.. more сөзін slowly, алдына қой."
+      },
+      "successFeedback": {
+        "ru": "Вежливая просьба собрана: Speak more slowly, please.",
+        "kk": "Сыпайы өтініш дайын: Speak more slowly, please."
+      }
+    },
+    {
+      "id": "a0-26-s07",
+      "type": "roleplay",
+      "speaker": "Zara",
+      "prompt": {
+        "ru": "Скажи спикеру, что не понял, и попроси повторить медленнее.",
+        "kk": "Спикерге түсінбегеніңді айтып, баяуырақ қайталауын сұра."
+      },
+      "english": "Fast speaker → slow down + repeat",
+      "speechText": "I don't understand. More slowly, please. Please repeat.",
+      "slowSpeechText": "I don't understand. ... More slowly, ... please. ... Please repeat.",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Окно онлайн-звонка со спикером и кнопками «Сказать вслух» / «Написать текстом».",
+          "kk": "Спикермен қоңырау терезесі және «Дауыстап айту» / «Мәтінмен жазу» түймелері."
+        },
+        "alt": {
+          "ru": "Попроси говорить медленнее и повторить (можно добавить I don’t understand).",
+          "kk": "Баяу айтып қайталауды сұра (I don’t understand қосуға болады)."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Пример текста: «I don’t understand. More slowly, please. Please repeat.»",
+        "kk": "Мәтін үлгісі: «I don’t understand. More slowly, please. Please repeat.»"
+      },
+      "hint": {
+        "ru": "Оба варианта Repeat, please и Please repeat одинаково верны.",
+        "kk": "Repeat, please және Please repeat екеуі де дұрыс."
+      },
+      "inputModes": ["voice-selfcheck", "text"],
+      "fictionalContext": {
+        "ru": "Ты слушаешь быстрого вымышленного спикера на онлайн-встрече клуба.",
+        "kk": "Сен клубтың онлайн-кездесуінде жылдам сөйлейтін спикерді тыңдайсың."
+      },
+      "sample": "I don’t understand. More slowly, please. Please repeat.",
+      "acceptedVariants": [
+        "I don't understand. More slowly, please. Please repeat.",
+        "Speak more slowly, please. Repeat, please.",
+        "i do not understand please repeat more slowly please"
+      ],
+      "acceptablePattern": "^(i\\s+(don['’]t|do\\s+not)\\s+understand[.,!\\s]+)?((speak\\s+)?more\\s+slowly[,\\s]*please[.,!\\s]+(please\\s+repeat|repeat[,\\s]*please)|(please\\s+repeat|repeat[,\\s]*please)[.,!\\s]+(speak\\s+)?more\\s+slowly[,\\s]*please)[.!]?$",
+      "checklist": [
+        {
+          "id": "chk-1",
+          "label": {
+            "ru": "Попросил говорить медленнее (More slowly, please)",
+            "kk": "Баяу айтуды сұрадым (More slowly, please)"
+          }
+        },
+        {
+          "id": "chk-2",
+          "label": {
+            "ru": "Попросил повторить (Please repeat / Repeat, please)",
+            "kk": "Қайталауды сұрадым (Please repeat / Repeat, please)"
+          }
+        },
+        {
+          "id": "chk-3",
+          "label": {
+            "ru": "Сохранил вежливое please",
+            "kk": "Сыпайы please сөзін сақтадым"
+          }
+        }
+      ],
+      "selfCheckNote": {
+        "ru": "Сверь ответ с образцом. Оценка произношению без распознавания речи не ставится.",
+        "kk": "Жауапты үлгімен салыстыр. Дауысты танусыз айтылым бағаланбайды."
+      }
+    },
+    {
+      "id": "a0-26-s08",
+      "type": "recap",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Ты потренировал фразы I don’t understand., Speak more slowly, please. и Please repeat., чтобы управлять темпом разговора.",
+        "kk": "Сен I don’t understand., Speak more slowly, please. және Please repeat. сөйлемдерімен сөйлеу қарқынын басқаруды жаттықтырдың."
+      },
+      "english": "More slowly, please. · Please repeat.",
+      "speechText": "I don't understand. More slowly, please. Please repeat.",
+      "slowSpeechText": "I don't understand. ... More slowly, please. ... Please repeat.",
+      "translation": {
+        "ru": "Просьба замедлиться и повторить",
+        "kk": "Баяулату және қайталауды сұрау"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Али нажимает иконку спокойного темпа и открывает урок a0-27 (I need help).",
+          "kk": "Әли баяу темп белгісін басып, a0-27 (I need help) сабағын ашады."
+        },
+        "alt": {
+          "ru": "Итог от Али: управление темпом и переход к уроку a0-27.",
+          "kk": "Әлидің қорытындысы: қарқынды басқару және a0-27 сабағына өту."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Запомни три опоры: I don’t understand., More slowly, please., Please repeat.",
+        "kk": "Үш тірек: I don’t understand., More slowly, please., Please repeat."
+      },
+      "hint": {
+        "ru": "В следующем уроке разберём, как попросить о помощи, если потерял вещь.",
+        "kk": "Келесі сабақта зат жоғалса, көмек сұрауды үйренеміз."
+      }
+    }
+  ],
+  "nextLessonId": "a0-27",
+  "tomorrow": {
+    "ru": "Завтра один раз повтори вслух или про себя две фразы управления разговором: More slowly, please. Please repeat.",
+    "kk": "Ертең екі сөйлемді дауыстап не іштей қайтала: More slowly, please. Please repeat."
+  }
+}

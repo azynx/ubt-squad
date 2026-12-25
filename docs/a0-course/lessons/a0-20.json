@@ -1,0 +1,462 @@
+{
+  "id": "a0-20",
+  "moduleId": "m4-city-cafe",
+  "title": {
+    "ru": "Миссия: кафе, заказ и сумма",
+    "kk": "Миссия: кафе, тапсырыс және сома"
+  },
+  "level": "A0",
+  "objective": {
+    "ru": "Найти нужное кафе, заказать напиток и проверить сумму по меню",
+    "kk": "Қажет кафені табу, сусын тапсырыс беру және соманы мәзірмен тексеру"
+  },
+  "estimatedMinutes": 8,
+  "reviewOf": ["a0-19", "a0-18", "a0-17", "a0-16", "a0-13"],
+  "newPhrases": [],
+  "steps": [
+    {
+      "id": "a0-20-s01",
+      "type": "demo",
+      "speaker": "Dana",
+      "prompt": {
+        "ru": "Миссия 4 без новых слов: сначала найдём кафе по голосовому сообщению Даны.",
+        "kk": "Жаңа сөзсіз 4-миссия: алдымен Дананың хабарламасымен кафені табамыз."
+      },
+      "english": "Hi! The cafe is in front of the park. Juice is $6, sandwich is $14.",
+      "speechText": "Hi! The cafe is in front of the park. Juice is six dollars. A sandwich is fourteen dollars.",
+      "slowSpeechText": "Hi! ... The cafe ... is in front of ... the park. ... Juice is ... six dollars. ... A sandwich is ... four-TEEN dollars.",
+      "speechParts": [
+        { "english": "in front of the park", "slow": "in front of ... the park", "gloss": { "ru": "Ориентир на карте (перед парком)", "kk": "Картадағы бағдар (саябақ алдында)" } },
+        { "english": "Juice: $6", "slow": "six ... dollars", "gloss": { "ru": "Цена сока в меню", "kk": "Мәзірдегі шырын бағасы" } },
+        { "english": "Sandwich: $14", "slow": "four-TEEN ... dollars", "gloss": { "ru": "Цена сэндвича ($14, не $40!)", "kk": "Сэндвич бағасы ($14, $40 емес!)" } }
+      ],
+      "translation": {
+        "ru": "Привет! Кафе перед парком. Сок $6, сэндвич $14.",
+        "kk": "Сәлем! Кафе саябақ алдында. Шырын $6, сэндвич $14."
+      },
+      "visual": {
+        "scene": {
+          "ru": "Экран задания из 3 шагов: 1) карта парка с тремя точками кафе, 2) стойка баристы, 3) доска меню и чек.",
+          "kk": "3 қадамды миссия экраны: 1) саябақ картасы, 2) бариста сөресі, 3) мәзір мен чек."
+        },
+        "alt": {
+          "ru": "Подсказка Даны: кафе перед парком, цены: сок $6, сэндвич $14.",
+          "kk": "Дананың кеңесі: кафе саябақ алдында, шырын $6, сэндвич $14."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Вся миссия проходится по тексту: впереди проверим точку на карте, заказ и сумму.",
+        "kk": "Бүкіл миссия мәтінмен өтеді: картаны, тапсырысты және соманы тексереміз."
+      },
+      "hint": {
+        "ru": "Запомни два числа: 6 и 14 (four-TEEN).",
+        "kk": "Екі санды есте сақта: 6 және 14 (four-TEEN)."
+      }
+    },
+    {
+      "id": "a0-20-s02",
+      "type": "choice",
+      "speaker": "Dana",
+      "prompt": {
+        "ru": "Шаг 1 — карта: какое кафе описала Дана («in front of the park»)?",
+        "kk": "1-қадам — карта: Дана қай кафені айтты («in front of the park»)?"
+      },
+      "english": "Map: A (behind) · B (in front of) · C (next to)",
+      "speechText": "The cafe is in front of the park.",
+      "slowSpeechText": "The cafe ... is ... in front of ... the park.",
+      "translation": {
+        "ru": "Найди нужную точку на карте",
+        "kk": "Картадан керек нүктені тап"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Парк в центре; точка A за парком, точка B прямо перед входом парка, точка C сбоку.",
+          "kk": "Ортада саябақ; A артында, B дәл алдында, C жанында."
+        },
+        "alt": {
+          "ru": "На карте: Cafe A — позади парка, Cafe B — перед парком, Cafe C — рядом с парком.",
+          "kk": "Картада: Cafe A — саябақтың артында, Cafe B — саябақтың алдында, Cafe C — саябақтың жанында."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Сверь точки: Cafe A (позади парка), Cafe B (перед парком), Cafe C (рядом с парком). In front of = перед входом.",
+        "kk": "Нүктелерді салыстыр: Cafe A (артында), Cafe B (алдында), Cafe C (жанында). In front of = алдында."
+      },
+      "hint": {
+        "ru": "Behind — сзади, next to — сбоку, in front of — перед.",
+        "kk": "Behind — артында, next to — жанында, in front of — алдында."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "Cafe A",
+          "feedback": {
+            "ru": "Cafe A стоит behind the park (позади). Дана сказала in front of (перед входом). Выбери точку B.",
+            "kk": "Cafe A саябақтың артында (behind). Дана in front of (алдында) деді. B нүктесін таңда."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "Cafe B",
+          "feedback": {
+            "ru": "Верно: Cafe B стоит прямо перед парком (in front of the park).",
+            "kk": "Дұрыс: Cafe B саябақтың дәл алдында (in front of the park)."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "Cafe C",
+          "feedback": {
+            "ru": "Cafe C расположено next to the park (бок о бок). Тебе нужна точка перед парком — Cafe B.",
+            "kk": "Cafe C саябақтың жанында (next to). Алдындағы B нүктесін таңда."
+          }
+        }
+      ],
+      "correctId": "opt-b"
+    },
+    {
+      "id": "a0-20-s03",
+      "type": "choice",
+      "speaker": "Barista",
+      "prompt": {
+        "ru": "Шаг 2 — стойка: ты не пьёшь кофе (–), хочешь заказать чай (+). Что сказать?",
+        "kk": "2-қадам — сөре: кофе ішпейсің (–), шай алғың келеді (+). Не дейсің?"
+      },
+      "english": "Coffee [ – ] · Tea [ + ]",
+      "speechText": "I don't like coffee. Can I have tea, please?",
+      "slowSpeechText": "I don't like coffee. ... Can I have tea, ... please?",
+      "translation": {
+        "ru": "Откажись от кофе и вежливо закажи чай",
+        "kk": "Кофеден бас тартып, шайды сыпайы сұра"
+      },
+      "visual": {
+        "scene": {
+          "ru": "На экране бариста предлагает кофе, а рядом зелёная карточка чая «+».",
+          "kk": "Бариста кофе ұсынады, жанында «+» белгісі бар шай карточкасы."
+        },
+        "alt": {
+          "ru": "Выбери вежливый отказ от кофе и заказ чая.",
+          "kk": "Кофеден бас тартып, шай тапсырыс беретін сөйлемді таңда."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Ищи пару: I don’t like coffee + Can I have tea, please?.",
+        "kk": "Жұпты тап: I don’t like coffee + Can I have tea, please?."
+      },
+      "hint": {
+        "ru": "После отказа обязательно назови заказ с please.",
+        "kk": "Бас тартқан соң please сөзімен тапсырыс бер."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "I like coffee. Bye!",
+          "feedback": {
+            "ru": "Так ты скажешь, что любишь кофе, и уйдёшь без чая. Выбери отказ I don’t like coffee и заказ tea.",
+            "kk": "Олай айтсаң, кофе ұнайды деп кетіп қаласың. I don’t like coffee және tea тапсырысын таңда."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "Can I have water, please?",
+          "feedback": {
+            "ru": "Форма заказа верная, но на карточке с плюсом стоит чай (tea), а не вода (water).",
+            "kk": "Үлгісі дұрыс, бірақ «+» карточкасында су емес, шай (tea) тұр."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "I don’t like coffee. Can I have tea, please?",
+          "feedback": {
+            "ru": "Верно: ты вежливо отклонил кофе и заказал чай.",
+            "kk": "Дұрыс: кофеден бас тартып, шайды сыпайы сұрадың."
+          }
+        }
+      ],
+      "correctId": "opt-c"
+    },
+    {
+      "id": "a0-20-s04",
+      "type": "choice",
+      "speaker": "Barista",
+      "prompt": {
+        "ru": "Шаг 3 — чек: в меню Juice $6 + Sandwich $14. Бариста называет «forty dollars». Сверь сумму!",
+        "kk": "3-қадам — чек: мәзірде Juice $6 + Sandwich $14. Бариста «forty dollars» деді. Тексер!"
+      },
+      "english": "$6 + $14 = $20 · Voice: forty ($40)",
+      "speechText": "Forty dollars.",
+      "slowSpeechText": "FOR-ty ... dollars.",
+      "translation": {
+        "ru": "Сверь чек с меню",
+        "kk": "Чекті мәзірмен салыстыр"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Чек «Total: $40» рядом с доской меню: Juice $6, Sandwich $14 (итог $20).",
+          "kk": "Чек «Total: $40» және мәзір: Juice $6, Sandwich $14 (барлығы $20)."
+        },
+        "alt": {
+          "ru": "Сумма 6 + 14 равна 20 (twenty dollars), а не 40 (forty).",
+          "kk": "6 + 14 = 20 (twenty dollars), 40 (forty) емес."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Посчитай по меню: 6 + 14 = 20 (twenty). Forty — это 40.",
+        "kk": "Мәзір бойынша қос: 6 + 14 = 20 (twenty). Forty — 40."
+      },
+      "hint": {
+        "ru": "Опровергни ошибку через No, it isn’t. и назови twenty dollars.",
+        "kk": "No, it isn’t. деп, twenty dollars сомасын айт."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "No, it isn’t. It’s twenty dollars.",
+          "feedback": {
+            "ru": "Верно: $6 + $14 = $20 (twenty dollars), ты нашёл ошибку в чеке.",
+            "kk": "Дұрыс: $6 + $14 = $20 (twenty dollars), чектегі қатені таптың."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "Yes, it is. Here you are.",
+          "feedback": {
+            "ru": "Так ты заплатишь $40 вместо $20. Сверь меню: 6 + 14 = 20 — выбери twenty dollars.",
+            "kk": "Олай айтсаң, $20 орнына $40 төлейсің. 6 + 14 = 20 — twenty dollars таңда."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "No, it isn’t. It’s twelve dollars.",
+          "feedback": {
+            "ru": "Возражение верное, но twelve — это 12. Пересчитай: 6 + 14 = 20 (twenty dollars).",
+            "kk": "Қарсылығың дұрыс, бірақ twelve — 12. Қайта есепте: 6 + 14 = 20 (twenty dollars)."
+          }
+        }
+      ],
+      "correctId": "opt-a"
+    },
+    {
+      "id": "a0-20-s05",
+      "type": "choice",
+      "speaker": "Dana",
+      "prompt": {
+        "ru": "Повтор из Модуля 3: на соседнем столе лежит красное яблоко. Выбери точную фразу.",
+        "kk": "3-модульді қайталау: көрші үстелде қызыл алма жатыр. Дұрыс сөйлемді таңда."
+      },
+      "english": "Table: red apple",
+      "speechText": "This is a red apple.",
+      "slowSpeechText": "This is ... a red ... apple.",
+      "translation": {
+        "ru": "Укажи на одно красное яблоко",
+        "kk": "Бір қызыл алманы ата"
+      },
+      "visual": {
+        "scene": {
+          "ru": "На круглом столике кафе лежит одно красное яблоко.",
+          "kk": "Кафе үстелінде бір қызыл алма жатыр."
+        },
+        "alt": {
+          "ru": "Выбери артикль перед словом red в фразе red apple.",
+          "kk": "red apple тіркесінің алдындағы дұрыс a / an таңда."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Смотри на ПЕРВОЕ слово после артикля: red начинается с согласного звука [р].",
+        "kk": "Артикльден кейінгі алғашқы сөзге қара: red дауыссыз [р] дыбысынан басталады."
+      },
+      "hint": {
+        "ru": "Без слова red было бы an apple, а со словом red — a red apple.",
+        "kk": "red болмаса an apple, ал red тұрса — a red apple."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "This is an red apple.",
+          "feedback": {
+            "ru": "Мы смотрим на первое слово сразу после a/an. Red начинается с согласного звука — нужно a red apple.",
+            "kk": "a/an өзінен кейінгі сөзге қарайды. red дауыссыз дыбыстан басталады — a red apple."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "This is a red apple.",
+          "feedback": {
+            "ru": "Верно: перед согласным звуком слова red ставим a.",
+            "kk": "Дұрыс: дауыссыз red алдына a қойылды."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "This is a apple red.",
+          "feedback": {
+            "ru": "Цвет всегда ставится ДО предмета: red apple, а не apple red.",
+            "kk": "Түс заттың АЛДЫНДА тұрады: red apple."
+          }
+        }
+      ],
+      "correctId": "opt-b"
+    },
+    {
+      "id": "a0-20-s06",
+      "type": "order",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Собери всю сцену покупки напитка по порядку без перевода.",
+        "kk": "Сусын сатып алу диалогын аудармасыз ретімен жина."
+      },
+      "english": "Cafe order & price",
+      "speechText": "Can I have water, please? How much is it? It's two dollars. Here you are. Thank you!",
+      "slowSpeechText": "Can I have water, please? ... How much is it? ... It's two dollars. ... Here you are. ... Thank you!",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Пять перепутанных пузырьков диалога у кассы кафе.",
+          "kk": "Кассадағы бес араласқан диалог карточкасы."
+        },
+        "alt": {
+          "ru": "Порядок: заказ → How much is it? → цена → Here you are. → Thank you!.",
+          "kk": "Реті: тапсырыс → How much is it? → баға → Here you are. → Thank you!."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Логика: попроси воду → спроси цену → услышь $2 → получи стакан → поблагодари.",
+        "kk": "Реті: су сұра → бағасын сұра → $2 есті → суды ал → рахмет айт."
+      },
+      "hint": {
+        "ru": "Завершает сцену благодарность Thank you!.",
+        "kk": "Диалогты Thank you! аяқтайды."
+      },
+      "retryOnError": true,
+      "options": [
+        { "id": "p4", "text": "Here you are." },
+        { "id": "p2", "text": "How much is it?" },
+        { "id": "p5", "text": "Thank you!" },
+        { "id": "p1", "text": "Can I have water, please?" },
+        { "id": "p3", "text": "It’s two dollars." }
+      ],
+      "correctOrder": ["p1", "p2", "p3", "p4", "p5"],
+      "errorFeedback": {
+        "ru": "Правильный порядок: заказ (Can I have water, please?) → вопрос о цене → ответ ($2) → Here you are. → Thank you!.",
+        "kk": "Дұрыс рет: тапсырыс → баға сұрағы → $2 жауап → Here you are. → Thank you!."
+      },
+      "successFeedback": {
+        "ru": "Полный диалог в кафе собран.",
+        "kk": "Кафедегі толық диалог жиналды."
+      }
+    },
+    {
+      "id": "a0-20-s07",
+      "type": "roleplay",
+      "speaker": "Barista",
+      "prompt": {
+        "ru": "Закажи сок или чай, спроси цену и скажи спасибо.",
+        "kk": "Шырын не шай тапсырыс беріп, бағасын сұра да, рахмет айт."
+      },
+      "english": "Menu: tea ($4) · juice ($6) · water ($2)",
+      "speechText": "Can I have juice, please? How much is it? Thank you!",
+      "slowSpeechText": "Can I have ... juice, ... please? ... How much ... is it? ... Thank you!",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Касса кафе без вариантов ответа; рядом меню с ценами $2, $4, $6 и кнопки голоса/текста.",
+          "kk": "Нұсқасыз касса; жанында $2, $4, $6 мәзірі және дауыс/мәтін өрістері."
+        },
+        "alt": {
+          "ru": "Сделай заказ напитка, спроси его цену и поблагодари.",
+          "kk": "Сусын тапсырыс беріп, бағасын сұра және алғыс айт."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Напиши текстом: «Can I have juice, please? How much is it? Thank you!»",
+        "kk": "Мәтінмен жаз: «Can I have juice, please? How much is it? Thank you!»"
+      },
+      "hint": {
+        "ru": "Подойдёт любой напиток из меню (tea, juice, water, coffee) и Thanks!/Thank you!.",
+        "kk": "Мәзірдегі кез келген сусын мен Thanks!/Thank you! жарайды."
+      },
+      "inputModes": ["voice-selfcheck", "text"],
+      "fictionalContext": {
+        "ru": "Ты завершаешь миссию в вымышленном кафе у парка.",
+        "kk": "Сен саябақ жанындағы ойдан шығарылған кафеде миссияны аяқтайсың."
+      },
+      "sample": "Can I have juice, please? How much is it? Thank you!",
+      "acceptedVariants": [
+        "Can I have juice, please? How much is it? Thank you!",
+        "Hi! Can I have tea, please? How much is it? Thanks!",
+        "can i have water please how much is it thank you"
+      ],
+      "acceptablePattern": "^((hi|hello)[!,.\\s]+)?can\\s+i\\s+have\\s+(tea|coffee|water|juice)[,\\s]+please[?.!,\\s]+how\\s+much\\s+is\\s+(it|the\\s+(tea|coffee|water|juice))[?.!,\\s]+(thank\\s+you|thanks)[.!]?$",
+      "checklist": [
+        {
+          "id": "chk-1",
+          "label": {
+            "ru": "Вежливо заказал напиток через Can I have …, please?",
+            "kk": "Can I have …, please? арқылы сусын тапсырыс бердім"
+          }
+        },
+        {
+          "id": "chk-2",
+          "label": {
+            "ru": "Спросил цену через How much is it?",
+            "kk": "Бағасын How much is it? деп сұрадым"
+          }
+        },
+        {
+          "id": "chk-3",
+          "label": {
+            "ru": "Поблагодарил (Thank you! или Thanks!)",
+            "kk": "Рахмет айттым (Thank you! не Thanks!)"
+          }
+        }
+      ],
+      "selfCheckNote": {
+        "ru": "Сверь ответ с образцом. Оценка произношению без распознавания речи не ставится.",
+        "kk": "Жауапты үлгімен салыстыр. Дауысты танусыз айтылым бағаланбайды."
+      }
+    },
+    {
+      "id": "a0-20-s08",
+      "type": "recap",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Модуль 4 пройден: ты нашёл кафе по ориентиру, заказал напиток и проверил сумму чека без новых слов.",
+        "kk": "4-модуль аяқталды: сен кафені тауып, сусын сұрап, чек сомасын жаңа сөзсіз тексердің."
+      },
+      "english": "Where is …? · Can I have …? · How much …?",
+      "speechText": "Where is the cafe? It's in front of the park. Can I have juice, please? How much is it? Thank you!",
+      "slowSpeechText": "Where is the cafe? ... It's in front of the park. ... Can I have juice, please? ... How much is it? ... Thank you!",
+      "translation": {
+        "ru": "Четвёртая миссия: кафе, заказ и проверка суммы",
+        "kk": "Төртінші миссия: кафе, тапсырыс және соманы тексеру"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Али ставит штамп «Модуль 4» на чек кафе и открывает модуль 5 о распорядке дня (a0-21).",
+          "kk": "Әли чекке «4-модуль» мөрін қойып, 5-модульге (a0-21) жол ашады."
+        },
+        "alt": {
+          "ru": "Итог четвёртого модуля от Али и переход к уроку a0-21.",
+          "kk": "Әлидің төртінші модуль қорытындысы және a0-21 сабағына өту."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Опорные вопросы модуля: Where is…?, Can I have…?, How much is it?.",
+        "kk": "Модульдің негізгі сұрақтары: Where is…?, Can I have…?, How much is it?."
+      },
+      "hint": {
+        "ru": "Дальше — Модуль 5: твой день, дни недели и договорённость о звонке.",
+        "kk": "Әрі қарай — 5-модуль: күн тәртібі, апта күндері және қоңырау келісу."
+      }
+    }
+  ],
+  "nextLessonId": "a0-21",
+  "tomorrow": {
+    "ru": "Завтра представь мини-заказ в кафе и мысленно пройди три шага: где оно, заказ напитка и цена.",
+    "kk": "Ертең кафедегі үш қадамды ойша қайтала: орны қайда, сусын тапсырысы және бағасы."
+  }
+}

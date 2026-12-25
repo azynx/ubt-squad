@@ -1,0 +1,460 @@
+{
+  "id": "a0-25",
+  "moduleId": "m5-my-day",
+  "title": {
+    "ru": "Миссия: договорись о звонке",
+    "kk": "Миссия: қоңырау туралы келіс"
+  },
+  "level": "A0",
+  "objective": {
+    "ru": "Согласовать общий день и время звонка с одноклассником по двум расписаниям",
+    "kk": "Екі кестені салыстырып, сыныптасыңмен қоңырау күні мен уақытын келісу"
+  },
+  "estimatedMinutes": 8,
+  "reviewOf": ["a0-24", "a0-23", "a0-22", "a0-21", "a0-18"],
+  "newPhrases": [],
+  "steps": [
+    {
+      "id": "a0-25-s01",
+      "type": "demo",
+      "speaker": "Tim",
+      "prompt": {
+        "ru": "Миссия 5 без новых слов: сравни два расписания и найди общее окно для звонка.",
+        "kk": "Жаңа сөзсіз 5-миссия: екі кестені салыстырып, қоңырауға ортақ уақытты тап."
+      },
+      "english": "Tim: Tue (x), Thu (free 6:00) · You: Mon (x), Thu (free 6:00)",
+      "speechText": "Hi! Can you call on Tuesday? Sorry, I can't. Thursday at six o'clock?",
+      "slowSpeechText": "Hi! ... Can you call ... on Tuesday? ... Thursday ... at six o'clock.",
+      "speechParts": [
+        { "english": "Tuesday: x", "slow": "Tuesday ... no", "gloss": { "ru": "Вторник — Тим занят", "kk": "Сейсенбі — Тим бос емес" } },
+        { "english": "Thursday: 6:00", "slow": "THURS-day ... at six o'clock", "gloss": { "ru": "Четверг, 6:00 — оба свободны!", "kk": "Бейсенбі, 6:00 — екеуі де бос!" } }
+      ],
+      "translation": {
+        "ru": "Тим: вт (занят), чт (6:00 свободно). Ты: пн (занят), чт (6:00 свободно).",
+        "kk": "Тим: сс (бос емес), бс (6:00 бос). Сен: дс (бос емес), бс (6:00 бос)."
+      },
+      "visual": {
+        "scene": {
+          "ru": "Два мини-расписания рядом: у Тима заняты Mon и Tue, свободен Thu 6:00; у ученика занят Mon и Wed, свободен Thu 6:00.",
+          "kk": "Қатар тұрған екі кесте: Тимде Thu 6:00 бос; оқушыда да Thu 6:00 бос."
+        },
+        "alt": {
+          "ru": "Общее свободное окно у обоих — четверг (Thursday) в 6:00.",
+          "kk": "Екеуіне де ортақ бос уақыт — бейсенбі (Thursday) 6:00."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Все расписания показаны текстом; в миссии используются только слова из прошлых уроков.",
+        "kk": "Кестелер мәтінмен берілген; тек өткен сабақтардың сөздері қолданылады."
+      },
+      "hint": {
+        "ru": "Следи за парой Tuesday (вторник) / Thursday (четверг).",
+        "kk": "Tuesday (сейсенбі) мен Thursday (бейсенбі) жұбына мұқият бол."
+      }
+    },
+    {
+      "id": "a0-25-s02",
+      "type": "choice",
+      "speaker": "Tim",
+      "prompt": {
+        "ru": "Тим спрашивает: «Can you call on Monday?». По твоему расписанию понедельник занят.",
+        "kk": "Тим «Can you call on Monday?» деді. Сенің кестеңде дүйсенбі бос емес."
+      },
+      "english": "Can you call on Monday? [Your schedule: Mon (x)]",
+      "speechText": "Can you call on Monday?",
+      "slowSpeechText": "Can you ... call ... on Monday?",
+      "translation": {
+        "ru": "Отклони понедельник вежливо",
+        "kk": "Дүйсенбіден сыпайы бас тарт"
+      },
+      "visual": {
+        "scene": {
+          "ru": "В строке «Monday» стоит красный крестик, на экране сообщение Тима.",
+          "kk": "«Monday» жолында қызыл крест тұр."
+        },
+        "alt": {
+          "ru": "Ответь вежливо, что в понедельник не можешь.",
+          "kk": "Дүйсенбіде алмайтыныңды сыпайы айт."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Спрос на Can you получает ответ с can’t, плюс вежливое Sorry.",
+        "kk": "Can you сұрағына can’t және сыпайы Sorry жауап береді."
+      },
+      "hint": {
+        "ru": "Не используй No, I don’t — это ответ на Do you.",
+        "kk": "No, I don’t емес — ол Do you жауабы."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "Yes, I can.",
+          "feedback": {
+            "ru": "В понедельник стоит красный крестик (занято). Если ответишь Yes, I can., не успеешь на звонок.",
+            "kk": "Дүйсенбіде қызыл крест (бос емес). Sorry, I can’t. таңда."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "No, I don’t.",
+          "feedback": {
+            "ru": "«No, I don’t.» отвечает на вопрос «Do you…?». Для «Can you…?» нужно Sorry, I can’t.",
+            "kk": "«No, I don’t.» тек «Do you…?» үшін. «Can you…?» сұрағына Sorry, I can’t."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "Sorry, I can’t.",
+          "feedback": {
+            "ru": "Верно: ты вежливо отклонил занятый понедельник.",
+            "kk": "Дұрыс: бос емес дүйсенбіден сыпайы бас тарттың."
+          }
+        }
+      ],
+      "correctId": "opt-c"
+    },
+    {
+      "id": "a0-25-s03",
+      "type": "choice",
+      "speaker": "Tim",
+      "prompt": {
+        "ru": "Сверь оба календаря и предложи общее окно: четверг, 6:00.",
+        "kk": "Екі күнтізбені салыстырып, ортақ уақытты ұсын: бейсенбі, 6:00."
+      },
+      "english": "Common free slot: Thu · 6:00",
+      "speechText": "I can call on Thursday at six o'clock.",
+      "slowSpeechText": "I can ... call ... on THURS-day ... at six o'clock.",
+      "translation": {
+        "ru": "Предложи четверг в 6:00",
+        "kk": "Бейсенбі 6:00-ді ұсын"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Зелёная рамка обводит общую ячейку «Thu — 6:00» в обоих расписаниях.",
+          "kk": "Екі кестедегі ортақ «Thu — 6:00» жасыл жақтаумен белгіленген."
+        },
+        "alt": {
+          "ru": "Нужна фраза I can call on Thursday at six o’clock.",
+          "kk": "I can call on Thursday at six o’clock. сөйлемі керек."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Проверь три детали: I can (могу), on Thursday (четверг), at six o’clock (6:00).",
+        "kk": "Үш белгіні тексер: I can, on Thursday (бейсенбі), at six o’clock (6:00)."
+      },
+      "hint": {
+        "ru": "Четверг = Thursday (не Tuesday).",
+        "kk": "Бейсенбі = Thursday (Tuesday емес)."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "I can call on Thursday at six o’clock.",
+          "feedback": {
+            "ru": "Верно: и день (on Thursday), и время (at six o’clock) совпадают у обоих.",
+            "kk": "Дұрыс: күн де (on Thursday), уақыт та (at six o’clock) екеуіне сай."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "I can call on Tuesday at six o’clock.",
+          "feedback": {
+            "ru": "Tuesday — это вторник (у Тима он занят). Общее окно — четверг (Thursday).",
+            "kk": "Tuesday — сейсенбі (Тим бос емес). Ортақ уақыт — бейсенбі (Thursday)."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "I can call at Thursday on six o’clock.",
+          "feedback": {
+            "ru": "Предлоги поменялись местами: перед днём ставим on (on Thursday), перед часом — at (at six o’clock).",
+            "kk": "Предлогтар ауысып кеткен: күнге on (on Thursday), сағатқа at (at six o’clock)."
+          }
+        }
+      ],
+      "correctId": "opt-a"
+    },
+    {
+      "id": "a0-25-s04",
+      "type": "choice",
+      "speaker": "Tim",
+      "prompt": {
+        "ru": "Тим уточняет привычку: «Do you study English on Friday?». У тебя стоит галочка «+».",
+        "kk": "Тим сұрайды: «Do you study English on Friday?». Сенде «+» белгісі тұр."
+      },
+      "english": "Do you study English on Friday? [ + ]",
+      "speechText": "Do you study English on Friday?",
+      "slowSpeechText": "Do you ... study English ... on Friday?",
+      "translation": {
+        "ru": "Ты учишь английский в пятницу? (Да)",
+        "kk": "Жұмада ағылшын оқисың ба? (Иә)"
+      },
+      "visual": {
+        "scene": {
+          "ru": "В строке пятницы нарисована тетрадь «English» и зелёная галочка.",
+          "kk": "Жұма жолында «English» дәптері мен жасыл белгі тұр."
+        },
+        "alt": {
+          "ru": "Ответь коротко на Do you…? знаком «+».",
+          "kk": "Do you…? сұрағына қысқа «+» жауап бер."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "На вопрос Do you отвечаем тем же словом: Yes, I do.",
+        "kk": "Do you сұрағына сол сөзбен жауап береміз: Yes, I do."
+      },
+      "hint": {
+        "ru": "Не путай с Yes, I can.",
+        "kk": "Yes, I can.-мен шатастырма."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "Yes, I can.",
+          "feedback": {
+            "ru": "«Yes, I can.» отвечает на «Can you…?». Здесь вопрос начался с «Do you…?», значит отвечаем Yes, I do.",
+            "kk": "«Yes, I can.» тек «Can you…?» үшін. Мұнда «Do you…?» — Yes, I do. таңда."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "Yes, I do.",
+          "feedback": {
+            "ru": "Верно: ты дал точный короткий ответ на вопрос о привычке.",
+            "kk": "Дұрыс: әдет туралы сұраққа дәл қысқа жауап бердің."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "No, I don’t.",
+          "feedback": {
+            "ru": "На пятнице стоит зелёная галочка «+», значит учишь. Выбери Yes, I do.",
+            "kk": "Жұмада жасыл «+» тұр, яғни оқисың. Yes, I do. таңда."
+          }
+        }
+      ],
+      "correctId": "opt-b"
+    },
+    {
+      "id": "a0-25-s05",
+      "type": "choice",
+      "speaker": "Tim",
+      "prompt": {
+        "ru": "Повтор из Модуля 4: сколько долларов стоит тетрадь? Тим сказал «fifteen dollars». Сверь число.",
+        "kk": "4-модульді қайталау: Тим «fifteen dollars» деді. Қай сан дұрыс?"
+      },
+      "english": "Notebook price: $ ?",
+      "speechText": "It's fifteen dollars.",
+      "slowSpeechText": "It's ... fif-TEEN ... dollars.",
+      "translation": {
+        "ru": "Выбери услышанную цену тетради",
+        "kk": "Естілген дәптер бағасын таңда"
+      },
+      "visual": {
+        "scene": {
+          "ru": "На столе тетрадь к занятию и три ценника: $50, $5, $15.",
+          "kk": "Үстелде дәптер және үш баға: $50, $5, $15."
+        },
+        "alt": {
+          "ru": "Выбери fif-TEEN: $15, а не $50 (FIF-ty) или $5 (five).",
+          "kk": "fif-TEEN бағасын таңда: $15."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Ударный длинный конец «-ТИН» с буквой «н» указывает на 15.",
+        "kk": "Ұзақ екпінді «-ТИН» және соңғы «н» — 15."
+      },
+      "hint": {
+        "ru": "Помни: 15 — это fif-TEEN, а 50 — FIF-ty.",
+        "kk": "Есте сақта: 15 — fif-TEEN, ал 50 — FIF-ty."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "$50",
+          "feedback": {
+            "ru": "$50 — это FIF-ty (короткий конец без «н»). В сообщении было длинное fif-TEEN ($15).",
+            "kk": "$50 — FIF-ty (қысқа соңы, «н» жоқ). Хабарламада fif-TEEN ($15)."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "$5",
+          "feedback": {
+            "ru": "$5 — это просто five. Тебе нужно число с хвостом -teen — $15.",
+            "kk": "$5 — жай five. -teen соңы бар $15 таңда."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "$15",
+          "feedback": {
+            "ru": "Верно: fif-TEEN — это $15.",
+            "kk": "Дұрыс: fif-TEEN — $15."
+          }
+        }
+      ],
+      "correctId": "opt-c"
+    },
+    {
+      "id": "a0-25-s06",
+      "type": "order",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Собери переписку о переносе звонка без перевода.",
+        "kk": "Қоңырауды келісу хат алмасуын аудармасыз ретімен жина."
+      },
+      "english": "Tim & Dana chat",
+      "speechText": "Can you call on Monday? Sorry, I can't. I can call on Thursday at six o'clock. OK! See you!",
+      "slowSpeechText": "Can you call on Monday? ... Sorry, I can't. ... I can call on Thursday at six o'clock. ... OK! See you!",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Четыре перепутанных пузырька переписки в чате одноклассников.",
+          "kk": "Сыныптастар чатындағы төрт араласқан хабарлама."
+        },
+        "alt": {
+          "ru": "Порядок: вопрос → Sorry, I can’t. → предложение чт 6:00 → OK! See you!.",
+          "kk": "Реті: сұрақ → Sorry, I can’t. → бс 6:00 ұсыныс → OK! See you!."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Ход беседы: спросить про пн → отказать → предложить чт 6:00 → согласиться и попрощаться.",
+        "kk": "Реті: дүйсенбіні сұрау → бас тарту → бейсенбі 6:00 ұсыну → келісу және қоштасу."
+      },
+      "hint": {
+        "ru": "Завершает чат фраза OK! See you!.",
+        "kk": "Чатты OK! See you! аяқтайды."
+      },
+      "retryOnError": true,
+      "options": [
+        { "id": "p3", "text": "I can call on Thursday at six o’clock." },
+        { "id": "p1", "text": "Can you call on Monday?" },
+        { "id": "p4", "text": "OK! See you!" },
+        { "id": "p2", "text": "Sorry, I can’t." }
+      ],
+      "correctOrder": ["p1", "p2", "p3", "p4"],
+      "errorFeedback": {
+        "ru": "Порядок: Can you call on Monday? → Sorry, I can’t. → I can call on Thursday at six o’clock. → OK! See you!.",
+        "kk": "Реті: Can you call on Monday? → Sorry, I can’t. → I can call on Thursday at six o’clock. → OK! See you!."
+      },
+      "successFeedback": {
+        "ru": "Весь чат о звонке собран.",
+        "kk": "Қоңырау туралы чат толық жиналды."
+      }
+    },
+    {
+      "id": "a0-25-s07",
+      "type": "roleplay",
+      "speaker": "Tim",
+      "prompt": {
+        "ru": "Подтверди Тиму звонок на любой свободный день и время (целый час или half past) и попрощайся.",
+        "kk": "Тимге бос күн мен уақытқа қоңырауды растап, қоштас."
+      },
+      "english": "Confirm call: day + time + See you!",
+      "speechText": "Hi! I can call on Thursday at half past six. See you!",
+      "slowSpeechText": "Hi! ... I can call ... on Thursday ... at half past six. ... See you!",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Окно ответа Тиму без вариантов; кнопки «Сказать вслух» и «Написать текстом».",
+          "kk": "Нұсқасыз Тимге жауап терезесі; «Дауыстап айту» және «Мәтінмен жазу» өрістері."
+        },
+        "alt": {
+          "ru": "Напиши или скажи: I can call on [день] at [время]. See you!.",
+          "kk": "Айт не жаз: I can call on [күн] at [уақыт]. See you!."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Пример текста: «I can call on Thursday at half past six. See you!»",
+        "kk": "Мәтін үлгісі: «I can call on Thursday at half past six. See you!»"
+      },
+      "hint": {
+        "ru": "Перед днём — on, перед временем — at; в конце подойдут See you! или Bye!.",
+        "kk": "Күн алдында — on, уақыт алдында — at; соңында See you! не Bye!."
+      },
+      "inputModes": ["voice-selfcheck", "text"],
+      "fictionalContext": {
+        "ru": "Ты согласовываешь вымышленный созвон с одноклассником.",
+        "kk": "Сен сыныптаспен ойдан шығарылған қоңырау уақытын келісесің."
+      },
+      "sample": "I can call on Thursday at half past six. See you!",
+      "acceptedVariants": [
+        "I can call on Thursday at half past six. See you!",
+        "Hi! I can call on Sunday at 5 o'clock. Bye!",
+        "i can meet on friday at six o'clock see you"
+      ],
+      "acceptablePattern": "^((hi|hello)[!,.\\s]+)?i\\s+can\\s+(call|meet)\\s+on\\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\s+at\\s+(half\\s+past\\s+[a-z0-9]+|[a-z0-9]+\\s+o['’]?clock|[0-9]{1,2}:[0-9]{2})[.,!\\s]+(see\\s+you|bye|goodbye)[.!]?$",
+      "checklist": [
+        {
+          "id": "chk-1",
+          "label": {
+            "ru": "Сказал I can call / meet on [день недели]",
+            "kk": "I can call / meet on [апта күні] деп айттым"
+          }
+        },
+        {
+          "id": "chk-2",
+          "label": {
+            "ru": "Добавил предлог at и точное время (o’clock или half past)",
+            "kk": "at және нақты уақытты қостым (o’clock не half past)"
+          }
+        },
+        {
+          "id": "chk-3",
+          "label": {
+            "ru": "Попрощался через See you! или Bye!",
+            "kk": "See you! немесе Bye! деп қоштастым"
+          }
+        }
+      ],
+      "selfCheckNote": {
+        "ru": "Сверь ответ с образцом. Оценка произношению без распознавания речи не ставится.",
+        "kk": "Жауапты үлгімен салыстыр. Дауысты танусыз айтылым бағаланбайды."
+      }
+    },
+    {
+      "id": "a0-25-s08",
+      "type": "recap",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Модуль 5 пройден: ты отказался от занятого дня, нашёл общее окно, согласовал день и время звонка без новых слов.",
+        "kk": "5-модуль аяқталды: сен бос емес күннен бас тартып, жаңа сөзсіз ортақ күн мен уақытты келістің."
+      },
+      "english": "Sorry, I can’t. · I can call on … at …",
+      "speechText": "Sorry, I can't. I can call on Thursday at six o'clock. See you!",
+      "slowSpeechText": "Sorry, I can't. ... I can call on Thursday ... at six o'clock. ... See you!",
+      "translation": {
+        "ru": "Пятая миссия: согласование звонка",
+        "kk": "Бесінші миссия: қоңырауды келісу"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Али ставит штамп «Модуль 5» на календарь и открывает финальный модуль 6 (a0-26).",
+          "kk": "Әли күнтізбеге «5-модуль» мөрін қойып, соңғы 6-модульді (a0-26) ашады."
+        },
+        "alt": {
+          "ru": "Итог пятого модуля от Али и переход к уроку a0-26.",
+          "kk": "Әлидің бесінші модуль қорытындысы және a0-26 сабағына өту."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Опорные формулы: on [день], at [время], Do you…? Yes, I do / No, I don’t, Can you…? Yes, I can / Sorry, I can’t.",
+        "kk": "Тірек үлгілер: on [күн], at [уақыт], Do you…? Yes, I do / No, I don’t, Can you…? Yes, I can / Sorry, I can’t."
+      },
+      "hint": {
+        "ru": "Впереди финальный Модуль 6: первые самостоятельные разговоры и переход к A1 (f1).",
+        "kk": "Алда соңғы 6-модуль: алғашқы дербес диалогтар және A1 (f1) сабағына өту."
+      }
+    }
+  ],
+  "nextLessonId": "a0-26",
+  "tomorrow": {
+    "ru": "Завтра запиши одну строчку воображаемого созвона: I can call on ___ at ___.",
+    "kk": "Ертең ойдан шығарылған қоңырауды бір жолға жаз: I can call on ___ at ___."
+  }
+}

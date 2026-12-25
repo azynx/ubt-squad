@@ -57,7 +57,7 @@ export interface SpeakHandle {
  * Speaks the lines in order. Resolves `onEnd(true)` when everything was
  * spoken, `onEnd(false)` when it was cancelled or the device has no English voice.
  */
-type SpeakOptions = { rate?: number; onLine?: (index: number) => void; onEnd?: (completed: boolean) => void };
+type SpeakOptions = { onPlayback?: OnState; rate?: number; onLine?: (index: number) => void; onEnd?: (completed: boolean) => void };
 type Speaker = ListeningLine['who'] | 'E';
 /** What a voice is doing now: waiting for its audio, or audible. */
 type VoiceState = 'loading' | 'playing';
@@ -173,7 +173,7 @@ function chunks(text: string): string[] {
  * If the natural voice is unavailable, the rest continues with the browser voice.
  */
 export function speakLines(lines: Array<{ who: Speaker; text: string }>, options: SpeakOptions = {}): SpeakHandle {
-  return exclusive((onState, onEnd) => speakLinesRaw(lines, { ...options, onEnd }, onState), options.onEnd);
+  return exclusive((onState, onEnd) => speakLinesRaw(lines, { ...options, onEnd }, state => { onState(state); options.onPlayback?.(state); }), options.onEnd);
 }
 
 function speakLinesRaw(lines: Array<{ who: Speaker; text: string }>, options: SpeakOptions, onState: OnState): SpeakHandle {
@@ -277,7 +277,7 @@ function speakLinesBrowser(
   };
 }
 
-export const speakText = (text: string, options: { rate?: number; onEnd?: (completed: boolean) => void } = {}) =>
+export const speakText = (text: string, options: SpeakOptions = {}) =>
   speakLines([{ who: 'N', text }], options);
 
 export const canSpeak = () => synth() !== null;

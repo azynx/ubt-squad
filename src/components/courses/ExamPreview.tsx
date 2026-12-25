@@ -56,6 +56,12 @@ export function ExamPreview({ locale, onContinue, readingOnly = false }: {
     '6 + (4 × 2) × 3 = 30',
   ] : ['10 000 × 0,20 = 2 000 ₸', '10 000 − 2 000 = 8 000 ₸', t('Теперь 20% считаем от 8 000', 'Енді 20%-ды 8 000-нан есептейміз', 'Use 8,000 as the new base') + ' → 8 000 × 1.2 = 9 600 ₸'];
   const score = attempts.filter((a, j) => a === key[j]).length;
+  const firstMiss = attempts.findIndex((answer,i) => answer !== key[i]);
+  const tip = readingOnly && [
+    t('Ищи противоположный смысл. Free of charge исключает must pay.', 'Қарама-қарсы мағынаны ізде. Free of charge және must pay бір-біріне қайшы.', 'Free of charge contradicts must pay.'),
+    t('Ищи перефразирование. Book in advance означает reserve before arrival.', 'Мағынасы бірдей тіркестерді тап. Book in advance және reserve before arrival мағыналас.', 'Book in advance means reserve before arrival.'),
+    t('Отличай отсутствие информации от отрицания. Число мест ничего не говорит о возрасте или статусе гостей.', 'Ақпараттың жоқтығы тұжырымды жоққа шығармайды. Орын саны келушілердің кім екенін көрсетпейді.', 'The number of places tells us nothing about who attends.')
+  ][firstMiss];
   const last = checked && step === 2;
   const evidence = readingOnly ? [
     'Entry to the exhibition is free of charge', '. For workshops, visitors ',
@@ -79,6 +85,10 @@ export function ExamPreview({ locale, onContinue, readingOnly = false }: {
     <div aria-live="polite">
       {checked && <p className="ep-why"><b>{attempts[step] === key[step] ? t('Верно.', 'Дұрыс.', 'Correct.') : t('Ответ', 'Жауап', 'Answer') + ' — ' + choices[key[step]] + '.'}</b> {why[step]}</p>}
     </div>
+    {last && readingOnly && <p role="status" className="ep-why">
+      <b>{t('Твой следующий шаг', 'Келесі қадамың', 'Next step')} · </b>
+      {tip || t('Все три верно. Проверь другие навыки в диагностике.', 'Үшеуі де дұрыс. Диагностикада басқа дағдыларды тексер.', 'All correct. Check your other skills next.')}
+    </p>}
     {last && <div className="ep-head">{t('Результат', 'Нәтиже', 'Result')} · {score}/3
       <button type="button" onClick={() => {setAnswers({...answers, [exam]: []}); go(0);}}><RotateCcw size={15}/>{t('Ещё раз', 'Қайталау', 'Retry')}</button></div>}
     {checked && <button type="button" className="ep-next" onClick={() => last ? onContinue(exam) : go(step+1)}>

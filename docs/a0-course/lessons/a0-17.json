@@ -1,0 +1,441 @@
+{
+  "id": "a0-17",
+  "moduleId": "m4-city-cafe",
+  "title": {
+    "ru": "Заказ напитка: Can I have…?",
+    "kk": "Сусын тапсырысы: Can I have…?"
+  },
+  "level": "A0",
+  "objective": {
+    "ru": "Вежливо заказать напиток и поблагодарить сотрудника кафе",
+    "kk": "Сусынды сыпайы тапсырыс беру және рахмет айту"
+  },
+  "estimatedMinutes": 7,
+  "reviewOf": ["a0-16", "a0-14", "a0-10"],
+  "newPhrases": [
+    "Can I have ..., please?",
+    "Here you are.",
+    "Thank you!",
+    "please"
+  ],
+  "steps": [
+    {
+      "id": "a0-17-s01",
+      "type": "demo",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "У стойки кафе просим напиток вежливо: «Can I have…, please?».",
+        "kk": "Кафеде сусынды сыпайы сұраймыз: «Can I have…, please?»."
+      },
+      "english": "Can I have tea, please?",
+      "speechText": "Can I have tea, please?",
+      "slowSpeechText": "Can I ... have ... tea, ... please?",
+      "speechParts": [
+        { "english": "Can I have …", "slow": "Can I ... have", "gloss": { "ru": "Можно мне… («кэн ай хэв»)", "kk": "Маған ... бола ма («кэн ай хэв»)" } },
+        { "english": "tea, please?", "slow": "tea, ... please?", "gloss": { "ru": "чай, пожалуйста («ти, плиз»)", "kk": "шай, өтінемін («ти, плиз»)" } }
+      ],
+      "translation": {
+        "ru": "Можно мне чай, пожалуйста?",
+        "kk": "Маған шай бересіз бе, өтінемін?"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Стойка студенческого кафе: бариста улыбается, на табло меню иконки tea, water, juice, coffee.",
+          "kk": "Кафе сөресі: бариста жымиып тұр, мәзірде tea, water, juice, coffee суреттері бар."
+        },
+        "alt": {
+          "ru": "Фраза заказа: Can I have [напиток], please?.",
+          "kk": "Тапсырыс сөйлемі: Can I have [сусын], please?."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Вместо tea подставляй любой напиток: water, juice или coffee.",
+        "kk": "tea орнына кез келген сусынды қой: water, juice не coffee."
+      },
+      "hint": {
+        "ru": "Слово please всегда делает просьбу вежливой.",
+        "kk": "please сөзі өтінішті сыпайы етеді."
+      }
+    },
+    {
+      "id": "a0-17-s02",
+      "type": "demo",
+      "speaker": "Barista",
+      "prompt": {
+        "ru": "Когда напиток отдают, слышишь «Here you are.». В ответ говори «Thank you!».",
+        "kk": "Сусынды бергенде «Here you are.» дейді. Жауап ретінде «Thank you!» де."
+      },
+      "english": "Here you are. → Thank you!",
+      "speechText": "Here you are. Thank you!",
+      "slowSpeechText": "Here ... you are. ... Thank ... you!",
+      "speechParts": [
+        { "english": "Here you are.", "slow": "Here ... you are.", "gloss": { "ru": "Вот, пожалуйста («хир ю а» — когда передают вещь)", "kk": "Міне, алыңыз («хир ю а» — затты бергенде)" } },
+        { "english": "Thank you!", "slow": "Thank ... you!", "gloss": { "ru": "Спасибо! («сэнк ю», коротко Thanks!)", "kk": "Рахмет! («сэнк ю», қысқаша Thanks!)" } }
+      ],
+      "translation": {
+        "ru": "Вот, пожалуйста. → Спасибо!",
+        "kk": "Міне, алыңыз. → Рахмет!"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Бариста передаёт стакан чая через стойку; под рукой подпись «Here you are.», над ответом — «Thank you!».",
+          "kk": "Бариста шайды ұсынып тұр («Here you are.»), жауап белгісі — «Thank you!»."
+        },
+        "alt": {
+          "ru": "Обмен: Here you are. (передают заказ) → Thank you! (благодарность).",
+          "kk": "Диалог: Here you are. (тапсырысты береді) → Thank you! (алғыс)."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Когда ты просишь — please. Когда уже получаешь напиток — Thank you! (или Thanks!).",
+        "kk": "Сұрағанда — please. Алғанда — Thank you! (немесе Thanks!)."
+      },
+      "hint": {
+        "ru": "Thank you! и Thanks! одинаково верны.",
+        "kk": "Thank you! және Thanks! екеуі де дұрыс."
+      }
+    },
+    {
+      "id": "a0-17-s03",
+      "type": "choice",
+      "speaker": "Barista",
+      "prompt": {
+        "ru": "Тебе нужна вода. Выбери вежливую фразу для заказа у стойки.",
+        "kk": "Саған су керек. Сөреде сыпайы тапсырыс беретін сөйлемді таңда."
+      },
+      "english": "Order: water",
+      "speechText": "Can I have water, please?",
+      "slowSpeechText": "Can I have ... water, ... please?",
+      "translation": {
+        "ru": "Закажи воду вежливо",
+        "kk": "Суды сыпайы тапсырыс бер"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Бутылка воды на витрине кафе и иконка вежливого заказа.",
+          "kk": "Кафе сөресіндегі су бөтелкесі."
+        },
+        "alt": {
+          "ru": "Нужно вежливо попросить воду у баристы.",
+          "kk": "Баристадан суды сыпайы сұрау керек."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Для заказа нужна вопросительная формула Can I have …, please?.",
+        "kk": "Тапсырыс беру үшін Can I have …, please? сұрағы керек."
+      },
+      "hint": {
+        "ru": "Не путай «Мне нравится» (I like) с заказом (Can I have…?).",
+        "kk": "«Маған ұнайды» (I like) мен тапсырысты (Can I have…?) шатастырма."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "I like water.",
+          "feedback": {
+            "ru": "«I like water.» значит «Мне нравится вода», но не просит её принести. Для заказа выбери Can I have…, please?.",
+            "kk": "«I like water.» — «Маған су ұнайды», бірақ тапсырыс емес. Тапсырысқа Can I have…, please? таңда."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "Can I have water, please?",
+          "feedback": {
+            "ru": "Верно: ты вежливо заказал воду.",
+            "kk": "Дұрыс: сен суды сыпайы тапсырыс бердің."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "Can I have coffee, please?",
+          "feedback": {
+            "ru": "Фраза заказа верная, но ты попросил кофе вместо воды. Замени coffee на water.",
+            "kk": "Сөйлем үлгісі дұрыс, бірақ судың орнына кофе сұрадың. coffee орнына water таңда."
+          }
+        }
+      ],
+      "correctId": "opt-b"
+    },
+    {
+      "id": "a0-17-s04",
+      "type": "choice",
+      "speaker": "Barista",
+      "prompt": {
+        "ru": "Бариста отдаёт стакан сока и говорит: «Here you are.». Что ответить?",
+        "kk": "Бариста шырынды беріп: «Here you are.» деді. Не дейсің?"
+      },
+      "english": "Here you are.",
+      "speechText": "Here you are.",
+      "slowSpeechText": "Here ... you ... are.",
+      "translation": {
+        "ru": "Вот, пожалуйста (заказ готов)",
+        "kk": "Міне, алыңыз (тапсырыс дайын)"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Рука баристы передаёт стакан сока через прилавок.",
+          "kk": "Бариста шырын стақанын ұсынып тұр."
+        },
+        "alt": {
+          "ru": "Тебе передали заказ — поблагодари.",
+          "kk": "Тапсырыс берілді — алғыс айт."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Заказ уже у тебя в руках — остаётся сказать «Спасибо!».",
+        "kk": "Тапсырыс қолыңда — «Рахмет!» деп айту қалды."
+      },
+      "hint": {
+        "ru": "Для благодарности говорим Thank you!.",
+        "kk": "Алғыс үшін Thank you! дейміз."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "Repeat, please.",
+          "feedback": {
+            "ru": "Так ты попросишь повторить фразу, хотя напиток уже протянули. Нужно поблагодарить — выбери Thank you!.",
+            "kk": "Олай айтсаң, сөйлемді қайталауды сұрайсың, ал сусын дайын. Алғыс айт — Thank you! таңда."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "I don’t like juice.",
+          "feedback": {
+            "ru": "Это отказ («не нравится сок»). Ты сам заказал этот напиток — скажи спасибо.",
+            "kk": "Бұл бас тарту («шырын ұнамайды»). Сусынды өзің сұрадың — рахмет айт."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "Thank you!",
+          "feedback": {
+            "ru": "Верно: ты вежливо поблагодарил за заказ.",
+            "kk": "Дұрыс: сен тапсырыс үшін сыпайы рахмет айттың."
+          }
+        }
+      ],
+      "correctId": "opt-c"
+    },
+    {
+      "id": "a0-17-s05",
+      "type": "choice",
+      "speaker": "Barista",
+      "prompt": {
+        "ru": "Бариста не уверен в заказе: «Is it tea?». Ты заказывал сок.",
+        "kk": "Бариста нақтылайды: «Is it tea?». Сен шырын сұрағансың."
+      },
+      "english": "Is it tea? [Your order: juice]",
+      "speechText": "Is it tea?",
+      "slowSpeechText": "Is it ... tea?",
+      "translation": {
+        "ru": "Это чай? (Твой заказ — сок)",
+        "kk": "Бұл шай ма? (Сенің тапсырысың — шырын)"
+      },
+      "visual": {
+        "scene": {
+          "ru": "На стойке чашка чая, а в твоей карточке заказа нарисован стакан сока.",
+          "kk": "Сөреде шай тұр, ал сенің тапсырысыңда шырын салынған."
+        },
+        "alt": {
+          "ru": "Поправь баристу: нет, это не чай, можно мне сок?.",
+          "kk": "Баристаны түзет: жоқ, шай емес, маған шырын бола ма?."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Сначала отрицание (No, it isn’t.), потом вежливая просьба про juice.",
+        "kk": "Алдымен болымсыз жауап (No, it isn’t.), сосын juice сұрау."
+      },
+      "hint": {
+        "ru": "Повтори связку из a0-14: No, it isn’t.",
+        "kk": "a0-14 сабағындағыдай No, it isn’t. деп баста."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "No, it isn’t. Can I have juice, please?",
+          "feedback": {
+            "ru": "Верно: ты вежливо исправил ошибку и заказал сок.",
+            "kk": "Дұрыс: қатені сыпайы түзетіп, шырын тапсырыс бердің."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "Yes, it is. Thank you!",
+          "feedback": {
+            "ru": "Так ты согласишься на чай, хотя хотел сок. Ответь No, it isn’t. и назови juice.",
+            "kk": "Олай айтсаң, шайды алып кетесің. No, it isn’t. деп, juice сұра."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "No, it isn’t. Bye!",
+          "feedback": {
+            "ru": "Так ты уйдёшь без напитка. После No, it isn’t. назови свой заказ через Can I have juice, please?.",
+            "kk": "Олай сусынсыз кетесің. No, it isn’t. сөзінен кейін Can I have juice, please? деп сұра."
+          }
+        }
+      ],
+      "correctId": "opt-a"
+    },
+    {
+      "id": "a0-17-s06",
+      "type": "order",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Собери заказ напитка и благодарность по порядку без перевода.",
+        "kk": "Сусын тапсырысы мен алғысты аудармасыз ретімен жина."
+      },
+      "english": "At the cafe counter",
+      "speechText": "Hi! Can I have tea, please? Here you are. Thank you!",
+      "slowSpeechText": "Hi! ... Can I have tea, please? ... Here you are. ... Thank you!",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Четыре карточки-реплики в кафе: Here you are., Thank you!, Can I have tea, please?, Hi!.",
+          "kk": "Кафеде төрт араласқан карточка: Here you are., Thank you!, Can I have tea, please?, Hi!."
+        },
+        "alt": {
+          "ru": "Собери диалог: Hi! → Can I have tea, please? → Here you are. → Thank you!.",
+          "kk": "Диалогты жина: Hi! → Can I have tea, please? → Here you are. → Thank you!."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Логика стойки: приветствие → заказ → выдача напитка → спасибо.",
+        "kk": "Реті: амандасу → тапсырыс → беру → рахмет."
+      },
+      "hint": {
+        "ru": "Thank you! всегда отвечает на Here you are.",
+        "kk": "Thank you! әрқашан Here you are-дан кейін келеді."
+      },
+      "retryOnError": true,
+      "options": [
+        { "id": "p3", "text": "Here you are." },
+        { "id": "p4", "text": "Thank you!" },
+        { "id": "p2", "text": "Can I have tea, please?" },
+        { "id": "p1", "text": "Hi!" }
+      ],
+      "correctOrder": ["p1", "p2", "p3", "p4"],
+      "errorFeedback": {
+        "ru": "Порядок: Hi! → Can I have tea, please? → Here you are. → Thank you!.",
+        "kk": "Реті: Hi! → Can I have tea, please? → Here you are. → Thank you!."
+      },
+      "successFeedback": {
+        "ru": "Весь мини-диалог в кафе собран.",
+        "kk": "Кафедегі шағын диалог толық жиналды."
+      }
+    },
+    {
+      "id": "a0-17-s07",
+      "type": "roleplay",
+      "speaker": "Barista",
+      "prompt": {
+        "ru": "Поздоровайся, закажи сок (или чай, воду, кофе) и поблагодари баристу.",
+        "kk": "Амандас, шырын (не шай, су, кофе) тапсырыс беріп, рахмет айт."
+      },
+      "english": "Counter: drink + thank you",
+      "speechText": "Hi! Can I have juice, please? Thank you!",
+      "slowSpeechText": "Hi! ... Can I have ... juice, ... please? ... Thank you!",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Открытая стойка кафе без вариантов; внизу поля «Сказать вслух» и «Написать текстом».",
+          "kk": "Нұсқасыз кафе сөресі; төменде «Дауыстап айту» және «Мәтінмен жазу» өрістері."
+        },
+        "alt": {
+          "ru": "Напиши или скажи заказ напитка с please и благодарность Thank you!.",
+          "kk": "please сөзімен сусын сұрап, Thank you! деп алғыс айт."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Пример текста: «Hi! Can I have juice, please? Thank you!» (подойдут Thanks! и Hello!).",
+        "kk": "Мәтін үлгісі: «Hi! Can I have juice, please? Thank you!» (Thanks! пен Hello! да жарайды)."
+      },
+      "hint": {
+        "ru": "Можно выбрать любой напиток: juice, tea, water или coffee.",
+        "kk": "Кез келген сусынды таңда: juice, tea, water не coffee."
+      },
+      "inputModes": ["voice-selfcheck", "text"],
+      "fictionalContext": {
+        "ru": "Ты заказываешь напиток в вымышленном студенческом кафе.",
+        "kk": "Сен ойдан шығарылған студенттік кафеде сусын тапсырыс бересің."
+      },
+      "sample": "Hi! Can I have juice, please? Thank you!",
+      "acceptedVariants": [
+        "Hi! Can I have juice, please? Thank you!",
+        "Hello! Can I have tea, please? Thanks!",
+        "can i have water please thank you"
+      ],
+      "acceptablePattern": "^((hi|hello)[!,.\\s]+)?can\\s+i\\s+have\\s+(tea|coffee|water|juice)[,\\s]+please[?.!,\\s]+(thank\\s+you|thanks)[.!]?$",
+      "checklist": [
+        {
+          "id": "chk-1",
+          "label": {
+            "ru": "Использовал формулу заказа Can I have …",
+            "kk": "Can I have … тапсырыс үлгісін қолдандым"
+          }
+        },
+        {
+          "id": "chk-2",
+          "label": {
+            "ru": "Добавил вежливое please",
+            "kk": "Сыпайы please сөзін қостым"
+          }
+        },
+        {
+          "id": "chk-3",
+          "label": {
+            "ru": "Поблагодарил через Thank you! или Thanks!",
+            "kk": "Thank you! немесе Thanks! деп рахмет айттым"
+          }
+        }
+      ],
+      "selfCheckNote": {
+        "ru": "Сверь ответ с образцом. Оценка произношению без распознавания речи не ставится.",
+        "kk": "Жауапты үлгімен салыстыр. Дауысты танусыз айтылым бағаланбайды."
+      }
+    },
+    {
+      "id": "a0-17-s08",
+      "type": "recap",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Ты потренировал заказ напитка через Can I have…, please?, понял Here you are. и поблагодарил через Thank you!.",
+        "kk": "Сен Can I have…, please? тапсырысын, Here you are. сөйлемін және Thank you! алғысын жаттықтырдың."
+      },
+      "english": "Can I have …, please? · Here you are. · Thank you!",
+      "speechText": "Can I have tea, please? Here you are. Thank you!",
+      "slowSpeechText": "Can I have tea, please? ... Here you are. ... Thank you!",
+      "translation": {
+        "ru": "Вежливый заказ и благодарность",
+        "kk": "Сыпайы тапсырыс және алғыс"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Али стоит со стаканом сока у стойки кафе и указывает на ценник (урок a0-18).",
+          "kk": "Әли шырын стақанымен тұрып, баға тақтасын (a0-18) көрсетеді."
+        },
+        "alt": {
+          "ru": "Итог от Али: Can I have…? и переход к уроку a0-18.",
+          "kk": "Әлидің қорытындысы: Can I have…? және a0-18 сабағына өту."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Триада кафе: Can I have…, please? → Here you are. → Thank you!.",
+        "kk": "Кафе үштігі: Can I have…, please? → Here you are. → Thank you!."
+      },
+      "hint": {
+        "ru": "В следующем уроке спросим цену и сверим её с меню.",
+        "kk": "Келесі сабақта бағаны сұрап, мәзірмен салыстырамыз."
+      }
+    }
+  ],
+  "nextLessonId": "a0-18",
+  "tomorrow": {
+    "ru": "Завтра перед тем как взять стакан воды дома, мысленно скажи Can I have water, please? — Thank you!.",
+    "kk": "Ертең үйде су ішер алдында ойша Can I have water, please? — Thank you! де."
+  }
+}

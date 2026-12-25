@@ -1,0 +1,438 @@
+{
+  "id": "a0-21",
+  "moduleId": "m5-my-day",
+  "title": {
+    "ru": "Мой день: I get up, study, go home",
+    "kk": "Менің күнім: I get up, study, go home"
+  },
+  "level": "A0",
+  "objective": {
+    "ru": "Рассказать о трёх действиях своего дня с указанием времени",
+    "kk": "Уақытын көрсетіп, күнінің үш әрекеті туралы айту"
+  },
+  "estimatedMinutes": 7,
+  "reviewOf": ["a0-20", "a0-18", "a0-14", "a0-09"],
+  "newPhrases": [
+    "I get up", "I study", "I go home", "English"
+  ],
+  "steps": [
+    {
+      "id": "a0-21-s01",
+      "type": "demo",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Послушай три главных действия дня вместе со временем из Модуля 2.",
+        "kk": "2-модульдегі уақытпен бірге күннің үш негізгі әрекетін тыңда."
+      },
+      "english": "I get up at seven o’clock. · I study English. · I go home at four o’clock.",
+      "speechText": "I get up at seven o'clock. I study English. I go home at four o'clock.",
+      "slowSpeechText": "I get up ... at seven o'clock. ... I study ... English. ... I go home ... at four o'clock.",
+      "speechParts": [
+        { "english": "I get up", "slow": "I ... get up", "gloss": { "ru": "Я встаю («ай гэт ап»)", "kk": "Мен тұрамын («ай гэт ап»)" } },
+        { "english": "I study English", "slow": "I ... study ... English", "gloss": { "ru": "Я учу английский («ай стади инглиш»)", "kk": "Мен ағылшынша оқимын («ай стади инглиш»)" } },
+        { "english": "I go home", "slow": "I ... go home", "gloss": { "ru": "Я иду домой («ай гоу хоум»)", "kk": "Мен үйге қайтамын («ай гоу хоум»)" } }
+      ],
+      "translation": {
+        "ru": "Я встаю в 7:00. Я учу английский. Я иду домой в 4:00.",
+        "kk": "Мен 7:00-де тұрамын. Мен ағылшын тілін оқимын. Мен 4:00-те үйге қайтамын."
+      },
+      "visual": {
+        "scene": {
+          "ru": "Три карточки распорядка дня в ряд: 7:00 — будильник (get up), 9:00 — тетрадь English (study), 4:00 — рюкзак у двери дома (go home).",
+          "kk": "Күн тәртібінің үш карточкасы: 7:00 — оятқыш (get up), 9:00 — English дәптері (study), 4:00 — үй есігі (go home)."
+        },
+        "alt": {
+          "ru": "Три действия дня: I get up (встаю), I study (учусь), I go home (иду домой).",
+          "kk": "Үш әрекет: I get up (тұрамын), I study (оқимын), I go home (үйге қайтамын)."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Перед часами всегда ставим короткое слово at: at seven o’clock, at half past eight.",
+        "kk": "Сағат алдында әрқашан at тұрады: at seven o’clock, at half past eight."
+      },
+      "hint": {
+        "ru": "Слово English всегда пишется с большой буквы.",
+        "kk": "English сөзі әрқашан бас әріппен жазылады."
+      }
+    },
+    {
+      "id": "a0-21-s02",
+      "type": "demo",
+      "speaker": "Tim",
+      "prompt": {
+        "ru": "Посмотри, как Тим меняет время под свой вымышленный день.",
+        "kk": "Тимнің өз ойдан шығарылған күніне уақытты қалай қоятынын көр."
+      },
+      "english": "I get up at half past seven. I go home at half past three.",
+      "speechText": "I get up at half past seven. I go home at half past three.",
+      "slowSpeechText": "I get up ... at half past seven. ... I go home ... at half past three.",
+      "speechParts": [
+        { "english": "at half past seven", "slow": "at ... half past ... seven", "gloss": { "ru": "в 7:30 утра", "kk": "таңғы 7:30-да" } },
+        { "english": "at half past three", "slow": "at ... half past ... three", "gloss": { "ru": "в 3:30 дня", "kk": "түскі 3:30-да" } }
+      ],
+      "translation": {
+        "ru": "Я встаю в 7:30. Я иду домой в 3:30.",
+        "kk": "Мен 7:30-да тұрамын. Мен 3:30-да үйге қайтамын."
+      },
+      "visual": {
+        "scene": {
+          "ru": "Шкала дня Тима: две иконки часов показывают 7:30 и 3:30.",
+          "kk": "Тимнің күн сызбасы: екі сағат 7:30 және 3:30 көрсетеді."
+        },
+        "alt": {
+          "ru": "Утренний подъём в 7:30 (half past seven) и дорога домой в 3:30 (half past three).",
+          "kk": "7:30-да тұру (half past seven) және 3:30-да үйге қайту (half past three)."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Повторяем правило из a0-09: half past three = 3:30, half past seven = 7:30.",
+        "kk": "a0-09 ережесін қайталаймыз: half past three = 3:30, half past seven = 7:30."
+      },
+      "hint": {
+        "ru": "Схему легко менять: просто подставь своё вымышленное время.",
+        "kk": "Сөйлемді өзгерту оңай: тек уақытын ауыстыр."
+      }
+    },
+    {
+      "id": "a0-21-s03",
+      "type": "choice",
+      "speaker": "Dana",
+      "prompt": {
+        "ru": "На карточке нарисован будильник на 8:00. Какая фраза подходит?",
+        "kk": "Карточкада 8:00-дегі оятқыш тұр. Қай сөйлем сай келеді?"
+      },
+      "english": "Card: alarm clock 8:00",
+      "speechText": "I get up at eight o'clock.",
+      "slowSpeechText": "I get up ... at eight ... o'clock.",
+      "translation": {
+        "ru": "Подъём в восемь часов",
+        "kk": "Сағат сегізде тұру"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Будильник звенит на тумбочке со стрелками ровно на 8:00.",
+          "kk": "Тумбочкада 8:00-де оятқыш шырылдап тұр."
+        },
+        "alt": {
+          "ru": "Карточка подъёма в 8:00 — выбери I get up at eight o’clock.",
+          "kk": "8:00-де тұру карточкасы — I get up at eight o’clock."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Действие будильника — get up (вставать), время — 8:00 (eight o’clock).",
+        "kk": "Оятқыш әрекеті — get up (тұру), уақыты — 8:00 (eight o’clock)."
+      },
+      "hint": {
+        "ru": "Не перепутай get up (встаю) и go home (иду домой).",
+        "kk": "get up (тұрамын) мен go home (үйге қайтамын) сөздерін шатастырма."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "I go home at eight o’clock.",
+          "feedback": {
+            "ru": "«go home» значит «иду домой». На карточке будильник — время вставать. Выбери I get up.",
+            "kk": "«go home» — «үйге қайтамын». Карточкада оятқыш — тұратын уақыт. I get up таңда."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "I get up at eight o’clock.",
+          "feedback": {
+            "ru": "Верно: ты назвал подъём в восемь часов утра.",
+            "kk": "Дұрыс: сен сағат сегізде тұруды атадың."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "I study at eight o’clock.",
+          "feedback": {
+            "ru": "«study» значит «учусь». Будильник показывает начало дня — подъём (get up).",
+            "kk": "«study» — «оқимын». Оятқыш күннің басын — тұруды (get up) білдіреді."
+          }
+        }
+      ],
+      "correctId": "opt-b"
+    },
+    {
+      "id": "a0-21-s04",
+      "type": "choice",
+      "speaker": "Maya",
+      "prompt": {
+        "ru": "Майя закрывает учебник и открывает дверь дома в 5:30. Что она говорит?",
+        "kk": "Майя кітабын жауып, 5:30-да үйге қайтады. Ол не дейді?"
+      },
+      "english": "Card: home door 5:30",
+      "speechText": "I go home at half past five.",
+      "slowSpeechText": "I go home ... at half past ... five.",
+      "translation": {
+        "ru": "Дорога домой в 5:30",
+        "kk": "5:30-да үйге қайту"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Дверь дома и рюкзак на плече, в углу значок часов «5:30».",
+          "kk": "Үй есігі, иықта рюкзак, бұрышта «5:30» сағаты."
+        },
+        "alt": {
+          "ru": "Иду домой в 5:30 — нужна фраза I go home at half past five.",
+          "kk": "5:30-да үйге қайтамын — I go home at half past five."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Два маркера: действие go home (домой), время 5:30 (half past five).",
+        "kk": "Екі белгі: go home (үйге қайту), 5:30 (half past five)."
+      },
+      "hint": {
+        "ru": "5:30 по-английски — half past five.",
+        "kk": "5:30 ағылшынша — half past five."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "I go home at five o’clock.",
+          "feedback": {
+            "ru": "Действие верное (go home), но five o’clock — это ровно 5:00. На часах 5:30 — выбери half past five.",
+            "kk": "Әрекет дұрыс (go home), бірақ five o’clock — тура 5:00. Сағатта 5:30 — half past five таңда."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "I get up at half past five.",
+          "feedback": {
+            "ru": "Время верное (half past five), но get up — «встаю». На карточке дверь дома — выбери go home.",
+            "kk": "Уақыт дұрыс (half past five), бірақ get up — «тұрамын». Суретте үй есігі — go home таңда."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "I go home at half past five.",
+          "feedback": {
+            "ru": "Верно: и действие (go home), и время (5:30) совпадают.",
+            "kk": "Дұрыс: әрекет те (go home), уақыт та (5:30) дәл келді."
+          }
+        }
+      ],
+      "correctId": "opt-c"
+    },
+    {
+      "id": "a0-21-s05",
+      "type": "choice",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Повтор из Модуля 4: после уроков в 4:00 ты заказываешь чай. Выбери точную фразу.",
+        "kk": "4-модульді қайталау: 4:00-де сабақтан соң шай сұрайсың. Дұрыс сөйлемді таңда."
+      },
+      "english": "Study → 4:00 → Cafe (tea)",
+      "speechText": "I go home at four o'clock. Can I have tea, please?",
+      "slowSpeechText": "I go home ... at four o'clock. ... Can I have tea, ... please?",
+      "translation": {
+        "ru": "Дорога домой в 4:00 и заказ чая",
+        "kk": "4:00-те үйге қайту және шай тапсырысы"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Две карточки: часы 4:00 со стрелкой домой и стакан чая у стойки.",
+          "kk": "Екі карточка: 4:00 сағаты мен үйге бағыт, және шай стақаны."
+        },
+        "alt": {
+          "ru": "Нужна верная связка: at four o’clock и вежливый заказ чая.",
+          "kk": "at four o’clock және сыпайы шай тапсырысы керек."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Перед временем нужен предлог at, для заказа — Can I have …, please?.",
+        "kk": "Уақыт алдында at, тапсырыс үшін Can I have …, please?."
+      },
+      "hint": {
+        "ru": "I like — не заказ; заказ звучит через Can I have.",
+        "kk": "I like — тапсырыс емес; тапсырыс Can I have арқылы."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "I go home at four o’clock. Can I have tea, please?",
+          "feedback": {
+            "ru": "Верно: предлог at перед временем и вежливый заказ чая.",
+            "kk": "Дұрыс: уақыт алдында at және сыпайы шай тапсырысы."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "I go home four o’clock. Can I have tea, please?",
+          "feedback": {
+            "ru": "Перед временем пропущено слово at. Добавь at перед four o’clock.",
+            "kk": "Уақыт алдында at сөзі түсіп қалған. four o’clock алдына at қой."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "I go home at four o’clock. I like tea.",
+          "feedback": {
+            "ru": "«I like tea.» просто сообщает о вкусе, но не заказывает напиток. Выбери Can I have tea, please?.",
+            "kk": "«I like tea.» талғамды ғана айтады, тапсырыс бермейді. Can I have tea, please? таңда."
+          }
+        }
+      ],
+      "correctId": "opt-a"
+    },
+    {
+      "id": "a0-21-s06",
+      "type": "order",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Выстрой три шага дня по времени: утро, учёба, возвращение домой.",
+        "kk": "Күннің үш әрекетін уақыт ретімен қой: таңертең, оқу, үйге қайту."
+      },
+      "english": "7:00 → English → 4:00",
+      "speechText": "I get up at seven o'clock. I study English. I go home at four o'clock.",
+      "slowSpeechText": "I get up at seven o'clock. ... I study English. ... I go home at four o'clock.",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Три длинные карточки распорядка дня в случайном порядке.",
+          "kk": "Араласқан үш күн тәртібі карточкасы."
+        },
+        "alt": {
+          "ru": "Порядок: I get up → I study English → I go home.",
+          "kk": "Реті: I get up → I study English → I go home."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Логика дня: подъём → занятия → дорога домой.",
+        "kk": "Күн реті: тұру → оқу → үйге қайту."
+      },
+      "hint": {
+        "ru": "Начинается день с get up, завершается — go home.",
+        "kk": "Күн get up-пен басталып, go home-мен аяқталады."
+      },
+      "retryOnError": true,
+      "options": [
+        { "id": "p3", "text": "I go home at four o’clock." },
+        { "id": "p1", "text": "I get up at seven o’clock." },
+        { "id": "p2", "text": "I study English." }
+      ],
+      "correctOrder": ["p1", "p2", "p3"],
+      "errorFeedback": {
+        "ru": "Порядок дня: сначала встаю (I get up), потом учусь (I study English), потом иду домой (I go home).",
+        "kk": "Реті: алдымен тұрамын (I get up), сосын оқимын (I study English), соңында үйге қайтамын (I go home)."
+      },
+      "successFeedback": {
+        "ru": "Распорядок дня собран по порядку.",
+        "kk": "Күн тәртібі ретімен жиналды."
+      }
+    },
+    {
+      "id": "a0-21-s07",
+      "type": "roleplay",
+      "speaker": "Dana",
+      "prompt": {
+        "ru": "Расскажи вслух или напиши о вымышленном дне: когда встаёшь, что учишь (English) и когда идёшь домой.",
+        "kk": "Ойдан шығарылған күн туралы айт не жаз: қашан тұрасың, не оқисың (English) және қашан үйге қайтасың."
+      },
+      "english": "My day: get up · study English · go home",
+      "speechText": "I get up at seven o'clock. I study English. I go home at three o'clock.",
+      "slowSpeechText": "I get up ... at seven o'clock. ... I study ... English. ... I go home ... at three o'clock.",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Три пустых слота расписания на доске; кнопки голосовой самопроверки и текстового ответа.",
+          "kk": "Тақтада үш бос орын; дауыспен тексеру және мәтін өрістері."
+        },
+        "alt": {
+          "ru": "Скажи или напиши три фразы: I get up at ___, I study English, I go home at ___.",
+          "kk": "Үш сөйлем айт не жаз: I get up at ___, I study English, I go home at ___."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Напиши текстом: «I get up at eight o’clock. I study English. I go home at four o’clock.»",
+        "kk": "Мәтінмен жаз: «I get up at eight o’clock. I study English. I go home at four o’clock.»"
+      },
+      "hint": {
+        "ru": "Можешь указать любое вымышленное время (целый час или half past).",
+        "kk": "Кез келген ойдан шығарылған уақытты қой (толық сағат не half past)."
+      },
+      "inputModes": ["voice-selfcheck", "text"],
+      "fictionalContext": {
+        "ru": "Опиши расписание вымышленного подростка, реальный режим раскрывать не нужно.",
+        "kk": "Ойдан шығарылған кейіпкердің күн тәртібін жаз."
+      },
+      "sample": "I get up at eight o’clock. I study English. I go home at four o’clock.",
+      "acceptedVariants": [
+        "I get up at eight o'clock. I study English. I go home at four o'clock.",
+        "I get up at half past seven. I study English. I go home at 3 o'clock",
+        "i get up at 7 o'clock i study english i go home at half past four"
+      ],
+      "acceptablePattern": "^i\\s+get\\s+up\\s+at\\s+(half\\s+past\\s+[a-z0-9]+|[a-z0-9]+\\s+o['’]?clock|[0-9]{1,2}:[0-9]{2})[.,!\\s]+i\\s+study\\s+english[.,!\\s]+i\\s+go\\s+home\\s+at\\s+(half\\s+past\\s+[a-z0-9]+|[a-z0-9]+\\s+o['’]?clock|[0-9]{1,2}:[0-9]{2})[.!]?$",
+      "checklist": [
+        {
+          "id": "chk-1",
+          "label": {
+            "ru": "Назвал подъём с предлогом at (I get up at …)",
+            "kk": "Тұру уақытын at сөзімен айттым (I get up at …)"
+          }
+        },
+        {
+          "id": "chk-2",
+          "label": {
+            "ru": "Добавил фразу I study English",
+            "kk": "I study English сөйлемін қостым"
+          }
+        },
+        {
+          "id": "chk-3",
+          "label": {
+            "ru": "Назвал возвращение домой с временем (I go home at …)",
+            "kk": "Үйге қайту уақытын айттым (I go home at …)"
+          }
+        }
+      ],
+      "selfCheckNote": {
+        "ru": "Сверь ответ с образцом. Оценка произношению без распознавания речи не ставится.",
+        "kk": "Жауапты үлгімен салыстыр. Дауысты танусыз айтылым бағаланбайды."
+      }
+    },
+    {
+      "id": "a0-21-s08",
+      "type": "recap",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Ты собрал короткий рассказ из трёх действий дня со временем: get up, study English, go home.",
+        "kk": "Сен уақытымен үш әрекеттен тұратын қысқа күн тәртібін құрадың: get up, study English, go home."
+      },
+      "english": "I get up · I study English · I go home",
+      "speechText": "I get up. I study English. I go home.",
+      "slowSpeechText": "I get up ... I study English ... I go home.",
+      "translation": {
+        "ru": "Три базовых действия дня",
+        "kk": "Күннің үш негізгі әрекеті"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Али закрывает ежедневник дня и открывает календарь недели для урока a0-22.",
+          "kk": "Әли күнделікті жауып, a0-22 сабағына арналған апта күнтізбесін ашады."
+        },
+        "alt": {
+          "ru": "Итог от Али: мой день и переход к уроку a0-22.",
+          "kk": "Әлидің қорытындысы: менің күнім және a0-22 сабағына өту."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Перед временем всегда ставим at: at seven o’clock, at half past three.",
+        "kk": "Уақыт алдында әрқашан at тұрады: at seven o’clock, at half past three."
+      },
+      "hint": {
+        "ru": "В следующем уроке разберём дни недели и выберем день занятия.",
+        "kk": "Келесі сабақта апта күндерін өтіп, сабақ күнін таңдаймыз."
+      }
+    }
+  ],
+  "nextLessonId": "a0-22",
+  "tomorrow": {
+    "ru": "Завтра выбери три времени дня (утро, учёба, вечер) и проговори про себя: I get up / I study / I go home.",
+    "kk": "Ертең күннің үш уақытын таңдап, іштей I get up / I study / I go home деп айт."
+  }
+}
