@@ -14,7 +14,7 @@ export const CINEMA_ITEMS: CinemaItem[] = [
   ...CARTOON_ITEMS,
   ...MOVIES_A,
   ...MOVIES_B,
-  ...KDRAMA_ANIME_ITEMS,
+  ...KDRAMA_ANIME_ITEMS.filter(item=>item.category!=='anime'),
 ];
 
 export const CINEMA_CATEGORIES: Array<{
@@ -27,7 +27,6 @@ export const CINEMA_CATEGORIES: Array<{
   { id: 'cartoon', emoji: '🧸', label: ['Мультфильмы', 'Мультфильмдер'] },
   { id: 'movie', emoji: '🎬', label: ['Фильмы', 'Фильмдер'] },
   { id: 'kdrama', emoji: '🇰🇷', label: ['K-Дорамы', 'K-Дорамалар'] },
-  { id: 'anime', emoji: '🌸', label: ['Аниме', 'Аниме'] },
 ];
 
 export const cinemaCountByCategory = (cat: 'all' | 'full' | CinemaCategory) =>

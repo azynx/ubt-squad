@@ -452,7 +452,7 @@ export function DashboardHome({ language = 'kk' }: { language?: StudyLanguage } 
           <button type="button" className="db-author" onClick={() => app.setActiveTab('ielts_course')}>
             <Languages aria-hidden="true" />
             <span>
-              <strong>IELTS · A1 → C2</strong>
+              <strong>English + IELTS</strong>
               <small>{t('Нөлден band 8+ дейін', 'С нуля до band 8+')}</small>
             </span>
             <ArrowRight aria-hidden="true" />

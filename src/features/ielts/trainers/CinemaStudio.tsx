@@ -842,7 +842,7 @@ export function CinemaStudio({ onBack, update }: TrainerProps) {
         <section className="cm-custom-box">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <strong style={{ fontSize: 17 }}>
-              🎞️ {t(['Смотри любой свой полный фильм/аниме/дораму с Google Переводчиком', 'Кез келген өз толық фильміңді Google Аудармашымен көр'])}
+              🎞️ {t(['Смотри любой свой полный фильм или дораму с Google Переводчиком', 'Кез келген өз толық фильміңді Google Аудармашымен көр'])}
             </strong>
             <button type="button" className="cm-btn" style={{ minHeight: 30, padding: '0 10px' }} onClick={() => setShowCustomModal(false)}>
               <X size={14} />

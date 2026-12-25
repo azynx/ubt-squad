@@ -34,13 +34,6 @@ for(const raw of Object.values(files)){
     (x.type==='choice'?x.options?.some(o=>o.id===x.correctId):x.type==='order'?x.options?.length && x.correctOrder?.length===x.options.length && x.correctOrder.every(id=>x.options?.some(o=>o.id===id)):['demo','roleplay','recap'].includes(x.type)))) catalog.set(l.id,l)
 }
 
-const tutors = [
- {name:'Waguri',hello:'68e29648',hint:'87f5aab0',win:'4427012a',listen:'68e29648',color:'#ffbddc',lines:[['Я рядом. Не спеши!','Мен осындамын. Асықпа!'],['Давай разберём вместе.','Бірге талдап көрейік.'],['Отлично! Получилось!','Керемет! Қолыңнан келді!']]},
- {name:'Reze',hello:'3db76dcd',hint:'0f9f7bca',win:'580ce9ee',listen:'0f9f7bca',color:'#8ff6cb',lines:[['Начнём с одной фразы?','Бір сөйлемнен бастайық па?'],['Здесь есть хитрость. Проверь ещё раз.','Мұнда бір сыр бар. Қайта тексер.'],['Вот и разгадка!','Міне, шешуі табылды!']]},
- {name:'Gojo',hello:'32ae195b',hint:'812db3aa',win:'7188aa29',listen:'10911dbc',color:'#9cdaff',lines:[['Покажем класс?','Өнерімізді көрсетейік пе?'],['Разминка! Ещё попытка.','Жаттығып жатырмыз! Тағы байқап көр.'],['В яблочко!','Дәл таптың!']]},
- {name:'Levi',hello:'febfc6bf',hint:'0c6d407f',win:'e304da74',listen:'febfc6bf',color:'#e0e9ac',lines:[['Сосредоточься на фразе.','Сөйлемге назар аудар.'],['Проверь каждое слово.','Әр сөзді тексер.'],['Точно. Продолжаем.','Дұрыс. Жалғастырайық.']]}
-] as const
-
 export function ZeroStart({user,exit,next,call}:{user:string;exit:()=>void;next:()=>void;call:()=>void}){
  const {t,lang}=useIeltsLang()
  const tr=(v?:Copy)=>lang==='ru'?v?.ru:v?.kk
@@ -132,18 +125,6 @@ export function ZeroStart({user,exit,next,call}:{user:string;exit:()=>void;next:
    speakText(rate<1&&x.slowSpeechText?x.slowSpeechText:phrase,{rate,onPlayback:v=>{if(seq.current===id)mode(v)},onEnd:()=>{if(seq.current===id)mode('idle')}})
  }
  const status=voice==='listening'?t(['Слушаю…','Тыңдап тұрмын…']):voice==='waiting'?t(['Включаю микрофон…','Микрофон қосылуда…']):voice==='playing'?t(['Повторяй за мной!','Менен кейін қайтала!']):voice==='loading'?t(['Секундочку…','Бір сәт…']):heard||(idle?tr(x?.hint):'')
- const preference='squad-tutor:'+user
- const [mentor,choose]=useState(()=>{
-   try{return tutors.find(m=>m.name===localStorage.getItem(preference))??tutors[0]}catch{return tutors[0]}
- })
- const sentence=mentor.lines[ready?(correct?2:1):0]
- const [quiet,hide]=useState(()=>{try{return localStorage.getItem(preference+'-quiet')==='1'}catch{return false}})
- const [menu,expand]=useState(false)
- const select=(m:typeof tutors[number]|null)=>{
-   hide(!m);expand(false);if(m)choose(m)
-   try{localStorage.setItem(preference+'-quiet',m?'0':'1');if(m)localStorage.setItem(preference,m.name)}catch{}
- }
- const win=ready&&correct
  return <section className="sky-lesson">
    <header>
      <button onClick={exit}>← SQUAD</button>
@@ -153,21 +134,7 @@ export function ZeroStart({user,exit,next,call}:{user:string;exit:()=>void;next:
    <select className="zero-route" aria-label={t(['Урок A0','A0 сабағы'])} value={pos.id} onChange={e=>move(e.target.value,0)}>
      {[...catalog.values()].sort((a,b)=>a.id.localeCompare(b.id)).map(l=><option key={l.id} value={l.id}>{done.includes(l.id)?'✓ ':''}{l.id.toUpperCase()} · {tr(l.title)||'English'}</option>)}
    </select>
-   {x?<div className="sky-paper" data-tutor={quiet?'off':mentor.name} data-mode={active?'listen':win?'win':voice} style={{'--tone':quiet?'#ffde98':mentor.color} as React.CSSProperties}>
-     <div className="sky-city">
-       {!quiet&&<div key={mentor.name} className="studio-art" aria-hidden="true">
-         <div className="studio-print"/>
-         {Array.from({length:24},(_,i)=><i key={i} style={{left:(13*i%97)+'%',bottom:(i*41%85)+'%',animationDelay:-i*.71+'s'}}/>)}
-       </div>}
-       <button className="sky-toggle" aria-expanded={menu} onClick={()=>expand(!menu)}>{quiet?t(['Наставник','Тәлімгер']):mentor.name} ⌄</button>
-       {menu&&<div className="sky-pick">
-       {tutors.map(m=><button key={m.name} aria-pressed={!quiet&&m===mentor} onClick={()=>select(m)}>{m.name}</button>)}
-       <button aria-pressed={quiet} onClick={()=>select(null)}>{t(['Без героя','Кейіпкерсіз'])}</button></div>}
-       {!quiet&&<div className="sky-track">
-         <strong>✦ {mentor.name} <em>AI</em></strong>
-         <span key={voice+ids.join('-')}>{active?t(['Слушаю…','Тыңдап тұрмын…']):voice==='playing'?'♪  •  ♫':t([sentence[0],sentence[1]])}</span>
-       </div>}
-     </div>
+   {x?<div className="sky-paper" data-mode={active?'listen':ready&&correct?'win':voice}>
      <div className="studio-panel">
      <div className="studio-title"><strong>{tr(lesson.title)||t(['Первый звонок','Алғашқы қоңырау'])}</strong><span>{pos.i+1} / {lesson.steps.length}</span></div>
      <div className="sky-progress">{lesson.steps.map((step,i)=><i key={step.id} data-lit={i<=pos.i}/>)}</div>

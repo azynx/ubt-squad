@@ -689,7 +689,7 @@ export function WordBankPanel({
               </button>
             ))}
 
-            {(['all', 'cartoon', 'movie', 'kdrama', 'anime', 'song'] as const).map((src) => (
+            {(['all', 'cartoon', 'movie', 'kdrama', 'song'] as const).map((src) => (
               <button
                 key={src}
                 type="button"

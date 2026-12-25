@@ -81,7 +81,7 @@ export const NAV_GROUPS: NavGroup[] = [
     ru: 'Экзамены и тренажёры',
     items: [
       { id: 'unt_class', kk: 'Пробный ҰБТ (140 б.)', ru: 'Пробный ЕНТ (140 б.)', icon: School, aliases: ['mock_unt'] },
-      { id: 'ielts_course', kk: 'IELTS · дайындық', ru: 'IELTS · подготовка', icon: Languages, aliases: ['idioms'] },
+      { id: 'ielts_course', kk: 'English + IELTS', ru: 'English + IELTS', icon: Languages, aliases: ['idioms'] },
       { id: 'sat_prep', kk: 'SAT · Digital Prep', ru: 'SAT · подготовка', icon: NotebookPen },
       { id: 'trainer', kk: 'Блиц-тренажер', ru: 'Блиц-тренажёр', icon: Dumbbell },
       { id: 'history', kk: 'Қазақстан тарихы', ru: 'История Казахстана', icon: BookOpen },

@@ -1,3 +1,6 @@
+import {flushSync} from 'react-dom';
+import { PlanGallery } from './PlanGallery';
+import { EnglishPath } from './EnglishPath';
 import { ZeroStart } from './ZeroStart';
 import { explainMistake } from '../academy/explain';
 import { ExamPreview } from '../../components/courses/ExamPreview';
@@ -102,7 +105,7 @@ const REASONS: Record<PlanItem['reason'], Bi | null> = {
 
 const TOOL_CATS: Array<{ id: ToolCategory; label: Bi }> = [
   { id: 'all', label: ['Все тренажёры', 'Барлық тренажёр'] },
-  { id: 'exam', label: ['Экзамен и Моки', 'Емтихан және Мок'] },
+  { id: 'exam', label: ['Банк и баллы', 'Қор және балл'] },
   { id: 'voice', label: ['Речь и Shadowing', 'Сөйлеу және Shadowing'] },
   { id: 'readwrite', label: ['Чтение, Письмо и Сейф', 'Оқу, Жазу және Сейф'] },
   { id: 'media', label: ['Словарь, Книга и Медиа', 'Сөздік, Кітап және Медиа'] },
@@ -210,7 +213,7 @@ function latestMockBand(mocks: IeltsProgress['mocks'] | undefined, part: 'listen
 
 export function IeltsCourseMain({ startWithIdioms = false }: { startWithIdioms?: boolean } = {}) {
   const { t, lang } = useIeltsLang();
-  const [entry, setEntry] = useState<"choose"|"zero"|"exam">("choose");
+  const [entry, changeEntry] = useState<"choose"|"zero"|"english"|"exam">("choose");
   const [uid, setUid] = useState<string | null>(auth.currentUser?.uid ?? null);
   const [access, setAccess] = useState<IeltsAccess>({ hasAccess: false, isAdmin: false, signedIn: false });
   const [checking, setChecking] = useState(false);
@@ -226,10 +229,17 @@ export function IeltsCourseMain({ startWithIdioms = false }: { startWithIdioms?:
   const [mode, setMode] = useState<'plan' | 'all'>('plan');
   const [toolCat, setToolCat] = useState<ToolCategory>('all');
   const [toast, showToast] = useToast();
-  const [tab, setTab] = useState(0);
+  const [tab, changeTab] = useState(0);
+  function reveal(update:()=>void){
+    const doc=document as Document & {startViewTransition?:(fn:()=>void)=>unknown}
+    if(!doc.startViewTransition||window.matchMedia('(prefers-reduced-motion: reduce)').matches){update();return}
+    doc.startViewTransition(()=>flushSync(update))
+  }
+  const setEntry=(next:typeof entry)=>reveal(()=>{changeEntry(next);if(next==='exam')changeTab(2)})
+  const setTab=(next:number)=>reveal(()=>changeTab(next))
   const hub = useRef<HTMLDivElement>(null);
   function showProgram() {
-    setTab(1);
+    changeTab(1);
     hub.current?.scrollIntoView({block:'start'});
   }
 
@@ -340,7 +350,7 @@ export function IeltsCourseMain({ startWithIdioms = false }: { startWithIdioms?:
     const lesson = LESSON_BY_ID.get(view.id);
     if (lesson) {
       const position = order.findIndex((item) => item.id === lesson.id);
-      const after = position >= 0 ? order[position + 1] : undefined;
+      const after = entry==='english'?undefined:position >= 0 ? order[position + 1] : undefined;
       return (
         <div className="il">
           <PaidItem key={lesson.id} pack="lessons" item={lesson} onBack={home} onLocked={() => locked(t(lesson.title))}>
@@ -544,8 +554,8 @@ export function IeltsCourseMain({ startWithIdioms = false }: { startWithIdioms?:
       id: 'cinema', category: 'media', badge: `IMAX · 16 ПОЛНЫХ HD`, featured: true,
       icon: <Clapperboard />, tone: 'green', title: t(['SQUAD IMAX: Полные Фильмы и Мульты', 'SQUAD IMAX: Толық Фильмдер мен Мультфильмдер']),
       text: [
-        '16 полных HD-фильмов и 3D-мультфильмов с живыми субтитрами + 37 популярных хитов (фильмы, K-дорамы, аниме) и загрузчик своих .MP4/.SRT. Клик по слову ставит паузу и открывает Google Переводчик (KZ/RU).',
-        '16 толық HD-фильм мен 3D-мультфильм тірі субтитрмен + 37 танымал хит (фильм, K-дорама, аниме) және өз .MP4/.SRT жүктегіші. Сөзді бассаң — пауза + Google Аудармашы (KZ/RU).',
+        '16 полных HD-фильмов и 3D-мультфильмов с живыми субтитрами + подборка фильмов и дорам и загрузчик своих .MP4/.SRT. Клик по слову ставит паузу и открывает Google Переводчик (KZ/RU).',
+        '16 толық HD-фильм мен 3D-мультфильм тірі субтитрмен + фильмдер мен дорамалар топтамасы және өз .MP4/.SRT жүктегіші. Сөзді бассаң — пауза + Google Аудармашы (KZ/RU).',
       ],
       meta: ['16 полных HD', `${CINEMA_ITEMS.length} лент · .MP4/.SRT`, 'Google Translate KZ/RU'],
     },
@@ -642,39 +652,44 @@ export function IeltsCourseMain({ startWithIdioms = false }: { startWithIdioms?:
     ],
   ];
 
+  if(entry==='english')return <div className="il sq-panel"><LangToggle/>
+    <EnglishPath key={uid??'guest'} user={uid??'guest'} exit={()=>setEntry('choose')} zero={()=>setEntry('zero')}
+      book={()=>go({name:'book'})} lesson={id=>openLesson(LESSON_BY_ID.get(id)!)}/>
+  </div>
   if (entry === 'zero') return <div className="il"><div className="il-view">
     <LangToggle />
-    <ZeroStart key={uid ?? 'guest'} user={uid ?? 'guest'} exit={()=>setEntry('choose')}
-      next={()=>{setEntry('exam');setTab(0);openLesson(LESSON_BY_ID.get('f1')!)}}
+    <ZeroStart key={uid ?? 'guest'} user={uid ?? 'guest'} exit={()=>setEntry('english')}
+      next={()=>{setEntry('english');openLesson(LESSON_BY_ID.get('f1')!)}}
       call={()=>go({name:'call'})}/>
   </div></div>;
 
   return (
     <div className="il">
-      <div className="il-view">
+      <div key={entry+tab} className="il-view sq-panel">
         <div className="il-between" ref={hub} style={{scrollMarginTop:95}}>
-          <strong className="se-logo">SQUAD <em>ENGLISH</em></strong><LangToggle />
+          {entry==='exam'?<button className="il-chip" onClick={()=>setEntry('choose')}>← English / IELTS</button>:<strong className="se-logo">SQUAD <em>ACADEMY</em></strong>}<LangToggle />
         </div>
-        <nav className="se-tabs" aria-label="SQUAD English">
+        {entry==="exam"&&<nav className="se-tabs" aria-label="SQUAD English">
           {[t(['Сегодня','Бүгін']),t(['Программа','Бағдарлама']),t(['Практика','Жаттығу'])].map((x,i)=>
             <button key={i} aria-pressed={tab===i} onClick={()=>setTab(i)}>{x}</button>)}
-        </nav>
-        {tab===0 && !diagnostic && entry==='choose' ? <section className="se-start">
+        </nav>}
+        {entry==='choose' ? <><section className="se-start">
           <h1>{t(['С чего начнём?', 'Неден бастаймыз?'])}</h1>
           <div className="il-grid-2">
-            <button onClick={()=>setEntry('zero')}>
-              <small>A0 · 01</small><b>{t(['Английский с нуля','Ағылшын тілі нөлден'])}</b>
-              <span>{t(['Первый звонок · учимся знакомиться','Алғашқы қоңырау · танысуды үйренеміз'])}</span>
-              <strong>Hi! I’m Sam. ↗</strong>
+            <button onClick={()=>setEntry('english')}>
+              <span className="path-art" aria-hidden="true"><i>Hi!</i><i>Aa</i></span><small>A0 → C2</small><b>English</b>
+              <span>{t(['Слова, грамматика и книги по уровням','Деңгей бойынша сөздер, грамматика және кітаптар'])}</span>
+              <strong>{t(['Открыть курс','Курсты ашу'])} ↗</strong>
             </button>
-            <button onClick={()=>setEntry('exam')}>
-              <small>IELTS · READING</small><b>{t(['Готовлюсь к IELTS','IELTS-ке дайындаламын'])}</b>
-              <span>{t(['Три вопроса с разбором и диагностика','Талдауы бар үш сұрақ және диагностика'])}</span>
-              <strong>True or False? ↗</strong>
+            <button onClick={()=>{setEntry('exam')}}>
+              <span className="path-art" aria-hidden="true"><i>✓</i><i>7.0</i></span><small>ACADEMIC</small><b>IELTS</b>
+              <span>{t(['4 навыка, пробники и разбор ошибок','4 дағды, сынақтар және қатемен жұмыс'])}</span>
+              <strong>{t(['К практике','Жаттығуға'])} ↗</strong>
             </button>
           </div>
-        </section> : tab===0 && <>
-        <button className="il-chip" onClick={()=>setEntry('zero')}>A0 · {t(['С нуля','Нөлден'])}</button>
+        </section>
+        <PlanGallery active={access.hasAccess} english={()=>setEntry('english')} exam={()=>access.hasAccess?setEntry('exam'):locked()}/>
+        </> : tab===0 && <>
         {!diagnostic ? (
           <header className="il-hero">
             <div className="il-hero-copy">
@@ -839,43 +854,23 @@ export function IeltsCourseMain({ startWithIdioms = false }: { startWithIdioms?:
 
         </details>
         </>}
-        {tab===2 && <section className="il-stack--lg">
-          <div className="il-stack">
-        <button type="button" className="il-academy-entry" onClick={() => go({ name: 'academy' })}>
-          <span><small>SQUAD ACADEMY · IELTS READING</small>
-            <strong>{t(['Практика чтения', 'Оқу жаттығулары'])}</strong>
-            {t(['7 уроков · 30 заданий с разбором', '7 сабақ · талдауы бар 30 тапсырма'])}
-          </span>
-          <ArrowRight aria-hidden="true" />
-        </button>
-
-            <button className="il-chip il-chip--tone" data-tone="pink" onClick={() => go({name:'idioms'})}>
-              {t(['Идиомы','Идиомалар'])} · {IDIOMS.length} <ArrowRight />
-            </button>
-          </div>
+        {entry==='exam'&&tab===2 && <section className="il-stack--lg">
+          <section className="il-stack--lg">
+            <h1 className="il-h2">IELTS · {t(['Практика','Жаттығу'])}</h1>
+            <div className="il-tools">{tools.filter(v=>['reading','listening','writing','speaking'].includes(v.id)).map(v=>
+              <button key={v.id} className="il-tool" data-tone={v.tone} onClick={()=>go({name:v.id})}>
+                <span className="il-tool-icon">{v.icon}</span><strong>{v.id[0].toUpperCase()+v.id.slice(1)}</strong>
+              </button>)}</div>
+            <button className="il-academy-entry" onClick={()=>go({name:'mock'})}><span><small>FULL MOCK TEST</small>
+              <strong>{t(['Полный экзамен','Толық емтихан'])}</strong>{t(['После сдачи выбери «Только ошибки» для разбора.','Сынақтан кейін «Тек қателер» сүзгісін таңда.'])}</span><ArrowRight/></button>
+            <button className="il-chip" onClick={()=>go({name:'academy'})}>Reading Express · 7 {t(['уроков','сабақ'])} →</button>
+          </section>
           <div className="il-stack--lg">
-        {/* ---------- Trainers & Studios ---------- */}
-        <section className="il-stack--lg" aria-labelledby="il-tools-title">
-          <div className="il-between">
-            <div className="il-stack">
-              <h2 className="il-h2" id="il-tools-title">
-                {t(['Студия и тренажёры: ', 'Студия мен тренажёрлар: '])}
-                <Annot mark="underline" color="var(--b-pink)">{t(['полная подготовка', 'толық дайындық'])}</Annot>
-              </h2>
-              <p className="il-muted">{t(['Первое задание, Mock №1 и 3 трека Shadowing открыты бесплатно.', 'Алғашқы тапсырма, Mock №1 және 3 Shadowing трегі тегін ашық.'])}</p>
-            </div>
-          </div>
-
-          <div className="il-seg" role="tablist" aria-label={t(['Фильтр тренажёров', 'Тренажёр сүзгісі'])}>
-            {TOOL_CATS.map((c) => (
-              <button key={c.id} type="button" role="tab" aria-pressed={toolCat === c.id} onClick={() => setToolCat(c.id)}>
-                {t(c.label)}
-              </button>
-            ))}
-          </div>
-
+          <section className="il-stack">
+          <h2 className="il-h3">{t(['Дополнительная практика','Қосымша жаттығулар'])}</h2>
+          <div className="il-seg">{TOOL_CATS.map(c=><button key={c.id} aria-pressed={toolCat===c.id} onClick={()=>setToolCat(c.id)}>{t(c.label)}</button>)}</div>
           <div className="il-tools">
-            {visibleTools.map((tool) => (
+            {visibleTools.filter(v=>!['reading','listening','writing','speaking','mock'].includes(v.id)).map((tool) => (
               <button
                 key={tool.id}
                 type="button"
@@ -918,8 +913,7 @@ export function IeltsCourseMain({ startWithIdioms = false }: { startWithIdioms?:
           </div>
         </section>}
       </div>
-      {tab===1 && <div className="il-view">
-        <button className="il-academy-entry" onClick={()=>setEntry('zero')}>A0 · {t(['Первый звонок','Алғашқы қоңырау'])} <ArrowRight /></button>
+      {entry==="exam"&&tab===1 && <div className="il-view">
       <section className="il-stack--lg" style={{padding:16}} aria-labelledby="il-program-title">
         <div className="il-between">
           <div className="il-stack">

@@ -543,7 +543,7 @@ export const CoursesHub: React.FC = () => {
                 </span>
               </div>
               <h4 className="text-xl sm:text-2xl font-black text-white group-hover:text-pink-300 transition-colors">
-                IELTS · A1 → C2
+                English + IELTS
               </h4>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium">
                 {tr(
