@@ -21,7 +21,7 @@ export function packedClient(req: IncomingMessage, res: ServerResponse, next: ()
   else pipeline(stream, createGunzip(), res, finish);
 }
 
-// Keep both asset handlers together for incremental AI Studio imports.
+// Support packed textbooks alongside the original JSON URLs.
 import { readFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { brotliDecompress, brotliDecompressSync } from 'node:zlib'

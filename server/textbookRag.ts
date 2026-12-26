@@ -9,7 +9,7 @@
  * - Never invents pages, authors, quotes, or formulas.
  */
 import fs from 'fs';
-import { readTextbook } from './packedClient.ts';
+import { readTextbook } from './packedCourses.ts';
 import path from 'path';
 import { invokeAiGateway } from './aiGateway';
 

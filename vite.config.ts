@@ -1,4 +1,4 @@
-import { packedClient } from './server/packedClient';
+import { packedClient } from './server/packedClient.ts';
 import { defineConfig, type Plugin } from 'vite';
 import express from 'express';
 import { registerEduLibrary } from './server/eduLibrary.ts';

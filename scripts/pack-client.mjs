@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, writeFileSync, unlinkSync } from 'node:fs';
 import { gzipSync, gunzipSync } from 'node:zlib';
 
+// Only Vite output is packed. Source files and public media remain untouched.
 let saved = 0;
 for (const name of readdirSync('dist/assets')) {
   if (!/^[\w.-]+\.(js|css)$/.test(name)) continue;

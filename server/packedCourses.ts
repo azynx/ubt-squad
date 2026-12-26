@@ -1,1 +1,1 @@
-export { serveCourse, readTextbook } from './packedClient';
+export { serveCourse, readTextbook } from './packedClient.ts';
