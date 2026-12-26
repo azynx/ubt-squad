@@ -40,9 +40,10 @@ async function start(){
  stream.end()
  await read
  if(current!==manifest.length)throw Error('Missing release files')
- const child=fork(path.join(dir,'runtime/server.cjs'),[],{cwd:dir,env:{...process.env,NODE_ENV:'production',NODE_PATH:require.resolve.paths('firebase-admin').join(path.delimiter)}})
+ const child=fork(path.join(dir,'runtime/server.cjs'),[],{cwd:dir,env:{...process.env,NODE_ENV:'production',NODE_PATH:path.join(__dirname,'node_modules')}})
  for(const sig of ['SIGINT','SIGTERM'])process.on(sig,()=>child.kill(sig))
  child.on('exit',code=>process.exit(code??1))
 }
 start().catch(err=>{console.error(err);process.exit(1)})
+
 
