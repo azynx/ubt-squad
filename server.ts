@@ -1,3 +1,4 @@
+import { packedClient } from './server/packedClient';
 import { serveCourse } from './server/packedCourses';
 import express from 'express';
 import crypto from 'crypto';
@@ -59,7 +60,8 @@ dotenv.config();
 
 const app = express();
 app.use('/courses', serveCourse);
-const PORT = process.env.PORT && process.env.PORT !== '8080' ? Number(process.env.PORT) : 3000;
+const PORT = process.env.NODE_ENV !== 'production' && process.env.PORT === '8080'
+  ? 3000 : Number(process.env.PORT || 3000);
 
 // Authenticate before parsing large uploads or invoking resource-consuming handlers.
 app.use('/api', (req, res, next) => {
@@ -886,6 +888,7 @@ async function start() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
+    app.use(packedClient);
     app.use(express.static(distPath));
     // Files from public/ are not copied into dist (see vite.config.ts), so serve them from public/.
     app.use(express.static(path.join(process.cwd(), 'public')));

@@ -20,8 +20,8 @@
     "dev": "tsx server.ts",
     "test:planner": "tsx --test tests/planner.test.ts",
     "test:planner:browser": "tsx tests/planner-browser.test.ts",
-    "build": "tsx scripts/build-history-bc-resource-pin.ts && tsx scripts/build-batch-catalog.ts && vite build && esbuild server.ts --bundle --platform=node --format=cjs --external:firebase-admin --external:@napi-rs/canvas --external:vite --inject:scripts/import-meta-url-shim.mjs --define:import.meta.url=importMetaUrl --minify --keep-names --legal-comments=none --outfile=dist/server.cjs && node scripts/copy-pdf-worker.mjs",
-    "start": "node dist/server.cjs",
+    "build": "tsx scripts/build-history-bc-resource-pin.ts && tsx scripts/build-batch-catalog.ts && vite build && esbuild server.ts --bundle --platform=node --format=cjs --external:firebase-admin --external:unpdf --external:vite --inject:scripts/import-meta-url-shim.mjs --define:import.meta.url=importMetaUrl --minify --keep-names --legal-comments=none --outfile=dist/server.cjs && node scripts/pack-client.mjs",
+    "start": "node -e \"process.env.NODE_ENV='production';require('./dist/server.cjs')\"",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsx scripts/build-history-bc-resource-pin.ts && tsx scripts/build-batch-catalog.ts && tsc --noEmit",
@@ -86,11 +86,11 @@
     "test:edtech": "tsx --test tests/edtech-ecosystem.test.ts"
   },
   "dependencies": {
-    "@napi-rs/canvas": "0.1.80",
     "firebase-admin": "^14.5.0",
-    "ts-fsrs": "^6.0.1"
+    "unpdf": "3.1.0"
   },
   "devDependencies": {
+    "ts-fsrs": "^6.0.1",
     "@google/genai": "^2.4.0",
     "@tailwindcss/vite": "^4.3.3",
     "@types/canvas-confetti": "^1.9.0",

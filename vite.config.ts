@@ -1,3 +1,4 @@
+import { packedClient } from './server/packedClient';
 import { defineConfig, type Plugin } from 'vite';
 import express from 'express';
 import { registerEduLibrary } from './server/eduLibrary.ts';
@@ -30,6 +31,9 @@ function nonBlockingEntryCss(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [{
+    name: 'preview-packed-client',
+    configurePreviewServer(server) { server.middlewares.use(packedClient); },
+  }, {
     name: 'local-textbook-preview',
     apply: 'serve',
     configureServer(server) {

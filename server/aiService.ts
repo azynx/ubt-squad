@@ -1,6 +1,6 @@
 import { GoogleGenAI, Type } from '@google/genai';
 import dotenv from 'dotenv';
-import { PDFParse } from 'pdf-parse';
+
 import mammoth from 'mammoth';
 
 dotenv.config();
@@ -107,9 +107,8 @@ export async function extractTextFromFile(
   // 2. PDF
   if (mimeType.includes('pdf') || lowerName.endsWith('.pdf')) {
     try {
-      const parser = new PDFParse({ data: buffer });
-      const pdfData = await parser.getText();
-      await parser.destroy();
+      const { extractText } = await import('unpdf');
+      const pdfData = await extractText(new Uint8Array(buffer), { mergePages: true });
       const text = pdfData.text?.trim();
       if (text && text.length > 50) {
         return text;
