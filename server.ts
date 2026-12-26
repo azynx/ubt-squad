@@ -1,5 +1,4 @@
-import { packedClient } from './server/packedClient';
-import { serveCourse } from './server/packedCourses';
+import { packedClient, serveCourse } from './server/packedClient';
 import express from 'express';
 import crypto from 'crypto';
 import { askAliTutor, askAliVisual, parseTutorRequest, takeTutorRequest } from './server/aliTutor';
