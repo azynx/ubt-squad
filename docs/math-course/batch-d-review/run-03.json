@@ -1,0 +1,208 @@
+{
+  "run": 3,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/triangle_congruence",
+      "name": "Үшбұрыштар теңдігінің белгілері"
+    },
+    {
+      "skillId": "math@2026/skill/triangle_similarity",
+      "name": "Үшбұрыштар ұқсастығының белгілері"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_d_triangle_congruence_01_v1",
+      "revision": 2,
+      "contentDigest": "9a42f115de94e0c7afd05e1f83fbc3b31c6cd3a6bbea66967472974ac23115e5"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_02_v1",
+      "revision": 2,
+      "contentDigest": "0eaaa98c945ac2c167f13f022efbc64201c1ed65ae32657835031f980df27e7c"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_03_v1",
+      "revision": 2,
+      "contentDigest": "f4e2b07c5bf02160a874f7c85fc07b26b49d9b3a75ba5302ad31011b4bd1cc67"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_04_v1",
+      "revision": 2,
+      "contentDigest": "707eae0901efc15f4e1b21088d1da1460b5ffedeff1c7e5696f204c3ca43cb69"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_07_v1",
+      "revision": 3,
+      "contentDigest": "0074854e41ffcfcc7fe4f126ef5fd4b4eaf3a391f226118d8ca82319c2d72255"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_10_v1",
+      "revision": 2,
+      "contentDigest": "7a614dd641cc8b686d9da528f5375f7c8fb153f8680a09568199a615eeea535e"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_05_v1",
+      "revision": 2,
+      "contentDigest": "33c5bb7e23ef6aa59b02b93bea69293e84a594892ff6509970d9e15159e904b9"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_d_triangle_congruence_01_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_02_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_07_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_01_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_02_v1",
+      "type": "triangle"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_d_triangle_congruence_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "9a42f115de94e0c7afd05e1f83fbc3b31c6cd3a6bbea66967472974ac23115e5"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "0eaaa98c945ac2c167f13f022efbc64201c1ed65ae32657835031f980df27e7c"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f4e2b07c5bf02160a874f7c85fc07b26b49d9b3a75ba5302ad31011b4bd1cc67"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "707eae0901efc15f4e1b21088d1da1460b5ffedeff1c7e5696f204c3ca43cb69"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5265f61e3437b76fe2d69bedfc2b1a35553f6bb67cc51bc95cce424ca06ee722"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "01d939209a89cad05fc1992c3a208f7e19cf7b7fdc60045d29cbe7e0c788d204"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_07_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "0074854e41ffcfcc7fe4f126ef5fd4b4eaf3a391f226118d8ca82319c2d72255"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7e55bd2d14261e1ddb5aad4342a09d3c5fd0cb451ae29d461aea218cdab3051e"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "29a49d109ee2a974e67692843d88430080d790abd801ae3f81ec8b1e00b7214f"
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "7a614dd641cc8b686d9da528f5375f7c8fb153f8680a09568199a615eeea535e"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "057ac1cb45111c7df14939b2fc5b088d711508ee0302d8f252df07f0a6545e82"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9905a91de1d2802d6925f5361d2beb022bf9853d2ef39a9df00ac39d2d0e3772"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1bfa73a64df0481d60d6645a0585f0d1c9749b474961a6201161fc2fae2845a5"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6d3b7ed2858049c1468f1c7fb23594a846c0b347890e85c22f95b3489990d76e"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "33c5bb7e23ef6aa59b02b93bea69293e84a594892ff6509970d9e15159e904b9"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0a7b8d5d8c159a13772c5f975e1b55ed2645b4cdfba99d9d35f4002bbdeedff0"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "40031d6b5192ec790e57abd108326ec2aa4332199d1b4368cb96c980141ade0d"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1729923c784257772d0bcb178d0748f2aa157c43769756d0ef228cc1cd5b8025"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "fb1746f810f734830db45d951864803f6c578a089653b95c1b2b071039ae96a9"
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c82e977884e272c492811850410cc75fe45ad30c78fda23ed04247696b8e5af2"
+    }
+  ]
+}

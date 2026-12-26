@@ -1,0 +1,263 @@
+{
+  "run": 9,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/cylinder_surface_volume",
+      "name": "Цилиндрдің бетінің ауданы және көлемі"
+    },
+    {
+      "skillId": "math@2026/skill/cone_surface_volume",
+      "name": "Конустың бетінің ауданы және көлемі"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_e_cylinder_surface_volume_01_v1",
+      "revision": 2,
+      "contentDigest": "8fc261c64e18de7db96dffc9035282b55975660875321bae3b8d5d77ab4cbcd9"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_02_v1",
+      "revision": 2,
+      "contentDigest": "da81265de4ba60f39652d37febeb943be71855f218182dd9942917e39fbcde0b"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_03_v1",
+      "revision": 2,
+      "contentDigest": "e21f136c4a4b1f11225af2cce93aa1ce7e1b826b678b0d40d36ca5d70106d92c"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_04_v1",
+      "revision": 2,
+      "contentDigest": "219be451dda02ae38c992ef8bee64d3b4025107b3d76a3c3381c96529a1f97f2"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_05_v1",
+      "revision": 2,
+      "contentDigest": "be7c2d01c35e44d89ef36ca169992932e92c975042bb15f88135bc73a9257e9f"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_06_v1",
+      "revision": 2,
+      "contentDigest": "96d057856153c0608026207b07a564d02eb21ef4de67efae218e3963deb9e577"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_07_v1",
+      "revision": 2,
+      "contentDigest": "2d31f2cca0b03435d1d1a19a86f4c7e609eec2a1d0209482217b970a646e8163"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_09_v1",
+      "revision": 2,
+      "contentDigest": "be0feeae5d5e62143ea61e10c5fed81755b91da8cb4391d77cd6b74b8794ba6f"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_10_v1",
+      "revision": 2,
+      "contentDigest": "7c549893e9f58a1a291f7e6cfc32c586aca4f5a0b08be77f0aeb23938e4964ac"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_01_v1",
+      "revision": 2,
+      "contentDigest": "4de10ee2b91acfdf83249a92686b43f72fc4a52bd51ae0d92f5106c7f8ba2078"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_02_v1",
+      "revision": 2,
+      "contentDigest": "ff165ac197a3a19455f154fab782d06a764bf37e9c8f3fbb5a5a83d669b6c9ef"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_03_v1",
+      "revision": 2,
+      "contentDigest": "424ab58b818a7bbcd6dedc5e102f7128b99bbe5b721aeebf59867a3d087c9cdd"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_04_v1",
+      "revision": 2,
+      "contentDigest": "7d4abdc1c3ada410a3b90a8a6f93842084a886908d45c7bda89cb4f7ba6f2618"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_05_v1",
+      "revision": 2,
+      "contentDigest": "27ec829aca95ac694751e9a26136beabe4425716297972534f686605603a5d03"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_06_v1",
+      "revision": 2,
+      "contentDigest": "bbd2a8445382865002291f362d2dd1ddb6729ba3cde1e3a1ef951dcf73471154"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_07_v1",
+      "revision": 3,
+      "contentDigest": "f467138108b5490a132f3b350dddeefc55de7d1389ff0e36fd086f226ec6db70"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_09_v1",
+      "revision": 2,
+      "contentDigest": "55caf53f662fbe45c59d4bf7120798dfb5eac676def91819004cf1f95504b99a"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_10_v1",
+      "revision": 2,
+      "contentDigest": "544087c2ba68c693444efb5032266b4ad0134f5a09fca1616d5eab8a4247f7dc"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_e_cylinder_surface_volume_01_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_02_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_01_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_02_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_07_v1",
+      "type": "solid"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_e_cylinder_surface_volume_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "8fc261c64e18de7db96dffc9035282b55975660875321bae3b8d5d77ab4cbcd9"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "da81265de4ba60f39652d37febeb943be71855f218182dd9942917e39fbcde0b"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "e21f136c4a4b1f11225af2cce93aa1ce7e1b826b678b0d40d36ca5d70106d92c"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "219be451dda02ae38c992ef8bee64d3b4025107b3d76a3c3381c96529a1f97f2"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "be7c2d01c35e44d89ef36ca169992932e92c975042bb15f88135bc73a9257e9f"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "96d057856153c0608026207b07a564d02eb21ef4de67efae218e3963deb9e577"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "2d31f2cca0b03435d1d1a19a86f4c7e609eec2a1d0209482217b970a646e8163"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d37b24151b0dfb5f55e5796af93865d8e2417614e7864f99b692c8f649452b1f"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "be0feeae5d5e62143ea61e10c5fed81755b91da8cb4391d77cd6b74b8794ba6f"
+    },
+    {
+      "id": "cf_math_e_cylinder_surface_volume_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "7c549893e9f58a1a291f7e6cfc32c586aca4f5a0b08be77f0aeb23938e4964ac"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "4de10ee2b91acfdf83249a92686b43f72fc4a52bd51ae0d92f5106c7f8ba2078"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "ff165ac197a3a19455f154fab782d06a764bf37e9c8f3fbb5a5a83d669b6c9ef"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "424ab58b818a7bbcd6dedc5e102f7128b99bbe5b721aeebf59867a3d087c9cdd"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "7d4abdc1c3ada410a3b90a8a6f93842084a886908d45c7bda89cb4f7ba6f2618"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "27ec829aca95ac694751e9a26136beabe4425716297972534f686605603a5d03"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "bbd2a8445382865002291f362d2dd1ddb6729ba3cde1e3a1ef951dcf73471154"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_07_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "f467138108b5490a132f3b350dddeefc55de7d1389ff0e36fd086f226ec6db70"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ecd5ce1c2d3dbffb31b5104e2362c57134579fa339800adef2bdf5a584e576e2"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "55caf53f662fbe45c59d4bf7120798dfb5eac676def91819004cf1f95504b99a"
+    },
+    {
+      "id": "cf_math_e_cone_surface_volume_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "544087c2ba68c693444efb5032266b4ad0134f5a09fca1616d5eab8a4247f7dc"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "run": 7,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/irrational_equations",
+      "name": "Иррационал теңдеулер және бөгде түбірлер"
+    },
+    {
+      "skillId": "math@2026/skill/exponential_equations",
+      "name": "Бір негізге келтірілетін көрсеткіштік теңдеулер"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_b_irrational_equations_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "04dd9da9b35d716d1beb282e990031ec1e4edf63cf0707da67104a9693c49e84"
+    },
+    {
+      "id": "cf_math_b_irrational_equations_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "91a72508ac570d5d940edf25a5a08f5e8ec8bea2c2161a8a0267e85573285ddb"
+    },
+    {
+      "id": "cf_math_b_irrational_equations_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6004e14a2aad1637893123c15db2d7fda60d53cf99fa3c569999ec3cb3297112"
+    },
+    {
+      "id": "cf_math_b_irrational_equations_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "654044b1d1e36df3898411f88b05797e2e05c32bda0de88a472869b82eff4466"
+    },
+    {
+      "id": "cf_math_b_irrational_equations_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a29844e06fbf1539efeab048d495bae4605ff5d8493f6f3045721cfc0a85af57"
+    },
+    {
+      "id": "cf_math_b_irrational_equations_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "70d67b4d29f16af64dd6eee0dd0a7c5e97fa94c7538ad5545e57e7f56cb2c02c"
+    },
+    {
+      "id": "cf_math_b_irrational_equations_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "242aa8680b538c65c60675765cafde555dd91755bcdb672ec4429188bcc60e8b"
+    },
+    {
+      "id": "cf_math_b_irrational_equations_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7d018831cfa67daf5a329481091e7b32f59452123a594a8c36c5d21dfef58e81"
+    },
+    {
+      "id": "cf_math_b_irrational_equations_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cd304bb9b37223e1b5747267ec4e34ec44a0de12efec19ae08e7f510da299b94"
+    },
+    {
+      "id": "cf_math_b_irrational_equations_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5ce74dc2d88e8ab7d8b5b5c445cf4890630d29e7a94c78844518ce0457c599a6"
+    },
+    {
+      "id": "cf_math_b_exponential_equations_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8f9d10d6bdea8625055eb2e9fddb0776987111d61e9136cf90c9dfdecb3151f2"
+    },
+    {
+      "id": "cf_math_b_exponential_equations_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5a4fec0330538d27f39e15158e013cbe487ee2c4c762db9a45de59b778063ecc"
+    },
+    {
+      "id": "cf_math_b_exponential_equations_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "866ae8412ab5a50b6c2f85cd1245e24733c9650cdc9e5b7adf88bd343e64d464"
+    },
+    {
+      "id": "cf_math_b_exponential_equations_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ab524110312444a8bbf9302a25e4638748f91dbb4766e65690966c9b39c0816d"
+    },
+    {
+      "id": "cf_math_b_exponential_equations_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6318d63d89d0af360180659b86900ef27e95663d388abc6496fc92c6796b8b7b"
+    },
+    {
+      "id": "cf_math_b_exponential_equations_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "234c74cb265219d3e7290db1692433b19bafce56e4361606e9efbc8211b1f951"
+    },
+    {
+      "id": "cf_math_b_exponential_equations_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2f6b4cc1a5f42e0f88400b3e67aa8bd084363c776a634764ad240394109558b7"
+    },
+    {
+      "id": "cf_math_b_exponential_equations_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f0680e6e19d42643c6477be6a21080a3e8f10147d64ab9660d04500e1f6fa4ad"
+    },
+    {
+      "id": "cf_math_b_exponential_equations_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "437064b7cd59a37802deedd73b8359fb53d12d499d7c55d843c362e1d431c86e"
+    },
+    {
+      "id": "cf_math_b_exponential_equations_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "572e0191f11cf1e3ca72e01316c4d72a47febc479de724fa59cf9b2d15ba5740"
+    }
+  ]
+}

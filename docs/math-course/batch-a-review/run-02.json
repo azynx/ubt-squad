@@ -1,0 +1,157 @@
+{
+  "run": 2,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/simplifying_radicals",
+      "name": "Түбірлерді ықшамдау"
+    },
+    {
+      "skillId": "math@2026/skill/radical_operations",
+      "name": "Түбірлерге амалдар қолдану"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_a_radical_operations_10_v1",
+      "revision": 2,
+      "contentDigest": "47fbec109ec1c4804165e313266bcfd1120651ffaf1a9421321d280ae6a238a8"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_a_simplifying_radicals_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3f085703ce9f36bd2de456458076e2ad7e66534585be25a85ee962ab4be4efe7"
+    },
+    {
+      "id": "cf_math_a_simplifying_radicals_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "dab781eb84dcccd5f1e43002b5a765e4bae0767a3b311084e9e2d1c6656c1f2a"
+    },
+    {
+      "id": "cf_math_a_simplifying_radicals_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e45a8765df48bc69d792b1ff1301653eaeee62c62f13b9ad63ea0d1bfeb637e8"
+    },
+    {
+      "id": "cf_math_a_simplifying_radicals_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4171ef165f046fdbc42151bf22f34146b210d03af1e0435159658edbbe3044b7"
+    },
+    {
+      "id": "cf_math_a_simplifying_radicals_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f226c082bd2198133da264a8f1e3418557de8ef53a44bcedf546d6f530987ddc"
+    },
+    {
+      "id": "cf_math_a_simplifying_radicals_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "08475c80f344e444e3c8c543e67eb1a3cd626004f05b7b911b9ce4fe402f0150"
+    },
+    {
+      "id": "cf_math_a_simplifying_radicals_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "35b8c6a9c4d84e83775bdec36aebdf944e2ba106dd79ace06015173b35ebbd3a"
+    },
+    {
+      "id": "cf_math_a_simplifying_radicals_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8af53c8bf86fb0350c0e9fdd1c5c25cd3b16501a76fe6a308686820116bf4940"
+    },
+    {
+      "id": "cf_math_a_simplifying_radicals_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a415b15612598b4b1b69a86b2df94f995eb1376f7b514fddf7c4a79dfb706f8c"
+    },
+    {
+      "id": "cf_math_a_simplifying_radicals_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "fb936659ea516e0a1cada09be03b81360e7fb9bd0810b32c198c628db91549b1"
+    },
+    {
+      "id": "cf_math_a_radical_operations_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c9eb83b36095979d376207cac7c391a72d11d5bf1f2c1948bb350ead1d3968bd"
+    },
+    {
+      "id": "cf_math_a_radical_operations_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "082affd3d5a2029f95d522e98949487673cc3ff116ba4d73f1f1de723ecbe544"
+    },
+    {
+      "id": "cf_math_a_radical_operations_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c2f7f3ed0d0189ced96946079a9182ed27b5b182dea30e0540032d964652e624"
+    },
+    {
+      "id": "cf_math_a_radical_operations_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3324d604a187923a816ada91e9d630e022cf554f0c748b8f0073ef561386913c"
+    },
+    {
+      "id": "cf_math_a_radical_operations_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4654ba9131041a913ef34d1d474e2df81ad59b9b6ffbd26c2d678117241d5eca"
+    },
+    {
+      "id": "cf_math_a_radical_operations_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9a7fa22a2a75d76b3a73d3068b1cf848dba06c57a5c93ac4587b590b2526302e"
+    },
+    {
+      "id": "cf_math_a_radical_operations_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a26b2ecb090152581a75de560908491937a6d6430e402eb59ff8517a8bc06043"
+    },
+    {
+      "id": "cf_math_a_radical_operations_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7cb651b218b4a4169f8a60ce14a251a9defd7b7bcca15de8dc83d7d051fc21b0"
+    },
+    {
+      "id": "cf_math_a_radical_operations_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a7d5c40337e924dd8429f4091964db6da6b948f52d7ce6212bdd74b6f1fe51f1"
+    },
+    {
+      "id": "cf_math_a_radical_operations_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "47fbec109ec1c4804165e313266bcfd1120651ffaf1a9421321d280ae6a238a8"
+    }
+  ]
+}

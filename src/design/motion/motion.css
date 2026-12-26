@@ -1,0 +1,98 @@
+/* Motion kit visuals (see Motion.tsx). */
+
+/* A counting number takes the look of the text around it, whatever span rules the host has. */
+.mo-num {
+  display: inline !important;
+  margin: 0 !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  text-transform: inherit !important;
+  color: inherit !important;
+  font-variant-numeric: tabular-nums;
+}
+.mo-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.mo-burst i {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1.5px solid var(--b-on-paper, #121212);
+}
+
+.mo-float {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--b-on-paper, #121212);
+  background: var(--b-yellow, #ffe14d);
+  color: var(--b-on-paper, #121212);
+  font: 800 13px/1 var(--b-font-display, sans-serif);
+  box-shadow: 2px 2px 0 var(--b-on-paper, #121212);
+}
+
+.mo-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--b-paper, #f7f2e8);
+  border: var(--b-stroke, 3px) solid var(--b-on-paper, #121212);
+}
+
+.mo-ring svg {
+  position: absolute;
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  transform: rotate(-90deg);
+}
+
+.mo-ring-track {
+  fill: none;
+  stroke: var(--b-paper-2, #ebe3d3);
+  stroke-width: 10;
+}
+
+.mo-ring-arc {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.mo-ring > div {
+  position: relative;
+  text-align: center;
+  color: var(--b-on-paper, #121212);
+}
+
+.mo-ring strong {
+  display: block;
+  font: 800 40px/1 var(--b-font-display, sans-serif);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mo-ring small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--b-on-paper-2, #4a4740);
+}

@@ -1,0 +1,81 @@
+{
+  "sha256": "7b452bbfb0cc5e577d1d1fbddab89838aac011f43c9d0a233edb331c57fb6664",
+  "files": [
+    {
+      "path": "public/history-media/bc_codex_1880.webp",
+      "sha256": "43352642bf15509f6182097bcfd4f7af2ac7677a071f97e38d5911f2d2a7e1e9"
+    },
+    {
+      "path": "public/history-media/bc_kultegin_copy.webp",
+      "sha256": "8e6a2bf337f5febe2c6c98d8dc9bec563953ca75d53d7ec9b3df826f6ea18266"
+    },
+    {
+      "path": "public/history-media/bc_otrar_coin.webp",
+      "sha256": "96d56b87e26c32351515a31d33489db7ddca5b1b078982c086fb714fe3b38b20"
+    },
+    {
+      "path": "public/history-media/bc_otrar_site.webp",
+      "sha256": "84ad99956475fcacb7a95345f5a43abc56a758adcce8badd4bb8cbf14f37048c"
+    },
+    {
+      "path": "public/history-media/bc_rubruck_manuscript.webp",
+      "sha256": "93d2b8940ed1d9f3a124478d1350c29962021c825d40d4dc17fe37a3f96e6fb9"
+    },
+    {
+      "path": "public/history-media/bc_rychkov_1772.webp",
+      "sha256": "cbb2cf37c1fc71c43f7a58e28ce84aa18af7c8ebd888ff75b58fbf068723ee09"
+    },
+    {
+      "path": "public/history-media/bc_yasawi_site.webp",
+      "sha256": "7b85274b3eb9f0aecc20ac97c3dd65ea5408879a4ef4dafc75d55ff294de853a"
+    },
+    {
+      "path": "src/features/historySources/AncientHistoryVisual.tsx",
+      "sha256": "9d70d186f16205b28855752cdee145509d9bea8abcca350c99fbbc8c65a8b7e6"
+    },
+    {
+      "path": "src/features/historySources/HistoryCulturePanel.tsx",
+      "sha256": "47d2501b4505ac65d06d686366befe8c51d585194b9b239f77b4fea5ce279fef"
+    },
+    {
+      "path": "src/features/historySources/HistoryDynastyTree.tsx",
+      "sha256": "1563b83c68558390df1be7ba166ccdff066091f71f636f0b43d6735ad077a70f"
+    },
+    {
+      "path": "src/features/historySources/HistoryEvidenceVisual.tsx",
+      "sha256": "54518f628ef6beca473ea013d96f511967aa4d1f84a54ff3ec579b4206a77037"
+    },
+    {
+      "path": "src/features/historySources/HistoryLocatorMap.tsx",
+      "sha256": "93bca0ff2ab15812b04c051138cb08f9ad24e9c26e91a42bb7921b8ab3f5262d"
+    },
+    {
+      "path": "src/features/historySources/ancientHistory.css",
+      "sha256": "55bbe042d1c69d419e0fb3f76cb8fca5e8a6b137edbb8eacd193b2fab183877a"
+    },
+    {
+      "path": "src/features/historySources/batchBCAssets.json",
+      "sha256": "ece9c74a014c204db581752bc382cf9d486ae17fda411947a481b8fdfbf9d2ee"
+    },
+    {
+      "path": "src/features/historySources/batchBCDiagrams.json",
+      "sha256": "8b3c14682b5e0932f898ebffd89acbef33b9df65da48b5c3353792c95508d5de"
+    },
+    {
+      "path": "src/features/historySources/batchBCGeography.ts",
+      "sha256": "c27b7cc2cf4e52dc4323bbfd24a3341b62c4f700c78e9b621973b6a6bb32b54c"
+    },
+    {
+      "path": "src/features/historySources/batchBCMapBase.json",
+      "sha256": "9315e67c707535212ef13fea5548a615d7a6dc2b3d695632703f7538c738e61c"
+    },
+    {
+      "path": "src/features/historySources/batchBCMediaCoverage.ts",
+      "sha256": "5730098a39397cc10664ed1282be2261ca3b593e0ba3e1a174cf5fc97bad415f"
+    },
+    {
+      "path": "src/features/historySources/batchBCSources.json",
+      "sha256": "38ea40d93c6eb18f72a022af9b64961d26be8ba81badadd9f2a0985a5a42cdb7"
+    }
+  ]
+}

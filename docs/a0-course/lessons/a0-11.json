@@ -1,0 +1,443 @@
+{
+  "id": "a0-11",
+  "moduleId": "m3-people-things",
+  "title": {
+    "ru": "Он, она, они: He, she, they",
+    "kk": "Ол және олар: He, she, they"
+  },
+  "level": "A0",
+  "objective": {
+    "ru": "Представлять участников группы, различая he, she и they",
+    "kk": "he, she және they сөздерін ажыратып, топ мүшелерін таныстыру"
+  },
+  "estimatedMinutes": 7,
+  "reviewOf": ["a0-10", "a0-08", "a0-04"],
+  "newPhrases": [
+    "He's ...", "He is ...",
+    "She's ...", "She is ...",
+    "They're ...", "They are ...",
+    "friend", "friends"
+  ],
+  "steps": [
+    {
+      "id": "a0-11-s01",
+      "type": "demo",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Посмотри, как представить одного участника или сразу двоих.",
+        "kk": "Бір қатысушыны немесе екі адамды қалай таныстыруға болатынын көр."
+      },
+      "english": "He’s Sam. · She’s Dana. · They’re Tim and Maya.",
+      "speechText": "He's Sam. She's Dana. They're Tim and Maya.",
+      "slowSpeechText": "He's ... Sam. ... She's ... Dana. ... They're ... Tim ... and ... Maya.",
+      "speechParts": [
+        { "english": "He’s Sam.", "slow": "He's ... Sam.", "gloss": { "ru": "Он Сэм (парень, один человек). He’s = He is", "kk": "Ол Сэм (ұл бала, бір адам). He’s = He is" } },
+        { "english": "She’s Dana.", "slow": "She's ... Dana.", "gloss": { "ru": "Она Дана (девушка, один человек). She’s = She is", "kk": "Ол Дана (қыз бала, бір адам). She’s = She is" } },
+        { "english": "They’re Tim and Maya.", "slow": "They're ... Tim ... and Maya.", "gloss": { "ru": "Они Тим и Майя (двое или больше). They’re = They are", "kk": "Олар Тим мен Майя (екі не одан көп). They’re = They are" } }
+      ],
+      "translation": {
+        "ru": "Он Сэм. Она Дана. Они Тим и Майя.",
+        "kk": "Ол Сэм. Ол Дана. Олар Тим мен Майя."
+      },
+      "visual": {
+        "scene": {
+          "ru": "Три фото-карточки проектной команды: один парень (Sam — He’s), одна девушка (Dana — She’s), пара ребят (Tim, Maya — They’re).",
+          "kk": "Жоба тобының үш фото-карточкасы: бір ұл (Sam — He’s), бір қыз (Dana — She’s), екі бала (Tim, Maya — They’re)."
+        },
+        "alt": {
+          "ru": "He’s = он (парень), She’s = она (девушка), They’re = они (группа).",
+          "kk": "He’s = ұл бала, She’s = қыз бала, They’re = олар (көп адам)."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "В казахском языке и он, и она — «ол». В английском их разделяют: he («хи») для парня, she («ши») для девушки, they («зэй») для нескольких людей.",
+        "kk": "Қазақ тілінде ұл да, қыз да — «ол». Ағылшынша екеуі бөлек: ұл — he («хи»), қыз — she («ши»), олар — they («зэй»)."
+      },
+      "hint": {
+        "ru": "«Friend» — друг, «friends» — друзья.",
+        "kk": "«Friend» — дос, «friends» — достар."
+      }
+    },
+    {
+      "id": "a0-11-s02",
+      "type": "demo",
+      "speaker": "Dana",
+      "prompt": {
+        "ru": "Послушай полные и короткие формы — они означают одно и то же.",
+        "kk": "Толық және қысқа түрлерін тыңда — екеуінің мағынасы бірдей."
+      },
+      "english": "He is = He’s · She is = She’s · They are = They’re",
+      "speechText": "He is my friend. He's fifteen. They are friends. They're in Room thirty.",
+      "slowSpeechText": "He is ... my friend. ... He's ... fifteen. ... They are ... friends. ... They're ... in Room thirty.",
+      "speechParts": [
+        { "english": "He is = He’s", "slow": "He is ... He's", "gloss": { "ru": "Он … (одно и то же)", "kk": "Ол … (бірдей мағына)" } },
+        { "english": "She is = She’s", "slow": "She is ... She's", "gloss": { "ru": "Она … (одно и то же)", "kk": "Ол … (бірдей мағына)" } },
+        { "english": "They are = They’re", "slow": "They are ... They're", "gloss": { "ru": "Они … (для двоих и более)", "kk": "Олар … (екі не одан көп)" } }
+      ],
+      "translation": {
+        "ru": "He’s, She’s и They’re — удобные короткие формы для речи.",
+        "kk": "He’s, She’s және They’re — сөйлеудегі қысқа түрлер."
+      },
+      "visual": {
+        "scene": {
+          "ru": "Стенд знакомств клуба: два бейджа рядом — полная форма и короткая с апострофом, соединённые знаком «=».",
+          "kk": "Клуб танысу стенді: толық және қысқа түрлері «=» белгісімен байланыстырылған."
+        },
+        "alt": {
+          "ru": "Полные и короткие формы: He is/He’s, She is/She’s, They are/They’re.",
+          "kk": "Толық және қысқа түрлер: He is/He’s, She is/She’s, They are/They’re."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "В живой речи чаще звучит He’s / She’s / They’re, но оба варианта одинаково верны.",
+        "kk": "Сөйлеуде көбіне He’s / She’s / They’re айтылады, бірақ екеуі де дұрыс."
+      },
+      "hint": {
+        "ru": "Когда говоришь о друге — friend, о друзьях — friends.",
+        "kk": "Бір дос — friend, бірнеше дос — friends."
+      }
+    },
+    {
+      "id": "a0-11-s03",
+      "type": "choice",
+      "speaker": "Dana",
+      "prompt": {
+        "ru": "На фото одна девушка — Майя. Представь её команде.",
+        "kk": "Суретте бір қыз — Майя тұр. Оны топқа таныстыр."
+      },
+      "english": "Photo: Maya (1 girl)",
+      "speechText": "She's Maya.",
+      "slowSpeechText": "She's ... Maya.",
+      "translation": {
+        "ru": "На фото одна девушка (Майя)",
+        "kk": "Суретте бір қыз (Майя)"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Одна фото-карточка с девушкой и бейджем «Maya».",
+          "kk": "«Maya» белгісі бар бір қыздың фото-карточкасы."
+        },
+        "alt": {
+          "ru": "Нужно представить одну девушку по имени Maya.",
+          "kk": "Maya есімді бір қызды таныстыру керек."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "На карточке один человек — девушка. Выбери слово «она».",
+        "kk": "Карточкада бір адам — қыз бала. «Ол» (қыз) сөзін таңда."
+      },
+      "hint": {
+        "ru": "Для девушки используем she («ши»).",
+        "kk": "Қыз балаға she («ши») қолданылады."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "He’s Maya.",
+          "feedback": {
+            "ru": "«He’s» говорит о парне («он»). Майя — девушка. Замени He’s на She’s.",
+            "kk": "«He’s» ұл бала туралы айтады. Майя — қыз. He’s орнына She’s қой."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "She’s Maya.",
+          "feedback": {
+            "ru": "Верно: ты представил девушку через She’s.",
+            "kk": "Дұрыс: сен қыз баланы She’s арқылы таныстырдың."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "They’re Maya.",
+          "feedback": {
+            "ru": "«They’re» значит «они» — это для двух и более людей. На фото одна Майя. Выбери She’s.",
+            "kk": "«They’re» — «олар» деген сөз, екі не одан көп адамға арналған. Суретте бір ғана Майя. She’s таңда."
+          }
+        }
+      ],
+      "correctId": "opt-b"
+    },
+    {
+      "id": "a0-11-s04",
+      "type": "choice",
+      "speaker": "Sam",
+      "prompt": {
+        "ru": "На фото двое ребят — Тим и Арман. Как представить их сразу?",
+        "kk": "Суретте екі бала — Тим мен Арман. Оларды бірге қалай таныстырасың?"
+      },
+      "english": "Photo: Tim and Arman (2 people)",
+      "speechText": "They're Tim and Arman.",
+      "slowSpeechText": "They're ... Tim ... and ... Arman.",
+      "translation": {
+        "ru": "На фото два участника (Тим и Арман)",
+        "kk": "Суретте екі қатысушы (Тим мен Арман)"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Общее фото двух друзей с бейджами «Tim» и «Arman».",
+          "kk": "«Tim» және «Arman» белгілері бар екі достың бірге түскен суреті."
+        },
+        "alt": {
+          "ru": "На фото двое человек — нужна форма «они».",
+          "kk": "Суретте екі адам — «олар» сөзі керек."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Посчитай людей на подписи: Tim и Arman — это двое (множественное число).",
+        "kk": "Адам санын сана: Tim және Arman — екеу (көпше түр)."
+      },
+      "hint": {
+        "ru": "Для двоих и больше подходит They’re.",
+        "kk": "Екі не одан көп адамға They’re қолданылады."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "He’s Tim and Arman.",
+          "feedback": {
+            "ru": "«He’s» — только про одного парня. Здесь двое участников. Выбери форму «они» — They’re.",
+            "kk": "«He’s» тек бір ұлға арналған. Мұнда екі қатысушы бар. «Олар» — They’re сөзін таңда."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "She’s Tim and Arman.",
+          "feedback": {
+            "ru": "«She’s» — про одну девушку. Здесь двое друзей. Нужна форма They’re.",
+            "kk": "«She’s» бір қызға арналған. Мұнда екі дос бар. They’re түрін таңда."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "They’re Tim and Arman.",
+          "feedback": {
+            "ru": "Верно: двоих участников представляем через They’re.",
+            "kk": "Дұрыс: екі қатысушыны They’re арқылы таныстырамыз."
+          }
+        }
+      ],
+      "correctId": "opt-c"
+    },
+    {
+      "id": "a0-11-s05",
+      "type": "choice",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Повтор из Модуля 2: «He’s Leo. He’s 30? No, 13!». Выбери верную карточку.",
+        "kk": "2-модульді қайталау: «He’s Leo. He’s thir-TEEN.» Дұрыс карточканы таңда."
+      },
+      "english": "He’s Leo. He’s thirteen. Room 30.",
+      "speechText": "He's Leo. He's thirteen. Room thirty.",
+      "slowSpeechText": "He's ... Leo. ... He's ... thir-TEEN. ... Room ... THIR-ty.",
+      "translation": {
+        "ru": "Представь Лео: возраст и комната",
+        "kk": "Леоны таныстыр: жасы мен бөлмесі"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Три карточки участника: «Leo, 13, Room 30», «Leo, 30, Room 13», «Lina, 13, Room 30».",
+          "kk": "Үш қатысушы карточкасы: «Leo, 13, Room 30», «Leo, 30, Room 13», «Lina, 13, Room 30»."
+        },
+        "alt": {
+          "ru": "Найди карточку для He’s Leo, thirteen, Room thirty.",
+          "kk": "He’s Leo, thirteen, Room thirty карточкасын тап."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Проверь три метки: He’s (парень Лео), thir-TEEN (13), THIR-ty (30).",
+        "kk": "Үш белгіні тексер: He’s (Лео), thir-TEEN (13), THIR-ty (30)."
+      },
+      "hint": {
+        "ru": "Возраст заканчивается на -teen, а комната — на -ty.",
+        "kk": "Жасы -teen, ал бөлмесі -ty-мен аяқталады."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "Leo · age 13 · Room 30",
+          "feedback": {
+            "ru": "Верно: парень (He’s), возраст thirteen (13) и комната thirty (30).",
+            "kk": "Дұрыс: ұл бала (He’s), жасы thirteen (13) және бөлмесі thirty (30)."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "Leo · age 30 · Room 13",
+          "feedback": {
+            "ru": "Числа перепутаны местами: возраст был thir-TEEN (13), а комната THIR-ty (30). Выбери первую карточку.",
+            "kk": "Сандар ауысып кеткен: жасы thir-TEEN (13), бөлмесі THIR-ty (30). Бірінші карточканы таңда."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "Lina · age 13 · Room 30",
+          "feedback": {
+            "ru": "Для Лины мы сказали бы She’s. Здесь было He’s Leo — значит карточка парня Лео.",
+            "kk": "Лина үшін She’s дер едік. Мұнда He’s Leo — демек Лео карточкасы керек."
+          }
+        }
+      ],
+      "correctId": "opt-a"
+    },
+    {
+      "id": "a0-11-s06",
+      "type": "order",
+      "speaker": "Dana",
+      "prompt": {
+        "ru": "Собери короткую фразу о двух друзьях команды.",
+        "kk": "Топтағы екі дос туралы қысқа сөйлемді ретімен жина."
+      },
+      "english": "Photo: Zara & Tim (friends)",
+      "speechText": "They are Zara and Tim.",
+      "slowSpeechText": "They ... are ... Zara ... and ... Tim.",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Четыре плитки со словами: Zara, They, and Tim., are.",
+          "kk": "Төрт сөз тақтайшасы: Zara, They, and Tim., are."
+        },
+        "alt": {
+          "ru": "Составь предложение They are Zara and Tim.",
+          "kk": "They are Zara and Tim. сөйлемін құрастыр."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Порядок: кто (They) → связка (are) → имена (Zara → and Tim.).",
+        "kk": "Реті: кімдер (They) → байланыс (are) → есімдер (Zara → and Tim.)."
+      },
+      "hint": {
+        "ru": "Начни со слова They, за ним всегда идёт are.",
+        "kk": "They сөзінен баста, одан кейін are тұрады."
+      },
+      "retryOnError": true,
+      "options": [
+        { "id": "p3", "text": "Zara" },
+        { "id": "p1", "text": "They" },
+        { "id": "p4", "text": "and Tim." },
+        { "id": "p2", "text": "are" }
+      ],
+      "correctOrder": ["p1", "p2", "p3", "p4"],
+      "errorFeedback": {
+        "ru": "Собери по схеме: They → are → Zara → and Tim.. Не ставь имена раньше They are.",
+        "kk": "Мына ретпен жина: They → are → Zara → and Tim.. Есімдерді They are-дан бұрын қойма."
+      },
+      "successFeedback": {
+        "ru": "Готово: They are Zara and Tim.",
+        "kk": "Дайын: They are Zara and Tim."
+      }
+    },
+    {
+      "id": "a0-11-s07",
+      "type": "roleplay",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Представь двух вымышленных участников: одного парня (Max) и одну девушку (Aisha).",
+        "kk": "Ойдан шығарылған екі қатысушыны таныстыр: бір ұл (Max) және бір қыз (Aisha)."
+      },
+      "english": "Cards: Max (boy) · Aisha (girl)",
+      "speechText": "He's Max. She's Aisha. They're friends.",
+      "slowSpeechText": "He's ... Max. ... She's ... Aisha. ... They're ... friends.",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Две пустые карточки презентации рядом: «Max» и «Aisha», внизу кнопки голоса и текста.",
+          "kk": "Қатар тұрған екі таныстыру карточкасы: «Max» және «Aisha», төменде дауыс пен мәтін өрістері."
+        },
+        "alt": {
+          "ru": "Представь Max (He’s) и Aisha (She’s), можно добавить They’re friends.",
+          "kk": "Max (He’s) және Aisha-ны (She’s) таныстыр, They’re friends қосуға болады."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Напиши две короткие фразы в текстовое поле: про парня (He’s…) и девушку (She’s…).",
+        "kk": "Мәтін өрісіне екі қысқа сөйлем жаз: ұл (He’s…) және қыз (She’s…) туралы."
+      },
+      "hint": {
+        "ru": "Подойдут и полные формы (He is, She is, They are), и короткие (He’s, She’s, They’re).",
+        "kk": "Толық (He is, She is, They are) да, қысқа (He’s, She’s, They’re) түрлері де жарайды."
+      },
+      "inputModes": ["voice-selfcheck", "text"],
+      "fictionalContext": {
+        "ru": "Ты ведёшь мини-презентацию вымышленной проектной пары Max и Aisha.",
+        "kk": "Сен ойдан шығарылған Max пен Aisha жұбын таныстырасың."
+      },
+      "sample": "He’s Max. She’s Aisha. They’re friends.",
+      "acceptedVariants": [
+        "He's Max. She's Aisha. They're friends.",
+        "He is Max. She is Aisha.",
+        "he's max she's aisha they are friends"
+      ],
+      "acceptablePattern": "^(he\\s*is|he['’]s)\\s+max[.,!\\s]+(she\\s*is|she['’]s)\\s+aisha([.,!\\s]+(they\\s*are|they['’]re)\\s+friends)?[.!]?$",
+      "checklist": [
+        {
+          "id": "chk-1",
+          "label": {
+            "ru": "Использовал He’s / He is для Max",
+            "kk": "Max үшін He’s / He is қолдандым"
+          }
+        },
+        {
+          "id": "chk-2",
+          "label": {
+            "ru": "Использовал She’s / She is для Aisha",
+            "kk": "Aisha үшін She’s / She is қолдандым"
+          }
+        },
+        {
+          "id": "chk-3",
+          "label": {
+            "ru": "Проверил, что для пары вместе подходит They’re / They are",
+            "kk": "Екеуі бірге болғанда They’re / They are келетінін тексердім"
+          }
+        }
+      ],
+      "selfCheckNote": {
+        "ru": "Сверь ответ с образцом. Произношение без распознавания речи не оценивается.",
+        "kk": "Жауапты үлгімен салыстыр. Дауысты танусыз айтылым бағаланбайды."
+      }
+    },
+    {
+      "id": "a0-11-s08",
+      "type": "recap",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Ты научился разделять He’s, She’s и They’re и представил участников вымышленной команды.",
+        "kk": "Сен He’s, She’s және They’re сөздерін ажыратып, ойдан шығарылған топ мүшелерін таныстырдың."
+      },
+      "english": "He’s … · She’s … · They’re …",
+      "speechText": "He's Sam. She's Dana. They're friends.",
+      "slowSpeechText": "He's Sam. ... She's Dana. ... They're friends.",
+      "translation": {
+        "ru": "Он, она и они",
+        "kk": "Ол (ұл), ол (қыз) және олар"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Али показывает командный плакат с тремя карточками и переход к уроку a0-12.",
+          "kk": "Әли үш карточкалы топ плакатын және a0-12 сабағына өтуді көрсетеді."
+        },
+        "alt": {
+          "ru": "Итог от Али: He, she, they и переход к уроку a0-12.",
+          "kk": "Әлидің қорытындысы: He, she, they және a0-12 сабағына өту."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Памятка: he — парень, she — девушка, they — двое и больше.",
+        "kk": "Есте сақта: he — ұл, she — қыз, they — екі не одан көп адам."
+      },
+      "hint": {
+        "ru": "В следующем уроке разберём, чьи это вещи: my, your, his, her.",
+        "kk": "Келесі сабақта заттың иесін айтамыз: my, your, his, her."
+      }
+    }
+  ],
+  "nextLessonId": "a0-12",
+  "tomorrow": {
+    "ru": "Завтра выбери трёх героев из любимого сериала или мультфильма и назови каждого через He’s / She’s, а вместе — They’re friends.",
+    "kk": "Ертең сүйікті мультфильм не сериалдан үш кейіпкерді таңдап, жеке-жеке He’s / She’s, ал бірге They’re friends деп ата."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "deploy": {
+    "provider": "cloud-run",
+    "project": "grand-runway-jpthm",
+    "service": "squad",
+    "region": "asia-southeast1",
+    "url": "https://squad-225532553967.asia-southeast1.run.app"
+  }
+}

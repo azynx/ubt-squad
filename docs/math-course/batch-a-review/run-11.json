@@ -1,0 +1,153 @@
+{
+  "run": 11,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/polynomial_operations",
+      "name": "Көпмүшелерге амалдар"
+    },
+    {
+      "skillId": "math@2026/skill/identities",
+      "name": "Қысқаша көбейту формулалары"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [
+    "Replaced accidentally Russian polynomial teaching text with KK before draft persistence."
+  ],
+  "digests": [
+    {
+      "id": "cf_math_a_polynomial_operations_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8362c5cda55357750177edce008f087d0f94c6c016d6fc04a2ff6d9f37883f67"
+    },
+    {
+      "id": "cf_math_a_polynomial_operations_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "537994b22a4250c9cd539a4c6b0a2c43ba2a1d24cc2af4d34868d6eeb46b56a4"
+    },
+    {
+      "id": "cf_math_a_polynomial_operations_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8c083f138bb27eba90100e2e48afc3cebc60c7c08a03570feece124f3818680f"
+    },
+    {
+      "id": "cf_math_a_polynomial_operations_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "27b501f946d2ad721b2f5f71fb4e346b6a1a132459cd32226b5a783025270f4e"
+    },
+    {
+      "id": "cf_math_a_polynomial_operations_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a5d6c073c0996e4af2aeefc723df8cf8c1e159bdb632c64c2f95c9cf3d82f9c1"
+    },
+    {
+      "id": "cf_math_a_polynomial_operations_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3bc1625e65913cc1ec09947b086c2fbc44e47f40caad306e24f29c74b00f65b3"
+    },
+    {
+      "id": "cf_math_a_polynomial_operations_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "667ec3e5545810ea41fe29d474dd63f4953b580c151fe47251e321faa569db0d"
+    },
+    {
+      "id": "cf_math_a_polynomial_operations_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "97b1fc3d1d833b016da6fa43756aaea15fbe7851da37c6272eab3f7cbd3bcbc3"
+    },
+    {
+      "id": "cf_math_a_polynomial_operations_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6b0300b5fec90715a84c325196d356af9e2a3fa84b449a7305666671097005d5"
+    },
+    {
+      "id": "cf_math_a_polynomial_operations_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f71055412e64b7f39fa931d3f633dfe89c5415c540343f72ce1215b73a0f8302"
+    },
+    {
+      "id": "cf_math_a_identities_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6413d9c78c94eab9e8d59d6883d596b3552c652e58de0d748794da227b13d94f"
+    },
+    {
+      "id": "cf_math_a_identities_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ba879ec70744a9aafcf450c3ac42e5be844a99f6fe8d462e7349927c756ca7a6"
+    },
+    {
+      "id": "cf_math_a_identities_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d515669b3aa7d465ade91a3318eaf1ecd0273cc42022c1d0e1a624c236871155"
+    },
+    {
+      "id": "cf_math_a_identities_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9acc5e1e8839f3a51f413222f915c49f258ebe205b1e3b647ce5b75319046917"
+    },
+    {
+      "id": "cf_math_a_identities_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3d7cf73dd97b4fb8860d7fdd2911b63e21b16f87e13e3cc9ba439d0758aba118"
+    },
+    {
+      "id": "cf_math_a_identities_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7e0bca90ce72a6ea50cbf8dd047945f3e2ad1c651fe2be4e66360a9ce491ea64"
+    },
+    {
+      "id": "cf_math_a_identities_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1bf4526ae98830236edc8369dd39dfd4268396f6d8ee8e7886fcff110450c9a3"
+    },
+    {
+      "id": "cf_math_a_identities_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6affb6a1e23898663456ef44e7cd3d91be33214ce78d756bc991cfa0c0b1a28a"
+    },
+    {
+      "id": "cf_math_a_identities_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "aabebbf93c734e1bd1d632eef38f928f688858cc8e2f3f9976d10ba1f9256e3b"
+    },
+    {
+      "id": "cf_math_a_identities_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "43849b1613ce91011acb2e18c3ecc7d2461d771573d78c57a52f2ee7d488e41a"
+    }
+  ]
+}

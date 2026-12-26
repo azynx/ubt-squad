@@ -1,0 +1,253 @@
+{
+  "run": 8,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/pythagorean_theorem",
+      "name": "Пифагор теоремасы"
+    },
+    {
+      "skillId": "math@2026/skill/special_right_triangles",
+      "name": "30°, 45°, 60° тікбұрышты үшбұрыштар"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_d_pythagorean_theorem_01_v1",
+      "revision": 2,
+      "contentDigest": "dd24b08691359d0f79f134b831b3ba75a82db55d8d4a73b3bdf5f769dd58a908"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_02_v1",
+      "revision": 2,
+      "contentDigest": "d9752c4ca1a30085a4ef73a17f928b6440658be7bde3a1c2c317ece54d900a02"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_03_v1",
+      "revision": 3,
+      "contentDigest": "778096b008e14ad8ffa903649a3a72e6a7678ff937588db24ea20727d26a9d6f"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_04_v1",
+      "revision": 2,
+      "contentDigest": "cde05b9cf8dbf8b46219011286e2d77f8a5e54d4a0b290cc45ae6e0f57de57a9"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_05_v1",
+      "revision": 2,
+      "contentDigest": "60c5b735a6bea85dbc214301e462d94e986273933d7e2d7039c6ea3f828f7f8f"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_06_v1",
+      "revision": 2,
+      "contentDigest": "835c4e82ff9b41928ea7ee7af5b7213c5b4127dc78ea78ef5ae0c630839b9a1e"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_07_v1",
+      "revision": 2,
+      "contentDigest": "da0505c549bb759da832a7dec4428764da773bf34b7b6e1dc106085be2d1b8ab"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_08_v1",
+      "revision": 2,
+      "contentDigest": "36e8044f8d2498581579056d7fb6fdd39f78b546afa9692e485b766e4c292d2e"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_09_v1",
+      "revision": 2,
+      "contentDigest": "c1a9329796c437583c6b55e11fc6e4a31304c52b4b5f84fcf481d4e54bc782ad"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_10_v1",
+      "revision": 2,
+      "contentDigest": "31d91600322b8434ebdb5e4fc44d1f2800e44c7e5cbcc19c2d29d726e6b08666"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_01_v1",
+      "revision": 2,
+      "contentDigest": "07270567fd1fc5dc03b971ce48b072e8ebabebfbd9bb2461d4b853e34e6a8be9"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_02_v1",
+      "revision": 2,
+      "contentDigest": "7caccd3d38bbbfe22848030a9d01146ed1b644a0faf56078bffdbb50d091b013"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_04_v1",
+      "revision": 2,
+      "contentDigest": "669c1c4dfd1c7344bcb51cfad1b6197c1ea6c9e5669656ca3e58bfa732f8e831"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_05_v1",
+      "revision": 2,
+      "contentDigest": "a064fe150c8a23f48a6f30e5686efdb764b89254f7a660ce8b2115885539abea"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_06_v1",
+      "revision": 2,
+      "contentDigest": "7f727a0bbb3f41eeedb831ea4972b24b289875feef37c683a379cb84aad00bdf"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_07_v1",
+      "revision": 2,
+      "contentDigest": "c26e999559f8619987c4c8a2de19e9a9ff8dd0d841d57a442cfd755022fc1092"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_d_pythagorean_theorem_01_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_02_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_03_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_01_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_02_v1",
+      "type": "triangle"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_d_pythagorean_theorem_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "dd24b08691359d0f79f134b831b3ba75a82db55d8d4a73b3bdf5f769dd58a908"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "d9752c4ca1a30085a4ef73a17f928b6440658be7bde3a1c2c317ece54d900a02"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_03_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "778096b008e14ad8ffa903649a3a72e6a7678ff937588db24ea20727d26a9d6f"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "cde05b9cf8dbf8b46219011286e2d77f8a5e54d4a0b290cc45ae6e0f57de57a9"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "60c5b735a6bea85dbc214301e462d94e986273933d7e2d7039c6ea3f828f7f8f"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "835c4e82ff9b41928ea7ee7af5b7213c5b4127dc78ea78ef5ae0c630839b9a1e"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "da0505c549bb759da832a7dec4428764da773bf34b7b6e1dc106085be2d1b8ab"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_08_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "36e8044f8d2498581579056d7fb6fdd39f78b546afa9692e485b766e4c292d2e"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "c1a9329796c437583c6b55e11fc6e4a31304c52b4b5f84fcf481d4e54bc782ad"
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "31d91600322b8434ebdb5e4fc44d1f2800e44c7e5cbcc19c2d29d726e6b08666"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "07270567fd1fc5dc03b971ce48b072e8ebabebfbd9bb2461d4b853e34e6a8be9"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "7caccd3d38bbbfe22848030a9d01146ed1b644a0faf56078bffdbb50d091b013"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "52e02ca60573c241a34f68a54e84b897a39b6f8b1aaaba6b62829f70b5552add"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "669c1c4dfd1c7344bcb51cfad1b6197c1ea6c9e5669656ca3e58bfa732f8e831"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "a064fe150c8a23f48a6f30e5686efdb764b89254f7a660ce8b2115885539abea"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "7f727a0bbb3f41eeedb831ea4972b24b289875feef37c683a379cb84aad00bdf"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "c26e999559f8619987c4c8a2de19e9a9ff8dd0d841d57a442cfd755022fc1092"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0da89bea574c6b8a8b7b2a0231b8a91e47320157d92ef95117f44cc36dc5e2b7"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "69736cdac36be4b6e3041d313e73da1d415f5d36469caa6e10ee6f3f5a4148d6"
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "500bcae9576b635084ef885c0d2e51e3c8c21dc18094a80b41b8f6c34126020d"
+    }
+  ]
+}

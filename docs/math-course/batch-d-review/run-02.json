@@ -1,0 +1,179 @@
+{
+  "run": 2,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/angle_relationships",
+      "name": "Сыбайлас, вертикаль және сәйкес бұрыштар"
+    },
+    {
+      "skillId": "math@2026/skill/triangle_types_angles",
+      "name": "Үшбұрыш түрлері және бұрыштар қосындысы"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_d_angle_relationships_04_v1",
+      "revision": 2,
+      "contentDigest": "96717c6a8560ad8c045a81da6107a5e34af4202df55aa2f30a287813f8face7b"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_02_v1",
+      "revision": 2,
+      "contentDigest": "719ee560a622a72f8736454101861f739f2f7ba1fec65a4308faad7375e464db"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_d_angle_relationships_01_v1",
+      "type": "angle"
+    },
+    {
+      "id": "cf_math_d_angle_relationships_02_v1",
+      "type": "angle"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_01_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_02_v1",
+      "type": "triangle"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_d_angle_relationships_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "fe8f0740a0e8fa88765365f7f2dee8d3d684ea23e44019af5ccc3cd9d93de858"
+    },
+    {
+      "id": "cf_math_d_angle_relationships_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "78fbb04fa5b0793d2c61ed648e77072d6e71d7efcdef0a83cae59a18973aa1d2"
+    },
+    {
+      "id": "cf_math_d_angle_relationships_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d1b5d93486d14d57d2015726494b7dc8d54865544123933f9d3b5e0161a0ca86"
+    },
+    {
+      "id": "cf_math_d_angle_relationships_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "96717c6a8560ad8c045a81da6107a5e34af4202df55aa2f30a287813f8face7b"
+    },
+    {
+      "id": "cf_math_d_angle_relationships_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ff04983c4093607943ef8e6bceec51debbf82b543afe7b5959a4652cd2ee0bfe"
+    },
+    {
+      "id": "cf_math_d_angle_relationships_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e2a4aec0c39615181b1e93a760069ac6fe062f47b34857d20e42ad23c09bbd95"
+    },
+    {
+      "id": "cf_math_d_angle_relationships_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d120705e0ffe1474033739c3e9e099d0bd1e73dc12adf6d06b4bd66332150d74"
+    },
+    {
+      "id": "cf_math_d_angle_relationships_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "108b8c3a5506b95bee89520f2275e6fa35841e97a53b4ebff8bca556260bc1a3"
+    },
+    {
+      "id": "cf_math_d_angle_relationships_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "56b585b83fb59416d26eb4fd6fc14435b24984e290152e64072555c568f04fdc"
+    },
+    {
+      "id": "cf_math_d_angle_relationships_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d8fae5831ab36d6c41c4d01617c395eaae6665c0ca6dd832e4eab08489c936df"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "91db41ddeda5abae39b86e36f1d530377f1c7ac466005a442ca9c1d6225342fa"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "719ee560a622a72f8736454101861f739f2f7ba1fec65a4308faad7375e464db"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "66f98b9f2a944825173b5ea36b5361503d3c326e960768186731ebc2155f7d1c"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f00c97881c8baeb9a6fb4968e1aff027e783aede06f03224d9dc206369a44481"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "dc8336f436e3ed1c8ee0f5b4f2ad63be172b3d4d7032ceea7dec99de3e7114b8"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8f50ab36378aabda24f14f80e5a972cc41fd380e7c977cd256ad5b8936f24b9a"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2e9b03d63d2f7421e14fc4cf7cb54e8567f3b4d4e6e5935889bb95ccf49cc678"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6a15f7ee3b184ff91279a44a6f0ec0777f249d7264a9dd5b901a42b988b4a322"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "dc797c0178dcd4d7640e43b4ff6be85270ac24065a17427a251184bb451e791f"
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a41aac766c678942afb6960f9f160c09da3f5e91751e624643505d7f4bc87996"
+    }
+  ]
+}

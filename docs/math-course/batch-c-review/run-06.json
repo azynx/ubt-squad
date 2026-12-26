@@ -1,0 +1,151 @@
+{
+  "run": 6,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/nonlinear_inequality_systems",
+      "name": "Сызықтық емес теңсіздіктер жүйесі"
+    },
+    {
+      "skillId": "math@2026/skill/exponential_inequality_systems",
+      "name": "Көрсеткіштік теңсіздіктер жүйесі"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_c_nonlinear_inequality_systems_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cbca247fa3f0e8a67de81ceaf71cedf05c9d6c90506c8892d4ce2cac8279a577"
+    },
+    {
+      "id": "cf_math_c_nonlinear_inequality_systems_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cb783908556489f110defbf1e862dfb9795b3b1d5b07b101e6b21117f7f88866"
+    },
+    {
+      "id": "cf_math_c_nonlinear_inequality_systems_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "bb2ba49568eaade18ea3098d1fa3381e85ade8e6ea57199f2918263c2414d0cf"
+    },
+    {
+      "id": "cf_math_c_nonlinear_inequality_systems_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b7617b5fb869bad42001a5d103c4a3455ef0e6623b8fea86305fac79a5ab1a11"
+    },
+    {
+      "id": "cf_math_c_nonlinear_inequality_systems_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "dfa74266120da234ba90e7cc02e09112daeaff780fb6aadfad3a32fe812a8402"
+    },
+    {
+      "id": "cf_math_c_nonlinear_inequality_systems_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "fbbbb5e9777a1de23ebba5b8ca8d4d0122e4a7bc3a1a58ce2ac818de66ed3f3f"
+    },
+    {
+      "id": "cf_math_c_nonlinear_inequality_systems_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "12ffc83c57758ab3512cdd696e3b1a0949271b8768d3fff5adfd2d43700aa047"
+    },
+    {
+      "id": "cf_math_c_nonlinear_inequality_systems_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d8d36164ce068f569989f9bb4f12fd6f2fbec5928318ce50ecb30c607ea3f409"
+    },
+    {
+      "id": "cf_math_c_nonlinear_inequality_systems_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1ca461c851cad2423ab6dbbe21ecb1eae39288e35f8e8e5861afedb0944dd4cf"
+    },
+    {
+      "id": "cf_math_c_nonlinear_inequality_systems_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0166bb2275d869e46f3b27ee2b96e5f0d1f0efac56cf37cb7d2e864c4bba2af5"
+    },
+    {
+      "id": "cf_math_c_exponential_inequality_systems_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "14ce310558581daaa7a848018011fbe2c15ea2b1757399eb8f0e44c9ac1f242b"
+    },
+    {
+      "id": "cf_math_c_exponential_inequality_systems_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "31b49b4109cd02d0a6ec77a94e9475a3adf1bb3b8ec32caf097c69cf21da4174"
+    },
+    {
+      "id": "cf_math_c_exponential_inequality_systems_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9cd264d047acf5d3453ae642ef6e598e2d9d62618b854f5b991d24615e6d9599"
+    },
+    {
+      "id": "cf_math_c_exponential_inequality_systems_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ba86cb8a0f9e0bdde2a0a24568372222e0e57743eec9715dcb11e54bf326086f"
+    },
+    {
+      "id": "cf_math_c_exponential_inequality_systems_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "add43baedc2c7c933f5172cd5599cced9b2ff41f948f2e3c6345e716c0c3bd45"
+    },
+    {
+      "id": "cf_math_c_exponential_inequality_systems_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6c0e44278dbce967dd3d13184396c17ca73af0a94417f82db92716334d2fae8c"
+    },
+    {
+      "id": "cf_math_c_exponential_inequality_systems_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7ec6680a5b8aee446bcbf91c3339a08ee241128b97846a168d0b7313818753bf"
+    },
+    {
+      "id": "cf_math_c_exponential_inequality_systems_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "bb701ab4c04bb7f9e42aac40590f1a34b1c986be8d5ef61ec9902b986a039d54"
+    },
+    {
+      "id": "cf_math_c_exponential_inequality_systems_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a9bbb22176a220068172acd3f2356efdc5a7da4e7acaa9a0ba25b45877b3bb69"
+    },
+    {
+      "id": "cf_math_c_exponential_inequality_systems_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e6ac7ebb8e5d7f9953afd6b76daabb1bafa86ad36abbba20f443e4f8842ea180"
+    }
+  ]
+}

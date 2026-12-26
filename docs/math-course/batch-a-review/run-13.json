@@ -1,0 +1,169 @@
+{
+  "run": 13,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/factorization_identities",
+      "name": "Формулалар арқылы жіктеу"
+    },
+    {
+      "skillId": "math@2026/skill/algebraic_fractions",
+      "name": "Алгебралық бөлшектерді ықшамдау"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_a_factorization_identities_02_v1",
+      "revision": 2,
+      "contentDigest": "195967fb8a0b9fea187b2319f463a569d2ee00bea9d19d6dfcf769935ef466e2"
+    },
+    {
+      "id": "cf_math_a_factorization_identities_10_v1",
+      "revision": 2,
+      "contentDigest": "2d8e860e6c7f2c419335417bb3e45e2a88f48f41b79268808f4f3dabef972185"
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_06_v1",
+      "revision": 2,
+      "contentDigest": "62c6acdffe6e67c88ac1ec4008d307263016caf2dbc593a2b817a30c8c93985a"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [
+    "Closed a missing parenthesis in the independent checking expression before draft persistence."
+  ],
+  "digests": [
+    {
+      "id": "cf_math_a_factorization_identities_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "906bd579298c93bf8b2c9ec9c93cc19fc32e2d78f370e2e943d885be6bd859ad"
+    },
+    {
+      "id": "cf_math_a_factorization_identities_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "195967fb8a0b9fea187b2319f463a569d2ee00bea9d19d6dfcf769935ef466e2"
+    },
+    {
+      "id": "cf_math_a_factorization_identities_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "19ae0e64660f07af1e2d7db38316af85d2bdea5da1ef1ca1e436eb9133e7dac3"
+    },
+    {
+      "id": "cf_math_a_factorization_identities_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f3872dbfcfa20d97af42a48668f1b2081290a65394c4f6968ccff48ebb5cdf70"
+    },
+    {
+      "id": "cf_math_a_factorization_identities_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "97076d848a573d8f71b6dacb439582843b5814a5e08b48836fcfd1de85f4bfca"
+    },
+    {
+      "id": "cf_math_a_factorization_identities_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "19a2961a4a341a32f8e141798ce8307407da182279e8a920b5996af24a98ceb9"
+    },
+    {
+      "id": "cf_math_a_factorization_identities_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7d578729391115cb91f9f2e96c4e67b14ede30ce8ff840f5795f874b9f629af5"
+    },
+    {
+      "id": "cf_math_a_factorization_identities_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b46193a3506cce0f6d21a8803ce638dbe91fbe0907d1586938b88f95ab9f3bdb"
+    },
+    {
+      "id": "cf_math_a_factorization_identities_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9bda9c891b074a3e126b33192173757b8bc5089ce3cf8a8de57b5778b37a65d3"
+    },
+    {
+      "id": "cf_math_a_factorization_identities_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "2d8e860e6c7f2c419335417bb3e45e2a88f48f41b79268808f4f3dabef972185"
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0e959c226f228e0f6868361ae4fb70eab4c200aa832349f4a70f7f5c72548b6e"
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "238131b028fd0f32a1ba4b2e486d6c5267f8c961e66c7cbd38df007261c6766f"
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f85812aa3c266423b4ed79846ff2270e5e51c58ee685f5b30ec21550d3c46eb6"
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9f243cf19af054e0e4cbcf383815a5bfd9de0fdaa7834cb6de91c6068b377918"
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8035efe5c9a2a71cd132c3b3d87d33682d1a14eba9b8c2590f27f64ffb985ffe"
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "62c6acdffe6e67c88ac1ec4008d307263016caf2dbc593a2b817a30c8c93985a"
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "23667ac30b08f98f0e960b4db447501559b6b47ff486d6d211ef8dcf9c668245"
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "10ef056d508baed588330cbb9f36bc86a1b45a1244a0bf01cd5c4f9f0bcd270e"
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "03a6791808e865f15fcff9497160e81c1594b17497aa98a1b5f647b8468183d1"
+    },
+    {
+      "id": "cf_math_a_algebraic_fractions_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b97467ac9845cac0c602c8df0674027d03b02e521479996e06cce31f1c77777a"
+    }
+  ]
+}

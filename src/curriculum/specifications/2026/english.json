@@ -1,0 +1,257 @@
+{
+  "id": "english@2026",
+  "subjectId": "english",
+  "program": "full_unt",
+  "specVersion": "2026",
+  "effectiveFrom": "2026",
+  "effectiveDatePrecision": "year",
+  "status": "active",
+  "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+  "sourceSha256": "ce415ac0fcb28856887882acce7033c8f6d755f03df1da88bae6e9971dfc26bc",
+  "sourceLanguage": "kk",
+  "variant": "standard",
+  "checkedOn": "2026-10-08",
+  "sections": [
+    {
+      "kind": "official_section",
+      "id": "english@2026/section/01",
+      "officialCode": "01",
+      "officialName": "Vocabulary and orthography",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "ce415ac0fcb28856887882acce7033c8f6d755f03df1da88bae6e9971dfc26bc",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "english@2026/topic/01",
+          "subjectId": "english",
+          "specId": "english@2026",
+          "sectionId": "english@2026/section/01",
+          "officialCode": "01",
+          "officialName": "Synonyms, antonyms Compatibility of lexical units Polysemantic words Set expressions",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "ce415ac0fcb28856887882acce7033c8f6d755f03df1da88bae6e9971dfc26bc",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "english@2026/section/02",
+      "officialCode": "02",
+      "officialName": "Morphology",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "ce415ac0fcb28856887882acce7033c8f6d755f03df1da88bae6e9971dfc26bc",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "english@2026/topic/02",
+          "subjectId": "english",
+          "specId": "english@2026",
+          "sectionId": "english@2026/section/02",
+          "officialCode": "02",
+          "officialName": "Articles, prepositions, conjunctions Word-formation",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "ce415ac0fcb28856887882acce7033c8f6d755f03df1da88bae6e9971dfc26bc",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "english@2026/topic/03",
+          "subjectId": "english",
+          "specId": "english@2026",
+          "sectionId": "english@2026/section/02",
+          "officialCode": "03",
+          "officialName": "Parts of speech",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "ce415ac0fcb28856887882acce7033c8f6d755f03df1da88bae6e9971dfc26bc",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "english@2026/section/03",
+      "officialCode": "03",
+      "officialName": "Syntax",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "ce415ac0fcb28856887882acce7033c8f6d755f03df1da88bae6e9971dfc26bc",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "english@2026/topic/04",
+          "subjectId": "english",
+          "specId": "english@2026",
+          "sectionId": "english@2026/section/03",
+          "officialCode": "04",
+          "officialName": "Sentences",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "ce415ac0fcb28856887882acce7033c8f6d755f03df1da88bae6e9971dfc26bc",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "english@2026/topic/05",
+          "subjectId": "english",
+          "specId": "english@2026",
+          "sectionId": "english@2026/section/03",
+          "officialCode": "05",
+          "officialName": "Constructions",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "ce415ac0fcb28856887882acce7033c8f6d755f03df1da88bae6e9971dfc26bc",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "english@2026/section/04",
+      "officialCode": "04",
+      "officialName": "Synthesis and analysis",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "ce415ac0fcb28856887882acce7033c8f6d755f03df1da88bae6e9971dfc26bc",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "english@2026/topic/06",
+          "subjectId": "english",
+          "specId": "english@2026",
+          "sectionId": "english@2026/section/04",
+          "officialCode": "06",
+          "officialName": "Work with speech norms",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "ce415ac0fcb28856887882acce7033c8f6d755f03df1da88bae6e9971dfc26bc",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "english@2026/section/05",
+      "officialCode": "05",
+      "officialName": "Reading",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "ce415ac0fcb28856887882acce7033c8f6d755f03df1da88bae6e9971dfc26bc",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "english@2026/topic/07",
+          "subjectId": "english",
+          "specId": "english@2026",
+          "sectionId": "english@2026/section/05",
+          "officialCode": "07",
+          "officialName": "Text work",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "ce415ac0fcb28856887882acce7033c8f6d755f03df1da88bae6e9971dfc26bc",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    }
+  ],
+  "questionCount": 40,
+  "questionFormats": [
+    {
+      "format": "single_choice",
+      "count": 25,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "ce415ac0fcb28856887882acce7033c8f6d755f03df1da88bae6e9971dfc26bc",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "context_single_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "ce415ac0fcb28856887882acce7033c8f6d755f03df1da88bae6e9971dfc26bc",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "matching",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "ce415ac0fcb28856887882acce7033c8f6d755f03df1da88bae6e9971dfc26bc",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "multiple_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "ce415ac0fcb28856887882acce7033c8f6d755f03df1da88bae6e9971dfc26bc",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      }
+    }
+  ],
+  "difficultyDistribution": {
+    "easy": 50,
+    "medium": 30,
+    "hard": 20,
+    "unit": "percent",
+    "provenance": {
+      "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+      "sourceSha256": "ce415ac0fcb28856887882acce7033c8f6d755f03df1da88bae6e9971dfc26bc",
+      "page": 1,
+      "checkedOn": "2026-10-08"
+    }
+  },
+  "notes": [
+    "Official wording transcribed from the pinned NTC PDF; whitespace and legacy font glyphs normalized.",
+    "Internal skills, prerequisites and learning estimates are SQUAD pedagogy, not NTC claims."
+  ]
+}

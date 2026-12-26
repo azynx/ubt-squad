@@ -1,0 +1,135 @@
+// Offline harness imports the real PlannerWorkspace, CSS and local fonts.
+// No Firebase, auth mocks, analytics writes or Personal Study Engine dependency.
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+import express from 'express';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {resolve} from 'node:path';
+import {dateKey,addDays} from '../src/features/planner/domain';
+const artifacts=process.env.PLANNER_ARTIFACTS||'../../outputs/squad-planner';mkdirSync(artifacts,{recursive:true});
+const output=await build({stdin:{contents:`
+ import React from 'react';import{createRoot}from'react-dom/client';
+ import{PlannerWorkspace}from'./src/features/planner/PlannerWorkspace';
+ const ownerId=new URLSearchParams(location.search).get('user')||'planner_test_alice';
+ const adapter={read:async(ownerId)=>({ownerId,selectedSubjects:[{id:'chemistry',name:'Химия'},{id:'physics',name:'Физика'}]})};
+ createRoot(document.getElementById('root')).render(<React.StrictMode><PlannerWorkspace key={ownerId} ownerId={ownerId} adapter={adapter}/></React.StrictMode>);
+`,resolveDir:process.cwd(),loader:'tsx'},bundle:true,external:['/fonts/*'],write:false,outfile:'planner-harness.js',format:'iife'});
+const js=output.outputFiles.find(f=>f.path.endsWith('.js'))!.text;
+assert.equal(/grand-runway|firestore.googleapis.com|firebaseapp.com/.test(js),false);
+const app=express();
+app.get('/',(_req,res)=>res.type('html').send('<!doctype html><html lang="kk"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0;background:#0b1220"><style>.test-host{max-width:1060px;padding:0 16px;margin:30px auto}@media(max-width:700px){.test-host{padding:0 8px;margin:10px auto}}</style><link rel="stylesheet" href="/planner-harness.css"><div class="test-host" id="root"></div><script src="/planner-harness.js"></script></body></html>'));
+app.get('/planner-harness.js',(_req,res)=>res.type('js').send(js));
+app.get('/planner-harness.css',(_req,res)=>res.type('css').send(output.outputFiles.find(f=>f.path.endsWith('.css'))!.text));
+app.use('/fonts',express.static('public/fonts'));
+const server=app.listen(0,'127.0.0.1');await new Promise<void>(resolve=>server.once('listening',resolve));
+const address=server.address();assert.ok(address&&typeof address!=='string');const url=`http://127.0.0.1:${address.port}/`;
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
+const browser=await chromium.launch({executablePath:process.env.PLANNER_BROWSER_PATH||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
+const context=await browser.newContext({viewport:{width:1280,height:1000},timezoneId:'Asia/Bishkek'}),page=await context.newPage();
+const failures:string[]=[];page.on('pageerror',(error:Error)=>failures.push(error.message));
+const report:{check:string;passed:boolean}[]=[];const passed=(check:string)=>{report.push({check,passed:true});console.log('PASS',check);};
+const storageKey='ubt-squad:planner:v1:planner_test_alice';
+const state=()=>page.evaluate((key:string)=>JSON.parse(localStorage.getItem(key)||'{}'),storageKey);
+const date=dateKey();
+const dialog=()=>page.getByRole('dialog');
+const shot=async(name:string)=>{await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:resolve(artifacts,name+'.png'),fullPage:true,animations:'disabled'});};
+async function addStudy(title:string,start:string,duration:number,topic:string,questions=10){
+ await page.locator('[data-planner-tab=today]').click();
+ await page.getByRole('button',{name:'Оқу блогын қосу',exact:true}).first().click();
+ await dialog().getByLabel('Атауы',{exact:true}).fill(title);
+ await dialog().getByLabel('Басталу уақыты',{exact:true}).fill(start);
+ await dialog().getByLabel('Ұзақтығы, минут',{exact:true}).fill(String(duration));
+ await dialog().getByLabel('Пән',{exact:true}).fill('Химия');
+ await dialog().getByLabel('Тақырып',{exact:true}).fill(topic);
+ await dialog().getByLabel('Сұрақ саны (міндетті емес)').fill(String(questions));
+ await dialog().getByLabel('Неге осы блокты таңдадың? (міндетті емес)').fill('Өз оқу жоспарыма енгіздім.');
+ await dialog().getByRole('button',{name:'Сақтау',exact:true}).click();
+}
+try {
+ await page.goto(url);await page.getByRole('button',{name:'Бүгінгі бос уақытың'}).waitFor();
+ assert.ok(await page.getByText('Әзірге ұсыныс жасауға дерек жеткіліксіз.').isVisible());
+ assert.equal(await page.locator('[data-task-id]').count(),0);passed('production-shaped empty adapter has no invented tasks or recommendations');
+ await page.getByRole('button',{name:'Мақсатты өзгерту'}).click();
+ await dialog().getByLabel('Мақсатты балл',{exact:true}).fill('125');
+ await dialog().getByLabel('ҰБТ күні',{exact:true}).fill(addDays(date,120));
+ await dialog().getByLabel('Өзің үшін маңызды мақсат').fill('Химиядан сенімді деңгейге жету');
+ await dialog().getByRole('button',{name:'Сақтау',exact:true}).click();
+ await page.getByRole('button',{name:'Бүгінгі бос уақытың'}).click();await dialog().getByLabel('мин',{exact:true}).fill('35');await dialog().getByRole('button',{name:'Сақтау',exact:true}).click();
+ await addStudy('Мольді түсіну','17:00',15,'Зат мөлшері');await dialog().waitFor({state:'hidden'});
+ await addStudy('Реакцияны теңестіру','18:00',15,'Реакция теңдеулері');await dialog().waitFor({state:'hidden'});
+ await addStudy('Қысқа қайталау','19:00',10,'Негізгі формулалар');
+ assert.ok(await dialog().getByRole('alert').isVisible());assert.equal((await state()).events.length,2);
+ await dialog().getByLabel('Ұзақтығы, минут',{exact:true}).fill('5');await dialog().getByRole('button',{name:'Сақтау',exact:true}).click();await dialog().waitFor({state:'hidden'});
+ assert.equal((await state()).events.reduce((sum:number,e:any)=>sum+e.duration,0),35);passed('goal and user blocks persist; 35-minute cap rejects extra work');
+ await shot('desktop-today');
+ await page.getByRole('button',{name:'Орындалды деп белгілеу: Мольді түсіну',exact:true}).click();
+ await page.reload();await page.getByRole('button',{name:'Белгіні алып тастау: Мольді түсіну',exact:true}).waitFor();
+ assert.equal((await state()).goal.targetScore,125);passed('refresh retains goal, tasks, positions and completion');
+ await page.locator('[data-planner-tab=calendar]').click();
+ await page.getByRole('button',{name:'Оқиға қосу',exact:true}).click();
+ await dialog().getByLabel('Атауы',{exact:true}).fill('Мектеп');await dialog().getByLabel('Санаты').selectOption('school');
+ await dialog().getByLabel('Басталу уақыты',{exact:true}).fill('08:00');await dialog().getByLabel('Ұзақтығы, минут',{exact:true}).fill('360');
+ await dialog().getByRole('button',{name:'Сақтау',exact:true}).click();await dialog().waitFor({state:'hidden'});
+ await shot('desktop-calendar');
+ const id=(await state()).events.find((e:any)=>e.title==='Реакцияны теңестіру').id;
+ // Exercise native HTML drag payload and the real drop handler at 08:30.
+ await page.locator(`[data-calendar-date="${date}"]`).evaluate((node:HTMLElement,id:string)=>{
+   const rect=node.getBoundingClientRect(),transfer=new DataTransfer();transfer.setData('application/x-squad-planner',id);
+   node.dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:transfer,clientY:rect.top+510*.85}));
+ },id);
+ await dialog().waitFor();assert.equal(await dialog().getByRole('button',{name:'Қолдану',exact:true}).isEnabled(),false);
+ assert.ok(await dialog().getByText('Бұл уақытта бос емес оқиға бар.').isVisible());
+ assert.equal((await state()).events.find((e:any)=>e.id===id).startMinute,1080);passed('drag over school previews conflict and leaves stored plan unchanged');
+ await dialog().getByRole('button',{name:'Жабу',exact:true}).click();
+ await page.getByRole('button',{name:'Күн',exact:true}).click();
+ const resize=page.locator(`[data-event-id="${id}"] .sp-resize`);await resize.focus();await resize.press('ArrowDown');
+ await dialog().waitFor();assert.equal(await dialog().getByRole('button',{name:'Қолдану',exact:true}).isEnabled(),false);
+ await dialog().getByRole('button',{name:'Жабу',exact:true}).click();passed('keyboard resize also respects the same hard budget');
+ await page.locator(`[data-calendar-date="${date}"]`).evaluate((node:HTMLElement,id:string)=>{
+   const rect=node.getBoundingClientRect(),transfer=new DataTransfer();transfer.setData('application/x-squad-planner',id);
+   node.dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:transfer,clientY:rect.top+1230*.85}));
+ },id);
+ await dialog().getByRole('button',{name:'Қолдану',exact:true}).click();await dialog().waitFor({state:'hidden'});
+ assert.equal((await state()).events.find((e:any)=>e.id===id).startMinute,1230);passed('valid drop persists only after explicit Apply');
+ await page.locator('[data-planner-tab=map]').click();
+ assert.equal(await page.locator('[data-milestone=score100]').getAttribute('data-proven'),'false');await shot('desktop-map');
+ await page.locator('[data-planner-tab=today]').click();await page.getByRole('button',{name:'Дайындықты бастау',exact:true}).click();
+ await dialog().getByRole('button',{name:'Үзіліс',exact:true}).waitFor();await page.waitForTimeout(6200);await dialog().getByRole('button',{name:'Үзіліс',exact:true}).click();
+ assert.ok((await state()).focus.reduce((sum:number,r:any)=>sum+r.seconds,0)>=5);await dialog().getByRole('button',{name:'Таймерді жабу',exact:true}).count();
+ await dialog().getByRole('button',{name:'Жабу',exact:true}).click();passed('actual visible timer seconds persist without score evidence');
+ await page.goto(url+'?user=planner_test_bob');await page.getByRole('button',{name:'Бүгінгі бос уақытың'}).waitFor();assert.equal(await page.locator('[data-task-id]').count(),0);passed('second account does not inherit another student’s plan');
+ await page.goto(url);await page.getByRole('button',{name:'Бүгінгі бос уақытың'}).waitFor();
+ for(const width of [320,390,768,1280]){
+   await page.setViewportSize({width,height:844});await page.locator('[data-planner-tab=today]').click();
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`overflow at ${width}`);
+   await page.locator('[data-planner-tab=calendar]').click();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`calendar overflow ${width}`);
+   await page.locator('[data-planner-tab=map]').click();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`map overflow ${width}`);
+ }passed('all three views fit 320 / 390 / 768 / 1280 px');
+ await page.setViewportSize({width:390,height:844});
+ await page.locator('[data-planner-tab=today]').click();await shot('mobile-today');
+ await page.locator('[data-planner-tab=calendar]').click();await shot('mobile-calendar');
+ await page.locator('[data-planner-tab=map]').click();await shot('mobile-map');
+ await page.getByRole('button',{name:'РУС',exact:true}).click();await page.locator('[data-planner-tab=calendar]').click();
+ // Touch-compatible agenda editor supports moving/resizing without dragging.
+ await page.locator('.sp-agenda').getByRole('button',{name:'Изменить: Қысқа қайталау',exact:true}).click();
+ await dialog().getByLabel('Время начала',{exact:true}).fill('21:30');await dialog().getByRole('button',{name:'Сохранить',exact:true}).click();await dialog().waitFor({state:'hidden'});
+ assert.equal((await state()).events.find((e:any)=>e.title==='Қысқа қайталау').startMinute,1290);
+ await page.locator('.sp-agenda').getByRole('button',{name:'Изменить: Қысқа қайталау',exact:true}).click();await dialog().getByRole('button',{name:'Удалить',exact:true}).click();
+ await dialog().getByRole('button',{name:'Удалить',exact:true}).click();await dialog().waitFor({state:'hidden'});assert.equal((await state()).events.some((e:any)=>e.title==='Қысқа қайталау'),false);
+ await page.reload();await page.locator('[data-planner-tab=today]').waitFor();assert.equal((await state()).language,'ru');passed('mobile editor reschedules, deletes and preserves Russian preference');
+ await page.emulateMedia({reducedMotion:'reduce'});await page.locator('[data-planner-tab=map]').click();
+ assert.equal(await page.locator('.sp-milestone').first().evaluate((node:HTMLElement)=>getComputedStyle(node).animationName),'none');passed('reduced-motion preference is respected');
+ const touchContext=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,storageState:await context.storageState(),timezoneId:'Asia/Bishkek'});
+ const touchPage=await touchContext.newPage();touchPage.on('pageerror',(error:Error)=>failures.push(error.message));await touchPage.goto(url);
+ await touchPage.locator('[data-planner-tab=calendar]').tap();
+ await touchPage.locator('.sp-agenda').getByRole('button',{name:'Изменить: Реакцияны теңестіру',exact:true}).tap();
+ await touchPage.getByRole('dialog').getByLabel('Время начала',{exact:true}).fill('22:00');
+ await touchPage.getByRole('dialog').getByRole('button',{name:'Сохранить',exact:true}).tap();
+ await touchPage.getByRole('dialog').waitFor({state:'hidden'});await touchPage.reload();
+ assert.equal(await touchPage.evaluate((key:string)=>JSON.parse(localStorage.getItem(key)!).events.find((e:any)=>e.title==='Реакцияны теңестіру').startMinute,storageKey),1320);
+ await touchContext.close();passed('real touch context edits and persists a block without drag gestures');
+ assert.deepEqual(failures,[]);
+ writeFileSync(resolve(artifacts,'checks.json'),JSON.stringify({checks:report,consoleErrors:failures,date,screenshots:['desktop-today','desktop-calendar','desktop-map','mobile-today','mobile-calendar','mobile-map']},null,2));
+ console.log(`Screenshots: ${resolve(artifacts)}`);
+}finally{await browser.close();server.close();}

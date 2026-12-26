@@ -1,0 +1,820 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isFounderAdmin() {
+      return isSignedIn() && request.auth.token.email == 'dalelhanali517@gmail.com' && request.auth.token.email_verified == true;
+    }
+
+    function isGroupMember(groupId) {
+      return isSignedIn() && groupId != null && (
+        exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid)) ||
+        get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid
+      );
+    }
+
+    function accessRecordMatches(d) {
+      let identity = d.get('email', '').lower();
+      return d.get('userId', request.auth.uid) == request.auth.uid &&
+        (identity == '' || identity == request.auth.uid.lower() ||
+          (request.auth.token.get('email_verified', false) && identity == request.auth.token.get('email', '').lower()) ||
+          (request.auth.token.get('telegram_id', null) != null &&
+            identity in [string(request.auth.token.telegram_id), 'tg_' + string(request.auth.token.telegram_id)]));
+    }
+
+    function accessActive(collectionName, key) {
+      return exists(/databases/$(database)/documents/$(collectionName)/$(key)) &&
+        get(/databases/$(database)/documents/$(collectionName)/$(key)).data.get('active', false) == true &&
+        accessRecordMatches(get(/databases/$(database)/documents/$(collectionName)/$(key)).data);
+    }
+
+    function accessRevoked(collectionName, key) {
+      return exists(/databases/$(database)/documents/$(collectionName)/$(key)) &&
+        get(/databases/$(database)/documents/$(collectionName)/$(key)).data.get('active', true) == false &&
+        accessRecordMatches(get(/databases/$(database)/documents/$(collectionName)/$(key)).data);
+    }
+
+    function mayReadCourseEntitlement(accessId, course) {
+      return isFounderAdmin() || (isSignedIn() && (
+        accessId == request.auth.uid ||
+        (request.auth.token.get('email_verified', false) &&
+          accessId == request.auth.token.get('email', '').lower().replace('[^a-zA-Z0-9_-]', '_')) ||
+        (course == 'ali' && request.auth.token.get('telegram_id', null) != null &&
+          accessId == 'tg_' + string(request.auth.token.telegram_id))
+      ));
+    }
+
+    function hasCourseAccess(course) {
+      let collectionName = course == 'ali' ? 'ali_course_access' : 'alinur_djt_access';
+      let emailKey = request.auth.token.get('email_verified', false) ?
+        request.auth.token.get('email', '').lower().replace('[^a-zA-Z0-9_-]', '_') : '__unverified__';
+      let telegramKey = 'tg_' + string(request.auth.token.get('telegram_id', '__none__'));
+      return !accessRevoked(collectionName, request.auth.uid) && !accessRevoked(collectionName, emailKey) &&
+        (course != 'ali' || !accessRevoked(collectionName, telegramKey)) &&
+        (accessActive(collectionName, request.auth.uid) || accessActive(collectionName, emailKey) ||
+          (course == 'ali' && request.auth.token.get('telegram_id', null) != null && accessActive(collectionName, telegramKey)));
+    }
+
+    function isReservedUsername(uname) {
+      return uname in ['admin', 'administrator', 'ubtsquad', 'ubt_squad', 'official', 'support', 'system', 'founder', 'squad', 'squad_admin', 'official_squad', 'dalelkhan', 'ubt', 'ali'];
+    }
+
+
+    // Only presentation/profile fields may be edited by a student.
+    // Entitlements, roles, verification, XP and aggregate counters are server/admin-owned.
+    function profileFields() {
+      return ['name', 'displayName', 'avatar', 'username', 'bio', 'selectedSubjects',
+              'status', 'statusText', 'lastSeen', 'targetToday', 'strongestSubject',
+              'weakestSubject', 'currentGroupId', 'updatedAt', 'referralSource'];
+    }
+
+    function initialProfileIsSafe(userId) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(profileFields().concat([
+        'id', 'email', 'isCurrentUser', 'role', 'createdAt',
+        'xp', 'weeklyXp', 'streak', 'questionsToday', 'totalQuestions',
+        'correctQuestions', 'accuracy', 'studyMinutes'
+      ])) &&
+        d.get('id', userId) == userId &&
+        d.get('email', '').lower() == request.auth.token.get('email', '').lower() &&
+        d.get('role', 'member') == 'member' &&
+        d.get('xp', 0) in [0, 150, 200] &&
+        d.get('weeklyXp', 0) == d.get('xp', 0) &&
+        d.get('streak', 1) == 1 &&
+        d.get('questionsToday', 0) == 0 &&
+        d.get('totalQuestions', 0) == 0 &&
+        d.get('correctQuestions', 0) == 0 &&
+        d.get('accuracy', 0) == 0 &&
+        d.get('studyMinutes', 0) == 0;
+    }
+
+    function isGroupOwner(groupId) {
+      return isSignedIn() && exists(/databases/$(database)/documents/groups/$(groupId)) &&
+        get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid;
+    }
+
+    function memberRole(groupId) {
+      return isGroupOwner(groupId) ? 'owner' : 'member';
+    }
+
+    function safeMemberCreate(groupId, memberId) {
+      let d = request.resource.data;
+      let u = get(/databases/$(database)/documents/users/$(memberId)).data;
+      return isOwner(memberId) && (groupId == 'group-koktuma' || isGroupOwner(groupId) ||
+        d.get('inviteCode', '') == get(/databases/$(database)/documents/groups/$(groupId)).data.inviteCode) &&
+        d.keys().hasOnly(profileFields().concat([
+          'id', 'email', 'isCurrentUser', 'role', 'joinedAt', 'inviteCode',
+          'xp', 'weeklyXp', 'streak', 'questionsToday', 'totalQuestions',
+          'correctQuestions', 'accuracy', 'studyMinutes'
+        ])) &&
+        d.get('id', memberId) == memberId && d.role == memberRole(groupId) &&
+        d.get('xp', 0) == u.get('xp', 0) &&
+        d.get('weeklyXp', 0) == u.get('weeklyXp', 0) &&
+        d.get('totalQuestions', 0) == u.get('totalQuestions', 0) &&
+        d.get('correctQuestions', 0) == u.get('correctQuestions', 0) &&
+        d.get('questionsToday', 0) == u.get('questionsToday', 0) &&
+        d.get('studyMinutes', 0) == u.get('studyMinutes', 0) &&
+        d.get('accuracy', 0) == u.get('accuracy', 0) &&
+        d.get('streak', 1) == u.get('streak', 1);
+    }
+
+    function flowPostIsReadable(postId) {
+      let p = get(/databases/$(database)/documents/flowPosts/$(postId)).data;
+      return isFounderAdmin() || p.authorId == request.auth.uid ||
+        (p.visibility == 'public' && p.status in ['published', 'active']) ||
+        (p.visibility == 'squad' && isGroupMember(p.squadId));
+    }
+
+    function validCommentVote() {
+      let before = resource.data.get('usefulUserIds', []).toSet();
+      let after = request.resource.data.get('usefulUserIds', []).toSet();
+      return request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['usefulUserIds', 'usefulCount']) &&
+        after.difference(before).hasOnly([request.auth.uid]) &&
+        before.difference(after).hasOnly([request.auth.uid]) &&
+        request.resource.data.usefulCount == after.size();
+    }
+
+    // User profile documents
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isFounderAdmin() || (isOwner(userId) && initialProfileIsSafe(userId));
+      allow update: if isFounderAdmin() || (isOwner(userId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(profileFields()));
+      // Recreating a profile must not reset trusted reward/entitlement state.
+      allow delete: if isFounderAdmin();
+
+      // Private preparation settings; never copied into publicly readable user/group profiles.
+      match /studyProfiles/{profileId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && profileId == 'current' &&
+          request.resource.data.keys().hasOnly(['version','userId','language','configurationId','targetScore','examDate','studyDaysPerWeek','availableMinutesPerDay','profileSubjectIds','selfAssessedLevels','updatedAt']) &&
+          request.resource.data.keys().hasAll(['version','userId','language','configurationId','targetScore','examDate','studyDaysPerWeek','availableMinutesPerDay','profileSubjectIds','selfAssessedLevels','updatedAt']) &&
+          request.resource.data.version == 1 && request.resource.data.userId == userId &&
+          request.resource.data.language in ['kk','ru'] &&
+          request.resource.data.configurationId in ['standard','creative','shortened','shortened_creative'] &&
+          request.resource.data.targetScore is int && request.resource.data.targetScore >= 1 && request.resource.data.targetScore <= 140 &&
+          request.resource.data.examDate is string && request.resource.data.examDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+          request.resource.data.studyDaysPerWeek is int && request.resource.data.studyDaysPerWeek >= 1 && request.resource.data.studyDaysPerWeek <= 7 &&
+          request.resource.data.availableMinutesPerDay is int && request.resource.data.availableMinutesPerDay >= 5 && request.resource.data.availableMinutesPerDay <= 240 &&
+          request.resource.data.profileSubjectIds is list && request.resource.data.profileSubjectIds.size() == 2 &&
+          request.resource.data.selfAssessedLevels is map && request.resource.data.updatedAt is string;
+        allow delete: if isOwner(userId);
+      }
+
+      // User mistakes subcollection
+      match /mistakes/{mistakeId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // User daily missions subcollection
+      match /dailyMissions/{missionId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Ali Course progress subcollection
+      match /ali_course/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Alinur DJT Course progress subcollection
+      match /djt_course/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // IELTS course progress (lessons, trainers, diagnostic result)
+      match /ielts_course/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Ali Course mistakes bank subcollection
+      match /ali_mistakes/{mistakeId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Unique username reservations
+    match /usernames/{username} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && (isFounderAdmin() ||
+        (request.resource.data.userId == request.auth.uid && !isReservedUsername(username)));
+      allow update: if isFounderAdmin() || (isSignedIn() &&
+        resource.data.userId == request.auth.uid &&
+        request.resource.data.userId == resource.data.userId && !isReservedUsername(username));
+      allow delete: if isSignedIn() && (
+        resource.data.userId == request.auth.uid || isFounderAdmin()
+      );
+    }
+
+    // Daily missions collection for Telegram bot and global app missions
+    match /dailyMissions/{missionId} {
+      allow read, write: if isFounderAdmin(); // Bot uses Admin SDK.
+    }
+
+    // Telegram Bot User index & state
+    match /telegramUsers/{telegramId} {
+      allow read, write: if isFounderAdmin(); // Bot uses Admin SDK.
+    }
+
+    // Telegram Group Scores & Leaderboards
+    match /telegramGroupScores/{scoreId} {
+      allow read, write: if isFounderAdmin(); // Bot uses Admin SDK.
+    }
+
+    // Telegram Quiz Poll State (mapping pollId to question state)
+    match /telegramQuizState/{stateId} {
+      allow read, write: if isFounderAdmin(); // Bot uses Admin SDK.
+    }
+
+    // Groups
+    match /groups/{groupId} {
+      allow read: if isFounderAdmin() || (isSignedIn() &&
+        (resource.data.ownerId == request.auth.uid || isGroupMember(groupId)));
+      allow create: if isSignedIn() && request.resource.data.ownerId == request.auth.uid &&
+        request.resource.data.keys().hasOnly(['id', 'name', 'subtitle', 'inviteCode', 'ownerId',
+          'ownerName', 'daysUntilUbt', 'targetXp', 'currentXp', 'createdAt']) &&
+        request.resource.data.get('id', groupId) == groupId &&
+        request.resource.data.currentXp == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.xp;
+      allow update: if isFounderAdmin() || (isGroupOwner(groupId) &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['name', 'subtitle', 'inviteCode', 'daysUntilUbt', 'targetXp']));
+      allow delete: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+
+      // Group members subcollection
+      match /members/{memberId} {
+        allow read: if isFounderAdmin() || isOwner(memberId) || isGroupMember(groupId);
+        allow create: if isFounderAdmin() || safeMemberCreate(groupId, memberId);
+        allow update: if isFounderAdmin() || (isOwner(memberId) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(profileFields()));
+        allow delete: if isSignedIn() && (request.auth.uid == memberId || get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid);
+      }
+
+      // Group chat messages subcollection
+      match /messages/{messageId} {
+        allow read: if isGroupMember(groupId);
+        allow create: if isGroupMember(groupId) && request.resource.data.senderId == request.auth.uid;
+        allow update: if isGroupMember(groupId) && resource.data.senderId == request.auth.uid &&
+          request.resource.data.senderId == resource.data.senderId &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'editedAt']);
+        allow delete: if isSignedIn() && (resource.data.senderId == request.auth.uid || get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid);
+      }
+
+      // Study Rooms subcollection
+      match /studyRooms/{roomId} {
+        allow read, write: if isGroupMember(groupId);
+        match /{allSub=**} {
+          allow read, write: if isGroupMember(groupId);
+        }
+      }
+
+      // Friend questions subcollection
+      match /friendQuestions/{questionId} {
+        allow read: if isGroupMember(groupId);
+        allow create: if isGroupMember(groupId) && request.resource.data.senderId == request.auth.uid;
+        allow update: if isGroupMember(groupId) && request.resource.data.senderId == resource.data.senderId;
+        allow delete: if isGroupMember(groupId) && (resource.data.senderId == request.auth.uid || get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid);
+      }
+
+      // Squad missions subcollection
+      match /squadMissions/{missionId} {
+        allow read: if isGroupMember(groupId);
+        // Missions are set by the squad owner; members cannot mark rewards for themselves.
+        allow create, update: if isFounderAdmin() || isGroupOwner(groupId);
+        allow delete: if isFounderAdmin() || isGroupOwner(groupId);
+      }
+    }
+    // SQUAD School: where each student stands in the 2D school. Everyone signed in can see
+    // who is online; each student writes only their own row, with checked fields.
+    // SQUAD School chess: only the two players can see a game; every move goes through
+    // the server (/api/school/chess), which checks the turn and the rules.
+    match /chessGames/{gameId} {
+      allow read: if isSignedIn() && request.auth.uid in resource.data.players;
+      allow write: if false;
+    }
+
+    match /schoolPresence/{userId} {
+      allow read: if isSignedIn();
+      allow delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.keys().hasOnly(['name', 'look', 'x', 'y', 'dir', 'room', 'state', 'clanId', 'groupId', 'updatedAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.look in ['boy', 'girl']
+        && request.resource.data.x is number && request.resource.data.x >= 0 && request.resource.data.x <= 2400
+        && request.resource.data.y is number && request.resource.data.y >= 0 && request.resource.data.y <= 2100
+        && request.resource.data.dir in ['down', 'up', 'left', 'right']
+        && request.resource.data.room is string && request.resource.data.room.size() <= 20
+        && request.resource.data.state in ['walk', 'study', 'rest', 'eat', 'play']
+        && (request.resource.data.clanId == null || (request.resource.data.clanId is string && request.resource.data.clanId.size() <= 64))
+        && (request.resource.data.groupId == null || (request.resource.data.groupId is string && request.resource.data.groupId.size() <= 128))
+        && request.resource.data.updatedAt == request.time;
+    }
+
+
+    // Clans and leagues: the server (/api/clans) writes everything except chat messages,
+    // so points, treasury, roles and membership cannot be changed from the browser.
+    function isClanMember(clanId) {
+      return isSignedIn() && exists(/databases/$(database)/documents/clans/$(clanId)/members/$(request.auth.uid));
+    }
+    function isClanStaff(clanId) {
+      return isClanMember(clanId) &&
+        get(/databases/$(database)/documents/clans/$(clanId)/members/$(request.auth.uid)).data.role in ['leader', 'officer'];
+    }
+    match /clans/{clanId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+      match /members/{memberId} {
+        allow read: if isSignedIn();
+        allow write: if false;
+      }
+      match /requests/{requesterId} {
+        allow read: if isOwner(requesterId) || isClanStaff(clanId) || isFounderAdmin();
+        allow write: if false;
+      }
+      match /messages/{messageId} {
+        allow read: if isClanMember(clanId) || isFounderAdmin();
+        allow create: if isClanMember(clanId) &&
+          request.resource.data.senderId == request.auth.uid &&
+          request.resource.data.keys().hasOnly(['id', 'senderId', 'senderName', 'senderAvatar', 'text', 'createdAt', 'timestamp', 'replyToId', 'replyToText']) &&
+          request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000 &&
+          request.resource.data.senderName is string && request.resource.data.senderName.size() <= 60 &&
+          request.resource.data.createdAt is number;
+        allow update: if false;
+        allow delete: if isSignedIn() && (resource.data.senderId == request.auth.uid || isClanStaff(clanId) || isFounderAdmin());
+      }
+    }
+    match /clanWeeks/{weekId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    // Questions bank
+    match /questions/{questionId} {
+      allow read: if isSignedIn();
+      // The server pays XP for these questions, so only the founder adds new ones.
+      allow create: if isFounderAdmin();
+      allow update: if isFounderAdmin() || (isSignedIn() && resource.data.createdBy == request.auth.uid &&
+        request.resource.data.createdBy == resource.data.createdBy);
+      allow delete: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+    }
+
+    // Study Materials
+    function safeMaterialSharing(d) {
+      return d.visibility == 'private' ||
+        (d.visibility == 'group' && d.get('groupId', null) is string && isGroupMember(d.groupId));
+    }
+    match /materials/{materialId} {
+      allow read: if isSignedIn() && (
+        resource.data.createdBy == request.auth.uid ||
+        (resource.data.visibility == 'group' && resource.data.get('groupId', null) is string &&
+          isGroupMember(resource.data.groupId))
+      );
+      allow create: if isSignedIn() && request.resource.data.createdBy == request.auth.uid && safeMaterialSharing(request.resource.data);
+      allow update: if isSignedIn() && resource.data.createdBy == request.auth.uid &&
+        request.resource.data.createdBy == resource.data.createdBy && safeMaterialSharing(request.resource.data);
+      allow delete: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+    }
+
+    // Feynman Sessions
+    match /feynmanSessions/{sessionId} {
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isFounderAdmin());
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid &&
+        request.resource.data.userId == resource.data.userId;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Global Study Rooms (by short code or roomId) with signaling and chat
+    match /studyRooms/{roomId} {
+      allow read, write: if isSignedIn();
+      match /{allSub=**} {
+        allow read, write: if isSignedIn();
+      }
+    }
+
+    // Study Sessions (Pomodoro)
+    match /studySessions/{sessionId} {
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isFounderAdmin());
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid &&
+        request.resource.data.get('durationMinutes', 0) is int &&
+        request.resource.data.get('durationMinutes', 0) >= 1 && request.resource.data.get('durationMinutes', 0) <= 120;
+      // A rewarded session cannot be stretched or moved to another account afterwards.
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['mode', 'groupId', 'updatedAt']);
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Ali Course Access Control (Admin-managed)
+    match /ali_course_access/{accessId} {
+      allow read: if mayReadCourseEntitlement(accessId, 'ali');
+      allow write: if isFounderAdmin();
+    }
+
+    // Alinur DJT Course Access Control (Admin-managed)
+    match /alinur_djt_access/{accessId} {
+      allow read: if mayReadCourseEntitlement(accessId, 'djt');
+      allow write: if isFounderAdmin();
+    }
+
+    // Library (Кітапхана) access: granted by the founder after a Kaspi payment.
+    match /library_access/{accessId} {
+      allow read: if mayReadCourseEntitlement(accessId, 'library');
+      allow write: if isFounderAdmin();
+    }
+
+    // IELTS Course Access Control (Admin-managed): a learner reads only the
+    // record keyed by their own UID or verified e-mail.
+    match /ielts_course_access/{accessId} {
+      allow read: if mayReadCourseEntitlement(accessId, 'ielts');
+      allow write: if isFounderAdmin();
+    }
+
+    // Free AI examiner checks are counted by the server only.
+    match /ielts_ai_usage/{userId} { allow read, write: if false; }
+
+    // Video Lessons (Admin strictly managed: only dalelhanali517@gmail.com can add/edit/delete)
+    match /videoLessons/{videoId} {
+      allow read: if isFounderAdmin() || (isSignedIn() &&
+        (resource.data.courseId == 'ali_course' ? hasCourseAccess('ali') :
+          resource.data.courseId == 'alinur_djt_course' ? hasCourseAccess('djt') : true));
+      allow write: if isFounderAdmin();
+    }
+
+    // Video Progress tracking per user
+    match /videoProgress/{progressId} {
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isFounderAdmin());
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid &&
+        request.resource.data.userId == resource.data.userId;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Mock UNT: Exam Blueprints (Admin managed, public read)
+    match /examBlueprints/{blueprintId} {
+      allow read: if isSignedIn();
+      allow write: if isFounderAdmin();
+    }
+
+    // Canonical Question Bank
+    match /questionBank/{questionId} {
+      allow read: if isSignedIn();
+      // Published questions feed Flow and XP rewards for everyone: founder (or the server) only.
+      allow create, update, delete: if isFounderAdmin();
+    }
+
+    // Mock UNT: Source Materials (Admin managed)
+    match /sourceMaterials/{materialId} {
+      allow read: if isSignedIn();
+      allow write: if isFounderAdmin();
+    }
+
+    // Mock UNT: Exam Variants (Admin assembled or generated)
+    match /examVariants/{variantId} {
+      allow read: if isSignedIn();
+      allow write: if isFounderAdmin();
+    }
+
+    // Mock UNT: Student Exam Attempts
+    match /examAttempts/{attemptId} {
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isFounderAdmin());
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isFounderAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid &&
+        request.resource.data.userId == resource.data.userId);
+      allow delete: if isSignedIn() && (resource.data.userId == request.auth.uid || isFounderAdmin());
+    }
+
+    // ==========================================
+    // SQUAD FLOW COLLECTIONS
+    // ==========================================
+
+    // Flow Posts
+    match /flowPosts/{postId} {
+      allow read: if isSignedIn() && (
+        resource.data.visibility == 'public' ||
+        resource.data.authorId == request.auth.uid || isFounderAdmin() ||
+        (resource.data.visibility == 'squad' && isGroupMember(resource.data.squadId))
+      );
+      allow create: if isSignedIn() &&
+        request.resource.data.authorId == request.auth.uid &&
+        request.resource.data.sourceType == 'user_post' &&
+        request.resource.data.visibility in ['public', 'private', 'squad'] &&
+        (request.resource.data.visibility != 'squad' || isGroupMember(request.resource.data.squadId)) &&
+        request.resource.data.status in ['published', 'active', 'pending'] &&
+        request.resource.data.get('authorIsVerified', false) ==
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('isVerified', false) &&
+        request.resource.data.get('authorVerificationType', null) ==
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('verificationType', null) &&
+        request.resource.data.answerCount == 0 && request.resource.data.correctCount == 0 &&
+        request.resource.data.optionCounts == {'A': 0, 'B': 0, 'C': 0, 'D': 0} &&
+        request.resource.data.likeCount == 0 && request.resource.data.saveCount == 0 &&
+        request.resource.data.commentCount == 0 && request.resource.data.get('hardCount', 0) == 0 &&
+        request.resource.data.get('reportCount', 0) == 0;
+      allow update: if isFounderAdmin() || (isSignedIn() &&
+        resource.data.authorId == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'questionText', 'options', 'correctAnswer', 'explanation', 'problemSolution',
+          'imageUrl', 'caption', 'tags', 'musicTrackId', 'updatedAt', 'acceptedAnswerCommentId'
+        ]));
+      allow delete: if isSignedIn() && (resource.data.authorId == request.auth.uid || isFounderAdmin());
+    }
+
+    // Flow User Responses
+    match /flowResponses/{responseId} {
+      allow read: if isSignedIn();
+      allow write: if isFounderAdmin(); // Correctness and first-answer counters are server-owned.
+    }
+
+    // Flow Comments
+    match /flowComments/{commentId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid &&
+        request.resource.data.get('usefulCount', 0) == 0 &&
+        request.resource.data.get('usefulUserIds', []) == [] &&
+        request.resource.data.get('isAcceptedBestAnswer', false) == false;
+      allow update: if isFounderAdmin() || (isSignedIn() && (
+        (resource.data.authorId == request.auth.uid &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['text', 'status', 'updatedAt'])) ||
+        validCommentVote() ||
+        (get(/databases/$(database)/documents/flowPosts/$(resource.data.postId)).data.authorId == request.auth.uid &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isAcceptedBestAnswer', 'updatedAt']) &&
+          get(/databases/$(database)/documents/flowPosts/$(resource.data.postId)).data.acceptedAnswerCommentId == commentId)
+      ));
+      allow delete: if isSignedIn() && (resource.data.authorId == request.auth.uid || isFounderAdmin());
+    }
+
+    // Flow Saved Posts
+    match /flowSaved/{savedId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow write: if isFounderAdmin(); // Saved state and counts are changed together by the backend.
+    }
+
+    // Flow Reports (Moderation)
+    match /flowReports/{reportId} {
+      allow read: if isFounderAdmin();
+      allow create: if isSignedIn() && request.resource.data.reportedByUserId == request.auth.uid;
+      allow update, delete: if isFounderAdmin();
+    }
+
+    // Flow Question Aggregate Stats
+    match /flowQuestionStats/{postId} {
+      allow read: if isSignedIn();
+      allow write: if isFounderAdmin();
+    }
+
+    // Flow Follows
+    match /flowFollows/{followId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.followerId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.followerId == request.auth.uid &&
+        request.resource.data.followerId == resource.data.followerId &&
+        request.resource.data.followingId == resource.data.followingId;
+      allow delete: if isSignedIn() && (resource.data.followerId == request.auth.uid || isFounderAdmin());
+    }
+
+    // Flow Direct Challenges
+    match /flowChallenges/{challengeId} {
+      allow read: if isSignedIn() && (resource.data.fromUserId == request.auth.uid || resource.data.toUserId == request.auth.uid);
+      allow create: if isSignedIn() && request.resource.data.fromUserId == request.auth.uid &&
+        request.resource.data.get('status', 'pending') == 'pending';
+      allow update: if isSignedIn() && (resource.data.fromUserId == request.auth.uid || resource.data.toUserId == request.auth.uid) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isSignedIn() && (resource.data.fromUserId == request.auth.uid || resource.data.toUserId == request.auth.uid);
+    }
+
+    // Flow Music Tracks (Administrator catalog)
+    match /flowMusicTracks/{trackId} {
+      allow read: if isSignedIn();
+      allow write: if isFounderAdmin();
+    }
+
+    // Flow User Topic Stats (Personalized Learning Profile)
+    match /flowUserTopicStats/{statId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid &&
+        request.resource.data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Flow User Preferences (Hidden creators, Less preferred topics)
+    match /flowUserPreferences/{userId} {
+      allow read, write: if isSignedIn() && userId == request.auth.uid;
+    }
+
+    // Learning Events (Append-only private educational interaction evidence)
+    match /learningEvents/{eventId} {
+      allow read: if isSignedIn() && (
+        resource.data.userId == request.auth.uid ||
+        isFounderAdmin()
+      );
+      allow create: if isSignedIn() && (
+        request.resource.data.userId == request.auth.uid ||
+        isFounderAdmin()
+      );
+      // Historical immutability: Learning events cannot be altered by students
+      allow update: if false;
+      allow delete: if isFounderAdmin();
+    }
+
+    // Bookmarks can add a missing legacy chapter, but cannot change server fields.
+    function storyChapterIds(course) {
+      return course == 'squad_english' ? ['en_ep00_no_words'] : course == 'physics_project_zero' ? ['ch_00_prologue', 'ch_01_motion', 'ch_02_velocity', 'ch_03_acceleration', 'ch_04_newton', 'ch_05_forces', 'ch_06_energy', 'ch_07_momentum', 'ch_08_ghost_trial', 'ch_09_final_boss'] : ['chr_01_origin', 'chr_02_map'];
+    }
+    function storyBookmarkOnly(key) {
+      let before = resource.data.get('chapterStates', {}).get(key, {});
+      let after = request.resource.data.chapterStates.get(key, {});
+      return after is map && after.diff(before).affectedKeys().hasOnly(['lastSceneId', 'sceneStates', 'choiceMemory', 'lastCheckpointId']);
+    }
+    function initialStoryChapter(key) {
+      let state = request.resource.data.chapterStates.get(key, {});
+      let first = request.resource.data.courseId == 'squad_english' ? 'en_ep00_no_words' : request.resource.data.courseId == 'physics_project_zero' ? 'ch_00_prologue' : 'chr_01_origin';
+      return state is map && state.keys().hasOnly(['status', 'lastSceneId', 'sceneStates', 'choiceMemory', 'lastCheckpointId']) &&
+        state.get('status', key == first ? 'available' : 'locked') == (key == first ? 'available' : 'locked');
+    }
+    match /storyProgress/{progressId} {
+      allow read: if isFounderAdmin() || (isSignedIn() &&
+        (progressId == request.auth.uid + '_physics_project_zero' || progressId == request.auth.uid + '_history_chronicle' || progressId == request.auth.uid + '_squad_english'));
+      allow create: if isOwner(request.resource.data.userId) &&
+        request.resource.data.courseId in ['physics_project_zero', 'history_chronicle', 'squad_english'] &&
+        progressId == request.auth.uid + '_' + request.resource.data.courseId &&
+        request.resource.data.totalXpEarned == 0 && request.resource.data.completedChapterIds == [] &&
+        request.resource.data.chapterStates.keys().hasOnly(storyChapterIds(request.resource.data.courseId)) &&
+        initialStoryChapter('ch_00_prologue') &&
+        initialStoryChapter('ch_01_motion') &&
+        initialStoryChapter('ch_02_velocity') &&
+        initialStoryChapter('ch_03_acceleration') &&
+        initialStoryChapter('ch_04_newton') &&
+        initialStoryChapter('ch_05_forces') &&
+        initialStoryChapter('ch_06_energy') &&
+        initialStoryChapter('ch_07_momentum') &&
+        initialStoryChapter('ch_08_ghost_trial') &&
+        initialStoryChapter('ch_09_final_boss') &&
+        initialStoryChapter('chr_01_origin') &&
+        initialStoryChapter('chr_02_map') && initialStoryChapter('en_ep00_no_words');
+      allow update: if isFounderAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid &&
+        progressId == request.auth.uid + '_' + resource.data.courseId &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['currentChapterId', 'lastPlayedAt', 'chapterStates', 'soundEnabled']) &&
+        request.resource.data.chapterStates.diff(resource.data.get('chapterStates', {})).affectedKeys().hasOnly(storyChapterIds(resource.data.courseId)) &&
+        storyBookmarkOnly('ch_00_prologue') &&
+        storyBookmarkOnly('ch_01_motion') &&
+        storyBookmarkOnly('ch_02_velocity') &&
+        storyBookmarkOnly('ch_03_acceleration') &&
+        storyBookmarkOnly('ch_04_newton') &&
+        storyBookmarkOnly('ch_05_forces') &&
+        storyBookmarkOnly('ch_06_energy') &&
+        storyBookmarkOnly('ch_07_momentum') &&
+        storyBookmarkOnly('ch_08_ghost_trial') &&
+        storyBookmarkOnly('ch_09_final_boss') &&
+        storyBookmarkOnly('chr_01_origin') &&
+        storyBookmarkOnly('chr_02_map') && storyBookmarkOnly('en_ep00_no_words'));
+      allow delete: if isFounderAdmin();
+    }
+
+    match /knowledgeWorldLessons/{lessonId} {
+      allow get: if isSignedIn() && isValidId(lessonId);
+      allow list: if isSignedIn();
+      allow write: if isFounderAdmin() && isValidId(lessonId);
+    }
+
+    // ---- Student feedback: «Қате туралы хабарлау» and «Қайдан білдіңіз?» ----
+    // Students only create their own records; only the founder reads them and changes statuses.
+
+    function reportKinds() {
+      return ['site', 'question', 'lesson', 'typo', 'idea', 'other'];
+    }
+
+    function optionalString(m, key, maxLen) {
+      return !(key in m) || (m[key] is string && m[key].size() <= maxLen);
+    }
+
+    function validReportContext(c) {
+      return c is map && c.keys().hasOnly(['subject', 'topic', 'itemId', 'itemType', 'text']) &&
+        optionalString(c, 'subject', 80) && optionalString(c, 'topic', 160) &&
+        optionalString(c, 'itemId', 160) && optionalString(c, 'itemType', 20) &&
+        optionalString(c, 'text', 600);
+    }
+
+    // Each report travels in one batch with bugReportLimits/{uid}, which proves the rate limit.
+    function reportLimitAfter() {
+      return getAfter(/databases/$(database)/documents/bugReportLimits/$(request.auth.uid)).data;
+    }
+
+    match /bugReports/{reportId} {
+      allow read: if isFounderAdmin();
+      allow create: if isSignedIn() && isValidId(reportId) &&
+        request.resource.data.keys().hasOnly(['uid', 'userName', 'kind', 'message', 'context', 'page', 'lang', 'status', 'createdAt']) &&
+        request.resource.data.keys().hasAll(['uid', 'kind', 'message', 'status', 'createdAt']) &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.status == 'new' &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.kind in reportKinds() &&
+        request.resource.data.message is string &&
+        request.resource.data.message.size() >= 5 && request.resource.data.message.size() <= 1000 &&
+        optionalString(request.resource.data, 'userName', 80) &&
+        optionalString(request.resource.data, 'page', 300) &&
+        (!('lang' in request.resource.data) || request.resource.data.lang in ['kk', 'ru']) &&
+        (!('context' in request.resource.data) || validReportContext(request.resource.data.context)) &&
+        reportLimitAfter().lastReportId == reportId &&
+        reportLimitAfter().lastAt == request.time;
+      allow update: if isFounderAdmin() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt']) &&
+        request.resource.data.status in ['new', 'fixed', 'rejected'] &&
+        optionalString(request.resource.data, 'adminNote', 500);
+      allow delete: if isFounderAdmin();
+    }
+
+    // At most one report per 30 seconds and 10 per 24 hours for each student.
+    match /bugReportLimits/{userId} {
+      allow read: if isOwner(userId) || isFounderAdmin();
+      allow create: if isOwner(userId) &&
+        request.resource.data.keys().hasOnly(['lastAt', 'windowStart', 'count', 'lastReportId']) &&
+        request.resource.data.lastAt == request.time &&
+        request.resource.data.windowStart == request.time &&
+        request.resource.data.count == 1 &&
+        request.resource.data.lastReportId is string &&
+        !exists(/databases/$(database)/documents/bugReports/$(request.resource.data.lastReportId)) &&
+        existsAfter(/databases/$(database)/documents/bugReports/$(request.resource.data.lastReportId));
+      allow update: if isOwner(userId) &&
+        request.resource.data.keys().hasOnly(['lastAt', 'windowStart', 'count', 'lastReportId']) &&
+        request.resource.data.lastAt == request.time &&
+        request.time > resource.data.lastAt + duration.value(30, 's') &&
+        request.resource.data.lastReportId is string &&
+        request.resource.data.lastReportId != resource.data.lastReportId &&
+        !exists(/databases/$(database)/documents/bugReports/$(request.resource.data.lastReportId)) &&
+        existsAfter(/databases/$(database)/documents/bugReports/$(request.resource.data.lastReportId)) &&
+        ((request.time < resource.data.windowStart + duration.value(1, 'd') &&
+          request.resource.data.windowStart == resource.data.windowStart &&
+          request.resource.data.count == resource.data.count + 1 &&
+          request.resource.data.count <= 10) ||
+         (request.time >= resource.data.windowStart + duration.value(1, 'd') &&
+          request.resource.data.windowStart == request.time &&
+          request.resource.data.count == 1));
+      allow delete: if isFounderAdmin();
+    }
+
+    // One answer per student (document id = uid); never edited afterwards.
+    match /referralSurvey/{userId} {
+      allow read: if isOwner(userId) || isFounderAdmin();
+      allow create: if isOwner(userId) &&
+        request.resource.data.keys().hasOnly(['uid', 'source', 'other', 'lang', 'createdAt']) &&
+        request.resource.data.keys().hasAll(['uid', 'source', 'createdAt']) &&
+        request.resource.data.uid == userId &&
+        request.resource.data.source in ['tiktok', 'instagram', 'youtube', 'telegram', 'friend', 'teacher', 'google', 'other', 'skipped'] &&
+        optionalString(request.resource.data, 'other', 120) &&
+        (!('lang' in request.resource.data) || request.resource.data.lang in ['kk', 'ru']) &&
+        request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if isFounderAdmin();
+    }
+
+    // Idempotency records used by trusted reward and FLOW mutations.
+    // Factory controls are accessible only through verified server routes.
+    match /contentFactoryUnits/{unitId} { allow read, write: if false; }
+    match /contentFactoryControl/{controlId} { allow read, write: if false; }
+    match /learningRewards/{rewardId} { allow read, write: if false; }
+    match /flowEngagements/{engagementId} { allow read, write: if false; }
+
+    // Phase 1 Educational Foundation — student-owned library annotations, progress, goals & AI history
+    match /users/{userId}/libraryAnnotations/{annotationId} {
+      allow read, write: if isOwner(userId) || isFounderAdmin();
+    }
+    match /users/{userId}/libraryProgress/{bookId} {
+      allow read, write: if isOwner(userId) || isFounderAdmin();
+    }
+    match /users/{userId}/learningProfile/{docId} {
+      allow read, write: if isOwner(userId) || isFounderAdmin();
+    }
+    match /users/{userId}/aiTeacherHistory/{sessionId} {
+      allow read, write: if isOwner(userId) || isFounderAdmin();
+    }
+    // Course hierarchy metadata (readable by signed-in students, editable by founder/admin)
+    match /courseArchitecture/{subjectId} {
+      allow read: if isSignedIn();
+      allow write: if isFounderAdmin();
+      match /nodes/{nodeId} {
+        allow read: if isSignedIn();
+        allow write: if isFounderAdmin();
+      }
+    }
+    // Server-managed AI Teacher response cache & cost tracking
+    match /aiTeacherCache/{cacheKey} { allow read, write: if false; }
+    match /aiTeacherMetrics/{monthId} { allow read, write: if false; }
+  }
+}

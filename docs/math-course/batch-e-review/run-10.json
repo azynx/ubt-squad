@@ -1,0 +1,238 @@
+{
+  "run": 10,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/sphere_surface_volume",
+      "name": "Шардың бетінің ауданы және көлемі"
+    },
+    {
+      "skillId": "math@2026/skill/section_metric_relations",
+      "name": "Қимадағы метрлік қатынастар"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_e_sphere_surface_volume_01_v1",
+      "revision": 2,
+      "contentDigest": "73a9b1e854109b7a0da7acf206c4f30c4fea3883918589204277afe59e80a10a"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_02_v1",
+      "revision": 2,
+      "contentDigest": "6a0a2775d588ac9bb5ef33c618cab8bfec54d8124b08e25e357608d1a9c0303f"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_06_v1",
+      "revision": 2,
+      "contentDigest": "c10bcc1de3676e0ebdfed1f3f540fa30f33b6bbaddd43c563d5f6e03d2f5344d"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_10_v1",
+      "revision": 2,
+      "contentDigest": "f04ec094c21126a9e3bd214698ad7676c68839b4768578afd7c36a86ae5e0c5c"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_01_v1",
+      "revision": 2,
+      "contentDigest": "c71b044ff95979d2ea9484f737f37d684c5b754e72dbb3f8aa9dcb7fabe6f045"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_02_v1",
+      "revision": 2,
+      "contentDigest": "a1c0fe807916955a892a4080e4291e678c0c7783063bac3be0487a21491fda27"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_04_v1",
+      "revision": 2,
+      "contentDigest": "105731e0243c35a09526bcbfff8875c4195100c73b0ba5e2c9f9e879c1e0ca05"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_05_v1",
+      "revision": 2,
+      "contentDigest": "77aef89bfd84aba9724f63620caa6da25c9ae5a3ba90a5ce357b2576d455e5a7"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_06_v1",
+      "revision": 2,
+      "contentDigest": "291f46dc8d2f877eb22ff512ebe012101d8f1cadf53efd3d7689bfb0e18a0205"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_07_v1",
+      "revision": 2,
+      "contentDigest": "2fd5d8e9fc235355d0259f8f9a10130af157302345d34eebc7b85bb6f3b19534"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_08_v1",
+      "revision": 2,
+      "contentDigest": "5afbe0a33b31882043b425526f12bddae5d2c4e98f1dee3fab66813d58a49f99"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_09_v1",
+      "revision": 2,
+      "contentDigest": "be5200888cd2074d21ea3326164f2f505999392473c1880cac1261dff4ff5f4c"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_10_v1",
+      "revision": 3,
+      "contentDigest": "a7686bd3771e6ed17a54434f42d94f261c6a28de67f083c38817ffacfd45e47a"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_e_sphere_surface_volume_01_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_02_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_01_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_02_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_10_v1",
+      "type": "solid"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_e_sphere_surface_volume_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "73a9b1e854109b7a0da7acf206c4f30c4fea3883918589204277afe59e80a10a"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "6a0a2775d588ac9bb5ef33c618cab8bfec54d8124b08e25e357608d1a9c0303f"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "839218688cd23f4886e2f2c962ca0ff41b91acbfa96c7aed6ae6ca289196aec1"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d73f28663b1675cd1ec7a69c078971ff1422364acdfadf3b25266080d4b35073"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6b07fca829fd84b2270fbddd5e9b7e2dad9256867bc8bea442b4422bd4cdc110"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "c10bcc1de3676e0ebdfed1f3f540fa30f33b6bbaddd43c563d5f6e03d2f5344d"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "696b24052a6980e38d9df8a4b082736261b25907addef832e9021f537b075c36"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2a7407c77e8fca719120621e0700f836e8684fe8941aafe4f6d558e2d2e2e792"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f894be8030c2cd0653b5164920e4d0b80d50218f76dc448f9e2aa96bc6f3db52"
+    },
+    {
+      "id": "cf_math_e_sphere_surface_volume_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f04ec094c21126a9e3bd214698ad7676c68839b4768578afd7c36a86ae5e0c5c"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "c71b044ff95979d2ea9484f737f37d684c5b754e72dbb3f8aa9dcb7fabe6f045"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "a1c0fe807916955a892a4080e4291e678c0c7783063bac3be0487a21491fda27"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "03c48369f3c20056250a49926e494ee9b79d6a793292166bc1b9bbebf60fe67a"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "105731e0243c35a09526bcbfff8875c4195100c73b0ba5e2c9f9e879c1e0ca05"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "77aef89bfd84aba9724f63620caa6da25c9ae5a3ba90a5ce357b2576d455e5a7"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "291f46dc8d2f877eb22ff512ebe012101d8f1cadf53efd3d7689bfb0e18a0205"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "2fd5d8e9fc235355d0259f8f9a10130af157302345d34eebc7b85bb6f3b19534"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_08_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "5afbe0a33b31882043b425526f12bddae5d2c4e98f1dee3fab66813d58a49f99"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "be5200888cd2074d21ea3326164f2f505999392473c1880cac1261dff4ff5f4c"
+    },
+    {
+      "id": "cf_math_e_section_metric_relations_10_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "a7686bd3771e6ed17a54434f42d94f261c6a28de67f083c38817ffacfd45e47a"
+    }
+  ]
+}

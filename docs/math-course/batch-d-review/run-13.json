@@ -1,0 +1,253 @@
+{
+  "run": 13,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/inscribed_circumscribed",
+      "name": "Іштей және сырттай сызылған шеңберлер"
+    },
+    {
+      "skillId": "math@2026/skill/coordinate_distance_midpoint",
+      "name": "Жазықтықтағы қашықтық және кесінді ортасы"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_d_inscribed_circumscribed_01_v1",
+      "revision": 2,
+      "contentDigest": "f3a02f5fac283699a0fb187bbdda5e20222a22dd419fe7a32948a72dbad97667"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_02_v1",
+      "revision": 2,
+      "contentDigest": "dc382624ef602dc0e4d1a76a883e88f5d7e19f9eef687e3fadb6fa95342cf725"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_03_v1",
+      "revision": 2,
+      "contentDigest": "ae7258421c7e8d11893e07c5a9ab84e1b9bfe7fbc90dfc6c1d0c3622cd0774e6"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_04_v1",
+      "revision": 2,
+      "contentDigest": "49ba0e3530a6732d8ac8262c25636a1582a5867c583cd3d453009e513e6e9b64"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_06_v1",
+      "revision": 2,
+      "contentDigest": "8a9dfe941ab8dd6856f395a19fcf879d784ea131321a7655b1f03de5aec8d8d9"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_10_v1",
+      "revision": 2,
+      "contentDigest": "b463c28a1a7e7aa3b9ed1574263d3dd16d6c13f5b51f0442c41df5713f0288b5"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_01_v1",
+      "revision": 2,
+      "contentDigest": "3d99e93ab72221570e51954b43c708a3057fb3b5e57ab3c3524fda44e57ee298"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_02_v1",
+      "revision": 2,
+      "contentDigest": "e45f7ba22c7ae3fa9d534159638b2169225a7a87b3f860dba616affcbeb8ddf3"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_03_v1",
+      "revision": 3,
+      "contentDigest": "b41707500c4061074b90c2bb7529936d9a878f17b7e06340efe13cdeb3bdf7b7"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_04_v1",
+      "revision": 2,
+      "contentDigest": "5fe1233d7d3ac0b033b756e9b023ae75849c9ab49360e1339391fae7b798c8cb"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_05_v1",
+      "revision": 2,
+      "contentDigest": "088381f5ef0a11c057fc7802e0eddba5113e86982ba4a6ae2b5ac7db7528c963"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_06_v1",
+      "revision": 2,
+      "contentDigest": "3d02f31a0b9472469996295d4515df93ecbb8ed621d9996b682cc268d4138fc0"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_07_v1",
+      "revision": 2,
+      "contentDigest": "58cbb240dd446cc32d504a491828798eedeeab086fc7c37644f8564b537c7962"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_08_v1",
+      "revision": 2,
+      "contentDigest": "5fc3d3c6a36add26b291fde0f51df16d7e08b286ad69a22b759dc1c1b486e1e5"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_09_v1",
+      "revision": 2,
+      "contentDigest": "01fa798a5faa9f04026aa6b6e0484a8984feab16a652eadc6145cac6aa4a2d75"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_10_v1",
+      "revision": 2,
+      "contentDigest": "e4cc2b0663589ff172a932a049c0efd6f946d83b2f562ee065c780a5dff7549e"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_d_inscribed_circumscribed_01_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_02_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_01_v1",
+      "type": "coordinate_plane"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_02_v1",
+      "type": "coordinate_plane"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_03_v1",
+      "type": "coordinate_plane"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_d_inscribed_circumscribed_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f3a02f5fac283699a0fb187bbdda5e20222a22dd419fe7a32948a72dbad97667"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "dc382624ef602dc0e4d1a76a883e88f5d7e19f9eef687e3fadb6fa95342cf725"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "ae7258421c7e8d11893e07c5a9ab84e1b9bfe7fbc90dfc6c1d0c3622cd0774e6"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "49ba0e3530a6732d8ac8262c25636a1582a5867c583cd3d453009e513e6e9b64"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9518310c850c24776279730ff3a5edef7f2a4ae34f99ea16a834d1d186bdb6a0"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "8a9dfe941ab8dd6856f395a19fcf879d784ea131321a7655b1f03de5aec8d8d9"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1428d7651286dd2edf82e07cc631d1a9e3f2aa6652420422cbe2bd3d9129a734"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3736fa9c37de01bc0c58825167aab9a1c04aa79b27c08223450d9ed78fa7e615"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f39f557171c5c813e12427ced8cc02444df746d50cf9907478183652e42153e2"
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "b463c28a1a7e7aa3b9ed1574263d3dd16d6c13f5b51f0442c41df5713f0288b5"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "3d99e93ab72221570e51954b43c708a3057fb3b5e57ab3c3524fda44e57ee298"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "e45f7ba22c7ae3fa9d534159638b2169225a7a87b3f860dba616affcbeb8ddf3"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_03_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "b41707500c4061074b90c2bb7529936d9a878f17b7e06340efe13cdeb3bdf7b7"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "5fe1233d7d3ac0b033b756e9b023ae75849c9ab49360e1339391fae7b798c8cb"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "088381f5ef0a11c057fc7802e0eddba5113e86982ba4a6ae2b5ac7db7528c963"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "3d02f31a0b9472469996295d4515df93ecbb8ed621d9996b682cc268d4138fc0"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "58cbb240dd446cc32d504a491828798eedeeab086fc7c37644f8564b537c7962"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_08_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "5fc3d3c6a36add26b291fde0f51df16d7e08b286ad69a22b759dc1c1b486e1e5"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "01fa798a5faa9f04026aa6b6e0484a8984feab16a652eadc6145cac6aa4a2d75"
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "e4cc2b0663589ff172a932a049c0efd6f946d83b2f562ee065c780a5dff7549e"
+    }
+  ]
+}

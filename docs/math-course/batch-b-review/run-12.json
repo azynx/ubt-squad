@@ -1,0 +1,151 @@
+{
+  "run": 12,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/nonlinear_systems",
+      "name": "Сызықтық емес жүйені алмастыру"
+    },
+    {
+      "skillId": "math@2026/skill/symmetric_systems",
+      "name": "Симметриялы жүйелер"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_b_nonlinear_systems_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c3b4648aaf8afa4fb132cd5b641ca67ecc5774ac97a382ff3ee9e736555a34c1"
+    },
+    {
+      "id": "cf_math_b_nonlinear_systems_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4cefebe2ea3aa71459a6d2a16cbe89f92bd35be58cafba129311463b82ccbf97"
+    },
+    {
+      "id": "cf_math_b_nonlinear_systems_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "be0cb662dcbd413ce5e0c33452e00c799c1b6e57e76ab1bb0db5dd9f6152aeac"
+    },
+    {
+      "id": "cf_math_b_nonlinear_systems_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d1dc5de34f012fe3f6ac5c5e2521958178d0f53816ef9317d8c14beb34f526c4"
+    },
+    {
+      "id": "cf_math_b_nonlinear_systems_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ee4f562b144f8e0271bf32672568b460176e895febff47d44423e08bc489f4b3"
+    },
+    {
+      "id": "cf_math_b_nonlinear_systems_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5fc381caa82736e436c47266a162ddd2b2fd970db614a23f4f7fce2faf6c5e5e"
+    },
+    {
+      "id": "cf_math_b_nonlinear_systems_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cec6e4c2ce0fd7321e2e10e95fd0d5ceea821f139b3e72a6922e175a4090de0e"
+    },
+    {
+      "id": "cf_math_b_nonlinear_systems_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cf98b5ff8b0d5113f3cd3466679c9de2fdf0cdf8a6bc0b138bc52b4d3beddb95"
+    },
+    {
+      "id": "cf_math_b_nonlinear_systems_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "45f53bb16cdd6d4c3988cc690c022094556803fa470cdfd249ba4ea8c698dce8"
+    },
+    {
+      "id": "cf_math_b_nonlinear_systems_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "88a71aab2bbd40522f4155208fcc45d047703ac364179dd3568a04a6abf255c8"
+    },
+    {
+      "id": "cf_math_b_symmetric_systems_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1e6f9e1f84f9fbfae04f2833febb9c35f435550a599b22e821f8137511197f12"
+    },
+    {
+      "id": "cf_math_b_symmetric_systems_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9323284d059566dcba6c41e9bda8fe2103cface7a8d07232367b480a7dc6ef5e"
+    },
+    {
+      "id": "cf_math_b_symmetric_systems_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "292e3a0a20319dbb8f8d23ca8a73188a4f858080696c1ccb3dbd5dae3f22f95a"
+    },
+    {
+      "id": "cf_math_b_symmetric_systems_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "21bbf2ad0b999c68f25bb8dd6fd46a370e915268cf973c9ad8fdeff9d489d09a"
+    },
+    {
+      "id": "cf_math_b_symmetric_systems_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "764f8d8384c7d7f50ac36cf7033ef3159e6264d1275ce0f2cce10b1defde279f"
+    },
+    {
+      "id": "cf_math_b_symmetric_systems_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "723d0657ac4f3d4bccc3a68f7bfe309aeaa01bf89d8ae3537dcb7a2e94a40288"
+    },
+    {
+      "id": "cf_math_b_symmetric_systems_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f97c08478fa354b5ab835c34fc438eee6e76955ef826f61ef7524ab5f6f23f5e"
+    },
+    {
+      "id": "cf_math_b_symmetric_systems_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d3f8694b5c63494418853ded8f259728cde87cb6074f2fd5f1ad22b2c3d8fc14"
+    },
+    {
+      "id": "cf_math_b_symmetric_systems_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8dcaba4c2ab656cb9db3154892a7db3b2e8369931df038aaaec47869a90447ca"
+    },
+    {
+      "id": "cf_math_b_symmetric_systems_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b2a4c8c499172e61062689090d3149e6da22245e7d5fad0ed750c068dff9bf0a"
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "run": 11,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/quadrilateral_areas",
+      "name": "Төртбұрыштардың аудандары"
+    },
+    {
+      "skillId": "math@2026/skill/circle_length_arc",
+      "name": "Шеңбер ұзындығы және доға"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_d_quadrilateral_areas_01_v1",
+      "revision": 2,
+      "contentDigest": "68c12e9a374437192da4aaa566bf46d862f7b8ec983aa5f462987df2b388bfd4"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_02_v1",
+      "revision": 2,
+      "contentDigest": "79381e1d0ad3ff4efb78a04e34a8fd1469333ef95965863d64c4a8fb38394f25"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_03_v1",
+      "revision": 2,
+      "contentDigest": "41920069734e1f45f9aa92b39e926795efa53f60bd8df3e7ac5df558d736f765"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_04_v1",
+      "revision": 3,
+      "contentDigest": "e0932cd47f474c4a622fd2045aac44a5f55d1aec84f2c2af90664bd152437296"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_06_v1",
+      "revision": 2,
+      "contentDigest": "b4ef0e3e4c350edc7b893c4b0857db4f880aa159d09927517ffc40250968e274"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_09_v1",
+      "revision": 2,
+      "contentDigest": "4b1a83b4f4641d693ec80f8ad71fc4d1bc1326a30eb677d04809ec85a2d69b19"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_10_v1",
+      "revision": 2,
+      "contentDigest": "8bd8548c9d9e13946e805c72620a792eef2277813ec47eb51c2293bff0f0e395"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_01_v1",
+      "revision": 2,
+      "contentDigest": "38e46259a7ddb10ec63b1713507af41b94c0ec4c644b458be04841b425cb263a"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_02_v1",
+      "revision": 2,
+      "contentDigest": "8a24f2e496c7e8d2c9d2f2a622a82bf2a551794e23b234d0034ce43bc739bfd1"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_03_v1",
+      "revision": 2,
+      "contentDigest": "98f97d492a7f4da3c688dd7730a1301efe677d2b9912eb86a3774f1453cd4bff"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_05_v1",
+      "revision": 2,
+      "contentDigest": "9432c84871164f21211227fda9be20720c89415e7518019d7772c1e404ed5585"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_06_v1",
+      "revision": 2,
+      "contentDigest": "53371b3542b5664ad0c8a1c37dd6dee92d0a8d41357771e0fe942eaec244ea26"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_07_v1",
+      "revision": 2,
+      "contentDigest": "9f772894a3793ca8ea48d1a35ecc240eddf6ddaefd7833af75c3b032fc4cc439"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_09_v1",
+      "revision": 2,
+      "contentDigest": "add5c218035ac01964e3bb0c5f3ab4e6d877cd8f0c79195cc46098dc0faad7f3"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_10_v1",
+      "revision": 2,
+      "contentDigest": "54d875b2f58c3f046a84c9a95b9dc1c57cc6b532c01b13ed99a517de098b2051"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_d_quadrilateral_areas_01_v1",
+      "type": "quadrilateral"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_02_v1",
+      "type": "quadrilateral"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_04_v1",
+      "type": "quadrilateral"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_01_v1",
+      "type": "circle"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_02_v1",
+      "type": "circle"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_d_quadrilateral_areas_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "68c12e9a374437192da4aaa566bf46d862f7b8ec983aa5f462987df2b388bfd4"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "79381e1d0ad3ff4efb78a04e34a8fd1469333ef95965863d64c4a8fb38394f25"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "41920069734e1f45f9aa92b39e926795efa53f60bd8df3e7ac5df558d736f765"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_04_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "e0932cd47f474c4a622fd2045aac44a5f55d1aec84f2c2af90664bd152437296"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "aa827fc3ad21e1de0cf6493ed0c40db1b3b07b1fe2919c5c65a73574f50f1b23"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "b4ef0e3e4c350edc7b893c4b0857db4f880aa159d09927517ffc40250968e274"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0c0b357b89f99cf463a12e4fd6db0e467a1fda9064e6b93d231ca77e06cd0ebf"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8d28f894d231424ea6ba13900a34a34f4b7411072538c62d5c636dbb29a3c40c"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "4b1a83b4f4641d693ec80f8ad71fc4d1bc1326a30eb677d04809ec85a2d69b19"
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "8bd8548c9d9e13946e805c72620a792eef2277813ec47eb51c2293bff0f0e395"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "38e46259a7ddb10ec63b1713507af41b94c0ec4c644b458be04841b425cb263a"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "8a24f2e496c7e8d2c9d2f2a622a82bf2a551794e23b234d0034ce43bc739bfd1"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "98f97d492a7f4da3c688dd7730a1301efe677d2b9912eb86a3774f1453cd4bff"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "00ff0cbd5cd8fb5298ccedb6d0a29ca0170158c3cfaf5ebace9251f9a28cdb15"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "9432c84871164f21211227fda9be20720c89415e7518019d7772c1e404ed5585"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "53371b3542b5664ad0c8a1c37dd6dee92d0a8d41357771e0fe942eaec244ea26"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "9f772894a3793ca8ea48d1a35ecc240eddf6ddaefd7833af75c3b032fc4cc439"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9270c4cd33d9138153ea353195f4c072cebafd70b50169869c6ea7fd37803c0a"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "add5c218035ac01964e3bb0c5f3ab4e6d877cd8f0c79195cc46098dc0faad7f3"
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "54d875b2f58c3f046a84c9a95b9dc1c57cc6b532c01b13ed99a517de098b2051"
+    }
+  ]
+}

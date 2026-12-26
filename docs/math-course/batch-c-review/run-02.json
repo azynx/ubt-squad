@@ -1,0 +1,166 @@
+{
+  "run": 2,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/interval_method",
+      "name": "Аралықтар әдісі"
+    },
+    {
+      "skillId": "math@2026/skill/rational_inequalities",
+      "name": "Рационал теңсіздіктер"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_c_interval_method_06_v1",
+      "revision": 2,
+      "contentDigest": "7045d0ea10f25694c2ed8e932e912479eb8be1eb75ed55e29745d04e28067953"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_c_interval_method_01_v1",
+      "type": "number_line"
+    },
+    {
+      "id": "cf_math_c_interval_method_02_v1",
+      "type": "number_line"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_c_interval_method_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2dd14f8867484f8fa6ce220646e6edba8862d2cefc27f641cc6fbc729118a6b7"
+    },
+    {
+      "id": "cf_math_c_interval_method_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "bb2d9b4ed11b374acec300d2cbadd2e472a3d41045fb105e4ac4f41435f0ed52"
+    },
+    {
+      "id": "cf_math_c_interval_method_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0538097ce623c63d5639fa6a24f2ac07645299ab5ab1bd3295738c608e5bd417"
+    },
+    {
+      "id": "cf_math_c_interval_method_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "db6067012eb3560da4e6aa9a5082308706f44d0c8037ee2c907293038110e2b5"
+    },
+    {
+      "id": "cf_math_c_interval_method_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "aedd573362171a9826069dc161d1381df7703ce79e29d9045e048922070cdb2a"
+    },
+    {
+      "id": "cf_math_c_interval_method_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "7045d0ea10f25694c2ed8e932e912479eb8be1eb75ed55e29745d04e28067953"
+    },
+    {
+      "id": "cf_math_c_interval_method_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f98270f3d794ef2425a5ee8e8bd0d2a1f0a71207af3d07385a4d8b81342bd822"
+    },
+    {
+      "id": "cf_math_c_interval_method_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "63c1f4844bb35190a7a3293d823e6b9db437bf7ff417f3e092faa2bf56333c84"
+    },
+    {
+      "id": "cf_math_c_interval_method_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c53b9c857ff5a0aa81c4c6f60bce28b563ad87424dd1ff26e6b87e2e21289716"
+    },
+    {
+      "id": "cf_math_c_interval_method_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "eb4e319c1c2a125b98c19f48a4dbe346540cb8e0c5ea398c28eb446fddd9e050"
+    },
+    {
+      "id": "cf_math_c_rational_inequalities_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2e821e175570fa4f897a1f7defae8b08c1a648d530fa4f7adb04a3b2ef1ac866"
+    },
+    {
+      "id": "cf_math_c_rational_inequalities_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8e7a12392dfbac53a62b3cd416248989192c8b632eaabaafef2de455533ecfff"
+    },
+    {
+      "id": "cf_math_c_rational_inequalities_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8b036a90f1d417b62fbd0058cf11577e1fabff7a0d48c5b516bb1be787e5b09a"
+    },
+    {
+      "id": "cf_math_c_rational_inequalities_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b2155e8e68f5d267aa11aed71021336776046af6fb3868aa92987413762b18b4"
+    },
+    {
+      "id": "cf_math_c_rational_inequalities_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "415a8bf1f91343596efc27f9fe22e6f693907ffa058fc4ba54798fa7cc05f9ec"
+    },
+    {
+      "id": "cf_math_c_rational_inequalities_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9697b13a40bc52142666ab4a25a962e8428ba8d9c188090fcf72fd6f83a811fb"
+    },
+    {
+      "id": "cf_math_c_rational_inequalities_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "224530526fefb5284931f16732126ad50d9612b166c21643e3471d8a8abf5d18"
+    },
+    {
+      "id": "cf_math_c_rational_inequalities_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b8cb0c98cc451fa955f5cd0ab56586655a02b3433f982370d9d31058bf526b2d"
+    },
+    {
+      "id": "cf_math_c_rational_inequalities_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "27bf1223fc1c92ec0b7cd40d61b9ddb3f4b1273c52f95264cd9124f95d6922c0"
+    },
+    {
+      "id": "cf_math_c_rational_inequalities_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7083a582cfe4c16d1cfdc647c93ce7c8142fa8dec8299814bcd645594e65a9de"
+    }
+  ]
+}

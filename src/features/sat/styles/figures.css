@@ -1,0 +1,92 @@
+/* SAT prep. */
+
+/* ---------- Figures ---------- */
+
+.st-figure {
+  width: 100%;
+  max-width: 460px;
+}
+
+.st-figure--small {
+  max-width: 300px;
+}
+
+.st-figure figcaption {
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+.st-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.st-figure text {
+  fill: currentColor;
+  font: 500 12px var(--st-text);
+}
+
+.st-figure .st-fig-value {
+  font-weight: 800;
+}
+
+.st-fig-bar {
+  fill: var(--st-blue);
+}
+
+.st-fig-axis {
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.st-fig-line {
+  stroke: var(--st-red);
+  stroke-width: 2;
+}
+
+.st-fig-dot {
+  fill: var(--st-blue);
+}
+
+.st-fig-shape {
+  fill: var(--st-mark);
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.st-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.st-table :is(th, td) {
+  padding: 7px 6px;
+  border: 1px solid var(--st-edge);
+  text-align: left;
+}
+
+/* ---------- Small motion, only as a reaction ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .st-combo {
+    animation: st-pop 0.28s ease-out;
+  }
+
+  .st-rex-jaw {
+    transition: transform 0.2s ease-out;
+  }
+
+  .st-feedback {
+    animation: st-in 0.2s ease-out;
+  }
+}
+
+@keyframes st-pop {
+  from { scale: 1.2; }
+}
+
+@keyframes st-in {
+  from { opacity: 0; }
+}

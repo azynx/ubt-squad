@@ -1,0 +1,348 @@
+/* Platform Idioms Mastery Lab: catalog grid, flashcard deck, and 3-mode interactive quiz. */
+
+.idm-hero {
+  display: grid;
+  gap: 18px;
+  padding: clamp(20px, 3vw, 28px);
+}
+
+.idm-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.idm-hero-title {
+  margin: 4px 0 0;
+  font: 800 clamp(24px, 3.8vw, 38px)/1.08 var(--b-font-display, Unbounded, Manrope, sans-serif);
+  letter-spacing: -0.02em;
+}
+
+.idm-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.idm-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 2px solid var(--b-ink, #111);
+  background: rgba(255, 255, 255, 0.72);
+  color: #111;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.idm-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.idm-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  border: 2px solid var(--b-ink, #111);
+  background: rgba(255, 255, 255, 0.78);
+  color: #111;
+  font: 800 14px/1.2 var(--b-font, Manrope, sans-serif);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.idm-tab:hover {
+  transform: translateY(-2px);
+}
+
+.idm-tab.is-active {
+  background: #111;
+  color: #ffd24a;
+  box-shadow: 4px 4px 0 #ff7eb6;
+}
+
+.idm-controls {
+  display: grid;
+  gap: 12px;
+}
+
+.idm-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.idm-search-box {
+  position: relative;
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+}
+
+.idm-search-ico {
+  position: absolute;
+  left: 14px;
+  pointer-events: none;
+  opacity: 0.58;
+}
+
+.idm-search-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 38px 10px 42px;
+  border-radius: 14px;
+  border: 2px solid var(--b-line, #333);
+  background: var(--b-card, rgba(255, 255, 255, 0.06));
+  color: var(--b-text, inherit);
+  font: 600 15px/1.3 var(--b-font, Manrope, sans-serif);
+}
+
+.idm-search-clear {
+  position: absolute;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(128, 128, 128, 0.18);
+  color: inherit;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.idm-levels {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.idm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--b-line, rgba(128, 128, 128, 0.35));
+  background: transparent;
+  color: var(--b-text, inherit);
+  font: 700 13px/1.2 var(--b-font, Manrope, sans-serif);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.idm-pill:hover {
+  transform: translateY(-1px);
+}
+
+.idm-pill[aria-pressed="true"] {
+  background: #ffd24a;
+  border-color: #111;
+  color: #111;
+  box-shadow: 2px 2px 0 #111;
+}
+
+.idm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+}
+
+.idm-card {
+  display: grid;
+  gap: 10px;
+  align-content: space-between;
+  padding: 18px 20px;
+  transition: transform 0.16s ease;
+}
+
+.idm-card:hover {
+  transform: translateY(-2px);
+}
+
+.idm-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.idm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.idm-phrase {
+  font: 800 21px/1.2 var(--b-font-display, Unbounded, Manrope, sans-serif);
+  color: var(--b-ink, #111);
+  overflow-wrap: anywhere;
+}
+
+.idm-tr {
+  font-weight: 800;
+  font-size: 15.5px;
+  line-height: 1.38;
+  color: #111;
+}
+
+.idm-tr-sub {
+  font-size: 13.5px;
+  opacity: 0.78;
+  line-height: 1.38;
+}
+
+.idm-lit {
+  font-size: 13px;
+  opacity: 0.72;
+  font-style: italic;
+}
+
+.idm-example {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  display: grid;
+  gap: 4px;
+}
+
+.idm-example strong {
+  font-size: 14px;
+  line-height: 1.42;
+  color: #111;
+}
+
+.idm-example small {
+  font-size: 13px;
+  line-height: 1.38;
+  color: rgba(17, 17, 17, 0.78);
+}
+
+.idm-tip {
+  font-size: 12.5px;
+  line-height: 1.38;
+  padding-top: 4px;
+  color: rgba(17, 17, 17, 0.82);
+}
+
+.idm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.idm-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(17, 17, 17, 0.25);
+  background: rgba(255, 255, 255, 0.72);
+  color: #111;
+  font: 700 12.5px/1.2 var(--b-font, Manrope, sans-serif);
+  cursor: pointer;
+}
+
+.idm-icon-btn:hover {
+  background: #fff;
+}
+
+.idm-icon-btn.is-on {
+  background: #111;
+  color: #ffd24a;
+  border-color: #111;
+}
+
+.idm-icon-btn.is-ok {
+  background: #15803d;
+  color: #fff;
+  border-color: #15803d;
+}
+
+/* Flashcards & Quiz shell */
+.idm-setup {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+}
+
+.idm-flash-stage {
+  display: grid;
+  gap: 16px;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.idm-quiz-opts {
+  display: grid;
+  gap: 10px;
+}
+
+.idm-quiz-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid rgba(17, 17, 17, 0.22);
+  background: rgba(255, 255, 255, 0.86);
+  color: #111;
+  text-align: left;
+  font: 700 15px/1.38 var(--b-font, Manrope, sans-serif);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.idm-quiz-opt:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: #111;
+}
+
+.idm-quiz-opt[data-state="right"] {
+  background: #dcfce7;
+  border-color: #15803d;
+  color: #0f3d20;
+}
+
+.idm-quiz-opt[data-state="wrong"] {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #7f1d1d;
+}
+
+.idm-quiz-badge {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 12.5px;
+}
+
+@media (max-width: 640px) {
+  .idm-grid {
+    grid-template-columns: 1fr;
+  }
+}

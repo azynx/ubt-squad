@@ -1,0 +1,223 @@
+/* SAT prep: the composition-book cover and its label. */
+
+.st-cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 22px;
+  align-items: center;
+  overflow: hidden;
+  padding: 72px 22px 48px 38px;
+  border-radius: 6px 22px 0 0;
+  background: var(--st-marble);
+  color: var(--st-label);
+}
+
+/* Real composition-book marble: fractal noise pushed to black and white. */
+.st-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='m' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.085' numOctaves='4' seed='16' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='.09 .09 .09 .09 .09 .88 .09 .09 .88 .88 .09 .09'/%3E%3CfeFuncG type='discrete' tableValues='.1 .1 .1 .1 .1 .87 .1 .1 .87 .87 .1 .1'/%3E%3CfeFuncB type='discrete' tableValues='.12 .12 .12 .12 .12 .84 .12 .12 .84 .84 .12 .12'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23m)'/%3E%3C/svg%3E");
+}
+
+.st-spine {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 18px;
+  background: var(--st-marble);
+  border-right: 2px dashed rgb(251 248 240 / 0.35);
+}
+
+.st-lang {
+  position: absolute;
+  top: 12px;
+  z-index: 1;
+  right: 14px;
+  display: flex;
+  overflow: hidden;
+  border: 2px solid var(--st-marble);
+  border-radius: 10px;
+  background: var(--st-label);
+  color: var(--st-on-label);
+}
+
+.st-lang button {
+  min-width: 44px;
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.st-lang button[aria-pressed="true"] {
+  background: var(--st-marble);
+  color: var(--st-label);
+}
+
+.st-label {
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+  padding: 16px 20px 22px;
+  border: 3px solid var(--st-marble);
+  border-radius: 14px;
+  outline: 6px solid var(--st-label);
+  background: var(--st-label);
+  color: var(--st-on-label);
+}
+
+.st-label-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  align-items: baseline;
+  justify-content: center;
+  padding-bottom: 6px;
+  border-bottom: 3px double var(--st-marble);
+  color: inherit;
+}
+
+.st-label-book {
+  padding: 4px 0;
+  font: 700 clamp(16px, 2.4vw, 21px) / 1.2 var(--st-display);
+  text-align: center;
+}
+
+.st-label-lines > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: end;
+  min-height: 46px;
+  border-bottom: 1.5px solid rgb(23 25 31 / 0.3);
+}
+
+.st-label-lines dt {
+  padding-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.st-label-lines dd.st-hand {
+  overflow: hidden;
+  padding-bottom: 2px;
+  color: #2447b5;
+  font-size: 28px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.st-label-lines select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: #2447b5;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.st-label-lines option {
+  background: #fff;
+  color: var(--st-on-label);
+  font: 500 15px var(--b-font-text);
+}
+
+.st-countdown {
+  justify-self: center;
+  display: grid;
+  gap: 4px;
+  max-width: 280px;
+  padding: 14px 18px;
+  border: 3px solid var(--st-marble);
+  border-radius: 4px;
+  background: var(--st-pencil);
+  color: var(--st-on-label);
+  rotate: -2deg;
+}
+
+.st-countdown p {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-weight: 700;
+}
+
+.st-countdown b {
+  font: 700 40px / 1 var(--st-display);
+}
+
+.st-countdown small {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.st-countdown a {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  color: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+.st-countdown svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (min-width: 900px) {
+  .st-cover {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 64px 56px 60px 74px;
+  }
+
+  .st-cover:not(:has(.st-countdown)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .st-spine {
+    width: 34px;
+  }
+}
+
+@media (max-width: 519px) {
+  .st-cover {
+    gap: 14px;
+    padding: 56px 18px 24px 34px;
+  }
+
+  .st-label {
+    padding: 8px 14px 12px;
+  }
+
+  /* The account bar already says who this is. */
+  .st-label-lines > div:first-child {
+    display: none;
+  }
+
+  .st-label-lines > div {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+
+  .st-label-lines select {
+    font-size: 25px;
+  }
+}
+
+/* Wide screens put the emblem beside the label, so the first question is in view. */
+@media (min-width: 1180px) {
+  .st-cover,
+  .st-cover:not(:has(.st-countdown)) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 14px 36px;
+    padding: 64px 48px 28px 70px;
+  }
+
+  .st-cover > .st-logo {
+    --card: 118px;
+    grid-column: auto;
+    grid-row: span 2;
+  }
+}

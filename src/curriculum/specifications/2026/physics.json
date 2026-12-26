@@ -1,0 +1,615 @@
+{
+  "id": "physics@2026",
+  "subjectId": "physics",
+  "program": "full_unt",
+  "specVersion": "2026",
+  "effectiveFrom": "2026",
+  "effectiveDatePrecision": "year",
+  "status": "active",
+  "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+  "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+  "sourceLanguage": "kk",
+  "variant": "standard",
+  "checkedOn": "2026-10-08",
+  "sections": [
+    {
+      "kind": "official_section",
+      "id": "physics@2026/section/01",
+      "officialCode": "01",
+      "officialName": "Механика",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/01",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/01",
+          "officialCode": "01",
+          "officialName": "Кинематика",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/02",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/01",
+          "officialCode": "02",
+          "officialName": "Динамика",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/03",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/01",
+          "officialCode": "03",
+          "officialName": "Статика",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/04",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/01",
+          "officialCode": "04",
+          "officialName": "Сақталу заңдары",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/05",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/01",
+          "officialCode": "05",
+          "officialName": "Сұйықтар мен газдардың механикасы",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "physics@2026/section/02",
+      "officialCode": "02",
+      "officialName": "Жылу физикасы",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/06",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/02",
+          "officialCode": "06",
+          "officialName": "Молекулалы-кинетикалық теория негіздері",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/07",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/02",
+          "officialCode": "07",
+          "officialName": "Газ заңдары",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/08",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/02",
+          "officialCode": "08",
+          "officialName": "Термодинамика негіздері",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/09",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/02",
+          "officialCode": "09",
+          "officialName": "Сұйық және қатты денелер",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "physics@2026/section/03",
+      "officialCode": "03",
+      "officialName": "Электр және магнетизм",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/10",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/03",
+          "officialCode": "10",
+          "officialName": "Электростатика",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/11",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/03",
+          "officialCode": "11",
+          "officialName": "Тұрақты ток",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/12",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/03",
+          "officialCode": "12",
+          "officialName": "Әртүрлі ортадағы электр тогы",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/13",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/03",
+          "officialCode": "13",
+          "officialName": "Магнит өрісі",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/14",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/03",
+          "officialCode": "14",
+          "officialName": "Электромагниттік индукция",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "physics@2026/section/04",
+      "officialCode": "04",
+      "officialName": "Электромагниттік тербелістер",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/15",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/04",
+          "officialCode": "15",
+          "officialName": "Механикалық тербелістер",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/16",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/04",
+          "officialCode": "16",
+          "officialName": "Электромагниттік тербелістер Айнымалы ток",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "physics@2026/section/05",
+      "officialCode": "05",
+      "officialName": "Электромагниттік толқындар",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/17",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/05",
+          "officialCode": "17",
+          "officialName": "Толқындық қозғалыс",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/18",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/05",
+          "officialCode": "18",
+          "officialName": "Электромагниттік толқындар",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "physics@2026/section/06",
+      "officialCode": "06",
+      "officialName": "Оптика",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/19",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/06",
+          "officialCode": "19",
+          "officialName": "Толқындық оптика",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/20",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/06",
+          "officialCode": "20",
+          "officialName": "Геометриялық оптика",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "physics@2026/section/07",
+      "officialCode": "07",
+      "officialName": "Салыстырмалы теорияның элементтері",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/21",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/07",
+          "officialCode": "21",
+          "officialName": "Салыстырмалылық теориясының элементтері",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "physics@2026/section/08",
+      "officialCode": "08",
+      "officialName": "Кванттық физика",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/22",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/08",
+          "officialCode": "22",
+          "officialName": "Атомдық және кванттық физика",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/23",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/08",
+          "officialCode": "23",
+          "officialName": "Атом ядросының физикасы",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "physics@2026/section/09",
+      "officialCode": "09",
+      "officialName": "Нанотехнология және наноматериалдар",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/24",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/09",
+          "officialCode": "24",
+          "officialName": "Нанотехнология және наноматериалдар",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "physics@2026/section/10",
+      "officialCode": "10",
+      "officialName": "Космология",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "physics@2026/topic/25",
+          "subjectId": "physics",
+          "specId": "physics@2026",
+          "sectionId": "physics@2026/section/10",
+          "officialCode": "25",
+          "officialName": "Космология",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+            "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    }
+  ],
+  "questionCount": 40,
+  "questionFormats": [
+    {
+      "format": "single_choice",
+      "count": 25,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "context_single_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "matching",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "multiple_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+        "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    }
+  ],
+  "difficultyDistribution": {
+    "easy": 50,
+    "medium": 30,
+    "hard": 20,
+    "unit": "percent",
+    "provenance": {
+      "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+      "sourceSha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+      "page": 1,
+      "checkedOn": "2026-10-08"
+    }
+  },
+  "notes": [
+    "Official wording transcribed from the pinned NTC PDF; whitespace and legacy font glyphs normalized.",
+    "Internal skills, prerequisites and learning estimates are SQUAD pedagogy, not NTC claims."
+  ]
+}

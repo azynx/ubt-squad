@@ -1,0 +1,367 @@
+/* Visual Lab: what is drawn inside the scenes. */
+
+/* ---------- Graph paper ---------- */
+
+.lab-grid line {
+  stroke: var(--lab-grid);
+  stroke-width: 1;
+}
+
+.lab-axis line,
+.lab-axis path {
+  fill: none;
+  stroke: var(--lab-ink);
+  stroke-width: 1.8;
+}
+
+.lab-axis text {
+  fill: var(--lab-ink);
+  font-size: 12px;
+}
+
+.lab-axis .lab-axis-name {
+  font: italic 700 16px var(--st-serif);
+}
+
+.lab-curve {
+  fill: none;
+  stroke: var(--lab-blue);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lab-curve[data-kind="parent"] {
+  stroke: #9aa4b5;
+  stroke-width: 1.5;
+}
+
+.lab-curve[data-kind="ghost"] {
+  stroke: #a24fd0;
+  stroke-width: 5;
+  stroke-dasharray: 2 11;
+}
+
+.lab-asymptote,
+.lab-dashed {
+  fill: none;
+  stroke: var(--lab-red);
+  stroke-width: 1.8;
+  stroke-dasharray: 7 6;
+}
+
+.lab-notes text {
+  fill: var(--lab-ink);
+  stroke: var(--lab-paper);
+  stroke-width: 4px;
+  paint-order: stroke fill;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.lab-handle {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.lab-handle:active {
+  cursor: grabbing;
+}
+
+.lab-handle-hit {
+  fill: transparent;
+}
+
+.lab-handle-dot {
+  fill: #ffd23f;
+  stroke: var(--lab-ink);
+  stroke-width: 3;
+}
+
+.lab-handle[data-kind="stretch"] .lab-handle-dot {
+  fill: #f39ab7;
+}
+
+.lab-handle:focus-visible .lab-handle-hit {
+  stroke: #17191f;
+  stroke-width: 3;
+  stroke-dasharray: 5 4;
+}
+
+/* ---------- 3D ---------- */
+
+.lab-3d {
+  cursor: grab;
+  touch-action: none;
+}
+
+.lab-shadow {
+  fill: rgb(28 39 64 / 0.1);
+}
+
+.lab-edges path {
+  fill: none;
+  stroke: var(--lab-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.lab-edges path[data-hidden="true"] {
+  stroke-width: 1.4;
+  stroke-dasharray: 6 5;
+  opacity: 0.65;
+}
+
+.lab-edges path[data-ring="true"] {
+  stroke-width: 1.5;
+  stroke-dasharray: 7 4;
+}
+
+.lab-mark line {
+  stroke: var(--lab-ink);
+  stroke-width: 2.6;
+}
+
+.lab-mark circle {
+  fill: var(--lab-ink);
+}
+
+.lab-mark text {
+  fill: var(--lab-ink);
+  stroke: var(--lab-paper);
+  stroke-width: 4px;
+  paint-order: stroke fill;
+  font: italic 700 22px var(--st-serif) !important;
+}
+
+/* ---------- Vectors ---------- */
+
+.lab-floor path {
+  stroke: var(--lab-grid);
+  stroke-width: 1;
+}
+
+.lab-arrow {
+  --arrow: var(--lab-blue);
+  pointer-events: none;
+}
+
+.lab-arrow[data-tone="b"] { --arrow: var(--lab-green); }
+.lab-arrow[data-tone="result"] { --arrow: var(--lab-red); }
+.lab-arrow[data-tone="aux"] { --arrow: var(--lab-ink); }
+
+.lab-arrow line {
+  stroke: var(--arrow);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.lab-arrow[data-tone="aux"] line {
+  stroke-width: 2.2;
+}
+
+.lab-arrow path,
+.lab-arrow text {
+  fill: var(--arrow);
+}
+
+.lab-arrow text {
+  font: italic 700 17px var(--st-serif) !important;
+}
+
+.lab-region {
+  fill: rgb(47 99 224 / 0.17);
+  stroke: var(--lab-blue);
+  stroke-dasharray: 6 5;
+}
+
+.lab-origin {
+  fill: var(--lab-ink);
+}
+
+.lab-worked {
+  display: grid;
+  gap: 4px;
+  overflow-x: auto;
+  border-top: 6px solid var(--tone, var(--st-blue));
+  padding-top: 10px;
+}
+
+.lab-worked h4 {
+  padding-top: 6px;
+  color: var(--st-ink-2);
+  font: 800 13px var(--st-text);
+}
+
+.lab-worked p {
+  font: 400 16px / 1.9 var(--st-serif);
+}
+
+.lab-worked .lab-answer {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--tone, var(--st-blue));
+  border-radius: 6px;
+}
+
+.lab-answer b {
+  font: 800 13px var(--st-text);
+}
+
+.lab-components p {
+  display: grid;
+  grid-template-columns: 24px repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  align-items: center;
+  padding: 3px 0;
+}
+
+.lab-components label {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+  font: italic 600 14px var(--st-serif);
+}
+
+.lab-components input {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 4px 6px;
+  border: 1.5px solid var(--st-edge);
+  border-radius: 6px;
+  background: var(--st-page);
+}
+
+/* ---------- Trigonometry ---------- */
+
+.lab-trig {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.lab-trig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--lab-ink);
+  border-radius: 6px;
+  background: var(--lab-paper);
+}
+
+.lab-palm,
+.lab-finger rect {
+  fill: var(--lab-paper);
+  stroke: var(--lab-blue);
+  stroke-width: 3.5;
+}
+
+.lab-finger {
+  cursor: pointer;
+  outline: none;
+}
+
+.lab-finger path {
+  fill: none;
+  stroke: var(--lab-blue);
+  stroke-width: 2;
+}
+
+.lab-finger text {
+  fill: var(--lab-ink);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.lab-finger[data-side="sin"] rect { fill: #b9e2c2; }
+.lab-finger[data-side="cos"] rect { fill: #a9c9f0; }
+.lab-finger[data-side="folded"] rect { fill: #ffd23f; }
+
+.lab-finger:focus-visible rect {
+  stroke: #17191f;
+  stroke-width: 5;
+}
+
+.lab-circle-line,
+.lab-circle-axis,
+.lab-circle-arc,
+.lab-circle-r,
+.lab-circle-cos,
+.lab-circle-sin {
+  fill: none;
+  stroke: var(--lab-ink);
+  stroke-width: 2;
+}
+
+.lab-circle-axis { stroke-width: 1; }
+.lab-circle-fill { fill: rgb(255 210 63 / 0.35); }
+.lab-circle-cos { stroke: var(--lab-blue); stroke-width: 6; }
+.lab-circle-sin { stroke: var(--lab-green); stroke-width: 6; }
+
+.lab-circle text {
+  fill: var(--lab-ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.lab-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lab-values div {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  min-height: 92px;
+  padding: 10px 4px;
+  border: 2px solid var(--st-edge);
+}
+
+.lab-values div[data-fn="sin"] { border-color: var(--lab-green); }
+.lab-values div[data-fn="cos"] { border-color: var(--lab-blue); }
+
+.lab-values dt {
+  font-weight: 800;
+}
+
+.lab-values dd {
+  font: 500 20px / 1.4 var(--st-serif);
+  text-align: center;
+}
+
+/* ---------- Phone: the thing to drag comes first ---------- */
+
+@media (max-width: 639px) {
+  .lab-nav {
+    gap: 6px;
+  }
+
+  .lab-nav button {
+    min-height: 44px;
+    padding: 8px 11px;
+  }
+
+  .lab-gallery {
+    grid-template-columns: none;
+    grid-auto-columns: 136px;
+    grid-auto-flow: column;
+    overflow-x: auto;
+    padding: 6px;
+    scroll-snap-type: x proximity;
+  }
+
+  .lab-gallery button {
+    scroll-snap-align: start;
+  }
+
+  /* The longest name is Russian: Логарифмическая. */
+  .lab-gallery b {
+    max-width: 100%;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+}

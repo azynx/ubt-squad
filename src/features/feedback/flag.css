@@ -1,0 +1,21 @@
+.sq-report-flag {
+  display: inline-grid; place-items: center; flex: none;
+  width: 34px; height: 34px; padding: 0; border-radius: 999px;
+  border: 1px solid var(--b-line, rgb(127 127 127 / .25));
+  background: transparent; cursor: pointer;
+  font-size: 15px; line-height: 1; opacity: .7;
+  transition: opacity .15s ease, background-color .15s ease, transform .15s ease;
+}
+.sq-report-flag:hover, .sq-report-flag:focus-visible { opacity: 1; background: rgb(127 127 127 / .14); }
+.sq-report-flag:active { transform: scale(.92); }
+.sq-report-flag:focus-visible { outline: 2px solid var(--b-focus, #ffd84d); outline-offset: 2px; }
+
+/* Menu entry points (sidebar rail + mobile sheet) */
+.sq-nav-dot {
+  width: 8px; height: 8px; border-radius: 999px; background: var(--b-signal, #ffd84d); flex: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--b-signal, #ffd84d) 25%, transparent);
+}
+.sq-nav-item .sq-nav-dot { margin-left: auto; }
+.sq-tab { position: relative; }
+.sq-tab .sq-nav-dot { position: absolute; top: 6px; right: calc(50% - 18px); }
+.qz-report-flag { margin-left: auto; }

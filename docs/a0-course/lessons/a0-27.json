@@ -1,0 +1,442 @@
+{
+  "id": "a0-27",
+  "moduleId": "m6-independent-talks",
+  "title": {
+    "ru": "Нужна помощь: I need help",
+    "kk": "Көмек керек: I need help"
+  },
+  "level": "A0",
+  "objective": {
+    "ru": "Вежливо попросить о помощи и объяснить, какую вещь потерял",
+    "kk": "Сыпайы көмек сұрап, қай затты жоғалтқаныңды түсіндіру"
+  },
+  "estimatedMinutes": 7,
+  "reviewOf": ["a0-26", "a0-24", "a0-20", "a0-12"],
+  "newPhrases": [
+    "Excuse me",
+    "I need help.",
+    "I lost my ..."
+  ],
+  "steps": [
+    {
+      "id": "a0-27-s01",
+      "type": "demo",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Если перед занятием пропала вещь — вежливо привлеки внимание и назови её.",
+        "kk": "Сабақ алдында зат жоғалса — сыпайы назар аударып, оны ата."
+      },
+      "english": "Excuse me! I need help. I lost my phone.",
+      "speechText": "Excuse me! I need help. I lost my phone.",
+      "slowSpeechText": "Excuse me! ... I need ... help. ... I lost ... my phone.",
+      "speechParts": [
+        { "english": "Excuse me!", "slow": "Excuse ... me!", "gloss": { "ru": "Извините / Простите («икскьюз ми» — начать обращение)", "kk": "Кешіріңіз («икскьюз ми» — сөз бастағанда)" } },
+        { "english": "I need help.", "slow": "I need ... help.", "gloss": { "ru": "Мне нужна помощь («ай нид хэлп»)", "kk": "Маған көмек керек («ай нид хэлп»)" } },
+        { "english": "I lost my phone.", "slow": "I lost ... my phone.", "gloss": { "ru": "Я потерял телефон («ай лост май фоун»)", "kk": "Мен телефонымды жоғалтып алдым («ай лост май фоун»)" } }
+      ],
+      "translation": {
+        "ru": "Извините! Мне нужна помощь. Я потерял телефон.",
+        "kk": "Кешіріңіз! Маған көмек керек. Мен телефонымды жоғалтып алдым."
+      },
+      "visual": {
+        "scene": {
+          "ru": "Коридор технохаба: подросток обращается к дежурному за стойкой, рядом облачко с иконкой телефона и вопросом.",
+          "kk": "Хаб дәлізі: жасөспірім кезекшіге барып тұр, жанында телефон белгісі мен сұрақ."
+        },
+        "alt": {
+          "ru": "Формула просьбы: Excuse me! → I need help. → I lost my [вещь].",
+          "kk": "Өтініш үлгісі: Excuse me! → I need help. → I lost my [зат]."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Подставляй любую вещь из Модуля 3 после I lost my: key, charger, blue bag, notebook.",
+        "kk": "I lost my-дан кейін 3-модульдегі кез келген затты қой: key, charger, blue bag, notebook."
+      },
+      "hint": {
+        "ru": "Не забудь цвет: I lost my black backpack.",
+        "kk": "Түсті қосуға болады: I lost my black backpack."
+      }
+    },
+    {
+      "id": "a0-27-s02",
+      "type": "demo",
+      "speaker": "Zara",
+      "prompt": {
+        "ru": "Посмотри, как дежурный уточняет деталь и как добавить цвет.",
+        "kk": "Кезекшінің қалай нақтылайтынын және түсті қалай қосуды көр."
+      },
+      "english": "I lost my key. It’s small. / I lost my red bag.",
+      "speechText": "I lost my key. It's small. I lost my red bag.",
+      "slowSpeechText": "I lost ... my key. ... It's ... small. ... I lost ... my red ... bag.",
+      "speechParts": [
+        { "english": "I lost my key.", "slow": "I lost ... my key.", "gloss": { "ru": "Я потерял ключ", "kk": "Мен кілтімді жоғалттым" } },
+        { "english": "It’s small.", "slow": "It's ... small.", "gloss": { "ru": "Он маленький (уточняем размер)", "kk": "Ол кішкентай (өлшемін нақтылаймыз)" } },
+        { "english": "my red bag", "slow": "my ... red ... bag", "gloss": { "ru": "моя красная сумка (цвет перед предметом)", "kk": "менің қызыл сөмкем (түс заттың алдында)" } }
+      ],
+      "translation": {
+        "ru": "Я потерял ключ. Он маленький. / Я потерял красную сумку.",
+        "kk": "Мен кілтімді жоғалттым. Ол кішкентай. / Мен қызыл сөмкемді жоғалттым."
+      },
+      "visual": {
+        "scene": {
+          "ru": "На стойке помощи две иконки: маленький ключ и красная сумка с подписями.",
+          "kk": "Көмек үстелінде кішкентай кілт пен қызыл сөмкенің суреттері."
+        },
+        "alt": {
+          "ru": "После I lost my ___ можно уточнить цвет (blue, red, black) или размер (small, big).",
+          "kk": "I lost my ___-дан кейін түсін не өлшемін қосуға болады."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Вспомни: перед своим предметом ставим my (мой), не your (твой).",
+        "kk": "Есте сақта: өз затың алдында your емес, my тұрады."
+      },
+      "hint": {
+        "ru": "Excuse me = начало обращения; Sorry = извинение, когда отказываешься.",
+        "kk": "Excuse me = назар аудару; Sorry = бас тартқанда кешірім сұрау."
+      }
+    },
+    {
+      "id": "a0-27-s03",
+      "type": "choice",
+      "speaker": "Zara",
+      "prompt": {
+        "ru": "У тебя пропала зарядка перед занятием. Как начать разговор с дежурным?",
+        "kk": "Сабақ алдында зарядтағышың жоғалды. Кезекшіге қалай бастап айтасың?"
+      },
+      "english": "Lost: charger",
+      "speechText": "Excuse me! I need help. I lost my charger.",
+      "slowSpeechText": "Excuse me! ... I need help. ... I lost ... my charger.",
+      "translation": {
+        "ru": "Обратись за помощью: потерял зарядку",
+        "kk": "Көмек сұра: зарядтағыш жоғалды"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Пустой стол и иконка потерянной зарядки (charger) со знаком «?».",
+          "kk": "Бос үстел және жоғалған зарядтағыш (charger) белгісі."
+        },
+        "alt": {
+          "ru": "Выбери вежливую просьбу о помощи с charger.",
+          "kk": "charger бойынша сыпайы көмек сұрауды таңда."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Нужны три части: Excuse me, I need help и my charger.",
+        "kk": "Үш бөлік керек: Excuse me, I need help және my charger."
+      },
+      "hint": {
+        "ru": "Своя вещь — I lost my charger (не your).",
+        "kk": "Өз затың — I lost my charger (your емес)."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "Excuse me! I need help. I lost your charger.",
+          "feedback": {
+            "ru": "«your charger» значит «твою зарядку». Потерялась твоя собственная — замени your на my.",
+            "kk": "«your charger» — «сенің зарядтағышың». Өзіңдікі жоғалды — your орнына my қой."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "Excuse me! I need help. I lost my charger.",
+          "feedback": {
+            "ru": "Верно: ты вежливо обратился за помощью и точно назвал потерянную вещь.",
+            "kk": "Дұрыс: сыпайы көмек сұрап, жоғалған затты дәл атадың."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "Excuse me! How much is a charger?",
+          "feedback": {
+            "ru": "«How much…?» спрашивает цену в магазине. Ты не покупаешь, а ищешь пропажу — выбери I lost my charger.",
+            "kk": "«How much…?» бағаны сұрайды. Сен сатып алмай, іздеп тұрсың — I lost my charger."
+          }
+        }
+      ],
+      "correctId": "opt-b"
+    },
+    {
+      "id": "a0-27-s04",
+      "type": "choice",
+      "speaker": "Zara",
+      "prompt": {
+        "ru": "Зара переспрашивает слишком быстро: «Whereisit?». Попроси замедлиться, чтобы ответить про ключ.",
+        "kk": "Зара тым жылдам сұрады. Кілтің туралы жауап беру үшін не дейсің?"
+      },
+      "english": "Fast: Where is your key?",
+      "speechText": "I don't understand. More slowly, please.",
+      "slowSpeechText": "I don't understand. ... More slowly, ... please.",
+      "translation": {
+        "ru": "Попроси говорить медленнее",
+        "kk": "Баяуырақ сөйлеуді сұра"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Стойка информации, над головой Зары слитный текст «Whereisyourkey?» со значком «2x».",
+          "kk": "Ақпарат үстелінде «2x» белгісімен бірігіп кеткен сөйлем."
+        },
+        "alt": {
+          "ru": "Повтор из a0-26: попроси говорить медленнее.",
+          "kk": "a0-26 қайталау: баяу сөйлеуді сұра."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Вспомни прошлый урок a0-26: значок «2x» просит фразу More slowly, please.",
+        "kk": "a0-26 сабағын есіңе түсір: «2x» — More slowly, please."
+      },
+      "hint": {
+        "ru": "Скажи честно: I don’t understand. More slowly, please.",
+        "kk": "I don’t understand. More slowly, please. деп таңда."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "Yes, it is. Thank you!",
+          "feedback": {
+            "ru": "Ты не расслышал вопрос, поэтому ответ «Да» не поможет найти вещь. Попроси говорить медленнее.",
+            "kk": "Сұрақты естімегендіктен «Иә» көмектеспейді. Баяу айтуды сұра."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "I can call on Monday.",
+          "feedback": {
+            "ru": "Это фраза о звонке из календаря. Сейчас нужно замедлить быстрый вопрос — выбери More slowly, please.",
+            "kk": "Бұл қоңырау туралы сөйлем. Қазір сұрақты баяулату керек — More slowly, please."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "I don’t understand. More slowly, please.",
+          "feedback": {
+            "ru": "Верно: ты применил навык из прошлого урока в новой ситуации.",
+            "kk": "Дұрыс: өткен сабақтағы дағдыны жаңа жағдайда қолдандың."
+          }
+        }
+      ],
+      "correctId": "opt-c"
+    },
+    {
+      "id": "a0-27-s05",
+      "type": "choice",
+      "speaker": "Dana",
+      "prompt": {
+        "ru": "Повтор из Модуля 4: на карте твой рюкзак лежит сбоку (рядом) от кафе. Как скажет Зара?",
+        "kk": "4-модульді қайталау: картада рюкзагың кафенің жанында тұр. Зара қалай айтады?"
+      },
+      "english": "Map: [Backpack] | [Cafe]",
+      "speechText": "It's next to the cafe.",
+      "slowSpeechText": "It's ... next to ... the cafe.",
+      "translation": {
+        "ru": "Укажи расположение рюкзака рядом с кафе",
+        "kk": "Рюкзактың кафе жанында екенін айт"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Мини-карта с кафе в центре; рюкзак нарисован прямо сбоку (рядом) со зданием кафе.",
+          "kk": "Ортада кафе; рюкзак дәл кафенің жанында (бүйірінде) тұр."
+        },
+        "alt": {
+          "ru": "Рюкзак лежит сбоку от кафе — выбери английский ориентир «рядом с» (next to).",
+          "kk": "Рюкзак кафе жанында — «жанында» (next to) бағдарын таңда."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Сбоку / рядом = next to, позади = behind, перед = in front of.",
+        "kk": "Жанында = next to, артында = behind, алдында = in front of."
+      },
+      "hint": {
+        "ru": "Выбери фразу со словами next to.",
+        "kk": "next to сөздері бар сөйлемді таңда."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "It’s next to the cafe.",
+          "feedback": {
+            "ru": "Верно: next to означает «рядом / бок о бок».",
+            "kk": "Дұрыс: next to — «жанында»."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "It’s behind the cafe.",
+          "feedback": {
+            "ru": "«behind» значит «позади здания». На карте рюкзак лежит сбоку — выбери It’s next to the cafe.",
+            "kk": "«behind» — «артында». Картада рюкзак жанында тұр — It’s next to the cafe. таңда."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "It’s in front of the cafe.",
+          "feedback": {
+            "ru": "«in front of» значит «перед входом». На карте рюкзак сбоку (рядом) — выбери next to.",
+            "kk": "«in front of» — «алдында». Картада рюкзак жанында — next to таңда."
+          }
+        }
+      ],
+      "correctId": "opt-a"
+    },
+    {
+      "id": "a0-27-s06",
+      "type": "order",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Собери обращение о потере чёрной сумки без перевода.",
+        "kk": "Қара сөмке жоғалғаны туралы өтінішті аудармасыз ретімен жина."
+      },
+      "english": "Lost: black bag",
+      "speechText": "Excuse me! I need help. I lost my black bag.",
+      "slowSpeechText": "Excuse me! ... I need help. ... I lost my ... black bag.",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Четыре плитки: I lost, Excuse me!, my black bag., I need help.",
+          "kk": "Төрт тақтайша: I lost, Excuse me!, my black bag., I need help."
+        },
+        "alt": {
+          "ru": "Порядок: Excuse me! → I need help. → I lost → my black bag.",
+          "kk": "Реті: Excuse me! → I need help. → I lost → my black bag."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Логика обращения: привлеки внимание → попроси помощи → скажи, что потерял.",
+        "kk": "Реті: назар аудар → көмек сұра → не жоғалғанын айт."
+      },
+      "hint": {
+        "ru": "Начинаем всегда с Excuse me!.",
+        "kk": "Әрқашан Excuse me!-ден баста."
+      },
+      "retryOnError": true,
+      "options": [
+        { "id": "p3", "text": "I lost" },
+        { "id": "p1", "text": "Excuse me!" },
+        { "id": "p4", "text": "my black bag." },
+        { "id": "p2", "text": "I need help." }
+      ],
+      "correctOrder": ["p1", "p2", "p3", "p4"],
+      "errorFeedback": {
+        "ru": "Порядок: Excuse me! → I need help. → I lost → my black bag..",
+        "kk": "Реті: Excuse me! → I need help. → I lost → my black bag.."
+      },
+      "successFeedback": {
+        "ru": "Обращение о помощи собрано.",
+        "kk": "Көмек сұрау сөйлемі дайын."
+      }
+    },
+    {
+      "id": "a0-27-s07",
+      "type": "roleplay",
+      "speaker": "Zara",
+      "prompt": {
+        "ru": "Попроси о помощи и объясни, что потерял синюю тетрадь (или другую знакомую вещь с цветом).",
+        "kk": "Көмек сұрап, көк дәптеріңді (не басқа затты) жоғалтқаныңды айт не жаз."
+      },
+      "english": "Lost: blue notebook (or key / bag / phone)",
+      "speechText": "Excuse me! I need help. I lost my blue notebook.",
+      "slowSpeechText": "Excuse me! ... I need help. ... I lost my ... blue notebook.",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Открытое обращение к дежурному без готовых вариантов; поля голоса и текста.",
+          "kk": "Кезекшіге нұсқасыз өтініш; дауыс және мәтін өрістері."
+        },
+        "alt": {
+          "ru": "Напиши или скажи: Excuse me! I need help. I lost my [цвет] [предмет].",
+          "kk": "Айт не жаз: Excuse me! I need help. I lost my [түс] [зат]."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Пример текста: «Excuse me! I need help. I lost my blue notebook.»",
+        "kk": "Мәтін үлгісі: «Excuse me! I need help. I lost my blue notebook.»"
+      },
+      "hint": {
+        "ru": "Подойдёт любой предмет из Модуля 3: bag, backpack, book, pen, phone, notebook, key, charger.",
+        "kk": "3-модульдегі кез келген зат жарайды: bag, backpack, book, pen, phone, notebook, key, charger."
+      },
+      "inputModes": ["voice-selfcheck", "text"],
+      "fictionalContext": {
+        "ru": "Ты разыгрываешь вымышленную потерю вещи перед началом урока клуба.",
+        "kk": "Сен клуб сабағы алдындағы ойдан шығарылған жағдайды ойнайсың."
+      },
+      "sample": "Excuse me! I need help. I lost my blue notebook.",
+      "acceptedVariants": [
+        "Excuse me! I need help. I lost my blue notebook.",
+        "Excuse me, I need help. I lost my key.",
+        "excuse me i need help i lost my black backpack"
+      ],
+      "acceptablePattern": "^(excuse\\s+me[.,!\\s]+)?i\\s+need\\s+help[.,!\\s]+i\\s+lost\\s+my\\s+((blue|red|black|small|big)\\s+)?(bag|backpack|book|pen|phone|notebook|key|charger|eraser)[.!]?$",
+      "checklist": [
+        {
+          "id": "chk-1",
+          "label": {
+            "ru": "Начал вежливо с Excuse me!",
+            "kk": "Сыпайы түрде Excuse me! деп бастадым"
+          }
+        },
+        {
+          "id": "chk-2",
+          "label": {
+            "ru": "Сказал I need help.",
+            "kk": "I need help. деп айттым"
+          }
+        },
+        {
+          "id": "chk-3",
+          "label": {
+            "ru": "Назвал потерянную вещь через I lost my …",
+            "kk": "Жоғалған затты I lost my … арқылы атадым"
+          }
+        }
+      ],
+      "selfCheckNote": {
+        "ru": "Сверь ответ с образцом. Оценка произношению без распознавания речи не ставится.",
+        "kk": "Жауапты үлгімен салыстыр. Дауысты танусыз айтылым бағаланбайды."
+      }
+    },
+    {
+      "id": "a0-27-s08",
+      "type": "recap",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Ты научился обращаться за помощью через Excuse me! I need help. и объяснять потерю через I lost my …",
+        "kk": "Сен Excuse me! I need help. арқылы көмек сұрап, I lost my … деп жоғалған затты түсіндіруді жаттықтырдың."
+      },
+      "english": "Excuse me! · I need help. · I lost my …",
+      "speechText": "Excuse me! I need help. I lost my blue notebook.",
+      "slowSpeechText": "Excuse me! ... I need help. ... I lost my ... blue notebook.",
+      "translation": {
+        "ru": "Просьба о помощи при потере вещи",
+        "kk": "Зат жоғалғанда көмек сұрау"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Али возвращает синюю тетрадь и открывает дверь учебной комнаты для урока a0-28.",
+          "kk": "Әли көк дәптерді қайтарып, a0-28 сабағына арналған бөлме есігін ашады."
+        },
+        "alt": {
+          "ru": "Итог от Али: I need help и переход к уроку a0-28.",
+          "kk": "Әлидің қорытындысы: I need help және a0-28 сабағына өту."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Три шага помощи: Excuse me! → I need help. → I lost my [вещь].",
+        "kk": "Үш қадам: Excuse me! → I need help. → I lost my [зат]."
+      },
+      "hint": {
+        "ru": "В следующем уроке опишем, что есть в комнате: There is / there are.",
+        "kk": "Келесі сабақта бөлмеде не барын сипаттаймыз: There is / there are."
+      }
+    }
+  ],
+  "nextLessonId": "a0-28",
+  "tomorrow": {
+    "ru": "Завтра выбери одну вещь в сумке и мысленно потренируй полную фразу: Excuse me! I need help. I lost my ___.",
+    "kk": "Ертең сөмкеңдегі бір затты таңдап, ойша Excuse me! I need help. I lost my ___. де."
+  }
+}

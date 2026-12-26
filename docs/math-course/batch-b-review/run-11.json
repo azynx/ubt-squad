@@ -1,0 +1,160 @@
+{
+  "run": 11,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/linear_system_elimination",
+      "name": "Сызықтық жүйені қосу әдісі"
+    },
+    {
+      "skillId": "math@2026/skill/system_solution_count",
+      "name": "Сызықтық жүйенің шешімдер саны"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_b_system_solution_count_01_v1",
+      "type": "function"
+    },
+    {
+      "id": "cf_math_b_system_solution_count_02_v1",
+      "type": "function"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_b_linear_system_elimination_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c84fb934fe3f40fe4a552e682cf5a1daa6d05649250ad65fbeef50b15ef66a50"
+    },
+    {
+      "id": "cf_math_b_linear_system_elimination_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c0ef4a6e66e274d7b9e09e771368ba8d41aa0cbeba7347dd6ea530f051e4bc11"
+    },
+    {
+      "id": "cf_math_b_linear_system_elimination_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f96c22a7ce598dcbd593bed5695c26cabaf77128f248666ac28d32909d7e8233"
+    },
+    {
+      "id": "cf_math_b_linear_system_elimination_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d691805936de88c514a6f77c2f1d5e6c08f86b8f3bf47844222b226d98491441"
+    },
+    {
+      "id": "cf_math_b_linear_system_elimination_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d9ccf316860a35fc4a7d143828e7a65721e851167499b6cd038ff98d9ea8c692"
+    },
+    {
+      "id": "cf_math_b_linear_system_elimination_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e5c6e62bf8a61ae1d3a8668aa4b4a61dffb4534ad0b1388bea2737bb8e0fcdb1"
+    },
+    {
+      "id": "cf_math_b_linear_system_elimination_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7260749d84af9fa6b078445dd1bc38cc519480f57e7aa1177c92feb21323f209"
+    },
+    {
+      "id": "cf_math_b_linear_system_elimination_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b118782a8b9ebb31923897cf66a432da56eca2338d419cf21077c94bed0ec985"
+    },
+    {
+      "id": "cf_math_b_linear_system_elimination_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e711b724749a16c29c2d1ea4b8dcba1dd7eb6a4be26b86f6a0b062ba331f63dc"
+    },
+    {
+      "id": "cf_math_b_linear_system_elimination_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7b410eb42e519cff267f82dd23c664c12f79aa1b80c38f2f754e2062dce3b363"
+    },
+    {
+      "id": "cf_math_b_system_solution_count_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "57339b2aaa7f1633b87561e482eb3c99082464f3c417a6552a62354980a10044"
+    },
+    {
+      "id": "cf_math_b_system_solution_count_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6ae51001fc1d5071d5f969db72c6b5403050b402cdb8a74018673cd0805c01f6"
+    },
+    {
+      "id": "cf_math_b_system_solution_count_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "df87574129fc743b4d6b74875e6de56ac6af609554076cd725335ee51601248e"
+    },
+    {
+      "id": "cf_math_b_system_solution_count_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f8a010eb32788deb2bf4b61fc91bb44a4c131cc2ed0c0a09b4adcb3dcfe30d8d"
+    },
+    {
+      "id": "cf_math_b_system_solution_count_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c3d4901839ead41ac7ea01c10f1b697655ee2a9dae03b81c4fc5084920439b3e"
+    },
+    {
+      "id": "cf_math_b_system_solution_count_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0df02c8213fb6a51ea28c6f42ef38376cb118f5fb026983eef55028fdee89c5c"
+    },
+    {
+      "id": "cf_math_b_system_solution_count_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b1cf3fe8b8ec5a7b92f263c2e4a41afccea1c78b1daeb11f98932e477c163732"
+    },
+    {
+      "id": "cf_math_b_system_solution_count_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "daba4f93efef2b1e7324554cb05dd87e41aad4a829d9f5bbabe7785aaf33ff20"
+    },
+    {
+      "id": "cf_math_b_system_solution_count_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "27e03f2bfc06bfb24c634441e0a1977ddc664ba8dfff350ce1dc458360114ce4"
+    },
+    {
+      "id": "cf_math_b_system_solution_count_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a50b86bcb193a4f3fde7cdaa0b758111c084b09524f90baffcb8be551447c70f"
+    }
+  ]
+}

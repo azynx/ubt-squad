@@ -1,0 +1,218 @@
+/* SAT prep. */
+
+/* ---------- The swing ---------- */
+
+.lab-mission-line {
+  padding: 10px 14px;
+  background: #ffd23f;
+  color: #17191f;
+  font-weight: 800;
+}
+
+.lab-mission-line[data-done="true"] {
+  background: #a5e6bf;
+}
+
+/* The yellow legal pad of a physics notebook. */
+.lab-stage > .lab-swing-scene {
+  background:
+    linear-gradient(90deg, transparent 42px, rgb(216 64 79 / 0.45) 42px 43.5px, transparent 43.5px 47px, rgb(216 64 79 / 0.45) 47px 48.5px, transparent 48.5px),
+    repeating-linear-gradient(#f8efb4 0 29px, #d9d09a 29px 30px);
+}
+
+.lab-city > path:first-child {
+  fill: rgb(28 39 64 / 0.14);
+}
+
+.lab-city .lab-ceiling {
+  fill: none;
+  stroke: var(--lab-ink);
+  stroke-width: 2;
+}
+
+.lab-swing-scene .lab-dashed {
+  stroke: rgb(28 39 64 / 0.45);
+}
+
+.lab-swing-rope {
+  stroke: var(--lab-ink);
+  stroke-width: 3.5;
+}
+
+.lab-grab {
+  cursor: grab;
+  touch-action: none;
+}
+
+.lab-angle path {
+  fill: none;
+  stroke: var(--lab-ink);
+  stroke-width: 2;
+}
+
+.lab-angle text {
+  fill: var(--lab-ink);
+  font: italic 700 22px var(--st-serif) !important;
+}
+
+.lab-forces {
+  pointer-events: none;
+}
+
+.lab-force {
+  --force: #17191f;
+}
+
+.lab-force[data-kind="tension"] { --force: #2447b5; }
+.lab-force[data-kind="along"] { --force: #b8273a; }
+.lab-force[data-kind="radial"] { --force: #17724b; }
+
+.lab-force line {
+  stroke: var(--force);
+  stroke-width: 3.5;
+}
+
+.lab-force path,
+.lab-force text {
+  fill: var(--force);
+}
+
+.lab-force text {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.lab-stage > .lab-trace {
+  height: 64px;
+}
+
+.lab-trace line {
+  stroke: var(--lab-grid);
+}
+
+.lab-trace path {
+  fill: none;
+  stroke: var(--lab-blue);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.lab-periods p {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1.5px solid var(--st-rule);
+  font-size: 14px;
+}
+
+.lab-periods b {
+  font-family: var(--st-display);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Missions ---------- */
+
+.lab-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lab-levels button {
+  display: grid;
+  justify-items: center;
+  min-width: 62px;
+  min-height: 58px;
+  padding: 6px;
+  border: 1.5px solid var(--st-edge);
+  border-radius: 8px;
+  background: var(--st-page);
+}
+
+.lab-levels button[aria-pressed="true"] {
+  border-color: #17191f;
+  background: #ffd23f;
+  color: #17191f;
+}
+
+.lab-stars {
+  display: flex;
+}
+
+.lab-stars svg {
+  width: 13px;
+  height: 13px;
+  opacity: 0.4;
+}
+
+.lab-stars svg[data-on="true"] {
+  fill: currentColor;
+  opacity: 1;
+}
+
+/* Missions are flown at night, over the same graph paper. */
+.lab-night {
+  --lab-paper: #101a36;
+  --lab-ink: #dbe6ff;
+  --lab-grid: #223258;
+  --lab-blue: #74d5ff;
+}
+
+.lab-night .lab-handle-dot {
+  stroke: #101a36;
+}
+
+.lab-scene {
+  pointer-events: none;
+}
+
+.lab-prop {
+  fill: #ffd23f;
+  stroke: #17191f;
+  stroke-width: 2;
+}
+
+.lab-prop-ring {
+  fill: none;
+  stroke: #ffd23f;
+  stroke-width: 5;
+}
+
+.lab-prop-detail {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.lab-prop[data-taken="true"] {
+  fill: #5ee38f;
+}
+
+.lab-prop[data-taken="true"] .lab-prop-ring {
+  stroke: #5ee38f;
+}
+
+.lab-cleared {
+  display: grid;
+  gap: 10px;
+}
+
+/* ---------- (a + b) squared ---------- */
+
+.lab-square {
+  max-width: 420px;
+}
+
+.lab-piece rect {
+  fill: #a9c9f0;
+  stroke: var(--lab-ink);
+  stroke-width: 2;
+}
+
+.lab-piece[data-piece="ab"] rect { fill: #ffe08a; }
+.lab-piece[data-piece="bb"] rect { fill: #f6b3c4; }
+
+.lab-piece text {
+  fill: var(--lab-ink);
+  font: 700 18px var(--st-serif) !important;
+}

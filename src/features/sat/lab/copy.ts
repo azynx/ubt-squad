@@ -1,0 +1,72 @@
+// Visual Lab words. English, Russian, Kazakh.
+import type { Tri } from '../data/playbook';
+
+export const L = {
+  title: ['Visual Lab', 'Визуальная лаборатория', 'Визуалды зертхана'],
+  subtitle: ['Grab it, drag it, break it. Every number on this page is live.', 'Хватай, тяни, ломай. Каждое число здесь живое.', 'Ұста, тарт, бұз. Мұндағы әр сан тірі.'],
+  missions: ['Hero missions', 'Миссии героя', 'Батыр миссиялары'],
+  functions: ['Functions', 'Графики', 'Графиктер'],
+  swing: ['Hero swing', 'Маятник героя', 'Батыр маятнигі'],
+  solids: ['3D solids', '3D-фигуры', '3D фигуралар'],
+  vectors: ['Vectors', 'Векторы', 'Векторлар'],
+  trig: ['Trig hand', 'Рука тригонометрии', 'Тригонометрия қолы'],
+  formulas: ['Cheat sheet', 'Шпаргалка', 'Формулалар парағы'],
+
+  play: ['Play explanation', 'Показать объяснение', 'Түсіндірмені көрсету'],
+  pause: ['Pause', 'Пауза', 'Пауза'],
+  replay: ['Play again', 'Ещё раз', 'Қайта көру'],
+  nextStep: ['Next step', 'Следующий шаг', 'Келесі қадам'],
+  reset: ['Reset', 'Сбросить', 'Қалпына келтіру'],
+  beyond: ['Beyond the SAT', 'За рамками SAT', 'SAT-тан тыс'],
+  onSat: ['On the SAT', 'Есть на SAT', 'SAT-та бар'],
+  given: ['Given on test day', 'Дают на тесте', 'Сынақта беріледі'],
+  know: ['Memorize', 'Выучить', 'Жаттау'],
+
+  shift: ['Move', 'Сдвиг', 'Жылжыту'],
+  stretch: ['Stretch', 'Растяжение', 'Созу'],
+  right: ['Right / left', 'Вправо / влево', 'Оңға / солға'],
+  up: ['Up / down', 'Вверх / вниз', 'Жоғары / төмен'],
+  dragHint: ['Drag the two dots, or use the sliders.', 'Тяни две точки или ползунки.', 'Екі нүктені не жүгірткіні тарт.'],
+  challenge: ['Match the ghost', 'Совпади с призраком', 'Елеске дәл келтір'],
+  matched: ['Matched!', 'Совпало!', 'Дәл келді!'],
+  nextGhost: ['Next ghost', 'Следующий призрак', 'Келесі елес'],
+  asymptote: ['Asymptote', 'Асимптота', 'Асимптота'],
+
+  rotate: ['Rotation', 'Поворот', 'Бұрылу'],
+  rotateHint: ['Drag to rotate.', 'Тяни, чтобы вращать.', 'Айналдыру үшін тарт.'],
+  volume: ['Volume', 'Объём', 'Көлем'],
+
+  launch: ['Launch Rex', 'Запустить Рекса', 'Рексті ұшыру'],
+  flying: ['Flying…', 'Летит…', 'Ұшып барады…'],
+  cleared: ['Mission cleared', 'Миссия выполнена', 'Миссия орындалды'],
+  missed: ['Missed. Adjust the curve and launch again.', 'Мимо. Подправь кривую и запускай снова.', 'Тимеді. Қисықты түзеп, қайта ұшыр.'],
+  nextMission: ['Next mission', 'Следующая миссия', 'Келесі миссия'],
+  whatLearned: ['What you just learned', 'Что ты понял', 'Не үйрендің'],
+  practiceThis: ['Practice SAT questions on this', 'Решать SAT-задачи по теме', 'Осы тақырыптан SAT есептері'],
+
+  ropeLength: ['Rope length', 'Длина троса', 'Арқан ұзындығы'],
+  release: ['Release angle', 'Угол отпускания', 'Жіберу бұрышы'],
+  mass: ['Mass', 'Масса', 'Масса'],
+  grabHero: ['Grab Rex and let go.', 'Схвати Рекса и отпусти.', 'Рексті ұстап, жібер.'],
+  forces: ['Forces', 'Силы', 'Күштер'],
+  formulaPeriod: ['Formula (small angles)', 'Формула (малые углы)', 'Формула (шағын бұрыш)'],
+  realPeriod: ['Real swing', 'Реальный период', 'Нақты период'],
+  swingMission: ['Mission: the drone passes every 3.0 s. Make the period match it.', 'Миссия: дрон пролетает каждые 3,0 с. Подгони период.', 'Миссия: дрон әр 3,0 с сайын өтеді. Периодты сәйкестендір.'],
+  swingDone: ['Caught the drone. Notice that mass never mattered.', 'Дрон пойман. Заметь: масса не влияла.', 'Дрон ұсталды. Массаның әсері болған жоқ.'],
+
+  givenData: ['Given', 'Дано', 'Берілгені'],
+  solution: ['Solution', 'Решение', 'Шешуі'],
+  answer: ['Answer', 'Ответ', 'Жауабы'],
+  vectorHint: ['Drag an arrow tip. Drag the background to rotate.', 'Тяни конец стрелки. Фон вращает сцену.', 'Жебе ұшын тарт. Фон сахнаны айналдырады.'],
+
+  foldHint: ['Tap a finger to fold it.', 'Нажми палец, чтобы загнуть.', 'Бүгу үшін саусақты бас.'],
+  circleHint: ['Drag the point around the circle.', 'Веди точку по окружности.', 'Нүктені шеңбер бойымен жүргіз.'],
+
+  search: ['Search formulas', 'Найти формулу', 'Формула іздеу'],
+  selfTest: ['Hide formulas and test me', 'Спрятать и проверить меня', 'Жасырып, мені тексер'],
+  reveal: ['Reveal', 'Показать', 'Көрсету'],
+  identities: ['Algebra identities, checked live', 'Тождества с живой проверкой', 'Тепе-теңдіктер, тірі тексеру'],
+  squareHint: ['Drag the corner: the four areas always add to (a + b)².', 'Тяни угол: четыре площади всегда дают (a + b)².', 'Бұрышты тарт: төрт аудан әрқашан (a + b)² береді.'],
+  showMe: ['Show me visually', 'Покажи наглядно', 'Көрнекі көрсет'],
+  hideVisual: ['Hide the visual', 'Скрыть', 'Жасыру'],
+} satisfies Record<string, Tri>;

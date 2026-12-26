@@ -1,0 +1,151 @@
+{
+  "run": 10,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/logarithmic_equations",
+      "name": "Логарифмдік теңдеулерді шешу"
+    },
+    {
+      "skillId": "math@2026/skill/linear_system_substitution",
+      "name": "Сызықтық жүйені алмастыру әдісі"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_b_logarithmic_equations_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "016a8ca4b653b55e6a36fee1624ff93d737e69c213f8d823ae60664874b5ad90"
+    },
+    {
+      "id": "cf_math_b_logarithmic_equations_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c69b5bca6fad8e858b44e2a47c2e061ca90a1087c7575dc7e611b935e83d0dd0"
+    },
+    {
+      "id": "cf_math_b_logarithmic_equations_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "190012cf5fc0a6584439f52bbceedf4d868afe2fd3d0e76579253d6c785e13f1"
+    },
+    {
+      "id": "cf_math_b_logarithmic_equations_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "dcd286724567e8924f10080d7cff53059d508e5fae81879a8bd9347e33055041"
+    },
+    {
+      "id": "cf_math_b_logarithmic_equations_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "feed38afc729cea7227e2be1e7e09c9c2ee52ca399a082b466d2a649af1c6577"
+    },
+    {
+      "id": "cf_math_b_logarithmic_equations_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3d753401a76025f49fd9476b227fff46eb96912f1fff0de8d39e86e2d5a51491"
+    },
+    {
+      "id": "cf_math_b_logarithmic_equations_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1dc7a7c67991bd1488c714754db45630619c6150ae09cc9c33b2e483916e29c2"
+    },
+    {
+      "id": "cf_math_b_logarithmic_equations_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0f097f9ac80c476580def42649a2bb07ea128675dca872dcbad80e776d426db3"
+    },
+    {
+      "id": "cf_math_b_logarithmic_equations_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6067fde1e54cce8eecc03942cd416b5511c6472213a4ffd647ce341aabda5f73"
+    },
+    {
+      "id": "cf_math_b_logarithmic_equations_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6dc5ddc104de3b4d6590ecd7f2e71e308b395c13b9eaee96be026b670d77c678"
+    },
+    {
+      "id": "cf_math_b_linear_system_substitution_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0434ba8759c38a105a02505fb2218c81ae386fbd083ec3a1289272d4a6a16b43"
+    },
+    {
+      "id": "cf_math_b_linear_system_substitution_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "175c6e43e543e6f8370955ec3d2a55dfd72b1c94961c76ce98039c55ce50f5f8"
+    },
+    {
+      "id": "cf_math_b_linear_system_substitution_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d93ae06d571dc5fe0ca72d45b508ee3e5c3c9a0b5779229ad36b2e827b24bb15"
+    },
+    {
+      "id": "cf_math_b_linear_system_substitution_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c24b13259c3ae2f240f3dc159d4a3ceea4a1bb54b9d68a638db6bb4b2604af3d"
+    },
+    {
+      "id": "cf_math_b_linear_system_substitution_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c04193491296099b634f2fd10fd660660887553625f6544de4d604c9f7ead0d2"
+    },
+    {
+      "id": "cf_math_b_linear_system_substitution_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ce04605250757d89cb7cb2e125ac6def917d2d9d2ebdebc1fde9e44ad7f270cd"
+    },
+    {
+      "id": "cf_math_b_linear_system_substitution_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9965825ac67cbffd14975739a09b0ed102c467ab89d67d852ce98929255319e1"
+    },
+    {
+      "id": "cf_math_b_linear_system_substitution_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cfb44dccc1c2ee08fc1015a311f90d91c64ec3934abdbde618c07d81b9e6a9f8"
+    },
+    {
+      "id": "cf_math_b_linear_system_substitution_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "18577ddeddeb06dfd8cec5aff7a9b3072fbaf756fd253e6960354dd242733686"
+    },
+    {
+      "id": "cf_math_b_linear_system_substitution_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ce4a77730e824003f1eb34c3956e6c1c08a6be6773e9ac9970b94dd89423f408"
+    }
+  ]
+}

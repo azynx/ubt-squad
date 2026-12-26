@@ -1,0 +1,253 @@
+{
+  "run": 12,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/circle_area_sector",
+      "name": "Дөңгелек және сектор ауданы"
+    },
+    {
+      "skillId": "math@2026/skill/circle_metric_relations",
+      "name": "Хорда, жанама және қиюшының метрлік қатынастары"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_d_circle_area_sector_01_v1",
+      "revision": 2,
+      "contentDigest": "674df94efd0f912dfc76bc094aca6a88a864e40823e9dc6f48fd7bffffcff22e"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_02_v1",
+      "revision": 2,
+      "contentDigest": "d4034f3593c397e1879f951c9cfe777971336442a8dc93548638c671f4f81763"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_04_v1",
+      "revision": 2,
+      "contentDigest": "ab209e7ef188f2990596fbf3acaa3135871e873d3ccf336d2475d75507556619"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_05_v1",
+      "revision": 3,
+      "contentDigest": "b7b6f552cf4689ba0c871a681980011b148ffd67fe3e19f1bfc8e0713bc23a89"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_07_v1",
+      "revision": 2,
+      "contentDigest": "52c2a309fec5aa6bcef9fc48ae0a21ab68ff3143d7cfe047891ae365e6d33868"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_09_v1",
+      "revision": 2,
+      "contentDigest": "8c84232beb9e9b3689cbe4d0a64fc7c809adbc81201231cf06f4688c90baf405"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_10_v1",
+      "revision": 2,
+      "contentDigest": "769e4b96080f235890ae38bc0db3042fa0a3f9ad284412cc348ed91f108d56ec"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_01_v1",
+      "revision": 2,
+      "contentDigest": "ad1309e8354f93c70dc7ba1204b434c7929a67d17225647c3b4c837d478398d3"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_02_v1",
+      "revision": 2,
+      "contentDigest": "80fc80ded82855c9bd3fb1f597c8a84fa176b053011188e5d30195f59d85b8de"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_04_v1",
+      "revision": 2,
+      "contentDigest": "4e8c7190afd6fe0277b246ed556b45046c6ec82a205fbb938218f34a2a532334"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_05_v1",
+      "revision": 2,
+      "contentDigest": "f63dc263c735063d84e0ee8d03915ee8728fa2a84c79769a52b02eebd8362c82"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_06_v1",
+      "revision": 2,
+      "contentDigest": "5019aa3dbb171d929c68f06159660a60df245ed1be33d007adeebca5fe0870e7"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_07_v1",
+      "revision": 2,
+      "contentDigest": "4afee9c88dfd026309a666c06d136ef9de82bc932e5ff12ea0a2b335798cd69d"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_08_v1",
+      "revision": 2,
+      "contentDigest": "39708cdcf8dae3023caac93caef8f0be314cfe3d440a16652c5d8010404e1d6f"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_09_v1",
+      "revision": 2,
+      "contentDigest": "8fe39525e388f906ae9532b3ffffdcbb9345ce7f2d577a965c589985e7e9c9bb"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_10_v1",
+      "revision": 2,
+      "contentDigest": "9ad67c797d7530ebc53ec7bd7dc1017117ba11a7d408ba5de9dce430118bb50c"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_d_circle_area_sector_01_v1",
+      "type": "circle"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_02_v1",
+      "type": "circle"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_05_v1",
+      "type": "circle"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_01_v1",
+      "type": "circle"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_02_v1",
+      "type": "circle"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_d_circle_area_sector_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "674df94efd0f912dfc76bc094aca6a88a864e40823e9dc6f48fd7bffffcff22e"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "d4034f3593c397e1879f951c9cfe777971336442a8dc93548638c671f4f81763"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "36f25fd6d255176dc4ec6d7713ddf12984868c4fbe90ae4ed4f8dbe06d4ebc11"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "ab209e7ef188f2990596fbf3acaa3135871e873d3ccf336d2475d75507556619"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_05_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "b7b6f552cf4689ba0c871a681980011b148ffd67fe3e19f1bfc8e0713bc23a89"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2d05168017cca834efa43d74709b4a7939e5efd2a1f41cbbf8b5c4447d2afcbb"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "52c2a309fec5aa6bcef9fc48ae0a21ab68ff3143d7cfe047891ae365e6d33868"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "33ec0e2bf7c94a6b1462cf7cef97c12e766f875cb75bb34bd97e94dfd2b2d9ac"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "8c84232beb9e9b3689cbe4d0a64fc7c809adbc81201231cf06f4688c90baf405"
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "769e4b96080f235890ae38bc0db3042fa0a3f9ad284412cc348ed91f108d56ec"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "ad1309e8354f93c70dc7ba1204b434c7929a67d17225647c3b4c837d478398d3"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "80fc80ded82855c9bd3fb1f597c8a84fa176b053011188e5d30195f59d85b8de"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f760987410425df337db709a97628d4c69adb1e268c927e4410485bbe1fa0d0a"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "4e8c7190afd6fe0277b246ed556b45046c6ec82a205fbb938218f34a2a532334"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f63dc263c735063d84e0ee8d03915ee8728fa2a84c79769a52b02eebd8362c82"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "5019aa3dbb171d929c68f06159660a60df245ed1be33d007adeebca5fe0870e7"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "4afee9c88dfd026309a666c06d136ef9de82bc932e5ff12ea0a2b335798cd69d"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_08_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "39708cdcf8dae3023caac93caef8f0be314cfe3d440a16652c5d8010404e1d6f"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "8fe39525e388f906ae9532b3ffffdcbb9345ce7f2d577a965c589985e7e9c9bb"
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "9ad67c797d7530ebc53ec7bd7dc1017117ba11a7d408ba5de9dce430118bb50c"
+    }
+  ]
+}

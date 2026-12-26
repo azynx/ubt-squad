@@ -1,0 +1,151 @@
+{
+  "run": 1,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/linear_equations",
+      "name": "Сызықтық теңдеулер"
+    },
+    {
+      "skillId": "math@2026/skill/quadratic_equations",
+      "name": "Квадрат теңдеудің құрылымы"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_b_linear_equations_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "53db038b391fb4229bcd05b244cca9c22b2a0acff35aba013da2738a792a3523"
+    },
+    {
+      "id": "cf_math_b_linear_equations_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9e8189581a3acce0df97a16aabc4f23f56e26368c1be1f3f60c044b834b812ec"
+    },
+    {
+      "id": "cf_math_b_linear_equations_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3613177c4a83e26e91c98d8e48d210bab936f7c7bbcfc8ad4ed6c27a730347cf"
+    },
+    {
+      "id": "cf_math_b_linear_equations_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9cb72b41ac42bef3d2675965dca5673d0e84a04a062003f013a2422be5f8440b"
+    },
+    {
+      "id": "cf_math_b_linear_equations_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9f7689e67fbdd646e95b3acaf37ba85b6288c2ec42e3c1b6dd52694c04dfa8ec"
+    },
+    {
+      "id": "cf_math_b_linear_equations_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f7bdd9109e8179ee646cff6c03b4b4951b4a3e3f011ec305f25164fbb2fa807d"
+    },
+    {
+      "id": "cf_math_b_linear_equations_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "370bc1e18afffbe9960928b9cf031806c0befd7a302a3d4c412cde8eec9206b6"
+    },
+    {
+      "id": "cf_math_b_linear_equations_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3dfb12169841c2306de37b7f1e6f7d99d4605742dc369694ad1d78f50800a5b6"
+    },
+    {
+      "id": "cf_math_b_linear_equations_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0d9bf06cbc7daefe61e82500f4d4ffb69c3b26f6901d3f81d7f88ecad5dbd142"
+    },
+    {
+      "id": "cf_math_b_linear_equations_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8b0d466c37373823fffeb513e725db394c520a1b4a21ec3edf0086f5610baef4"
+    },
+    {
+      "id": "cf_math_b_quadratic_equations_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8f317c17d6e713035d8382b5709fbe8ad18f80c71693698993e14f0a30d7d83b"
+    },
+    {
+      "id": "cf_math_b_quadratic_equations_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d0c57c85c17660271621b0fd78041b57c207d92d5711af55d822149b7d33db2f"
+    },
+    {
+      "id": "cf_math_b_quadratic_equations_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "63837eb3f1282d42d14dde2f7ba02dfe94eef9527ea381d584696ae99209d4c8"
+    },
+    {
+      "id": "cf_math_b_quadratic_equations_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6fa9f8cdd0b47f4419b1dfef1961b1dbef191b80b592fad4d748fd8501e190ef"
+    },
+    {
+      "id": "cf_math_b_quadratic_equations_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "21514a7669aa9a1e0e12031b50fe57c187217c567a9ad09d6139a4b0aff599e9"
+    },
+    {
+      "id": "cf_math_b_quadratic_equations_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5dc4dd5036ef445f5ca303cc313b6e936aab70f7529f43acba15276b6fff5811"
+    },
+    {
+      "id": "cf_math_b_quadratic_equations_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2ea635f71a3d6157570d0556959da322b2bf3489cb2e5e901b736a2c8fab1891"
+    },
+    {
+      "id": "cf_math_b_quadratic_equations_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b9cd19b1ec49e85b485e678bbd3980224d2542125979234aae3ce7d6ac18c644"
+    },
+    {
+      "id": "cf_math_b_quadratic_equations_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6232255478581edf30ce20283b280e0e508cfec139afd05d333ebdfc9bb1ff9d"
+    },
+    {
+      "id": "cf_math_b_quadratic_equations_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2ec51edbf8772c20210248033b41491e0e93441bfa137e0ac14d1f2418cde0ed"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "run": 2,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/discriminant",
+      "name": "Дискриминант және түбірлер саны"
+    },
+    {
+      "skillId": "math@2026/skill/quadratic_formula",
+      "name": "Квадрат теңдеудің түбірлері"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_b_quadratic_formula_10_v1",
+      "revision": 2,
+      "contentDigest": "adca61686c5154a730fdf53632f84f903f08e9559912273925a541c2f431efc0"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_b_discriminant_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ae8ed813b737a2ac644b14e34c86abc5dc3903fa9770dcc6f4b0ab2a2086977a"
+    },
+    {
+      "id": "cf_math_b_discriminant_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0c412b68fbc0add5dcac069e25b22eeb15b00d052ede5f52240df4a77175157a"
+    },
+    {
+      "id": "cf_math_b_discriminant_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7429ed01e7e96a4b0a121c253b502cb1a4c9f70f18953a819bed3abf167d7c1b"
+    },
+    {
+      "id": "cf_math_b_discriminant_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b1e0c294ae557467d7b425cb67f993fbf4e932744838e26f3292596485b71843"
+    },
+    {
+      "id": "cf_math_b_discriminant_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "505f2117b8d029b65ea9e2e0e4fd68fec07160c9abf0c6a81349b97561a1f621"
+    },
+    {
+      "id": "cf_math_b_discriminant_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "624e225d2575ee90c0699476cf09d983a462b1e481f970d040974e2d81f84486"
+    },
+    {
+      "id": "cf_math_b_discriminant_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ead341c003db950ca35d83f33a3bafa9045165d6f2df137a706f235a77273856"
+    },
+    {
+      "id": "cf_math_b_discriminant_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "623a5f147a8a6f30c1c17dc7572fabc9386c23a3cd0310ad1ae5480d70895ca1"
+    },
+    {
+      "id": "cf_math_b_discriminant_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ed196b4d7aa2af2cdf17af8367710cf2e2865fa6e6b0e46b37cc2d01da05bd7c"
+    },
+    {
+      "id": "cf_math_b_discriminant_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f1643a44bfddf5dcd42c999277848def05229d81f451c0b62655ce1a705964c5"
+    },
+    {
+      "id": "cf_math_b_quadratic_formula_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3d276631956159ed4cae39ee193f3a2064a26fa975edf334f5359fcb7aa9a9b5"
+    },
+    {
+      "id": "cf_math_b_quadratic_formula_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8cef2df77310f02bcafd259faf84e71aa2b98715db18b3fdb2626296e0aa9337"
+    },
+    {
+      "id": "cf_math_b_quadratic_formula_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e4e22b38c55b3a7a352ad37887ee296d207546ed7042de6e5e111557d87a8f1f"
+    },
+    {
+      "id": "cf_math_b_quadratic_formula_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f4b73b28f86c1746b0341d49243af5d13d3699f75876347b879c6f74b167d5ec"
+    },
+    {
+      "id": "cf_math_b_quadratic_formula_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b75d956e46de4bca9aac410ea72e6a78603ce673eecdd56a7b4dcbcd43f8fd6c"
+    },
+    {
+      "id": "cf_math_b_quadratic_formula_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "47e15829dbdb6c8321244bfff75236aa3d26a1c3d258b12b061f8f2ce6ac45f2"
+    },
+    {
+      "id": "cf_math_b_quadratic_formula_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5aba161fabb9c8564f2f0db43cb3d5c2622ddd185faf5386e7b27bfb936e2f34"
+    },
+    {
+      "id": "cf_math_b_quadratic_formula_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f07e9b163e408d2609ed0a6b6efdb7d03a90f707ebde1b634968e5308d8c91d2"
+    },
+    {
+      "id": "cf_math_b_quadratic_formula_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "edb0479ccc6061958fd0f5e710068b2335232621b1c79e97e265f9355b89e0e7"
+    },
+    {
+      "id": "cf_math_b_quadratic_formula_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "adca61686c5154a730fdf53632f84f903f08e9559912273925a541c2f431efc0"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "run": 4,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/rational_equation_domain",
+      "name": "Рационал теңдеудің мүмкін мәндері"
+    },
+    {
+      "skillId": "math@2026/skill/rational_equations",
+      "name": "Бөлшек-рационал теңдеулерді шешу"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_b_rational_equation_domain_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7dbcff8dd50bf0772fb4974255aa47f4315cf79b347d4e6d7d5999ce6da75bad"
+    },
+    {
+      "id": "cf_math_b_rational_equation_domain_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "197e1ecad282a95d128cf58d75d6fd9c7754c76cd3dd2c213dd07d2e44cb9759"
+    },
+    {
+      "id": "cf_math_b_rational_equation_domain_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8b6a3b134037d9345d1abf92b02d3a956e00de99dd3692557301bd26b04de42e"
+    },
+    {
+      "id": "cf_math_b_rational_equation_domain_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b0ec7ba7171877c86d038abbe57032d3d9f0f517840111c52ce52f980ba8ddca"
+    },
+    {
+      "id": "cf_math_b_rational_equation_domain_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e3b095df34a1ab95f2b9e5b99d46d21f6b974c9d8da0e7514a6a0ba9cd3d3c37"
+    },
+    {
+      "id": "cf_math_b_rational_equation_domain_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b038548ad0d2e8175b8fc637d279b61a966c753a0a495af842bbe8abf3393f8c"
+    },
+    {
+      "id": "cf_math_b_rational_equation_domain_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "38b426f5f1fd158392a8c4da91f5bae43db1ffd84b6bc6bbf2516354f60e4079"
+    },
+    {
+      "id": "cf_math_b_rational_equation_domain_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f2717b119859f4e9ee698f0f0cc69d0fcc447767e6ede6896d7d4ca022b090e3"
+    },
+    {
+      "id": "cf_math_b_rational_equation_domain_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e1558325bf622f30c81101545a905e3d39e8329c46c6fd61aca03cbd2163478b"
+    },
+    {
+      "id": "cf_math_b_rational_equation_domain_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "fc95a7d8543d35e87e802bf93d2de5fe3988916da0e8adb5386eeb4080fc63da"
+    },
+    {
+      "id": "cf_math_b_rational_equations_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "99ea0a11a2fce2928a3f88e19c865313927207091eb536eec856c808c771aad6"
+    },
+    {
+      "id": "cf_math_b_rational_equations_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "99a5aae2fdc7ac25d9afc486cb8793d741510a78e02a7a7e93193f98eef162f3"
+    },
+    {
+      "id": "cf_math_b_rational_equations_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d29b66e3de8a87bce2697fef82c8c3ba7ad8372892f90e21ba2ec93b626d8a14"
+    },
+    {
+      "id": "cf_math_b_rational_equations_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ab684a5934644c4539d4ea20c89920b0a68a290fd57ba599e9373dabdd759766"
+    },
+    {
+      "id": "cf_math_b_rational_equations_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ac366cb553c64830dee495fd2f539ec4d4f22501f12b01306b05d6a4b02db280"
+    },
+    {
+      "id": "cf_math_b_rational_equations_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2b8e8ff5f02e554b5b3c9113f2f0f1295f6f90ddcca73f31ea9fea02bc60583a"
+    },
+    {
+      "id": "cf_math_b_rational_equations_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a0d1eaa3b5386aca4439f0de2fd8111991340197d0c6a81756cd9289750a6e26"
+    },
+    {
+      "id": "cf_math_b_rational_equations_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3736b9ed50447d172c6944d091df0b4b197394a89d86b7b974d156f1b48d2cfb"
+    },
+    {
+      "id": "cf_math_b_rational_equations_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "472b4b4bace43c956c0c0f03b768dc9386fc06549ffd9141be327965b5cd1d43"
+    },
+    {
+      "id": "cf_math_b_rational_equations_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9e539944181374470a8e69ca51782b663296fc88f5a6c827edbd132882c4f980"
+    }
+  ]
+}

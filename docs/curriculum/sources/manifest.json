@@ -1,0 +1,171 @@
+{
+  "checkedOn": "2026-10-08",
+  "discoveryPages": [
+    "https://testcenter.kz/?page_id=23376",
+    "https://testcenter.kz/?page_id=15094&lang=ru"
+  ],
+  "documents": [
+    {
+      "subjectId": "reading_literacy",
+      "language": "kk",
+      "url": "https://testcenter.kz/wp-content/uploads/2025/10/00_%D0%9E%D2%9B%D1%83-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%93%D1%8B_%D0%BA%D0%B0%D0%B7.pdf",
+      "sha256": "2aef2bdbdceda98c1770db93547571cadeb9bb2b7ee80d48419bbbde6bdff00e",
+      "file": "docs/curriculum/sources/reading_literacy-2026-kk.pdf",
+      "pages": 2,
+      "header": "PAGE 1\n«Оқу сауаттылығы» бойынша Ұлттық бірыңғай тестілеуге арналған\nтест спецификациясы\n(2026 жылдан бастап қолдану үшін)\nТест мақсаты: Жоғары және (немесе) жоғары оқу орнынан кейінгі білім беру\nұйымдарына қабылдау мақсатында түсушілердің дайындық деңгейлерін"
+    },
+    {
+      "subjectId": "kazakh_lang",
+      "language": "kk",
+      "url": "https://testcenter.kz/wp-content/uploads/2025/10/01_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+      "sha256": "709eca311076fd40fb1ff857c0a4f7b45454fbfa4ae1dbf14f7b10826ea4480d",
+      "file": "docs/curriculum/sources/kazakh_lang-2026-kk.pdf",
+      "pages": 1,
+      "header": "PAGE 1\n«Қазақ тілі» пәні бойынша Ұлттық бірыңғай тестілеуге арналған\nтест спецификациясы\n(2026 жылдан бастап қолдану үшін)\nТест мақсаты: Жоғары және (немесе) жоғары оқу орнынан кейінгі білім беру\nұйымдарына қабылдау мақсатында түсушілердің дайындық деңгейлерін"
+    },
+    {
+      "subjectId": "math_literacy",
+      "language": "kk",
+      "url": "https://testcenter.kz/wp-content/uploads/2025/10/07_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B.pdf",
+      "sha256": "29a9a500074aa5a8ddc4d427849ed831be3aafcdb19e46d60c7c61e15e0b6f10",
+      "file": "docs/curriculum/sources/math_literacy-2026-kk.pdf",
+      "pages": 2,
+      "header": "PAGE 1\n«Математикалық сауаттылық» бойынша Ұлттық бірыңғай тестілеуге арналған\nтест спецификациясы\n(2026 жылдан бастап қолдану үшін)\nТест мақсаты: Жоғары және (немесе) жоғары оқу орнынан кейінгі білім беру\nұйымдарына қабылдау мақсатында түсушілердің дайындық де"
+    },
+    {
+      "subjectId": "math",
+      "language": "kk",
+      "url": "https://testcenter.kz/wp-content/uploads/2025/10/09_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+      "sha256": "820241f58f448ab1519396e21150c57bf776f6d24b62735ce1d7042523c58074",
+      "file": "docs/curriculum/sources/math-2026-kk.pdf",
+      "pages": 2,
+      "header": "PAGE 1\n«Математика» пәні бойынша Ұлттық бірыңғай тестілеуге арналған\nтест спецификациясы\n(2026 жылдан бастап қолдану үшін)\nТест мақсаты: Жоғары және (немесе) жоғары оқу орнынан кейінгі білім беру\nұйымдарына қабылдау мақсатында түсушілердің дайындық деңгейлерін"
+    },
+    {
+      "subjectId": "physics",
+      "language": "kk",
+      "url": "https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+      "sha256": "e7244df4c24643506177cde605c758a1552b8076bd3ab779e4164b57c80d66a8",
+      "file": "docs/curriculum/sources/physics-2026-kk.pdf",
+      "pages": 2,
+      "header": "PAGE 1\n«Физика» пәні бойынша Ұлттық бірыңғай тестілеуге арналған\nтест спецификациясы\n(2026 жылдан бастап қолдану үшін)\nТест мақсаты: Жоғары және (немесе) жоғары оқу орнынан кейінгі білім беру\nұйымдарына қабылдау мақсатында түсушілердің дайындық деңгейлерін аны"
+    },
+    {
+      "subjectId": "chemistry",
+      "language": "kk",
+      "url": "https://testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+      "sha256": "4b0f5826cdeb15e01e023af1ecad3d6b1ad737f1eacde967a82e886c5f5a16cb",
+      "file": "docs/curriculum/sources/chemistry-2026-kk.pdf",
+      "pages": 2,
+      "header": "PAGE 1\n«КЕЛІСЕМІН» «БЕКІТЕМІН»\nҚР ҒЖБМ Жоғары және ҚР ҒЖБМ «Ұлттық тестілеу\nжоғары оқу орнынан кейінгі орталығы» ШЖҚ РМК\nбілім комитеті төрағасының м.а. директоры\n______________ А. Абылайхан ______________ Б. Абдрасилов\n«___»___________2025 ж. «___»___________"
+    },
+    {
+      "subjectId": "geography",
+      "language": "kk",
+      "url": "https://testcenter.kz/wp-content/uploads/2025/10/16_%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+      "sha256": "224c61f196466c2d32a949593a0644ba291322494210fb0035af31cbceac698e",
+      "file": "docs/curriculum/sources/geography-2026-kk.pdf",
+      "pages": 2,
+      "header": "PAGE 1\n«География» пәні бойынша Ұлттық бірыңғай тестілеуге арналған\nтест спецификациясы\n(2026 жылдан бастап қолдану үшін)\nТест мақсаты: Жоғары және (немесе) жоғары оқу орнынан кейінгі білім беру\nұйымдарына қабылдау мақсатында түсушілердің дайындық деңгейлерін "
+    },
+    {
+      "subjectId": "law",
+      "language": "kk",
+      "url": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+      "sha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+      "file": "docs/curriculum/sources/law-2026-kk.pdf",
+      "pages": 2,
+      "header": "PAGE 1\n«Құқық негіздері» пәні бойынша Ұлттық бірыңғай тестілеуге арналған\nтест спецификациясы\n(2026 жылдан бастап қолдану үшін)\nТест мақсаты: Жоғары және (немесе) жоғары оқу орнынан кейінгі білім беру\nұйымдарына қабылдау мақсатында түсушілердің дайындық деңгей"
+    },
+    {
+      "subjectId": "world_history",
+      "language": "kk",
+      "url": "https://testcenter.kz/wp-content/uploads/2025/10/20_%D0%94%D2%AF%D0%BD%D0%B8%D0%B5%D0%B6%D2%AF%D0%B7%D1%96-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+      "sha256": "ac76416392f285d3b6696199a40fd80f7c2ddb21a1db3feb305e3e6e824dac87",
+      "file": "docs/curriculum/sources/world_history-2026-kk.pdf",
+      "pages": 6,
+      "header": "PAGE 1\n«Дүниежүзі тарихы» пәні бойынша Ұлттық бірыңғай тестілеуге арналған\nтест спецификациясы\n(2026 жылдан бастап қолдану үшін)\nТест мақсаты: Жоғары және (немесе) жоғары оқу орнынан кейінгі білім беру\nұйымдарына қабылдау мақсатында түсушілердің дайындық деңге"
+    },
+    {
+      "subjectId": "history",
+      "language": "kk",
+      "url": "https://testcenter.kz/wp-content/uploads/2025/10/22_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B%D1%81%D1%82%D0%B0%D0%BD-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B.pdf",
+      "sha256": "8df40e7e02691d1c84a603bf9d1a27017810c912b305636f60fed24d7f3c6bfe",
+      "file": "docs/curriculum/sources/history-2026-kk.pdf",
+      "pages": 4,
+      "header": "PAGE 1\n«Қазақстан тарихы» пәні бойынша Ұлттық бірыңғай тестілеуге арналған\nтест спецификациясы\n(2026 жылдан бастап қолдану үшін)\nТест мақсаты: Жоғары және (немесе) жоғары оқу орнынан кейінгі білім беру\nұйымдарына қабылдау мақсатында түсушілердің дайындық деңге"
+    },
+    {
+      "subjectId": "english",
+      "language": "kk",
+      "url": "https://testcenter.kz/wp-content/uploads/2025/10/24_%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA_%D0%BA%D0%B0%D0%B7.pdf",
+      "sha256": "ce415ac0fcb28856887882acce7033c8f6d755f03df1da88bae6e9971dfc26bc",
+      "file": "docs/curriculum/sources/english-2026-kk.pdf",
+      "pages": 2,
+      "header": "PAGE 1\n«Ағылшын тілі» пәні бойынша Ұлттық бірыңғай тестілеуге арналған\nтест спецификациясы\n(2026 жылдан бастап қолдану үшін)\nТест мақсаты: Жоғары және (немесе) жоғары оқу орнынан кейінгі білім беру\nұйымдарына қабылдау мақсатында түсушілердің дайындық деңгейлер"
+    },
+    {
+      "subjectId": "biology",
+      "language": "kk",
+      "url": "https://testcenter.kz/wp-content/uploads/2025/10/26_%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf",
+      "sha256": "8ed024ec8a483784a19a9df125980e4c554254ff0d810ef02c8d8af609527663",
+      "file": "docs/curriculum/sources/biology-2026-kk.pdf",
+      "pages": 2,
+      "header": "PAGE 1\n«Биология» пәні бойынша Ұлттық бірыңғай тестілеуге арналған\nтест спецификациясы\n(2026 жылдан бастап қолдану үшін)\nТест мақсаты: Жоғары және (немесе) жоғары оқу орнынан кейінгі білім беру\nұйымдарына қабылдау мақсатында түсушілердің дайындық деңгейлерін а"
+    },
+    {
+      "subjectId": "cs",
+      "language": "kk",
+      "url": "https://testcenter.kz/wp-content/uploads/2025/10/28_%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf",
+      "sha256": "8e6fc1b53a3e783bbef53bd86450e22d86cd3c0d458f1e1fd15e696957c935b6",
+      "file": "docs/curriculum/sources/cs-2026-kk.pdf",
+      "pages": 2,
+      "header": "PAGE 1\n«Информатика» пәні бойынша Ұлттық бірыңғай тестілеуге арналған\nтест спецификациясы\n(2026 жылдан бастап қолдану үшін)\nТест мақсаты: Жоғары және (немесе) жоғары оқу орнынан кейінгі білім беру\nұйымдарына қабылдау мақсатында түсушілердің дайындық деңгейлері"
+    },
+    {
+      "subjectId": "kazakh_literature",
+      "language": "kk",
+      "url": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+      "sha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+      "file": "docs/curriculum/sources/kazakh_literature-2026-kk.pdf",
+      "pages": 2,
+      "header": "PAGE 1\n«Қазақ әдебиеті» пәні бойынша Ұлттық бірыңғай тестілеуге арналған\nтест спецификациясы\n(2026 жылдан бастап қолдану үшін)\nТест мақсаты: Жоғары және (немесе) жоғары оқу орнынан кейінгі білім беру\nұйымдарына қабылдау мақсатында түсушілердің дайындық деңгейл"
+    },
+    {
+      "subjectId": "german",
+      "language": "kk",
+      "url": "https://testcenter.kz/wp-content/uploads/2025/10/33_%D0%9D%D0%B5%D0%BC%D1%96%D1%81-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+      "sha256": "0e51102a46d923d2d8aa43a3c24b063c1cc47bbb0a587c79059a0468f876cada",
+      "file": "docs/curriculum/sources/german-2026-kk.pdf",
+      "pages": 2,
+      "header": "PAGE 1\n«Неміс тілі» пәні бойынша Ұлттық бірыңғай тестілеуге арналған\nтест спецификациясы\n(2026 жылдан бастап қолдану үшін)\nТест мақсаты: Жоғары және (немесе) жоғары оқу орнынан кейінгі білім беру\nұйымдарына қабылдау мақсатында түсушілердің дайындық деңгейлерін"
+    },
+    {
+      "subjectId": "french",
+      "language": "kk",
+      "url": "https://testcenter.kz/wp-content/uploads/2025/10/34_%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D1%83%D0%B7-%D1%82%D1%96%D0%BB%D1%96_%D0%BA%D0%B0%D0%B7.pdf",
+      "sha256": "d0220a630c445ca739afbf0799ef8853edfff726b02df4ff1ee571433ce20743",
+      "file": "docs/curriculum/sources/french-2026-kk.pdf",
+      "pages": 2,
+      "header": "PAGE 1\n«Француз тілі» пәні бойынша Ұлттық бірыңғай тестілеуге арналған\nтест спецификациясы\n(2026 жылдан бастап қолдану үшін)\nТест мақсаты: Жоғары және (немесе) жоғары оқу орнынан кейінгі білім беру\nұйымдарына қабылдау мақсатында түсушілердің дайындық деңгейлер"
+    },
+    {
+      "subjectId": "russian_literature",
+      "language": "ru",
+      "url": "https://testcenter.kz/wp-content/uploads/2025/10/04_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D1%80%D1%83%D1%81.pdf",
+      "sha256": "830042294b123a637f73e9770ee0a71d56670473301ec30ee39a95c10b8aefa6",
+      "file": "docs/curriculum/sources/russian_literature-2026-ru.pdf",
+      "pages": 3,
+      "header": "PAGE 1\nСпецификация теста по предмету «Русская литература»\nдля Единого национального тестирования\n(для использования с 2026 года)\nЦель теста: Определение уровня подготовленности поступающих с целью приема в\nорганизации высшего и (или) послевузовского образован"
+    },
+    {
+      "subjectId": "russian_lang",
+      "language": "ru",
+      "url": "https://testcenter.kz/wp-content/uploads/2025/10/05_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-%D1%8F%D0%B7%D1%8B%D0%BA.pdf",
+      "sha256": "ae102a6f46c5d865159aec7179fd91f9906bc3a8ccf3669fea318fedad022dde",
+      "file": "docs/curriculum/sources/russian_lang-2026-ru.pdf",
+      "pages": 3,
+      "header": "PAGE 1\nСпецификация теста по предмету «Русский язык»\nдля Единого национального тестирования\n(для использования с 2026 года)\nЦель теста: Определение уровня подготовленности поступающих с целью приема в\nорганизации высшего и (или) послевузовского образования.\nЗа"
+    }
+  ]
+}

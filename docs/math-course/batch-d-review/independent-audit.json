@@ -1,0 +1,971 @@
+{
+  "implementation": "independent Python AST interpreter; no eval",
+  "records": 300,
+  "assessmentsChecked": 240,
+  "errors": [],
+  "factoryFileSha256": "bd31af563326329c525ec5b2c60843b49482c118f32de66781ddbf5b3d19f851",
+  "fileDigestEncoding": "UTF-8 with LF line endings",
+  "editorialApproval": false,
+  "answers": [
+    {
+      "id": "cf_math_d_points_lines_angles_03_v1",
+      "answer": 360
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_04_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_05_v1",
+      "answer": 115
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_06_v1",
+      "answer": 90.0
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_07_v1",
+      "answer": 90
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_08_v1",
+      "answer": 90
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_09_v1",
+      "answer": 18
+    },
+    {
+      "id": "cf_math_d_points_lines_angles_10_v1",
+      "answer": 137.0
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_03_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_04_v1",
+      "answer": -0.25
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_05_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_06_v1",
+      "answer": 90
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_07_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_08_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_09_v1",
+      "answer": -1.0
+    },
+    {
+      "id": "cf_math_d_parallel_perpendicular_plane_10_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_03_v1",
+      "answer": 9
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_05_v1",
+      "answer": 18
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_06_v1",
+      "answer": 24
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_07_v1",
+      "answer": 20
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_08_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_09_v1",
+      "answer": 38
+    },
+    {
+      "id": "cf_math_d_triangle_congruence_10_v1",
+      "answer": 31.0
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_03_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_04_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_05_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_06_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_07_v1",
+      "answer": 300
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_08_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_09_v1",
+      "answer": 14.0
+    },
+    {
+      "id": "cf_math_d_triangle_similarity_10_v1",
+      "answer": 15.0
+    },
+    {
+      "id": "cf_math_d_rectangle_rhombus_square_03_v1",
+      "answer": 28
+    },
+    {
+      "id": "cf_math_d_rectangle_rhombus_square_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_d_rectangle_rhombus_square_05_v1",
+      "answer": 13.0
+    },
+    {
+      "id": "cf_math_d_rectangle_rhombus_square_06_v1",
+      "answer": 9.0
+    },
+    {
+      "id": "cf_math_d_rectangle_rhombus_square_07_v1",
+      "answer": 52.0
+    },
+    {
+      "id": "cf_math_d_rectangle_rhombus_square_08_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_d_rectangle_rhombus_square_09_v1",
+      "answer": 25.0
+    },
+    {
+      "id": "cf_math_d_rectangle_rhombus_square_10_v1",
+      "answer": 44.0
+    },
+    {
+      "id": "cf_math_d_trapezoid_properties_03_v1",
+      "answer": 10.0
+    },
+    {
+      "id": "cf_math_d_trapezoid_properties_04_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_d_trapezoid_properties_05_v1",
+      "answer": 62
+    },
+    {
+      "id": "cf_math_d_trapezoid_properties_06_v1",
+      "answer": 14.0
+    },
+    {
+      "id": "cf_math_d_trapezoid_properties_07_v1",
+      "answer": 36
+    },
+    {
+      "id": "cf_math_d_trapezoid_properties_08_v1",
+      "answer": 14
+    },
+    {
+      "id": "cf_math_d_trapezoid_properties_09_v1",
+      "answer": 75
+    },
+    {
+      "id": "cf_math_d_trapezoid_properties_10_v1",
+      "answer": 6.0
+    },
+    {
+      "id": "cf_math_d_polygon_angles_03_v1",
+      "answer": 540
+    },
+    {
+      "id": "cf_math_d_polygon_angles_04_v1",
+      "answer": 1080
+    },
+    {
+      "id": "cf_math_d_polygon_angles_05_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_d_polygon_angles_06_v1",
+      "answer": 60.0
+    },
+    {
+      "id": "cf_math_d_polygon_angles_07_v1",
+      "answer": 144.0
+    },
+    {
+      "id": "cf_math_d_polygon_angles_08_v1",
+      "answer": 360
+    },
+    {
+      "id": "cf_math_d_polygon_angles_09_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_d_polygon_angles_10_v1",
+      "answer": 40.0
+    },
+    {
+      "id": "cf_math_d_circle_elements_03_v1",
+      "answer": 9.0
+    },
+    {
+      "id": "cf_math_d_circle_elements_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_d_circle_elements_05_v1",
+      "answer": 14
+    },
+    {
+      "id": "cf_math_d_circle_elements_06_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_d_circle_elements_07_v1",
+      "answer": 24.0
+    },
+    {
+      "id": "cf_math_d_circle_elements_08_v1",
+      "answer": 8
+    },
+    {
+      "id": "cf_math_d_circle_elements_09_v1",
+      "answer": 11.0
+    },
+    {
+      "id": "cf_math_d_circle_elements_10_v1",
+      "answer": 20.0
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_03_v1",
+      "answer": 90
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_04_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_05_v1",
+      "answer": 11
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_06_v1",
+      "answer": 28
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_07_v1",
+      "answer": 11.0
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_08_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_09_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_10_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_03_v1",
+      "answer": 50.0
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_04_v1",
+      "answer": 70
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_05_v1",
+      "answer": 90.0
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_06_v1",
+      "answer": 48
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_07_v1",
+      "answer": 140.0
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_08_v1",
+      "answer": 54
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_09_v1",
+      "answer": 68
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_10_v1",
+      "answer": 36.0
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_03_v1",
+      "answer": 10.0
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_04_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_05_v1",
+      "answer": 90
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_06_v1",
+      "answer": 15.0
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_07_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_08_v1",
+      "answer": 169
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_d_pythagorean_theorem_10_v1",
+      "answer": 13.0
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_03_v1",
+      "answer": 9.0
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_04_v1",
+      "answer": 18
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_05_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_06_v1",
+      "answer": 8
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_07_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_08_v1",
+      "answer": 14
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_09_v1",
+      "answer": 30
+    },
+    {
+      "id": "cf_math_d_special_right_triangles_10_v1",
+      "answer": 10
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_03_v1",
+      "answer": 7.0
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_04_v1",
+      "answer": 4.8
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_05_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_06_v1",
+      "answer": 13.0
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_07_v1",
+      "answer": 6.0
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_08_v1",
+      "answer": 6.0
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_09_v1",
+      "answer": 7.0
+    },
+    {
+      "id": "cf_math_d_triangle_metric_lines_10_v1",
+      "answer": 14.7
+    },
+    {
+      "id": "cf_math_d_triangle_area_03_v1",
+      "answer": 35.0
+    },
+    {
+      "id": "cf_math_d_triangle_area_04_v1",
+      "answer": 18.0
+    },
+    {
+      "id": "cf_math_d_triangle_area_05_v1",
+      "answer": 84.0
+    },
+    {
+      "id": "cf_math_d_triangle_area_06_v1",
+      "answer": 12000.0
+    },
+    {
+      "id": "cf_math_d_triangle_area_07_v1",
+      "answer": 90.0
+    },
+    {
+      "id": "cf_math_d_triangle_area_08_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_d_triangle_area_09_v1",
+      "answer": 0.6666666666666666
+    },
+    {
+      "id": "cf_math_d_triangle_area_10_v1",
+      "answer": 7.0
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_03_v1",
+      "answer": 19.0
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_04_v1",
+      "answer": 37.0
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_05_v1",
+      "answer": 37.0
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_06_v1",
+      "answer": 7.0
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_07_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_08_v1",
+      "answer": 13.0
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_09_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_d_sine_cosine_rules_10_v1",
+      "answer": 0.5
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_03_v1",
+      "answer": 9.0
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_04_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_05_v1",
+      "answer": 54.0
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_06_v1",
+      "answer": 2000
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_07_v1",
+      "answer": 30.0
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_08_v1",
+      "answer": 10.0
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_09_v1",
+      "answer": 0.25
+    },
+    {
+      "id": "cf_math_d_similarity_metric_ratios_10_v1",
+      "answer": 16.0
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_03_v1",
+      "answer": 45
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_04_v1",
+      "answer": 40
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_05_v1",
+      "answer": 96.0
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_06_v1",
+      "answer": 160.0
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_07_v1",
+      "answer": 74.0
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_08_v1",
+      "answer": 42
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_09_v1",
+      "answer": 7.0
+    },
+    {
+      "id": "cf_math_d_quadrilateral_areas_10_v1",
+      "answer": 50.0
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_03_v1",
+      "answer": 10
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_04_v1",
+      "answer": 14
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_05_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_06_v1",
+      "answer": 6.0
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_07_v1",
+      "answer": 12
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_08_v1",
+      "answer": 9
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_09_v1",
+      "answer": 90.0
+    },
+    {
+      "id": "cf_math_d_circle_length_arc_10_v1",
+      "answer": 16.0
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_03_v1",
+      "answer": 49
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_04_v1",
+      "answer": 25.0
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_05_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_06_v1",
+      "answer": 27.0
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_07_v1",
+      "answer": 64
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_08_v1",
+      "answer": 18.0
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_09_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_d_circle_area_sector_10_v1",
+      "answer": 6.0
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_03_v1",
+      "answer": 6.0
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_04_v1",
+      "answer": 100
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_05_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_06_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_07_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_08_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_09_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_d_circle_metric_relations_10_v1",
+      "answer": 10.0
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_03_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_04_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_05_v1",
+      "answer": 10.0
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_06_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_07_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_08_v1",
+      "answer": 6.0
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_09_v1",
+      "answer": 9.0
+    },
+    {
+      "id": "cf_math_d_inscribed_circumscribed_10_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_03_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_04_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_05_v1",
+      "answer": 12
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_06_v1",
+      "answer": 1000.0
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_07_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_08_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_09_v1",
+      "answer": 25
+    },
+    {
+      "id": "cf_math_d_coordinate_distance_midpoint_10_v1",
+      "answer": 10.0
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_03_v1",
+      "answer": 7.0
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_04_v1",
+      "answer": -4
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_05_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_06_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_07_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_08_v1",
+      "answer": -3
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_09_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_d_line_circle_equations_10_v1",
+      "answer": 9
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_03_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_04_v1",
+      "answer": -6
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_05_v1",
+      "answer": 9
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_06_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_07_v1",
+      "answer": -5
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_08_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_d_planar_vector_operations_10_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_03_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_04_v1",
+      "answer": 11
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_05_v1",
+      "answer": 6.0
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_06_v1",
+      "answer": 14
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_07_v1",
+      "answer": 0.6
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_08_v1",
+      "answer": 100
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_09_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_10_v1",
+      "answer": 10
+    },
+    {
+      "id": "cf_math_d_planar_transformations_03_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_d_planar_transformations_04_v1",
+      "answer": -1
+    },
+    {
+      "id": "cf_math_d_planar_transformations_05_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_d_planar_transformations_06_v1",
+      "answer": 162
+    },
+    {
+      "id": "cf_math_d_planar_transformations_07_v1",
+      "answer": -3
+    },
+    {
+      "id": "cf_math_d_planar_transformations_08_v1",
+      "answer": 11
+    },
+    {
+      "id": "cf_math_d_planar_transformations_09_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_d_planar_transformations_10_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_d_angle_relationships_03_v1",
+      "answer": 73
+    },
+    {
+      "id": "cf_math_d_angle_relationships_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_d_angle_relationships_05_v1",
+      "answer": 52
+    },
+    {
+      "id": "cf_math_d_angle_relationships_06_v1",
+      "answer": 70
+    },
+    {
+      "id": "cf_math_d_angle_relationships_07_v1",
+      "answer": 10.0
+    },
+    {
+      "id": "cf_math_d_angle_relationships_08_v1",
+      "answer": 180
+    },
+    {
+      "id": "cf_math_d_angle_relationships_09_v1",
+      "answer": 42
+    },
+    {
+      "id": "cf_math_d_angle_relationships_10_v1",
+      "answer": 70.0
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_03_v1",
+      "answer": 70
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_04_v1",
+      "answer": 65.0
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_05_v1",
+      "answer": 60.0
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_06_v1",
+      "answer": 55
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_07_v1",
+      "answer": 70
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_08_v1",
+      "answer": 105
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_09_v1",
+      "answer": 36
+    },
+    {
+      "id": "cf_math_d_triangle_types_angles_10_v1",
+      "answer": 48.0
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_03_v1",
+      "answer": 9.0
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_04_v1",
+      "answer": 90
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_05_v1",
+      "answer": 38.0
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_06_v1",
+      "answer": 7.0
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_07_v1",
+      "answer": 10.0
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_08_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_09_v1",
+      "answer": 0.6666666666666666
+    },
+    {
+      "id": "cf_math_d_triangle_special_lines_10_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_03_v1",
+      "answer": 13
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_05_v1",
+      "answer": 112
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_06_v1",
+      "answer": 36
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_07_v1",
+      "answer": 22.0
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_08_v1",
+      "answer": 360
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_09_v1",
+      "answer": 13.0
+    },
+    {
+      "id": "cf_math_d_quadrilateral_properties_10_v1",
+      "answer": 111.0
+    }
+  ]
+}

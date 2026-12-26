@@ -1,0 +1,151 @@
+{
+  "run": 7,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/logarithmic_inequality_systems",
+      "name": "Логарифмдік теңсіздіктер жүйесі"
+    },
+    {
+      "skillId": "math@2026/skill/arithmetic_progression",
+      "name": "Арифметикалық прогрессия және айырма"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_c_logarithmic_inequality_systems_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a9223c2b4711151db925a5df3775ace21ce0d5038ad9c742df52f484cff8a105"
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequality_systems_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9d9644a437814ef1155a3960c40b0d4234237e59da0c5740d2ab19bb03e9bc5a"
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequality_systems_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b074e8ea059b478bfd9a9e765cf5bd424a98213ab641467533a0d7f3fecd9b2f"
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequality_systems_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1f5961428a019889644a1e97b609ec589f51317ac9e977e231e94dc1bb101732"
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequality_systems_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8484b95582dc32b5190c904ef40749c56a195b1c2e1d03d03d0c122de141ad0d"
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequality_systems_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "54284bfeb89721dfda94770c4b927359d28e5d9f02d29da8b93f1750b30fd53c"
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequality_systems_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7d69ac57567f5c9e6003da27837f2ef21967c1da63e102d63b8a4938911c03b7"
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequality_systems_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b6cb5460b4d42b2086b6270b8c7f47633a53336733ad3a323c30fd41f8ab192a"
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequality_systems_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a789bdf12d6ec80e5ff84a681b49883caed4d2d5ae650fa6c72ba93382cc0206"
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequality_systems_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "9688c5d71d0c2254f6a43ce4a202e54b68625ee31162c4c93054c0e7cf420f5d"
+    },
+    {
+      "id": "cf_math_c_arithmetic_progression_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "bb46676eb44b75f9d29d51fbae26e8ca084078cc0953edd2d673bb8a6932b813"
+    },
+    {
+      "id": "cf_math_c_arithmetic_progression_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f482f1b37782b35c4bb7be74c1d26e7a1a490806a7a9528974543bbab81cda7c"
+    },
+    {
+      "id": "cf_math_c_arithmetic_progression_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "731ac70763f9859cbf58bf590b2825ca4d3b373d345e6dd6fc1092aaa2353f9a"
+    },
+    {
+      "id": "cf_math_c_arithmetic_progression_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "392ad9d04addc6454a77f321749a37caa7d6f337ebce45d32ed11651e2f3cd80"
+    },
+    {
+      "id": "cf_math_c_arithmetic_progression_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "184aae5b0a7de3cc126cdd15474d4c7f86250fb63cd3d458ff947db09c86a33b"
+    },
+    {
+      "id": "cf_math_c_arithmetic_progression_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cb10fbafec7097c99102f86b000db791508a42025c5fc9f6dd268ea4c310d6dd"
+    },
+    {
+      "id": "cf_math_c_arithmetic_progression_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f46c8d936b618eab4123a93a9335067b0fb6ca588faa3de2bc490c3d58a60d79"
+    },
+    {
+      "id": "cf_math_c_arithmetic_progression_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1a0cd30a01bace6ee485a298f2fc9fc764851abbb1ca4f97ff48499b4688314e"
+    },
+    {
+      "id": "cf_math_c_arithmetic_progression_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "913a97476a86ef167112d845d176ca4c76b7512cc31f418d22ac67499a67ecba"
+    },
+    {
+      "id": "cf_math_c_arithmetic_progression_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "faa96eb3943867452eb8abd2eb75614bb8dbdcae4d588c67d849b769d7899cc3"
+    }
+  ]
+}

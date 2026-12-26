@@ -1,0 +1,28 @@
+.exam-preview {
+  width:100%; min-width:0; align-self:center; position:relative; z-index:1;
+  display:grid; gap:14px; padding:clamp(16px, 2vw, 26px);
+  background:#fffdf5; color:#1b2133; border:2px solid #1b2133;
+  border-radius:22px; box-shadow:5px 6px 0 #1b2133;
+  font:600 16px/1.45 var(--b-font-text, sans-serif); text-align:left;
+}
+.exam-preview button {display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; font-weight:800; color:inherit; min-height:44px; border-radius:12px;}
+.exam-preview button:focus-visible {outline:3px solid #4964ff; outline-offset:2px}
+.ep-switch {display:grid; grid-template-columns:repeat(3,1fr); padding:4px; background:#ecebe5; border-radius:15px}
+.ep-switch button[aria-pressed=true], .exam-preview .ep-next {background:#1b2133; color:white}
+.ep-switch button[aria-pressed=false]:hover {background:#fff9}
+.ep-head {display:flex; align-items:center; gap:8px; font-size:13px; letter-spacing:.03em; font-weight:850}
+.ep-head > :last-child {margin-left:auto}
+.exam-preview .ep-source {padding:13px 15px; border-left:4px solid #e8b021; background:#fff3cb; font:500 17px/1.5 Georgia,serif; color:#27231a}
+.ep-source mark {color:#13271f; background:#91edbc}
+.exam-preview .ep-question {font-size:18px; font-weight:800; line-height:1.32; color:inherit}
+.ep-answers {display:grid; gap:7px}
+.exam-preview .ep-answers button {justify-content:flex-start; background:white; border:1.5px solid #c7c9d0; padding:7px 12px; text-align:left}
+.ep-answers button span {border:1px solid #a8abb3; border-radius:50%; width:25px; line-height:23px; font-size:12px; text-align:center}
+.ep-answers button:disabled {cursor:default; opacity:1}
+.ep-answers button:enabled:hover {border-color:#1b2133; background:#fff4bf}
+.ep-answers button[data-result=right] {background:#c3f7d8; border-color:#116547}
+.ep-answers button[data-result=miss] {background:#ffdfdf; border-color:#b63649}
+.ep-answers svg {margin-left:auto}
+.exam-preview .ep-why {font-size:15px; color:inherit}
+.exam-preview [aria-live]:empty {display:none}
+.exam-preview .ep-next:hover {background:#334476}

@@ -1,0 +1,253 @@
+{
+  "run": 15,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/planar_scalar_product",
+      "name": "Жазықтықтағы скаляр көбейтінді"
+    },
+    {
+      "skillId": "math@2026/skill/planar_transformations",
+      "name": "Қозғалыс, симметрия және гомотетия"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_d_planar_scalar_product_01_v1",
+      "revision": 2,
+      "contentDigest": "297a0522ac5baa895574f766d08674734265ba0b20ed492f03a94cb3824a3bab"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_02_v1",
+      "revision": 2,
+      "contentDigest": "604f0327a6b794065d3378af555f62239040f8693860f4aa3c010cf6f2bbfdcd"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_03_v1",
+      "revision": 2,
+      "contentDigest": "de8f20242a5e8dfa850c820233ff8d8cd5a9d84b64e37104db1706792890ad8e"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_04_v1",
+      "revision": 2,
+      "contentDigest": "268ececec112cb2bdfaf2acb36e5cc5e0bfcf8496cc25f879701bc7163c8e214"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_05_v1",
+      "revision": 2,
+      "contentDigest": "9b89000724076fb95a02ac588cf9593a6788b19c041fc71f2caeafd81f4298d6"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_06_v1",
+      "revision": 2,
+      "contentDigest": "70fb9c2266059a179b5a6abe0b97ad48ec5a6460ca77803006685ed9dfa47706"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_07_v1",
+      "revision": 3,
+      "contentDigest": "309868779e5f0a2bc9d2657c38a72ea4a8b4eb48d13b20d7d016be1ae040edc2"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_09_v1",
+      "revision": 2,
+      "contentDigest": "dd766822bd288b82b2818cae2fc5e47e6d261805a42150774754f3514119e4b8"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_10_v1",
+      "revision": 2,
+      "contentDigest": "1c58c37e9a4b1eb8c970bf04dc8a0a4e64caf21e59c08cb13826f8be7c732eef"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_01_v1",
+      "revision": 2,
+      "contentDigest": "a1585c9a509f7116f7a7abe4014e1ee685a9d9dac8939f292f1bf7febea92bff"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_02_v1",
+      "revision": 2,
+      "contentDigest": "03b327104a5ddfeb6e10dfa398745c9059ebffbccbd930e7c4363af2f4852c68"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_03_v1",
+      "revision": 2,
+      "contentDigest": "c87d9ed616c0f7b016e42fad10bdcf4642871ed894cf0eed8dadebdd2ae31e68"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_05_v1",
+      "revision": 2,
+      "contentDigest": "15e4cecdf2c2521990ee1ac0e4f68be798e34cb43b0027e2ecae47a2ffb2de76"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_07_v1",
+      "revision": 2,
+      "contentDigest": "8f3f4038bbd69248a57bd54707f6ceee03cf3c647dfbff477c8c5165511dcf01"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_09_v1",
+      "revision": 2,
+      "contentDigest": "b11d0d23b3ff3972f432fb9b1a172293b4354dcc3d743ba14366e8823c9cfdb5"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_10_v1",
+      "revision": 2,
+      "contentDigest": "05fb8430fdaadaba5199241dab388819979e8f9d88170b9e0b03f21bdf319ec7"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_d_planar_scalar_product_01_v1",
+      "type": "vector"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_02_v1",
+      "type": "vector"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_07_v1",
+      "type": "vector"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_01_v1",
+      "type": "coordinate_plane"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_02_v1",
+      "type": "coordinate_plane"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_d_planar_scalar_product_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "297a0522ac5baa895574f766d08674734265ba0b20ed492f03a94cb3824a3bab"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "604f0327a6b794065d3378af555f62239040f8693860f4aa3c010cf6f2bbfdcd"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "de8f20242a5e8dfa850c820233ff8d8cd5a9d84b64e37104db1706792890ad8e"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "268ececec112cb2bdfaf2acb36e5cc5e0bfcf8496cc25f879701bc7163c8e214"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "9b89000724076fb95a02ac588cf9593a6788b19c041fc71f2caeafd81f4298d6"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "70fb9c2266059a179b5a6abe0b97ad48ec5a6460ca77803006685ed9dfa47706"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_07_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "309868779e5f0a2bc9d2657c38a72ea4a8b4eb48d13b20d7d016be1ae040edc2"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "43dfaf0e64243673bd40306632e40baa731ed8de4eaff01726204d5dae686466"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "dd766822bd288b82b2818cae2fc5e47e6d261805a42150774754f3514119e4b8"
+    },
+    {
+      "id": "cf_math_d_planar_scalar_product_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "1c58c37e9a4b1eb8c970bf04dc8a0a4e64caf21e59c08cb13826f8be7c732eef"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "a1585c9a509f7116f7a7abe4014e1ee685a9d9dac8939f292f1bf7febea92bff"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "03b327104a5ddfeb6e10dfa398745c9059ebffbccbd930e7c4363af2f4852c68"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "c87d9ed616c0f7b016e42fad10bdcf4642871ed894cf0eed8dadebdd2ae31e68"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cf7d8393dbb3592f07431649309c6888f84daddb7068d13ec6bc7349964d3e0f"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "15e4cecdf2c2521990ee1ac0e4f68be798e34cb43b0027e2ecae47a2ffb2de76"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1b3265ecd5f28456f1585d2e480b5a78c57479714bab4bad303ec20ffa10f7ff"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "8f3f4038bbd69248a57bd54707f6ceee03cf3c647dfbff477c8c5165511dcf01"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "abb0180622d1b38f7729648949b2de30707a2815d0f012f504f6016e222cf3d6"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "b11d0d23b3ff3972f432fb9b1a172293b4354dcc3d743ba14366e8823c9cfdb5"
+    },
+    {
+      "id": "cf_math_d_planar_transformations_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "05fb8430fdaadaba5199241dab388819979e8f9d88170b9e0b03f21bdf319ec7"
+    }
+  ]
+}

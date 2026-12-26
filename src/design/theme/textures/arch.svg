@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <!-- Classical white-marble triumphal arch for the light theme "classic"
+       background. Drawn in soft greys so text over it stays readable. -->
+  <defs>
+    <linearGradient id="stone" x1="0" x2="1">
+      <stop offset="0" stop-color="#fbfbfa"/>
+      <stop offset="0.55" stop-color="#f1f2f3"/>
+      <stop offset="1" stop-color="#e2e5e9"/>
+    </linearGradient>
+    <linearGradient id="col" x1="0" x2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#f4f5f6"/>
+      <stop offset="0.8" stop-color="#dfe2e7"/>
+      <stop offset="1" stop-color="#d3d7dd"/>
+    </linearGradient>
+    <linearGradient id="vault" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3e6ea"/>
+      <stop offset="1" stop-color="#f6f7f8"/>
+    </linearGradient>
+    <g id="column">
+      <rect x="-22" y="0" width="44" height="14" rx="2" fill="url(#col)"/>
+      <path d="M-26 14h52l-6 10h-40z" fill="url(#col)"/>
+      <circle cx="-17" cy="22" r="7" fill="none"/>
+      <circle cx="17" cy="22" r="7" fill="none"/>
+      <rect x="-17" y="24" width="34" height="400" fill="url(#col)"/>
+      <path d="M-9 30v390M0 30v390M9 30v390" stroke-width="1"/>
+      <rect x="-22" y="424" width="44" height="10" fill="url(#col)"/>
+      <rect x="-26" y="434" width="52" height="12" fill="url(#col)"/>
+    </g>
+    <g id="coffer">
+      <rect x="-13" y="-9" width="26" height="18" rx="2" fill="url(#vault)"/>
+      <rect x="-7" y="-4" width="14" height="8" rx="1" fill="none"/>
+    </g>
+    <g id="rosette">
+      <circle r="22" fill="url(#stone)"/>
+      <circle r="15" fill="none"/>
+      <circle r="5" fill="#e6e9ed"/>
+      <path d="M0-15v30M-15 0h30M-10.6-10.6l21.2 21.2M10.6-10.6l-21.2 21.2" stroke-width="1"/>
+    </g>
+  </defs>
+
+  <g stroke="#b8bec7" stroke-width="1.6" stroke-linejoin="round" fill="none">
+    <!-- statue group on the attic -->
+    <path d="M280 18c0-10 8-16 14-16s13 6 13 15c0 6-4 9-4 12 6 3 14 10 16 24l4 30h-60l5-30c2-14 10-21 16-24 0-3-4-6-4-11z" fill="url(#stone)"/>
+    <path d="M222 70c6-12 18-18 30-16l10 20h-46zM378 70c-6-12-18-18-30-16l-10 20h46z" fill="url(#stone)"/>
+
+    <!-- attic + inscription -->
+    <rect x="150" y="84" width="300" height="70" fill="url(#stone)"/>
+    <rect x="172" y="98" width="256" height="42" fill="none"/>
+    <path d="M196 113h208M214 126h172" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- cornice and frieze -->
+    <rect x="16" y="154" width="568" height="22" fill="url(#stone)"/>
+    <rect x="28" y="176" width="544" height="14" fill="url(#stone)"/>
+    <path d="M40 190v8M56 190v8M72 190v8M88 190v8M104 190v8M120 190v8M136 190v8M152 190v8M168 190v8M184 190v8M200 190v8M216 190v8M232 190v8M248 190v8M264 190v8M280 190v8M296 190v8M312 190v8M328 190v8M344 190v8M360 190v8M376 190v8M392 190v8M408 190v8M424 190v8M440 190v8M456 190v8M472 190v8M488 190v8M504 190v8M520 190v8M536 190v8M552 190v8" stroke-width="5" stroke="#cfd4da"/>
+    <rect x="36" y="198" width="528" height="40" fill="url(#stone)"/>
+    <path d="M60 218c20-12 40 12 60 0s40 12 60 0 40 12 60 0 40 12 60 0 40 12 60 0 40 12 60 0 40 12 60 0" stroke-width="1.2" opacity="0.8"/>
+    <rect x="28" y="238" width="544" height="16" fill="url(#stone)"/>
+
+    <!-- body of the arch -->
+    <rect x="40" y="254" width="520" height="646" fill="url(#stone)"/>
+
+    <!-- arch opening, vault and archivolts -->
+    <path d="M178 900V500a122 122 0 0 1 244 0V900z" fill="url(#vault)"/>
+    <path d="M160 900V500a140 140 0 0 1 280 0V900" stroke-width="2"/>
+    <path d="M146 900V500a154 154 0 0 1 308 0V900"/>
+    <!-- coffers around the soffit -->
+    <g stroke-width="1.2">
+      <use href="#coffer" transform="translate(300 389) rotate(0)"/>
+      <use href="#coffer" transform="translate(258 397) rotate(-22)"/>
+      <use href="#coffer" transform="translate(342 397) rotate(22)"/>
+      <use href="#coffer" transform="translate(222 420) rotate(-45)"/>
+      <use href="#coffer" transform="translate(378 420) rotate(45)"/>
+      <use href="#coffer" transform="translate(198 455) rotate(-68)"/>
+      <use href="#coffer" transform="translate(402 455) rotate(68)"/>
+      <use href="#coffer" transform="translate(190 500) rotate(-90)"/>
+      <use href="#coffer" transform="translate(410 500) rotate(90)"/>
+    </g>
+    <!-- keystone -->
+    <path d="M284 338h32l-6 46h-20z" fill="url(#col)"/>
+    <path d="M292 352h16" stroke-width="1"/>
+
+    <!-- spandrel rosettes -->
+    <g stroke-width="1.2">
+      <use href="#rosette" transform="translate(110 320)"/>
+      <use href="#rosette" transform="translate(490 320)"/>
+    </g>
+
+    <!-- impost band -->
+    <path d="M40 500h120M440 500h120" stroke-width="2.2"/>
+    <path d="M40 508h120M440 508h120"/>
+
+    <!-- paired columns -->
+    <g stroke-width="1.4">
+      <use href="#column" transform="translate(70 262) scale(0.92 1.38)"/>
+      <use href="#column" transform="translate(126 262) scale(0.92 1.38)"/>
+      <use href="#column" transform="translate(474 262) scale(0.92 1.38)"/>
+      <use href="#column" transform="translate(530 262) scale(0.92 1.38)"/>
+    </g>
+
+    <!-- statue niche between the right columns -->
+    <path d="M488 560v-40a14 14 0 0 1 28 0v40z" fill="url(#vault)" stroke-width="1.2"/>
+  </g>
+</svg>

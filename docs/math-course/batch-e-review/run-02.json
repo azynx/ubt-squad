@@ -1,0 +1,223 @@
+{
+  "run": 2,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/space_perpendicularity",
+      "name": "Кеңістіктегі перпендикулярлық"
+    },
+    {
+      "skillId": "math@2026/skill/prisms_structure",
+      "name": "Призма және параллелепипед құрылысы"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_e_space_perpendicularity_01_v1",
+      "revision": 2,
+      "contentDigest": "8345b9d6668920899267e15e0ea389daec43f9f0e84d56e49364e363823f087d"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_02_v1",
+      "revision": 2,
+      "contentDigest": "b376c8661118ce52bbfee1ba47ee4da181faf75721cdb99cdbf5a61aae80f266"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_03_v1",
+      "revision": 2,
+      "contentDigest": "6063c9dbba5ee6bd47c4d7eb3e85e8a973ab5e047555dfef473e955f41071249"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_04_v1",
+      "revision": 2,
+      "contentDigest": "32cac91d930f154f5c7cd244641bf20de0b715cbdadd61e7ebb31749d0e0eae9"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_07_v1",
+      "revision": 2,
+      "contentDigest": "a7a5d5462ecd99107e26d327f481e19598187f8371bde44a7b1d34837d65b1cc"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_09_v1",
+      "revision": 2,
+      "contentDigest": "8de09dd330a1d2f2fe41064a600ee5701f11bc21f34847dc9d54afc806fc5751"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_10_v1",
+      "revision": 2,
+      "contentDigest": "729263598016a023733c1d718e39111189803a0be82605d2406d387cf2ee756f"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_01_v1",
+      "revision": 2,
+      "contentDigest": "ea7805dac850d365535a36c0d83c6ade4e3c9df2ce005879432b9304600a9d2e"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_02_v1",
+      "revision": 2,
+      "contentDigest": "5d2427b1bdc477b8abeb2273eb7451eddbc9ac1510fa34c78d6e3a95d7e2c250"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_10_v1",
+      "revision": 2,
+      "contentDigest": "0ce5300ccac1f0fa05f17f25026e50a1e842e1bc4227c4966e51b2906bb8f57b"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_e_space_perpendicularity_01_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_02_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_03_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_01_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_02_v1",
+      "type": "solid"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_e_space_perpendicularity_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "8345b9d6668920899267e15e0ea389daec43f9f0e84d56e49364e363823f087d"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "b376c8661118ce52bbfee1ba47ee4da181faf75721cdb99cdbf5a61aae80f266"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "6063c9dbba5ee6bd47c4d7eb3e85e8a973ab5e047555dfef473e955f41071249"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "32cac91d930f154f5c7cd244641bf20de0b715cbdadd61e7ebb31749d0e0eae9"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a84d19c97d63a76e9f5cd1c23f9c16c9271c6c7da49009892169219d6c9f47e6"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "43acb54fa05e90e593c0f17c6b225f9f2abb249760d1cc450f3aa1bd5aaa0a40"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "a7a5d5462ecd99107e26d327f481e19598187f8371bde44a7b1d34837d65b1cc"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "071f24868c7c13d1ae97d565e281f93caf3c7fc83d69d07947f7c32eaae5ca6b"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "8de09dd330a1d2f2fe41064a600ee5701f11bc21f34847dc9d54afc806fc5751"
+    },
+    {
+      "id": "cf_math_e_space_perpendicularity_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "729263598016a023733c1d718e39111189803a0be82605d2406d387cf2ee756f"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "ea7805dac850d365535a36c0d83c6ade4e3c9df2ce005879432b9304600a9d2e"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "5d2427b1bdc477b8abeb2273eb7451eddbc9ac1510fa34c78d6e3a95d7e2c250"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8775797234fb2d59ed6ed38307aa6d5b73dde6b5b986d052ac6d8ccd423f88e6"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "bd3abbb8b4d951b8b7224bfae6b770be7eaec4c6172c6d1c458f623a2fcd75f6"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "eb9dfbc3a3aabdc32d13bcfb82a2fb4b1ec2f55caf02190501a13e6c39af3e69"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1fc986a4acd403510ccf3a8223bfdf530244de4e30f20eecace7feec2b11a83a"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ff47c3e69bbcab9ed26fc557142ad07b1a27f8cd75cef6f3fc3d9c813d409618"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "04857f5a7f570901b5a080f7cc76646f83a2099bbb10b8347e4e1ab3cbee2c9e"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "597f2ca39a041471e5cf44b55123c20b0fcee8483d76a59abf035fa48c74524b"
+    },
+    {
+      "id": "cf_math_e_prisms_structure_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "0ce5300ccac1f0fa05f17f25026e50a1e842e1bc4227c4966e51b2906bb8f57b"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "run": 14,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/exponential_systems",
+      "name": "Көрсеткіштік теңдеулер жүйесі"
+    },
+    {
+      "skillId": "math@2026/skill/logarithmic_systems",
+      "name": "Логарифмдік теңдеулер жүйесі"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_b_exponential_systems_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0dfa3816ee54b523dd42f15fa439e1a9d9001f736fbb97f20461a4d206c93740"
+    },
+    {
+      "id": "cf_math_b_exponential_systems_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "97a6cacedbfc833f83b49798b34875b50dcd89b55a7c44b6729ac7cb47b4dd7f"
+    },
+    {
+      "id": "cf_math_b_exponential_systems_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "74a95816b7aa4b4bcb71c2e62e7f8bc89b717349e940ce12177d179b34c5706d"
+    },
+    {
+      "id": "cf_math_b_exponential_systems_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f92e04b8962353624998b92768917d51afe596712744c5ecb0318ebe1a04beb1"
+    },
+    {
+      "id": "cf_math_b_exponential_systems_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "63617e0b9c928d9ed1265807a8ff56e21f5886ded6d3a825c3631b63dc1ed287"
+    },
+    {
+      "id": "cf_math_b_exponential_systems_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "459ab8ea8fd36ef808b6662db8ff6d58b5095912f0737c905174a3787ebab97b"
+    },
+    {
+      "id": "cf_math_b_exponential_systems_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ca23e9a61fb121db972c7a3ed091f8339268258af006ceb451aed3fc8164c9dd"
+    },
+    {
+      "id": "cf_math_b_exponential_systems_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "119060686c91311a27dc369866229aa724e36e762ce76025baf5585a25e40ea7"
+    },
+    {
+      "id": "cf_math_b_exponential_systems_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "53ffcd63c700543dbe376b0f9086d3e2f4976d1cc5892e0e9b4e083978c32601"
+    },
+    {
+      "id": "cf_math_b_exponential_systems_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "551ad9177df730392854c37e63b0ebe3fec2f4cdd5bc0e6b737ce360eebb157c"
+    },
+    {
+      "id": "cf_math_b_logarithmic_systems_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "82e1e2df4b8912e89d9c84fcb28f95b80e19eb4a38fff69f80292e8f1949df0a"
+    },
+    {
+      "id": "cf_math_b_logarithmic_systems_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4327e26a3e262639b7107303e6b375a984e244cd11235606d1e14f9ec788363a"
+    },
+    {
+      "id": "cf_math_b_logarithmic_systems_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3f3aaa8342c22d7c7676e82905fa82a31446b3b3b72606abfde8c9190bd20e1b"
+    },
+    {
+      "id": "cf_math_b_logarithmic_systems_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5eff39d03d2469d304056d76022e2eab5245de4c708a35405552883d757e2f5e"
+    },
+    {
+      "id": "cf_math_b_logarithmic_systems_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e956b7d3487006bdaba4da39d3e48a474953055ae2387a4de15b508bbeecea09"
+    },
+    {
+      "id": "cf_math_b_logarithmic_systems_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "81e502682143f643462de5efe43fdfce6a1cd125a8bd4e1962c6ef4010a7638f"
+    },
+    {
+      "id": "cf_math_b_logarithmic_systems_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2ef2f277dde5a5981317c51c127545a0014f0075c63d4eaeba6e6fec191f31c2"
+    },
+    {
+      "id": "cf_math_b_logarithmic_systems_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "290a8ce1dbf403edd88668099849ac791a0bd2f3a1fc1d9a15b0f3d29157e279"
+    },
+    {
+      "id": "cf_math_b_logarithmic_systems_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "83351b541c0c97ac2713430b33db761210d09ad302648196ba2262e96374d983"
+    },
+    {
+      "id": "cf_math_b_logarithmic_systems_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a751cc49e380ceebe2673674e5b3c8ab470538bfcdd578500c324c1c97d8d4d5"
+    }
+  ]
+}

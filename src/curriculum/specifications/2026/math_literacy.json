@@ -1,0 +1,261 @@
+{
+  "id": "math_literacy@2026",
+  "subjectId": "math_literacy",
+  "program": "full_unt",
+  "specVersion": "2026",
+  "effectiveFrom": "2026",
+  "effectiveDatePrecision": "year",
+  "status": "active",
+  "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/07_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B.pdf",
+  "sourceSha256": "29a9a500074aa5a8ddc4d427849ed831be3aafcdb19e46d60c7c61e15e0b6f10",
+  "sourceLanguage": "kk",
+  "variant": "standard",
+  "checkedOn": "2026-10-08",
+  "sections": [
+    {
+      "kind": "official_section",
+      "id": "math_literacy@2026/section/01",
+      "officialCode": "01",
+      "officialName": "Сандық талқылау",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/07_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B.pdf",
+        "sourceSha256": "29a9a500074aa5a8ddc4d427849ed831be3aafcdb19e46d60c7c61e15e0b6f10",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "math_literacy@2026/topic/01",
+          "subjectId": "math_literacy",
+          "specId": "math_literacy@2026",
+          "sectionId": "math_literacy@2026/section/01",
+          "officialCode": "01",
+          "officialName": "Сандық өрнектермен берілген логикалық тапсырмалар",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/07_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B.pdf",
+            "sourceSha256": "29a9a500074aa5a8ddc4d427849ed831be3aafcdb19e46d60c7c61e15e0b6f10",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "math_literacy@2026/topic/02",
+          "subjectId": "math_literacy",
+          "specId": "math_literacy@2026",
+          "sectionId": "math_literacy@2026/section/01",
+          "officialCode": "02",
+          "officialName": "Теңдеулердің көмегімен және әріпті өрнектер құру арқылы шешілетін мәтінді есептерге берілген логикалық есептер",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/07_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B.pdf",
+            "sourceSha256": "29a9a500074aa5a8ddc4d427849ed831be3aafcdb19e46d60c7c61e15e0b6f10",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "math_literacy@2026/topic/03",
+          "subjectId": "math_literacy",
+          "specId": "math_literacy@2026",
+          "sectionId": "math_literacy@2026/section/01",
+          "officialCode": "03",
+          "officialName": "Пайыздық есептеулерге берілген логикалық есептер. Дөңгелек және бағанды диаграммалар түріндегі статистикалық мәліметтерге арналған логикалық есептер",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/07_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B.pdf",
+            "sourceSha256": "29a9a500074aa5a8ddc4d427849ed831be3aafcdb19e46d60c7c61e15e0b6f10",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "math_literacy@2026/section/02",
+      "officialCode": "02",
+      "officialName": "Анықсыздық",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/07_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B.pdf",
+        "sourceSha256": "29a9a500074aa5a8ddc4d427849ed831be3aafcdb19e46d60c7c61e15e0b6f10",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "math_literacy@2026/topic/04",
+          "subjectId": "math_literacy",
+          "specId": "math_literacy@2026",
+          "sectionId": "math_literacy@2026/section/02",
+          "officialCode": "04",
+          "officialName": "Бірнеше сандардың арифметикалық ортасы, санды деректердің құлашы, медианасы, модасы",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/07_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B.pdf",
+            "sourceSha256": "29a9a500074aa5a8ddc4d427849ed831be3aafcdb19e46d60c7c61e15e0b6f10",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "math_literacy@2026/topic/05",
+          "subjectId": "math_literacy",
+          "specId": "math_literacy@2026",
+          "sectionId": "math_literacy@2026/section/02",
+          "officialCode": "05",
+          "officialName": "Статистикалық кесте, алқап, гистограмма. Жиындар теориясы және логика элементтері. Комбинаторика негіздері. Ықтималдықтар теориясының негіздері.",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/07_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B.pdf",
+            "sourceSha256": "29a9a500074aa5a8ddc4d427849ed831be3aafcdb19e46d60c7c61e15e0b6f10",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "math_literacy@2026/section/03",
+      "officialCode": "03",
+      "officialName": "Өзгерістер мен тәуелділіктер",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/07_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B.pdf",
+        "sourceSha256": "29a9a500074aa5a8ddc4d427849ed831be3aafcdb19e46d60c7c61e15e0b6f10",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "math_literacy@2026/topic/06",
+          "subjectId": "math_literacy",
+          "specId": "math_literacy@2026",
+          "sectionId": "math_literacy@2026/section/03",
+          "officialCode": "06",
+          "officialName": "Бір шаманың екінші шамаға тәуелді өзгеруіне байланысты берілген логикалық есептер",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/07_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B.pdf",
+            "sourceSha256": "29a9a500074aa5a8ddc4d427849ed831be3aafcdb19e46d60c7c61e15e0b6f10",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "math_literacy@2026/topic/07",
+          "subjectId": "math_literacy",
+          "specId": "math_literacy@2026",
+          "sectionId": "math_literacy@2026/section/03",
+          "officialCode": "07",
+          "officialName": "Тізбектерді қолдануға берілген логикалық тапсырмалар. Кестедегі ақпараттарды талдай білуге берілген логикалық тапсырмалар",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/07_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B.pdf",
+            "sourceSha256": "29a9a500074aa5a8ddc4d427849ed831be3aafcdb19e46d60c7c61e15e0b6f10",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "math_literacy@2026/section/04",
+      "officialCode": "04",
+      "officialName": "Кеңістік пен форма",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/07_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B.pdf",
+        "sourceSha256": "29a9a500074aa5a8ddc4d427849ed831be3aafcdb19e46d60c7c61e15e0b6f10",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "math_literacy@2026/topic/08",
+          "subjectId": "math_literacy",
+          "specId": "math_literacy@2026",
+          "sectionId": "math_literacy@2026/section/04",
+          "officialCode": "08",
+          "officialName": "Геометриялық мазмұндағы логикалық есептер және геометриялық мазмұндағы стандартты емес тапсырмалар",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/07_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B.pdf",
+            "sourceSha256": "29a9a500074aa5a8ddc4d427849ed831be3aafcdb19e46d60c7c61e15e0b6f10",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "math_literacy@2026/topic/09",
+          "subjectId": "math_literacy",
+          "specId": "math_literacy@2026",
+          "sectionId": "math_literacy@2026/section/04",
+          "officialCode": "09",
+          "officialName": "Геометриялық фигуралардың периметрі мен ауданының формуласын қолдануға берілген логикалық есептер",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/07_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B.pdf",
+            "sourceSha256": "29a9a500074aa5a8ddc4d427849ed831be3aafcdb19e46d60c7c61e15e0b6f10",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "math_literacy@2026/topic/10",
+          "subjectId": "math_literacy",
+          "specId": "math_literacy@2026",
+          "sectionId": "math_literacy@2026/section/04",
+          "officialCode": "10",
+          "officialName": "Геометриялық денелердің бет аудандарының формуласын қолдануға берілген логикалық есептер",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/07_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B.pdf",
+            "sourceSha256": "29a9a500074aa5a8ddc4d427849ed831be3aafcdb19e46d60c7c61e15e0b6f10",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    }
+  ],
+  "questionCount": 10,
+  "questionFormats": [
+    {
+      "format": "single_choice",
+      "count": 10,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/07_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B.pdf",
+        "sourceSha256": "29a9a500074aa5a8ddc4d427849ed831be3aafcdb19e46d60c7c61e15e0b6f10",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      }
+    }
+  ],
+  "difficultyDistribution": {
+    "easy": 50,
+    "medium": 30,
+    "hard": 20,
+    "unit": "percent",
+    "provenance": {
+      "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/07_%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B.pdf",
+      "sourceSha256": "29a9a500074aa5a8ddc4d427849ed831be3aafcdb19e46d60c7c61e15e0b6f10",
+      "page": 1,
+      "checkedOn": "2026-10-08"
+    }
+  },
+  "notes": [
+    "Official wording transcribed from the pinned NTC PDF; whitespace and legacy font glyphs normalized.",
+    "Internal skills, prerequisites and learning estimates are SQUAD pedagogy, not NTC claims."
+  ]
+}

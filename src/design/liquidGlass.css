@@ -1,0 +1,292 @@
+/*
+ * LIQUID INK & OPTICS — Unified Design Language for UBT SQUAD 2.0
+ *
+ * Synthesizes all 3 studio references:
+ *   1) Dual-Caustic Obsidian Glass Composer (ember left #ff6a2b × cobalt right #3b82f6)
+ *   2) Refractive Liquid Glass UI Kit (specular top lip, inner lens depth, Light + Dark modes)
+ *   3) 6-State Physical Tactile Pills (default → hover flare → focus → pressed → loading → success)
+ * Fused with UBT SQUAD ДӘПТЕР typography (Unbounded, Manrope, Caveat) and zero purple gradient spam.
+ *
+ * NOTE: Uses custom .lgx-* classes (never Tailwind backdrop-blur-*) so system.css's
+ * global [class*="backdrop-blur"] reset never strips optical glass blur.
+ */
+
+:root {
+  --lgx-void: #090a0e;
+  --lgx-elevated: #111319;
+  --lgx-glass-bg: rgba(18, 21, 29, 0.78);
+  --lgx-glass-border: rgba(255, 255, 255, 0.16);
+  --lgx-specular: rgba(255, 255, 255, 0.56);
+  --lgx-ink: #f5f2ea;
+  --lgx-muted: #9e998f;
+  --lgx-ember: #ff6a2b;
+  --lgx-amber: #ff9f43;
+  --lgx-cobalt: #3b82f6;
+  --lgx-ice: #7cb7ff;
+  --lgx-gold: #ffe14d;
+  --lgx-mint: #34d399;
+  --lgx-crimson: #ff4757;
+  --lgx-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+[data-theme='light'] {
+  --lgx-void: #f3f1ec;
+  --lgx-elevated: #fcfbf8;
+  --lgx-glass-bg: rgba(252, 251, 248, 0.76);
+  --lgx-glass-border: rgba(17, 18, 21, 0.14);
+  --lgx-specular: rgba(255, 255, 255, 0.92);
+  --lgx-ink: #111215;
+  --lgx-muted: #5c5850;
+}
+
+.lgx-stage {
+  position: relative;
+  background-color: var(--lgx-void);
+  color: var(--lgx-ink);
+  font-family: var(--b-font-text, 'Manrope', sans-serif);
+  isolation: isolate;
+}
+
+.lgx-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--lgx-grain);
+  opacity: 0.7;
+  z-index: 0;
+}
+
+/* Refractive Liquid Glass Card / Panel (Ref 2) */
+.lgx-surface {
+  position: relative;
+  background: var(--lgx-glass-bg);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid var(--lgx-glass-border);
+  border-radius: 22px;
+  box-shadow:
+    inset 0 1.5px 1px var(--lgx-specular),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.35),
+    0 20px 50px -18px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme='light'] .lgx-surface {
+  box-shadow:
+    inset 0 2px 2px var(--lgx-specular),
+    inset 0 -1.5px 2px rgba(17, 18, 21, 0.08),
+    0 18px 42px -18px rgba(17, 18, 21, 0.16);
+}
+
+/* Dual-Caustic Refractive Composer Capsule (Ref 1 + Ref 2) */
+.lgx-capsule {
+  position: relative;
+  border-radius: 26px;
+  padding: 1.5px;
+  background: linear-gradient(
+    98deg,
+    rgba(255, 106, 43, 0.85) 0%,
+    rgba(255, 196, 130, 0.48) 24%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(124, 183, 255, 0.55) 76%,
+    rgba(59, 130, 246, 0.9) 100%
+  );
+  box-shadow:
+    -18px 8px 42px -12px rgba(255, 106, 43, 0.34),
+    18px 8px 42px -12px rgba(59, 130, 246, 0.38),
+    0 24px 60px -20px rgba(0, 0, 0, 0.72);
+  transition: transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 220ms ease;
+}
+
+[data-theme='light'] .lgx-capsule {
+  box-shadow:
+    -16px 10px 36px -12px rgba(255, 106, 43, 0.28),
+    16px 10px 36px -12px rgba(59, 130, 246, 0.28),
+    0 20px 48px -18px rgba(17, 18, 21, 0.18);
+}
+
+.lgx-capsule-inner {
+  position: relative;
+  border-radius: 24.5px;
+  background: linear-gradient(180deg, rgba(16, 18, 25, 0.94), rgba(11, 13, 18, 0.97));
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  backdrop-filter: blur(26px) saturate(160%);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.28);
+}
+
+[data-theme='light'] .lgx-capsule-inner {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(246, 244, 239, 0.97));
+  box-shadow: inset 0 1.5px 2px #ffffff;
+}
+
+/* ───────── 6-STATE PHYSICAL TACTILE PILL (Ref 3) ───────── */
+.lgx-pill {
+  position: relative;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--b-font-text, 'Manrope', sans-serif);
+  font-size: clamp(12.5px, 1.4vw, 13.5px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #f8fafc;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: linear-gradient(180deg, #2b82ff 0%, #0d57d6 58%, #07389c 100%);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.72),
+    inset 0 -3px 6px rgba(3, 19, 64, 0.65),
+    0 8px 22px -6px rgba(37, 99, 235, 0.58);
+  transition:
+    transform 150ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 180ms ease,
+    background 180ms ease,
+    color 150ms ease;
+  user-select: none;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.lgx-pill--sm {
+  min-height: 36px;
+  padding: 0 13px;
+  font-size: 12px;
+}
+
+.lgx-pill--ghost {
+  color: var(--lgx-ink);
+  border-color: var(--lgx-glass-border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow:
+    inset 0 1.5px 1px var(--lgx-specular),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.2),
+    0 6px 16px -8px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme='light'] .lgx-pill--ghost {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(235, 232, 224, 0.85));
+  box-shadow:
+    inset 0 2px 1.5px #ffffff,
+    inset 0 -2px 2px rgba(17, 18, 21, 0.08),
+    0 6px 16px -8px rgba(17, 18, 21, 0.18);
+}
+
+/* State 2: Hover — Solar Ember Caustic Flare */
+.lgx-pill:not(:disabled):hover {
+  transform: translateY(-1.5px);
+  color: #160c02;
+  border-color: #ffe2b8;
+  background: linear-gradient(180deg, #ffbe5c 0%, #ff8224 62%, #d95204 100%);
+  box-shadow:
+    inset 0 2px 2.5px rgba(255, 255, 255, 0.88),
+    inset 0 -3px 6px rgba(124, 45, 18, 0.55),
+    0 12px 28px -6px rgba(255, 130, 36, 0.65);
+}
+
+/* State 3: Focus — Deep Cobalt Sapphire Rim */
+.lgx-pill:focus-visible {
+  outline: 2.5px solid var(--lgx-gold);
+  outline-offset: 2px;
+  color: #ffffff;
+  background: linear-gradient(180deg, #1e3a8a 0%, #0b1c48 100%);
+}
+
+/* State 4: Pressed — Tactile Alabaster Chrome */
+.lgx-pill:not(:disabled):active {
+  transform: translateY(2px) scale(0.985);
+  color: #111215;
+  background: linear-gradient(180deg, #ffffff 0%, #d8dde8 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(17, 18, 21, 0.2),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* State 5: Loading — Molten Crimson Pulse */
+.lgx-pill[data-state='loading'] {
+  color: #ffffff;
+  border-color: #fda4af;
+  background: linear-gradient(180deg, #ff5847 0%, #d91c1c 62%, #880d18 100%);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.65),
+    0 0 26px rgba(255, 71, 87, 0.58);
+  animation: lgx-crimson-pulse 1.15s ease-in-out infinite;
+}
+
+/* State 6: Success — Frosted Pearl Sparkle */
+.lgx-pill[data-state='success'] {
+  color: #091a14;
+  border-color: #a7f3d0;
+  background: linear-gradient(180deg, #ecfdf5 0%, #a7f3d0 100%);
+  box-shadow:
+    inset 0 2px 2px #ffffff,
+    0 10px 24px -8px rgba(52, 211, 153, 0.55);
+}
+
+.lgx-pill[data-active='true'] {
+  color: #ffffff;
+  border-color: rgba(124, 183, 255, 0.72);
+  background: linear-gradient(180deg, #2563eb 0%, #10328a 100%);
+}
+
+.lgx-pill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@keyframes lgx-crimson-pulse {
+  0%, 100% { box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.65), 0 0 18px rgba(255, 71, 87, 0.45); }
+  50% { box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.8), 0 0 32px rgba(255, 115, 70, 0.8); }
+}
+
+/* Refractive Theme Toggle Switch (Ref 2 Switch) */
+.lgx-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 12px 4px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--lgx-glass-border);
+  background: var(--lgx-glass-bg);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: inset 0 1.5px 1px var(--lgx-specular), 0 8px 20px -10px rgba(0, 0, 0, 0.5);
+  color: var(--lgx-ink);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lgx-switch-knob {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #3b82f6, #1d4ed8);
+  color: #ffffff;
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.75), 0 3px 10px rgba(59, 130, 246, 0.5);
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+[data-theme='light'] .lgx-switch-knob {
+  background: linear-gradient(145deg, #ff9f43, #ff6a2b);
+  color: #160c02;
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.85), 0 3px 10px rgba(255, 106, 43, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lgx-pill,
+  .lgx-capsule,
+  .lgx-switch-knob {
+    transition: none !important;
+    animation: none !important;
+  }
+}

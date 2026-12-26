@@ -1,0 +1,441 @@
+{
+  "id": "a0-14",
+  "moduleId": "m3-people-things",
+  "title": {
+    "ru": "Проверка догадки: Is it…? Yes, it is / No, it isn’t",
+    "kk": "Болжамды тексеру: Is it…? Yes, it is / No, it isn’t"
+  },
+  "level": "A0",
+  "objective": {
+    "ru": "Проверить догадку о предмете вопросом Is it…? и дать короткий ответ",
+    "kk": "Зат туралы болжамды Is it…? сұрағымен тексеріп, қысқа жауап беру"
+  },
+  "estimatedMinutes": 7,
+  "reviewOf": ["a0-13", "a0-11", "a0-07"],
+  "newPhrases": [
+    "Is it ...?", "Yes, it is.", "No, it isn't.",
+    "It's ...", "key", "charger", "small", "big"
+  ],
+  "steps": [
+    {
+      "id": "a0-14-s01",
+      "type": "demo",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Играем в угадайку по силуэту: чтобы спросить, меняем местами It и is.",
+        "kk": "Көлеңке бойынша табу ойыны: сұрақ қою үшін It пен is орнын ауыстырамыз."
+      },
+      "english": "It is a key. → Is it a key?",
+      "speechText": "It is a key. Is it a key?",
+      "slowSpeechText": "It ... is ... a key. ... Is ... it ... a key?",
+      "speechParts": [
+        { "english": "Is it a key?", "slow": "Is it ... a key?", "gloss": { "ru": "Это ключ? («из ит э ки?»)", "kk": "Бұл кілт пе? («из ит э ки?»)" } },
+        { "english": "Yes, it is.", "slow": "Yes, ... it is.", "gloss": { "ru": "Да, это он / она / оно.", "kk": "Иә, солай." } },
+        { "english": "No, it isn’t.", "slow": "No, ... it isn't.", "gloss": { "ru": "Нет, не оно. (isn’t = is not)", "kk": "Жоқ, ол емес. (isn’t = is not)" } }
+      ],
+      "translation": {
+        "ru": "Это ключ. → Это ключ? → Да / Нет.",
+        "kk": "Бұл кілт. → Бұл кілт пе? → Иә / Жоқ."
+      },
+      "visual": {
+        "scene": {
+          "ru": "Анимация перестановки карточек: «It» и «is» меняются местами и появляется знак «?», рядом силуэт ключа.",
+          "kk": "«It» мен «is» орын ауыстырып «?» белгісі шығады, жанында кілт көлеңкесі."
+        },
+        "alt": {
+          "ru": "Вопрос: Is it a …? Ответы: Yes, it is. / No, it isn’t.",
+          "kk": "Сұрақ: Is it a …? Жауаптар: Yes, it is. / No, it isn’t."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Новые слова: key — ключ («ки»), charger — зарядка («чарджэр»), small — маленький, big — большой.",
+        "kk": "Жаңа сөздер: key — кілт, charger — зарядтағыш, small — кішкентай, big — үлкен."
+      },
+      "hint": {
+        "ru": "No, it isn’t и No, it is not значат одно и то же.",
+        "kk": "No, it isn’t және No, it is not бірдей мағына береді."
+      }
+    },
+    {
+      "id": "a0-14-s02",
+      "type": "demo",
+      "speaker": "Dana",
+      "prompt": {
+        "ru": "Если ответ «Нет», сразу назови настоящий предмет.",
+        "kk": "Жауап «Жоқ» болса, бірден нақты затты ата."
+      },
+      "english": "Is it a phone? → No, it isn’t. It’s a charger.",
+      "speechText": "Is it a phone? No, it isn't. It's a charger.",
+      "slowSpeechText": "Is it ... a phone? ... No, ... it isn't. ... It's ... a charger.",
+      "speechParts": [
+        { "english": "No, it isn’t.", "slow": "No, ... it isn't.", "gloss": { "ru": "Нет, не телефон.", "kk": "Жоқ, телефон емес." } },
+        { "english": "It’s a charger.", "slow": "It's ... a charger.", "gloss": { "ru": "Это зарядка.", "kk": "Бұл зарядтағыш." } }
+      ],
+      "translation": {
+        "ru": "Это телефон? → Нет. Это зарядка.",
+        "kk": "Бұл телефон ба? → Жоқ. Бұл зарядтағыш."
+      },
+      "visual": {
+        "scene": {
+          "ru": "Тёмный силуэт прямоугольника с проводом; при нажатии свет включается — оказывается белая зарядка (charger).",
+          "kk": "Сымы бар қара көлеңке; жарық жанғанда ақ зарядтағыш (charger) екені көрінеді."
+        },
+        "alt": {
+          "ru": "Сначала опровергаем (No, it isn’t), затем уточняем (It’s a charger).",
+          "kk": "Алдымен теріске шығарамыз (No, it isn’t), сосын нақтылаймыз (It’s a charger)."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "В коротком ответе всегда возвращается слово it: Yes, it is. / No, it isn’t.",
+        "kk": "Қысқа жауапта әрқашан it сөзі қайталанады: Yes, it is. / No, it isn’t."
+      },
+      "hint": {
+        "ru": "В «Yes, it is.» нельзя сокращать «Yes, it’s» — говорим целиком!",
+        "kk": "«Yes, it is.» қысқартылмайды — толық айтамыз!"
+      }
+    },
+    {
+      "id": "a0-14-s03",
+      "type": "choice",
+      "speaker": "Dana",
+      "prompt": {
+        "ru": "Свет включился: на столе действительно ключ. Ответь на вопрос «Is it a key?».",
+        "kk": "Жарық жанды: үстелде расымен кілт тұр. «Is it a key?» сұрағына жауап бер."
+      },
+      "english": "Is it a key? [Picture: key]",
+      "speechText": "Is it a key?",
+      "slowSpeechText": "Is it ... a key?",
+      "translation": {
+        "ru": "Это ключ? (На картинке ключ)",
+        "kk": "Бұл кілт пе? (Суретте кілт)"
+      },
+      "visual": {
+        "scene": {
+          "ru": "На освещённом столе лежит металлический ключ; над ним вопрос «Is it a key?».",
+          "kk": "Жарық түскен үстелде кілт жатыр; үстінде «Is it a key?» сұрағы."
+        },
+        "alt": {
+          "ru": "Догадка верна (на фото ключ). Выбери короткий положительный ответ.",
+          "kk": "Болжам дұрыс (суретте кілт). Қысқа оң жауапты таңда."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Предмет на картинке совпадает с вопросом — нужен ответ «Да».",
+        "kk": "Суреттегі зат сұрақпен сәйкес — «Иә» жауабы керек."
+      },
+      "hint": {
+        "ru": "Не используй «Yes, it’s» — в конце ответа должно быть полное is.",
+        "kk": "«Yes, it’s» емес, соңында толық is болуы керек."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "No, it isn’t.",
+          "feedback": {
+            "ru": "«No, it isn’t.» означает «Нет». Но на столе действительно лежит ключ — догадка совпала. Выбери ответ с Yes.",
+            "kk": "«No, it isn’t.» — «Жоқ» деген сөз. Бірақ үстелде расымен кілт тұр. Yes бар жауапты таңда."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "Yes, it is.",
+          "feedback": {
+            "ru": "Верно: короткий положительный ответ звучит целиком — «Yes, it is.».",
+            "kk": "Дұрыс: қысқа оң жауап толық айтылады — «Yes, it is.»."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "Yes, I am.",
+          "feedback": {
+            "ru": "«Yes, I am.» означает «Да, я…» — это про человека. Вопрос был про предмет («it»). Замени I am на it is.",
+            "kk": "«Yes, I am.» — адам туралы («Иә, мен…»). Сұрақ зат туралы («it»). I am орнына it is қой."
+          }
+        }
+      ],
+      "correctId": "opt-b"
+    },
+    {
+      "id": "a0-14-s04",
+      "type": "choice",
+      "speaker": "Sam",
+      "prompt": {
+        "ru": "На столе зарядка, а Сэм угадывает: «Is it a pen?». Выбери ответ.",
+        "kk": "Үстелде зарядтағыш, ал Сэм «Is it a pen?» деп сұрады. Жауап таңда."
+      },
+      "english": "Is it a pen? [Picture: charger]",
+      "speechText": "Is it a pen?",
+      "slowSpeechText": "Is it ... a pen?",
+      "translation": {
+        "ru": "Это ручка? (На картинке зарядка)",
+        "kk": "Бұл қалам ба? (Суретте зарядтағыш)"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Открытая лампа освещает зарядку с кабелем, а в облачке Сэма нарисована ручка.",
+          "kk": "Үстелде зарядтағыш жатыр, ал Сэмнің ойында қалам салынған."
+        },
+        "alt": {
+          "ru": "Догадка неверна: это не ручка, а зарядка.",
+          "kk": "Болжам қате: бұл қалам емес, зарядтағыш."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "На картинке зарядка (charger), а вопрос был о ручке (pen) — нужно «Нет».",
+        "kk": "Суретте зарядтағыш, ал сұрақ қалам туралы — «Жоқ» жауабы керек."
+      },
+      "hint": {
+        "ru": "Соедини No, it isn’t. и правильное слово charger.",
+        "kk": "No, it isn’t. және дұрыс сөз charger бірге тұрады."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "Yes, it is. It’s a pen.",
+          "feedback": {
+            "ru": "На картинке не ручка, а зарядка (charger). Поправь догадку через «No, it isn’t.».",
+            "kk": "Суретте қалам емес, зарядтағыш (charger). «No, it isn’t.» арқылы түзет."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "No, it isn’t. It’s a book.",
+          "feedback": {
+            "ru": "Первая часть верная (No, it isn’t.), но book — это книга. На столе лежит зарядка (charger).",
+            "kk": "Бірінші бөлігі дұрыс, бірақ book — кітап. Үстелде зарядтағыш (charger) жатыр."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "No, it isn’t. It’s a charger.",
+          "feedback": {
+            "ru": "Верно: ты опроверг ошибку и назвал настоящий предмет.",
+            "kk": "Дұрыс: сен қате болжамды түзетіп, нақты затты атадың."
+          }
+        }
+      ],
+      "correctId": "opt-c"
+    },
+    {
+      "id": "a0-14-s05",
+      "type": "choice",
+      "speaker": "Tim",
+      "prompt": {
+        "ru": "Ты видишь маленький силуэт и хочешь проверить: «Это маленькое яблоко?».",
+        "kk": "Кішкентай көлеңкені көріп: «Бұл кішкентай алма ма?» деп тексергің келеді."
+      },
+      "english": "Guess: small + apple (?)",
+      "speechText": "Is it a small apple?",
+      "slowSpeechText": "Is it ... a small ... apple?",
+      "translation": {
+        "ru": "Проверь догадку вопросом",
+        "kk": "Болжамды сұрақпен тексер"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Размытый силуэт маленького круглого фрукта со знаком вопроса рядом.",
+          "kk": "Кішкентай дөңгелек көлеңке және жанында сұрақ белгісі."
+        },
+        "alt": {
+          "ru": "Выбери верный вопрос: Is it a small apple?.",
+          "kk": "Дұрыс сұрақты таңда: Is it a small apple?."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "В вопросе слово Is выходит вперёд. А перед small (согласный звук [с]) ставим a.",
+        "kk": "Сұрақта Is алдыға шығады. Ал small (дауыссыз [с]) алдында a қойылады."
+      },
+      "hint": {
+        "ru": "Артикль смотрит на первое слово сразу после него — small.",
+        "kk": "a / an өзінен кейінгі алғашқы сөзге қарайды — small."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "Is it a small apple?",
+          "feedback": {
+            "ru": "Верно: Is стоит в начале вопроса, а перед согласным звуком small идёт a.",
+            "kk": "Дұрыс: Is сұрақ басында, ал дауыссыз small алдында a тұр."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "It is a small apple?",
+          "feedback": {
+            "ru": "«It is…» — это утверждение, а не вопрос. Поменяй It и is местами: «Is it…?».",
+            "kk": "«It is…» — хабарлы сөйлем, сұрақ емес. It пен is орнын ауыстыр: «Is it…?»."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "Is it a big apple?",
+          "feedback": {
+            "ru": "Схема вопроса верная, но big значит «большое». Тебе нужен признак «маленькое» — small.",
+            "kk": "Сұрақ дұрыс, бірақ big — «үлкен». Саған «кішкентай» — small керек."
+          }
+        }
+      ],
+      "correctId": "opt-a"
+    },
+    {
+      "id": "a0-14-s06",
+      "type": "order",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Собери короткий вопрос «Это большой рюкзак?».",
+        "kk": "«Бұл үлкен рюкзак па?» сұрағын ретімен жина."
+      },
+      "english": "Question: ? big backpack",
+      "speechText": "Is it a big backpack?",
+      "slowSpeechText": "Is ... it ... a ... big ... backpack?",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Пять плиток: big, backpack?, Is, a, it.",
+          "kk": "Бес тақтайша: big, backpack?, Is, a, it."
+        },
+        "alt": {
+          "ru": "Составь вопрос: Is it a big backpack?.",
+          "kk": "Сұрақ құрастыр: Is it a big backpack?."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Порядок вопроса: Is → it → a → размер (big) → предмет (backpack?).",
+        "kk": "Сұрақ реті: Is → it → a → өлшем (big) → зат (backpack?)."
+      },
+      "hint": {
+        "ru": "В вопросе слово Is всегда открывает фразу.",
+        "kk": "Сұрақта Is әрқашан сөйлемді бастайды."
+      },
+      "retryOnError": true,
+      "options": [
+        { "id": "p4", "text": "big" },
+        { "id": "p2", "text": "it" },
+        { "id": "p5", "text": "backpack?" },
+        { "id": "p1", "text": "Is" },
+        { "id": "p3", "text": "a" }
+      ],
+      "correctOrder": ["p1", "p2", "p3", "p4", "p5"],
+      "errorFeedback": {
+        "ru": "Собери в порядке: Is → it → a → big → backpack?. Размер ставим перед backpack?.",
+        "kk": "Ретімен жина: Is → it → a → big → backpack?. Өлшемді backpack? алдына қой."
+      },
+      "successFeedback": {
+        "ru": "Вопрос собран: Is it a big backpack?",
+        "kk": "Сұрақ дайын: Is it a big backpack?"
+      }
+    },
+    {
+      "id": "a0-14-s07",
+      "type": "roleplay",
+      "speaker": "Dana",
+      "prompt": {
+        "ru": "Спроси Дану, большой ли это ключ, и ответь «Нет, это маленькая ручка».",
+        "kk": "Данадан «Бұл үлкен кілт пе?» деп сұра да, «Жоқ, бұл кішкентай қалам» деп жауап бер."
+      },
+      "english": "Guess: big key → Reality: small pen",
+      "speechText": "Is it a big key? No, it isn't. It's a small pen.",
+      "slowSpeechText": "Is it ... a big key? ... No, ... it isn't. ... It's ... a small pen.",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Два кадра: слева силуэт большого ключа («?»), справа — маленькая ручка.",
+          "kk": "Екі кадр: сол жақта үлкен кілт көлеңкесі («?»), оң жақта кішкентай қалам."
+        },
+        "alt": {
+          "ru": "Сформулируй вопрос о ключе и отрицательный ответ с правильным предметом (ручка).",
+          "kk": "Кілт туралы сұрақ және қаламмен болымсыз жауап жаз не айт."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Введи текстом: «Is it a big key? No, it isn’t. It’s a small pen.»",
+        "kk": "Мәтінмен жаз: «Is it a big key? No, it isn’t. It’s a small pen.»"
+      },
+      "hint": {
+        "ru": "Подойдут и isn’t / is not, и It’s / It is.",
+        "kk": "isn’t / is not және It’s / It is екеуі де жарайды."
+      },
+      "inputModes": ["voice-selfcheck", "text"],
+      "fictionalContext": {
+        "ru": "Ты разыгрываешь оба шага игры-угадайки на экране.",
+        "kk": "Сен экрандағы табу ойынының екі қадамын да орындайсың."
+      },
+      "sample": "Is it a big key? No, it isn’t. It’s a small pen.",
+      "acceptedVariants": [
+        "Is it a big key? No, it isn't. It's a small pen.",
+        "Is it a big key? No, it is not. It is a small pen",
+        "is it a big key no it isn't it's a small pen"
+      ],
+      "acceptablePattern": "^is\\s+it\\s+a\\s+big\\s+key[?.!,\\s]+no[,\\s]+it\\s+(isn['’]t|is\\s+not)[.,!\\s]+(it\\s*is|it['’]s)\\s+a\\s+small\\s+pen[.!]?$",
+      "checklist": [
+        {
+          "id": "chk-1",
+          "label": {
+            "ru": "Задал вопрос с Is it в начале (Is it a big key?)",
+            "kk": "Сұрақты Is it деп бастадым (Is it a big key?)"
+          }
+        },
+        {
+          "id": "chk-2",
+          "label": {
+            "ru": "Дал короткий отрицательный ответ No, it isn’t / is not",
+            "kk": "No, it isn’t / is not деп қысқа жауап бердім"
+          }
+        },
+        {
+          "id": "chk-3",
+          "label": {
+            "ru": "Назвал настоящий предмет: It’s a small pen",
+            "kk": "Нақты затты атадым: It’s a small pen"
+          }
+        }
+      ],
+      "selfCheckNote": {
+        "ru": "Сверь ответ с образцом. Оценка произношению без распознавания речи не ставится.",
+        "kk": "Жауапты үлгімен салыстыр. Дауысты танусыз айтылым бағаланбайды."
+      }
+    },
+    {
+      "id": "a0-14-s08",
+      "type": "recap",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Ты научился проверять догадку вопросом Is it…?, отвечать Yes, it is / No, it isn’t и уточнять настоящий предмет.",
+        "kk": "Сен болжамды Is it…? сұрағымен тексеруді, Yes, it is / No, it isn’t деп жауап беруді жаттықтырдың."
+      },
+      "english": "Is it …? → Yes, it is. / No, it isn’t.",
+      "speechText": "Is it a key? Yes, it is. No, it isn't.",
+      "slowSpeechText": "Is it a key? ... Yes, it is. ... No, it isn't.",
+      "translation": {
+        "ru": "Проверка догадки: да или нет",
+        "kk": "Болжамды тексеру: иә не жоқ"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Али стоит у стойки игры-угадайки и открывает вход в миссию 3 «Бюро находок» (a0-15).",
+          "kk": "Әли ойын үстелінде тұрып, 3-миссия «Табылған заттар бюросына» (a0-15) өтетін жолды ашады."
+        },
+        "alt": {
+          "ru": "Итог от Али: Is it…? и переход к миссии a0-15.",
+          "kk": "Әлидің қорытындысы: Is it…? және a0-15 миссиясына өту."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Слова урока: key (ключ), charger (зарядка), small (маленький), big (большой).",
+        "kk": "Сабақ сөздері: key (кілт), charger (зарядтағыш), small (кішкентай), big (үлкен)."
+      },
+      "hint": {
+        "ru": "В следующем уроке — миссия 3: бюро находок без новых слов.",
+        "kk": "Келесі сабақта — 3-миссия: жаңа сөзсіз табылған заттар бюросы."
+      }
+    }
+  ],
+  "nextLessonId": "a0-15",
+  "tomorrow": {
+    "ru": "Завтра посмотри на любой закрытый предмет (например, пенал) и мысленно задай вопрос Is it a pen? — затем ответь себе.",
+    "kk": "Ертең жабық затқа қарап, іштей Is it a pen? деп сұра да, өзіңе жауап бер."
+  }
+}

@@ -1,0 +1,441 @@
+{
+  "id": "a0-13",
+  "moduleId": "m3-people-things",
+  "title": {
+    "ru": "Предметы на столе: This is, a/an",
+    "kk": "Үстелдегі заттар: This is, a/an"
+  },
+  "level": "A0",
+  "objective": {
+    "ru": "Называть предметы на столе с правильным выбором a или an",
+    "kk": "a немесе an таңдап, үстелдегі заттарды атау"
+  },
+  "estimatedMinutes": 7,
+  "reviewOf": ["a0-12", "a0-10", "a0-06"],
+  "newPhrases": [
+    "This is a ...", "This is an ...",
+    "book", "pen", "phone", "notebook", "apple", "eraser"
+  ],
+  "steps": [
+    {
+      "id": "a0-13-s01",
+      "type": "demo",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Разбираем предметы на столе: «This is…» значит «Это…».",
+        "kk": "Үстелдегі заттарды атаймыз: «This is…» — «Бұл…»."
+      },
+      "english": "This is a book. · This is a pen. · This is a phone.",
+      "speechText": "This is a book. This is a pen. This is a phone. This is a notebook.",
+      "slowSpeechText": "This is ... a book. ... This is ... a pen. ... This is ... a phone. ... This is ... a notebook.",
+      "speechParts": [
+        { "english": "a book", "slow": "a ... book", "gloss": { "ru": "книга («э бук»)", "kk": "кітап («э бук»)" } },
+        { "english": "a pen", "slow": "a ... pen", "gloss": { "ru": "ручка («э пэн»)", "kk": "қалам («э пэн»)" } },
+        { "english": "a phone", "slow": "a ... phone", "gloss": { "ru": "телефон (звучит «э фоун»)", "kk": "телефон («э фоун» деп оқылады)" } },
+        { "english": "a notebook", "slow": "a ... notebook", "gloss": { "ru": "тетрадь / блокнот («э ноутбук»)", "kk": "дәптер («э ноутбук»)" } }
+      ],
+      "translation": {
+        "ru": "Это книга, ручка, телефон и тетрадь.",
+        "kk": "Бұл кітап, қалам, телефон және дәптер."
+      },
+      "visual": {
+        "scene": {
+          "ru": "Деревянный стол для кружка сверху: книга, ручка, телефон и тетрадь с ярлычками «a …».",
+          "kk": "Үйірме үстелі: «a …» белгісі бар кітап, қалам, телефон және дәптер."
+        },
+        "alt": {
+          "ru": "Предметы с согласного звука: a book, a pen, a phone, a notebook.",
+          "kk": "Дауыссыз дыбыстан басталатын заттар: a book, a pen, a phone, a notebook."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Перед одним предметом ставим короткое слово «a» («э»), если слово начинается с согласного звука (b, p, n).",
+        "kk": "Зат дауыссыз дыбыстан басталса (b, p, n), алдына қысқа «a» («э») қойылады."
+      },
+      "hint": {
+        "ru": "«This is» звучит примерно как «зис из».",
+        "kk": "«This is» шамамен «зис из» деп естіледі."
+      }
+    },
+    {
+      "id": "a0-13-s02",
+      "type": "demo",
+      "speaker": "Maya",
+      "prompt": {
+        "ru": "Если слово начинается с гласного звука (а, э, и, о, у) — добавляем «n»: an!",
+        "kk": "Сөз дауысты дыбыстан басталса — «n» қосып, an дейміз!"
+      },
+      "english": "This is an apple. · This is an eraser.",
+      "speechText": "This is an apple. This is an eraser.",
+      "slowSpeechText": "This is ... an ... apple. ... This is ... an ... eraser.",
+      "speechParts": [
+        { "english": "an apple", "slow": "an ... apple", "gloss": { "ru": "яблоко («эн эпл» — удобно сказать слитно)", "kk": "алма («эн эпл» — қосып айту жеңіл)" } },
+        { "english": "an eraser", "slow": "an ... eraser", "gloss": { "ru": "ластик («эн ирейзэр»)", "kk": "өшіргіш («эн ирейзэр»)" } }
+      ],
+      "translation": {
+        "ru": "Это яблоко. Это ластик.",
+        "kk": "Бұл алма. Бұл өшіргіш."
+      },
+      "visual": {
+        "scene": {
+          "ru": "Рядом на столе яблоко (apple) и ластик (eraser); первая буква каждого слова подсвечена жёлтым: an [a]pple, an [e]raser.",
+          "kk": "Үстелде алма мен өшіргіш жатыр; алғашқы әріптері бөлектенген: an [a]pple, an [e]raser."
+        },
+        "alt": {
+          "ru": "Гласный звук в начале → an apple, an eraser.",
+          "kk": "Дауысты дыбыс басында → an apple, an eraser."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Запомни легко: «a apple» неловко произносить, поэтому ставим мост «n» → «an apple».",
+        "kk": "Оңай есте сақта: «a apple» айтуға ыңғайсыз, сондықтан «n» қосамыз → «an apple»."
+      },
+      "hint": {
+        "ru": "a — перед согласным звуком, an — перед гласным звуком.",
+        "kk": "a — дауыссыз дыбыс алдында, an — дауысты дыбыс алдында."
+      }
+    },
+    {
+      "id": "a0-13-s03",
+      "type": "choice",
+      "speaker": "Maya",
+      "prompt": {
+        "ru": "На столе лежит ластик. Выбери правильную фразу.",
+        "kk": "Үстелде өшіргіш жатыр. Дұрыс сөйлемді таңда."
+      },
+      "english": "Object: eraser",
+      "speechText": "This is an eraser.",
+      "slowSpeechText": "This is ... an ... eraser.",
+      "translation": {
+        "ru": "Предмет на столе: ластик",
+        "kk": "Үстелдегі зат: өшіргіш"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Крупный план белого ластика на тетради со знаком «?».",
+          "kk": "Дәптер үстінде жатқан ақ өшіргіш, жанында «?» белгісі."
+        },
+        "alt": {
+          "ru": "Назови один ластик (eraser) через This is a / an.",
+          "kk": "Өшіргішті (eraser) This is a / an арқылы ата."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Слово eraser начинается с гласного звука [и] («ирейзэр»).",
+        "kk": "eraser сөзі дауысты [и] дыбысынан басталады («ирейзэр»)."
+      },
+      "hint": {
+        "ru": "Перед гласным звуком нужен мост «n» — an.",
+        "kk": "Дауысты дыбыстың алдында an қойылады."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "This is a eraser.",
+          "feedback": {
+            "ru": "Eraser начинается с гласного звука [и] — два гласных подряд неудобно произносить. Добавь букву n и выбери an.",
+            "kk": "Eraser дауысты [и] дыбысынан басталады. n әрпін қосып, an нұсқасын таңда."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "This is an eraser.",
+          "feedback": {
+            "ru": "Верно: перед гласным звуком в слове eraser ставим an.",
+            "kk": "Дұрыс: eraser дауысты дыбыстан басталғандықтан an қойылды."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "This is a book.",
+          "feedback": {
+            "ru": "Book — это книга. На картинке ластик (eraser). Выбери фразу со словом eraser.",
+            "kk": "Book — кітап. Суретте өшіргіш (eraser) тұр. eraser бар сөйлемді таңда."
+          }
+        }
+      ],
+      "correctId": "opt-b"
+    },
+    {
+      "id": "a0-13-s04",
+      "type": "choice",
+      "speaker": "Sam",
+      "prompt": {
+        "ru": "Теперь Сэм показывает на тетрадь. Какую фразу выбрать?",
+        "kk": "Енді Сэм дәптерді көрсетті. Қай сөйлемді таңдайсың?"
+      },
+      "english": "Object: notebook",
+      "speechText": "This is a notebook.",
+      "slowSpeechText": "This is ... a ... notebook.",
+      "translation": {
+        "ru": "Предмет: тетрадь",
+        "kk": "Зат: дәптер"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Открытая клетчатая тетрадь на столе клуба.",
+          "kk": "Клуб үстеліндегі ашық дәптер."
+        },
+        "alt": {
+          "ru": "Назови одну тетрадь (notebook) с правильным словом a или an.",
+          "kk": "Дәптерді (notebook) дұрыс a немесе an сөзімен ата."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Слово notebook начинается с согласного звука [н] («ноутбук»).",
+        "kk": "notebook сөзі дауыссыз [н] дыбысынан басталады («ноутбук»)."
+      },
+      "hint": {
+        "ru": "Согласный звук → короткое a (без n).",
+        "kk": "Дауыссыз дыбыс → қысқа a (n-сіз)."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "This is an notebook.",
+          "feedback": {
+            "ru": "Notebook начинается с согласного звука [н], поэтому an здесь лишнее. Выбери короткое a.",
+            "kk": "Notebook дауыссыз [н] дыбысынан басталады, сондықтан an артық. Қысқа a таңда."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "This is an apple.",
+          "feedback": {
+            "ru": "Apple — это яблоко. На столе лежит тетрадь (notebook).",
+            "kk": "Apple — алма. Үстелде дәптер (notebook) жатыр."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "This is a notebook.",
+          "feedback": {
+            "ru": "Верно: перед согласным звуком ставим a.",
+            "kk": "Дұрыс: дауыссыз дыбыстың алдында a қойылады."
+          }
+        }
+      ],
+      "correctId": "opt-c"
+    },
+    {
+      "id": "a0-13-s05",
+      "type": "choice",
+      "speaker": "Dana",
+      "prompt": {
+        "ru": "Повтор из прошлых уроков: на столе яблоко и синяя сумка Тима. Что верно?",
+        "kk": "Өткен сабақтарды қайталау: үстелде алма мен Тимнің көк сөмкесі. Қайсысы дұрыс?"
+      },
+      "english": "Table: apple + blue bag (Tim)",
+      "speechText": "This is an apple. It's his blue bag.",
+      "slowSpeechText": "This is ... an apple. ... It's ... his blue bag.",
+      "translation": {
+        "ru": "На столе: яблоко и его синяя сумка",
+        "kk": "Үстелде: алма және оның көк сөмкесі"
+      },
+      "visual": {
+        "scene": {
+          "ru": "На краю стола лежит красное яблоко, рядом синяя сумка с биркой «Tim».",
+          "kk": "Үстел шетінде қызыл алма, жанында «Tim» белгісі бар көк сөмке."
+        },
+        "alt": {
+          "ru": "Выбери верную пару фраз для яблока и синей сумки Тима.",
+          "kk": "Алма мен Тимнің көк сөмкесіне сай сөйлемді таңда."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Проверь оба правила: apple (гласный → an) и Tim (парень → his).",
+        "kk": "Екі ережені тексер: apple (дауысты → an) және Tim (ұл → his)."
+      },
+      "hint": {
+        "ru": "Ищи пару an apple + his blue bag.",
+        "kk": "an apple + his blue bag жұбын тап."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "an apple · his blue bag",
+          "feedback": {
+            "ru": "Верно: an перед гласным звуком apple и his для Тима.",
+            "kk": "Дұрыс: apple алдында an, ал Тим үшін his."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "a apple · his blue bag",
+          "feedback": {
+            "ru": "Владелец указан верно (his), но apple начинается с гласного звука — нужно an apple.",
+            "kk": "Иесі дұрыс (his), бірақ apple дауысты дыбыстан басталады — an apple керек."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "an apple · her blue bag",
+          "feedback": {
+            "ru": "С яблоком всё верно (an apple), но Тим — парень. Замени her на his.",
+            "kk": "Алма дұрыс (an apple), бірақ Тим — ұл бала. her орнына his қой."
+          }
+        }
+      ],
+      "correctId": "opt-a"
+    },
+    {
+      "id": "a0-13-s06",
+      "type": "order",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Собери фразу «Это яблоко» без перевода.",
+        "kk": "«Бұл алма» сөйлемін аудармасыз ретімен жина."
+      },
+      "english": "This · is · an · apple.",
+      "speechText": "This is an apple.",
+      "slowSpeechText": "This ... is ... an ... apple.",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Четыре плитки: an, apple., is, This.",
+          "kk": "Төрт тақтайша: an, apple., is, This."
+        },
+        "alt": {
+          "ru": "Расставь слова в нужном порядке.",
+          "kk": "Сөздерді дұрыс ретпен қой."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Схема: указание (This) → глагол (is) → an → предмет (apple.).",
+        "kk": "Реті: This → is → an → apple.."
+      },
+      "hint": {
+        "ru": "Не забудь, что an стоит прямо перед apple.",
+        "kk": "an сөзі дәл apple алдында тұрады."
+      },
+      "retryOnError": true,
+      "options": [
+        { "id": "p3", "text": "an" },
+        { "id": "p4", "text": "apple." },
+        { "id": "p2", "text": "is" },
+        { "id": "p1", "text": "This" }
+      ],
+      "correctOrder": ["p1", "p2", "p3", "p4"],
+      "errorFeedback": {
+        "ru": "Правильный порядок: This → is → an → apple.. Поставь This is в начало.",
+        "kk": "Дұрыс реті: This → is → an → apple.. This is сөздерін басына қой."
+      },
+      "successFeedback": {
+        "ru": "Фраза собрана: This is an apple.",
+        "kk": "Сөйлем дайын: This is an apple."
+      }
+    },
+    {
+      "id": "a0-13-s07",
+      "type": "roleplay",
+      "speaker": "Sam",
+      "prompt": {
+        "ru": "Назови вслух или напиши два предмета на столе: ручку и яблоко.",
+        "kk": "Үстелдегі екі затты ата не жаз: қалам мен алма."
+      },
+      "english": "Desk: pen + apple",
+      "speechText": "This is a pen. This is an apple.",
+      "slowSpeechText": "This is ... a pen. ... This is ... an apple.",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Вид сверху на стол: ручка и яблоко; кнопки голосовой самопроверки и текстового ответа.",
+          "kk": "Үстел үстінде қалам мен алма; дауыспен тексеру және мәтін өрістері."
+        },
+        "alt": {
+          "ru": "Опиши ручку (a pen) и яблоко (an apple) через This is.",
+          "kk": "Қалам (a pen) мен алманы (an apple) This is арқылы ата."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Введи две короткие фразы в поле: «This is a pen. This is an apple.»",
+        "kk": "Екі қысқа сөйлем жаз: «This is a pen. This is an apple.»"
+      },
+      "hint": {
+        "ru": "Pen начинается с согласного звука (a), apple — с гласного (an).",
+        "kk": "Pen — дауыссыз (a), apple — дауысты (an)."
+      },
+      "inputModes": ["voice-selfcheck", "text"],
+      "fictionalContext": {
+        "ru": "Ты делаешь быструю проверку предметов на учебном столе клуба.",
+        "kk": "Сен клубтың оқу үстеліндегі заттарды атайсың."
+      },
+      "sample": "This is a pen. This is an apple.",
+      "acceptedVariants": [
+        "This is a pen. This is an apple.",
+        "this is a pen this is an apple",
+        "This is an apple. This is a pen."
+      ],
+      "acceptablePattern": "^(this\\s+is\\s+a\\s+pen[.,!\\s]+this\\s+is\\s+an\\s+apple|this\\s+is\\s+an\\s+apple[.,!\\s]+this\\s+is\\s+a\\s+pen)[.!]?$",
+      "checklist": [
+        {
+          "id": "chk-1",
+          "label": {
+            "ru": "Перед pen поставил a (a pen)",
+            "kk": "pen алдына a қойдым (a pen)"
+          }
+        },
+        {
+          "id": "chk-2",
+          "label": {
+            "ru": "Перед apple поставил an (an apple)",
+            "kk": "apple алдына an қойдым (an apple)"
+          }
+        },
+        {
+          "id": "chk-3",
+          "label": {
+            "ru": "Оба предмета названы через This is",
+            "kk": "Екі затты да This is арқылы атадым"
+          }
+        }
+      ],
+      "selfCheckNote": {
+        "ru": "Сверь ответ с образцом. Оценка произношению без распознавания речи не ставится.",
+        "kk": "Жауапты үлгімен салыстыр. Дауысты танусыз айтылым бағаланбайды."
+      }
+    },
+    {
+      "id": "a0-13-s08",
+      "type": "recap",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Ты научился называть предметы на столе через This is и выбирать между a и an.",
+        "kk": "Сен This is арқылы үстелдегі заттарды атап, a мен an таңдауды жаттықтырдың."
+      },
+      "english": "This is a book. · This is an apple.",
+      "speechText": "This is a book. This is an apple.",
+      "slowSpeechText": "This is ... a book. ... This is ... an apple.",
+      "translation": {
+        "ru": "a перед согласным, an перед гласным",
+        "kk": "a дауыссыз алдында, an дауысты алдында"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Али раскладывает на столе книгу, ручку, телефон, тетрадь, яблоко и ластик; стрелка к a0-14.",
+          "kk": "Әли үстелге кітап, қалам, телефон, дәптер, алма және өшіргіш қойып, a0-14 сабағын көрсетеді."
+        },
+        "alt": {
+          "ru": "Итог от Али: This is, a/an и переход к уроку a0-14.",
+          "kk": "Әлидің қорытындысы: This is, a/an және a0-14 сабағына өту."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Слова урока: a book, a pen, a phone, a notebook, an apple, an eraser.",
+        "kk": "Сабақ сөздері: a book, a pen, a phone, a notebook, an apple, an eraser."
+      },
+      "hint": {
+        "ru": "В следующем уроке проверим догадки вопросом Is it…?",
+        "kk": "Келесі сабақта болжамды Is it…? сұрағымен тексереміз."
+      }
+    }
+  ],
+  "nextLessonId": "a0-14",
+  "tomorrow": {
+    "ru": "Завтра выбери два предмета на своём столе и назови их через This is a / an ___.",
+    "kk": "Ертең үстеліңдегі екі затты таңдап, оларды This is a / an ___ деп ата."
+  }
+}

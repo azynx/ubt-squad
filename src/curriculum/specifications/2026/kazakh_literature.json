@@ -1,0 +1,668 @@
+{
+  "id": "kazakh_literature@2026",
+  "subjectId": "kazakh_literature",
+  "program": "full_unt",
+  "specVersion": "2026",
+  "effectiveFrom": "2026",
+  "effectiveDatePrecision": "year",
+  "status": "active",
+  "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+  "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+  "sourceLanguage": "kk",
+  "variant": "standard",
+  "checkedOn": "2026-10-08",
+  "sections": [
+    {
+      "kind": "official_section",
+      "id": "kazakh_literature@2026/section/01",
+      "officialCode": "01",
+      "officialName": "Ежелгі дәуір әдебиеті",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+        "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/01",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/01",
+          "officialCode": "01",
+          "officialName": "«Алып Ер Тұңға», Орхон-Енисей ескерткіштері, «Күлтегін» жыры, Қорқыт «Байбөрі баласы Бамсы-Байрақ туралы жыр», Қорқыттың нақыл сөздері, Ахмет Йассауи «Даналық кітабы», Ж. Баласағұн «Құтты білік», Әл Фараби \"Қашықтасың туған жер\", \"Тіршілікте құрыштай бол төзімді\"",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "kazakh_literature@2026/section/02",
+      "officialCode": "02",
+      "officialName": "Халық ауыз әдебиеті",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+        "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/02",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/02",
+          "officialCode": "02",
+          "officialName": "«Керқұла атты Кендебай» ертегісі, «Аяз би» ертегісі,",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/03",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/02",
+          "officialCode": "03",
+          "officialName": "\"Қобыланды батыр\" жыры, \"Қыз Жібек\" жыры",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/04",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/02",
+          "officialCode": "04",
+          "officialName": "Майқы би мен Мөңке бидің шешендік сөздері, Әнет баба «Не арсыз. Не ғайып. Не даусыз», Төле би «Ердің бақыты – әйел», Әйтеке би «Қасқакөл дауы», Қазыбек би «Кім жақын? Не қымбат? Не қиын?», Сырым Датұлы «Балаби мен Сырым»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "kazakh_literature@2026/section/03",
+      "officialCode": "03",
+      "officialName": "Жыраулар поэзиясы",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+        "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/05",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/03",
+          "officialCode": "05",
+          "officialName": "Асан қайғы \"Асан қайғының жерге айтқан сыны\", Жиембет жырау «Еңсегей бойлы Ер Есім», Қазтуған жырау «Қазтуғанның қонысымен қоштасуы», Ақтамберді жырау «Күлдір-күлдір кісінетіп», «Балаларыма өсиет»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/06",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/03",
+          "officialCode": "06",
+          "officialName": "Шалкиіз жырау «Би Темірге бірінші толғауы» Доспамбет жырау \"Қоғалы көлдер, қом сулар\", \"Айналайын, Ақ Жайық\", Бұқар жырау «Тілек», «Әй, Абылай, Абылай», «Асқар таудың өлгені»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/07",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/03",
+          "officialCode": "07",
+          "officialName": "Ш. Қанайұлы «Зар Заман», С. Аронұлы «Сүйінбай мен Қатағанның айтысы», М. Мөңкеұлы «Үш қиян», «Сарыарқа», Нысанбай жырау «Кенесары-Наурызбай», Дулат Бабатайұлы \"О,Ақтан жас, Ақтан жас\"",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "kazakh_literature@2026/section/04",
+      "officialCode": "04",
+      "officialName": "ХІХ ғасыр әдебиеті",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+        "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/08",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/04",
+          "officialCode": "08",
+          "officialName": "М. Өтемісұлы «Махамбеттің Баймағамбетке айтқаны», «Мен, мен, мен едім», «Бағаналы терек»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/09",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/04",
+          "officialCode": "09",
+          "officialName": "Ш.Уәлиханов «Ыстықкөл күнделігі», С. Торайғыров \"Шығамын тірі болсам адам болып\", \"Шәкірт ойы\"",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/10",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/04",
+          "officialCode": "10",
+          "officialName": "Ы.Алтынсарин «Атымтай жомарт», «Қыпшақ Сейітқұл», «Дүние қалай етсең табылады»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/11",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/04",
+          "officialCode": "11",
+          "officialName": "А.Құнанбаев «Сегіз аяқ», «Өлең – сөздің патшасы, сөз сарасы», «Көңілім қайтты достан да, дұшпаннан да», «Сабырсыз, арсыз, еріншек», «Қалың елім, қазағым, қайран жұртым», «Болыс болдым, мінеки», «Лай суға май бітпес қой өткенге» өлеңдері, «Ескендір» поэмасы, \"Мен жазбаймын өлеңді ермек үшін\", \"Ғылым таппай мақтанба\" өлеңдері",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/12",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/04",
+          "officialCode": "12",
+          "officialName": "А. Құнанбаев қара сөздері: \"Бірінші сөз\", \"Жетінші сөз\", \"Отыз бірінші сөз\", «Он жетінші сөзі», «Отыз екінші сөзі», «Отыз үшінші сөзі»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "kazakh_literature@2026/section/05",
+      "officialCode": "05",
+      "officialName": "ХХ ғасырдың І жартысындағы әдебиет",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+        "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/13",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/05",
+          "officialCode": "13",
+          "officialName": "С. Сейфуллин «Сыр сандық», А. Байтұрсынұлы \"Егіннің бастары\", \"Адамдық диқаншысы\", Ж. Жабаев «Зілді бұйрық»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/14",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/05",
+          "officialCode": "14",
+          "officialName": "Ш. Құдайбердіұлы «Еңлік-Кебек» дастаны, «Жастарға», Ж. Аймауытов «Ақбілек», Қ. Аманжолов «Өзім туралы»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/15",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/05",
+          "officialCode": "15",
+          "officialName": "І. Жансүгіров «Құлагер», Б. Майлин «Шұғаның белгісі»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/16",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/05",
+          "officialCode": "16",
+          "officialName": "М. Жұмабаев «Батыр Баян», М. Дулатов «Бақытсыз Жамал», Ғ.Мүсірепов «Ұлпан»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "kazakh_literature@2026/section/06",
+      "officialCode": "06",
+      "officialName": "ХХ ғасырдың ІІ жартысындағы әдебиет",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+        "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/17",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/06",
+          "officialCode": "17",
+          "officialName": "Т. Айбергенов «Сағыныш», Б. Соқпақбаев \"Менің атым - Қожа\"",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/18",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/06",
+          "officialCode": "18",
+          "officialName": "Т. Ахтанов «Күй аңызы», Т. Молдағалиев «Бауырлар», М. Мақатаев «Аққулар ұйықтағанда»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/19",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/06",
+          "officialCode": "19",
+          "officialName": "М. Әуезов «Көксерек», С. Сарғасқаев «Тәмпіш қара», М.Шаханов «Нарынқұм зауалы»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/20",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/06",
+          "officialCode": "20",
+          "officialName": "С. Мұратбеков \"Жусан иісі\", О. Бөкей \"Тортай мінер ақбоз ат\", Б.Момышұлы «Ұшқан ұя», Д. Исабеков «Әпке» драмасы",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/21",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/06",
+          "officialCode": "21",
+          "officialName": "М. Әуезов «Абай жолы» роман-эпопеясы, І. Есенберлин «Қаһар» Ә. Кекілбаев «Аңыздың ақыры»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/22",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/06",
+          "officialCode": "22",
+          "officialName": "М. Мағауин «Шақан-шері», Қ. Қайсенов «Жау тылындағы бала» Қ. Жұмаділов «Тағдыр», Ш. Айтматов «Алғашқы ұстаз»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "kazakh_literature@2026/section/07",
+      "officialCode": "07",
+      "officialName": "Қазіргі заман әдебиеті",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+        "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/23",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/07",
+          "officialCode": "23",
+          "officialName": "Ш. Мұртаза «Тәуекел той», Т. Әбдіков «Қонақтар», Ұ. Есдәулетов «Біз",
+          "sourceReview": "unresolved",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/24",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/07",
+          "officialCode": "24",
+          "officialName": "тТү. рНкұілремрамғіазм»б етов \"Анасын сағынған бала\", Н. Ақыш \"Нағыз әже қайда\",",
+          "sourceReview": "unresolved",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/25",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/07",
+          "officialCode": "25",
+          "officialName": "Р. Мұқанова «Мәңгілік бала бейне», А. Алтай \"Прописка\", Қ.Әбдіқадыров «Қажымұқан»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/26",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/07",
+          "officialCode": "26",
+          "officialName": "М. Қабанбай \"Бауыр\", Ж. Сахиев «Айдағы жасырынбақ»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/27",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/07",
+          "officialCode": "27",
+          "officialName": "Ш.Құсайынов «Томирис», Ж. Сахиев «Дабыл», А. Сүлейменов «Бесатар»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/28",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/07",
+          "officialCode": "28",
+          "officialName": "С. Елубай «Жалған дүние», Т. Әсемқұлов «Бекторының қазынасы»",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/29",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/07",
+          "officialCode": "29",
+          "officialName": "Қ. Мұхамбетқалиұлы \"Тар кезең\"",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "kazakh_literature@2026/section/08",
+      "officialCode": "08",
+      "officialName": "Көркем шығарма үзіндісімен жұмыс",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+        "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "kazakh_literature@2026/topic/30",
+          "subjectId": "kazakh_literature",
+          "specId": "kazakh_literature@2026",
+          "sectionId": "kazakh_literature@2026/section/08",
+          "officialCode": "30",
+          "officialName": "Көркем шығарма үзіндісімен жұмыс",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+            "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+            "page": 2,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    }
+  ],
+  "questionCount": 40,
+  "questionFormats": [
+    {
+      "format": "single_choice",
+      "count": 25,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+        "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "context_single_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+        "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "matching",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+        "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "multiple_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+        "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    }
+  ],
+  "difficultyDistribution": {
+    "easy": 50,
+    "medium": 30,
+    "hard": 20,
+    "unit": "percent",
+    "provenance": {
+      "sourceUrl": "https://testcenter.kz/wp-content/uploads/2026/04/30_%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96.pdf",
+      "sourceSha256": "34d8609b8dcf80f6e6e835a8b2253c247b4ba87ffa98abe34bb72c0b8c848347",
+      "page": 2,
+      "checkedOn": "2026-10-08"
+    }
+  },
+  "notes": [
+    "Official wording transcribed from the pinned NTC PDF; whitespace and legacy font glyphs normalized.",
+    "Internal skills, prerequisites and learning estimates are SQUAD pedagogy, not NTC claims.",
+    "Rows 23/24 overlap in the official PDF. Transcription retained as unresolved; content generation is blocked for these rows pending source clarification."
+  ]
+}

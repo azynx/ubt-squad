@@ -1,0 +1,4 @@
+import { historyKit } from '../facts';
+
+// Generated from the checked fact tables in ../facts (topics 33–47).
+export const questions = historyKit.questions(['33', '34', '35', '36', '37', '38', '39', '40', '41', '42', '43', '44', '45', '46', '47']);

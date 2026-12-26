@@ -1,0 +1,120 @@
+.edu-root .edu-studio-frame.ed-focus {
+  container-type:inline-size; grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr;
+  min-height:0; border-radius:24px; background:#f7f8ff; color:#121a32;
+}
+.deck-body {padding:clamp(12px,2cqw,28px);min-width:0}
+.deck-nav,.deck-filters,.deck-toolbar,.deck-copy>div,.deck-foot,.deck-toolbar label,
+.ed-focus :is(.deck-nav,.deck-filters,.deck-copy,.deck-empty) button,.deck-foot b {
+  display:flex;align-items:center;gap:8px
+}
+:where(.ed-focus) :where(.deck-nav,.deck-filters,.deck-copy,.deck-empty,.deck-card) button {
+  color:inherit;font:inherit;font-weight:800;cursor:pointer;min-height:44px;
+  border:0;background:transparent;border-radius:14px;padding:0 14px;transition:background .2s,transform .2s
+}
+.ed-focus :is(.deck-nav,.deck-body) button:active {transform:scale(.96)}
+.ed-focus :is(.deck-nav,.deck-body) button:focus-visible {outline:3px solid #3578ff;outline-offset:-3px}
+.deck-nav,.deck-filters {overflow-x:auto;scrollbar-width:thin;white-space:nowrap;gap:4px;font-size:14px}
+.deck-nav {padding:12px 2cqw;background:white;border-bottom:1px solid #dce1ee}
+.deck-nav button:hover,.deck-filters button:hover {background:#e6ebff}
+.deck-nav button[aria-current] {background:#ffe063;box-shadow:inset 0 -3px #edb235}
+.deck-nav .deck-pro {margin-left:auto;color:#84440b;background:#fff2c9}
+.deck-hero {
+  background:radial-gradient(ellipse at 82% 65%,#3758ac,transparent 48%),linear-gradient(110deg,#101a36,#162756 66%,#242561);
+  position:relative;isolation:isolate;overflow:hidden;border-radius:22px;color:#fff;
+}
+.deck-hero:before {content:'';position:absolute;inset:0;background:radial-gradient(#ffffff80 1px,transparent 1.4px) 0 0/41px 41px;mask-image:linear-gradient(90deg,transparent 25%,black);z-index:-1}
+.deck-copy {padding:clamp(22px,3cqw,42px);font-size:14px}
+.deck-copy small {color:#9cf6ec;font-weight:900;letter-spacing:.23em}
+.deck-copy h1 {font:800 clamp(26px,3.55cqw,54px)/1.2 Unbounded,Manrope,sans-serif;letter-spacing:-.04em;color:white;margin:9px 0}
+.deck-copy em {color:#ffdf60;font-style:normal}
+.deck-copy p {font-weight:650;color:#d4e1ff;margin:0 0 20px}
+.deck-copy button:first-child {background:#ffdf60;color:#101a36;box-shadow:0 4px #cd8736}
+.deck-copy button+button {border:1px solid #ffffff60;background:#ffffff12}
+.deck-copy button:hover {transform:translateY(-2px);filter:brightness(1.13)}
+.deck-sky {position:absolute;height:100%;width:46%;right:1%;top:0;z-index:-1}
+.deck-flight {animation:deck-float 4s ease-in-out infinite}
+.deck-toolbar {margin:19px 0;justify-content:space-between;flex-wrap:wrap}
+.deck-filters button[aria-pressed=true],.deck-empty button {background:#151f39;color:white}
+.deck-toolbar label {border:1px solid #ccd2e1;padding:0 12px;border-radius:14px;background:white;flex:1;max-width:270px;min-width:155px}
+.deck-toolbar label:focus-within {outline:2px solid #4575ff}
+.deck-toolbar input {min-width:110px;width:100%;height:44px;font-size:15px;background:transparent;border:none;color:#172138;outline:0}
+.deck-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;padding-bottom:6px}
+.deck-card {
+  --cover:#ffcbad;position:relative;border-radius:22px;grid-column:span 2;
+  background:linear-gradient(125deg,#ffffff47,transparent 60%),var(--cover);border:2px solid #151e34;
+  box-shadow:0 5px #151e34;animation:deck-rise .44s cubic-bezier(.2,.75,.28,1) backwards;
+  transition:transform .22s,box-shadow .22s;container-type:inline-size
+}
+.deck-card:nth-child(3n+2) {--cover:#b6ebea}
+.deck-card:nth-child(3n) {--cover:#cbd6ff}
+.deck-grid[data-mine=true] .deck-card[data-featured=true] {grid-column:span 3}
+.deck-grid .deck-card[data-id=math] {--cover:#ffda50}
+.deck-grid .deck-card[data-id=physics] {--cover:#c8adff}
+.deck-grid .deck-card[data-id=history] {--cover:#99d7ff}
+.deck-grid .deck-card[data-id=math_literacy] {--cover:#89e7be}
+.deck-grid .deck-card[data-id=reading_literacy] {--cover:#ffaecd}
+.deck-card .deck-open {display:flex;align-items:flex-start;text-align:left;flex-direction:column;width:100%;height:100%;padding:clamp(16px,5cqw,26px);position:relative;isolation:isolate;overflow:hidden;border-radius:20px}
+.deck-tag {font-size:12px;background:#ffffff9c;padding:5px 11px;border-radius:100px;border:1px solid}
+.deck-card .deck-pin {position:absolute;right:5px;top:5px;display:grid;place-items:center;padding:0;width:44px}
+.deck-card .deck-pin:hover,.deck-card .deck-pin[aria-pressed=true] {background:#ffffff86}
+.deck-open strong {font:800 clamp(18px,5.5cqw,30px)/1.2 Manrope,sans-serif;letter-spacing:-.03em;margin:26px 0 6px;width:65%;overflow-wrap:anywhere}
+.deck-meta {font-size:13px;opacity:.85;margin-bottom:23px}
+.deck-foot {margin-top:auto;width:100%;font-size:13px;gap:18px}
+.deck-foot>span {flex:1}
+.deck-track {display:block;height:7px;background:#151e3428;border-radius:9px;margin-top:6px;overflow:hidden}
+.deck-track i {display:block;background:#161f39;height:100%;animation:deck-grow .7s ease-out;transform-origin:left}
+.deck-foot b {background:#151e34;color:white;padding:0 14px;height:41px;border-radius:13px}
+.deck-art {position:absolute;z-index:-1;right:7%;top:43%;width:28%;max-width:143px;aspect-ratio:1;transform:translateY(-50%) rotate(9deg);transition:transform .42s cubic-bezier(.23,1.55,.38,1);background:radial-gradient(circle,#ffffff6b 58%,transparent 59%);border:1px dashed #151e3466;border-radius:50%}
+.deck-art svg {width:100%;height:100%;filter:drop-shadow(3px 5px 0 #18224633)}
+.deck-art:before,.deck-art:after {content:'✦';position:absolute;font-size:22px;left:-5%;top:0}
+.deck-art:after {left:84%;top:74%;font-size:17px}
+.deck-empty {padding:30px 0;text-align:center}
+.deck-empty button {margin:18px auto}
+@media (hover:hover) {
+  .deck-card:hover {transform:translateY(-4px);box-shadow:0 9px #151e34}
+  .deck-open:hover .deck-art {transform:translateY(-53%) rotate(-5deg) scale(1.09)}
+  .deck-open:hover b {background:#343d74}
+}
+@keyframes deck-rise {from {opacity:0;transform:translateY(15px)}}
+@keyframes deck-grow {from {transform:scaleX(0)}}
+@keyframes deck-float {50% {transform:translate(6px,-7px)}}
+@container (max-width:875px) {
+  .deck-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .deck-grid .deck-card,.deck-grid[data-mine=true] .deck-card[data-featured=true] {grid-column:span 1}
+  .deck-toolbar label {max-width:none}
+  .deck-filters {width:100%}
+}
+@container (max-width:650px) {
+  .deck-grid {grid-template-columns:minmax(0,1fr)}
+  .deck-nav,.deck-filters {font-size:13px;scrollbar-width:none;mask-image:linear-gradient(90deg,black 94%,transparent);padding-right:20px}
+  .deck-grid .deck-card {max-width:100%}
+  .deck-nav button,.deck-filters button {padding:0 10px}
+  .deck-copy {padding:18px 14px;font-size:12px}
+  .deck-copy h1 {max-width:64%;font-size:clamp(21px,5.8cqw,31px)}
+  .deck-copy small {font-size:9px}
+  .deck-copy>div {flex-wrap:wrap;gap:6px}
+  .deck-copy button {padding:0 9px;gap:4px}
+  .deck-copy p {margin-bottom:14px}
+  .deck-sky {width:56%;right:-7%;height:64%}
+  .deck-toolbar {margin:12px 0}
+  .deck-open strong {margin-top:14px}
+  .deck-meta {margin-bottom:16px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .edu-root .ed-focus :is(.deck-body,.deck-nav) * {animation:none;transition:none}
+}
+
+.ed-focus .deck-nav button {padding-inline:clamp(8px,1.15cqw,15px)}
+.deck-card .deck-art {top:40%;max-width:122px}
+.deck-path .edu-path-topbar {background:linear-gradient(110deg,#fff5c8,#eef1ff);padding:14px 18px;flex-wrap:wrap;gap:12px}
+.deck-grades {display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:12px 16px;background:white;border-bottom:1px solid #eceef5}
+.deck-path :is(.edu-path-topbar,.deck-grades) button {min-height:44px;min-width:44px;border-radius:14px;transition:transform .2s}
+.deck-path .deck-grades .edu-chip {padding:0 8px}
+.deck-path :is(.deck-grades .edu-chip[aria-pressed=true],.edu-chip--active) {background:#171f39;color:#ffdf60;box-shadow:0 3px #ffcd47}
+.deck-path .deck-grades .edu-btn {background:#ffdf60;color:#151e34;border:1px solid #151e34;box-shadow:0 2px #151e34}
+@media(max-width:600px) {
+  .deck-path .edu-path-topbar {position:static;padding:12px}
+  .deck-path .deck-grades {padding:10px;gap:4px}
+  .deck-path .deck-grades .edu-chip {flex:1}
+  .deck-path .deck-grades .edu-btn {flex:auto}
+}

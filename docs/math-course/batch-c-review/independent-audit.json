@@ -1,0 +1,1035 @@
+{
+  "implementation": "independent Python AST interpreter; no eval",
+  "records": 320,
+  "assessmentsChecked": 256,
+  "errors": [],
+  "factoryFileSha256": "91610a2a893e2cb212bcdf469a9436ff5a1e0114e4ab41199f5a9f46c948dfb5",
+  "fileDigestEncoding": "UTF-8 with LF line endings",
+  "editorialApproval": false,
+  "answers": [
+    {
+      "id": "cf_math_c_linear_inequalities_03_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_c_linear_inequalities_04_v1",
+      "answer": -3.0
+    },
+    {
+      "id": "cf_math_c_linear_inequalities_05_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_c_linear_inequalities_06_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_c_linear_inequalities_07_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_c_linear_inequalities_08_v1",
+      "answer": 13
+    },
+    {
+      "id": "cf_math_c_linear_inequalities_09_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_linear_inequalities_10_v1",
+      "answer": 16
+    },
+    {
+      "id": "cf_math_c_quadratic_inequalities_03_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_c_quadratic_inequalities_04_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_quadratic_inequalities_05_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_c_quadratic_inequalities_06_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_c_quadratic_inequalities_07_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_quadratic_inequalities_08_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_c_quadratic_inequalities_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_c_quadratic_inequalities_10_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_interval_method_03_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_c_interval_method_04_v1",
+      "answer": -1
+    },
+    {
+      "id": "cf_math_c_interval_method_05_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_interval_method_06_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_c_interval_method_07_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_interval_method_08_v1",
+      "answer": -1
+    },
+    {
+      "id": "cf_math_c_interval_method_09_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_c_interval_method_10_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_rational_inequalities_03_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_rational_inequalities_04_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_c_rational_inequalities_05_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_c_rational_inequalities_06_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_rational_inequalities_07_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_rational_inequalities_08_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_c_rational_inequalities_09_v1",
+      "answer": -3
+    },
+    {
+      "id": "cf_math_c_rational_inequalities_10_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_irrational_inequalities_03_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_c_irrational_inequalities_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_c_irrational_inequalities_05_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_c_irrational_inequalities_06_v1",
+      "answer": 16
+    },
+    {
+      "id": "cf_math_c_irrational_inequalities_07_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_c_irrational_inequalities_08_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_irrational_inequalities_09_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_c_irrational_inequalities_10_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_exponential_inequalities_03_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_exponential_inequalities_04_v1",
+      "answer": -2
+    },
+    {
+      "id": "cf_math_c_exponential_inequalities_05_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_exponential_inequalities_06_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_exponential_inequalities_07_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_exponential_inequalities_08_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_c_exponential_inequalities_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_c_exponential_inequalities_10_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequalities_03_v1",
+      "answer": 8
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequalities_04_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequalities_05_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequalities_06_v1",
+      "answer": 100
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequalities_07_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequalities_08_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequalities_09_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequalities_10_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_trig_inequalities_03_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_c_trig_inequalities_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_c_trig_inequalities_05_v1",
+      "answer": 120
+    },
+    {
+      "id": "cf_math_c_trig_inequalities_06_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_c_trig_inequalities_07_v1",
+      "answer": 180
+    },
+    {
+      "id": "cf_math_c_trig_inequalities_08_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_trig_inequalities_09_v1",
+      "answer": 120
+    },
+    {
+      "id": "cf_math_c_trig_inequalities_10_v1",
+      "answer": 90
+    },
+    {
+      "id": "cf_math_c_linear_inequality_systems_03_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_linear_inequality_systems_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_c_linear_inequality_systems_05_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_linear_inequality_systems_06_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_linear_inequality_systems_07_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_linear_inequality_systems_08_v1",
+      "answer": -1
+    },
+    {
+      "id": "cf_math_c_linear_inequality_systems_09_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_c_linear_inequality_systems_10_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_03_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_04_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_05_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_06_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_07_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_08_v1",
+      "answer": -3
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_10_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_nonlinear_inequality_systems_03_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_nonlinear_inequality_systems_04_v1",
+      "answer": -3
+    },
+    {
+      "id": "cf_math_c_nonlinear_inequality_systems_05_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_nonlinear_inequality_systems_06_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_nonlinear_inequality_systems_07_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_nonlinear_inequality_systems_08_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_c_nonlinear_inequality_systems_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_c_nonlinear_inequality_systems_10_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_exponential_inequality_systems_03_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_c_exponential_inequality_systems_04_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_exponential_inequality_systems_05_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_c_exponential_inequality_systems_06_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_exponential_inequality_systems_07_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_c_exponential_inequality_systems_08_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_c_exponential_inequality_systems_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_c_exponential_inequality_systems_10_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequality_systems_03_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequality_systems_04_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequality_systems_05_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequality_systems_06_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequality_systems_07_v1",
+      "answer": 12
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequality_systems_08_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequality_systems_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_c_logarithmic_inequality_systems_10_v1",
+      "answer": 9
+    },
+    {
+      "id": "cf_math_c_arithmetic_progression_03_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_arithmetic_progression_04_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_arithmetic_progression_05_v1",
+      "answer": -4
+    },
+    {
+      "id": "cf_math_c_arithmetic_progression_06_v1",
+      "answer": 20
+    },
+    {
+      "id": "cf_math_c_arithmetic_progression_07_v1",
+      "answer": -4
+    },
+    {
+      "id": "cf_math_c_arithmetic_progression_08_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_c_arithmetic_progression_09_v1",
+      "answer": 10.0
+    },
+    {
+      "id": "cf_math_c_arithmetic_progression_10_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_c_arithmetic_nth_term_03_v1",
+      "answer": 19
+    },
+    {
+      "id": "cf_math_c_arithmetic_nth_term_04_v1",
+      "answer": 19
+    },
+    {
+      "id": "cf_math_c_arithmetic_nth_term_05_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_c_arithmetic_nth_term_06_v1",
+      "answer": 550
+    },
+    {
+      "id": "cf_math_c_arithmetic_nth_term_07_v1",
+      "answer": 11.0
+    },
+    {
+      "id": "cf_math_c_arithmetic_nth_term_08_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_c_arithmetic_nth_term_09_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_c_arithmetic_nth_term_10_v1",
+      "answer": 35
+    },
+    {
+      "id": "cf_math_c_arithmetic_sum_03_v1",
+      "answer": 130.0
+    },
+    {
+      "id": "cf_math_c_arithmetic_sum_04_v1",
+      "answer": 36.0
+    },
+    {
+      "id": "cf_math_c_arithmetic_sum_05_v1",
+      "answer": 0.0
+    },
+    {
+      "id": "cf_math_c_arithmetic_sum_06_v1",
+      "answer": 180.0
+    },
+    {
+      "id": "cf_math_c_arithmetic_sum_07_v1",
+      "answer": 2000.0
+    },
+    {
+      "id": "cf_math_c_arithmetic_sum_08_v1",
+      "answer": 49.0
+    },
+    {
+      "id": "cf_math_c_arithmetic_sum_09_v1",
+      "answer": 45.0
+    },
+    {
+      "id": "cf_math_c_arithmetic_sum_10_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_c_geometric_progression_03_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_c_geometric_progression_04_v1",
+      "answer": -4.0
+    },
+    {
+      "id": "cf_math_c_geometric_progression_05_v1",
+      "answer": 10.0
+    },
+    {
+      "id": "cf_math_c_geometric_progression_06_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_c_geometric_progression_07_v1",
+      "answer": 1.0
+    },
+    {
+      "id": "cf_math_c_geometric_progression_08_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_c_geometric_progression_09_v1",
+      "answer": 6.0
+    },
+    {
+      "id": "cf_math_c_geometric_progression_10_v1",
+      "answer": -3.0
+    },
+    {
+      "id": "cf_math_c_geometric_nth_term_03_v1",
+      "answer": 96
+    },
+    {
+      "id": "cf_math_c_geometric_nth_term_04_v1",
+      "answer": 40
+    },
+    {
+      "id": "cf_math_c_geometric_nth_term_05_v1",
+      "answer": 64
+    },
+    {
+      "id": "cf_math_c_geometric_nth_term_06_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_c_geometric_nth_term_07_v1",
+      "answer": 0.9999999999999998
+    },
+    {
+      "id": "cf_math_c_geometric_nth_term_08_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_c_geometric_nth_term_09_v1",
+      "answer": 192
+    },
+    {
+      "id": "cf_math_c_geometric_nth_term_10_v1",
+      "answer": 192
+    },
+    {
+      "id": "cf_math_c_geometric_sum_03_v1",
+      "answer": 31.0
+    },
+    {
+      "id": "cf_math_c_geometric_sum_04_v1",
+      "answer": 21
+    },
+    {
+      "id": "cf_math_c_geometric_sum_05_v1",
+      "answer": 11
+    },
+    {
+      "id": "cf_math_c_geometric_sum_06_v1",
+      "answer": 700
+    },
+    {
+      "id": "cf_math_c_geometric_sum_07_v1",
+      "answer": 120
+    },
+    {
+      "id": "cf_math_c_geometric_sum_08_v1",
+      "answer": 42
+    },
+    {
+      "id": "cf_math_c_geometric_sum_09_v1",
+      "answer": -10
+    },
+    {
+      "id": "cf_math_c_geometric_sum_10_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_infinite_geometric_sum_03_v1",
+      "answer": 16.0
+    },
+    {
+      "id": "cf_math_c_infinite_geometric_sum_04_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_c_infinite_geometric_sum_05_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_c_infinite_geometric_sum_06_v1",
+      "answer": 24.0
+    },
+    {
+      "id": "cf_math_c_infinite_geometric_sum_07_v1",
+      "answer": 13.499999999999998
+    },
+    {
+      "id": "cf_math_c_infinite_geometric_sum_08_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_c_infinite_geometric_sum_09_v1",
+      "answer": 15.0
+    },
+    {
+      "id": "cf_math_c_infinite_geometric_sum_10_v1",
+      "answer": 12
+    },
+    {
+      "id": "cf_math_c_progression_modeling_03_v1",
+      "answer": 290
+    },
+    {
+      "id": "cf_math_c_progression_modeling_04_v1",
+      "answer": 64.00000000000001
+    },
+    {
+      "id": "cf_math_c_progression_modeling_05_v1",
+      "answer": 11
+    },
+    {
+      "id": "cf_math_c_progression_modeling_06_v1",
+      "answer": 175.0
+    },
+    {
+      "id": "cf_math_c_progression_modeling_07_v1",
+      "answer": 200
+    },
+    {
+      "id": "cf_math_c_progression_modeling_08_v1",
+      "answer": 10.0
+    },
+    {
+      "id": "cf_math_c_progression_modeling_09_v1",
+      "answer": 1.5625
+    },
+    {
+      "id": "cf_math_c_progression_modeling_10_v1",
+      "answer": 2310.0
+    },
+    {
+      "id": "cf_math_c_function_domain_range_03_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_function_domain_range_04_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_c_function_domain_range_05_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_function_domain_range_06_v1",
+      "answer": 9
+    },
+    {
+      "id": "cf_math_c_function_domain_range_07_v1",
+      "answer": 16
+    },
+    {
+      "id": "cf_math_c_function_domain_range_08_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_c_function_domain_range_09_v1",
+      "answer": -2
+    },
+    {
+      "id": "cf_math_c_function_domain_range_10_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_c_function_graphs_03_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_function_graphs_04_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_c_function_graphs_05_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_c_function_graphs_06_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_c_function_graphs_07_v1",
+      "answer": 7.0
+    },
+    {
+      "id": "cf_math_c_function_graphs_08_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_c_function_graphs_09_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_c_function_graphs_10_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_function_transformations_03_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_function_transformations_04_v1",
+      "answer": -2
+    },
+    {
+      "id": "cf_math_c_function_transformations_05_v1",
+      "answer": -7
+    },
+    {
+      "id": "cf_math_c_function_transformations_06_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_c_function_transformations_07_v1",
+      "answer": 12
+    },
+    {
+      "id": "cf_math_c_function_transformations_08_v1",
+      "answer": -4
+    },
+    {
+      "id": "cf_math_c_function_transformations_09_v1",
+      "answer": -5
+    },
+    {
+      "id": "cf_math_c_function_transformations_10_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_c_derivative_meaning_03_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_c_derivative_meaning_04_v1",
+      "answer": 8
+    },
+    {
+      "id": "cf_math_c_derivative_meaning_05_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_derivative_meaning_06_v1",
+      "answer": 20
+    },
+    {
+      "id": "cf_math_c_derivative_meaning_07_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_c_derivative_meaning_08_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_c_derivative_meaning_09_v1",
+      "answer": -0.30000000000000004
+    },
+    {
+      "id": "cf_math_c_derivative_meaning_10_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_derivative_rules_03_v1",
+      "answer": 8
+    },
+    {
+      "id": "cf_math_c_derivative_rules_04_v1",
+      "answer": 12
+    },
+    {
+      "id": "cf_math_c_derivative_rules_05_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_c_derivative_rules_06_v1",
+      "answer": 23
+    },
+    {
+      "id": "cf_math_c_derivative_rules_07_v1",
+      "answer": 0.25
+    },
+    {
+      "id": "cf_math_c_derivative_rules_08_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_c_derivative_rules_09_v1",
+      "answer": -0.25
+    },
+    {
+      "id": "cf_math_c_derivative_rules_10_v1",
+      "answer": 33
+    },
+    {
+      "id": "cf_math_c_tangent_line_03_v1",
+      "answer": -9
+    },
+    {
+      "id": "cf_math_c_tangent_line_04_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_tangent_line_05_v1",
+      "answer": -8
+    },
+    {
+      "id": "cf_math_c_tangent_line_06_v1",
+      "answer": 14.4
+    },
+    {
+      "id": "cf_math_c_tangent_line_07_v1",
+      "answer": 1.0
+    },
+    {
+      "id": "cf_math_c_tangent_line_08_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_c_tangent_line_09_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_c_tangent_line_10_v1",
+      "answer": -9
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_03_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_05_v1",
+      "answer": 9
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_06_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_07_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_08_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_09_v1",
+      "answer": 9
+    },
+    {
+      "id": "cf_math_c_monotonicity_extrema_10_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_c_optimization_modeling_03_v1",
+      "answer": 36
+    },
+    {
+      "id": "cf_math_c_optimization_modeling_04_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_c_optimization_modeling_05_v1",
+      "answer": 16
+    },
+    {
+      "id": "cf_math_c_optimization_modeling_06_v1",
+      "answer": 200
+    },
+    {
+      "id": "cf_math_c_optimization_modeling_07_v1",
+      "answer": 25.0
+    },
+    {
+      "id": "cf_math_c_optimization_modeling_08_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_optimization_modeling_09_v1",
+      "answer": 12
+    },
+    {
+      "id": "cf_math_c_optimization_modeling_10_v1",
+      "answer": 40
+    },
+    {
+      "id": "cf_math_c_antiderivative_integral_03_v1",
+      "answer": 8
+    },
+    {
+      "id": "cf_math_c_antiderivative_integral_04_v1",
+      "answer": 12
+    },
+    {
+      "id": "cf_math_c_antiderivative_integral_05_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_c_antiderivative_integral_06_v1",
+      "answer": 12
+    },
+    {
+      "id": "cf_math_c_antiderivative_integral_07_v1",
+      "answer": 18
+    },
+    {
+      "id": "cf_math_c_antiderivative_integral_08_v1",
+      "answer": 16
+    },
+    {
+      "id": "cf_math_c_antiderivative_integral_09_v1",
+      "answer": 0.0
+    },
+    {
+      "id": "cf_math_c_antiderivative_integral_10_v1",
+      "answer": 10
+    },
+    {
+      "id": "cf_math_c_area_under_graph_03_v1",
+      "answer": 9
+    },
+    {
+      "id": "cf_math_c_area_under_graph_04_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_c_area_under_graph_05_v1",
+      "answer": 9
+    },
+    {
+      "id": "cf_math_c_area_under_graph_06_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_c_area_under_graph_07_v1",
+      "answer": 10.666666666666668
+    },
+    {
+      "id": "cf_math_c_area_under_graph_08_v1",
+      "answer": 9.0
+    },
+    {
+      "id": "cf_math_c_area_under_graph_09_v1",
+      "answer": 20
+    },
+    {
+      "id": "cf_math_c_area_under_graph_10_v1",
+      "answer": 1.3333333333333335
+    },
+    {
+      "id": "cf_math_c_applied_equation_models_03_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_c_applied_equation_models_04_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_c_applied_equation_models_05_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_c_applied_equation_models_06_v1",
+      "answer": 21.999999999999996
+    },
+    {
+      "id": "cf_math_c_applied_equation_models_07_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_c_applied_equation_models_08_v1",
+      "answer": 6800.0
+    },
+    {
+      "id": "cf_math_c_applied_equation_models_09_v1",
+      "answer": 5000.0
+    },
+    {
+      "id": "cf_math_c_applied_equation_models_10_v1",
+      "answer": 3.3333333333333335
+    }
+  ]
+}

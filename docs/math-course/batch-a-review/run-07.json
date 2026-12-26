@@ -1,0 +1,184 @@
+{
+  "run": 7,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/scientific_notation",
+      "name": "Санның стандарт түрі"
+    },
+    {
+      "skillId": "math@2026/skill/trig_ratios",
+      "name": "Синус, косинус және тангенс"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_a_trig_ratios_05_v1",
+      "revision": 2,
+      "contentDigest": "459d757d3ee6fa0e48350ac7954b5f43e68641b4edc690efcad34c8e26a7a3aa"
+    },
+    {
+      "id": "cf_math_a_trig_ratios_08_v1",
+      "revision": 2,
+      "contentDigest": "f20bc1ac4fd701cd46917a9dcb82dd7bbacd437317e03775a18e9beed84b50d9"
+    },
+    {
+      "id": "cf_math_a_trig_ratios_09_v1",
+      "revision": 2,
+      "contentDigest": "c23b5392d10711934c168ede16383de0d48b6c8f681dd5c475504398a4fd01bb"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_a_trig_ratios_01_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_a_trig_ratios_02_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_a_trig_ratios_03_v1",
+      "type": "triangle"
+    },
+    {
+      "id": "cf_math_a_trig_ratios_09_v1",
+      "type": "triangle"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_a_scientific_notation_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "88e77618035df8cc1f2791b97577f9ab047ea89cccbeb393351e9062b9969207"
+    },
+    {
+      "id": "cf_math_a_scientific_notation_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "bca7e72749816f2026796f0a6eff139f21753ede3b0a232d8dace97bda86b924"
+    },
+    {
+      "id": "cf_math_a_scientific_notation_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2066cccac5250d388e27237979236e00bf043e29d85ae7a6890107360c1ae845"
+    },
+    {
+      "id": "cf_math_a_scientific_notation_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8eb4c3443ec7c0e4f19c5da785cc4edd04171871a89c0dfe079b0e45c22833cb"
+    },
+    {
+      "id": "cf_math_a_scientific_notation_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "30c2f11b095054c38f3ec5d10097688c8f2120de57eb817ef1e2fbe41a2cd5b7"
+    },
+    {
+      "id": "cf_math_a_scientific_notation_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a65a05e8a720a75d13b1dfff0d0f7766810f8fcbe14d298ce6d1fc516388b072"
+    },
+    {
+      "id": "cf_math_a_scientific_notation_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "894dd93cf10e9fa4d18f0b67ba09041a03d4d3961e4679cc4ab5eebf970952fd"
+    },
+    {
+      "id": "cf_math_a_scientific_notation_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a3370c895d265f7dfd30c3885518d05b5303296ce0691d068385272fed5b55cf"
+    },
+    {
+      "id": "cf_math_a_scientific_notation_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "691bcf8c19a2089de6c759e73a16720f0c6d2ef414af8bfa285093513471479f"
+    },
+    {
+      "id": "cf_math_a_scientific_notation_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3a822ed990c3c45366cfc7923c2ba79113ebeb2a2fe3a47b42edd2b207c6fe6b"
+    },
+    {
+      "id": "cf_math_a_trig_ratios_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ab8cac362bf31a3f4e8861801138fa32224213a542103b96f32f9db8aa9f9975"
+    },
+    {
+      "id": "cf_math_a_trig_ratios_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "31ce10f3ebdced50f1ffd4fcd94808f6eeba8b245aae03801ec4e15bfd2c4516"
+    },
+    {
+      "id": "cf_math_a_trig_ratios_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b2e3599ab3a098c2cf958de37854b73ed85dfd238366a972f949fa711b78c65f"
+    },
+    {
+      "id": "cf_math_a_trig_ratios_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ddb92b2870b7c9081e103d0e9913837f83b0d085d47a52b3b6ec32e22cfe2969"
+    },
+    {
+      "id": "cf_math_a_trig_ratios_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "459d757d3ee6fa0e48350ac7954b5f43e68641b4edc690efcad34c8e26a7a3aa"
+    },
+    {
+      "id": "cf_math_a_trig_ratios_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ff962f2c464a9f7fb19bd5b86f9489e0e59442660162a18fca92f8e9f82ab38c"
+    },
+    {
+      "id": "cf_math_a_trig_ratios_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "656d06cacf6877a94d86b4aaed0b79b076c6cbb37262737d3296f2014f38d3b3"
+    },
+    {
+      "id": "cf_math_a_trig_ratios_08_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f20bc1ac4fd701cd46917a9dcb82dd7bbacd437317e03775a18e9beed84b50d9"
+    },
+    {
+      "id": "cf_math_a_trig_ratios_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "c23b5392d10711934c168ede16383de0d48b6c8f681dd5c475504398a4fd01bb"
+    },
+    {
+      "id": "cf_math_a_trig_ratios_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f7162b7157b6b25b6ae57939dea6d631698d70f6c9595ceb751181fed350a73c"
+    }
+  ]
+}

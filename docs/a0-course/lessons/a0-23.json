@@ -1,0 +1,441 @@
+{
+  "id": "a0-23",
+  "moduleId": "m5-my-day",
+  "title": {
+    "ru": "Вопросы о привычках: Do you…?",
+    "kk": "Әдет туралы сұрақ: Do you…?"
+  },
+  "level": "A0",
+  "objective": {
+    "ru": "Задать вопрос о привычке через Do you…? и дать короткий ответ",
+    "kk": "Do you…? арқылы әдет туралы сұрақ қойып, қысқа жауап беру"
+  },
+  "estimatedMinutes": 7,
+  "reviewOf": ["a0-22", "a0-20", "a0-16"],
+  "newPhrases": [
+    "Do you ...?",
+    "Yes, I do.",
+    "No, I don't."
+  ],
+  "steps": [
+    {
+      "id": "a0-23-s01",
+      "type": "demo",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Чтобы спросить о привычке или вкусе, просто поставь «Do you» в начало.",
+        "kk": "Әдет не талғам туралы сұрау үшін басына «Do you» қой."
+      },
+      "english": "Do you study English? → Yes, I do. / No, I don’t.",
+      "speechText": "Do you study English? Yes, I do. No, I don't.",
+      "slowSpeechText": "Do you ... study ... English? ... Yes, ... I do. ... No, ... I don't.",
+      "speechParts": [
+        { "english": "Do you study English?", "slow": "Do you ... study ... English?", "gloss": { "ru": "Ты учишь английский? («ду ю стади инглиш?»)", "kk": "Сен ағылшынша оқисың ба? («ду ю стади инглиш?»)" } },
+        { "english": "Yes, I do.", "slow": "Yes, ... I do.", "gloss": { "ru": "Да (в ответе возвращается слово do!)", "kk": "Иә (жауапта do сөзі қайталанады!)" } },
+        { "english": "No, I don’t.", "slow": "No, ... I don't.", "gloss": { "ru": "Нет (don’t = do not)", "kk": "Жоқ (don’t = do not)" } }
+      ],
+      "translation": {
+        "ru": "Ты учишь английский? → Да / Нет.",
+        "kk": "Сен ағылшынша оқисың ба? → Иә / Жоқ."
+      },
+      "visual": {
+        "scene": {
+          "ru": "Карточка блиц-опроса клуба: слово «Do» светится в вопросе и переходит зелёной стрелкой в «Yes, I do.» / красной в «No, I don’t.».",
+          "kk": "Блиц-сұрау карточкасы: сұрақтағы «Do» жауапқа өтеді — «Yes, I do.» / «No, I don’t.»."
+        },
+        "alt": {
+          "ru": "Вопрос начинается на Do you → в коротком ответе звучит do / don’t.",
+          "kk": "Сұрақ Do you-дан басталады → қысқа жауапта do / don’t қайталанады."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Запомни зеркало вопросов: Is it…? → it is / it isn’t. Do you…? → I do / I don’t.",
+        "kk": "Айна ережесі: Is it…? → it is / it isn’t. Do you…? → I do / I don’t."
+      },
+      "hint": {
+        "ru": "Сюда отлично подходят и знакомые глаголы: Do you like tea?.",
+        "kk": "Таныс етістіктер де келеді: Do you like tea?."
+      }
+    },
+    {
+      "id": "a0-23-s02",
+      "type": "demo",
+      "speaker": "Maya",
+      "prompt": {
+        "ru": "Сравни два знакомых вопроса: они отвечаются по-разному.",
+        "kk": "Таныс екі сұрақты салыстыр: олардың жауабы әртүрлі."
+      },
+      "english": "Do you like tea? → Yes, I do. | Is it tea? → Yes, it is.",
+      "speechText": "Do you like tea? Yes, I do. Is it tea? Yes, it is.",
+      "slowSpeechText": "Do you ... like tea? ... Yes, I do. ... Is it ... tea? ... Yes, it is.",
+      "speechParts": [
+        { "english": "Do you like tea? → Yes, I do.", "slow": "Do you like tea? ... Yes, I do.", "gloss": { "ru": "Вопрос про привычку/вкус (Do → do)", "kk": "Әдет/талғам сұрағы (Do → do)" } },
+        { "english": "Is it tea? → Yes, it is.", "slow": "Is it tea? ... Yes, it is.", "gloss": { "ru": "Вопрос про предмет (Is → is)", "kk": "Зат туралы сұрақ (Is → is)" } }
+      ],
+      "translation": {
+        "ru": "Ты любишь чай? → Да. | Это чай? → Да.",
+        "kk": "Саған шай ұнай ма? → Иә. | Бұл шай ма? → Иә."
+      },
+      "visual": {
+        "scene": {
+          "ru": "Две колонки сравнения: слева Do you → Yes, I do., справа Is it → Yes, it is.",
+          "kk": "Екі салыстыру бағаны: сол жақта Do you → Yes, I do., оң жақта Is it → Yes, it is."
+        },
+        "alt": {
+          "ru": "Начало вопроса подсказывает слово для ответа: Do → do, Is → is.",
+          "kk": "Сұрақтың басы жауаптың сөзін айтады: Do → do, Is → is."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Подсказка спрятана в самом первом слове вопроса.",
+        "kk": "Жауаптың кілті сұрақтың ең бірінші сөзінде тұр."
+      },
+      "hint": {
+        "ru": "No, I do not и No, I don’t — одно и то же.",
+        "kk": "No, I do not және No, I don’t — бірдей мағына."
+      }
+    },
+    {
+      "id": "a0-23-s03",
+      "type": "choice",
+      "speaker": "Maya",
+      "prompt": {
+        "ru": "Майя спрашивает: «Do you like coffee?». В карточке героя красный «–». Ответь коротко.",
+        "kk": "Майя «Do you like coffee?» деп сұрады. Карточкада «–» тұр. Қысқа жауап бер."
+      },
+      "english": "Do you like coffee? [ – ]",
+      "speechText": "Do you like coffee?",
+      "slowSpeechText": "Do you ... like ... coffee?",
+      "translation": {
+        "ru": "Ты любишь кофе? (Ответ: Нет)",
+        "kk": "Саған кофе ұнай ма? (Жауап: Жоқ)"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Чашка кофе перечёркнута знаком «–», рядом микрофон ответа.",
+          "kk": "Кофе шыныаяғында қызыл «–» белгісі тұр."
+        },
+        "alt": {
+          "ru": "Вопрос Do you…? с отрицательным знаком (–) → No, I don’t.",
+          "kk": "Do you…? сұрағына болымсыз жауап → No, I don’t."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Посмотри на первое слово вопроса: Do. В отрицании оно превращается в don’t.",
+        "kk": "Сұрақтың бірінші сөзіне қара: Do. Болымсыз жауапта don’t болады."
+      },
+      "hint": {
+        "ru": "На Do you…? нельзя отвечать No, it isn’t.",
+        "kk": "Do you…? сұрағына No, it isn’t деп жауап берілмейді."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "No, it isn’t.",
+          "feedback": {
+            "ru": "«No, it isn’t.» отвечает на вопрос «Is it…?». Здесь спросили «Do you…?», поэтому нужен ответ с don’t.",
+            "kk": "«No, it isn’t.» тек «Is it…?» сұрағына жарайды. Мұнда «Do you…?» — don’t бар жауапты таңда."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "Yes, I do.",
+          "feedback": {
+            "ru": "Так ты ответишь «Да», но на карточке стоит знак «–» (нет). Выбери No, I don’t.",
+            "kk": "Олай «Иә» болады, бірақ карточкада «–» тұр. No, I don’t таңда."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "No, I don’t.",
+          "feedback": {
+            "ru": "Верно: вопрос на Do you получает короткий ответ No, I don’t.",
+            "kk": "Дұрыс: Do you сұрағына қысқа жауап — No, I don’t."
+          }
+        }
+      ],
+      "correctId": "opt-c"
+    },
+    {
+      "id": "a0-23-s04",
+      "type": "choice",
+      "speaker": "Sam",
+      "prompt": {
+        "ru": "Ты хочешь узнать, учит ли Сэм английский по вторникам. Какой вопрос задать?",
+        "kk": "Сэмнің сейсенбіде ағылшын оқитынын білгің келеді. Қай сұрақты таңдайсың?"
+      },
+      "english": "Ask Sam: study English / Tuesday ?",
+      "speechText": "Do you study English on Tuesday?",
+      "slowSpeechText": "Do you ... study English ... on Tuesday?",
+      "translation": {
+        "ru": "Спроси о привычке Сэма",
+        "kk": "Сэмнің әдетін сұра"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Календарь: кружок на слове «Tue» и иконка тетради «English?».",
+          "kk": "Күнтізбе: «Tue» дөңгелектенген, жанында «English?» дәптері."
+        },
+        "alt": {
+          "ru": "Нужен вопрос Do you study English on Tuesday?.",
+          "kk": "Do you study English on Tuesday? сұрағы керек."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Вопрос о привычке открываем словами Do you, а день недели идёт с on.",
+        "kk": "Әдет сұрағы Do you-дан басталады, күн алдында on тұрады."
+      },
+      "hint": {
+        "ru": "Tuesday — вторник, Thursday — четверг.",
+        "kk": "Tuesday — сейсенбі, Thursday — бейсенбі."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "Do you study English on Tuesday?",
+          "feedback": {
+            "ru": "Верно: вопрос начинается с Do you, и день недели Tuesday указан с on.",
+            "kk": "Дұрыс: сұрақ Do you-дан басталды, сейсенбі (on Tuesday) дәл."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "Is it study English on Tuesday?",
+          "feedback": {
+            "ru": "«Is it…?» спрашивает о предмете («это…?»). Для привычки человека нужно Do you.",
+            "kk": "«Is it…?» зат туралы сұрайды. Адамның әдетіне Do you керек."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "Do you study English on Thursday?",
+          "feedback": {
+            "ru": "Схема вопроса верная, но Thursday — четверг. На карточке выделен Tue (Tuesday — вторник).",
+            "kk": "Сұрақ дұрыс, бірақ Thursday — бейсенбі. Карточкада Tue (Tuesday — сейсенбі) тұр."
+          }
+        }
+      ],
+      "correctId": "opt-a"
+    },
+    {
+      "id": "a0-23-s05",
+      "type": "choice",
+      "speaker": "Tim",
+      "prompt": {
+        "ru": "Повтор из прошлых уроков: «Do you get up at 7:00?». У тебя на будильнике 7:00 (+).",
+        "kk": "Өткен сабақты қайталау: «Do you get up at 7:00?». Оятқыш 7:00-де (+)."
+      },
+      "english": "Do you get up at seven o’clock? [ + ]",
+      "speechText": "Do you get up at seven o'clock?",
+      "slowSpeechText": "Do you ... get up ... at seven o'clock?",
+      "translation": {
+        "ru": "Ты встаёшь в 7:00? (Ответ: Да)",
+        "kk": "Сен 7:00-де тұрасың ба? (Жауап: Иә)"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Будильник показывает ровно 7:00, рядом зелёная галочка «+».",
+          "kk": "Оятқыш тура 7:00 көрсетеді, жанында жасыл «+» бар."
+        },
+        "alt": {
+          "ru": "Положительный короткий ответ на Do you get up…?",
+          "kk": "Do you get up…? сұрағына оң қысқа жауап."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Совпадает (+) → Yes, и возвращаем слово do из начала вопроса.",
+        "kk": "Сәйкес (+) → Yes, сұрақ басындағы do сөзін қайтарамыз."
+      },
+      "hint": {
+        "ru": "Ищи пару Yes, I do.",
+        "kk": "Yes, I do. жауабын тап."
+      },
+      "retryOnError": true,
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "Yes, I am.",
+          "feedback": {
+            "ru": "«Yes, I am.» не подходит к вопросу с Do. Возвращай то же слово — Yes, I do.",
+            "kk": "«Yes, I am.» Do сұрағына келмейді. Сол сөзді қайтар — Yes, I do."
+          }
+        },
+        {
+          "id": "opt-b",
+          "text": "Yes, I do.",
+          "feedback": {
+            "ru": "Верно: короткий положительный ответ — Yes, I do.",
+            "kk": "Дұрыс: қысқа оң жауап — Yes, I do."
+          }
+        },
+        {
+          "id": "opt-c",
+          "text": "No, I don’t.",
+          "feedback": {
+            "ru": "На будильнике стоит «+» (совпадает с 7:00). Выбери положительный ответ Yes, I do.",
+            "kk": "Оятқышта «+» (7:00 сәйкес). Yes, I do. жауабын таңда."
+          }
+        }
+      ],
+      "correctId": "opt-b"
+    },
+    {
+      "id": "a0-23-s06",
+      "type": "order",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Собери вопрос «Ты любишь пиццу?» без перевода.",
+        "kk": "«Саған пицца ұнай ма?» сұрағын аудармасыз ретімен жина."
+      },
+      "english": "Question: ? like pizza",
+      "speechText": "Do you like pizza?",
+      "slowSpeechText": "Do ... you ... like ... pizza?",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Четыре плитки: like, pizza?, Do, you.",
+          "kk": "Төрт тақтайша: like, pizza?, Do, you."
+        },
+        "alt": {
+          "ru": "Составь вопрос Do you like pizza?.",
+          "kk": "Do you like pizza? сұрағын құрастыр."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Порядок: Do → you → действие (like) → предмет (pizza?).",
+        "kk": "Реті: Do → you → like → pizza?."
+      },
+      "hint": {
+        "ru": "Вопрос открывается словом Do.",
+        "kk": "Сұрақ Do сөзінен басталады."
+      },
+      "retryOnError": true,
+      "options": [
+        { "id": "p3", "text": "like" },
+        { "id": "p1", "text": "Do" },
+        { "id": "p4", "text": "pizza?" },
+        { "id": "p2", "text": "you" }
+      ],
+      "correctOrder": ["p1", "p2", "p3", "p4"],
+      "errorFeedback": {
+        "ru": "Схема вопроса: Do → you → like → pizza?. Поставь Do перед you.",
+        "kk": "Реті: Do → you → like → pizza?. Do сөзін you алдына қой."
+      },
+      "successFeedback": {
+        "ru": "Вопрос собран: Do you like pizza?",
+        "kk": "Сұрақ дайын: Do you like pizza?"
+      }
+    },
+    {
+      "id": "a0-23-s07",
+      "type": "roleplay",
+      "speaker": "Maya",
+      "prompt": {
+        "ru": "Задай Майе вопрос о привычке (tea, juice, pizza или English) и сам дай короткий ответ.",
+        "kk": "Майяға әдет туралы сұрақ қойып (tea, juice, pizza не English), қысқа жауап бер."
+      },
+      "english": "Ask + short answer (Yes, I do / No, I don’t)",
+      "speechText": "Do you like tea? Yes, I do.",
+      "slowSpeechText": "Do you ... like tea? ... Yes, ... I do.",
+      "translation": null,
+      "visual": {
+        "scene": {
+          "ru": "Окно блиц-интервью: карточка с иконками чая, пиццы и тетради English; кнопки голоса и текста.",
+          "kk": "Блиц-сұхбат терезесі: шай, пицца, English белгілері; дауыс және мәтін өрістері."
+        },
+        "alt": {
+          "ru": "Напиши или скажи вопрос Do you…? и короткий ответ Yes, I do. / No, I don’t.",
+          "kk": "Do you…? сұрағын және Yes, I do. / No, I don’t. жауабын айт не жаз."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Пример текста: «Do you like tea? Yes, I do.» или «Do you study English? Yes, I do.»",
+        "kk": "Мәтін үлгісі: «Do you like tea? Yes, I do.» немесе «Do you study English? Yes, I do.»"
+      },
+      "hint": {
+        "ru": "Обе формы No, I don’t и No, I do not верны.",
+        "kk": "No, I don’t және No, I do not екеуі де дұрыс."
+      },
+      "inputModes": ["voice-selfcheck", "text"],
+      "fictionalContext": {
+        "ru": "Ты проводишь вымышленный блиц-опрос в клубе.",
+        "kk": "Сен клубта ойдан шығарылған блиц-сұрау өткізесің."
+      },
+      "sample": "Do you like tea? Yes, I do.",
+      "acceptedVariants": [
+        "Do you like tea? Yes, I do.",
+        "Do you study English? No, I do not",
+        "do you like pizza no i don't"
+      ],
+      "acceptablePattern": "^do\\s+you\\s+(like\\s+(tea|coffee|water|juice|pizza|sandwich)|study\\s+english|get\\s+up\\s+at\\s+[a-z0-9:]+)[?.!,\\s]+(yes[,\\s]+i\\s+do|no[,\\s]+i\\s+(don['’]t|do\\s+not))[.!]?$",
+      "checklist": [
+        {
+          "id": "chk-1",
+          "label": {
+            "ru": "Начал вопрос со слов Do you",
+            "kk": "Сұрақты Do you деп бастадым"
+          }
+        },
+        {
+          "id": "chk-2",
+          "label": {
+            "ru": "Использовал короткий ответ Yes, I do или No, I don’t / do not",
+            "kk": "Қысқа жауап бердім: Yes, I do не No, I don’t / do not"
+          }
+        },
+        {
+          "id": "chk-3",
+          "label": {
+            "ru": "Не перепутал ответ с Yes, it is / No, it isn’t",
+            "kk": "Жауапты Yes, it is / No, it isn’t-пен шатастырмадым"
+          }
+        }
+      ],
+      "selfCheckNote": {
+        "ru": "Сверь ответ с образцом. Оценка произношению без распознавания речи не ставится.",
+        "kk": "Жауапты үлгімен салыстыр. Дауысты танусыз айтылым бағаланбайды."
+      }
+    },
+    {
+      "id": "a0-23-s08",
+      "type": "recap",
+      "speaker": "Ali",
+      "prompt": {
+        "ru": "Ты научился задавать вопросы о привычках через Do you…?, отвечать Yes, I do / No, I don’t и отличать их от Is it…?.",
+        "kk": "Сен Do you…? сұрағын қойып, Yes, I do / No, I don’t деп жауап беруді жаттықтырдың."
+      },
+      "english": "Do you …? → Yes, I do. / No, I don’t.",
+      "speechText": "Do you study English? Yes, I do. No, I don't.",
+      "slowSpeechText": "Do you study English? ... Yes, I do. ... No, I don't.",
+      "translation": {
+        "ru": "Вопрос о привычке и короткий ответ",
+        "kk": "Әдет сұрағы және қысқа жауап"
+      },
+      "visual": {
+        "scene": {
+          "ru": "Али отмечает пункт в анкете блиц-опроса и открывает урок a0-24 (Can / can’t).",
+          "kk": "Әли сұрау қағазын белгілеп, a0-24 (Can / can’t) сабағын ашады."
+        },
+        "alt": {
+          "ru": "Итог от Али: Do you…? и переход к уроку a0-24.",
+          "kk": "Әлидің қорытындысы: Do you…? және a0-24 сабағына өту."
+        }
+      },
+      "noAudioFallback": {
+        "ru": "Правило-зеркало: Do you → I do / I don’t. Is it → it is / it isn’t.",
+        "kk": "Ереже: Do you → I do / I don’t. Is it → it is / it isn’t."
+      },
+      "hint": {
+        "ru": "В следующем уроке научимся говорить, когда можешь встретиться: Can / can’t.",
+        "kk": "Келесі сабақта қашан кездесе алатыныңды айтасың: Can / can’t."
+      }
+    }
+  ],
+  "nextLessonId": "a0-24",
+  "tomorrow": {
+    "ru": "Завтра задай себе два мысленных вопроса Do you like ___? и ответь Yes, I do. или No, I don’t.",
+    "kk": "Ертең өзіңе ойша екі Do you like ___? сұрағын қойып, Yes, I do. не No, I don’t. деп жауап бер."
+  }
+}

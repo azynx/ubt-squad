@@ -1,0 +1,472 @@
+{
+  "at": "2026-10-09T02:36:35.000Z",
+  "generator": "controlled-original-fixtures-v1 (not an external LLM call)",
+  "generated": 60,
+  "validationPass": 60,
+  "validationFail": 0,
+  "needsReview": 60,
+  "approved": 0,
+  "published": 0,
+  "rejected": 0,
+  "revision": 2,
+  "changedUnitIds": [
+    "cf_pilot_1_1_v1",
+    "cf_pilot_1_2_v1",
+    "cf_pilot_1_3_v1",
+    "cf_pilot_1_4_v1",
+    "cf_pilot_1_5_v1",
+    "cf_pilot_1_6_v1",
+    "cf_pilot_1_7_v1",
+    "cf_pilot_1_8_v1",
+    "cf_pilot_1_9_v1",
+    "cf_pilot_1_10_v1",
+    "cf_pilot_2_1_v1",
+    "cf_pilot_2_2_v1",
+    "cf_pilot_2_3_v1",
+    "cf_pilot_2_4_v1",
+    "cf_pilot_2_5_v1",
+    "cf_pilot_2_6_v1",
+    "cf_pilot_2_7_v1",
+    "cf_pilot_2_8_v1",
+    "cf_pilot_2_9_v1",
+    "cf_pilot_2_10_v1",
+    "cf_pilot_3_1_v1",
+    "cf_pilot_3_2_v1",
+    "cf_pilot_3_3_v1",
+    "cf_pilot_3_4_v1",
+    "cf_pilot_3_5_v1",
+    "cf_pilot_3_6_v1",
+    "cf_pilot_3_7_v1",
+    "cf_pilot_3_8_v1",
+    "cf_pilot_3_9_v1",
+    "cf_pilot_3_10_v1",
+    "cf_pilot_4_1_v1",
+    "cf_pilot_4_2_v1",
+    "cf_pilot_4_3_v1",
+    "cf_pilot_4_4_v1",
+    "cf_pilot_4_5_v1",
+    "cf_pilot_4_6_v1",
+    "cf_pilot_4_7_v1",
+    "cf_pilot_4_8_v1",
+    "cf_pilot_4_9_v1",
+    "cf_pilot_4_10_v1",
+    "cf_pilot_5_1_v1",
+    "cf_pilot_5_2_v1",
+    "cf_pilot_5_3_v1",
+    "cf_pilot_5_4_v1",
+    "cf_pilot_5_5_v1",
+    "cf_pilot_5_6_v1",
+    "cf_pilot_5_7_v1",
+    "cf_pilot_5_8_v1",
+    "cf_pilot_5_9_v1",
+    "cf_pilot_5_10_v1",
+    "cf_pilot_6_1_v1",
+    "cf_pilot_6_2_v1",
+    "cf_pilot_6_3_v1",
+    "cf_pilot_6_4_v1",
+    "cf_pilot_6_5_v1",
+    "cf_pilot_6_6_v1",
+    "cf_pilot_6_7_v1",
+    "cf_pilot_6_8_v1",
+    "cf_pilot_6_9_v1",
+    "cf_pilot_6_10_v1"
+  ],
+  "subjects": [
+    {
+      "subjectId": "history",
+      "officialTopics": 55,
+      "internalSkills": 86,
+      "publishedUnits": 0,
+      "needsReviewUnits": 0,
+      "rejectedUnits": 0,
+      "languages": [
+        {
+          "language": "kk",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 86
+        },
+        {
+          "language": "ru",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 86
+        }
+      ]
+    },
+    {
+      "subjectId": "math_literacy",
+      "officialTopics": 10,
+      "internalSkills": 24,
+      "publishedUnits": 0,
+      "needsReviewUnits": 0,
+      "rejectedUnits": 0,
+      "languages": [
+        {
+          "language": "kk",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 24
+        },
+        {
+          "language": "ru",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 24
+        }
+      ]
+    },
+    {
+      "subjectId": "reading_literacy",
+      "officialTopics": 14,
+      "internalSkills": 14,
+      "publishedUnits": 0,
+      "needsReviewUnits": 20,
+      "rejectedUnits": 0,
+      "languages": [
+        {
+          "language": "kk",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 14
+        },
+        {
+          "language": "ru",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 14
+        }
+      ]
+    },
+    {
+      "subjectId": "math",
+      "officialTopics": 18,
+      "internalSkills": 18,
+      "publishedUnits": 0,
+      "needsReviewUnits": 20,
+      "rejectedUnits": 0,
+      "languages": [
+        {
+          "language": "kk",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 18
+        },
+        {
+          "language": "ru",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 18
+        }
+      ]
+    },
+    {
+      "subjectId": "physics",
+      "officialTopics": 25,
+      "internalSkills": 25,
+      "publishedUnits": 0,
+      "needsReviewUnits": 0,
+      "rejectedUnits": 0,
+      "languages": [
+        {
+          "language": "kk",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 25
+        },
+        {
+          "language": "ru",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 25
+        }
+      ]
+    },
+    {
+      "subjectId": "cs",
+      "officialTopics": 13,
+      "internalSkills": 19,
+      "publishedUnits": 0,
+      "needsReviewUnits": 20,
+      "rejectedUnits": 0,
+      "languages": [
+        {
+          "language": "kk",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 19
+        },
+        {
+          "language": "ru",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 19
+        }
+      ]
+    },
+    {
+      "subjectId": "chemistry",
+      "officialTopics": 19,
+      "internalSkills": 19,
+      "publishedUnits": 0,
+      "needsReviewUnits": 0,
+      "rejectedUnits": 0,
+      "languages": [
+        {
+          "language": "kk",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 19
+        },
+        {
+          "language": "ru",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 19
+        }
+      ]
+    },
+    {
+      "subjectId": "biology",
+      "officialTopics": 12,
+      "internalSkills": 12,
+      "publishedUnits": 0,
+      "needsReviewUnits": 0,
+      "rejectedUnits": 0,
+      "languages": [
+        {
+          "language": "kk",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 12
+        },
+        {
+          "language": "ru",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 12
+        }
+      ]
+    },
+    {
+      "subjectId": "geography",
+      "officialTopics": 21,
+      "internalSkills": 21,
+      "publishedUnits": 0,
+      "needsReviewUnits": 0,
+      "rejectedUnits": 0,
+      "languages": [
+        {
+          "language": "kk",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 21
+        },
+        {
+          "language": "ru",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 21
+        }
+      ]
+    },
+    {
+      "subjectId": "world_history",
+      "officialTopics": 41,
+      "internalSkills": 41,
+      "publishedUnits": 0,
+      "needsReviewUnits": 0,
+      "rejectedUnits": 0,
+      "languages": [
+        {
+          "language": "kk",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 41
+        },
+        {
+          "language": "ru",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 41
+        }
+      ]
+    },
+    {
+      "subjectId": "law",
+      "officialTopics": 19,
+      "internalSkills": 19,
+      "publishedUnits": 0,
+      "needsReviewUnits": 0,
+      "rejectedUnits": 0,
+      "languages": [
+        {
+          "language": "kk",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 19
+        },
+        {
+          "language": "ru",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 19
+        }
+      ]
+    },
+    {
+      "subjectId": "english",
+      "officialTopics": 7,
+      "internalSkills": 7,
+      "publishedUnits": 0,
+      "needsReviewUnits": 0,
+      "rejectedUnits": 0,
+      "languages": [
+        {
+          "language": "kk",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 7
+        },
+        {
+          "language": "ru",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 7
+        }
+      ]
+    },
+    {
+      "subjectId": "kazakh_lang",
+      "officialTopics": 6,
+      "internalSkills": 6,
+      "publishedUnits": 0,
+      "needsReviewUnits": 0,
+      "rejectedUnits": 0,
+      "languages": [
+        {
+          "language": "kk",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 6
+        },
+        {
+          "language": "ru",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 6
+        }
+      ]
+    },
+    {
+      "subjectId": "kazakh_literature",
+      "officialTopics": 30,
+      "internalSkills": 30,
+      "publishedUnits": 0,
+      "needsReviewUnits": 0,
+      "rejectedUnits": 0,
+      "languages": [
+        {
+          "language": "kk",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 30
+        },
+        {
+          "language": "ru",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 30
+        }
+      ]
+    },
+    {
+      "subjectId": "russian_lang",
+      "officialTopics": 30,
+      "internalSkills": 30,
+      "publishedUnits": 0,
+      "needsReviewUnits": 0,
+      "rejectedUnits": 0,
+      "languages": [
+        {
+          "language": "kk",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 30
+        },
+        {
+          "language": "ru",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 30
+        }
+      ]
+    },
+    {
+      "subjectId": "russian_literature",
+      "officialTopics": 29,
+      "internalSkills": 29,
+      "publishedUnits": 0,
+      "needsReviewUnits": 0,
+      "rejectedUnits": 0,
+      "languages": [
+        {
+          "language": "kk",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 29
+        },
+        {
+          "language": "ru",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 29
+        }
+      ]
+    },
+    {
+      "subjectId": "german",
+      "officialTopics": 10,
+      "internalSkills": 10,
+      "publishedUnits": 0,
+      "needsReviewUnits": 0,
+      "rejectedUnits": 0,
+      "languages": [
+        {
+          "language": "kk",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 10
+        },
+        {
+          "language": "ru",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 10
+        }
+      ]
+    },
+    {
+      "subjectId": "french",
+      "officialTopics": 11,
+      "internalSkills": 11,
+      "publishedUnits": 0,
+      "needsReviewUnits": 0,
+      "rejectedUnits": 0,
+      "languages": [
+        {
+          "language": "kk",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 11
+        },
+        {
+          "language": "ru",
+          "fullPacks": 0,
+          "partialPacks": 0,
+          "uncoveredSkills": 11
+        }
+      ]
+    }
+  ]
+}

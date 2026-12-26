@@ -1,0 +1,505 @@
+{
+  "schemaVersion": 1,
+  "contentCommit": "e444cf499788d2b046568878a1e172f912bf8749",
+  "language": "kk",
+  "founderEditorialDecision": "APPROVE",
+  "decisionSource": "Explicit founder message in this Codex task after manual review of all 60 revision-2 units",
+  "executionStatus": "pending_deployed_founder_endpoint",
+  "storedApprovalOperationsPerformed": 0,
+  "storedPublicationOperationsPerformed": 0,
+  "studentSmoke": {
+    "environment": "isolated-local-API-and-Firestore-transport",
+    "result": "passed",
+    "productionVerified": false,
+    "checks": [
+      "published-only provider",
+      "Subject Hub/topic/session/answer/feedback/finish",
+      "learningEvent commit acknowledgement",
+      "failed commit blocks success and can retry",
+      "stable version and logical IDs",
+      "no direct mastery/XP writes"
+    ]
+  },
+  "units": [
+    {
+      "id": "cf_pilot_1_1_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "8cd3fe2dff7154dc22bb8e0a36b4ba3f52091a6a90b6b726e587766e615a67f2",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_01_reasoning"
+    },
+    {
+      "id": "cf_pilot_1_2_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "df49c686688ccb258793bedea9198ba95199b2bf67cf96371902aa49043152ba",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_01_reasoning"
+    },
+    {
+      "id": "cf_pilot_1_3_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "e57f39a01fe7eecb786bd09d645c21fe85becd4d1fed31e671a4142d50063854",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_01_reasoning"
+    },
+    {
+      "id": "cf_pilot_1_4_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "78bf926fce63d96a6da9a2adebdc79258296131ee6d6139bb83ee1a6a6cbeea5",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_01_reasoning"
+    },
+    {
+      "id": "cf_pilot_1_5_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "4758548b39fe20c7d386856e6de0d0ea1e4b647478d60471945ceb7e0313669f",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_01_reasoning"
+    },
+    {
+      "id": "cf_pilot_1_6_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "0de47dd2268daf82949d1857d6e7752f51c18567c0da5d45e4ba1f0139ea8b35",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_01_reasoning"
+    },
+    {
+      "id": "cf_pilot_1_7_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "da2e4f3ff2b0507077767f63bcf1e70d94c376f20e9a246763fff067f880afce",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_01_reasoning"
+    },
+    {
+      "id": "cf_pilot_1_8_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "2eb81a26da0aeb02d0e312f6d7a523032d054c0ce9e5c4134d962ba2678e25a4",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_01_reasoning"
+    },
+    {
+      "id": "cf_pilot_1_9_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "40eac99711a67b2ba4ce6ecd79eff9d137b7bd1c7c2065f5019f4bf128fe89a7",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_01_reasoning"
+    },
+    {
+      "id": "cf_pilot_1_10_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "a7b82099a2b134ed3a4a00d687a669195c4b187ceef2047f7b3a03b4089c10ce",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_01_reasoning"
+    },
+    {
+      "id": "cf_pilot_2_1_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "cf8e586cbfb937225a2cd08adb53665b881fcbf5d23f62395f02ca88606f07ad",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_02_reasoning"
+    },
+    {
+      "id": "cf_pilot_2_2_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "77bbab697ee22a6951483320cf074b1992b68e09625ad13b0656fa90320fe8fe",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_02_reasoning"
+    },
+    {
+      "id": "cf_pilot_2_3_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "77d29ca8e088e30acd9f426c9c894df1df35d3313c66fda75682737c7b0a758f",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_02_reasoning"
+    },
+    {
+      "id": "cf_pilot_2_4_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "e76863d258a9e431720d7db1e808d25963f8fe44794209d791c698d2e61d7d3c",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_02_reasoning"
+    },
+    {
+      "id": "cf_pilot_2_5_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "668d903cb9a24a611c4609a8f0a1b1c636c83aaba95c09bc1e02bc68f84d8d33",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_02_reasoning"
+    },
+    {
+      "id": "cf_pilot_2_6_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "cd3614ce15e02f59c6fa030b2c6c85499ec879793bb3ba03470cdc8230f48d40",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_02_reasoning"
+    },
+    {
+      "id": "cf_pilot_2_7_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "dd2a09c539c1503cd8fbbccccbccb5f3f118533b693832ae3db6d0b39438a155",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_02_reasoning"
+    },
+    {
+      "id": "cf_pilot_2_8_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "ea4bfccd56ec80a65f79d90f15f75e9a59ee98af968f1d667b958bf5a6a7914a",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_02_reasoning"
+    },
+    {
+      "id": "cf_pilot_2_9_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "69b68ab6e60367b114e766885c8225d5241b32d4ae7e348c7728215d5a7bc8e9",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_02_reasoning"
+    },
+    {
+      "id": "cf_pilot_2_10_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "a2a0df8ede8097d2261266bc2858a67cbd76f07b91ad200ae488db5855b6a05b",
+      "subjectId": "math",
+      "skillId": "math@2026/skill/topic_02_reasoning"
+    },
+    {
+      "id": "cf_pilot_3_1_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "942dd57c87a20e546ed8128c6e48ee189bac60cd6c01c700e7a4187573135219",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/loops"
+    },
+    {
+      "id": "cf_pilot_3_2_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "b330eea55758657611bfb45ff15e872aec6885ef7b78f3a8105e092591441baa",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/loops"
+    },
+    {
+      "id": "cf_pilot_3_3_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "bc434ae54929834c1bff99b45031affe16c4061986fb7f3fe774b4a90c1c17e6",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/loops"
+    },
+    {
+      "id": "cf_pilot_3_4_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "07ee76336a3ec516d144f7ffe1197f2b0098d9130da675e1a4da9f744c393d1c",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/loops"
+    },
+    {
+      "id": "cf_pilot_3_5_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "2a921123faeb55648faffb05500be59b46a8cfadbee07ddfddbe5cb6f2dbc9e8",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/loops"
+    },
+    {
+      "id": "cf_pilot_3_6_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "a60eae3ce749c315830146a274e269e8205db7db6b1eea85654d0dc521c9cfbc",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/loops"
+    },
+    {
+      "id": "cf_pilot_3_7_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "9941695d317eab312e41eb57fec9d4ea20f533225dbcbeb6d80ec90ae8ea7bdd",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/loops"
+    },
+    {
+      "id": "cf_pilot_3_8_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "ccfbab87c1247479f0b1511078c9b9bcb1c437e7293724739cb4078f09e679d5",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/loops"
+    },
+    {
+      "id": "cf_pilot_3_9_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "ef84ba5d8c441aadad94549977da0f730f150f418975d0b4c0bf6cab5febdfb1",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/loops"
+    },
+    {
+      "id": "cf_pilot_3_10_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "b06cbac49d9fb436491b5223cbaff3434a85f0bdb365fb828348836cdd237df6",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/loops"
+    },
+    {
+      "id": "cf_pilot_4_1_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "7f8079209edc6d40121f1faf7536fac4ec2f7fed5b94519d3dd43c8528c495de",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/lists"
+    },
+    {
+      "id": "cf_pilot_4_2_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "e8115449a65ca90d8c78b414e454864b2292e13e2e37e34e84f50259973fd81e",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/lists"
+    },
+    {
+      "id": "cf_pilot_4_3_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "28580f47ec80c23ee9d966fcbd11804dc9ddbb4dcec23fc869a7213dd6841a79",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/lists"
+    },
+    {
+      "id": "cf_pilot_4_4_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "ccf0dce66a2fa86d91780b9218475efe28a30e4d985056b837c1a99ead9b1e96",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/lists"
+    },
+    {
+      "id": "cf_pilot_4_5_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "bcf31a281072672b2573cb2a73984cc7f3cafe9587890091f26f7cf3c34ba286",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/lists"
+    },
+    {
+      "id": "cf_pilot_4_6_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "cb567059bdfed2319f044c6ba6c7f427fabc067fad1ed8f5c0d4308343a7e7bb",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/lists"
+    },
+    {
+      "id": "cf_pilot_4_7_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "022a783a604d9997ae407f21ceeb976ceb53bfc62209c9430266d4b1fe4b89bd",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/lists"
+    },
+    {
+      "id": "cf_pilot_4_8_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "e83a1274c9f0967173cbacc2692035c0b7c88b18dcc7f1a8127faf49da095d55",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/lists"
+    },
+    {
+      "id": "cf_pilot_4_9_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "e95787506513fdeb6256837a6f4a3aef33e754bc0f26885ac8e6339e1967353a",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/lists"
+    },
+    {
+      "id": "cf_pilot_4_10_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "da571f5801065cadd1f7a7cbdbfa32fab6ff9c8149196bd0b9069b3ed9397604",
+      "subjectId": "cs",
+      "skillId": "cs@2026/skill/lists"
+    },
+    {
+      "id": "cf_pilot_5_1_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "8d5e2b13ba8d0dce309c499a0f09b1e225139289e30a1a71991b8eb36b71d439",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_07_reasoning"
+    },
+    {
+      "id": "cf_pilot_5_2_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "5f592d8fdb6007de34ffd39a34369a30a522f12bb752ea7a01ee1b081d3134ce",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_07_reasoning"
+    },
+    {
+      "id": "cf_pilot_5_3_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "3f0d12b05b7514fa67c6a2994ae5dd1df02a5a4b9c3b880434746e30677dd705",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_07_reasoning"
+    },
+    {
+      "id": "cf_pilot_5_4_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "306b1aa0b877f2c52ea0a3d27f5990a0c8d97b8241ad64f7cde18a2bbb2cef11",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_07_reasoning"
+    },
+    {
+      "id": "cf_pilot_5_5_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "a150a91c7b5847d58f5946902c2b7349b8a28d24eb0effce7e129eb97ca16577",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_07_reasoning"
+    },
+    {
+      "id": "cf_pilot_5_6_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "068a98e81036eb0a630a17df671c3f2665181869cad60e5315f183b2ffe15583",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_07_reasoning"
+    },
+    {
+      "id": "cf_pilot_5_7_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "c5f58b9d0f872d05b5245ac5d824487f2fd7a0462af610712d41238c3e8770ab",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_07_reasoning"
+    },
+    {
+      "id": "cf_pilot_5_8_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "ac92015b998429c6668c76e8143d29d343361b682cc3b7563f8a1afd6b69daf1",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_07_reasoning"
+    },
+    {
+      "id": "cf_pilot_5_9_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "72ecf5977b90918f3ff009e8f1888bbb5e73d67ad1b96d58e8cb590f34c6dacd",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_07_reasoning"
+    },
+    {
+      "id": "cf_pilot_5_10_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "bb82f11adee35a5b5d8fe4281ca435c72d015c172dbd4dd1e626f8297b9eb228",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_07_reasoning"
+    },
+    {
+      "id": "cf_pilot_6_1_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "ce54645a391f1548c075495c6dc11f8d81b6d13ddb43e8dbcba5ec2c253450e3",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_05_reasoning"
+    },
+    {
+      "id": "cf_pilot_6_2_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "87dbf74593219f8acb55f24e39a9cee3dbcc99ab602e007ae4551b84a3b6bc05",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_05_reasoning"
+    },
+    {
+      "id": "cf_pilot_6_3_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "5444ddb5ed822bd5f7bcdad791d41930286b784f70e46010ba9ad2633683d1a0",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_05_reasoning"
+    },
+    {
+      "id": "cf_pilot_6_4_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "08762a916beee53a9d6ae7eb9c4112498ef60e3afbe322a5478c3d1dcf1a7206",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_05_reasoning"
+    },
+    {
+      "id": "cf_pilot_6_5_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "206f6315a68923ea5b638a785bba7a38513cea91ef211596f59f280837516016",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_05_reasoning"
+    },
+    {
+      "id": "cf_pilot_6_6_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "ea5c7aa1ca5d742e94d206a846d1409fcbfae888070b32d886b4af7694cf6ee8",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_05_reasoning"
+    },
+    {
+      "id": "cf_pilot_6_7_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "98f0103a27b1712fc966ef77a75acca28e891e2f202fc6ec2ca2a3746eb99fe6",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_05_reasoning"
+    },
+    {
+      "id": "cf_pilot_6_8_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "a60f6dfcdfd0ae855e6e77963897378cb4b201854067a6a41ab64bb585e71112",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_05_reasoning"
+    },
+    {
+      "id": "cf_pilot_6_9_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "efaa6681d47f1b653523da2977b27f54166dc1bc09d4e80614df50b94a8cc072",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_05_reasoning"
+    },
+    {
+      "id": "cf_pilot_6_10_v1",
+      "version": 1,
+      "expectedDraftRevision": 2,
+      "contentDigest": "8d1fc26c19b40e8346c1706217f0e06ded57414ef39a53904642abe9722326a2",
+      "subjectId": "reading_literacy",
+      "skillId": "reading_literacy@2026/skill/topic_05_reasoning"
+    }
+  ]
+}

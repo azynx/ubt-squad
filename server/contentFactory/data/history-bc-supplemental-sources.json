@@ -1,0 +1,142 @@
+[
+  {
+    "scope": "karakhan_governance",
+    "url": "https://e-history.kz/ru/history-of-kazakhstan/show/9092",
+    "title": "Qazaqstan Tarihy: Формы землевладения",
+    "locator": "Paragraphs beginning «Ханы давали» and «Содержание икты»; definition and restrictions only, not the adjacent disputed end-date",
+    "sha256": "b51b5fcb74f74c37fd1d230a4fbc908c87c4a30429b92bf7bca5dbf4a5e5d15f",
+    "retrievedAt": "2026-10-11",
+    "reuse": "reference_only",
+    "verifiedClaims": [
+      {
+        "claim": "Иқта белгілі аумақтағы тұрғындардан салық алу құқығымен байланысты.",
+        "source": "https://e-history.kz/ru/history-of-kazakhstan/show/9092",
+        "locator": "Paragraphs beginning «Ханы давали» and «Содержание икты»; definition and restrictions only, not the adjacent disputed end-date",
+        "review": "Codex reviewed source passage; not a complete unit audit"
+      },
+      {
+        "claim": "Құқық шартты иелік ретінде шектелген; қазіргі шексіз жеке меншікпен тең емес.",
+        "source": "https://e-history.kz/ru/history-of-kazakhstan/show/9092",
+        "locator": "Paragraphs beginning «Ханы давали» and «Содержание икты»; definition and restrictions only, not the adjacent disputed end-date",
+        "review": "Codex reviewed source passage; not a complete unit audit"
+      },
+      {
+        "claim": "Әскери қызметке қатысты иқта түрлері аталады.",
+        "source": "https://e-history.kz/ru/history-of-kazakhstan/show/9092",
+        "locator": "Paragraphs beginning «Ханы давали» and «Содержание икты»; definition and restrictions only, not the adjacent disputed end-date",
+        "review": "Codex reviewed source passage; not a complete unit audit"
+      }
+    ],
+    "excludedClaims": [
+      "Exact population or army counts",
+      "Uniform change across all regions",
+      "Unverified genealogy",
+      "XIX-century expansion outside Batch C"
+    ]
+  },
+  {
+    "scope": "medieval_traveller_accounts",
+    "url": "https://whc.unesco.org/document/180694",
+    "title": "UNESCO World Heritage: joint State of Conservation report, 2020",
+    "locator": "PDF page 144 (printed page 135), Kayalyk heritage impact report: description of site",
+    "sha256": "7f58f00033cfd149acb9d73bcf98bcddd4e91e4d6f93acbd9c30984a69f80055",
+    "retrievedAt": "2026-10-11",
+    "reuse": "reference_only",
+    "verifiedClaims": [
+      {
+        "claim": "XIII ғасыр ортасында Рубрук Қойлыққа Мөңке ханға бара жатқан жолында келген.",
+        "source": "https://whc.unesco.org/document/180694#page=144",
+        "locator": "PDF page 144 (printed page 135), Kayalyk heritage impact report: description of site",
+        "review": "Codex reviewed source passage; not a complete unit audit"
+      },
+      {
+        "claim": "Есеп оның қаланы сауда орталығы ретінде сипаттағанын келтіреді.",
+        "source": "https://whc.unesco.org/document/180694#page=144",
+        "locator": "PDF page 144 (printed page 135), Kayalyk heritage impact report: description of site",
+        "review": "Codex reviewed source passage; not a complete unit audit"
+      },
+      {
+        "claim": "Археологиялық зерттеу есепте бөлек айғақ ретінде қаралады.",
+        "source": "https://whc.unesco.org/document/180694#page=144",
+        "locator": "PDF page 144 (printed page 135), Kayalyk heritage impact report: description of site",
+        "review": "Codex reviewed source passage; not a complete unit audit"
+      }
+    ],
+    "excludedClaims": [
+      "Exact population or army counts",
+      "Uniform change across all regions",
+      "Unverified genealogy",
+      "XIX-century expansion outside Batch C"
+    ]
+  },
+  {
+    "scope": "culture_13_15_comparison",
+    "url": "https://e-history.kz/media/scorm/88/text/text.htm",
+    "title": "Qazaqstan Tarihy: Культура Казахстана в XIV–XV веках",
+    "locator": "Sections: Материальная культура; Духовная культура; paragraph beginning «В XIV-XV веках наряду с устной литературой»",
+    "sha256": "75b4f145ee9b4bb5e8781437f77a373062edaac87e77d56420820f1dad934c01",
+    "retrievedAt": "2026-10-11",
+    "reuse": "reference_only",
+    "verifiedClaims": [
+      {
+        "claim": "Материалдық мәдениет пен рухани мәдениет бөлек талданады.",
+        "source": "https://e-history.kz/media/scorm/88/text/text.htm",
+        "locator": "Sections: Материальная культура; Духовная культура; paragraph beginning «В XIV-XV веках наряду с устной литературой»",
+        "review": "Codex reviewed source passage; not a complete unit audit"
+      },
+      {
+        "claim": "Қыпшақ тілінің сөздігі Кодекс Куманикус тілдік қатынасқа арналған.",
+        "source": "https://e-history.kz/media/scorm/88/text/text.htm",
+        "locator": "Sections: Материальная культура; Духовная культура; paragraph beginning «В XIV-XV веках наряду с устной литературой»",
+        "review": "Codex reviewed source passage; not a complete unit audit"
+      },
+      {
+        "claim": "Жазба әдебиет пен ауызша мұра қатар қаралады.",
+        "source": "https://e-history.kz/media/scorm/88/text/text.htm",
+        "locator": "Sections: Материальная культура; Духовная культура; paragraph beginning «В XIV-XV веках наряду с устной литературой»",
+        "review": "Codex reviewed source passage; not a complete unit audit"
+      }
+    ],
+    "excludedClaims": [
+      "Exact population or army counts",
+      "Uniform change across all regions",
+      "Unverified genealogy",
+      "XIX-century expansion outside Batch C"
+    ]
+  },
+  {
+    "scope": "kazakh_sources_18",
+    "url": "https://e-history.kz/ru/kazakhstanika/show/10544",
+    "title": "Qazaqstan Tarihy: Наука и просвещение Казахстана в XIX веке — XVIII-century introductory paragraphs only",
+    "locator": "Introductory paragraphs beginning «В 1769 г.» and «Позднее вышел его труд»; XIX-century sections excluded",
+    "sha256": "bba16c78ed48470f987435e11760c76cc6473e9ffe8b21c715518ed4b5519a29",
+    "retrievedAt": "2026-10-11",
+    "reuse": "reference_only",
+    "verifiedClaims": [
+      {
+        "claim": "Паллас экспедициясының 1769 жылғы қызметі аталады.",
+        "source": "https://e-history.kz/ru/kazakhstanika/show/10544",
+        "locator": "Introductory paragraphs beginning «В 1769 г.» and «Позднее вышел его труд»; XIX-century sections excluded",
+        "review": "Codex reviewed source passage; not a complete unit audit"
+      },
+      {
+        "claim": "Н. Рычковтың 1771 жылғы сапар күнделігі 1772 жылы басылғаны берілген.",
+        "source": "https://e-history.kz/ru/kazakhstanika/show/10544",
+        "locator": "Introductory paragraphs beginning «В 1769 г.» and «Позднее вышел его труд»; XIX-century sections excluded",
+        "review": "Codex reviewed source passage; not a complete unit audit"
+      },
+      {
+        "claim": "Автор, сапар мерзімі және басылым мерзімі ажыратылуы керек.",
+        "source": "https://e-history.kz/ru/kazakhstanika/show/10544",
+        "locator": "Introductory paragraphs beginning «В 1769 г.» and «Позднее вышел его труд»; XIX-century sections excluded",
+        "review": "Codex reviewed source passage; not a complete unit audit"
+      }
+    ],
+    "excludedClaims": [
+      "Exact population or army counts",
+      "Uniform change across all regions",
+      "Unverified genealogy",
+      "XIX-century expansion outside Batch C"
+    ]
+  }
+]

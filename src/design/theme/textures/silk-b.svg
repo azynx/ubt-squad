@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000">
+  <!-- Liquid silk, layer B (cross-fades over A) for the light theme "silk" background: two smooth noises
+       mixed, then mapped through an oscillating grey→white table, which gives
+       glossy liquid folds (no lighting, so no banding). Seamless tile. -->
+  <filter id="s" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.0016 0.0028" numOctaves="3" seed="9" stitchTiles="stitch" result="n"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.0055 0.0045" numOctaves="3" seed="13" stitchTiles="stitch" result="w"/>
+    <feComposite in="n" in2="w" operator="arithmetic" k1="0" k2="0.55" k3="0.45" k4="0" result="nw"/>
+    <feComponentTransfer in="nw" result="t">
+      <feFuncR type="table" tableValues="0.86 1 0.83 0.96 0.89 1 0.82 0.97 0.87 1 0.84 0.96 0.89 1"/>
+    </feComponentTransfer>
+    <feColorMatrix in="t" type="matrix" values="1 0 0 0 0  1 0 0 0 0.01  0.97 0 0 0 0.04  0 0 0 0 1" result="g"/>
+    <feGaussianBlur in="g" stdDeviation="2" edgeMode="wrap"/>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#s)"/>
+</svg>

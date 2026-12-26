@@ -1,0 +1,151 @@
+{
+  "run": 3,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/irrational_inequalities",
+      "name": "Қарапайым иррационал теңсіздіктер"
+    },
+    {
+      "skillId": "math@2026/skill/exponential_inequalities",
+      "name": "Көрсеткіштік теңсіздіктер"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_c_irrational_inequalities_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "83cef76547b05a07199132d9ea2d746ede3cecf4018dfe31d4bb53ccef83f206"
+    },
+    {
+      "id": "cf_math_c_irrational_inequalities_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d3bf6e6adbf660cfe0062392c6e066f202d14f89ad5341a4d4e48311eec8a743"
+    },
+    {
+      "id": "cf_math_c_irrational_inequalities_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "cbc44a8ae84d5130789dc17e06da9554ca42e0f1827a94b1a09eab8201778de7"
+    },
+    {
+      "id": "cf_math_c_irrational_inequalities_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "25425501f8ad2ecdd862c537f905f01666095c6ea46bc96e97c3ac2a996b4395"
+    },
+    {
+      "id": "cf_math_c_irrational_inequalities_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "36a2fbb1cb2e7ec7b157b8397723b9183c459628058a8958dfeded1410d614ed"
+    },
+    {
+      "id": "cf_math_c_irrational_inequalities_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "15739a9fd2d0c4922b01107c9c7cbcd82f7d67e80c58fa283b2d330a009ee44d"
+    },
+    {
+      "id": "cf_math_c_irrational_inequalities_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f0d0a3c506d4faeb4e58ff1a52e86f0e6d2b7e68fb60c5dd862994043daa5d34"
+    },
+    {
+      "id": "cf_math_c_irrational_inequalities_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "23db5718655c6d7e9da8f4ee077b0459ae12d2594f90d0d8acd6f3172157d816"
+    },
+    {
+      "id": "cf_math_c_irrational_inequalities_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "61252aeae0d921c5f2fec359a313618dfd724cb75b2589bafa58977c086f5cc6"
+    },
+    {
+      "id": "cf_math_c_irrational_inequalities_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b1952583463cae9c334ac8c4fb898e1239af21cde209baa0058d1c31222ad313"
+    },
+    {
+      "id": "cf_math_c_exponential_inequalities_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "908bd6428e9a2432708be20be005b4b59f7965190a7d598ac3f4e90120333458"
+    },
+    {
+      "id": "cf_math_c_exponential_inequalities_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "87cdfdf6db65cc8d823613a142b647d478ebfa42fe400c667358979be6cb191b"
+    },
+    {
+      "id": "cf_math_c_exponential_inequalities_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "20d0bba81eba096832e6558413530aaf8878496b8ca1614afe4a3e94f7264e76"
+    },
+    {
+      "id": "cf_math_c_exponential_inequalities_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ecfcc8104d85f997f522584162cae421bd2e52d9fa2c0972a1191c05ea34b4bd"
+    },
+    {
+      "id": "cf_math_c_exponential_inequalities_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ca4ab6a917924ebd564286482d896ed668a425c34b203d5a38b4d33e9fb9555b"
+    },
+    {
+      "id": "cf_math_c_exponential_inequalities_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2b6317ab9846d0080efca6490151bf80b1214cc44ac975a8ad57f048612df4a3"
+    },
+    {
+      "id": "cf_math_c_exponential_inequalities_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "74816f04e9dc9944ca2ece7b7e183323f2d2dd8596923212c3f08992c3795f24"
+    },
+    {
+      "id": "cf_math_c_exponential_inequalities_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ae2c714d41c77c0f2a90cdc80794d30455dc47ae6fc3a8cfa29b02f0b6dcf6c1"
+    },
+    {
+      "id": "cf_math_c_exponential_inequalities_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7730b799f437e4a9aaa73cba310bc32f8c77c22d2d45b4b0719de936ff3294fd"
+    },
+    {
+      "id": "cf_math_c_exponential_inequalities_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d224668d7ee98a14340278de4413e8d986504e9e65e642a2dde53e286c90a7c2"
+    }
+  ]
+}

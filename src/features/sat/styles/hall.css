@@ -1,0 +1,237 @@
+/* SAT prep: Study Hall, a wall of notes torn from the same notebook. */
+
+.st-hall {
+  display: grid;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .st-hall {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+
+  .st-board {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 84px;
+  }
+}
+
+.st-hall-feed {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.st-board {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding: 16px;
+  background: var(--st-pencil);
+  color: var(--st-on-label);
+}
+
+.st-board h3 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: inherit;
+}
+
+.st-board h3 svg {
+  width: 18px;
+  height: 18px;
+}
+
+.st-board .st-muted {
+  color: inherit;
+}
+
+.st-board .st-btn {
+  background: var(--st-marble);
+  color: var(--st-label);
+}
+
+.st-board ol {
+  width: 100%;
+}
+
+.st-board li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  padding: 6px 0;
+  border-bottom: 1px solid rgb(23 25 31 / 0.22);
+  font-size: 14px;
+}
+
+.st-board li em {
+  font-style: normal;
+}
+
+.st-board li[data-mine="true"] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.st-composer,
+.st-post {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border: 1.5px solid var(--st-edge);
+  background: var(--st-page);
+}
+
+.st-composer textarea,
+.st-reply-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1.5px solid var(--st-edge);
+  border-radius: 8px;
+  background: var(--st-page);
+  resize: vertical;
+}
+
+.st-composer-foot {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--st-ink-2);
+}
+
+.st-attached-chip {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 10px;
+  background: var(--st-page-2);
+  font-size: 14px;
+}
+
+.st-choice--filter {
+  padding-top: 8px;
+}
+
+.st-post {
+  border-left: 5px solid var(--kind, var(--st-blue));
+}
+
+.st-post[data-kind="strategy"] { --kind: var(--st-green); }
+.st-post[data-kind="win"] { --kind: var(--st-pencil); }
+.st-post[data-kind="vent"] { --kind: var(--st-eraser); }
+
+.st-post[data-hidden="true"],
+.st-reply[data-hidden="true"] {
+  border-style: dashed;
+  opacity: 0.75;
+}
+
+.st-post header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.st-post time,
+.st-kind {
+  color: var(--st-ink-2);
+  font-size: 13px;
+}
+
+.st-initial {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--kind, var(--st-blue));
+  color: var(--st-on-label);
+  font-weight: 800;
+}
+
+.st-post-text {
+  max-width: 68ch;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.st-attached {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: space-between;
+  padding: 10px !important;
+  background: var(--st-page-2) !important;
+  font-size: 14px;
+  text-align: left;
+}
+
+.st-post footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.st-post footer button,
+.st-reply button,
+.st-hidden button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 40px;
+  padding: 4px 8px;
+  color: var(--st-ink-2);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.st-post footer button[aria-pressed="true"] {
+  color: var(--st-green);
+}
+
+.st-post footer svg {
+  width: 16px;
+  height: 16px;
+}
+
+.st-post-note,
+.st-hidden {
+  color: var(--st-red);
+  font-size: 14px;
+}
+
+.st-replies {
+  display: grid;
+  gap: 8px;
+  padding-left: 12px;
+  border-left: 1.5px solid var(--st-edge);
+}
+
+.st-reply p {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.st-reply > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  color: var(--st-ink-2);
+  font-size: 12px;
+}
+
+.st-reply-form {
+  display: flex;
+  gap: 8px;
+}

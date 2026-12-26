@@ -1,0 +1,229 @@
+{
+  "run": 7,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/tangent_secant_relations",
+      "name": "Жанама, қиюшы және олардың орналасуы"
+    },
+    {
+      "skillId": "math@2026/skill/central_inscribed_angles",
+      "name": "Центрлік және іштей сызылған бұрыштар"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_d_tangent_secant_relations_01_v1",
+      "revision": 2,
+      "contentDigest": "15afd562ec1904b4344655a9eaba360de7a33381da760e0d92a05ab2b7cbff38"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_02_v1",
+      "revision": 2,
+      "contentDigest": "52a1b7667dafde8d4a3f966d7cdfb45b029aadd93bf0e1e767393048ce3e4995"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_04_v1",
+      "revision": 2,
+      "contentDigest": "1bce34bd2caf0d46819730ed99aeea79e1431022b4f9dbed7b4ea5c6aef674f7"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_05_v1",
+      "revision": 2,
+      "contentDigest": "cbafc9935570b33d582442771495ff1b844b1a97f37600e1b4585a340f6cb16b"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_07_v1",
+      "revision": 2,
+      "contentDigest": "0932754a267b587001e8d71ab635afc584cc92006d2fee6d3fbc85c4ffc74029"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_08_v1",
+      "revision": 2,
+      "contentDigest": "1c332d328888aa2106bd6fd262ab829fe6861ca087fafbe17200b84f1b2c87af"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_10_v1",
+      "revision": 2,
+      "contentDigest": "32ec528b7348a49e5469163d83ab32f14052eb6b293f043a88d0214246ce4cad"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_01_v1",
+      "revision": 2,
+      "contentDigest": "b1e027b1db791dd97f4c5d6f010f17a4c973aba015e2101e7c6f5f31834c4207"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_02_v1",
+      "revision": 2,
+      "contentDigest": "8e85197fc170f8a5d5005c36f485cfe1da9080f601fad1b51572173d33d3461a"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_05_v1",
+      "revision": 2,
+      "contentDigest": "10c92fceb2c7277694dce269d1af073e2fb151efac73c7960f34b0d970d91d08"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_06_v1",
+      "revision": 2,
+      "contentDigest": "51ca156d8be4758ff2cf0e571beda04c8c171b277f0310818de7366ac1a4e7fc"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_07_v1",
+      "revision": 2,
+      "contentDigest": "074ddaf3b5e5dadccad50faf8db21ec04eb5b8e908e82f4496d3d8c852b6c14a"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_d_tangent_secant_relations_01_v1",
+      "type": "circle"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_02_v1",
+      "type": "circle"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_01_v1",
+      "type": "circle"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_02_v1",
+      "type": "circle"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_d_tangent_secant_relations_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "15afd562ec1904b4344655a9eaba360de7a33381da760e0d92a05ab2b7cbff38"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "52a1b7667dafde8d4a3f966d7cdfb45b029aadd93bf0e1e767393048ce3e4995"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0c701ea154695fbda3e9cf38864646f58ddea7c0b807692979c874a9802ea3de"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "1bce34bd2caf0d46819730ed99aeea79e1431022b4f9dbed7b4ea5c6aef674f7"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "cbafc9935570b33d582442771495ff1b844b1a97f37600e1b4585a340f6cb16b"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "421f42f105a3d3d421449b9656db43ac8327bbdfdf2f0c9d4cd9d71f60dbf84d"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "0932754a267b587001e8d71ab635afc584cc92006d2fee6d3fbc85c4ffc74029"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_08_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "1c332d328888aa2106bd6fd262ab829fe6861ca087fafbe17200b84f1b2c87af"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "db745121cb2f17a32467a69ec5b6606a03def1377bb2ad4b448a6319724e33ff"
+    },
+    {
+      "id": "cf_math_d_tangent_secant_relations_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "32ec528b7348a49e5469163d83ab32f14052eb6b293f043a88d0214246ce4cad"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "b1e027b1db791dd97f4c5d6f010f17a4c973aba015e2101e7c6f5f31834c4207"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "8e85197fc170f8a5d5005c36f485cfe1da9080f601fad1b51572173d33d3461a"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f1cfa44cda3178f481d0380dc63e56dafd2bfab89771de4ebe857876c974775f"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "bb4c3b993a5467ce3eb634ad21dd2e1191c7c4f28dc4527b65328089bf7e18fa"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "10c92fceb2c7277694dce269d1af073e2fb151efac73c7960f34b0d970d91d08"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "51ca156d8be4758ff2cf0e571beda04c8c171b277f0310818de7366ac1a4e7fc"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "074ddaf3b5e5dadccad50faf8db21ec04eb5b8e908e82f4496d3d8c852b6c14a"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d15ef1ee3fed4a98740b4a5768e20b179507c039548202d3f8b5dd8a15e3f51f"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c9defa1ea7e67abf7dfade8f8f23b14ac135227da145ff46256174ca7f8933e6"
+    },
+    {
+      "id": "cf_math_d_central_inscribed_angles_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b8148199b9d2bf5c2ba649b40178e42dc5127303416dfa14f9b0efb2bb2c4f7e"
+    }
+  ]
+}

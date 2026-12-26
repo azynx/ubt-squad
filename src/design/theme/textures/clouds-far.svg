@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760">
+  <!-- Far cumulus layer for the light theme "clouds" background. Seamless tile:
+       low-octave noise → soft cloud mask (sky shows between clouds) →
+       height = mask + fine "cauliflower" detail → lit from above. -->
+  <filter id="c" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.0032 0.0052" numOctaves="4" seed="5" stitchTiles="stitch" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3.4 0 0 0 -1.75" result="a0"/>
+    <feGaussianBlur in="a0" stdDeviation="4" result="a"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.018 0.022" numOctaves="4" seed="8" stitchTiles="stitch" result="dn"/>
+    <feColorMatrix in="dn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="d"/>
+    <feComposite in="d" in2="a" operator="arithmetic" k1="0.55" k2="0" k3="1" k4="0" result="h"/>
+    <feDiffuseLighting in="h" surfaceScale="20" lighting-color="#ffffff" result="l">
+      <feDistantLight azimuth="270" elevation="58"/>
+    </feDiffuseLighting>
+    <feComponentTransfer in="l" result="s">
+      <feFuncR type="linear" slope="0.42" intercept="0.64"/>
+      <feFuncG type="linear" slope="0.42" intercept="0.65"/>
+      <feFuncB type="linear" slope="0.39" intercept="0.69"/>
+    </feComponentTransfer>
+    <feComposite in="s" in2="a" operator="in"/>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#c)"/>
+</svg>

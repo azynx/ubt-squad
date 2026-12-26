@@ -1,0 +1,323 @@
+/* SAT prep. */
+
+/* ---------- Mock test ---------- */
+
+.st-bar--exam {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+.st-bar--exam > .st-link {
+  justify-self: end;
+  color: var(--st-label);
+}
+
+.st-exam-title {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.st-timer {
+  display: grid;
+  justify-items: center;
+}
+
+.st-timer b {
+  font: 700 20px var(--st-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-timer[data-low="true"] b {
+  color: #ff6b76;
+}
+
+.st-timer button {
+  color: inherit;
+  font-size: 11px;
+  text-decoration: underline;
+}
+
+.st-wide {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .st-wide {
+    display: inline;
+  }
+}
+
+.st-tools {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  overflow-x: auto;
+  padding: 4px 8px;
+  border-bottom: 1.5px solid var(--st-edge);
+  background: var(--st-page-2);
+}
+
+.st-tools button {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.st-tools button[aria-pressed="true"] {
+  background: var(--st-pencil);
+  color: var(--st-on-label);
+}
+
+.st-tools svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 600px) {
+  .st-tools button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .st-tools button {
+    justify-content: center;
+    width: 52px;
+  }
+}
+
+.st-alert {
+  padding: 8px 14px;
+  background: var(--st-red);
+  color: var(--st-page);
+  font-weight: 800;
+  text-align: center;
+}
+
+.st-break-clock {
+  font: 700 64px / 1 var(--st-display);
+}
+
+.st-note {
+  width: 100%;
+  min-height: 90px;
+  padding: 10px;
+  border: 1.5px solid var(--st-edge);
+  background: var(--st-mark);
+}
+
+.st-sheet[data-marker="true"] :is(.st-stimulus, .st-stem) {
+  cursor: text;
+}
+
+::highlight(sat-mark) {
+  background-color: rgb(255 210 63 / 0.5);
+}
+
+.st-report {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 32px 18px;
+}
+
+.st-report-head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.st-report-head h2 {
+  color: var(--st-ink);
+  font: 700 20px var(--st-display);
+}
+
+.st-report-total {
+  font: 700 clamp(48px, 15vw, 96px) / 1 var(--st-display);
+}
+
+.st-report-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.st-report-sections p {
+  display: grid;
+  padding: 12px;
+  background: var(--st-page-2);
+}
+
+.st-report-sections b {
+  font: 700 32px var(--st-display);
+}
+
+.st-report-sections small {
+  color: var(--st-ink-2);
+}
+
+.st-report-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.st-report-filter label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* ---------- Calculator and formulas ---------- */
+
+.st-calc {
+  position: absolute;
+  z-index: 2;
+  right: 8px;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  left: 8px;
+  max-height: 64%;
+  overflow: auto;
+  padding: 4px 12px 12px;
+  border: 2px solid var(--st-marble);
+  border-radius: 12px;
+  background: var(--st-label);
+  color: var(--st-on-label);
+}
+
+@media (min-width: 620px) {
+  .st-calc {
+    left: auto;
+    width: 370px;
+    max-height: 78%;
+  }
+}
+
+.st-calc header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.st-calc header b {
+  margin-right: auto;
+}
+
+.st-calc header label {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.st-calc-rows {
+  display: grid;
+  gap: 6px;
+}
+
+.st-calc-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border-bottom: 1px solid rgb(23 25 31 / 0.25);
+}
+
+.st-calc-row > i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.st-calc-row input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 500 17px var(--st-serif);
+}
+
+.st-calc-row output {
+  font: 700 17px var(--st-serif);
+}
+
+.st-calc-bad {
+  color: #bd2433;
+  font-weight: 800;
+}
+
+.st-graph-wrap {
+  position: relative;
+  margin-top: 10px;
+}
+
+.st-graph {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.st-zoom {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  gap: 4px;
+}
+
+.st-zoom button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgb(23 25 31 / 0.3);
+  background: var(--st-label);
+  color: var(--st-on-label);
+}
+
+.st-zoom svg {
+  width: 16px;
+  height: 16px;
+}
+
+.st-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding-top: 8px;
+  font-size: 13px;
+}
+
+.st-points code {
+  padding: 1px 5px;
+  background: rgb(23 25 31 / 0.08);
+}
+
+.st-reference dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid rgb(23 25 31 / 0.18);
+}
+
+.st-reference dt,
+.st-reference > p {
+  padding-top: 4px;
+  font-size: 13px;
+}

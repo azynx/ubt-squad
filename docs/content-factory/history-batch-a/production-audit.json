@@ -1,0 +1,480 @@
+{
+  "counts": {
+    "skills": 33,
+    "plannedUnits": 274,
+    "generated": 274,
+    "validated": 274,
+    "agentEditoriallyAudited": 274,
+    "visualBearing": 109,
+    "licensedReusableAssets": 3,
+    "originalDiagramModels": 33,
+    "draftOnlyAssets": 0,
+    "issuesFound": 41,
+    "issuesFixed": 41,
+    "unresolvedBlockers": 0,
+    "approved": 0,
+    "published": 0,
+    "status": "needs_review"
+  },
+  "compatibility": [
+    {
+      "plannedSkillId": "history@2026/skill/central_asia_civilization",
+      "activeSkillId": "history@2026/skill/central_asia_civilization",
+      "primaryOfficialTopicId": "history@2026/topic/01",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/first_humans_kazakhstan",
+      "activeSkillId": "history@2026/skill/first_humans_kazakhstan",
+      "primaryOfficialTopicId": "history@2026/topic/01",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/paleolithic_kazakhstan",
+      "activeSkillId": "history@2026/skill/paleolithic_kazakhstan",
+      "primaryOfficialTopicId": "history@2026/topic/01",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/mesolithic_kazakhstan",
+      "activeSkillId": "history@2026/skill/mesolithic_kazakhstan",
+      "primaryOfficialTopicId": "history@2026/topic/01",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/neolithic_kazakhstan",
+      "activeSkillId": "history@2026/skill/neolithic_kazakhstan",
+      "primaryOfficialTopicId": "history@2026/topic/01",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/prehistoric_social_organization",
+      "activeSkillId": "history@2026/skill/prehistoric_social_organization",
+      "primaryOfficialTopicId": "history@2026/topic/01",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/hunting_gathering",
+      "activeSkillId": "history@2026/skill/hunting_gathering",
+      "primaryOfficialTopicId": "history@2026/topic/01",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/stone_age_sites",
+      "activeSkillId": "history@2026/skill/stone_age_sites",
+      "primaryOfficialTopicId": "history@2026/topic/01",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/eneolithic_transition",
+      "activeSkillId": "history@2026/skill/eneolithic_transition",
+      "primaryOfficialTopicId": "history@2026/topic/01",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/botai_culture",
+      "activeSkillId": "history@2026/skill/botai_culture",
+      "primaryOfficialTopicId": "history@2026/topic/01",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/bronze_age",
+      "activeSkillId": "history@2026/skill/bronze_age_a1",
+      "primaryOfficialTopicId": "history@2026/topic/01",
+      "decision": "new_scope_version_preserve_legacy",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "Legacy Bronze Age covers Andronovo/Begazy and broad economy; the proposed skill is focused social/economic change. Separate a1 identity prevents broad receipts becoming narrow proof."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/andronovo_culture",
+      "activeSkillId": "history@2026/skill/andronovo_culture",
+      "primaryOfficialTopicId": "history@2026/topic/01",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/begazy_dandybay",
+      "activeSkillId": "history@2026/skill/begazy_dandybay",
+      "primaryOfficialTopicId": "history@2026/topic/01",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/steppe_civilization_origins",
+      "activeSkillId": "history@2026/skill/steppe_civilization_origins",
+      "primaryOfficialTopicId": "history@2026/topic/01",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/sarmatians",
+      "activeSkillId": "history@2026/skill/sarmatians_a1",
+      "primaryOfficialTopicId": "history@2026/topic/02",
+      "decision": "new_scope_version_preserve_legacy",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "Legacy scope spans political topic 02 and cultural topic 48. New topic-02 political focus needs its own identity and evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/saka_tribes",
+      "activeSkillId": "history@2026/skill/saka_tribes_a1",
+      "primaryOfficialTopicId": "history@2026/topic/02",
+      "decision": "new_scope_version_preserve_legacy",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "Legacy scope spans political topic 02 and cultural topic 48. New topic-02 political focus needs its own identity and evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/wusun_state",
+      "activeSkillId": "history@2026/skill/wusun_state",
+      "primaryOfficialTopicId": "history@2026/topic/02",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/kangly_state",
+      "activeSkillId": "history@2026/skill/kangly_state",
+      "primaryOfficialTopicId": "history@2026/topic/02",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/xiongnu_huns",
+      "activeSkillId": "history@2026/skill/xiongnu_huns_a1",
+      "primaryOfficialTopicId": "history@2026/topic/02",
+      "decision": "new_scope_version_preserve_legacy",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "Legacy scope spans political/cultural history and migrations. New focused migration/context scope uses a separate a1 identity; no equivalence of all Xiongnu/European Hun cases is assumed."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/nomadic_material_culture",
+      "activeSkillId": "history@2026/skill/nomadic_material_culture",
+      "primaryOfficialTopicId": "history@2026/topic/48",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/nomadic_spiritual_culture",
+      "activeSkillId": "history@2026/skill/nomadic_spiritual_culture",
+      "primaryOfficialTopicId": "history@2026/topic/48",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/animal_style",
+      "activeSkillId": "history@2026/skill/animal_style",
+      "primaryOfficialTopicId": "history@2026/topic/48",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/issyk_golden_man",
+      "activeSkillId": "history@2026/skill/issyk_golden_man",
+      "primaryOfficialTopicId": "history@2026/topic/48",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/shilikti_mounds",
+      "activeSkillId": "history@2026/skill/shilikti_mounds",
+      "primaryOfficialTopicId": "history@2026/topic/48",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/berel_necropolis",
+      "activeSkillId": "history@2026/skill/berel_necropolis",
+      "primaryOfficialTopicId": "history@2026/topic/48",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/besshatyr_mounds",
+      "activeSkillId": "history@2026/skill/besshatyr_mounds",
+      "primaryOfficialTopicId": "history@2026/topic/48",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/tasmola_culture",
+      "activeSkillId": "history@2026/skill/tasmola_culture",
+      "primaryOfficialTopicId": "history@2026/topic/48",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/wusun_archaeology",
+      "activeSkillId": "history@2026/skill/wusun_archaeology",
+      "primaryOfficialTopicId": "history@2026/topic/48",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/kangly_archaeology",
+      "activeSkillId": "history@2026/skill/kangly_archaeology",
+      "primaryOfficialTopicId": "history@2026/topic/48",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/sarmatian_archaeology_culture",
+      "activeSkillId": "history@2026/skill/sarmatian_archaeology_culture",
+      "primaryOfficialTopicId": "history@2026/topic/48",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/ancient_anthropology",
+      "activeSkillId": "history@2026/skill/ancient_anthropology",
+      "primaryOfficialTopicId": "history@2026/topic/48",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/ancient_event_connections",
+      "activeSkillId": "history@2026/skill/ancient_event_connections",
+      "primaryOfficialTopicId": "history@2026/topic/48",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    },
+    {
+      "plannedSkillId": "history@2026/skill/ancient_heritage",
+      "activeSkillId": "history@2026/skill/ancient_heritage",
+      "primaryOfficialTopicId": "history@2026/topic/48",
+      "decision": "new_id_no_legacy_evidence",
+      "legacyEvidenceTransfer": false,
+      "questionRemapping": false,
+      "oldUnitReparenting": false,
+      "reason": "No live same-ID legacy skill. Register only this source-grounded focus; topic-wide or related bank answers do not constitute skill evidence."
+    }
+  ],
+  "sources": {
+    "stone": {
+      "title": "Қазақстан тас ғасыры дәуірінде",
+      "url": "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "textbook": {
+      "title": "Қазақстан тарихы: мектеп оқулығы (Ә. Төлеубаев және т.б.)",
+      "url": "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "bronze": {
+      "title": "Қола дәуіріндегі Қазақстан",
+      "url": "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "andron": {
+      "title": "Андронов мәдениеті",
+      "url": "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "botai": {
+      "title": "Ботай мәдениеті: археологиялық контекст",
+      "url": "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "horse2021": {
+      "title": "The origins and spread of domestic horses from Western Eurasian steppes (2021)",
+      "url": "https://www.nature.com/articles/s41586-021-04018-9",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "horse2024": {
+      "title": "Widespread horse-based mobility arose around 2200 BCE (2024)",
+      "url": "https://www.nature.com/articles/s41586-024-07597-5",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "horseDebate": {
+      "title": "Rethinking the evidence for early horse domestication at Botai (2021)",
+      "url": "https://www.nature.com/articles/s41598-021-86832-9",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "begazy": {
+      "title": "Беғазы-Дәндібай мәдениеті",
+      "url": "https://e-history.kz/kz/history-of-kazakhstan/show/8705",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "begazyResearch": {
+      "title": "Беғазы қорымы",
+      "url": "https://e-history.kz/kz/map/view/196",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "sarmatian": {
+      "title": "Сарматтар: жазба және археологиялық деректер",
+      "url": "https://e-history.kz/media/scorm/189/115/text/text.htm",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "saka": {
+      "title": "Сақ дәуірінің археологиялық ескерткіштері",
+      "url": "https://e-history.kz/media/scorm/187/116/text/text.htm",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "wusun": {
+      "title": "Үйсін мемлекеті",
+      "url": "https://e-history.kz/kz/history-of-kazakhstan/show/8643",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "kangly": {
+      "title": "Қаңлы мемлекеті",
+      "url": "https://e-history.kz/kz/history-of-kazakhstan/show/8640",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "huns": {
+      "title": "Ғұн мемлекеті",
+      "url": "https://e-history.kz/kz/history-of-kazakhstan/show/8639",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "shilikti": {
+      "title": "Шілікті қорымы — Археология институты",
+      "url": "https://archaeology.kz/heritages/306-shilikti-qorymy",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "berel": {
+      "title": "Берел қорымы",
+      "url": "https://e-history.kz/kz/map/view/327",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "tasmola": {
+      "title": "Ұлытау: ерте темір дәуірі ескерткіштері — Археология институты",
+      "url": "https://archaeology.kz/expeditions/1426-ulytau-onirinin-erte-temir-dauiri-eskertkishteri-boiynsha-zhana-derekter",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "unesco": {
+      "title": "Таңбалы петроглифтері — UNESCO",
+      "url": "https://whc.unesco.org/en/list/1145/",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "anthropology": {
+      "title": "Reconciling material cultures in archaeology with genetic data (2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6115390/",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    },
+    "dnaEthics": {
+      "title": "Ethics of DNA research on human remains (2021)",
+      "url": "https://www.nature.com/articles/s41586-021-04008-x",
+      "retrievedAt": "2026-10-10",
+      "mediaReuse": "reference_only"
+    }
+  },
+  "reviewLimitations": "Agent source/editorial audit; founder review pending. Browser auth and Firestore transport isolated. No production Firestore writes or deployment."
+}

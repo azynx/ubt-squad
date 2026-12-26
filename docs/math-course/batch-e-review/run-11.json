@@ -1,0 +1,243 @@
+{
+  "run": 11,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/composite_solids",
+      "name": "Құрама денелердің аудан-көлем моделі"
+    },
+    {
+      "skillId": "math@2026/skill/vector_3d_coordinates",
+      "name": "Кеңістіктегі вектор координаталары"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_e_composite_solids_01_v1",
+      "revision": 2,
+      "contentDigest": "591615cca84305234463e043b0065ddeac950a1c8827b62cd4cb6eaed404bd00"
+    },
+    {
+      "id": "cf_math_e_composite_solids_02_v1",
+      "revision": 2,
+      "contentDigest": "063ee81bafdc33c1598fb112aa3fff2762842fd4703e6f01eeb57e410f104584"
+    },
+    {
+      "id": "cf_math_e_composite_solids_03_v1",
+      "revision": 2,
+      "contentDigest": "6eac9297b9231b5e6e9a555b4dfc12a41f4b9883efcfccba015da220630e28cd"
+    },
+    {
+      "id": "cf_math_e_composite_solids_05_v1",
+      "revision": 2,
+      "contentDigest": "f85c82c5ff90c773a4e71ce74db3cd651833e9fe0950a3ca059c5a10d48c9c9a"
+    },
+    {
+      "id": "cf_math_e_composite_solids_06_v1",
+      "revision": 2,
+      "contentDigest": "52a7e6d9acccee475fce0c97123f283b6ecb3f9f1aed8a6614d789ef781f6490"
+    },
+    {
+      "id": "cf_math_e_composite_solids_07_v1",
+      "revision": 2,
+      "contentDigest": "3c7afdfbeb8d536886dc9d247f16c5b1c55dcd8586f2d0f81e200ca36ec07f89"
+    },
+    {
+      "id": "cf_math_e_composite_solids_10_v1",
+      "revision": 2,
+      "contentDigest": "23a4d143b1f68c8c0922c3d5f1664ef046068658256b20659585a3beb895e59c"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_01_v1",
+      "revision": 2,
+      "contentDigest": "315f04b00555735c011a691f88757e2ac6a76cc696697784f495165857e23da0"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_02_v1",
+      "revision": 2,
+      "contentDigest": "9b6044136dfe3ab6e76dfd2ad753638ab0c28d57e409ba07078bf5b84d02fe99"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_03_v1",
+      "revision": 3,
+      "contentDigest": "c292ff618472a632e8cb89111a7c9761e46a3dcde1a55cf069e98e8b69fea3ad"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_04_v1",
+      "revision": 2,
+      "contentDigest": "2d4b4b1fc26207aaffd7e96a8dc8979289d73d1721c33aea167cd4c8c3844aab"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_05_v1",
+      "revision": 2,
+      "contentDigest": "7813916ba1e6a93e52af2cda8d30f1a11d3561f96cac693b09a46a5f7c65edee"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_07_v1",
+      "revision": 2,
+      "contentDigest": "86e4be4ddc4f79c82743b52f8984c7d31776fd8657c870389e3683954794e6f0"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_10_v1",
+      "revision": 2,
+      "contentDigest": "d88ffbb4e42a4482af1dca36eca15d0e3f0d54cef3265416ddea3fac02c49f09"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_e_composite_solids_01_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_composite_solids_02_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_01_v1",
+      "type": "vector3d"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_02_v1",
+      "type": "vector3d"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_03_v1",
+      "type": "vector3d"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_e_composite_solids_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "591615cca84305234463e043b0065ddeac950a1c8827b62cd4cb6eaed404bd00"
+    },
+    {
+      "id": "cf_math_e_composite_solids_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "063ee81bafdc33c1598fb112aa3fff2762842fd4703e6f01eeb57e410f104584"
+    },
+    {
+      "id": "cf_math_e_composite_solids_03_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "6eac9297b9231b5e6e9a555b4dfc12a41f4b9883efcfccba015da220630e28cd"
+    },
+    {
+      "id": "cf_math_e_composite_solids_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "77efe24a180bbea39ad51efe4fd3e6c23ee48c6e8c6a594712a3cadcec19219c"
+    },
+    {
+      "id": "cf_math_e_composite_solids_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f85c82c5ff90c773a4e71ce74db3cd651833e9fe0950a3ca059c5a10d48c9c9a"
+    },
+    {
+      "id": "cf_math_e_composite_solids_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "52a7e6d9acccee475fce0c97123f283b6ecb3f9f1aed8a6614d789ef781f6490"
+    },
+    {
+      "id": "cf_math_e_composite_solids_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "3c7afdfbeb8d536886dc9d247f16c5b1c55dcd8586f2d0f81e200ca36ec07f89"
+    },
+    {
+      "id": "cf_math_e_composite_solids_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a1e1b907712729b6fd6d7e81623be175b25eb657c008c77c0a4cd8f7b05908d0"
+    },
+    {
+      "id": "cf_math_e_composite_solids_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a1e4d0cb640e673884239eb47ab81ca1dc879aebb41af4c45e3249df2eb60444"
+    },
+    {
+      "id": "cf_math_e_composite_solids_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "23a4d143b1f68c8c0922c3d5f1664ef046068658256b20659585a3beb895e59c"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "315f04b00555735c011a691f88757e2ac6a76cc696697784f495165857e23da0"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "9b6044136dfe3ab6e76dfd2ad753638ab0c28d57e409ba07078bf5b84d02fe99"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_03_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "c292ff618472a632e8cb89111a7c9761e46a3dcde1a55cf069e98e8b69fea3ad"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "2d4b4b1fc26207aaffd7e96a8dc8979289d73d1721c33aea167cd4c8c3844aab"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "7813916ba1e6a93e52af2cda8d30f1a11d3561f96cac693b09a46a5f7c65edee"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "94bba2ddb9dbaff8d64a2c9bb85f742619c0a258353fe00bed1cee219de9bf02"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "86e4be4ddc4f79c82743b52f8984c7d31776fd8657c870389e3683954794e6f0"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "edfb6f2f00214f9ae4673ecdf080ac3f951c6c191895614cdba4340e536b4fca"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e460a3e26f8a109d8cd588e79fe5df26e69fb32389cab52fbdb9c1eed6e83879"
+    },
+    {
+      "id": "cf_math_e_vector_3d_coordinates_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "d88ffbb4e42a4482af1dca36eca15d0e3f0d54cef3265416ddea3fac02c49f09"
+    }
+  ]
+}

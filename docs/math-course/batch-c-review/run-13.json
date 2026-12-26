@@ -1,0 +1,166 @@
+{
+  "run": 13,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/derivative_meaning",
+      "name": "Туындының геометриялық және физикалық мағынасы"
+    },
+    {
+      "skillId": "math@2026/skill/derivative_rules",
+      "name": "Туындыны есептеу ережелері"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_c_derivative_meaning_02_v1",
+      "revision": 2,
+      "contentDigest": "02ad9ddf9fda27b487296699cd37d3f27054f11b9d6790e073303ca8fdc3ebf2"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_c_derivative_meaning_01_v1",
+      "type": "function"
+    },
+    {
+      "id": "cf_math_c_derivative_meaning_02_v1",
+      "type": "function"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_c_derivative_meaning_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "414eb82e063cf95e289080d5c73a2aff5a5eaa1b87dff8d7ed2dfd94b07cf697"
+    },
+    {
+      "id": "cf_math_c_derivative_meaning_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "02ad9ddf9fda27b487296699cd37d3f27054f11b9d6790e073303ca8fdc3ebf2"
+    },
+    {
+      "id": "cf_math_c_derivative_meaning_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "67c707ebbe2587c5cd19d28546ba559b2997517035773c59090aa5fe828afb15"
+    },
+    {
+      "id": "cf_math_c_derivative_meaning_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ca1a6873a76b8201a4103d0d2bf2f399e5f083677f2ff5ab2603f36bf17919a9"
+    },
+    {
+      "id": "cf_math_c_derivative_meaning_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "22fea8d4ac8f4753a7e286b63ca33212ab2cf586da357a427fa85e8c8f492b00"
+    },
+    {
+      "id": "cf_math_c_derivative_meaning_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "432a69ca5c4c728f85246342974c764f9f35c07808ae69126e413e67871b3c17"
+    },
+    {
+      "id": "cf_math_c_derivative_meaning_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "02c965e553b618c40866aaf9cfff2870fdceae30b7274e82eee4ab021c963794"
+    },
+    {
+      "id": "cf_math_c_derivative_meaning_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0b77764fabe813bb71791e8c54fd0915be2dd959b622a4b8a3cb9482fbbe06cd"
+    },
+    {
+      "id": "cf_math_c_derivative_meaning_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b43e008e9797480c451a36c3b31a8a3437527fdccd9d67774aa2c353d9bb5393"
+    },
+    {
+      "id": "cf_math_c_derivative_meaning_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "dd36c942c4bf334081baebb0be9d1270fa4d2f7782645009358746d1a06f0c48"
+    },
+    {
+      "id": "cf_math_c_derivative_rules_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0663d8484e9d01d7ed6cb736c182fb15b166012568ba21f2e11fc46bdf25aa48"
+    },
+    {
+      "id": "cf_math_c_derivative_rules_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "213985431ad50adf8787801edace53de17059dd334ed950c584a48c2a0c01e53"
+    },
+    {
+      "id": "cf_math_c_derivative_rules_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0eeb410be7da232e5319247e6cbc8a6abbb309b66e05e742181e158d2e8fa8dd"
+    },
+    {
+      "id": "cf_math_c_derivative_rules_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "0f42df3fd305ad9ac54415645abf0efa48aaa27cc6922bf24f84ae0010707176"
+    },
+    {
+      "id": "cf_math_c_derivative_rules_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8cbd7a33b05853c719bce246b57bec284c075f2147910205c7ad0225f6f99059"
+    },
+    {
+      "id": "cf_math_c_derivative_rules_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1ef2809e9e903d314c97af9991c111ceaf57ef097adb6c3d6e9e2b01d4342e27"
+    },
+    {
+      "id": "cf_math_c_derivative_rules_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e288ce5e35ceb05cd34bff2d26cd1a3f3a8a664a5eded457ac11d0c808fd7f2b"
+    },
+    {
+      "id": "cf_math_c_derivative_rules_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "2ddf6613e1cb962bc13d1d9c95af9353989907ac6f13f6bed7ab9a90dc6611e4"
+    },
+    {
+      "id": "cf_math_c_derivative_rules_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c813b4abe467225089b7ddcd1aba05ca2d771b0c48a7623a15996c543e6f2b8a"
+    },
+    {
+      "id": "cf_math_c_derivative_rules_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "bda73669a053a2bbd01e3967eaf00848f751ffcca365b6e3fcfcfa0a001ec916"
+    }
+  ]
+}

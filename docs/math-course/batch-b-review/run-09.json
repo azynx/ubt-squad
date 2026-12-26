@@ -1,0 +1,151 @@
+{
+  "run": 9,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/logarithm_laws",
+      "name": "Логарифмнің қасиеттері"
+    },
+    {
+      "skillId": "math@2026/skill/log_equation_domain",
+      "name": "Логарифмдік теңдеудегі анықталу облысы"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_b_logarithm_laws_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "861763739509291e17b2ed375d69d23f71f65e93c4dc390d9d64bafb7d0cc4c8"
+    },
+    {
+      "id": "cf_math_b_logarithm_laws_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4bc9e24c683b679bfccfd2f39589f3efbc525bb9da9abb807efcdd43f5472c4b"
+    },
+    {
+      "id": "cf_math_b_logarithm_laws_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "db9fe66a3165be0aa6344e1c4ce49010cbe0827f07d5250bbd3d6107036f96ab"
+    },
+    {
+      "id": "cf_math_b_logarithm_laws_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f009fc023abc684443a99c3daf41f37bbd16bbaf74847077bfb3c87e374fca67"
+    },
+    {
+      "id": "cf_math_b_logarithm_laws_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8ca0c359ddb3ab7496bde54f60a9d81f1ca20a18e792ea3e93e529e9ba828555"
+    },
+    {
+      "id": "cf_math_b_logarithm_laws_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ba3c86e526a83a21aab6fb6bd56b36f626a1fc87850a3b9bef3b6ded2b48a624"
+    },
+    {
+      "id": "cf_math_b_logarithm_laws_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4c34627e098c902a1d7b28a8194f6fd1e128aca3919162126055fd0e624e5437"
+    },
+    {
+      "id": "cf_math_b_logarithm_laws_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8e1bdfff5f7bb1176d0de13bd54c22382b5c595b75ce704f13f6adae6510c6af"
+    },
+    {
+      "id": "cf_math_b_logarithm_laws_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e55c7432c29d9f8d25c4ffab7db5401e0db478fb60a4f9961395fb3598c1a9c9"
+    },
+    {
+      "id": "cf_math_b_logarithm_laws_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1651a4ed5f716c44b97f2cc397e79e3616ea2b37a568d080a246ada4053e2595"
+    },
+    {
+      "id": "cf_math_b_log_equation_domain_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "00fbc1010985ae1e5a7c70e2f2830e348b19344f6d96b2545438b769743b9dc5"
+    },
+    {
+      "id": "cf_math_b_log_equation_domain_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e311d7de4f040714203ed0fb6f4138b4910e0fd658509bed5002dd51a505b08b"
+    },
+    {
+      "id": "cf_math_b_log_equation_domain_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "b0f01e9c6e07c8628be171dd098ffff458206839c6e8380a5de17926935c75c2"
+    },
+    {
+      "id": "cf_math_b_log_equation_domain_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "868cc693e2e77190318e6b71c60d362839160afdac5ce42790ab604537da25a8"
+    },
+    {
+      "id": "cf_math_b_log_equation_domain_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8ca30e0c83aa607f75ac4469bb6fb0bf8a04bee0538bb81539325a849b626d68"
+    },
+    {
+      "id": "cf_math_b_log_equation_domain_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "384279455cf61df74af394cb91a2fc1d8129013ce9c1e4d182acd9dab6cad32a"
+    },
+    {
+      "id": "cf_math_b_log_equation_domain_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "df0b8e2914c4a03e8689fe6f037ec77b28fcea82c3dc1b3c29ad41a516f2d672"
+    },
+    {
+      "id": "cf_math_b_log_equation_domain_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3ed99513cde0e43296086624c269ae397896469075c5886c7252a6644c6e5693"
+    },
+    {
+      "id": "cf_math_b_log_equation_domain_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "fcab544304ae7bfdd4d02b57a70eca7ceb1ed722701afd75bded606353dacc8f"
+    },
+    {
+      "id": "cf_math_b_log_equation_domain_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ecdd5a68bc4d0ca4838a66912411111a6a6e5f21507bd2fc51c410696a65dd14"
+    }
+  ]
+}

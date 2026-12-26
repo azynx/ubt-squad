@@ -1,0 +1,4276 @@
+[
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/01",
+    "skillId": "math@2026/skill/topic_01_reasoning",
+    "learningAction": "learn",
+    "recipeAction": "concept",
+    "proofType": "understand",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "explanation",
+    "id": "cf_pilot_1_1_v1",
+    "logicalId": "cf_pilot_1_1",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Квадрат түбірдің таңбасы",
+      "body": "√36 = 6, себебі 6² = 36 және квадрат түбірдің мәні теріс емес. Ал x² = 36 теңдеуінің екі шешімі бар: x = 6 және x = −6. √36 таңбасы екі шешімді емес, тек 6 санын білдіреді."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_1_1",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "f152e1350dddfabf5e0d99ceed270b9b32516543662372083ae98ffa7053b198",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/01",
+    "skillId": "math@2026/skill/topic_01_reasoning",
+    "learningAction": "learn",
+    "recipeAction": "worked_example",
+    "proofType": "understand",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "example",
+    "id": "cf_pilot_1_2_v1",
+    "logicalId": "cf_pilot_1_2",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Түбірлерді қосудың мысалы",
+      "body": "√25 + √9 = 5 + 3 = 8. Ал √(25 + 9) = √34. Бұлар әртүрлі өрнектер: түбірлер қосындысын қосындының түбірімен алмастыруға болмайды. Алдымен әр түбірді есепте, содан кейін қос."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_1_2",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "2822c7a1899e60f6e5bc1dc0065fac3bba4584a3fc968b0bdcf2dce339304c61",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/01",
+    "skillId": "math@2026/skill/topic_01_reasoning",
+    "learningAction": "apply",
+    "recipeAction": "solve",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_1_3_v1",
+    "logicalId": "cf_pilot_1_3",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Квадрат түбірмен есептеу",
+      "body": "Өрнекте тек бір квадрат түбір бар.",
+      "prompt": "√49 мәнін тап.",
+      "options": [
+        {
+          "id": "correct",
+          "text": "7"
+        },
+        {
+          "id": "d0",
+          "text": "−7"
+        },
+        {
+          "id": "d1",
+          "text": "14"
+        },
+        {
+          "id": "d2",
+          "text": "49"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "7² = 49. √49 теріс емес, сондықтан жауап 7; −7 — x² = 49 теңдеуінің басқа шешімі.\nТексеру өрнегі: sqrt(49).",
+      "evidenceReference": "sqrt(49)"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "sqrt(49)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_1_3",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "aebd62135e5535acda7ac62c62f165a42802741b8e738ac380117e0991d11516",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/01",
+    "skillId": "math@2026/skill/topic_01_reasoning",
+    "learningAction": "apply",
+    "recipeAction": "variation",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_1_4_v1",
+    "logicalId": "cf_pilot_1_4",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Түбірлердің айырмасы",
+      "body": "Азайту таңбасы екі бөлек түбірдің арасында тұр.",
+      "prompt": "√81 − √16 мәнін тап.",
+      "options": [
+        {
+          "id": "d0",
+          "text": "√65"
+        },
+        {
+          "id": "d1",
+          "text": "13"
+        },
+        {
+          "id": "d2",
+          "text": "−5"
+        },
+        {
+          "id": "correct",
+          "text": "5"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "√81 = 9 және √16 = 4, сондықтан 9 − 4 = 5. √(81 − 16) = √65 — берілген өрнек емес.\nТексеру өрнегі: sqrt(81)-sqrt(16).",
+      "evidenceReference": "sqrt(81)-sqrt(16)"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "sqrt(81)-sqrt(16)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_1_4",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "ecf89720e89160ce3d3fb9662a8d2db7f0eb61738918de41b9c72373237b1c02",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/01",
+    "skillId": "math@2026/skill/topic_01_reasoning",
+    "learningAction": "apply",
+    "recipeAction": "solve",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_1_5_v1",
+    "logicalId": "cf_pilot_1_5",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Түбірлердің қатынасы",
+      "body": "Бөлімдегі түбір де есептелуі керек.",
+      "prompt": "√100 ÷ √4 мәнін тап.",
+      "options": [
+        {
+          "id": "d1",
+          "text": "20"
+        },
+        {
+          "id": "d2",
+          "text": "50"
+        },
+        {
+          "id": "correct",
+          "text": "5"
+        },
+        {
+          "id": "d0",
+          "text": "25"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "√100 = 10, √4 = 2. Қатынас 10 ÷ 2 = 5; 100 ÷ 4 = 25 — түбір алынбаған сандардың қатынасы.\nТексеру өрнегі: sqrt(100)/sqrt(4).",
+      "evidenceReference": "sqrt(100)/sqrt(4)"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "sqrt(100)/sqrt(4)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_1_5",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "c9455ea066d850d6391cc7da59cb74429d3bd4dcadfd3b4cc244568d6d984a71",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/01",
+    "skillId": "math@2026/skill/topic_01_reasoning",
+    "learningAction": "transfer",
+    "recipeAction": "transfer",
+    "proofType": "transfer",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_1_6_v1",
+    "logicalId": "cf_pilot_1_6",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Екі алаңның шеті",
+      "body": "Екі шаршы алаңның аудандары 64 м² және 36 м².",
+      "prompt": "Әр алаңның бір қабырғасына қоршау қойылады. Екі қоршаудың жалпы ұзындығы қанша метр?",
+      "options": [
+        {
+          "id": "d2",
+          "text": "100"
+        },
+        {
+          "id": "correct",
+          "text": "14"
+        },
+        {
+          "id": "d0",
+          "text": "10"
+        },
+        {
+          "id": "d1",
+          "text": "40"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Шаршы қабырғасы ауданның квадрат түбіріне тең: 8 м және 6 м. Бір-бір қабырға ғана қоршалады, сондықтан 8 + 6 = 14 м. Периметрлерді қосу бұл шартқа сәйкес келмейді.\nТексеру өрнегі: sqrt(64)+sqrt(36).",
+      "evidenceReference": "sqrt(64)+sqrt(36)"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "sqrt(64)+sqrt(36)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_1_6",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "e9da26ef221ab42ae787baf149bad9a6d9ac5bcfe9399ad1a836d046910cbd92",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/01",
+    "skillId": "math@2026/skill/topic_01_reasoning",
+    "learningAction": "transfer",
+    "recipeAction": "transfer",
+    "proofType": "transfer",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_1_7_v1",
+    "logicalId": "cf_pilot_1_7",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Жиектің ені",
+      "body": "Шаршы раманың сыртқы ауданы 121 см², ал ортасындағы шаршы ойықтың ауданы 9 см². Ойық раманың дәл ортасында.",
+      "prompt": "Жиектің бір жағындағы ені қанша сантиметр?",
+      "options": [
+        {
+          "id": "correct",
+          "text": "4"
+        },
+        {
+          "id": "d0",
+          "text": "8"
+        },
+        {
+          "id": "d1",
+          "text": "4.5"
+        },
+        {
+          "id": "d2",
+          "text": "7"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Сыртқы қабырға 11 см, ойық қабырғасы 3 см. Айырма 8 см екі қарама-қарсы жиекке бөлінеді: (11 − 3) ÷ 2 = 4 см.\nТексеру өрнегі: (sqrt(121)-sqrt(9))/2.",
+      "evidenceReference": "(sqrt(121)-sqrt(9))/2"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "(sqrt(121)-sqrt(9))/2"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_1_7",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "8a8bac784d1be615c87b71a0548b5987a051b97b1082d33724ebb949829a06e8",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/01",
+    "skillId": "math@2026/skill/topic_01_reasoning",
+    "learningAction": "recall",
+    "recipeAction": "recall",
+    "proofType": "recall",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_1_8_v1",
+    "logicalId": "cf_pilot_1_8",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Түбір мен теңдеу",
+      "body": "Көмекші мысалсыз квадрат түбірдің анықтамасын еске түсір.",
+      "prompt": "√144 мәнін тап.",
+      "options": [
+        {
+          "id": "correct",
+          "text": "12"
+        },
+        {
+          "id": "d0",
+          "text": "−12"
+        },
+        {
+          "id": "d1",
+          "text": "±12"
+        },
+        {
+          "id": "d2",
+          "text": "72"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "12² = 144 және 12 ≥ 0. Жауап 12. ±12 белгісі x² = 144 теңдеуінің шешімдерін білдіреді, √144 мәнін емес.\nТексеру өрнегі: sqrt(144).",
+      "evidenceReference": "sqrt(144)"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "sqrt(144)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_1_8",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "2827a6981c15b8bbe8d1c44ea157a4fc5fd44a8491e0bdcc7d8f76761e7b57fc",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/01",
+    "skillId": "math@2026/skill/topic_01_reasoning",
+    "learningAction": "recall",
+    "recipeAction": "recall",
+    "proofType": "recall",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_1_9_v1",
+    "logicalId": "cf_pilot_1_9",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Түбір астындағы көбейтінді",
+      "body": "Түбір таңбасы жақшадағы бүкіл көбейтіндіні қамтиды.",
+      "prompt": "√(196 · 4) мәнін тап.",
+      "options": [
+        {
+          "id": "d1",
+          "text": "56"
+        },
+        {
+          "id": "d2",
+          "text": "200"
+        },
+        {
+          "id": "correct",
+          "text": "28"
+        },
+        {
+          "id": "d0",
+          "text": "16"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "√(196 · 4) = √196 · √4 = 14 · 2 = 28. 14 + 2 = 16 — түбірлер қосындысы, ал мұнда көбейтінді берілген.\nТексеру өрнегі: sqrt(196*4).",
+      "evidenceReference": "sqrt(196*4)"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "sqrt(196*4)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_1_9",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "dbb06addf95825863251b3a1845fd3372bf3bb4857711bcd0845007f5f0b3981",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/01",
+    "skillId": "math@2026/skill/topic_01_reasoning",
+    "learningAction": "challenge",
+    "recipeAction": "exam_mix",
+    "proofType": "challenge",
+    "difficulty": "hard",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_1_10_v1",
+    "logicalId": "cf_pilot_1_10",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Жолақ пен қалған аудан",
+      "body": "Шаршы бақтың ауданы 225 м². Бір шетінің бойынан толық ұзындықтағы тік төртбұрыш жолақ алынды. Жолақтың ені ауданы 81 м² болатын басқа шаршының қабырғасынан 3 м кем.",
+      "prompt": "Бақтың қалған ауданы қанша квадрат метр?",
+      "options": [
+        {
+          "id": "d0",
+          "text": "36"
+        },
+        {
+          "id": "d1",
+          "text": "90"
+        },
+        {
+          "id": "d2",
+          "text": "180"
+        },
+        {
+          "id": "correct",
+          "text": "135"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Бақ қабырғасы √225 = 15 м. Жолақ ені √81 − 3 = 6 м, ауданы 15 · 6 = 90 м². Қалғаны 225 − 90 = 135 м². 36 — еннің квадраты, 90 — алынған жолақ, 180 — енді 3 м деп шатастырған нәтиже.\nТексеру өрнегі: 225-sqrt(225)*(sqrt(81)-3).",
+      "evidenceReference": "225-sqrt(225)*(sqrt(81)-3)"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "225-sqrt(225)*(sqrt(81)-3)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_1_10",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "a0255af71795fa05d6a91f0dab0ed17746e738d47e6bf01e7589e37b9094a007",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/02",
+    "skillId": "math@2026/skill/topic_02_reasoning",
+    "learningAction": "learn",
+    "recipeAction": "concept",
+    "proofType": "understand",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "explanation",
+    "id": "cf_pilot_2_1_v1",
+    "logicalId": "cf_pilot_2_1",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Дәреже нені білдіреді?",
+      "body": "2³ = 2 · 2 · 2 = 8. Негіз — 2, көрсеткіш — 3. 2 · 3 = 6 дәреженің анықтамасы емес: көрсеткіш негізді неше рет көбейтетінімізді көрсетеді."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_2_1",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "05c90797db5e97c3f2f68b31e1b5cce7edb89dbc964ad0e0340be312bc5adf61",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/02",
+    "skillId": "math@2026/skill/topic_02_reasoning",
+    "learningAction": "learn",
+    "recipeAction": "worked_example",
+    "proofType": "understand",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "example",
+    "id": "cf_pilot_2_2_v1",
+    "logicalId": "cf_pilot_2_2",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Бірдей негіздердің көбейтіндісі",
+      "body": "3² · 3³ = (3 · 3) · (3 · 3 · 3) = 3⁵ = 243. Негіздер бірдей болғандықтан көрсеткіштер қосылады: 2 + 3 = 5. Негіздерді қосу немесе көрсеткіштерді көбейту бұл операцияға сәйкес келмейді."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_2_2",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "38b151585849671c2fc3caeb0359cf9064ceea20e22a65ae0665ef96d165b3c4",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/02",
+    "skillId": "math@2026/skill/topic_02_reasoning",
+    "learningAction": "apply",
+    "recipeAction": "solve",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_2_3_v1",
+    "logicalId": "cf_pilot_2_3",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Дәрежелердің қасиеттері",
+      "body": "Бұл өрнекте бір ғана дәреже берілген.",
+      "prompt": "2⁵ мәнін тап.",
+      "options": [
+        {
+          "id": "d1",
+          "text": "25"
+        },
+        {
+          "id": "d2",
+          "text": "64"
+        },
+        {
+          "id": "correct",
+          "text": "32"
+        },
+        {
+          "id": "d0",
+          "text": "10"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "2⁵ = 2 · 2 · 2 · 2 · 2 = 32. 10 — негізді көрсеткішке көбейтудің қате нәтижесі.\nТексеру өрнегі: 2^5.",
+      "evidenceReference": "2^5"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "2^5"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_2_3",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "5968dff68d4d85d0e37ab34a3f5ed803426c82be9b97e55553e8a24dba7848be",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/02",
+    "skillId": "math@2026/skill/topic_02_reasoning",
+    "learningAction": "apply",
+    "recipeAction": "variation",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_2_4_v1",
+    "logicalId": "cf_pilot_2_4",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Бірдей негіздерді бөлу",
+      "body": "Бөлімдегі дәреже нөлге тең емес.",
+      "prompt": "5³ ÷ 5² мәнін тап.",
+      "options": [
+        {
+          "id": "d1",
+          "text": "25"
+        },
+        {
+          "id": "d2",
+          "text": "1"
+        },
+        {
+          "id": "correct",
+          "text": "5"
+        },
+        {
+          "id": "d0",
+          "text": "3125"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Бірдей негізді дәрежелер бөлінгенде көрсеткіштер азайтылады: 5³ ÷ 5² = 5^(3−2) = 5. Қосу ережесі көбейтуге арналған.\nТексеру өрнегі: 5^3/5^2.",
+      "evidenceReference": "5^3/5^2"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "5^3/5^2"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_2_4",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "435458e589c1cb338198056ae3a71f9c8d1297035a6985591b8f030da7bf685f",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/02",
+    "skillId": "math@2026/skill/topic_02_reasoning",
+    "learningAction": "apply",
+    "recipeAction": "solve",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_2_5_v1",
+    "logicalId": "cf_pilot_2_5",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Дәреженің дәрежесі",
+      "body": "Жақша ішіндегі бүкіл дәреже квадратталады.",
+      "prompt": "(2³)² мәнін тап.",
+      "options": [
+        {
+          "id": "d2",
+          "text": "256"
+        },
+        {
+          "id": "correct",
+          "text": "64"
+        },
+        {
+          "id": "d0",
+          "text": "32"
+        },
+        {
+          "id": "d1",
+          "text": "16"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "(2³)² = 2^(3·2) = 2⁶ = 64. Мұнда көрсеткіштер көбейтіледі; 3 + 2 = 5 ережесі екі бөлек дәреженің көбейтіндісіне қатысты.\nТексеру өрнегі: (2^3)^2.",
+      "evidenceReference": "(2^3)^2"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "(2^3)^2"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_2_5",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "675ef25b75753b029d740cc0c6d09006826464212cdae489fe02aa0a878ad048",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/02",
+    "skillId": "math@2026/skill/topic_02_reasoning",
+    "learningAction": "transfer",
+    "recipeAction": "transfer",
+    "proofType": "transfer",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_2_6_v1",
+    "logicalId": "cf_pilot_2_6",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Қораптардағы бөлшектер",
+      "body": "4 қатарда 4 қораптан бар. Әр қорапта 2 қатарға 2 бөлшектен салынған.",
+      "prompt": "Барлық бөлшек саны қанша?",
+      "options": [
+        {
+          "id": "d1",
+          "text": "32"
+        },
+        {
+          "id": "d2",
+          "text": "256"
+        },
+        {
+          "id": "correct",
+          "text": "64"
+        },
+        {
+          "id": "d0",
+          "text": "16"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Қораптар саны 4² = 16, әр қорапта 2² = 4 бөлшек. Барлығы 16 · 4 = 64. Негіздер 4 және 2 — әртүрлі, сондықтан көрсеткіштерді тікелей қосуға болмайды. Бірдей көрсеткіш арқылы: 4² · 2² = (4 · 2)² = 8² = 64.\nТексеру өрнегі: 4^2*2^2.",
+      "evidenceReference": "4^2*2^2"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "4^2*2^2"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_2_6",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "53757e0c1cf7b76a5c3f45b20ae5a407e370d5b2924fe79c017ac4a7e365c521",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/02",
+    "skillId": "math@2026/skill/topic_02_reasoning",
+    "learningAction": "transfer",
+    "recipeAction": "transfer",
+    "proofType": "transfer",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_2_7_v1",
+    "logicalId": "cf_pilot_2_7",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Заттарды топқа бөлу",
+      "body": "81 зат әр топқа 9 заттан бөлінеді; 81 = 3⁴ және 9 = 3².",
+      "prompt": "Топтар саны қанша?",
+      "options": [
+        {
+          "id": "correct",
+          "text": "9"
+        },
+        {
+          "id": "d0",
+          "text": "729"
+        },
+        {
+          "id": "d1",
+          "text": "27"
+        },
+        {
+          "id": "d2",
+          "text": "3"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Топ саны 81 ÷ 9 = 9. Бірдей негізді дәрежелердің бөліндісі: 3⁴ ÷ 3² = 3^(4−2) = 3² = 9. Көрсеткіштер азайтылады, қосылмайды.\nТексеру өрнегі: 3^4/3^2.",
+      "evidenceReference": "3^4/3^2"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "3^4/3^2"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_2_7",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "6a059fc88f05381e3a8f5386d59fbd1f4925458b3b5f9d60aabc866f73df9e4a",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/02",
+    "skillId": "math@2026/skill/topic_02_reasoning",
+    "learningAction": "recall",
+    "recipeAction": "recall",
+    "proofType": "recall",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_2_8_v1",
+    "logicalId": "cf_pilot_2_8",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Теріс негіздің квадраты",
+      "body": "Жақшаның дәрежеге әсерін еске түсір.",
+      "prompt": "(−7)² мәнін тап.",
+      "options": [
+        {
+          "id": "d1",
+          "text": "14"
+        },
+        {
+          "id": "d2",
+          "text": "−14"
+        },
+        {
+          "id": "correct",
+          "text": "49"
+        },
+        {
+          "id": "d0",
+          "text": "−49"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "(−7)² = (−7) · (−7) = 49. Жақша болмаса, −7² = −(7²) = −49 болар еді.\nТексеру өрнегі: (-7)^2.",
+      "evidenceReference": "(-7)^2"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "(-7)^2"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_2_8",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "f859202b5a383c370f340fbaaa59d6c0135e1758b73be48afc60bb0811db7758",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/02",
+    "skillId": "math@2026/skill/topic_02_reasoning",
+    "learningAction": "recall",
+    "recipeAction": "recall",
+    "proofType": "recall",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_2_9_v1",
+    "logicalId": "cf_pilot_2_9",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Көрсеткіштерді біріктіру",
+      "body": "Бір өрнекте көбейту де, бөлу де бар.",
+      "prompt": "5² · 5³ ÷ 5⁴ мәнін тап.",
+      "options": [
+        {
+          "id": "d1",
+          "text": "125"
+        },
+        {
+          "id": "d2",
+          "text": "1953125"
+        },
+        {
+          "id": "correct",
+          "text": "5"
+        },
+        {
+          "id": "d0",
+          "text": "25"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Алдымен көбейткенде көрсеткіштер қосылады, бөлгенде азайтылады: 5^(2+3−4) = 5¹ = 5. Барлық көрсеткіштерді қосу — бөлу таңбасын елемеу.\nТексеру өрнегі: 5^2*5^3/5^4.",
+      "evidenceReference": "5^2*5^3/5^4"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "5^2*5^3/5^4"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_2_9",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "8e057f4f733fc99c8b0859fc3d702d85a5de18822bd032249aa9e06524071841",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "math",
+    "specId": "math@2026",
+    "officialSectionId": "math@2026/section/01",
+    "officialTopicId": "math@2026/topic/02",
+    "skillId": "math@2026/skill/topic_02_reasoning",
+    "learningAction": "challenge",
+    "recipeAction": "exam_mix",
+    "proofType": "challenge",
+    "difficulty": "hard",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_2_10_v1",
+    "logicalId": "cf_pilot_2_10",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Файлдар мен жинақтар",
+      "body": "Архивте 4³ файл бар. Әр файлдың көлемі 2⁵ КБ. Бір жинаққа 2⁴ файл салынады. Әр жинаққа қосымша 2³ КБ қызметтік ақпарат тіркеледі.",
+      "prompt": "Барлық жинақтардың қызметтік ақпаратымен бірге жалпы көлемі қанша КБ?",
+      "options": [
+        {
+          "id": "d1",
+          "text": "2056"
+        },
+        {
+          "id": "d2",
+          "text": "2560"
+        },
+        {
+          "id": "correct",
+          "text": "2080"
+        },
+        {
+          "id": "d0",
+          "text": "2048"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "4³ = 64 файл: негізгі көлем 64 · 32 = 2048 КБ. Жинақ саны 64 ÷ 16 = 4; қосымша ақпарат 4 · 8 = 32 КБ. Жалпы 2048 + 32 = 2080 КБ. 2056 тек бір жинақтың ақпаратын қосады; 2560 ақпаратты әр файлға қосады.\nТексеру өрнегі: 4^3*2^5+(4^3/2^4)*2^3.",
+      "evidenceReference": "4^3*2^5+(4^3/2^4)*2^3"
+    },
+    "answerModel": {
+      "kind": "numeric",
+      "expression": "4^3*2^5+(4^3/2^4)*2^3"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_2_10",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Numeric answer independently evaluated"
+      ],
+      "fingerprint": "89e7b3acd875eed83599d53b329f35bd653d004d2a1366e9869a477867f708ec",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/06",
+    "skillId": "cs@2026/skill/loops",
+    "learningAction": "learn",
+    "recipeAction": "predict_output",
+    "proofType": "understand",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "explanation",
+    "id": "cf_pilot_3_1_v1",
+    "logicalId": "cf_pilot_3_1",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Цикл және жинақтау",
+      "body": "total бастапқыда 0. Цикл 1, 2, 3 мәндерін ретімен алады: қосынды 1 → 3 → 6. Шегініс цикл денесін көрсетеді; print циклден кейін тұрғандықтан бір ғана 6 шығарады.",
+      "code": "total = 0\nfor n in [1, 2, 3]:\n    total += n\nprint(total)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_3_1",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "3ab203abd6c97435ac897acbedfb85738f09f3c7bc1d8270166dbd4a75aafde4",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/06",
+    "skillId": "cs@2026/skill/loops",
+    "learningAction": "learn",
+    "recipeAction": "trace",
+    "proofType": "trace",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "example",
+    "id": "cf_pilot_3_2_v1",
+    "logicalId": "cf_pilot_3_2",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Шартпен санау мысалы",
+      "body": "Цикл барлық төрт мәнді қарайды, бірақ n > 4 шартына тек 7 және 5 сәйкес келеді. count — мәндердің қосындысы емес, сәйкес элементтердің саны; нәтижесі 2.",
+      "code": "count = 0\nfor n in [2, 7, 4, 5]:\n    if n > 4:\n        count += 1\nprint(count)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_3_2",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "06bb8a2ae4ef77dd90a0e355871ddcae8cba373a94963c8f29a3422f37963bcd",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/06",
+    "skillId": "cs@2026/skill/loops",
+    "learningAction": "apply",
+    "recipeAction": "trace",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "code_trace",
+    "id": "cf_pilot_3_3_v1",
+    "logicalId": "cf_pilot_3_3",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Қосындыны қадағалау",
+      "body": "total әр айналымда алдыңғы мәнін сақтайды.",
+      "prompt": "Экранға қандай сан шығады?",
+      "options": [
+        {
+          "id": "correct",
+          "text": "13"
+        },
+        {
+          "id": "d0",
+          "text": "2"
+        },
+        {
+          "id": "d1",
+          "text": "11"
+        },
+        {
+          "id": "d2",
+          "text": "26"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "total: 0 → 4 → 11 → 13. print циклден кейін; соңғы n = 2 қосындының орнына шықпайды.",
+      "code": "total = 0\nfor n in [4, 7, 2]:\n    total += n * 1\nprint(total)"
+    },
+    "answerModel": {
+      "kind": "trace",
+      "initial": 0,
+      "values": [
+        4,
+        7,
+        2
+      ],
+      "operation": "add",
+      "factor": 1
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_3_3",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Closed trace fixture; no code executed"
+      ],
+      "fingerprint": "d9cc91f7a8da35ed58dd75ef6ed723ecb7096d772271b6257cc2208d02df093c",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/06",
+    "skillId": "cs@2026/skill/loops",
+    "learningAction": "apply",
+    "recipeAction": "trace",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "code_debug",
+    "id": "cf_pilot_3_4_v1",
+    "logicalId": "cf_pilot_3_4",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Жинақтау қатесін тап",
+      "body": "Мақсат — 3, 5, 8 сандарының қосындысын шығару. Бағдарлама қазір 8 шығарады.",
+      "prompt": "Қай өзгеріс мақсатқа жеткізеді?",
+      "options": [
+        {
+          "id": "d1",
+          "text": "total = 0 жолын total = 1 деп өзгерту"
+        },
+        {
+          "id": "d2",
+          "text": "for n in [3, 5, 8] жолын алып тастау"
+        },
+        {
+          "id": "correct",
+          "text": "total = n жолын total += n жолымен ауыстыру"
+        },
+        {
+          "id": "d0",
+          "text": "print(total) жолын цикл ішіне жылжыту"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "total = n әр айналымда алдыңғы қосындыны өшіреді. total += n 0 → 3 → 8 → 16 жинақтайды. print-ті жылжыту қате жинақтауды түзетпейді.",
+      "code": "total = 0\nfor n in [3, 5, 8]:\n    total = n\nprint(total)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_3_4",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "05ab3ee0c6c9aa081aae2845977cb50f1ea24adb02d5bed7583755dc4e2c909c",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/06",
+    "skillId": "cs@2026/skill/loops",
+    "learningAction": "apply",
+    "recipeAction": "trace",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "code_trace",
+    "id": "cf_pilot_3_5_v1",
+    "logicalId": "cf_pilot_3_5",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Шарт шекарасын өзгерту",
+      "body": "Бастапқы кодтағы n > 4 шарты n >= 4 шартына ауыстырылсын.",
+      "prompt": "Өзгертілген код не шығарады?",
+      "options": [
+        {
+          "id": "d2",
+          "text": "10"
+        },
+        {
+          "id": "correct",
+          "text": "2"
+        },
+        {
+          "id": "d0",
+          "text": "1"
+        },
+        {
+          "id": "d1",
+          "text": "3"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "6 және 4 жаңа шарттан өтеді, 1 өтпейді. count 2 болады. 1 — бастапқы шарттың нәтижесі, 10 — санаудың орнына мәндерді қосу.",
+      "code": "count = 0\nfor n in [6, 1, 4]:\n    if n > 4:\n        count += 1\nprint(count)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_3_5",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "ff7103894ae63ca5003783b0788b6975161668ecbc68ac45b9dc2c3a7b28f560",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/06",
+    "skillId": "cs@2026/skill/loops",
+    "learningAction": "transfer",
+    "recipeAction": "transfer",
+    "proofType": "transfer",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "code_trace",
+    "id": "cf_pilot_3_6_v1",
+    "logicalId": "cf_pilot_3_6",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Қоймадағы жарамды өлшемдер",
+      "body": "Өлшемдердің −1 мәні сенсор қатесін білдіреді. Оны өткізіп, қалған өлшемдерді қосу керек.",
+      "prompt": "Цикл ішіндегі бос орынға қай үзінді керек?",
+      "options": [
+        {
+          "id": "d1",
+          "text": "if n >= 0:\n    total = n"
+        },
+        {
+          "id": "d2",
+          "text": "if n >= 0:\n    total += 1"
+        },
+        {
+          "id": "correct",
+          "text": "if n >= 0:\n    total += n"
+        },
+        {
+          "id": "d0",
+          "text": "if n < 0:\n    total += n"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "n >= 0 қатесіз өлшемдерді таңдайды; += n олардың мәндерін қосады. Нәтиже 2 + 8 + 5 = 15. Қалған үзінділер қате мәндерді қосады, жинақтауды өшіреді немесе тек санайды.",
+      "code": "total = 0\nfor n in [2, -1, 8, 5]:\n    # бос орын\nprint(total)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_3_6",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "7676e83fca409510679b6b4ec767e73821f6cfd8a35a0f1cd5c533a0551dda22",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/06",
+    "skillId": "cs@2026/skill/loops",
+    "learningAction": "transfer",
+    "recipeAction": "transfer",
+    "proofType": "transfer",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "code_trace",
+    "id": "cf_pilot_3_7_v1",
+    "logicalId": "cf_pilot_3_7",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Бос орындар қашан бітеді?",
+      "body": "Үш брондау кезекпен өңделеді. Әр брондау орын санын азайтады.",
+      "prompt": "Алғашқы екі айналымнан кейін remaining қандай болады?",
+      "options": [
+        {
+          "id": "d0",
+          "text": "2"
+        },
+        {
+          "id": "d1",
+          "text": "8"
+        },
+        {
+          "id": "d2",
+          "text": "10"
+        },
+        {
+          "id": "correct",
+          "text": "3"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Бастапқы 10 орыннан алдымен 3, содан кейін 4 алынады: 10 → 7 → 3. Соңғы 1 орындық брондау әлі өңделген жоқ.",
+      "code": "remaining = 10\nfor booked in [3, 4, 1]:\n    remaining -= booked\nprint(remaining)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_3_7",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "814b7592a0432158017f619b7764ea474923985bc078058ddbb5c66402c0c61b",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/06",
+    "skillId": "cs@2026/skill/loops",
+    "learningAction": "recall",
+    "recipeAction": "recall",
+    "proofType": "recall",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "code_trace",
+    "id": "cf_pilot_3_8_v1",
+    "logicalId": "cf_pilot_3_8",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "range шекарасы",
+      "body": "Көмекші мысалсыз range беретін мәндерді анықта.",
+      "prompt": "Код не шығарады?",
+      "options": [
+        {
+          "id": "correct",
+          "text": "6"
+        },
+        {
+          "id": "d0",
+          "text": "10"
+        },
+        {
+          "id": "d1",
+          "text": "3"
+        },
+        {
+          "id": "d2",
+          "text": "4"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "range(1, 4) мәндері 1, 2, 3. Қосынды 6; 4 циклге кірмейді, сондықтан 10 емес.",
+      "code": "total = 0\nfor n in range(1, 4):\n    total += n\nprint(total)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_3_8",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "01034f545708ba91ff688bb326bea9094c7b964b6e948a71c053f17b38aed087",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/06",
+    "skillId": "cs@2026/skill/loops",
+    "learningAction": "recall",
+    "recipeAction": "recall",
+    "proofType": "recall",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "code_trace",
+    "id": "cf_pilot_3_9_v1",
+    "logicalId": "cf_pilot_3_9",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "print қай жерде?",
+      "body": "Шегіністер мен командалардың орындалу ретін қадағала.",
+      "prompt": "Шығыс жолдары қандай ретпен беріледі?",
+      "options": [
+        {
+          "id": "correct",
+          "text": "2, 4, 3, 6"
+        },
+        {
+          "id": "d0",
+          "text": "2, 3, 4, 6"
+        },
+        {
+          "id": "d1",
+          "text": "4, 6"
+        },
+        {
+          "id": "d2",
+          "text": "2, 3"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "n = 2 кезінде алдымен 2, кейін 4; n = 3 кезінде алдымен 3, кейін 6 шығады. Барлық n мәндерін алдымен басып шығару кодтың ретіне сәйкес емес.",
+      "code": "for n in [2, 3]:\n    print(n)\n    print(n * 2)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_3_9",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "07b5437a06852d9f31d5837f91889c93be59fad6d3a7053938863f5592100780",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/06",
+    "skillId": "cs@2026/skill/loops",
+    "learningAction": "challenge",
+    "recipeAction": "unt_challenge",
+    "proofType": "challenge",
+    "difficulty": "hard",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "code_trace",
+    "id": "cf_pilot_3_10_v1",
+    "logicalId": "cf_pilot_3_10",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Екі залдың есебі",
+      "body": "Әр ішкі тізім бір залдағы орын топтарын білдіреді. Екі есептегіштің өзгерісін қадағала.",
+      "prompt": "Кодтың шығысын таңда: total, содан кейін count.",
+      "options": [
+        {
+          "id": "d2",
+          "text": "17 5"
+        },
+        {
+          "id": "correct",
+          "text": "14 3"
+        },
+        {
+          "id": "d0",
+          "text": "14 2"
+        },
+        {
+          "id": "d1",
+          "text": "11 2"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Бірінші залда тек 4 өтеді: total = 4, count = 1. Екіншісінде 7 және 3 өтеді: total = 14, count = 3. 3 шекараға тең болғандықтан есептеледі. 14 2 топтардың орнына залдарды санайды; 11 2 қатаң > шартын қолданады; 17 5 сүзгіні мүлде қолданбайды.",
+      "code": "total = 0\ncount = 0\nfor hall in [[2, 4], [7, 1, 3]]:\n    for seats in hall:\n        if seats >= 3:\n            total += seats\n            count += 1\nprint(total, count)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_3_10",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "abb5268b17bcd09ba196c3f6e7e2631b814034529ee9867172c30bed0853b7d4",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/07",
+    "skillId": "cs@2026/skill/lists",
+    "learningAction": "learn",
+    "recipeAction": "predict_output",
+    "proofType": "understand",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "explanation",
+    "id": "cf_pilot_4_1_v1",
+    "logicalId": "cf_pilot_4_1",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Индекс пен мән",
+      "body": "values = [10, 20, 30] тізімінде индекс 0 мәні 10-ға, индекс 1 мәні 20-ға, индекс 2 мәні 30-ға сәйкес келеді. Индекс — элементтің орны, элементтің өзі емес. values[1] нәтижесі 20.",
+      "code": "values = [10, 20, 30]\nprint(values[1])"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_4_1",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "09dae0539f2cca885f2e76407db8ff15212cfbff09dc1c440dd4bb5da465690f",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/07",
+    "skillId": "cs@2026/skill/lists",
+    "learningAction": "learn",
+    "recipeAction": "trace",
+    "proofType": "trace",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "example",
+    "id": "cf_pilot_4_2_v1",
+    "logicalId": "cf_pilot_4_2",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Тізімді өзгерту мысалы",
+      "body": "values[1] = values[0] + 5 екінші элементті 7-ге өзгертеді. Тізім [2, 7, 4] болады. append(9) соңына жаңа элемент қосады: [2, 7, 4, 9]. Бар элементті ауыстыру мен жаңа элемент қосу әртүрлі операция.",
+      "code": "values = [2, 3, 4]\nvalues[1] = values[0] + 5\nvalues.append(9)\nprint(values)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_4_2",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "f521f515f40c59dff40584572c5a64cd545217d4050b7c155d25f778c82c906b",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/07",
+    "skillId": "cs@2026/skill/lists",
+    "learningAction": "apply",
+    "recipeAction": "trace",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "code_trace",
+    "id": "cf_pilot_4_3_v1",
+    "logicalId": "cf_pilot_4_3",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Элементтің индексі",
+      "body": "Бірінші элементтің индексі 0.",
+      "prompt": "Экранға қандай сан шығады?",
+      "options": [
+        {
+          "id": "d2",
+          "text": "1"
+        },
+        {
+          "id": "correct",
+          "text": "7"
+        },
+        {
+          "id": "d0",
+          "text": "4"
+        },
+        {
+          "id": "d1",
+          "text": "2"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "values[1] — екінші элемент, оның мәні 7. 1 — индекс, нәтиже емес.",
+      "code": "values = [4, 7, 2]\nprint(values[1])"
+    },
+    "answerModel": {
+      "kind": "index",
+      "values": [
+        4,
+        7,
+        2
+      ],
+      "indices": [
+        1
+      ]
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_4_3",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references",
+        "Closed zero-based index fixture"
+      ],
+      "fingerprint": "a8d41e58c3c9ac3c4ff92d2ebe6354522edabe8bbdaaffb9f9e9f4567f39d852",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/07",
+    "skillId": "cs@2026/skill/lists",
+    "learningAction": "apply",
+    "recipeAction": "trace",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "code_debug",
+    "id": "cf_pilot_4_4_v1",
+    "logicalId": "cf_pilot_4_4",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Соңғы элемент қатесі",
+      "body": "Үш элементті тізім үшін бұл код IndexError береді. Соңғы элементті шығару керек.",
+      "prompt": "Қай жол дұрыс ауыстыру болады?",
+      "options": [
+        {
+          "id": "d1",
+          "text": "print(values[0])"
+        },
+        {
+          "id": "d2",
+          "text": "print(values[len(values) + 1])"
+        },
+        {
+          "id": "correct",
+          "text": "print(values[len(values) - 1])"
+        },
+        {
+          "id": "d0",
+          "text": "print(values[len(values)])"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "len(values) = 3, жарамды индекстер 0, 1, 2. Соңғы индекс len(values) − 1 = 2. values[0] бірінші элементті шығарады.",
+      "code": "values = [3, 5, 8]\nprint(values[len(values)])"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_4_4",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "3f29bbb62d890d9e4983c255352c622d3ca175f0748792753ea205b4d54d3504",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/07",
+    "skillId": "cs@2026/skill/lists",
+    "learningAction": "apply",
+    "recipeAction": "trace",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "code_trace",
+    "id": "cf_pilot_4_5_v1",
+    "logicalId": "cf_pilot_4_5",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Жаңа элементтен кейін",
+      "body": "append тізімнің соңына бір элемент қосады.",
+      "prompt": "Код не шығарады?",
+      "options": [
+        {
+          "id": "d0",
+          "text": "3 9"
+        },
+        {
+          "id": "d1",
+          "text": "4 4"
+        },
+        {
+          "id": "d2",
+          "text": "3 4"
+        },
+        {
+          "id": "correct",
+          "text": "4 9"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Тізім [6, 1, 4, 9] болады: ұзындығы 4, соңғы элементі 9. values[-1] соңғы элементті таңдайды.",
+      "code": "values = [6, 1, 4]\nvalues.append(9)\nprint(len(values), values[-1])"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_4_5",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "f3eece979d3ae5cb29ebbf9d596615f8045ee622703799a60eb3c73ee016f0eb",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/07",
+    "skillId": "cs@2026/skill/lists",
+    "learningAction": "transfer",
+    "recipeAction": "transfer",
+    "proofType": "transfer",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "code_trace",
+    "id": "cf_pilot_4_6_v1",
+    "logicalId": "cf_pilot_4_6",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Температураларды түзету",
+      "body": "Сенсор әр мәнді 2 градусқа кем жазған. Барлық элементті орнына өзгертіп, 2 қосу керек.",
+      "prompt": "Қай цикл бастапқы тізімді дұрыс түзетеді?",
+      "options": [
+        {
+          "id": "correct",
+          "text": "for i in range(len(values)):\n    values[i] += 2"
+        },
+        {
+          "id": "d0",
+          "text": "for n in values:\n    n += 2"
+        },
+        {
+          "id": "d1",
+          "text": "for i in range(len(values)):\n    values[i] = 2"
+        },
+        {
+          "id": "d2",
+          "text": "for i in range(1, len(values)):\n    values[i] += 2"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Индекс арқылы values[i] += 2 тізімнің өзін [4, 10, 7] етеді. n += 2 тек цикл айнымалысын өзгертеді; = 2 мәндерді жоғалтады; range(1, ...) бірінші элементті өткізіп жібереді.",
+      "code": "values = [2, 8, 5]\n# түзету циклі\nprint(values)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_4_6",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "9154e280c064bf4ed3283b90df35d60b84de0b0c75948b4130e281c87a641715",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/07",
+    "skillId": "cs@2026/skill/lists",
+    "learningAction": "transfer",
+    "recipeAction": "transfer",
+    "proofType": "transfer",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "code_trace",
+    "id": "cf_pilot_4_7_v1",
+    "logicalId": "cf_pilot_4_7",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Қойма қалдығы",
+      "body": "Тізім үш сөренің қорын сақтайды. Бірінші сөреден 2 зат алынды, содан кейін бос жаңа сөре қосылды.",
+      "prompt": "Өзгерістерден кейін тізім қандай?",
+      "options": [
+        {
+          "id": "correct",
+          "text": "[7, 3, 7, 0]"
+        },
+        {
+          "id": "d0",
+          "text": "[9, 1, 7, 0]"
+        },
+        {
+          "id": "d1",
+          "text": "[7, 3, 7]"
+        },
+        {
+          "id": "d2",
+          "text": "[9, 3, 7, 0]"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "stock[0] бірінші сөрені 9 − 2 = 7 етеді. append(0) төртінші сөрені қосады; екінші және үшінші сөрелер өзгермейді.",
+      "code": "stock = [9, 3, 7]\nstock[0] -= 2\nstock.append(0)\nprint(stock)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_4_7",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "cb3b4463da885ce334576b5781d3c57caa18e65eb6b1ee1ecaf650f1e459a338",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/07",
+    "skillId": "cs@2026/skill/lists",
+    "learningAction": "recall",
+    "recipeAction": "recall",
+    "proofType": "recall",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "code_trace",
+    "id": "cf_pilot_4_8_v1",
+    "logicalId": "cf_pilot_4_8",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Тілім шекарасы",
+      "body": "Көмекші мысалсыз тілімнің шекараларын еске түсір.",
+      "prompt": "Код не шығарады?",
+      "options": [
+        {
+          "id": "correct",
+          "text": "[2, 6]"
+        },
+        {
+          "id": "d0",
+          "text": "[5, 2]"
+        },
+        {
+          "id": "d1",
+          "text": "[2, 6, 9]"
+        },
+        {
+          "id": "d2",
+          "text": "[6, 9]"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "values[1:3] индекстері 1 және 2 болатын 2, 6 элементтерін алады. Индекс 3-тегі 9 кірмейді.",
+      "code": "values = [5, 2, 6, 9]\nprint(values[1:3])"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_4_8",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "e11241d35a5d8a99ca9ac38e9c382036cf9a65f72b2008c5cfc4887f8b98020d",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/07",
+    "skillId": "cs@2026/skill/lists",
+    "learningAction": "recall",
+    "recipeAction": "recall",
+    "proofType": "recall",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "code_trace",
+    "id": "cf_pilot_4_9_v1",
+    "logicalId": "cf_pilot_4_9",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Екі элементті алмастыру",
+      "body": "Екі элементті алмастырудан кейінгі тізімді анықта.",
+      "prompt": "Код не шығарады?",
+      "options": [
+        {
+          "id": "d1",
+          "text": "[7, 4, 7]"
+        },
+        {
+          "id": "d2",
+          "text": "[4, 7, 1]"
+        },
+        {
+          "id": "correct",
+          "text": "[1, 4, 7]"
+        },
+        {
+          "id": "d0",
+          "text": "[1, 4, 1]"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Оң жақта бастапқы 1 және 7 сақталады, кейін бірінші және соңғы орынға жазылады. Нәтиже [1, 4, 7]; бір мән екі рет көшірілмейді.",
+      "code": "values = [7, 4, 1]\nvalues[0], values[-1] = values[-1], values[0]\nprint(values)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_4_9",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "27819adad8238e5f7a491b4da40270b081d1dbe4c9d41a103e26ac56c4e50c4e",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "cs",
+    "specId": "cs@2026",
+    "officialSectionId": "cs@2026/section/03",
+    "officialTopicId": "cs@2026/topic/07",
+    "skillId": "cs@2026/skill/lists",
+    "learningAction": "challenge",
+    "recipeAction": "unt_challenge",
+    "proofType": "challenge",
+    "difficulty": "hard",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "code_trace",
+    "id": "cf_pilot_4_10_v1",
+    "logicalId": "cf_pilot_4_10",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Түзету және сүзгілеу",
+      "body": "Код бастапқы тізімді біртіндеп өзгертеді; келесі айналым жаңа жазылған мәнді пайдаланады.",
+      "prompt": "Код не шығарады?",
+      "options": [
+        {
+          "id": "d1",
+          "text": "[3, 5, 10] [5, 10]"
+        },
+        {
+          "id": "d2",
+          "text": "[3, 8, 2] [8]"
+        },
+        {
+          "id": "correct",
+          "text": "[3, 5, 10] [10]"
+        },
+        {
+          "id": "d0",
+          "text": "[3, 5, 6] [6]"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "i = 1: 8 > 3, сондықтан values[1] = 3 + 2 = 5. i = 2: 2 ≤ жаңа 5, сондықтан values[2] = 2 · 5 = 10. Соңғы тізім [3, 5, 10]; n > 5 сүзгісі тек 10-ды алады. [3, 5, 6] бұрынғы мәнді пайдалану қатесінен, [5, 10] шекараны қосудан шығады.",
+      "code": "values = [3, 8, 2]\nfor i in range(1, len(values)):\n    if values[i] > values[i - 1]:\n        values[i] = values[i - 1] + 2\n    else:\n        values[i] = 2 * values[i - 1]\nselected = []\nfor n in values:\n    if n > 5:\n        selected.append(n)\nprint(values, selected)"
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_4_10",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "65c36d5a8d9a644168f6fae3d81fa54abbcf4188fe4bf1f3a2481d0991a6dde7",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/02",
+    "officialTopicId": "reading_literacy@2026/topic/07",
+    "skillId": "reading_literacy@2026/skill/topic_07_reasoning",
+    "learningAction": "learn",
+    "recipeAction": "read",
+    "proofType": "understand",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "reading_text",
+    "id": "cf_pilot_5_1_v1",
+    "logicalId": "cf_pilot_5_1",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Мақсат, әдіс және нәтиже",
+      "body": "Сынып жарықтың өсімдікке әсерін зерттеді. Екі бірдей өсімдіктің бірін жарыққа, екіншісін көлеңкеге қойып, бойын күн сайын өлшеді. Бір аптадан соң бойлары 12 см және 9 см болды.\nМақсат — жарықтың әсерін білу; әдіс — жағдайларды өзгертіп, күнделікті өлшеу; нәтиже — 12 см және 9 см. Сұрақ әдісті сұраса, өлшенген сандарды таңдау жеткіліксіз."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_5_1",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "09cee56ed39cf08c0a4464d52611e9be52ac81f019f948928827a13292dc173f",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/02",
+    "officialTopicId": "reading_literacy@2026/topic/07",
+    "skillId": "reading_literacy@2026/skill/topic_07_reasoning",
+    "learningAction": "learn",
+    "recipeAction": "main_idea",
+    "proofType": "understand",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "example",
+    "id": "cf_pilot_5_2_v1",
+    "logicalId": "cf_pilot_5_2",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Ғылыми мәтіннің негізгі ойы",
+      "body": "Топ су шығынын екі күн өлшеді: 12 л және 8 л. Екінші күні шүмекке үнемдегіш орнатылды, бірақ оқушылар саны да аз болды.\nНегізгі ой — су шығыны азайғанымен, себебін тек үнемдегішке телуге дерек жеткіліксіз. «4 л үнемделді» — нәтиже; «үнемдегіш міндетті түрде себеп болды» — мәтін дәлелдемеген тұжырым. Салыстыруда басқа жағдайлардың да өзгергенін байқа."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_5_2",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "c8842b7dbf5d357ed7bcf737a3fc3192dfcd041ab822e9257fb22123a61a45d4",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/02",
+    "officialTopicId": "reading_literacy@2026/topic/07",
+    "skillId": "reading_literacy@2026/skill/topic_07_reasoning",
+    "learningAction": "apply",
+    "recipeAction": "evidence",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_5_3_v1",
+    "logicalId": "cf_pilot_5_3",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Оқу уақытын жинау әдісі",
+      "body": "Сынып кітап оқуға бөлінген уақытты зерттеді. Он оқушы жеті күн бойы әр кеште оқуға жұмсаған минуттарын жеке күнделікке жазды. Жеті күннен кейін жазбалар салыстырылды.",
+      "prompt": "Дерек жинау әдісі қандай?",
+      "options": [
+        {
+          "id": "d2",
+          "text": "Он оқушының бірдей уақыт оқығаны"
+        },
+        {
+          "id": "correct",
+          "text": "Оқушылардың күн сайын оқу уақытын күнделікке тіркеуі"
+        },
+        {
+          "id": "d0",
+          "text": "Оқу уақытының жеті күннен кейін салыстырылуы"
+        },
+        {
+          "id": "d1",
+          "text": "Кітап оқуға бөлінген уақытты зерттеу мақсаты"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Минуттарды күн сайын тіркеу — бастапқы деректі жинау әрекеті. Кейін салыстыру — талдау; зерттеу тақырыбы — мақсат. Бірдей уақыт оқыды деген нәтиже мәтінде жоқ."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_5_3",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "1cc5b21fcadfd626378143d3dcb96b4c73044b730f4e7b4c2d3919191494066d",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/02",
+    "officialTopicId": "reading_literacy@2026/topic/07",
+    "skillId": "reading_literacy@2026/skill/topic_07_reasoning",
+    "learningAction": "apply",
+    "recipeAction": "evidence",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_5_4_v1",
+    "logicalId": "cf_pilot_5_4",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Тәжірибенің мақсаты",
+      "body": "Оқушылар жарықтың тұқым өсуіне әсерін білгісі келді. Бірдей тұқым мен су мөлшері бар екі ыдыстың бірі жарықта, бірі көлеңкеде тұрды. Өскіннің бойы күн сайын өлшенді.",
+      "prompt": "Тәжірибе қандай сұраққа жауап іздейді?",
+      "options": [
+        {
+          "id": "correct",
+          "text": "Жарық мөлшері тұқымның өсуіне әсер ете ме?"
+        },
+        {
+          "id": "d0",
+          "text": "Өскіннің бойын қай құралмен өлшеуге болады?"
+        },
+        {
+          "id": "d1",
+          "text": "Екі ыдыстың су мөлшері қаншаға айырмашылық жасайды?"
+        },
+        {
+          "id": "d2",
+          "text": "Қай өскіннің бойы міндетті түрде ұзын болады?"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Бастапқы сөйлем мақсатты тікелей атайды. Су мөлшері бірдей ұсталған, ол зерттелетін айырмашылық емес. Өлшеу құралы айтылмаған және нәтиже алдын ала белгісіз."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_5_4",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "4f0cd03453c4fa93d3ee7600f969a9decce7b5b5c4b5cb9ce03d2947ef33d9a2",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/02",
+    "officialTopicId": "reading_literacy@2026/topic/07",
+    "skillId": "reading_literacy@2026/skill/topic_07_reasoning",
+    "learningAction": "apply",
+    "recipeAction": "author_logic",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_5_5_v1",
+    "logicalId": "cf_pilot_5_5",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Деректен шығатын қорытынды",
+      "body": "Суды үнемдеу жобасында бір күнгі шығын 12 л, келесі күнгі шығын 8 л болды. Екі күнде қатысушылар саны мен кранды пайдалану уақыты жазылмады.",
+      "prompt": "Мәтіндегі дерек тікелей қолдайтын қорытындыны таңда.",
+      "options": [
+        {
+          "id": "d0",
+          "text": "Үнемдеу құрылғысы шығынды әр күні дәл 4 л азайтады"
+        },
+        {
+          "id": "d1",
+          "text": "Әр оқушы екінші күні аз су пайдаланған"
+        },
+        {
+          "id": "d2",
+          "text": "Мектептің жылдық су шығыны үштен бірге азаяды"
+        },
+        {
+          "id": "correct",
+          "text": "Тіркелген екі күннің шығыны 4 л-ге айырылған"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "12 − 8 = 4 л — жазылған екі күн туралы ғана нәтиже. Қатысушылар мен пайдалану уақыты белгісіз; тұрақты себеп, жеке оқушы және жылдық көрсеткіш туралы қорытынды жасауға болмайды."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_5_5",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "9c7446ef76652bcab02bffe3b8d7895709b8be4d67c3c7e84e018fd4a85a1a8a",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/02",
+    "officialTopicId": "reading_literacy@2026/topic/07",
+    "skillId": "reading_literacy@2026/skill/topic_07_reasoning",
+    "learningAction": "transfer",
+    "recipeAction": "new_text",
+    "proofType": "transfer",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_5_6_v1",
+    "logicalId": "cf_pilot_5_6",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Басқа жағдайдағы әдіс",
+      "body": "Екі бөлмедегі дыбыс деңгейін салыстыру керек. Бір бөлме бос, екіншісі оқушыларға толы. Топ дыбыс көзінің қуатын, өлшеу қашықтығын және уақытын бірдей ұстауды ұсынды.",
+      "prompt": "Бөлменің бос не толы болуының ықпалын салыстыруға қай жоспар ең сәйкес?",
+      "options": [
+        {
+          "id": "d0",
+          "text": "Бір бөлмеде қатты, екіншісінде әлсіз дыбыс қосу"
+        },
+        {
+          "id": "d1",
+          "text": "Құралды бір бөлмеде жақын, екіншісінде алыс қою"
+        },
+        {
+          "id": "d2",
+          "text": "Бөлмелер туралы оқушылардың ұнатуын сұрау"
+        },
+        {
+          "id": "correct",
+          "text": "Екі бөлмеде бірдей қуаттағы дыбысты бірдей қашықтықта және уақытта өлшеу"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Ұсынылған әдіс басқа аталған жағдайларды бірдей ұстап, бос/толы бөлмені салыстырады. Қуат не қашықтықты өзгерту қосымша айырмашылық енгізеді; ұнату дыбыс деңгейінің өлшемі емес."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_5_6",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "7d93ef5af797a27605bc37fb7a16054f39e2eafb60564782906b41f29337d8cd",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/02",
+    "officialTopicId": "reading_literacy@2026/topic/07",
+    "skillId": "reading_literacy@2026/skill/topic_07_reasoning",
+    "learningAction": "transfer",
+    "recipeAction": "new_text",
+    "proofType": "transfer",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_5_7_v1",
+    "logicalId": "cf_pilot_5_7",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Қағаз туралы тұжырым",
+      "body": "Топ қағазды қайта пайдалану жобасын тексерді. Бірінші аптада 30, екінші аптада 18 парақ жұмсалды. Бірақ екінші аптада екі сабақ өткізілмеген. Есеп авторы барлық айырманы қайта пайдалануға байланысты деп жазды.",
+      "prompt": "Автор қорытындысының басты кемшілігі қандай?",
+      "options": [
+        {
+          "id": "d1",
+          "text": "Екі аптада қағаз мүлде пайдаланылмаған"
+        },
+        {
+          "id": "d2",
+          "text": "Қайта пайдалану ешқашан қағазды үнемдемейді"
+        },
+        {
+          "id": "correct",
+          "text": "Сабақ санының өзгеруі де шығынға әсер етуі мүмкін екенін елемеген"
+        },
+        {
+          "id": "d0",
+          "text": "30 − 18 айырмасын есептеу мүмкін емес"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "12 парақ айырма бар, бірақ екі сабақтың болмауы басқа ықтимал себеп. Мәтін қайта пайдаланудың әсері жоқ екенін де дәлелдемейді. Мәселе арифметикада емес, себепті жалғыз факторға телуде."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_5_7",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "145e89d9448432abcd34a7c16ba4e800ed98b19857c4ac9669be140a3b2f3ba0",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/02",
+    "officialTopicId": "reading_literacy@2026/topic/07",
+    "skillId": "reading_literacy@2026/skill/topic_07_reasoning",
+    "learningAction": "recall",
+    "recipeAction": "timed_application",
+    "proofType": "recall",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_5_8_v1",
+    "logicalId": "cf_pilot_5_8",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Әдіс пен талдауды еске түсіру",
+      "body": "Зерттеуші оқушылардың күн сайынғы қадам санын есептегіштен жазып алды. Апта соңында сандардың орташа мәнін есептеді.",
+      "prompt": "Қай әрекет бастапқы деректі жинауға жатады?",
+      "options": [
+        {
+          "id": "d2",
+          "text": "Қадам саны барлық адамға бірдей деп шешу"
+        },
+        {
+          "id": "correct",
+          "text": "Күнделікті қадам санын есептегіштен жазып алу"
+        },
+        {
+          "id": "d0",
+          "text": "Апталық орташа мәнді есептеу"
+        },
+        {
+          "id": "d1",
+          "text": "Орташа мәнді қорытындыда түсіндіру"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Есептегіштен мәндерді тіркеу — жинау. Орташа мәнді есептеу — жиналған деректі өңдеу. Жалпылау үшін бұл мәтінде негіз жоқ."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_5_8",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "012088ffdb1884a284aa212aab2f385694e278b6bd44a2b3e6780f3f1e292f7e",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/02",
+    "officialTopicId": "reading_literacy@2026/topic/07",
+    "skillId": "reading_literacy@2026/skill/topic_07_reasoning",
+    "learningAction": "recall",
+    "recipeAction": "timed_application",
+    "proofType": "recall",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_5_9_v1",
+    "logicalId": "cf_pilot_5_9",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Дәлелдің жеткіліктілігі",
+      "body": "Бір өсімдіктің бойы әр күні сантиметрмен өлшеніп, журналға жазылды. Бір аптада ол 2 см өсті. Журналда басқа өсімдік туралы мәлімет жоқ.",
+      "prompt": "Қай тұжырым мәтінге сәйкес?",
+      "options": [
+        {
+          "id": "d2",
+          "text": "Өлшеу жүргізілмеген"
+        },
+        {
+          "id": "correct",
+          "text": "Бақыланған өсімдік бір аптада 2 см өскен"
+        },
+        {
+          "id": "d0",
+          "text": "Барлық өсімдік аптасына 2 см өседі"
+        },
+        {
+          "id": "d1",
+          "text": "Өсімдіктің өсуіне тек жарық әсер етті"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Өлшеулер бір өсімдікке қатысты. Басқа өсімдіктер, себептер және тұрақты өсу жылдамдығы зерттелмеген. Сондықтан тек сол өсімдіктің тіркелген өзгерісі дәлелденеді."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_5_9",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "084fbe8cfbf004fd7d7cf8e496de55422a98d8e9722c8fbb120e4c2742adbc7b",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/02",
+    "officialTopicId": "reading_literacy@2026/topic/07",
+    "skillId": "reading_literacy@2026/skill/topic_07_reasoning",
+    "learningAction": "challenge",
+    "recipeAction": "timed_application",
+    "proofType": "challenge",
+    "difficulty": "hard",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_5_10_v1",
+    "logicalId": "cf_pilot_5_10",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Екі есепті салыстыру",
+      "body": "А тобының 10 оқушысы алдымен А әдісімен, бір аптадан соң сол тапсырмалармен Б әдісін қолданып жаттықты. Орташа дұрыс жауап 6-дан 8-ге артты. Басқа сыныптағы 10 оқушы тек Б әдісімен жұмыс істеп, орташа 7 дұрыс жауап берді. Екі сыныптың бастапқы нәтижелері салыстырылмаған.",
+      "prompt": "«Б әдісі барлық оқушы үшін А әдісінен тиімді» деген қорытындыны бағалаудың ең негізді нұсқасы қайсы?",
+      "options": [
+        {
+          "id": "d2",
+          "text": "Екі шектеу бар, сондықтан екі сыныпқа да Б әдісін қолданып, жаңа бірдей тапсырмалар беру керек; соңғы нәтижелердің орташа мәні А мен Б әдістерінің айырмасын көрсетеді"
+        },
+        {
+          "id": "correct",
+          "text": "Бірінші топтағы өсу қайталау әсерімен араласқан; екінші топтың бастапқы деңгейі белгісіз. Әдіс әсерін бөлу үшін бастапқы деңгейлері салыстырмалы топтарға әртүрлі әдіс беріп, жаңа бірдей бағалау тапсырмаларын қолдану керек"
+        },
+        {
+          "id": "d0",
+          "text": "Екі сыныптың бастапқы деңгейі белгісіз, бірақ бірінші топ өзімен салыстырылғандықтан 6-дан 8-ге өсу әдіс әсерін дәлелдейді; сол тапсырмаларды үшінші сыныпқа беру қорытындыны бекітеді"
+        },
+        {
+          "id": "d1",
+          "text": "Бірінші топта қайталау әсері болуы мүмкін, сондықтан тек екінші сыныптың 7 нәтижесін бірінші топтың 6 нәтижесімен салыстыру жеткілікті; бастапқы деңгейді қайта тексерудің қажеті жоқ"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Бірінші салыстыруда әдіспен бірге уақыт және таныс тапсырманы қайталау өзгерген. Екінші сыныпта бастапқы деңгей жоқ, сондықтан 8 бен 7-ні әдіс әсері деп салыстыруға болмайды. Дұрыс нұсқа екі шектеуді де ескеріп, әдісті басқа факторлардан ажырататын жоспар ұсынады; бүкіл оқушыларға тарату бәрібір қосымша дәлелді қажет етеді."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_5_10",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "db565159106debf09564c76290a3f0e9757e97aa5dca9705e4461d7d828304c9",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/01",
+    "officialTopicId": "reading_literacy@2026/topic/05",
+    "skillId": "reading_literacy@2026/skill/topic_05_reasoning",
+    "learningAction": "learn",
+    "recipeAction": "read",
+    "proofType": "understand",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "reading_text",
+    "id": "cf_pilot_6_1_v1",
+    "logicalId": "cf_pilot_6_1",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Ауа райы: өлшеу және нәтиже",
+      "body": "Бақылаушы дүйсенбіде сағат 08:00-де бір ауладағы термометрді оқып, журналға жазды: 6°C. Әдіс — термометрді белгілі орында, белгілі уақытта оқу және тіркеу. 6°C — нәтиже. Осы бір өлшеу басқа уақыттың ауа райын немесе ұзақ мерзімді климатты сипаттамайды."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_6_1",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "1453cf7768fb5275dd32434c945218b640f0a71b7f1a6e3152c6937b226b966d",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/01",
+    "officialTopicId": "reading_literacy@2026/topic/05",
+    "skillId": "reading_literacy@2026/skill/topic_05_reasoning",
+    "learningAction": "learn",
+    "recipeAction": "main_idea",
+    "proofType": "understand",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "example",
+    "id": "cf_pilot_6_2_v1",
+    "logicalId": "cf_pilot_6_2",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Ауа райы мен климат",
+      "body": "Бір күндік есепте 5 мм жаңбыр тіркелді. Көпжылдық есепте сол айдағы жауынның орташа мөлшері берілген. Бірінші есеп нақты күнді, екіншісі ұзақ мерзімді сипаттаманы көрсетеді.\nНегізгі ой: уақыт ауқымы қорытындының ауқымын анықтайды. Бір күнгі жаңбырдан аймақтың климаты түгел өзгерді деуге болмайды."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_6_2",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "c8036aad99a503bc8bc14f91faa4bafb20cbed2288ff27c90eb0b5167a169dba",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/01",
+    "officialTopicId": "reading_literacy@2026/topic/05",
+    "skillId": "reading_literacy@2026/skill/topic_05_reasoning",
+    "learningAction": "apply",
+    "recipeAction": "evidence",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_6_3_v1",
+    "logicalId": "cf_pilot_6_3",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Температураны жинау әдісі",
+      "body": "Оқушылар мектеп ауласындағы бір термометрді күн сайын сағат 08:00-де оқып, көрсеткішін күнделікке жазды. Дүйсенбіде 6°C, сейсенбіде 8°C тіркелді. Кейін екі күн салыстырылды.",
+      "prompt": "Температура дерегін жинау әдісі қандай?",
+      "options": [
+        {
+          "id": "correct",
+          "text": "Бір термометрді күн сайын сағат 08:00-де оқып, көрсеткішін тіркеу"
+        },
+        {
+          "id": "d0",
+          "text": "Дүйсенбіде 6°C, сейсенбіде 8°C болуы"
+        },
+        {
+          "id": "d1",
+          "text": "Екі күн арасындағы 2°C айырманы есептеу"
+        },
+        {
+          "id": "d2",
+          "text": "Бүкіл аптаның жылы болғанын жариялау"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Термометрді бір уақытта оқу және жазу — әдіс. 6°C пен 8°C — өлшенген нәтиже; айырманы есептеу — кейінгі талдау. Бүкіл апта туралы дерек жоқ."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_6_3",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "2fd51160cf7398d34abeef4cdd80c64f6b29318dad29767fa1d92d6a16a82127",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/01",
+    "officialTopicId": "reading_literacy@2026/topic/05",
+    "skillId": "reading_literacy@2026/skill/topic_05_reasoning",
+    "learningAction": "apply",
+    "recipeAction": "evidence",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_6_4_v1",
+    "logicalId": "cf_pilot_6_4",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Жел күнделігі не үшін?",
+      "body": "Топ жел бағытының апта ішінде өзгеретінін тексеру үшін күнделік ашты. Күн сайын бір жерде, сағат 09:00-де бағыт белгіленді. Жазбалар апта соңында салыстырылды.",
+      "prompt": "Бақылаудың мақсаты қандай?",
+      "options": [
+        {
+          "id": "d1",
+          "text": "Күнделікті сағат 09:00-де толтыру"
+        },
+        {
+          "id": "d2",
+          "text": "Аймақтың көпжылдық климатын анықтау"
+        },
+        {
+          "id": "correct",
+          "text": "Жел бағытының апта ішіндегі өзгерісін тексеру"
+        },
+        {
+          "id": "d0",
+          "text": "Жел жылдамдығын метр/секундпен өлшеу"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Мақсат алғашқы сөйлемде берілген. 09:00-де жазу — әдіс; жылдамдық өлшенбеген, көпжылдық дерек те жоқ."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_6_4",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "11d299ca6439451c61ce9ed97fcf13877ef69a40a3372f7446125bfa778c869c",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/01",
+    "officialTopicId": "reading_literacy@2026/topic/05",
+    "skillId": "reading_literacy@2026/skill/topic_05_reasoning",
+    "learningAction": "apply",
+    "recipeAction": "author_logic",
+    "proofType": "apply",
+    "difficulty": "easy",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_6_5_v1",
+    "logicalId": "cf_pilot_6_5",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Жауын кестесінің шегі",
+      "body": "Үш күннің жауын мөлшері 2 мм, 0 мм, 5 мм. Осы үш күннен басқа жазба жоқ.",
+      "prompt": "Кесте қандай қорытындыны қолдайды?",
+      "options": [
+        {
+          "id": "d2",
+          "text": "Келесі күні міндетті түрде 5 мм жауын болады"
+        },
+        {
+          "id": "correct",
+          "text": "Осы үш күнде жалпы 7 мм жауын тіркелген"
+        },
+        {
+          "id": "d0",
+          "text": "Айдың барлық күнінде орташа 7 мм жауын болған"
+        },
+        {
+          "id": "d1",
+          "text": "Екінші күні бүкіл өңірде жауын болмаған"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "2 + 0 + 5 = 7 мм — үш тіркелген күннің қосындысы. Бір орынның дерегі бүкіл өңірге, үш күн айға немесе болашаққа автоматты түрде таралмайды."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_6_5",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "0e0e540d24a68a84dded3eefd85388c78b73ef40a9ba870d3be1c5764dee4b0c",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/01",
+    "officialTopicId": "reading_literacy@2026/topic/05",
+    "skillId": "reading_literacy@2026/skill/topic_05_reasoning",
+    "learningAction": "transfer",
+    "recipeAction": "new_text",
+    "proofType": "transfer",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_6_6_v1",
+    "logicalId": "cf_pilot_6_6",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Екі орынның температурасын салыстыру",
+      "body": "Аула мен көлеңкенің температурасын салыстыру жоспары қажет. Топта бірдей екі термометр бар. Күннің әр уақытында температура өзгеруі мүмкін.",
+      "prompt": "Орын айырмасын салыстыруға ең сәйкес әдіс қайсы?",
+      "options": [
+        {
+          "id": "d2",
+          "text": "Оқушылардың қай жерді жақсы көретінін сұрау"
+        },
+        {
+          "id": "correct",
+          "text": "Екі термометрді аула мен көлеңкеде бір уақытта оқып, орын мен уақытты белгілеу"
+        },
+        {
+          "id": "d0",
+          "text": "Ауланы таңертең, көлеңкені түсте өлшеу"
+        },
+        {
+          "id": "d1",
+          "text": "Бір термометрді аулада оқып, оны екі орынның нәтижесі деп жазу"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Бір уақытта өлшеу уақыттың өзгерісін орын айырмасымен араластырмауға көмектеседі. Әр орынның нақты көрсеткіші керек; ұнату температураның өлшемі емес."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_6_6",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "b12c3ab36e31477bd5ca4e37ade0ce01df9c0fe9a3daea0fe65626d21de6bf3d",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/01",
+    "officialTopicId": "reading_literacy@2026/topic/05",
+    "skillId": "reading_literacy@2026/skill/topic_05_reasoning",
+    "learningAction": "transfer",
+    "recipeAction": "new_text",
+    "proofType": "transfer",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_6_7_v1",
+    "logicalId": "cf_pilot_6_7",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Бұлт туралы жаңа есеп",
+      "body": "Топ аспанды бір жерден күн сайын сағат 10:00-де суретке түсірді. Суреттерде бұлт үлесі азайған. Автор: «Күні бойы бұлт азайды» деп қорытынды жасады.",
+      "prompt": "Қай түзету мәтіндегі дәлелге сай?",
+      "options": [
+        {
+          "id": "d0",
+          "text": "Суреттерді түнгі ауа райына да қолдану"
+        },
+        {
+          "id": "d1",
+          "text": "Бұлт азайғандықтан жауын ешқашан жаумайды деу"
+        },
+        {
+          "id": "d2",
+          "text": "Ешқандай бұлт бақыланбады деу"
+        },
+        {
+          "id": "correct",
+          "text": "Тек әр күнгі сағат 10:00-дегі суреттерде бұлт үлесі азайғанын айту"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Әдіс күніне бір мезетті ғана қамтиды. Күннің қалған уақыттары түсірілмеген. Дерек 10:00-дегі өзгерісті қолдайды, бүкіл күнді емес."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_6_7",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "1fa3cafc04e44621b25134aa90c04e51dcfcbb2ad2c3821e76dea9f55c30694d",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/01",
+    "officialTopicId": "reading_literacy@2026/topic/05",
+    "skillId": "reading_literacy@2026/skill/topic_05_reasoning",
+    "learningAction": "recall",
+    "recipeAction": "timed_application",
+    "proofType": "recall",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_6_8_v1",
+    "logicalId": "cf_pilot_6_8",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Бақылау шекарасын еске түсіру",
+      "body": "Бір аулада бүгін сағат 08:00-де температура 4°C болды.",
+      "prompt": "Қай тұжырымға қосымша дерек керек?",
+      "options": [
+        {
+          "id": "d0",
+          "text": "Өлшеу бір аулада жүргізілген"
+        },
+        {
+          "id": "d1",
+          "text": "Өлшеу бүгін сағат 08:00-ге қатысты"
+        },
+        {
+          "id": "d2",
+          "text": "Тіркелген көрсеткіш 4°C болған"
+        },
+        {
+          "id": "correct",
+          "text": "Бүкіл қалада күні бойы температура 4°C болды"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Бір орын мен бір уақыттың мәні қаладағы барлық орынға және бүкіл күнге жеткіліксіз. Басқа үш нұсқа мәтінде тікелей көрсетілген."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_6_8",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "232c921b39ab9b1bc8fc0463705a54c5340519b0b011fc2cf58b304ab6c65965",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/01",
+    "officialTopicId": "reading_literacy@2026/topic/05",
+    "skillId": "reading_literacy@2026/skill/topic_05_reasoning",
+    "learningAction": "recall",
+    "recipeAction": "timed_application",
+    "proofType": "recall",
+    "difficulty": "medium",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_6_9_v1",
+    "logicalId": "cf_pilot_6_9",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Желді өлшеу әдісі",
+      "body": "Оқушылар бір алаңда анемометрмен жел жылдамдығын таңертең және түсте өлшеп, әр көрсеткіштің уақытын кестеге енгізді. Таңертең 3 м/с, түсте 5 м/с тіркелді.",
+      "prompt": "Дерек жинау әдісін таңда.",
+      "options": [
+        {
+          "id": "d1",
+          "text": "Жылдамдық айырмасының 2 м/с болуы"
+        },
+        {
+          "id": "d2",
+          "text": "Жел бағытының солтүстік болуы"
+        },
+        {
+          "id": "correct",
+          "text": "Анемометрмен екі уақытта өлшеп, көрсеткіш пен уақытты кестеге тіркеу"
+        },
+        {
+          "id": "d0",
+          "text": "Таңертең 3 м/с, түсте 5 м/с болуы"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Анемометрді пайдаланып, уақытпен бірге тіркеу — әдіс. 3 және 5 м/с — нәтижелер; 2 м/с — есептелген айырма. Жел бағыты мәтінде берілмеген."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_6_9",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "991320a3edaded3a27568d391ff8897f9350dc51f34d095947ecde97debd7f4a",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  },
+  {
+    "subjectId": "reading_literacy",
+    "specId": "reading_literacy@2026",
+    "officialSectionId": "reading_literacy@2026/section/01",
+    "officialTopicId": "reading_literacy@2026/topic/05",
+    "skillId": "reading_literacy@2026/skill/topic_05_reasoning",
+    "learningAction": "challenge",
+    "recipeAction": "timed_application",
+    "proofType": "challenge",
+    "difficulty": "hard",
+    "questionFormat": "single_choice",
+    "language": "kk",
+    "contentType": "single_select",
+    "id": "cf_pilot_6_10_v1",
+    "logicalId": "cf_pilot_6_10",
+    "version": 1,
+    "revision": 2,
+    "payload": {
+      "title": "Екі журналды бағалау",
+      "body": "А журналы бір ауладағы температураны 7 күн бойы сағат 08:00-де өлшеген, бірақ екі салқын күннің жазбасы жоғалған. Б журналы басқа аулада сол аптада сағат 14:00-де толық өлшеу жүргізген. Б журналының орташа температурасы жоғары. Автор мұны «Б ауласы әрқашан жылырақ» деп түсіндірді.",
+      "prompt": "Қорытындыны тексерудің ең негізді жоспары қайсы?",
+      "options": [
+        {
+          "id": "d2",
+          "text": "Екі журналда да бар күндерді ғана алып салыстыру; күндер бірдей болса, 08:00 және 14:00 өлшеулерінің айырмасын аулалардың тұрақты айырмасы деп қабылдауға болады"
+        },
+        {
+          "id": "correct",
+          "text": "Екі аулада бірдей уақытта толық күндер жиынын өлшеп салыстыру; қазіргі айырманы уақыт пен жоғалған жазбалардан ажыратпай, «әрқашан» деп айтуға болмайды"
+        },
+        {
+          "id": "d0",
+          "text": "Екі журналды тең ұзындыққа келтіру үшін А-дағы жоқ күндерді 0°C деп толтыру; толық апталық орташа мәндерді салыстырған соң өлшеу уақытын бөлек ескерудің қажеті жоқ"
+        },
+        {
+          "id": "d1",
+          "text": "Б журналы толық болғандықтан оны негізгі дәлел деп қабылдап, А-дағы қалған күндердің орташа мәнімен салыстыру; толық журнал өлшеу уақытының айырмасын өтейді"
+        }
+      ],
+      "correctAnswerIds": [
+        "correct"
+      ],
+      "feedback": "Өлшеу уақыты 08:00 және 14:00 болып өзгереді, ал А-да салқын күндер жетіспейді. Екі фактор салыстыруға кедергі жасайды. Бірдей уақыттағы толық салыстыру аулалардың айырмасын тексеруге көмектеседі; бір аптадан «әрқашан» деген қорытынды бәрібір шықпайды. Жоқ мәндерді 0°C деп қою ойдан дерек қосады."
+    },
+    "sourceType": "ai_generated",
+    "status": "needs_review",
+    "createdAt": "2026-10-09T02:22:08.000Z",
+    "updatedAt": "2026-10-09T02:36:35.000Z",
+    "generationMetadata": {
+      "generator": "controlled-original-fixtures-v1",
+      "requestId": "pilot_request_6_10",
+      "generatedAt": "2026-10-09T02:22:08.000Z"
+    },
+    "validationResults": {
+      "checkedAt": "2026-10-09T02:36:35.000Z",
+      "errors": [],
+      "warnings": [
+        "Answer semantics require manual verification",
+        "Automatic validation does not establish educational quality or language quality"
+      ],
+      "checks": [
+        "Reviewed current curriculum and recipe references"
+      ],
+      "fingerprint": "f114eccffbfe7fb28e020ef180206eea413c25b36e8f6031d2d04a954a1bc160",
+      "duplicateIds": [],
+      "nearDuplicateIds": []
+    },
+    "reviewMetadata": [],
+    "provenance": {
+      "origin": "Original SQUAD draft",
+      "sourceReferences": [],
+      "copyright": "Original authored educational content; no copied exam/media source"
+    }
+  }
+]

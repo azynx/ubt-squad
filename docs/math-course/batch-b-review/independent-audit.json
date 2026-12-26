@@ -1,0 +1,907 @@
+{
+  "implementation": "independent Python AST interpreter; no eval",
+  "records": 280,
+  "assessmentsChecked": 224,
+  "errors": [],
+  "factoryFileSha256": "bf8ec9d7f49bddd735cc4d2897cb54a3615b0ceff5ce390335f6b6be29ee22fa",
+  "fileDigestEncoding": "UTF-8 with LF line endings",
+  "editorialApproval": false,
+  "answers": [
+    {
+      "id": "cf_math_b_linear_equations_03_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_b_linear_equations_04_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_b_linear_equations_05_v1",
+      "answer": 18.0
+    },
+    {
+      "id": "cf_math_b_linear_equations_06_v1",
+      "answer": 8.0
+    },
+    {
+      "id": "cf_math_b_linear_equations_07_v1",
+      "answer": 15.0
+    },
+    {
+      "id": "cf_math_b_linear_equations_08_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_b_linear_equations_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_linear_equations_10_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_b_quadratic_equations_03_v1",
+      "answer": -5
+    },
+    {
+      "id": "cf_math_b_quadratic_equations_04_v1",
+      "answer": -4
+    },
+    {
+      "id": "cf_math_b_quadratic_equations_05_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_quadratic_equations_06_v1",
+      "answer": 7.0
+    },
+    {
+      "id": "cf_math_b_quadratic_equations_07_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_b_quadratic_equations_08_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_b_quadratic_equations_09_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_b_quadratic_equations_10_v1",
+      "answer": 26
+    },
+    {
+      "id": "cf_math_b_discriminant_03_v1",
+      "answer": 9
+    },
+    {
+      "id": "cf_math_b_discriminant_04_v1",
+      "answer": 16
+    },
+    {
+      "id": "cf_math_b_discriminant_05_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_b_discriminant_06_v1",
+      "answer": 16
+    },
+    {
+      "id": "cf_math_b_discriminant_07_v1",
+      "answer": 9.0
+    },
+    {
+      "id": "cf_math_b_discriminant_08_v1",
+      "answer": 25
+    },
+    {
+      "id": "cf_math_b_discriminant_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_discriminant_10_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_b_quadratic_formula_03_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_b_quadratic_formula_04_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_b_quadratic_formula_05_v1",
+      "answer": -1
+    },
+    {
+      "id": "cf_math_b_quadratic_formula_06_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_b_quadratic_formula_07_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_quadratic_formula_08_v1",
+      "answer": 0.5
+    },
+    {
+      "id": "cf_math_b_quadratic_formula_09_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_quadratic_formula_10_v1",
+      "answer": 20
+    },
+    {
+      "id": "cf_math_b_vieta_03_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_b_vieta_04_v1",
+      "answer": -5
+    },
+    {
+      "id": "cf_math_b_vieta_05_v1",
+      "answer": 0.7
+    },
+    {
+      "id": "cf_math_b_vieta_06_v1",
+      "answer": 18
+    },
+    {
+      "id": "cf_math_b_vieta_07_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_b_vieta_08_v1",
+      "answer": -3.0
+    },
+    {
+      "id": "cf_math_b_vieta_09_v1",
+      "answer": 14
+    },
+    {
+      "id": "cf_math_b_vieta_10_v1",
+      "answer": 6.333333333333333
+    },
+    {
+      "id": "cf_math_b_quadratic_factorization_03_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_quadratic_factorization_04_v1",
+      "answer": -3
+    },
+    {
+      "id": "cf_math_b_quadratic_factorization_05_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_b_quadratic_factorization_06_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_quadratic_factorization_07_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_b_quadratic_factorization_08_v1",
+      "answer": -2
+    },
+    {
+      "id": "cf_math_b_quadratic_factorization_09_v1",
+      "answer": -1
+    },
+    {
+      "id": "cf_math_b_quadratic_factorization_10_v1",
+      "answer": 7
+    },
+    {
+      "id": "cf_math_b_rational_equation_domain_03_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_b_rational_equation_domain_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_rational_equation_domain_05_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_rational_equation_domain_06_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_b_rational_equation_domain_07_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_b_rational_equation_domain_08_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_rational_equation_domain_09_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_b_rational_equation_domain_10_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_rational_equations_03_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_b_rational_equations_04_v1",
+      "answer": -2
+    },
+    {
+      "id": "cf_math_b_rational_equations_05_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_rational_equations_06_v1",
+      "answer": 2.9999999999999996
+    },
+    {
+      "id": "cf_math_b_rational_equations_07_v1",
+      "answer": 15.0
+    },
+    {
+      "id": "cf_math_b_rational_equations_08_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_rational_equations_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_rational_equations_10_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_basic_trig_equations_03_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_basic_trig_equations_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_basic_trig_equations_05_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_basic_trig_equations_06_v1",
+      "answer": 240
+    },
+    {
+      "id": "cf_math_b_basic_trig_equations_07_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_b_basic_trig_equations_08_v1",
+      "answer": 0.5
+    },
+    {
+      "id": "cf_math_b_basic_trig_equations_09_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_b_basic_trig_equations_10_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_b_trig_equation_transform_03_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_trig_equation_transform_04_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_trig_equation_transform_05_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_trig_equation_transform_06_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_b_trig_equation_transform_07_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_b_trig_equation_transform_08_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_trig_equation_transform_09_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_b_trig_equation_transform_10_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_trig_equations_interval_03_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_trig_equations_interval_04_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_b_trig_equations_interval_05_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_trig_equations_interval_06_v1",
+      "answer": 60
+    },
+    {
+      "id": "cf_math_b_trig_equations_interval_07_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_trig_equations_interval_08_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_b_trig_equations_interval_09_v1",
+      "answer": -0.5
+    },
+    {
+      "id": "cf_math_b_trig_equations_interval_10_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_b_irrational_equation_domain_03_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_b_irrational_equation_domain_04_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_b_irrational_equation_domain_05_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_b_irrational_equation_domain_06_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_irrational_equation_domain_07_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_b_irrational_equation_domain_08_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_b_irrational_equation_domain_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_irrational_equation_domain_10_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_b_irrational_equations_03_v1",
+      "answer": 16
+    },
+    {
+      "id": "cf_math_b_irrational_equations_04_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_irrational_equations_05_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_irrational_equations_06_v1",
+      "answer": 29
+    },
+    {
+      "id": "cf_math_b_irrational_equations_07_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_irrational_equations_08_v1",
+      "answer": 29
+    },
+    {
+      "id": "cf_math_b_irrational_equations_09_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_b_irrational_equations_10_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_exponential_equations_03_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_b_exponential_equations_04_v1",
+      "answer": -3
+    },
+    {
+      "id": "cf_math_b_exponential_equations_05_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_b_exponential_equations_06_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_exponential_equations_07_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_b_exponential_equations_08_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_b_exponential_equations_09_v1",
+      "answer": -4
+    },
+    {
+      "id": "cf_math_b_exponential_equations_10_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_exponential_substitution_03_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_exponential_substitution_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_exponential_substitution_05_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_b_exponential_substitution_06_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_exponential_substitution_07_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_exponential_substitution_08_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_exponential_substitution_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_exponential_substitution_10_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_logarithm_definition_03_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_b_logarithm_definition_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_logarithm_definition_05_v1",
+      "answer": -3
+    },
+    {
+      "id": "cf_math_b_logarithm_definition_06_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_b_logarithm_definition_07_v1",
+      "answer": 1000
+    },
+    {
+      "id": "cf_math_b_logarithm_definition_08_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_b_logarithm_definition_09_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_logarithm_definition_10_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_b_logarithm_laws_03_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_logarithm_laws_04_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_logarithm_laws_05_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_b_logarithm_laws_06_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_logarithm_laws_07_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_b_logarithm_laws_08_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_b_logarithm_laws_09_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_logarithm_laws_10_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_b_log_equation_domain_03_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_b_log_equation_domain_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_log_equation_domain_05_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_b_log_equation_domain_06_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_b_log_equation_domain_07_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_log_equation_domain_08_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_b_log_equation_domain_09_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_b_log_equation_domain_10_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_b_logarithmic_equations_03_v1",
+      "answer": 10
+    },
+    {
+      "id": "cf_math_b_logarithmic_equations_04_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_logarithmic_equations_05_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_b_logarithmic_equations_06_v1",
+      "answer": 1600
+    },
+    {
+      "id": "cf_math_b_logarithmic_equations_07_v1",
+      "answer": 0.5555555555555556
+    },
+    {
+      "id": "cf_math_b_logarithmic_equations_08_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_b_logarithmic_equations_09_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_b_logarithmic_equations_10_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_linear_system_substitution_03_v1",
+      "answer": 6.0
+    },
+    {
+      "id": "cf_math_b_linear_system_substitution_04_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_linear_system_substitution_05_v1",
+      "answer": 1.0
+    },
+    {
+      "id": "cf_math_b_linear_system_substitution_06_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_b_linear_system_substitution_07_v1",
+      "answer": 60.0
+    },
+    {
+      "id": "cf_math_b_linear_system_substitution_08_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_b_linear_system_substitution_09_v1",
+      "answer": 9
+    },
+    {
+      "id": "cf_math_b_linear_system_substitution_10_v1",
+      "answer": 4.000000000000001
+    },
+    {
+      "id": "cf_math_b_linear_system_elimination_03_v1",
+      "answer": 4.0
+    },
+    {
+      "id": "cf_math_b_linear_system_elimination_04_v1",
+      "answer": 6
+    },
+    {
+      "id": "cf_math_b_linear_system_elimination_05_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_b_linear_system_elimination_06_v1",
+      "answer": 400.0
+    },
+    {
+      "id": "cf_math_b_linear_system_elimination_07_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_linear_system_elimination_08_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_b_linear_system_elimination_09_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_b_linear_system_elimination_10_v1",
+      "answer": 15.0
+    },
+    {
+      "id": "cf_math_b_system_solution_count_03_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_b_system_solution_count_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_system_solution_count_05_v1",
+      "answer": 9
+    },
+    {
+      "id": "cf_math_b_system_solution_count_06_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_system_solution_count_07_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_b_system_solution_count_08_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_system_solution_count_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_system_solution_count_10_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_b_nonlinear_systems_03_v1",
+      "answer": -2
+    },
+    {
+      "id": "cf_math_b_nonlinear_systems_04_v1",
+      "answer": -1
+    },
+    {
+      "id": "cf_math_b_nonlinear_systems_05_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_nonlinear_systems_06_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_b_nonlinear_systems_07_v1",
+      "answer": 12.0
+    },
+    {
+      "id": "cf_math_b_nonlinear_systems_08_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_nonlinear_systems_09_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_b_nonlinear_systems_10_v1",
+      "answer": 20
+    },
+    {
+      "id": "cf_math_b_symmetric_systems_03_v1",
+      "answer": 34
+    },
+    {
+      "id": "cf_math_b_symmetric_systems_04_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_symmetric_systems_05_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_b_symmetric_systems_06_v1",
+      "answer": 28
+    },
+    {
+      "id": "cf_math_b_symmetric_systems_07_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_b_symmetric_systems_08_v1",
+      "answer": 0.6428571428571429
+    },
+    {
+      "id": "cf_math_b_symmetric_systems_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_symmetric_systems_10_v1",
+      "answer": 133.0
+    },
+    {
+      "id": "cf_math_b_trig_systems_03_v1",
+      "answer": 1
+    },
+    {
+      "id": "cf_math_b_trig_systems_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_trig_systems_05_v1",
+      "answer": 330
+    },
+    {
+      "id": "cf_math_b_trig_systems_06_v1",
+      "answer": 90
+    },
+    {
+      "id": "cf_math_b_trig_systems_07_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_trig_systems_08_v1",
+      "answer": 225
+    },
+    {
+      "id": "cf_math_b_trig_systems_09_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_trig_systems_10_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_irrational_systems_03_v1",
+      "answer": 9
+    },
+    {
+      "id": "cf_math_b_irrational_systems_04_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_irrational_systems_05_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_irrational_systems_06_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_irrational_systems_07_v1",
+      "answer": 4
+    },
+    {
+      "id": "cf_math_b_irrational_systems_08_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_irrational_systems_09_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_b_irrational_systems_10_v1",
+      "answer": 13.0
+    },
+    {
+      "id": "cf_math_b_exponential_systems_03_v1",
+      "answer": 5
+    },
+    {
+      "id": "cf_math_b_exponential_systems_04_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_exponential_systems_05_v1",
+      "answer": 5.0
+    },
+    {
+      "id": "cf_math_b_exponential_systems_06_v1",
+      "answer": 3
+    },
+    {
+      "id": "cf_math_b_exponential_systems_07_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_b_exponential_systems_08_v1",
+      "answer": 1.0
+    },
+    {
+      "id": "cf_math_b_exponential_systems_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_exponential_systems_10_v1",
+      "answer": 2
+    },
+    {
+      "id": "cf_math_b_logarithmic_systems_03_v1",
+      "answer": 17
+    },
+    {
+      "id": "cf_math_b_logarithmic_systems_04_v1",
+      "answer": 2.0
+    },
+    {
+      "id": "cf_math_b_logarithmic_systems_05_v1",
+      "answer": 25.0
+    },
+    {
+      "id": "cf_math_b_logarithmic_systems_06_v1",
+      "answer": 100.0
+    },
+    {
+      "id": "cf_math_b_logarithmic_systems_07_v1",
+      "answer": 32
+    },
+    {
+      "id": "cf_math_b_logarithmic_systems_08_v1",
+      "answer": 3.0
+    },
+    {
+      "id": "cf_math_b_logarithmic_systems_09_v1",
+      "answer": 0
+    },
+    {
+      "id": "cf_math_b_logarithmic_systems_10_v1",
+      "answer": 6.0
+    }
+  ]
+}

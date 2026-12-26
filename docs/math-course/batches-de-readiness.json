@@ -1,0 +1,62 @@
+[
+  {
+    "key": "math-d",
+    "subjectId": "math",
+    "subjectName": {
+      "kk": "Математика",
+      "ru": "Математика"
+    },
+    "batchId": "D",
+    "language": "kk",
+    "skills": 30,
+    "totalUnits": 300,
+    "existingUnits": 300,
+    "auditedUnits": 300,
+    "needsReview": 300,
+    "approved": 0,
+    "published": 0,
+    "digestMatches": 300,
+    "changedSinceAudit": 0,
+    "visualUnits": 68,
+    "auditDate": null,
+    "auditFile": "docs/math-course/batch-d-review/editorial-audit.json",
+    "auditExists": true,
+    "approvalReady": true,
+    "publicationReady": false,
+    "blockers": [],
+    "warnings": [
+      "Automatic validation does not establish educational quality or language quality"
+    ],
+    "reviewToken": "7ec2c28e2b9386d07cdc1106e402552d9f4122e6db8d8597f0fb873cdae51171"
+  },
+  {
+    "key": "math-e",
+    "subjectId": "math",
+    "subjectName": {
+      "kk": "Математика",
+      "ru": "Математика"
+    },
+    "batchId": "E",
+    "language": "kk",
+    "skills": 28,
+    "totalUnits": 280,
+    "existingUnits": 280,
+    "auditedUnits": 280,
+    "needsReview": 280,
+    "approved": 0,
+    "published": 0,
+    "digestMatches": 280,
+    "changedSinceAudit": 0,
+    "visualUnits": 69,
+    "auditDate": null,
+    "auditFile": "docs/math-course/batch-e-review/editorial-audit.json",
+    "auditExists": true,
+    "approvalReady": true,
+    "publicationReady": false,
+    "blockers": [],
+    "warnings": [
+      "Automatic validation does not establish educational quality or language quality"
+    ],
+    "reviewToken": "9ad36d0414993bd761d3c09f59cf4f53036ef98229499042e588042714b3c157"
+  }
+]

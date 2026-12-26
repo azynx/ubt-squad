@@ -1,0 +1,248 @@
+{
+  "run": 6,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/space_distances",
+      "name": "Нүктеден түзуге және жазықтыққа қашықтық"
+    },
+    {
+      "skillId": "math@2026/skill/skew_lines_distance",
+      "name": "Айқас түзулер арасындағы қашықтық"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [
+    {
+      "id": "cf_math_e_space_distances_01_v1",
+      "revision": 2,
+      "contentDigest": "9bf79d22e7d3b8d08983b2ec98eb73ec4933a7ea1bf84f403f0c6f58e411ddf5"
+    },
+    {
+      "id": "cf_math_e_space_distances_02_v1",
+      "revision": 2,
+      "contentDigest": "ab9caaf779804a1cc6d3a948559c2583065c2d19242d6a20ab14e3364797067c"
+    },
+    {
+      "id": "cf_math_e_space_distances_06_v1",
+      "revision": 2,
+      "contentDigest": "76ded100e76c71de00e70ed0d3fc04e5f6e7e2474a26502e5f011a08c4266477"
+    },
+    {
+      "id": "cf_math_e_space_distances_07_v1",
+      "revision": 2,
+      "contentDigest": "1ed82631bf6af6407949cbc994917da3c51ea8ba546663fb8b97e6d4e73a79bf"
+    },
+    {
+      "id": "cf_math_e_space_distances_09_v1",
+      "revision": 2,
+      "contentDigest": "85a531edaba7460fea31d9d8dc739f5cc3f6839a79ccab1a02330ae127d8ab88"
+    },
+    {
+      "id": "cf_math_e_space_distances_10_v1",
+      "revision": 2,
+      "contentDigest": "604ff655fd5beae739f533a328c2632a303948bc00767cf1ebbbab57ea127b58"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_01_v1",
+      "revision": 2,
+      "contentDigest": "e0bc64756c93aac0e1f56c105a3fb281faea92d38c52b57c7c89413c3eb68d0c"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_02_v1",
+      "revision": 2,
+      "contentDigest": "8253765e401b525f6271806943b614510dedbc07b52b517915ee50a0f092adfb"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_03_v1",
+      "revision": 3,
+      "contentDigest": "a32161bf080bd1fac4403b8788b03f1f31e82293cc3d45c77baaaeb3f24a3663"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_04_v1",
+      "revision": 2,
+      "contentDigest": "f64408e2209be2e4f8f20062772170a794debe294443b3c63b99b0ba6bc3eab5"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_05_v1",
+      "revision": 2,
+      "contentDigest": "02f748943a94757ad0c76d9a346318698e468a7947dacd279ab6853ee626a02b"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_06_v1",
+      "revision": 2,
+      "contentDigest": "8a41f919605e0e2549ba0b0371182fb26fc7a4507b4939b72702799635340cc0"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_07_v1",
+      "revision": 2,
+      "contentDigest": "2ef44ac5b5eb53f9995811a3a5e5a11e5e9f1beebf34ea0b7317a854421afb1f"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_09_v1",
+      "revision": 2,
+      "contentDigest": "3e78a76dc3a6c982810690bc1f4d322bd8f60b158aeccbf363267c1c39809450"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_10_v1",
+      "revision": 2,
+      "contentDigest": "627c286c2518ac981c6bbcd2bfa4091fa29d2380b38da1a1ec277f411df2f333"
+    }
+  ],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_e_space_distances_01_v1",
+      "type": "vector3d"
+    },
+    {
+      "id": "cf_math_e_space_distances_02_v1",
+      "type": "vector3d"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_01_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_02_v1",
+      "type": "solid"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_03_v1",
+      "type": "solid"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_e_space_distances_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "9bf79d22e7d3b8d08983b2ec98eb73ec4933a7ea1bf84f403f0c6f58e411ddf5"
+    },
+    {
+      "id": "cf_math_e_space_distances_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "ab9caaf779804a1cc6d3a948559c2583065c2d19242d6a20ab14e3364797067c"
+    },
+    {
+      "id": "cf_math_e_space_distances_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "45db0fbcb6ef9648b868a59797fcc37d21cb22426166bdcfa363e6098776d4b8"
+    },
+    {
+      "id": "cf_math_e_space_distances_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e8d4d172f2f2625872df5c545eddfc021fb2338498e00d78490a306843dd29df"
+    },
+    {
+      "id": "cf_math_e_space_distances_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d4bc8e4457d381f263ce67a7d34921130a60a90e10fc54473ff96b42c66576b6"
+    },
+    {
+      "id": "cf_math_e_space_distances_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "76ded100e76c71de00e70ed0d3fc04e5f6e7e2474a26502e5f011a08c4266477"
+    },
+    {
+      "id": "cf_math_e_space_distances_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "1ed82631bf6af6407949cbc994917da3c51ea8ba546663fb8b97e6d4e73a79bf"
+    },
+    {
+      "id": "cf_math_e_space_distances_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "3c923e18579ea5f17aa82307abe2eb7fd48271cca9cd63ec09c078df3073970a"
+    },
+    {
+      "id": "cf_math_e_space_distances_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "85a531edaba7460fea31d9d8dc739f5cc3f6839a79ccab1a02330ae127d8ab88"
+    },
+    {
+      "id": "cf_math_e_space_distances_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "604ff655fd5beae739f533a328c2632a303948bc00767cf1ebbbab57ea127b58"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_01_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "e0bc64756c93aac0e1f56c105a3fb281faea92d38c52b57c7c89413c3eb68d0c"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_02_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "8253765e401b525f6271806943b614510dedbc07b52b517915ee50a0f092adfb"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_03_v1",
+      "version": 1,
+      "revision": 3,
+      "contentDigest": "a32161bf080bd1fac4403b8788b03f1f31e82293cc3d45c77baaaeb3f24a3663"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_04_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "f64408e2209be2e4f8f20062772170a794debe294443b3c63b99b0ba6bc3eab5"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_05_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "02f748943a94757ad0c76d9a346318698e468a7947dacd279ab6853ee626a02b"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_06_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "8a41f919605e0e2549ba0b0371182fb26fc7a4507b4939b72702799635340cc0"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_07_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "2ef44ac5b5eb53f9995811a3a5e5a11e5e9f1beebf34ea0b7317a854421afb1f"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "c44373cdb5d3aadad22c8d6bd5879ce5bdce03fe7730dcb1af28c75d572fd49a"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_09_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "3e78a76dc3a6c982810690bc1f4d322bd8f60b158aeccbf363267c1c39809450"
+    },
+    {
+      "id": "cf_math_e_skew_lines_distance_10_v1",
+      "version": 1,
+      "revision": 2,
+      "contentDigest": "627c286c2518ac981c6bbcd2bfa4091fa29d2380b38da1a1ec277f411df2f333"
+    }
+  ]
+}

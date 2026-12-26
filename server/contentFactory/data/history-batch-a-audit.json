@@ -1,0 +1,3000 @@
+{
+  "batch": "A",
+  "baseMain": "9a88296",
+  "reviewer": "Codex separate agent editorial pass; not an independent human historian",
+  "reviewedAt": "2026-10-10",
+  "approvalGranted": false,
+  "publicationGranted": false,
+  "checks": [
+    "facts and source scope",
+    "period/chronology (no invented precise dates)",
+    "names and terminology",
+    "geography (regional markers only)",
+    "question/key/feedback correspondence",
+    "plausible distractors",
+    "source interpretation and uncertainty",
+    "duplicate and template resemblance",
+    "visual/content correspondence",
+    "authenticity and local media provenance",
+    "pre-answer leakage"
+  ],
+  "issues": [
+    {
+      "category": "chronology_contract",
+      "count": 11,
+      "resolution": "Rewrote second APPLY rows as actual period/order tasks; keys and feedback rechecked."
+    },
+    {
+      "category": "irrelevant_distractors",
+      "count": 8,
+      "resolution": "Replaced modern decoration/industry distractions with context, period and attribution misconceptions."
+    },
+    {
+      "category": "visual_content_agreement",
+      "count": 8,
+      "resolution": "Replaced universal pot motifs with relevant tool, microlith, hearth, mound, garment, animal and weapon diagrams."
+    },
+    {
+      "category": "recall_source_leakage",
+      "count": 1,
+      "resolution": "Sources hidden until answer; recall has no diagram."
+    },
+    {
+      "category": "option_id_key_leakage",
+      "count": 1,
+      "resolution": "IDs assigned after option rotation; correct IDs vary with visible positions."
+    },
+    {
+      "category": "implementation_text_in_lesson",
+      "count": 1,
+      "resolution": "Removed discussion of inherited statistics from Bronze learning text."
+    },
+    {
+      "category": "feedback_after_distractor_edit",
+      "count": 3,
+      "resolution": "Feedback updated to match new distractors instead of obsolete modern decoration examples."
+    },
+    {
+      "category": "kazakh_copy",
+      "count": 1,
+      "resolution": "Replaced English period-photography term in Kazakh feedback."
+    },
+    {
+      "category": "factory_apply_proof_validation",
+      "count": 1,
+      "resolution": "Allow only History APPLY chronology/cause_effect; recipe proof validation retained."
+    },
+    {
+      "category": "preview_date_format",
+      "count": 1,
+      "resolution": "Client uses required YYYY-MM-DD curriculum evaluation date."
+    },
+    {
+      "category": "selected_skill_restore",
+      "count": 1,
+      "resolution": "Preserve selected History skill after session return."
+    },
+    {
+      "category": "css_import_precedence",
+      "count": 1,
+      "resolution": "Ancient stylesheet import moved before rules."
+    },
+    {
+      "category": "review_receipt_copy",
+      "count": 1,
+      "resolution": "Private session copy distinguishes editorial receipts from learningEvents, XP and founder approval."
+    },
+    {
+      "category": "source_panel_contrast",
+      "count": 1,
+      "resolution": "Source panels use a dark surface for readable cyan links and white text in the cream lesson shell."
+    },
+    {
+      "category": "first_humans_visual_caption",
+      "count": 1,
+      "resolution": "Prompt names the actual tool/layer/region panels rather than an unpictured bone panel."
+    }
+  ],
+  "issuesFound": 41,
+  "issuesFixed": 41,
+  "unresolvedBlockers": [],
+  "units": [
+    {
+      "id": "cf_history_a_central_asia_civilization_1_v1",
+      "contentDigest": "b14d6082d08f0347680395fa955a056c2567d00d4943ea53a0d74dbca82fbc81",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_central_asia_civilization_2_v1",
+      "contentDigest": "b5aa0cf96c3f186fa5b2a915005224e1e889949215e42a3edebe0289bc6f1a2f",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_central_asia_civilization_3_v1",
+      "contentDigest": "94eb5fe2c8cd46ad077d38a83c7fd4844529889aa98129acdf7737935c29c666",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_central_asia_civilization_4_v1",
+      "contentDigest": "c12c4a0a2cc2964317b2029b56feb9d546b2b17808d2a37e0a88162eb8031cf2",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_central_asia_civilization_5_v1",
+      "contentDigest": "09a12bd6d5631317455e0bf2461c653bcaa1cd18eea94b1fd8a198927282a701",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_central_asia_civilization_6_v1",
+      "contentDigest": "935d769567fe8511c497d946c5886edf29ca75fef2552ab75095182dcf90586d",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_central_asia_civilization_7_v1",
+      "contentDigest": "b64e8712785e469da794a20845ad5be5897f1bf986ece6a0ca1bdbb17d95f6df",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_central_asia_civilization_8_v1",
+      "contentDigest": "2a7ae15a025f3035648dea1e95f3c4d44c8484c411e2a421c41c66348db09887",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_first_humans_kazakhstan_1_v1",
+      "contentDigest": "7693d23f2ea4220f9284de9b5f59fbc4259d11666116bd22e694bfedc3cb7fae",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_first_humans_kazakhstan_2_v1",
+      "contentDigest": "c6d8fcb79bcb3f9a9ecb3fc1847e35484c26befc070d41fa59fad8551c83bae1",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_first_humans_kazakhstan_3_v1",
+      "contentDigest": "b186d497fbb66ae2e653183c1117793f013f0d1fcab2483c3cf5d282dfe6f73b",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_first_humans_kazakhstan_4_v1",
+      "contentDigest": "9bcee375c9f89c3b74f141a535c1134c9b2f3221caf216ad9fb6207f6743dc0d",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_first_humans_kazakhstan_5_v1",
+      "contentDigest": "9be4cb10b9f7221bb0665b4a6dc166755da42d571e8716ed624e09f252699425",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_first_humans_kazakhstan_6_v1",
+      "contentDigest": "bb2ae1779629b2df86f9e9a8e84a12bf3bdf8033c8d9ac9bbc22fb021cf3950e",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_first_humans_kazakhstan_7_v1",
+      "contentDigest": "d55efa69497ac282cb36a80dde9d82af9ed86042af84fe7e23348246a0f31c43",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_first_humans_kazakhstan_8_v1",
+      "contentDigest": "f356a51ff99efd0ad8bf39d87a5630dbd676eccacbb6a3ec9dbce4e80bb20041",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_paleolithic_kazakhstan_1_v1",
+      "contentDigest": "07db730d99242cf7d9de9c5041fa6e391752ea8ea064ae34640d04c5aceb3326",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_paleolithic_kazakhstan_2_v1",
+      "contentDigest": "f9db37753f2697cfb5390ed9116177fd1cf02106e162e13dbf1223302ed79d39",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_paleolithic_kazakhstan_3_v1",
+      "contentDigest": "9be4fcc26c79986d9791cd802dd2afec5a188124aac881d6d2dfb7bc4db228f5",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_paleolithic_kazakhstan_4_v1",
+      "contentDigest": "654878eca4aad94092c7e3f08a508501b65e9ffa0a29d394054f9d02e9b4e1dd",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_paleolithic_kazakhstan_5_v1",
+      "contentDigest": "733c717ebd858940e3cb7c1ed268d68cc9f91a49a4d06d1e1a5cec3b28a0c011",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_paleolithic_kazakhstan_6_v1",
+      "contentDigest": "0898b57012cf24498e5550cd94d6a17291f66f5562635e5e9d8395e92d60ac89",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_paleolithic_kazakhstan_7_v1",
+      "contentDigest": "78e53f189f1dc1a6b6770570df964f7c1b62e4c542d5ca549b34a0a0ceed3abe",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_paleolithic_kazakhstan_8_v1",
+      "contentDigest": "42736ae678775fac6387ad6b740761e539227af8c081a9748abdfe10f5288a40",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_mesolithic_kazakhstan_1_v1",
+      "contentDigest": "2358cb2773a7dd682078c5b4836228fe0fb0278ecbefdf0b2b52a6d97eedc28d",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_mesolithic_kazakhstan_2_v1",
+      "contentDigest": "981313ddf0567c15d4cbbae338f0702adaec9c0f7bbd122bae827ccfea97510f",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_mesolithic_kazakhstan_3_v1",
+      "contentDigest": "bb81d4747413e678ab57d84b356f73a23fc3dee7348a0b2ac17dde450df5d2a7",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_mesolithic_kazakhstan_4_v1",
+      "contentDigest": "caa356976cddb32d4c10d2352a65d2d50a46c380d50a91b944d739d610362bf8",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_mesolithic_kazakhstan_5_v1",
+      "contentDigest": "024de41c9b19eed335da65ea87dddedae1176a456cf96107eea569c394d05f8b",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_mesolithic_kazakhstan_6_v1",
+      "contentDigest": "20038fc7f50da8e79529301948c64d5f4ec5c515d96a39d445358bebbaa1c4ba",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_mesolithic_kazakhstan_7_v1",
+      "contentDigest": "0acb22a3a7b05ea49b32a3d03163cf028856d43eb728714d693cb5b1f48b985f",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_mesolithic_kazakhstan_8_v1",
+      "contentDigest": "fd1639db74f61459870c60bedbe884e0c355404d5594fc6d257d574e912e7687",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_neolithic_kazakhstan_1_v1",
+      "contentDigest": "5efd65aa8056d50987a8e659bfdd21fa38caaa6b4eb57bb524e7b741387c37d7",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_neolithic_kazakhstan_2_v1",
+      "contentDigest": "1c287c7d45c2d7db9080017151719b91a7ee0d95c2f1f5ac84755ad6b9372e78",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_neolithic_kazakhstan_3_v1",
+      "contentDigest": "31db4bfa8e5d85edbdc487de79bfc5188f7161e2f3530e17cf01f856eb0298e0",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_neolithic_kazakhstan_4_v1",
+      "contentDigest": "966cd0bb065659d6bf0ee624188cc3e080d4c9699191439f125f814e809ab9ee",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_neolithic_kazakhstan_5_v1",
+      "contentDigest": "63777b0a03c2f5cdcc0e6e5b832b0c0bf591a5f49b352a9a3584394602782f3a",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_neolithic_kazakhstan_6_v1",
+      "contentDigest": "ecca1f979b05a5fbec3a56173aeaf92e071f9483c84a002b7956966b837e3afa",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_neolithic_kazakhstan_7_v1",
+      "contentDigest": "cc463d12fd6d0626b7eb738b5a7038ce90cde257903aad0e9855caa582ada073",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_neolithic_kazakhstan_8_v1",
+      "contentDigest": "aa465df47e2da76b7c0286b7dfe5414c7a1a467a9acaf382141cca9825ade3ba",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_prehistoric_social_organization_1_v1",
+      "contentDigest": "9b1372376388225ef4d4a4e679cbddfed1c5ce7285a7fc950fc8e9b57275ac8b",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_prehistoric_social_organization_2_v1",
+      "contentDigest": "4b18460b7131ecb394c83016c7e959ae4363549aee07e63e22785cac6c188e0a",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_prehistoric_social_organization_3_v1",
+      "contentDigest": "977be0501f4339ea4074368ce408dfc4531af6f59de139b39a0acc6c4ae66d70",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_prehistoric_social_organization_4_v1",
+      "contentDigest": "9c2cb84c255c931da60484d725f2837f17a651bb5b7caba3681df86daea69578",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_prehistoric_social_organization_5_v1",
+      "contentDigest": "771d102c1437d1ad76ec09adfccf3c3e54e618d03058bbb8734f491df1f08271",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_prehistoric_social_organization_6_v1",
+      "contentDigest": "2e667a4040acd5eff4a0a0e5f7b3725e7fc3273c8c2240e931570d8bac80dc49",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CAUSE-EFFECT",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_prehistoric_social_organization_7_v1",
+      "contentDigest": "ca9686d0fb92f145a49f81dedb6bd662c07b2a3e46ebdfb29ee18c198d5c9792",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_prehistoric_social_organization_8_v1",
+      "contentDigest": "049856fe39d65df221f0c29c1856b44ab7a716263ec92bdc9ccdabb171f52a4c",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_prehistoric_social_organization_9_v1",
+      "contentDigest": "3e8eec1d8464cbd687959f989181f8da5ab0b5686e2254a24713bdcd6219a6f8",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_hunting_gathering_1_v1",
+      "contentDigest": "797f7c2fe08f0681f3b5b1321eb8afa0fc492e07853685cbd04b4bcae91ded53",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_hunting_gathering_2_v1",
+      "contentDigest": "75e2943f49836b590161fa5da2ae148d33e1ff6d23dc1f53a1341f82230485c6",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_hunting_gathering_3_v1",
+      "contentDigest": "943f06611e6346d1de6c69dd93a3563a42d4e65203ca95099cf396a58af4bdd5",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_hunting_gathering_4_v1",
+      "contentDigest": "fd25f6db237deab603e2d7d3e0eec448ca47485c165193ec155be4ac5470a1fc",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_hunting_gathering_5_v1",
+      "contentDigest": "f5045e333a3af9316c101e6d45d8fff42a98c6f7f3d80c31fe596a3b8c997f73",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_hunting_gathering_6_v1",
+      "contentDigest": "2229757a7803eaf4fb54b938c527814ee853e0165ebbd908f569f46b21c680be",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CAUSE-EFFECT",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_hunting_gathering_7_v1",
+      "contentDigest": "5f295ef51f47637f00f4923074677a48bbc7c66b6873aae02fb0399e8420290f",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_hunting_gathering_8_v1",
+      "contentDigest": "9631dcc8fb5a4b322ef6674503b6aad7d1cf752e08a278117b05ed37d6f91eda",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_hunting_gathering_9_v1",
+      "contentDigest": "856d96dbc10503acdacce1e30b26203c3378afbe46939b1188190519c36ce9b5",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_stone_age_sites_1_v1",
+      "contentDigest": "76c151060ed85a226e5834e3f94dc7ad000600326bb3bf162f305ac334e0fab8",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_stone_age_sites_2_v1",
+      "contentDigest": "8f4be260a55ff109379755ceda413f23eddf463d168c99ffe8bee89e64e5607a",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_stone_age_sites_3_v1",
+      "contentDigest": "5b7e51f896dd4307fe3ad39650ed863e1b640726474035df53a3eab14e58880a",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_stone_age_sites_4_v1",
+      "contentDigest": "418cae2654080ee80be1c7fad297fa1a29acbe42e70aeb9a8566c57370f399a9",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_stone_age_sites_5_v1",
+      "contentDigest": "4ea9756d072bc570bd2129a1cdbd7af9d093d8640626329951ff66879ba4e50d",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_stone_age_sites_6_v1",
+      "contentDigest": "21b21054e8e1da8898333dfc28a33c53ef174539298e227caac64f2bb6b184e3",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_stone_age_sites_7_v1",
+      "contentDigest": "a09f864d5a8cf4a786c4ab3175afcb70fed6ccbc3db6c45c11a492ee7a605eae",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_stone_age_sites_8_v1",
+      "contentDigest": "e3d65e4a6fcd2b2c8dd4fad904c0dcd6fc5a493538bb86618158d4f2c9db72f5",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_eneolithic_transition_1_v1",
+      "contentDigest": "7a940f454afe7f70140ee908696903ea7d87f3ae5726c942d9b9147784ec7ed5",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_eneolithic_transition_2_v1",
+      "contentDigest": "a658434689acc24c97ae1bb85b93ee1aea6ad0f3e1fc55f46d13bc83056b5700",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_eneolithic_transition_3_v1",
+      "contentDigest": "6651abafbaf1b3e28f376218d51a7b0b1eb341e8d42a263866289a0de55acea5",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_eneolithic_transition_4_v1",
+      "contentDigest": "228b77732eff40aa2d6c4c6484d7140cb8a5771bf665ea5074ad7b5ff4781de3",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_eneolithic_transition_5_v1",
+      "contentDigest": "61e2d2b76b322689b1df51c132b40e4bde5e3e211166b5dcb40b2a5af13ad0e3",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_eneolithic_transition_6_v1",
+      "contentDigest": "25f095243ede1f4dcfb0eb71a10eb008dbd3eab0c0590ba8aef660671864ddf6",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_eneolithic_transition_7_v1",
+      "contentDigest": "ca32bab15dc6fe2d2ca60012033e718478da5b1f5f1bbf55bd4557fb444012a7",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_eneolithic_transition_8_v1",
+      "contentDigest": "897dc8712b894076133c3eb7a22633a6be75102712994e2959d5bc2a6e20079b",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8601",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_botai_culture_1_v1",
+      "contentDigest": "9a0e178f87d99adf876dfe1a502c0901aa8fe63ce87a3fd5671fcafc398dabaa",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://www.nature.com/articles/s41586-021-04018-9",
+        "https://www.nature.com/articles/s41586-024-07597-5",
+        "https://www.nature.com/articles/s41598-021-86832-9"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_botai_culture_2_v1",
+      "contentDigest": "57c55f90ac87f1cb9af3c7c30e1eefaf589753e3512be8fb6752da396ac2b190",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://www.nature.com/articles/s41586-021-04018-9",
+        "https://www.nature.com/articles/s41586-024-07597-5",
+        "https://www.nature.com/articles/s41598-021-86832-9"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_botai_culture_3_v1",
+      "contentDigest": "658802a3d5a38e7456a10f6929d572a53e02f8c43a9340a7cc71bbfa79060c2f",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://www.nature.com/articles/s41586-021-04018-9",
+        "https://www.nature.com/articles/s41586-024-07597-5",
+        "https://www.nature.com/articles/s41598-021-86832-9"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_botai_culture_4_v1",
+      "contentDigest": "96d275a32fa515d67ba38d407ad14e5eeaccc91bef8140bdb3ab9010c5f94740",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://www.nature.com/articles/s41586-021-04018-9",
+        "https://www.nature.com/articles/s41586-024-07597-5",
+        "https://www.nature.com/articles/s41598-021-86832-9"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_botai_culture_5_v1",
+      "contentDigest": "9deefb69493f72f3de34ad7f148da51baca22894cb59994c456b17e6127bcc60",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://www.nature.com/articles/s41586-021-04018-9",
+        "https://www.nature.com/articles/s41586-024-07597-5",
+        "https://www.nature.com/articles/s41598-021-86832-9"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_botai_culture_6_v1",
+      "contentDigest": "4b093a7c46d946f79251cd29dcf76d374b09dc6af3617c5a2f06b40ad3c3215c",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://www.nature.com/articles/s41586-021-04018-9",
+        "https://www.nature.com/articles/s41586-024-07597-5",
+        "https://www.nature.com/articles/s41598-021-86832-9"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_botai_culture_7_v1",
+      "contentDigest": "b10d661336320283621aa553b8777c251cb367aca9c802a8cfe7ff7c6fa693cf",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://www.nature.com/articles/s41586-021-04018-9",
+        "https://www.nature.com/articles/s41586-024-07597-5",
+        "https://www.nature.com/articles/s41598-021-86832-9"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_botai_culture_8_v1",
+      "contentDigest": "8a7b8cbdaf52025a53fa2c69f37490444394a867a872bcfdd7604b524f12a277",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://www.nature.com/articles/s41586-021-04018-9",
+        "https://www.nature.com/articles/s41586-024-07597-5",
+        "https://www.nature.com/articles/s41598-021-86832-9"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_bronze_age_1_v1",
+      "contentDigest": "25dd2ef2bb8418b10f388b468a1ed10ef752b34cd3eb16944671119152838a59",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_bronze_age_2_v1",
+      "contentDigest": "1b29bb9d73eff537c739da65ef6eabb3e80a32a892905feb093e93e3c85b0628",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_bronze_age_3_v1",
+      "contentDigest": "3884291cfdfea1511d24b08eb74727c666e1d39da765d37da07a65773bce616d",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_bronze_age_4_v1",
+      "contentDigest": "8af53d86d97d0195dad69083ae70c4b296b5a8a5e1618a636f36deaad6eeef36",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_bronze_age_5_v1",
+      "contentDigest": "635b89f77c601bbe5d5cffb2915ea6c94771823d992202d2f5589d389ee669be",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_bronze_age_6_v1",
+      "contentDigest": "b79a1362366365e9653440d2ad49cd3ba4404742fb444b4c9686286ca0cdedfa",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CAUSE-EFFECT",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_bronze_age_7_v1",
+      "contentDigest": "d643348d358d9f7c91ac5a35de76ff4e03e6f6003c232eb915d338c3fafbaa53",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_bronze_age_8_v1",
+      "contentDigest": "1d2177edb52953e753450424a5a4977671f5a06e35cb8ee1b08664f2cdbbdbfe",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_bronze_age_9_v1",
+      "contentDigest": "0b6dee46d02f193217fd247e8088329653144690ce322e689b088dbe97c281ea",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_andronovo_culture_1_v1",
+      "contentDigest": "98bc46aba5b77e0ff8414ad5eef72e733ceac7647423135d40ae4c3833abb1fc",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_andronovo_culture_2_v1",
+      "contentDigest": "6731913185b50b5d340771bd7012979e069544c4aff40f57827c3991cc370969",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_andronovo_culture_3_v1",
+      "contentDigest": "3453823d91f82218a4a47a040729885e35dfd7656d4400bebada9a312295e1b9",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_andronovo_culture_4_v1",
+      "contentDigest": "69e1d578a0b5dd76dcc9884594f2179783231f0ec170952ae3ca04582ae45a38",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_andronovo_culture_5_v1",
+      "contentDigest": "f24fd7cc479145637ad5760b464eceadae4c2191117eef576a6bef77ec6e7b8e",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_andronovo_culture_6_v1",
+      "contentDigest": "7cca520f01f5da81c6ea37d0b97905184e608b4fbb89972b1bb08bf9fc5d25c6",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_andronovo_culture_7_v1",
+      "contentDigest": "ea3635178e788e6d638bdac12a588fa8f418b43aa9220a2ccd9484b640068355",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_andronovo_culture_8_v1",
+      "contentDigest": "8cd5cbc29c9e1fb9b763303c5317c04899e21fbc01e69c36d2d66dccfa14e001",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_begazy_dandybay_1_v1",
+      "contentDigest": "16dc0af13bd3a014f54e9a77527df690bb9b7a50ba6f5930963eac874ae90374",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8705",
+        "https://e-history.kz/kz/map/view/196",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_begazy_dandybay_2_v1",
+      "contentDigest": "ed9d345d54ffcd03269a2659e46f099a1955dc51fc97911c08f735d148c67d17",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8705",
+        "https://e-history.kz/kz/map/view/196",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_begazy_dandybay_3_v1",
+      "contentDigest": "9492cdb16f9853b45f3f4f192925123ac67151d6a398267cef318e9449ab9da0",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8705",
+        "https://e-history.kz/kz/map/view/196",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_begazy_dandybay_4_v1",
+      "contentDigest": "c9635aae5a84c2f1c43a9fe7b7b05de4858daceaeb4755c010a649641032ab17",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8705",
+        "https://e-history.kz/kz/map/view/196",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_begazy_dandybay_5_v1",
+      "contentDigest": "cdbc7fd99fa977fd1b449c90897defdb9f516fdcd5938d993c971a9b98885788",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8705",
+        "https://e-history.kz/kz/map/view/196",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_begazy_dandybay_6_v1",
+      "contentDigest": "75fbd42877ec065fea615ed826cadc82adbd45c60d50c7111b9421f7255d9ce7",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8705",
+        "https://e-history.kz/kz/map/view/196",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_begazy_dandybay_7_v1",
+      "contentDigest": "88912f24f75403d521762dc906c2d330e4ce43e358514c32aaace3486e3e7d7f",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8705",
+        "https://e-history.kz/kz/map/view/196",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_begazy_dandybay_8_v1",
+      "contentDigest": "c19c650f8f3e0e5bda011003bec23eccac460296c29f1fa65f4fb5f38ff0c6f1",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8705",
+        "https://e-history.kz/kz/map/view/196",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_steppe_civilization_origins_1_v1",
+      "contentDigest": "801a6bf57aa46b7309bad5d1a1bd34f29128edc556131529fa32808bae92fe7e",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_steppe_civilization_origins_2_v1",
+      "contentDigest": "6aa3e3ec5d3fd5fc494356f5633f7a7e696a92aee392f647ef0cd5c2a0f085e7",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_steppe_civilization_origins_3_v1",
+      "contentDigest": "297c5f3bb3f001cc5ab2ff1f7f82f8f033534dd170afdffbc79658ea214ff07f",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_steppe_civilization_origins_4_v1",
+      "contentDigest": "798f5fdb219955be65fbc5ba0368b2837ea2f78a1095205dc16b9614a3d94211",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_steppe_civilization_origins_5_v1",
+      "contentDigest": "f8686e0370805f55aa86dcd5b25f9c4f61170ccb8d92ad26b206e99c1c807c12",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_steppe_civilization_origins_6_v1",
+      "contentDigest": "cd0d509bbf4e7ed859848d1f62ab5d57b64070154f3c1ab432be3c0771d7bd74",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "CAUSE-EFFECT",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_steppe_civilization_origins_7_v1",
+      "contentDigest": "31de85e146e0cdc0095175abaa0c4684e7cff763bb74479caa0d6e3c77926c35",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_steppe_civilization_origins_8_v1",
+      "contentDigest": "2f3bf0e5ff96187c71c002446432a39f568a885028e0d3745b6d4c2491c532af",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_steppe_civilization_origins_9_v1",
+      "contentDigest": "4ca1c7ce5c79bdb524ec159c534af46fa890d036a806dfd89be46b85cf1dd7df",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8712",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8598",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_sarmatians_1_v1",
+      "contentDigest": "0e7b133877d984889b934703c7cdd1033f9fcfb9a20a761abeb9833f4593a996",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/189/115/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_sarmatians_2_v1",
+      "contentDigest": "48854e0612a5b72d06ebfb7744aecab7a82eff457a27d75fd306a396693b00e8",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/189/115/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_sarmatians_3_v1",
+      "contentDigest": "e097b70273e89259795b2f0eaf7f1b772da61de0fb30cceadb812dc3380203d2",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/189/115/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_sarmatians_4_v1",
+      "contentDigest": "87c05ad310dfaaba4f4e1e929f8d4cec4a44fba007159373cf8b583f39f86684",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/189/115/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_sarmatians_5_v1",
+      "contentDigest": "a712b0ab34be8ef0a2f75eb4bb1cb97da47dcfed54e9da93912bad23e1040744",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/189/115/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_sarmatians_6_v1",
+      "contentDigest": "64892161a714d52f30892aee4665e46f1a051b89861984e2c6f238c9c411a11e",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/189/115/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CAUSE-EFFECT",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_sarmatians_7_v1",
+      "contentDigest": "dc69823ce4293335977514a24af7ffca927fc11721357445a6d9226820836c0a",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/189/115/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_sarmatians_8_v1",
+      "contentDigest": "53b1d0a3c824ffa378722158ba5632a51208e00d6bff91f0b98a061a996f34a4",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/189/115/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_sarmatians_9_v1",
+      "contentDigest": "e91de232d2ac4f778666fbd7066d9bfa23d163d1c3ae5f60eb6295124e3bd4dd",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/189/115/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_saka_tribes_1_v1",
+      "contentDigest": "ea91da59a14a60e81d4cd63faf95f090bb7d65f24c268a3f090c81358fbea945",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_saka_tribes_2_v1",
+      "contentDigest": "857b59f4ce207826a9cd0dea5564fd49b9307dbd68e1a136f877b9c56408d09d",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_saka_tribes_3_v1",
+      "contentDigest": "786a3b9bc62448882902623f4aa8cb24e489645ef9fdd4eac9ee69176e76cf9b",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_saka_tribes_4_v1",
+      "contentDigest": "c0d24c2d9d3163d917bc48e6680b51702424b6a782a49da174f549478a2fb15c",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_saka_tribes_5_v1",
+      "contentDigest": "a47156d91b4e8824bb2ae419e4cc32a1ca0894c1d770921a3ea3f02794026ca2",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_saka_tribes_6_v1",
+      "contentDigest": "56ad28efe579a2f064ba3cf75b89846f3042fdbd165f10ddcc952844eb26d5fd",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CAUSE-EFFECT",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_saka_tribes_7_v1",
+      "contentDigest": "27da4f16440aceca83d91543b410cef513a5a90b413e0286570620fde10d0a22",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_saka_tribes_8_v1",
+      "contentDigest": "7b5a574a41924a3e4e5c7dc1bfe2923677874513e4bc9e646d3c822ee9c4f936",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_saka_tribes_9_v1",
+      "contentDigest": "0dbdca7dc978e6568db7df50f569b7dd32c95264344ac5b3eee59711e31748e0",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_wusun_state_1_v1",
+      "contentDigest": "38234854a6da1bcc68ddd775fc8ce4f1736205eb086f60ac8c86ec18111c0c4a",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8643",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_wusun_state_2_v1",
+      "contentDigest": "dfe6f9f24f19507c52ec7f571c9a380494707d4e765e33b351c679670879b339",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8643",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_wusun_state_3_v1",
+      "contentDigest": "348dad0484521a8c38aad31a677a80e14ec95e8332f94d667b06e9c139a9ab87",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8643",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_wusun_state_4_v1",
+      "contentDigest": "4fa00ca3d3e33a7a43ff9763afe6e5878834ff8a31f27565dbccec68eea2b39f",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8643",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_wusun_state_5_v1",
+      "contentDigest": "fc4e7cc569f96fb9d620b30a0cef56a9879847549855c64fbc56cab170a4a408",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8643",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_wusun_state_6_v1",
+      "contentDigest": "b691d76ed8e477907b29824a3a25012ce9f1230d7e4c3d6bf3ba7db302698295",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8643",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CAUSE-EFFECT",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_wusun_state_7_v1",
+      "contentDigest": "94b7da6de18386ac55ef217c95177c6f3187db848708cfeec1c6e9f4d87823b0",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8643",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_wusun_state_8_v1",
+      "contentDigest": "c5541c8a18c8d0a1b60a2380afef6ba8c82a899be7f0876f60594453ad6df431",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8643",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_wusun_state_9_v1",
+      "contentDigest": "4195198dbbe9bc2f511564b88273c104ce16b96c3c14d35f4bb46a6ebd6125e5",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8643",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_kangly_state_1_v1",
+      "contentDigest": "0f2dc6f51472dcd5cd91d620fd006f092cad2f7f0bd153306f305fb7852ae005",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8640",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_kangly_state_2_v1",
+      "contentDigest": "654d105daa476cdabe215ddcdf3d8039f2387b0e26076a23689c4c4cd008998c",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8640",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_kangly_state_3_v1",
+      "contentDigest": "4e5c046f5268157156b6f532d4a9a3a38d5814dc023e62c2548e42b78ca11942",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8640",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_kangly_state_4_v1",
+      "contentDigest": "3b77880b491f0ae81ef6b06da13300d503a825918f541db625ce08a7d0dd205e",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8640",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_kangly_state_5_v1",
+      "contentDigest": "177b42c6ff9de153e0760f7b836c1b4eecf36cdf6ea58094e657bc4342b760c6",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8640",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_kangly_state_6_v1",
+      "contentDigest": "1b1fa26d7540e9a10e23a19eca0e585de42e8d8a94536b146371fe2683b110f4",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8640",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CAUSE-EFFECT",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_kangly_state_7_v1",
+      "contentDigest": "6debaba4a1f304a47d5f8dbaea0af44da9746e536cbfca1352a2c122ca3d7839",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8640",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_kangly_state_8_v1",
+      "contentDigest": "77817dfaba9916d11147ebc16967ac2c05a29d81b78ec99399b3060a160365fd",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8640",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_kangly_state_9_v1",
+      "contentDigest": "42b4eb30145c8c897cd904673c4b19c36e9e7e676160fba09c7f56283a70ba82",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8640",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_xiongnu_huns_1_v1",
+      "contentDigest": "d81683dc98ad666c2793e35ee102c640fb23e979e582c936c1dd80d5bdda86d2",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8639",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_xiongnu_huns_2_v1",
+      "contentDigest": "10847bc822897d0f73a7fe68788c4b1179609ab29e5987dedf883d93e7be3eac",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8639",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_xiongnu_huns_3_v1",
+      "contentDigest": "9b1c84e75b0c93b4dc06c3688d6d1c59b874f9ce66f6cb8a81cd18a1f83bead6",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8639",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_xiongnu_huns_4_v1",
+      "contentDigest": "697c4a64a160b255b3c9227e729ff372a19e86747dc34e81e3cb6c734d2e2e16",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8639",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_xiongnu_huns_5_v1",
+      "contentDigest": "9bb07b8b131aa51974fc8f6c8108e754d8822e643dc72e7bf28bb521188cab93",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8639",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_xiongnu_huns_6_v1",
+      "contentDigest": "72fb68d795f0479d82654cad226f899e9a2f092b63ce88323eb0c5e0fdc1b7b7",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8639",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CAUSE-EFFECT",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_xiongnu_huns_7_v1",
+      "contentDigest": "b7f5159d023fa1ddf71007dab373fe7a409cee69cc8bd9c7716bf4a544d65ee8",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8639",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_xiongnu_huns_8_v1",
+      "contentDigest": "d03a7496f74ace034c61fedf42dc175e56b304d567ecaac0a1da6057ad77e87e",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8639",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_xiongnu_huns_9_v1",
+      "contentDigest": "feeb77d352dc00b160faa9b04ec35e277926bf3d2254fc7eee51664451fbec57",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8639",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_nomadic_material_culture_1_v1",
+      "contentDigest": "26e172e5b54fd59983e171b453c452f61a02fe9ad939572d1ecf9faf15897ffc",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_nomadic_material_culture_2_v1",
+      "contentDigest": "778fd77ba7a269b427bd063e33e2b4a92594dab1ab7106018848f4185bf456ec",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_nomadic_material_culture_3_v1",
+      "contentDigest": "3f2ec0f38a77834cbaa553cebb4b704b8257797f1da10fa7a1e707e48254a0b8",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_nomadic_material_culture_4_v1",
+      "contentDigest": "76764ec2289a95edefb812e750642ea9d4b4fd470a6252a567a859073d2f66b6",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_nomadic_material_culture_5_v1",
+      "contentDigest": "88cc7d3b9bf4960643364f47865ec4245c3b56a4ef6a1f75a900ef4d02b9d2a5",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_nomadic_material_culture_6_v1",
+      "contentDigest": "78e191e426f08d13702ad22e43732682f030cd63417bb77e9ceb07b4424a0110",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_nomadic_material_culture_7_v1",
+      "contentDigest": "f0099ca1a567d512ae8b99a85a0e4cb85104d86ebe54f69245a0d2a2026ec92b",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_nomadic_material_culture_8_v1",
+      "contentDigest": "f82f964e32b01d4faa2752dfb4850a8e3f615acafb112cae7541a5075b97aaf2",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_nomadic_spiritual_culture_1_v1",
+      "contentDigest": "888cd34f308321810e75c7f7516ea8921f0e3d540b852d470167342899d0db5e",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_nomadic_spiritual_culture_2_v1",
+      "contentDigest": "133874603ea752b0d4c4af89fad2ba7a1a22aef22a43af26603190d1bb85622c",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_nomadic_spiritual_culture_3_v1",
+      "contentDigest": "486ed79470e190079c086e5f40f25b799f570433a4eb14f7a1b855727ac99416",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_nomadic_spiritual_culture_4_v1",
+      "contentDigest": "7d0b7c2b799f51de3a75cd12e6a3c1ac0a72ffdd5d3f7d0fd44a2865f320006c",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_nomadic_spiritual_culture_5_v1",
+      "contentDigest": "e551d60fe93d4a6dc80942b3fbc264e4c9f529e058a67b11686e09075558242e",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_nomadic_spiritual_culture_6_v1",
+      "contentDigest": "a7c03cd0349283660ea62a82a946319fec6e11475c879a453f0d018b0953b9b8",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_nomadic_spiritual_culture_7_v1",
+      "contentDigest": "c49be36ee14e392397163cb9cba972ad445e48e3e129a923582f512a9d2703f4",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_nomadic_spiritual_culture_8_v1",
+      "contentDigest": "d275b6c12d5d3cfab96d2391090a6cdfa37d43aa7d481393d0e06be61253f5e9",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://whc.unesco.org/en/list/1145/"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_animal_style_1_v1",
+      "contentDigest": "4e91a7896659c69308b881cc8ab945dc51f6e099e7967d6dc63394af58bfdb29",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://archaeology.kz/heritages/306-shilikti-qorymy"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_animal_style_2_v1",
+      "contentDigest": "07718f7d36c985bb40d82048c22f68ecffac9358bdfffa70dbd6e729ce71994b",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://archaeology.kz/heritages/306-shilikti-qorymy"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_animal_style_3_v1",
+      "contentDigest": "47e10fd0a5f27b65e0042c49237c2b90e51952636662f7b9667afc7985f298ef",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://archaeology.kz/heritages/306-shilikti-qorymy"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_animal_style_4_v1",
+      "contentDigest": "69fba37c16bc6b1b99dfa4363a57f75b6a0c284a57f53bb2f17de11b2ead2842",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://archaeology.kz/heritages/306-shilikti-qorymy"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_animal_style_5_v1",
+      "contentDigest": "0dee520b06ea7b54ad850c6c84a56339b31fbe5194f92f29c1dc74f0eb2fefa5",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://archaeology.kz/heritages/306-shilikti-qorymy"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_animal_style_6_v1",
+      "contentDigest": "9b737209f7da979fc25420b14b94fe1ba6cc0539dee3de6cc7909467fabb59c6",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://archaeology.kz/heritages/306-shilikti-qorymy"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_animal_style_7_v1",
+      "contentDigest": "b8d306157beccb2ca0e149f3b03d580692362547efc9218d9c27cb672fa0fc01",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://archaeology.kz/heritages/306-shilikti-qorymy"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_animal_style_8_v1",
+      "contentDigest": "90becd364dd740274f85718522e2b99af3d572d08e88a4d8dd28557e12e77e87",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://archaeology.kz/heritages/306-shilikti-qorymy"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_issyk_golden_man_1_v1",
+      "contentDigest": "22222264371e37750eacf36a29f7092cda4f19735fb07b7d0d70572dd9f54810",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_issyk_golden_man_2_v1",
+      "contentDigest": "3b50eb259dbca29af7b637d2fbe2f20857d5a2624695b380a276a0a3ca0e6274",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_issyk_golden_man_3_v1",
+      "contentDigest": "26a28670fc8840e473cd62352c5c954e0c61e74feec3d3089fa314c220a7eace",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_issyk_golden_man_4_v1",
+      "contentDigest": "0538d2e9e8d4ad5dc55594ace0c733be29c6b265f586206b1c5f4a017395b608",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_issyk_golden_man_5_v1",
+      "contentDigest": "b59478f0f2a7b17784fc0eb88771af624b6f59e25ffbe5fe28870ae24eecf0f4",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_issyk_golden_man_6_v1",
+      "contentDigest": "4c958ac882d41644938076359fb487a81146b10d57111c97cfdceb7bf5bf1a76",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_issyk_golden_man_7_v1",
+      "contentDigest": "9854e4a91103f071864ea5677e6279f554965d7c69cdf50e543813297808192b",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_issyk_golden_man_8_v1",
+      "contentDigest": "38aee125e8f0e772364c2354aca3ba152f670c7f24db3bad0f1897abdb1e15f6",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_shilikti_mounds_1_v1",
+      "contentDigest": "d4fca88be3656a20bc16b502513fb6f937a217606693652cb00ac7c6dbe190b5",
+      "sourceReferences": [
+        "https://archaeology.kz/heritages/306-shilikti-qorymy",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_shilikti_mounds_2_v1",
+      "contentDigest": "3e4961612fd8ae8e9e197ed28696cf79030dca9b56364fe41620e5ee0d6c7170",
+      "sourceReferences": [
+        "https://archaeology.kz/heritages/306-shilikti-qorymy",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_shilikti_mounds_3_v1",
+      "contentDigest": "3bbd6eea9dd60173c449862a3ca02c2705a35c80e639947141619087c542b535",
+      "sourceReferences": [
+        "https://archaeology.kz/heritages/306-shilikti-qorymy",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_shilikti_mounds_4_v1",
+      "contentDigest": "d10520aa75403b2ecce56fbae033f09b3c3b73b8a359c450dd3439207b91f573",
+      "sourceReferences": [
+        "https://archaeology.kz/heritages/306-shilikti-qorymy",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_shilikti_mounds_5_v1",
+      "contentDigest": "97258d9b913a99f26d81ac385f037305681d42cf19e9cd165a9ece8903cc3a99",
+      "sourceReferences": [
+        "https://archaeology.kz/heritages/306-shilikti-qorymy",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_shilikti_mounds_6_v1",
+      "contentDigest": "f93b22c599506c2b831ac85fe548ba47088221d8726b63ddd736a00c2cc635b9",
+      "sourceReferences": [
+        "https://archaeology.kz/heritages/306-shilikti-qorymy",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_shilikti_mounds_7_v1",
+      "contentDigest": "d3bd52dc10a0f3e0b5e16586cbc1f8494a47c11ae0e4cd6f8f2f71395bea124e",
+      "sourceReferences": [
+        "https://archaeology.kz/heritages/306-shilikti-qorymy",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_shilikti_mounds_8_v1",
+      "contentDigest": "1de54dceb06f6750fea2a270f57b96ed0ad3a295cd97a2222b753b4b19b05aec",
+      "sourceReferences": [
+        "https://archaeology.kz/heritages/306-shilikti-qorymy",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_berel_necropolis_1_v1",
+      "contentDigest": "808f05965c74971e0afd4b6daa76a4f11a1ab6dc0dfd8db9e86968ef1fdc93b5",
+      "sourceReferences": [
+        "https://e-history.kz/kz/map/view/327",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_berel_necropolis_2_v1",
+      "contentDigest": "a762daad8deb22701424dab443a6aa143716d1ad609fddd7d38c40758bef462b",
+      "sourceReferences": [
+        "https://e-history.kz/kz/map/view/327",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_berel_necropolis_3_v1",
+      "contentDigest": "186f5938d640d8060e09a6371f50596f56e481cae2343d398c5f546b589c9650",
+      "sourceReferences": [
+        "https://e-history.kz/kz/map/view/327",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_berel_necropolis_4_v1",
+      "contentDigest": "45f9baa44fe15f7193c581d1744cc8d33fd65fee1ac1f05a14b81efc57bcb31c",
+      "sourceReferences": [
+        "https://e-history.kz/kz/map/view/327",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_berel_necropolis_5_v1",
+      "contentDigest": "af6af8c47515992614f6ad5a478ac51d6ca25da5a0669a14414e710da552b407",
+      "sourceReferences": [
+        "https://e-history.kz/kz/map/view/327",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_berel_necropolis_6_v1",
+      "contentDigest": "6a2aa2c578e0f5b9f3d556623f02beb0443cc0593f986537b2960ebfc737c4a5",
+      "sourceReferences": [
+        "https://e-history.kz/kz/map/view/327",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_berel_necropolis_7_v1",
+      "contentDigest": "f6ac501b93b6edb34d709a8cc78448cbf6bcf9ce485c6d0761a8bd13eeaa6f95",
+      "sourceReferences": [
+        "https://e-history.kz/kz/map/view/327",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_berel_necropolis_8_v1",
+      "contentDigest": "b337646b63165e9e2a128f3b099d5d7c66135a6ca213454869fda449891d3a63",
+      "sourceReferences": [
+        "https://e-history.kz/kz/map/view/327",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_besshatyr_mounds_1_v1",
+      "contentDigest": "9a73a7b9bee8030ab20f1888e3d8f16d8e4455b8805db3eba8a76eaaae2b2636",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_besshatyr_mounds_2_v1",
+      "contentDigest": "f0999164cd756d3d520a7ac0fb4c90673d9660b8f3aa351c07ff32a5afac2198",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_besshatyr_mounds_3_v1",
+      "contentDigest": "881ae489f66401f56ddf920e0d393692435721b000ec08630b0834c7e27f4ce2",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_besshatyr_mounds_4_v1",
+      "contentDigest": "16f89037d351dfc0550620954a5038fb49712fcb4a392f186b1a062a4ecca653",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_besshatyr_mounds_5_v1",
+      "contentDigest": "8358e2c3e10d892441351464c6c6f02a886ea9cfcd0e43758d8c6d9e14b6f3d1",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_besshatyr_mounds_6_v1",
+      "contentDigest": "7dbc257a759755a80b6ccc3c9103ba6668484d41c3cc4fc37fecb41b478a2ff9",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_besshatyr_mounds_7_v1",
+      "contentDigest": "814f98e4de0cc967bb77f97b5c43b0ac7effd234673756a7071c1026be2f89e2",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_besshatyr_mounds_8_v1",
+      "contentDigest": "54d6ff223184e54b6ca44375272ca7d56a88a0389f26eb4e28701001535dabd4",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_tasmola_culture_1_v1",
+      "contentDigest": "9c6f7bdfb553ca6414b2d2b1f3b19e750a3503a1b8883220ff7dafd7237b2603",
+      "sourceReferences": [
+        "https://archaeology.kz/expeditions/1426-ulytau-onirinin-erte-temir-dauiri-eskertkishteri-boiynsha-zhana-derekter",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_tasmola_culture_2_v1",
+      "contentDigest": "70849ef63ad34daf58e5791277d6b759f21720f9c9e76b945f9fef1ab4aa10da",
+      "sourceReferences": [
+        "https://archaeology.kz/expeditions/1426-ulytau-onirinin-erte-temir-dauiri-eskertkishteri-boiynsha-zhana-derekter",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_tasmola_culture_3_v1",
+      "contentDigest": "f8164f1236cb93f22c1c136bd64556601ecd7e3e73ce232eba9de4adbdc3ae64",
+      "sourceReferences": [
+        "https://archaeology.kz/expeditions/1426-ulytau-onirinin-erte-temir-dauiri-eskertkishteri-boiynsha-zhana-derekter",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_tasmola_culture_4_v1",
+      "contentDigest": "b4b7460fd6f2bacf58e18fa106cc8f08c0979b1b452bbe226b068756c7c5106d",
+      "sourceReferences": [
+        "https://archaeology.kz/expeditions/1426-ulytau-onirinin-erte-temir-dauiri-eskertkishteri-boiynsha-zhana-derekter",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_tasmola_culture_5_v1",
+      "contentDigest": "135d998a73b1a23a158ec2bf169498536f94daf5836f89b47a50f1b05fa78672",
+      "sourceReferences": [
+        "https://archaeology.kz/expeditions/1426-ulytau-onirinin-erte-temir-dauiri-eskertkishteri-boiynsha-zhana-derekter",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_tasmola_culture_6_v1",
+      "contentDigest": "30e139249db8c6b4dc0f1354b6b27d3a9f9a0efc7ee81606f85c8e81556f144c",
+      "sourceReferences": [
+        "https://archaeology.kz/expeditions/1426-ulytau-onirinin-erte-temir-dauiri-eskertkishteri-boiynsha-zhana-derekter",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_tasmola_culture_7_v1",
+      "contentDigest": "7384c733231c9be3e9d55abcd3f90f51867cd1f208261de3d56b9530bd72fedf",
+      "sourceReferences": [
+        "https://archaeology.kz/expeditions/1426-ulytau-onirinin-erte-temir-dauiri-eskertkishteri-boiynsha-zhana-derekter",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_tasmola_culture_8_v1",
+      "contentDigest": "e11bea5b451740367a3926c168f358063e8e5f8cd1844d1bc1d552596b9c099a",
+      "sourceReferences": [
+        "https://archaeology.kz/expeditions/1426-ulytau-onirinin-erte-temir-dauiri-eskertkishteri-boiynsha-zhana-derekter",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_wusun_archaeology_1_v1",
+      "contentDigest": "4e21a4d5622658c9e6f96ea0ad43f2f015ad2f2034c64decad48cca1cb379e23",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8643",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_wusun_archaeology_2_v1",
+      "contentDigest": "161afe8a8c903d8b72870dcd71f735c92e1bc720b478d2b571065268088cd914",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8643",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_wusun_archaeology_3_v1",
+      "contentDigest": "cd76a3892fce3610f54b60948d823595f090b54b1d5e9dd9937ddd8036f326c1",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8643",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_wusun_archaeology_4_v1",
+      "contentDigest": "09edc6ab8c0e3db7de40b89eabb667af46fb0928c303b33768c3f422f59e9f8d",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8643",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_wusun_archaeology_5_v1",
+      "contentDigest": "365f8e98211040143829c0f4af600abf93f5aa6ccfa8149470dabd303527a863",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8643",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_wusun_archaeology_6_v1",
+      "contentDigest": "9d1d75ed364067b4b9d97b402450ee7045506c348b706bfa18eb15642a96712e",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8643",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_wusun_archaeology_7_v1",
+      "contentDigest": "b6df2ec41474f0cc49fbd2c1664a647e5aa5269a25b6cce2f43be617bee994d9",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8643",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_wusun_archaeology_8_v1",
+      "contentDigest": "480d3c5930744c3cca40dee2bb11d63a98d29fd382784554c4d231413d4186cd",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8643",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_kangly_archaeology_1_v1",
+      "contentDigest": "2639e80494885e107883a7a814cd17c5e058f60f9c35dcbda6ff03b8fa295991",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8640",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_kangly_archaeology_2_v1",
+      "contentDigest": "24e2011e03cbd66548b860821c4b7200df2bbfbcaa2f34ace8b787228c595361",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8640",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_kangly_archaeology_3_v1",
+      "contentDigest": "6e0adbb479442c1290aa8ec793ef3eb0854cd0905cdeb48ef10a7a4c3f65f32f",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8640",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_kangly_archaeology_4_v1",
+      "contentDigest": "d2dcc77e7b577c7889395edf1c37f6ea0afa73342378bd8ee971bf67f25fbccf",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8640",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_kangly_archaeology_5_v1",
+      "contentDigest": "ae2092d45f1adb6367acc99411e189408787cd6f3206281b2a422ab0d027b8b3",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8640",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_kangly_archaeology_6_v1",
+      "contentDigest": "703d2fabaa076019ad144ed335d61d148693c2da22c40c88a8649b4b5763c5ea",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8640",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_kangly_archaeology_7_v1",
+      "contentDigest": "a47e88ea85a4c379a4ab5be99b8475c6cfe041009fda5a4487c97b653c348976",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8640",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_kangly_archaeology_8_v1",
+      "contentDigest": "95b24d59ae9bbcc5d3f194b99223a4dab34b1d67e3ee3e299c21f56dc18deb12",
+      "sourceReferences": [
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8640",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_sarmatian_archaeology_culture_1_v1",
+      "contentDigest": "29cece9f75c66c09e9de0eb16d9de7a36eb903708018ff0a8f96fcca146bb71a",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/189/115/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_sarmatian_archaeology_culture_2_v1",
+      "contentDigest": "feca2969e3a861681cf92262dcc96fccc9be5acada1708a1dedc2c1c14fb1cb8",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/189/115/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_sarmatian_archaeology_culture_3_v1",
+      "contentDigest": "ee0b10d0c395fc7fa52d0f8f890ae084250164b07e48dd0f20152a453798c893",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/189/115/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_sarmatian_archaeology_culture_4_v1",
+      "contentDigest": "94b80a326b1281bd7b26689ef01d7887aceba2b62b747b6bbb8d1e86100900b7",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/189/115/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_sarmatian_archaeology_culture_5_v1",
+      "contentDigest": "25095d09745823fa21a56113d5021aa2dadf1be3ef6eff5c78903049807455a5",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/189/115/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_sarmatian_archaeology_culture_6_v1",
+      "contentDigest": "ba4cf18800dd0e7fb60565a8f45016d3ed5764bfe043f4b486395a4f487bb953",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/189/115/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_sarmatian_archaeology_culture_7_v1",
+      "contentDigest": "eba12804eb24671d32101eb74c4914fd3d860b77613faf19e1a346c287112ee1",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/189/115/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_sarmatian_archaeology_culture_8_v1",
+      "contentDigest": "37b8d8ab85b60a7bb30bfaa199b849e39acb59633de469c41041816c41f1587a",
+      "sourceReferences": [
+        "https://e-history.kz/media/scorm/189/115/text/text.htm",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_anthropology_1_v1",
+      "contentDigest": "4a43419c8c0459cc08e922630e00cee93175ed8235b77f0ef9ebd9a075cf65ea",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6115390/",
+        "https://www.nature.com/articles/s41586-021-04008-x"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_anthropology_2_v1",
+      "contentDigest": "47dfd50509340ff83fa86b4555340745dbfcefd2a25a6df34d8ffcf512468859",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6115390/",
+        "https://www.nature.com/articles/s41586-021-04008-x"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_anthropology_3_v1",
+      "contentDigest": "e27df463944f6f352cedcf7bb2eb939ec344a26aacb00b71ce00b7a457a9b9ab",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6115390/",
+        "https://www.nature.com/articles/s41586-021-04008-x"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_anthropology_4_v1",
+      "contentDigest": "6c07c1473a89288b1f17c40c7680098dfdd53ca3cfaa2f87c08f9f8ffd09393b",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6115390/",
+        "https://www.nature.com/articles/s41586-021-04008-x"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_anthropology_5_v1",
+      "contentDigest": "d1cf5eb8cf9517b5facac6b659014acb1688fd129aff814f6f58675a60de7b53",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6115390/",
+        "https://www.nature.com/articles/s41586-021-04008-x"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_anthropology_6_v1",
+      "contentDigest": "5fb5c037834effaa55b311cce7ff45daa2f5a0409b2717fae55d8f38fc17c1b7",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6115390/",
+        "https://www.nature.com/articles/s41586-021-04008-x"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_anthropology_7_v1",
+      "contentDigest": "3847687478f1b167a1bf08dad936a68b5fcacb12feebaf16dc120362ee3571d8",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6115390/",
+        "https://www.nature.com/articles/s41586-021-04008-x"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_anthropology_8_v1",
+      "contentDigest": "7c943bc16b35d98615a6888bae9016ed3a3d39eb3d96fee89b40d7e16b0f6e05",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6115390/",
+        "https://www.nature.com/articles/s41586-021-04008-x"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_event_connections_1_v1",
+      "contentDigest": "e71fe820b710367b7ca2457c6678a41ffbd60c0ac570686495271a364c8866dd",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8639"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_event_connections_2_v1",
+      "contentDigest": "ab36604b15fcb218490cd6e69db7f163b7f240d785367235a8cc6ebf54548c56",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8639"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_event_connections_3_v1",
+      "contentDigest": "fc0887f8f9919e72d223610aac3e165608f776f7949a728b852f3c2c71c64bf6",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8639"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_event_connections_4_v1",
+      "contentDigest": "537d54bcdeca527823310e4177b2ba1a4b3d0502d082507137185582bbeff6d8",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8639"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_event_connections_5_v1",
+      "contentDigest": "a147df88f36a7fcf586c7a7d778637a02fc9d24186fe3e7abfd33578c390e99e",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8639"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_event_connections_6_v1",
+      "contentDigest": "8ef3a9e04b86c1b9008f479d0ba5c2ee96cfab213c7958e58e32aa949c55ab53",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8639"
+      ],
+      "stage": "CAUSE-EFFECT",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_event_connections_7_v1",
+      "contentDigest": "3a1fe50c5373aa6f6a87944769397a36d65efafb68ef8df63f582389f4b18509",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8639"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_event_connections_8_v1",
+      "contentDigest": "e590fc4d4415eb199db101f70a986eb54eb57321291056de94ccf12927208c33",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8639"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_event_connections_9_v1",
+      "contentDigest": "d84dde304a1d11f0733ed0afeaa007552df8dea5be2da1b334e8428e36c13157",
+      "sourceReferences": [
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8713",
+        "https://e-history.kz/media/scorm/187/116/text/text.htm",
+        "https://e-history.kz/kz/history-of-kazakhstan/show/8639"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_heritage_1_v1",
+      "contentDigest": "6dc7f293330c79610a99194ea45df038dc6e1448ff1d55646187deba2e64391f",
+      "sourceReferences": [
+        "https://whc.unesco.org/en/list/1145/",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://archaeology.kz/heritages/306-shilikti-qorymy"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_heritage_2_v1",
+      "contentDigest": "bdbc82e7c9c56aa112dfc91bae1879d16cdaee8b3bd467e0f8619e5f9913c68c",
+      "sourceReferences": [
+        "https://whc.unesco.org/en/list/1145/",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://archaeology.kz/heritages/306-shilikti-qorymy"
+      ],
+      "stage": "LEARN",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_heritage_3_v1",
+      "contentDigest": "f7a91a62258416ce680083a3af24bf12d6f13c4479f99fe54deb5a10cf90fc62",
+      "sourceReferences": [
+        "https://whc.unesco.org/en/list/1145/",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://archaeology.kz/heritages/306-shilikti-qorymy"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_heritage_4_v1",
+      "contentDigest": "19edcd72a5925e9666120848feb989bbe7932dfbdfe9a09a004de994a309c1af",
+      "sourceReferences": [
+        "https://whc.unesco.org/en/list/1145/",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://archaeology.kz/heritages/306-shilikti-qorymy"
+      ],
+      "stage": "APPLY",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_heritage_5_v1",
+      "contentDigest": "d68fc4885c5850948ebdb039d868588e9d70a409bba9562c55b359008c089ed5",
+      "sourceReferences": [
+        "https://whc.unesco.org/en/list/1145/",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://archaeology.kz/heritages/306-shilikti-qorymy"
+      ],
+      "stage": "MAP/VISUAL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_heritage_6_v1",
+      "contentDigest": "3df9306e435ef1da0c0ba837d24d7c8a1487411156da2ce3bf7f258f405b33bf",
+      "sourceReferences": [
+        "https://whc.unesco.org/en/list/1145/",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://archaeology.kz/heritages/306-shilikti-qorymy"
+      ],
+      "stage": "TRANSFER",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_heritage_7_v1",
+      "contentDigest": "83054def85cd12ff31a3ce2a680e1137c9fa7ed5827a7cc9966376e926f5a02d",
+      "sourceReferences": [
+        "https://whc.unesco.org/en/list/1145/",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://archaeology.kz/heritages/306-shilikti-qorymy"
+      ],
+      "stage": "RECALL",
+      "editorialState": "agent_audited_needs_founder_review"
+    },
+    {
+      "id": "cf_history_a_ancient_heritage_8_v1",
+      "contentDigest": "16d09a3df23c236dd9fc35ee1aa7fb637f7c4ffe1686bf4ac3d538366198638e",
+      "sourceReferences": [
+        "https://whc.unesco.org/en/list/1145/",
+        "https://e-history.kz/storage/upload/library_kk_files/iblock/f23/f2310f0d5a63c06ed525ec0c86812669.pdf",
+        "https://archaeology.kz/heritages/306-shilikti-qorymy"
+      ],
+      "stage": "CHALLENGE",
+      "editorialState": "agent_audited_needs_founder_review"
+    }
+  ]
+}

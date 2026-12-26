@@ -1,0 +1,463 @@
+{
+  "id": "law@2026",
+  "subjectId": "law",
+  "program": "full_unt",
+  "specVersion": "2026",
+  "effectiveFrom": "2026",
+  "effectiveDatePrecision": "year",
+  "status": "active",
+  "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+  "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+  "sourceLanguage": "kk",
+  "variant": "standard",
+  "checkedOn": "2026-10-08",
+  "sections": [
+    {
+      "kind": "official_section",
+      "id": "law@2026/section/01",
+      "officialCode": "01",
+      "officialName": "Мемлекет және құқық",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+        "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "law@2026/topic/01",
+          "subjectId": "law",
+          "specId": "law@2026",
+          "sectionId": "law@2026/section/01",
+          "officialCode": "01",
+          "officialName": "Мемлекет және құқық туралы негізгі ұғымдар. Заң шығару, құқықтық мәдениет, мемлекет қоғамның саяси жүйесінде",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+            "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "law@2026/topic/02",
+          "subjectId": "law",
+          "specId": "law@2026",
+          "sectionId": "law@2026/section/01",
+          "officialCode": "02",
+          "officialName": "Құқықтық мемлекет, азаматтық қоғам. Қазақстан Республикасында құқықтық мемлекет пен азаматтық қоғамның дамуы",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+            "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "law@2026/topic/03",
+          "subjectId": "law",
+          "specId": "law@2026",
+          "sectionId": "law@2026/section/01",
+          "officialCode": "03",
+          "officialName": "Адам құқықтары түсінігі. Қазақстан Республикасында адам құқығын қорғау",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+            "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "law@2026/topic/04",
+          "subjectId": "law",
+          "specId": "law@2026",
+          "sectionId": "law@2026/section/01",
+          "officialCode": "04",
+          "officialName": "Сот төрелігінің принциптері. Сот жүйесі. Құқық қорғау органдары",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+            "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "law@2026/section/02",
+      "officialCode": "02",
+      "officialName": "Жария құқық",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+        "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "law@2026/topic/05",
+          "subjectId": "law",
+          "specId": "law@2026",
+          "sectionId": "law@2026/section/02",
+          "officialCode": "05",
+          "officialName": "Қазақстан Республикасының конституциялық құқық жүйесі. Қазақстан Республикасындағы азаматтық және сайлау",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+            "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "law@2026/topic/06",
+          "subjectId": "law",
+          "specId": "law@2026",
+          "sectionId": "law@2026/section/02",
+          "officialCode": "06",
+          "officialName": "Әкімшілік құқық жүйесі. Әкімшілік құқық бұзушылық түрлері",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+            "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "law@2026/topic/07",
+          "subjectId": "law",
+          "specId": "law@2026",
+          "sectionId": "law@2026/section/02",
+          "officialCode": "07",
+          "officialName": "Экологиялық құқық негіздері. Жер құқығы негіздері",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+            "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "law@2026/topic/08",
+          "subjectId": "law",
+          "specId": "law@2026",
+          "sectionId": "law@2026/section/02",
+          "officialCode": "08",
+          "officialName": "Қылмыстық құқық жүйесі. Қылмыстық құқық бұзушылық түрлері",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+            "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "law@2026/topic/09",
+          "subjectId": "law",
+          "specId": "law@2026",
+          "sectionId": "law@2026/section/02",
+          "officialCode": "09",
+          "officialName": "Қазақстан Республикасының сыбайлас жемқорлыққа қарсы күрес жүйесі. Сыбайлас жемқорлық құқық бұзушылық үшін жауапкершілік",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+            "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "law@2026/section/03",
+      "officialCode": "03",
+      "officialName": "Жеке құқық",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+        "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "law@2026/topic/10",
+          "subjectId": "law",
+          "specId": "law@2026",
+          "sectionId": "law@2026/section/03",
+          "officialCode": "10",
+          "officialName": "Азаматтық құқық жүйесі және оның негізгі институттары. Азаматтық құқықтағы келісімшарттар мен міндеттемелердің жекелеген түрлері",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+            "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "law@2026/topic/11",
+          "subjectId": "law",
+          "specId": "law@2026",
+          "sectionId": "law@2026/section/03",
+          "officialCode": "11",
+          "officialName": "Тұтынушылар құқығы туралы заңнама. Тұтынушылар құқығының жүзеге асырылуы. Авторлық құқық негіздері",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+            "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "law@2026/topic/12",
+          "subjectId": "law",
+          "specId": "law@2026",
+          "sectionId": "law@2026/section/03",
+          "officialCode": "12",
+          "officialName": "Отбасы құқығы жүйесі. Отбасы құқығының институттары",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+            "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "law@2026/topic/13",
+          "subjectId": "law",
+          "specId": "law@2026",
+          "sectionId": "law@2026/section/03",
+          "officialCode": "13",
+          "officialName": "Еңбек құқығы жүйесі. Еңбек құқығының базалық нормалары",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+            "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "law@2026/section/04",
+      "officialCode": "04",
+      "officialName": "Іс жүргізу құқығының негіздері",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+        "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "law@2026/topic/14",
+          "subjectId": "law",
+          "specId": "law@2026",
+          "sectionId": "law@2026/section/04",
+          "officialCode": "14",
+          "officialName": "Қылмыстық іс жүргізу құқығының негіздері. Қылмыстық іс жүргізу құқығының институттары",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+            "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "law@2026/topic/15",
+          "subjectId": "law",
+          "specId": "law@2026",
+          "sectionId": "law@2026/section/04",
+          "officialCode": "15",
+          "officialName": "Азаматтық іс жүргізу құқығының негіздері. Азаматтық іс жүргізу құқығының институттары",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+            "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "law@2026/topic/16",
+          "subjectId": "law",
+          "specId": "law@2026",
+          "sectionId": "law@2026/section/04",
+          "officialCode": "16",
+          "officialName": "Әкімшілік іс жүргізу құқығының негіздері. Әкімшілік іс жүргізу құқығының институттары",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+            "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "law@2026/section/05",
+      "officialCode": "05",
+      "officialName": "Халықаралық құқық",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+        "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "law@2026/topic/17",
+          "subjectId": "law",
+          "specId": "law@2026",
+          "sectionId": "law@2026/section/05",
+          "officialCode": "17",
+          "officialName": "Халықаралық жария құқығы. Қазақстан Республикасы – халықаралық құқық субъектісі",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+            "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        },
+        {
+          "kind": "official_topic",
+          "id": "law@2026/topic/18",
+          "subjectId": "law",
+          "specId": "law@2026",
+          "sectionId": "law@2026/section/05",
+          "officialCode": "18",
+          "officialName": "Халықаралық құқықтағы адам құқықтарының қорғалуы",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+            "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "official_section",
+      "id": "law@2026/section/06",
+      "officialCode": "06",
+      "officialName": "Құқық бойынша контекстік тапсырмалар",
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+        "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+        "page": 1,
+        "checkedOn": "2026-10-08"
+      },
+      "topics": [
+        {
+          "kind": "official_topic",
+          "id": "law@2026/topic/19",
+          "subjectId": "law",
+          "specId": "law@2026",
+          "sectionId": "law@2026/section/06",
+          "officialCode": "19",
+          "officialName": "Мемлекет және құқық. Жария құқық. Жеке құқық. Іс жүргізу құқығының негіздері. Халықаралық құқық",
+          "sourceReview": "verified",
+          "provenance": {
+            "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+            "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+            "page": 1,
+            "checkedOn": "2026-10-08"
+          }
+        }
+      ]
+    }
+  ],
+  "questionCount": 40,
+  "questionFormats": [
+    {
+      "format": "single_choice",
+      "count": 25,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+        "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "context_single_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+        "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "matching",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+        "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    },
+    {
+      "format": "multiple_choice",
+      "count": 5,
+      "provenance": {
+        "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+        "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+        "page": 2,
+        "checkedOn": "2026-10-08"
+      }
+    }
+  ],
+  "difficultyDistribution": {
+    "easy": 50,
+    "medium": 30,
+    "hard": 20,
+    "unit": "percent",
+    "provenance": {
+      "sourceUrl": "https://testcenter.kz/wp-content/uploads/2025/10/18_%D2%9A%D2%B1%D2%9B%D1%8B%D2%9B-%D0%BD%D0%B5%D0%B3%D1%96%D0%B7%D0%B4%D0%B5%D1%80%D1%96.pdf",
+      "sourceSha256": "e40ea2412dfb2b120d554f004258f62943128adb6a40cd46b574e5805af70430",
+      "page": 1,
+      "checkedOn": "2026-10-08"
+    }
+  },
+  "notes": [
+    "Official wording transcribed from the pinned NTC PDF; whitespace and legacy font glyphs normalized.",
+    "Internal skills, prerequisites and learning estimates are SQUAD pedagogy, not NTC claims."
+  ]
+}

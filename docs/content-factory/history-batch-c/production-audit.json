@@ -1,0 +1,200 @@
+{
+  "skills": 36,
+  "units": 318,
+  "visualBearingUnits": 138,
+  "realVisualUnits": 93,
+  "maps": 56,
+  "figures": 0,
+  "documents": 3,
+  "artifactPhotos": 0,
+  "museumArtifacts": 0,
+  "inscriptionReplicaPhotos": 0,
+  "sitePhotos": 0,
+  "dynastyTrees": 8,
+  "culturePanels": 30,
+  "transferReviewed": 1,
+  "challengeReviewed": 1,
+  "otherDiagramUnits": 45,
+  "individuallyAuthoredTransfer": 37,
+  "individuallyAuthoredChallenge": 36,
+  "completedFactualAudits": 8,
+  "pendingFactualAudits": 310,
+  "completedSourceSpecificStageReviews": 2,
+  "digestsRecorded": 318,
+  "approved": 0,
+  "published": 0,
+  "approvalReady": false,
+  "unresolvedBlockers": [
+    {
+      "id": "visual-coverage",
+      "description": "Original geographic locators, four source-checked dynasty models and seven licensed local source images now render in student units. Remaining categories are enumerated per skill in visual-coverage.json. Modern locators do not fulfill territory-change requirements; non-museum coin photos and replica inscriptions do not fulfill museum/original-document requirements.",
+      "resolutionRequired": "Add substantive source-backed representations for every requested visual requirement, with checked provenance and authenticity. Use licensed local files when a photograph or artifact is required.",
+      "gaps": [
+        {
+          "skillId": "history@2026/skill/kazakh_ethnonym",
+          "requirements": [
+            "document"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/kerei_janibek",
+          "requirements": [
+            "figure",
+            "document"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/early_khanate_territory_population",
+          "requirements": [
+            "territory_change"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/early_khanate_domestic_policy",
+          "requirements": [
+            "dynasty_tree"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/kasym_khan_policy",
+          "requirements": [
+            "figure"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/kasym_khan_territorial_strengthening",
+          "requirements": [
+            "territory_change"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/haqnazar_internal_consolidation",
+          "requirements": [
+            "figure"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/haqnazar_diplomacy",
+          "requirements": [
+            "document"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/tauekel_domestic_policy",
+          "requirements": [
+            "figure"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/esim_domestic_policy",
+          "requirements": [
+            "figure",
+            "document"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/zhangir_defence_policy",
+          "requirements": [
+            "figure"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/orbulak_battle",
+          "requirements": [
+            "modern_site_photo"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/tauke_governance",
+          "requirements": [
+            "figure"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/zheti_zhargy",
+          "requirements": [
+            "document"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/great_biys",
+          "requirements": [
+            "figure",
+            "document"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/khanate_administration",
+          "requirements": [
+            "dynasty_tree"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/pastoral_economy",
+          "requirements": [
+            "museum_artifact"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/traditional_agriculture",
+          "requirements": [
+            "museum_artifact"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/kazakh_material_culture_16_17",
+          "requirements": [
+            "museum_artifact"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/kazakh_spiritual_culture_16_17",
+          "requirements": [
+            "document"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/literature_16_17",
+          "requirements": [
+            "document"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/akyn_zhyrau_tradition",
+          "requirements": [
+            "document"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/traditional_musical_arts",
+          "requirements": [
+            "museum_artifact"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/akyn_zhyrau_18",
+          "requirements": [
+            "document",
+            "figure"
+          ]
+        },
+        {
+          "skillId": "history@2026/skill/kazakh_applied_arts",
+          "requirements": [
+            "museum_artifact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage-editorial-depth",
+      "description": "All 78 TRANSFER and 76 CHALLENGE tasks have individually authored replacements. Only the nine source-specific stage tasks have completed editorial source/key review. Other 145 tasks still need full depth, plausible distractor, natural Kazakh and semantic-duplication review; authored presence alone is not editorial approval.",
+      "resolutionRequired": "Complete the remaining 73 TRANSFER and 72 CHALLENGE editorial reviews, improving shallow source-limit cases and distractors where necessary."
+    },
+    {
+      "id": "factual-review-completion",
+      "description": "35 named units in four source-specific packs have explicit digest-bound factual reviews. The remaining 638 units have no completed claim-by-claim sign-off. Supplemental sources resolve the previously identified missing anchors, but do not certify the whole batch.",
+      "resolutionRequired": "Review remaining factual claims and answer ambiguity against precise source passages. A changed reviewed revision must be reviewed again."
+    }
+  ]
+}

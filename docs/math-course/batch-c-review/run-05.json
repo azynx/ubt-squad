@@ -1,0 +1,168 @@
+{
+  "run": 5,
+  "skills": [
+    {
+      "skillId": "math@2026/skill/linear_inequality_systems",
+      "name": "Сызықтық теңсіздіктер жүйесі"
+    },
+    {
+      "skillId": "math@2026/skill/rational_inequality_systems",
+      "name": "Бөлшек-рационал теңсіздіктер жүйесі"
+    }
+  ],
+  "units": 20,
+  "generated": 20,
+  "validated": 20,
+  "reviewed": 0,
+  "approved": 0,
+  "published": 0,
+  "status": "needs_review",
+  "editorialChanges": [],
+  "errors": [],
+  "duplicateIds": [],
+  "nearDuplicateIds": [],
+  "visualUnits": [
+    {
+      "id": "cf_math_c_linear_inequality_systems_01_v1",
+      "type": "number_line"
+    },
+    {
+      "id": "cf_math_c_linear_inequality_systems_02_v1",
+      "type": "number_line"
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_01_v1",
+      "type": "number_line"
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_02_v1",
+      "type": "number_line"
+    }
+  ],
+  "warnings": [
+    "Automatic validation does not establish educational quality or language quality"
+  ],
+  "correctedErrors": [],
+  "digests": [
+    {
+      "id": "cf_math_c_linear_inequality_systems_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "1f775312271f2233977dadcabafe74110d91ef19b83b6f1415541108bec2b66e"
+    },
+    {
+      "id": "cf_math_c_linear_inequality_systems_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e5e61845d259f2cd67f2c1d9a8d6ed1458587256a4649f201709a516b06d8c50"
+    },
+    {
+      "id": "cf_math_c_linear_inequality_systems_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "115dac77ef17dcad9f2e7af420d01f0803f69d7beba258d89a3acd8e37dc366f"
+    },
+    {
+      "id": "cf_math_c_linear_inequality_systems_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f8be8c5275f9a4829101cae3895f692950652f414126cbfe278bb23b040210c1"
+    },
+    {
+      "id": "cf_math_c_linear_inequality_systems_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "5a7cd26276128f899b5c3fa0291f66982e8ffae9d8529744cf5a058bbcc12217"
+    },
+    {
+      "id": "cf_math_c_linear_inequality_systems_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "7911f1f071178c523f20e068c536fafb4bcf97e9902a48f9aefa0957be30683a"
+    },
+    {
+      "id": "cf_math_c_linear_inequality_systems_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "8154c6ec88053b7a5199a7b3ed7701adfa6eb6c4af0539699674e14b99d55739"
+    },
+    {
+      "id": "cf_math_c_linear_inequality_systems_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "d9f85fc02f7b32ae4e5af9f78cca90ad225fe11ac9d61c32f9b742fdb6de3578"
+    },
+    {
+      "id": "cf_math_c_linear_inequality_systems_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f526311d9f5bde09cbeaa031e0cd762bea861a8beaa49a4e02d35c1f91e1d686"
+    },
+    {
+      "id": "cf_math_c_linear_inequality_systems_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "f777395448ceb73c4d87c820c9997fb4bea77e4d9e305b45fbbd9e97aaaeadae"
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_01_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "603b86a6cd3776b330d7e51dd66fce30605c644c03fbe59b3c52f2b00e71f867"
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_02_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "a7102f292cf47d37551be68e23e9dadba8628f94abbc2bdaa23d0bce1b5f6a6a"
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_03_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "ca4b2d2483eff3601eba650866ccef9f39823ad1bbccc4dacef9e203402c9d86"
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_04_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6ccd7a02d93d2554f6b01dacaa51e1c604d3a0f595d1f3be560c64662ea55531"
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_05_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "568cb0e8707c763de63b724dccab946dcc5a63896d428575c89bdd0593752c0d"
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_06_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "056a26f5578868733b146978a74ece6b364dc0f106147ce1f5e0c5f533911c21"
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_07_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "4188bc354efdb7d5a3dea651a19cb49073ff00192e41edad7f2063f25909d0c5"
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_08_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "44d29453143bc0cf4686fea5cf7017db8fef54577235e1984633a9c3f9f0ca87"
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_09_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "e7dc8e494e7ffc73b3822b576120d2ebe85e37f892dc43802b1ba48f9c3b60d5"
+    },
+    {
+      "id": "cf_math_c_rational_inequality_systems_10_v1",
+      "version": 1,
+      "revision": 1,
+      "contentDigest": "6f1b4420a900c36e03052277ebe8bc52105c16a2b0b79735159414f33e96f203"
+    }
+  ]
+}
